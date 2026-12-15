@@ -10,10 +10,11 @@ const MODULES_DATA = [
   {
     id: "som-01",
     course: "strength",
-    moduleNumber: "Chapter 1",
+    moduleNumber: "Module 01",
     title: "Bending Stress, Moment of Inertia & Transfer Formula",
     youtubeId: "vuDJr9ZRRTM",
-    description: "Walks through a sample problem comparing two built-up cross sections subjected to a given bending moment to determine which section produces the lower maximum bending stress. Covers symmetry and centroidal distance to the extreme fiber, composite moment of inertia via the transfer formula (parallel axis theorem), and flexural stress evaluation for beam sizing and allowable stress checks.",
+    description:
+      "Walks through a sample problem comparing two built-up cross sections subjected to a given bending moment to determine which section produces the lower maximum bending stress. Covers symmetry and centroidal distance to the extreme fiber, composite moment of inertia via the transfer formula (parallel axis theorem), and flexural stress evaluation for beam sizing and allowable stress checks.",
     formulas: [
       {
         name: "Maximum Bending Stress (Flexure Formula)",
@@ -34,53 +35,6 @@ const MODULES_DATA = [
         name: "Centroidal Moment of Inertia of a Rectangle",
         equation: "I_gx = b * h^3 / 12",
         note: "I_gx in mm^4, b in mm (width parallel to bending axis x), and h in mm (depth perpendicular to bending axis x)."
-      }
-    ]
-  },
-  {
-    id: "som-02",
-    course: "strength",
-    moduleNumber: "Module 02",
-    title: "Axial Deformation & Hooke's Law",
-    youtubeId: "M7lc1UVf-VE", // Replace with your ENGR. JMD YouTube Video ID
-    description:
-      "Elastic stress-strain relationships, Hooke's Law, total elongation of prismatic and stepped bars, and thermal strain effects.",
-    formulas: [
-      {
-        name: "Axial Elastic Elongation",
-        equation: "δ = Σ (P · L) / (A · E)",
-        note: "L = segment length (mm), E = Modulus of Elasticity (MPa; Steel ≈ 200,000 MPa)"
-      },
-      {
-        name: "Normal Strain",
-        equation: "ε = δ / L",
-        note: "Dimensionless ratio of deformation to original gauge length"
-      },
-      {
-        name: "Thermal Deformation",
-        equation: "δ_T = α · ΔT · L",
-        note: "α = coefficient of thermal expansion (/°C), ΔT = temperature change (°C)"
-      }
-    ]
-  },
-  {
-    id: "som-03",
-    course: "strength",
-    moduleNumber: "Module 03",
-    title: "Beam Bending & Flexural Stress",
-    youtubeId: "ysz5S6PUM-U", // Replace with your ENGR. JMD YouTube Video ID
-    description:
-      "Pure bending assumptions, locating the neutral axis, moment of inertia, and computing maximum tension and compression flexural stresses.",
-    formulas: [
-      {
-        name: "Flexural Stress Formula",
-        equation: "σ_b = (M · y) / I",
-        note: "M = internal bending moment (N·mm), y = distance from neutral axis (mm), I = moment of inertia (mm⁴)"
-      },
-      {
-        name: "Maximum Extreme Fiber Stress",
-        equation: "σ_max = (M · c) / I = M / S",
-        note: "c = distance to farthest fiber (mm), S = I / c = elastic section modulus (mm³)"
       }
     ]
   },
@@ -111,53 +65,6 @@ const MODULES_DATA = [
         name: "LRFD Tensile Yielding & Rupture",
         equation: "φP_n = 0.90 F_y A_g   |   φP_n = 0.75 F_u A_e",
         note: "Control capacity is the smaller of gross yielding and net section fracture"
-      }
-    ]
-  },
-  {
-    id: "stl-02",
-    course: "steel",
-    moduleNumber: "Module 02",
-    title: "Staggered Bolt Holes & Block Shear Rupture",
-    youtubeId: "aqz-KE-bpKQ", // Replace with your ENGR. JMD YouTube Video ID
-    description:
-      "Evaluating critical zigzag failure paths using the s²/4g rule and checking combined shear-tension block shear tear-out capacity.",
-    formulas: [
-      {
-        name: "Staggered Net Width Rule",
-        equation: "w_n = w_g - Σ d_h + Σ (s² / 4g)",
-        note: "s = longitudinal pitch spacing (mm), g = transverse gauge spacing (mm)"
-      },
-      {
-        name: "Block Shear Nominal Strength",
-        equation: "R_n = 0.60 F_u A_nv + U_bs F_u A_nt ≤ 0.60 F_y A_gv + U_bs F_u A_nt",
-        note: "φ = 0.75 (LRFD); U_bs = 1.0 for uniform tension stress distribution"
-      }
-    ]
-  },
-  {
-    id: "stl-03",
-    course: "steel",
-    moduleNumber: "Module 03",
-    title: "Compression Members & Euler Column Buckling",
-    youtubeId: "ScMzIvxBSi4", // Replace with your ENGR. JMD YouTube Video ID
-    description:
-      "Effective length factors (K), governing slenderness ratio (KL/r), elastic vs. inelastic flexural buckling stress (F_cr), and compressive design strength.",
-    formulas: [
-      {
-        name: "Slenderness Ratio",
-        equation: "λ = (K · L) / r",
-        note: "K = effective length factor, L = unbraced length (mm), r = governing radius of gyration (mm)"
-      },
-      {
-        name: "Elastic Critical Buckling Stress",
-        equation: "F_e = (π² · E) / (KL / r)²",
-        note: "Euler buckling threshold separating inelastic and elastic column behavior"
-      },
-      {
-        name: "Nominal Compressive Strength",
-        equation: "P_n = F_cr · A_g   (φ_c = 0.90 LRFD)",
-        note: "Use inelastic F_cr when KL/r ≤ 4.71√(E/F_y); use 0.877 F_e when KL/r > 4.71√(E/F_y)"
       }
     ]
   }
