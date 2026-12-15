@@ -435,6 +435,200 @@ const MODULES_DATA = [
         note: "$\\rho$ = radius of curvature in mm; $M$ in N·mm; $E$ in MPa; $I$ in mm⁴."
       }
     ]
+  }  ,{
+    id: "som-12",
+    course: "strength",
+    moduleNumber: "Chapter 4",
+    title: "Shear and Moment Diagram — Function Method (Sample Problem 1)",
+    youtubeId: "E3Fzp-yJ02U",
+    description: "Presents a sample problem on constructing shear and moment diagrams using the function method, where shear and moment equations are derived as functions of position x along the beam. Covers beam sectioning, equilibrium of free-body diagrams, integration of the load-shear-moment relationships, and plotting of the resulting diagrams.",
+    formulas: [
+      {
+        name: "Shear Function",
+        equation: "$V(x) = \\sum F_y$",
+        note: "$V(x)$ in N; sum of vertical forces to the left (or right) of the section at position $x$ in mm, using the free-body diagram and consistent sign convention."
+      },
+      {
+        name: "Moment Function",
+        equation: "$M(x) = \\sum M_{\\text{section}}$",
+        note: "$M(x)$ in N·mm; sum of moments about the section at position $x$ in mm, taken from the free-body diagram."
+      },
+      {
+        name: "Load-Shear Relationship",
+        equation: "$\\dfrac{dV}{dx} = -w(x)$",
+        note: "$V$ in N; $w(x)$ = distributed load in N/mm at position $x$ in mm; positive $w$ acts downward."
+      },
+      {
+        name: "Shear-Moment Relationship",
+        equation: "$\\dfrac{dM}{dx} = V(x)$",
+        note: "$M$ in N·mm; $V$ in N; $x$ in mm."
+      },
+      {
+        name: "Equilibrium Equations",
+        equation: "$\\sum F_y = 0, \\qquad \\sum M = 0$",
+        note: "Applied to the free-body diagram of the beam or of a cut segment; moments in N·mm."
+      }
+    ]
+  }
+  ,{
+    id: "som-13",
+    course: "strength",
+    moduleNumber: "Chapter 4",
+    title: "Shear and Moment Diagram — Function and Area Methods (Sample Problem)",
+    youtubeId: "U6uBznIRr38",
+    description: "Demonstrates the construction of shear and moment diagrams using both the function method and the area method on the same beam problem. Covers derivation of shear and moment equations, evaluation of areas under the load and shear diagrams, and verification that both methods produce identical diagrams.",
+    formulas: [
+      {
+        name: "Shear Function (Function Method)",
+        equation: "$V(x) = \\sum F_y$",
+        note: "$V(x)$ in N; sum of vertical forces to one side of the section at position $x$ in mm."
+      },
+      {
+        name: "Moment Function (Function Method)",
+        equation: "$M(x) = \\sum M_{\\text{section}}$",
+        note: "$M(x)$ in N·mm; sum of moments about the section at position $x$ in mm."
+      },
+      {
+        name: "Change in Shear (Area Method)",
+        equation: "$V_2 - V_1 = \\text{area under load diagram}$",
+        note: "$V_1$ and $V_2$ in N; area under the load diagram between points 1 and 2 in N; use consistent sign convention for load."
+      },
+      {
+        name: "Change in Moment (Area Method)",
+        equation: "$M_2 - M_1 = \\text{area under shear diagram}$",
+        note: "$M_1$ and $M_2$ in N·mm; area under the shear diagram between points 1 and 2 in N·mm."
+      },
+      {
+        name: "Concentrated Load Effect on Shear",
+        equation: "$\\Delta V = -P$",
+        note: "$\\Delta V$ in N; $P$ = concentrated load in N; the shear diagram jumps by the magnitude of the load at its point of application."
+      },
+      {
+        name: "Concentrated Moment Effect on Moment",
+        equation: "$\\Delta M = M_0$",
+        note: "$\\Delta M$ in N·mm; $M_0$ = concentrated moment in N·mm; the moment diagram jumps by the magnitude of the applied moment."
+      }
+    ]
+  }
+  ,{
+    id: "som-14",
+    course: "strength",
+    moduleNumber: "Chapter 4",
+    title: "Shear and Moment Diagram — Area Method (Sample Problem)",
+    youtubeId: "oFlHq01Ozcg",
+    description: "Presents a sample problem on constructing shear and moment diagrams exclusively by the area method. Covers calculation of support reactions, construction of the shear diagram by accumulating areas under the load diagram, and construction of the moment diagram by accumulating areas under the shear diagram, with checks at concentrated loads and moments.",
+    formulas: [
+      {
+        name: "Area Under Load Diagram — Uniform Load",
+        equation: "$\\Delta V = -w L$",
+        note: "$\\Delta V$ in N; $w$ = uniform load in N/mm; $L$ = length of loaded segment in mm. Negative sign follows the convention that downward load reduces shear."
+      },
+      {
+        name: "Area Under Load Diagram — Triangular Load",
+        equation: "$\\Delta V = -\\dfrac{1}{2} w_0 L$",
+        note: "$\\Delta V$ in N; $w_0$ = peak triangular load in N/mm; $L$ = base length in mm."
+      },
+      {
+        name: "Area Under Shear Diagram — Change in Moment",
+        equation: "$\\Delta M = \\text{area of shear diagram}$",
+        note: "$\\Delta M$ in N·mm; area computed from the shear diagram between two points in mm."
+      },
+      {
+        name: "Concentrated Load Jump in Shear",
+        equation: "$V_{\\text{after}} = V_{\\text{before}} - P$",
+        note: "$V_{\\text{after}}$ and $V_{\\text{before}}$ in N; $P$ in N; the shear diagram drops by $P$ at the load point for a downward load."
+      },
+      {
+        name: "Concentrated Moment Jump in Moment",
+        equation: "$M_{\\text{after}} = M_{\\text{before}} + M_0$",
+        note: "$M_{\\text{after}}$ and $M_{\\text{before}}$ in N·mm; $M_0$ in N·mm; the moment diagram jumps by the magnitude of the applied moment."
+      },
+      {
+        name: "Equilibrium Check",
+        equation: "$\\sum F_y = 0, \\qquad \\sum M = 0$",
+        note: "Used to compute reactions before constructing the diagrams; forces in N; moments in N·mm."
+      }
+    ]
+  }
+  ,{
+    id: "som-15",
+    course: "strength",
+    moduleNumber: "Chapter 4",
+    title: "Flexure Formula Concept — Bending Stress",
+    youtubeId: "6MwB7ha18uc",
+    description: "Introduces the flexure formula for bending stress in beams, covering its derivation from the moment-curvature relationship, the assumption that plane sections remain plane, the linear distribution of strain and stress across the depth, and the location of the neutral axis at the centroid. Explains the roles of moment of inertia, distance from the neutral axis, and section modulus in determining maximum bending stress.",
+    formulas: [
+      {
+        name: "Flexure Formula",
+        equation: "$\\sigma = -\\dfrac{M y}{I}$",
+        note: "$\\sigma$ in MPa; $M$ in N·mm; $y$ = distance from neutral axis in mm (positive upward); $I$ = moment of inertia about the neutral axis in mm⁴."
+      },
+      {
+        name: "Maximum Bending Stress",
+        equation: "$\\sigma_{max} = \\dfrac{M c}{I} = \\dfrac{M}{S}$",
+        note: "$\\sigma_{max}$ in MPa; $c$ = distance from neutral axis to extreme fiber in mm; $S$ = section modulus in mm³."
+      },
+      {
+        name: "Section Modulus",
+        equation: "$S = \\dfrac{I}{c}$",
+        note: "$S$ in mm³; $I$ in mm⁴; $c$ in mm."
+      },
+      {
+        name: "Moment-Curvature Relationship",
+        equation: "$\\dfrac{1}{\\rho} = \\dfrac{M}{E I}$",
+        note: "$\\rho$ = radius of curvature in mm; $M$ in N·mm; $E$ in MPa; $I$ in mm⁴."
+      },
+      {
+        name: "Strain Distribution",
+        equation: "$\\varepsilon = -\\dfrac{y}{\\rho}$",
+        note: "$\\varepsilon$ dimensionless; $y$ in mm from neutral axis; $\\rho$ in mm."
+      },
+      {
+        name: "Neutral Axis at Centroid",
+        equation: "$\\int_A y \\, dA = 0$",
+        note: "Condition that locates the neutral axis at the centroid of the cross section; $y$ in mm from the neutral axis; $A$ in mm²."
+      }
+    ]
+  }
+  ,{
+    id: "som-16",
+    course: "strength",
+    moduleNumber: "Chapter 4",
+    title: "Flexure Formula — Sample Problems",
+    youtubeId: "umZuUjfp3Js",
+    description: "Presents sample problems applying the flexure formula to determine bending stresses in beams with various cross sections. Covers calculation of centroid and moment of inertia for built-up and composite sections, evaluation of maximum tensile and compressive bending stresses, and verification against allowable stresses.",
+    formulas: [
+      {
+        name: "Flexure Formula",
+        equation: "$\\sigma = -\\dfrac{M y}{I}$",
+        note: "$\\sigma$ in MPa; $M$ in N·mm; $y$ in mm from neutral axis; $I$ in mm⁴."
+      },
+      {
+        name: "Maximum Bending Stress",
+        equation: "$\\sigma_{max} = \\dfrac{M c}{I}$",
+        note: "$\\sigma_{max}$ in MPa; $c$ = distance from neutral axis to extreme fiber in mm; $M$ in N·mm; $I$ in mm⁴."
+      },
+      {
+        name: "Centroid of Composite Section",
+        equation: "$\\bar{y} = \\dfrac{\\sum A_i y_i}{\\sum A_i}$",
+        note: "$\\bar{y}$ in mm from reference axis; $A_i$ in mm²; $y_i$ in mm = distance from reference axis to centroid of sub-area $i$."
+      },
+      {
+        name: "Transfer Formula (Parallel Axis Theorem)",
+        equation: "$I_x = \\sum (I_{gx} + A d^2)$",
+        note: "$I_x$ and $I_{gx}$ in mm⁴; $A$ in mm²; $d$ in mm = perpendicular distance between sub-area centroid and overall neutral axis."
+      },
+      {
+        name: "Required Section Modulus",
+        equation: "$S_{req} = \\dfrac{M}{\\sigma_{allow}}$",
+        note: "$S_{req}$ in mm³; $M$ in N·mm; $\\sigma_{allow}$ = allowable bending stress in MPa."
+      },
+      {
+        name: "Bending Stress Check",
+        equation: "$\\sigma_{max} \\leq \\sigma_{allow}$",
+        note: "$\\sigma_{max}$ and $\\sigma_{allow}$ in MPa; verify that the computed maximum bending stress does not exceed the allowable value."
+      }
+    ]
   },{
     id: "som-01",
     course: "strength",
