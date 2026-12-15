@@ -2502,5 +2502,145 @@ const MODULES_DATA = [
         note: "Coordinates $x$ and $y$ in $\\text{m}$ relative to the launch origin, initial resultant speed $V_0$ in $\\text{m/s}$, launch angle $\\theta$ above horizontal, and $g = 9.81\\text{ m/s}^2$."
       }
     ]
+  },
+  {
+    id: "hyd-43",
+    course: "hydraulics",
+    moduleNumber: "Chapter 7",
+    title: "Fluid Flow in Pipes (Introduction)",
+    youtubeId: "OnLLS-p_g8E",
+    description:
+      "Introduces Chapter 7 fluid flow in pressurized closed conduits versus open channels, covering Reynolds number, laminar versus turbulent flow regimes, hydraulic radius for circular and non-circular sections, and steady flow concepts. Explains major head losses due to pipe friction using the Darcy-Weisbach, Manning, and Hazen-Williams equations alongside minor head losses from bends, valves, contractions, expansions, and fittings, while contrasting board exam problem-solving with water supply design considerations.",
+    formulas: [
+      {
+        name: "Reynolds Number (Circular & General Conduits)",
+        equation: "$Re = \\dfrac{\\rho v D}{\\mu} = \\dfrac{v D}{\\nu} = \\dfrac{\\rho v (4R)}{\\mu}$",
+        note: "Dimensionless; fluid density $\\rho$ in $\\text{kg}/\\text{m}^3$, mean velocity $v$ in $\\text{m}/\\text{s}$, pipe diameter $D$ in $\\text{m}$, hydraulic radius $R$ in $\\text{m}$, dynamic viscosity $\\mu$ in $\\text{N}\\cdot\\text{s}/\\text{m}^2$, and kinematic viscosity $\\nu$ in $\\text{m}^2/\\text{s}$. Laminar flow typically occurs for $Re < 2,000$ and turbulent flow for $Re > 2,000$."
+      },
+      {
+        name: "Hydraulic Radius",
+        equation: "$R = \\dfrac{A}{P_w}$",
+        note: "$R$ in $\\text{m}$, cross-sectional flow area $A$ in $\\text{m}^2$, and wetted perimeter $P_w$ in $\\text{m}$ ($D = 4R$ for a circular pipe flowing full)."
+      },
+      {
+        name: "Darcy-Weisbach Head Loss Equation",
+        equation: "$h_f = f \\dfrac{L}{D} \\dfrac{v^2}{2g} = 0.0826 \\dfrac{f L Q^2}{D^5}$",
+        note: "Head loss $h_f$ (or $h_L$) and pipe length $L$ in $\\text{m}$, diameter $D$ in $\\text{m}$, mean velocity $v$ in $\\text{m}/\\text{s}$, volumetric discharge $Q$ in $\\text{m}^3/\\text{s}$, acceleration due to gravity $g \\approx 9.81\\text{ m}/\\text{s}^2$, and dimensionless friction factor $f$."
+      },
+      {
+        name: "Manning Formula (SI Units)",
+        equation: "$v = \\dfrac{1}{n} R^{2/3} S^{1/2}, \\quad h_f = \\dfrac{10.29 n^2 L Q^2}{D^{16/3}}$",
+        note: "$v$ in $\\text{m}/\\text{s}$, $h_f$ and $L$ in $\\text{m}$, $Q$ in $\\text{m}^3/\\text{s}$, $D$ and $R$ in $\\text{m}$, hydraulic/energy slope $S = h_f / L$ (dimensionless), and Manning roughness coefficient $n$."
+      },
+      {
+        name: "Hazen-Williams Head Loss & Velocity (SI Units)",
+        equation: "$v = 0.849 C R^{0.63} S^{0.54}, \\quad h_f = \\dfrac{10.67 L Q^{1.85}}{C^{1.85} D^{4.87}}$",
+        note: "$v$ in $\\text{m}/\\text{s}$, $h_f$ and $L$ in $\\text{m}$, $Q$ in $\\text{m}^3/\\text{s}$, $D$ and $R$ in $\\text{m}$, slope $S$ (dimensionless), and Hazen-Williams roughness coefficient $C$."
+      },
+      {
+        name: "Minor Head Loss (Fittings, Valves & Enlargements/Contractions)",
+        equation: "$h_m = K \\dfrac{v^2}{2g}, \\quad h_{se} = \\dfrac{(v_1 - v_2)^2}{2g}$",
+        note: "Minor head loss $h_m$ and sudden enlargement head loss $h_{se}$ in $\\text{m}$, velocities $v, v_1, v_2$ in $\\text{m}/\\text{s}$, $g \\approx 9.81\\text{ m}/\\text{s}^2$, and loss coefficient $K$ (dimensionless)."
+      }
+    ]
+  },
+  {
+    id: "hyd-44",
+    course: "hydraulics",
+    moduleNumber: "Chapter 7",
+    title: "Pipes in Series and in Parallel Part 1",
+    youtubeId: "U_-Z8VYlTZo",
+    description:
+      "Covers governing continuity and energy/head loss principles for pipes connected in series and in parallel, then walks through worked sample problems using the Darcy-Weisbach formula. Demonstrates finding an unknown pipe diameter under a given total head loss in series, and solving branched series-parallel pipe networks between junctions or reservoirs for individual pipe discharges and total head loss.",
+    formulas: [
+      {
+        name: "Pipes in Series — Continuity & Head Loss",
+        equation: "$Q_{\\text{total}} = Q_1 = Q_2 = Q_3, \\quad h_{f,\\text{total}} = h_{f1} + h_{f2} + h_{f3}$",
+        note: "Discharge $Q$ in $\\text{m}^3/\\text{s}$ (or $\\text{L}/\\text{s}$ with $1\\text{ m}^3/\\text{s} = 1,000\\text{ L}/\\text{s}$) and head losses $h_f$ in $\\text{m}$."
+      },
+      {
+        name: "Pipes in Parallel — Continuity & Head Loss",
+        equation: "$Q_A = Q_B = Q_1 + Q_2 + Q_3, \\quad h_{f,AB} = h_{f1} = h_{f2} = h_{f3}$",
+        note: "Discharges $Q$ in $\\text{m}^3/\\text{s}$ or $\\text{L}/\\text{s}$, and equal head losses $h_f$ in $\\text{m}$ across parallel branches between junctions $A$ and $B$."
+      },
+      {
+        name: "Darcy-Weisbach Discharge Head Loss (SI)",
+        equation: "$h_f = 0.0826 \\dfrac{f L Q^2}{D^5}$",
+        note: "$h_f$ and pipe length $L$ in $\\text{m}$, diameter $D$ in $\\text{m}$, discharge $Q$ in $\\text{m}^3/\\text{s}$, and friction factor $f$ (dimensionless)."
+      }
+    ]
+  },
+  {
+    id: "hyd-45",
+    course: "hydraulics",
+    moduleNumber: "Chapter 7",
+    title: "Pipes in Series and in Parallel Part 2",
+    youtubeId: "fPy5stidM1Y",
+    description:
+      "Presents additional worked pipe network sample problems combining series and parallel branches under Darcy-Weisbach friction loss. Shows how to label pipes, write junction discharge and loop/series head loss equations, express head losses in terms of unknown discharges, solve simultaneous equations for flow in each pipe, and compute total head loss across the network.",
+    formulas: [
+      {
+        name: "Junction Continuity & Series/Parallel Head Loss",
+        equation: "$\\sum Q_{\\text{in}} = \\sum Q_{\\text{out}}, \\quad h_{f,\\text{series}} = \\sum h_{f,i}, \\quad h_{f,\\text{parallel}} = h_{f,j}$",
+        note: "Flow rates $Q$ in $\\text{m}^3/\\text{s}$ or $\\text{L}/\\text{s}$ and head losses $h_f$ in $\\text{m}$ across series paths and parallel branches."
+      },
+      {
+        name: "Darcy-Weisbach Head Loss in Terms of Discharge",
+        equation: "$h_f = 0.0826 \\dfrac{f L Q^2}{D^5}$",
+        note: "$h_f$ and length $L$ in $\\text{m}$, diameter $D$ in $\\text{m}$, discharge $Q$ in $\\text{m}^3/\\text{s}$, and friction factor $f$ (dimensionless)."
+      }
+    ]
+  },
+  {
+    id: "hyd-46",
+    course: "hydraulics",
+    moduleNumber: "Chapter 7",
+    title: "Three-Reservoir Problems Concepts with Solution",
+    youtubeId: "5gl4aKaeH9w",
+    description:
+      "Explains energy grade line and piezometric/energy head relationships at a common junction connecting three reservoirs at different elevations, including determining flow directions, neglecting junction velocity head for approximate analysis, and revising flow assumptions when needed. Solves sample problems for pipe discharges, junction pressure/energy head, and unknown reservoir water surface elevation using continuity and Darcy-Weisbach head loss equations.",
+    formulas: [
+      {
+        name: "Reservoir & Junction Energy Head",
+        equation: "$E_{\\text{res}} = z_{\\text{res}}, \\quad E_J = z_J + \\dfrac{p_J}{\\gamma} + \\dfrac{v_J^2}{2g} \\approx z_J + \\dfrac{p_J}{\\gamma}$",
+        note: "Energy heads $E_{\\text{res}}, E_J$ and elevation $z$ in $\\text{m}$, pressure $p_J$ in $\\text{kPa}$, unit weight of water $\\gamma \\approx 9.81\\text{ kN}/\\text{m}^3$, and velocity $v_J$ in $\\text{m}/\\text{s}$."
+      },
+      {
+        name: "Pipe Head Loss Between Reservoir and Junction",
+        equation: "$h_{fi} = |E_{\\text{res},i} - E_J| = 0.0826 \\dfrac{f_i L_i Q_i^2}{D_i^5}$",
+        note: "$h_{fi}$, elevation/energy difference, and length $L_i$ in $\\text{m}$, diameter $D_i$ in $\\text{m}$, discharge $Q_i$ in $\\text{m}^3/\\text{s}$, and friction factor $f_i$ (dimensionless)."
+      },
+      {
+        name: "Junction Continuity Equation",
+        equation: "$\\sum Q_{\\text{inflow to } J} = \\sum Q_{\\text{outflow from } J}$",
+        note: "Discharge $Q$ in $\\text{m}^3/\\text{s}$; flow direction is governed by energy head from higher energy to lower energy."
+      }
+    ]
+  },
+  {
+    id: "hyd-47",
+    course: "hydraulics",
+    moduleNumber: "Chapter 7",
+    title: "The Hardy Cross Method for Designing Looped Pipes",
+    youtubeId: "EZQivEreMKQ",
+    description:
+      "Introduces iterative Hardy Cross analysis for looped water distribution pipe networks using conservation of mass at junctions and zero algebraic sum of head losses around closed loops. Covers pipe resistance coefficients for Darcy-Weisbach and Hazen-Williams, tabular iteration, sign conventions for clockwise versus counter-clockwise flow corrections, and updating shared boundary pipes across adjacent loops.",
+    formulas: [
+      {
+        name: "Head Loss Resistance Formulation",
+        equation: "$h_f = K Q^n, \\quad K_{\\text{DW}} = \\dfrac{0.0826 f L}{D^5}, \\quad K_{\\text{HW}} = \\dfrac{10.67 L}{C^{1.85} D^{4.87}}$",
+        note: "$h_f$ and length $L$ in $\\text{m}$, diameter $D$ in $\\text{m}$, discharge $Q$ in $\\text{m}^3/\\text{s}$, exponent $n = 2$ for Darcy-Weisbach ($f$ dimensionless) and $n = 1.85$ for Hazen-Williams ($C$ roughness coefficient)."
+      },
+      {
+        name: "Hardy Cross Flow Correction",
+        equation: "$\\Delta Q = -\\dfrac{\\sum K_i Q_{a,i} |Q_{a,i}|^{n-1}}{n \\sum K_i |Q_{a,i}|^{n-1}}$",
+        note: "Correction $\\Delta Q$ and assumed flow $Q_a$ in $\\text{m}^3/\\text{s}$; numerator uses algebraic sign convention (clockwise positive, counter-clockwise negative) and denominator sums absolute magnitudes."
+      },
+      {
+        name: "Iteratively Corrected Pipe Discharge",
+        equation: "$Q_{\\text{new}} = Q_a + \\Delta Q_{\\text{net}}$",
+        note: "Flow rates $Q_{\\text{new}}, Q_a$, and net loop correction $\\Delta Q_{\\text{net}}$ in $\\text{m}^3/\\text{s}$ (add correction for clockwise flow, subtract for counter-clockwise flow, and combine corrections for pipes shared by adjacent loops)."
+      }
+    ]
   }
 ];
