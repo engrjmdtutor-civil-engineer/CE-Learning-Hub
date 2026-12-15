@@ -4,8 +4,10 @@
   --navy-light: #1d3557;
   --yellow-accent: #facc15;
   --yellow-hover: #eab308;
+  --yellow-soft: #fef9c3;
   --white: #ffffff;
   --bg-light: #f4f7fb;
+  --hover-tint: #eff6ff;
   --text-dark: #0f172a;
   --text-muted: #475569;
   --border-color: #cbd5e1;
@@ -23,6 +25,17 @@ body {
   background-color: var(--bg-light);
   color: var(--text-dark);
   line-height: 1.6;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--yellow-hover);
+  outline-offset: 2px;
 }
 
 .container {
@@ -71,7 +84,7 @@ body {
 
 .subtitle {
   font-size: 0.9rem;
-  color: #cbd5e1;
+  color: #e2e8f0;
 }
 
 /* Top Navigation */
@@ -89,11 +102,12 @@ body {
   border-radius: var(--radius);
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .nav-btn:hover {
   border-color: var(--yellow-accent);
+  background: var(--navy-light);
 }
 
 .nav-btn.active {
@@ -130,6 +144,12 @@ body {
   border-radius: var(--radius);
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.course-tab:hover {
+  border-color: var(--navy-dark);
+  background: var(--hover-tint);
 }
 
 .course-tab.active {
@@ -145,6 +165,8 @@ body {
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
   font-size: 0.95rem;
+  color: var(--text-dark);
+  background: var(--white);
 }
 
 /* View Sections */
@@ -196,6 +218,7 @@ body {
 .meta-tags {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
   margin-bottom: 10px;
 }
 
@@ -284,20 +307,21 @@ body {
   text-align: left;
   background: var(--white);
   border: none;
+  border-left: 5px solid transparent;
   border-bottom: 1px solid var(--border-color);
   padding: 14px 18px;
   cursor: pointer;
   display: block;
-  transition: background 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .module-item:hover {
-  background: #eff6ff;
+  background: var(--hover-tint);
 }
 
 .module-item.active {
-  background: #fef9c3;
-  border-left: 5px solid var(--navy-dark);
+  background: var(--yellow-soft);
+  border-left-color: var(--navy-dark);
 }
 
 .module-item-top {
@@ -333,6 +357,7 @@ body {
   border-radius: var(--radius);
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .btn-primary:hover {
@@ -392,6 +417,7 @@ body {
 .calc-card {
   background: var(--white);
   border: 1px solid var(--border-color);
+  border-top: 4px solid var(--yellow-accent);
   border-radius: var(--radius);
   padding: 22px;
 }
@@ -427,12 +453,14 @@ body {
   border: 1px solid var(--border-color);
   border-radius: 6px;
   font-size: 1rem;
+  color: var(--text-dark);
+  background: var(--white);
 }
 
 .calc-result {
   margin-top: 16px;
   padding: 14px;
-  background: #fef9c3;
+  background: var(--yellow-soft);
   border-left: 4px solid var(--navy-dark);
   border-radius: 4px;
   font-size: 0.95rem;
@@ -446,11 +474,12 @@ body {
 /* Footer */
 .site-footer {
   background: var(--navy-dark);
-  color: #cbd5e1;
+  color: #e2e8f0;
   text-align: center;
   padding: 18px 0;
   margin-top: 40px;
   font-size: 0.9rem;
+  border-top: 3px solid var(--yellow-accent);
 }
 
 /* Responsive */
@@ -458,32 +487,43 @@ body {
   .lecture-layout {
     grid-template-columns: 1fr;
   }
+
+  .module-list {
+    max-height: 360px;
+  }
 }
 
 /* Print Styles for Clean PDF Formula Sheets */
 @media print {
   body {
     background: #ffffff;
+    color: #000000;
   }
+
   .no-print,
   .main-nav {
     display: none !important;
   }
+
   .site-header {
     background: #ffffff !important;
     color: #000000 !important;
     border-bottom: 2px solid #000000;
     padding: 10px 0;
   }
+
   .brand-badge {
     border: 1px solid #000000;
   }
+
   .view-section {
     display: none !important;
   }
+
   #view-formulas {
     display: block !important;
   }
+
   .formula-grid {
     grid-template-columns: 1fr 1fr;
   }
