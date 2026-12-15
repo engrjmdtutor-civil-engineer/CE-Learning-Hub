@@ -99,7 +99,7 @@ const MODULES_DATA = [
   }  ,{
     id: "stl-05",
     course: "steel",
-    moduleNumber: "Module 05",
+    moduleNumber: "Analysis of Tension Member",
     title: "Block Shear",
     youtubeId: "Z3-rhHSQ4Tg",
     description: "This lecture examines block shear failure in bolted steel connections, where a block of material tears out along a combined tension plane and shear plane. It covers the identification of governing failure paths, the calculation of gross and net areas for both tension and shear planes, and the application of the AISC/NSCP block shear strength equation to ensure connection safety.",
