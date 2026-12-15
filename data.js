@@ -1408,6 +1408,47 @@ const MODULES_DATA = [
   ,{
     id: "hyd-06",
     course: "hydraulics",
+    moduleNumber: "Chapter 2",
+    title: "Static Pressure Variations Part 4 — Manometers",
+    youtubeId: "xiVP8rEj6hE",
+    description:
+      "Presents additional worked sample problems on manometers, applying the manometer equation to multi-fluid systems, differential manometers, and inclined manometer configurations. Covers step-by-step pressure tracing through connected tubes, identification of manometric versus flowing fluid densities, and verification of computed pressure differences between points in a fluid system.",
+    formulas: [
+      {
+        name: "Manometer Equation (Multi-Fluid)",
+        equation: "$p_A + \\sum_{down} \\gamma_i h_i - \\sum_{up} \\gamma_i h_i = p_B$",
+        note: "$p_A$ and $p_B$ in $\\text{Pa}$; $\\gamma_i$ in $\\text{N}/\\text{m}^3$; $h_i$ in $\\text{m}$. Trace a continuous path from $A$ to $B$, adding for downward segments and subtracting for upward segments."
+      },
+      {
+        name: "Pressure Difference",
+        equation: "$\\Delta p = p_A - p_B$",
+        note: "$\\Delta p$ in $\\text{Pa}$; positive value indicates higher pressure at point $A$."
+      },
+      {
+        name: "Differential Manometer",
+        equation: "$\\Delta p = (\\gamma_{man} - \\gamma_{fluid}) h$",
+        note: "$\\Delta p$ in $\\text{Pa}$; $\\gamma_{man}$ = unit weight of manometric fluid in $\\text{N}/\\text{m}^3$; $\\gamma_{fluid}$ = unit weight of flowing fluid in $\\text{N}/\\text{m}^3$; $h$ = manometer deflection in $\\text{m}$."
+      },
+      {
+        name: "Simple U-Tube Manometer",
+        equation: "$p_A + \\gamma_1 h_1 - \\gamma_2 h_2 = p_B$",
+        note: "$p_A$ and $p_B$ in $\\text{Pa}$; $\\gamma_1$ and $\\gamma_2$ in $\\text{N}/\\text{m}^3$; $h_1$ and $h_2$ in $\\text{m}$."
+      },
+      {
+        name: "Inclined Manometer",
+        equation: "$p = \\gamma L \\sin\\theta$",
+        note: "$p$ in $\\text{Pa}$; $\\gamma$ in $\\text{N}/\\text{m}^3$; $L$ in $\\text{m}$; $\\theta$ in degrees from the horizontal."
+      },
+      {
+        name: "Hydrostatic Pressure",
+        equation: "$p = \\gamma h$",
+        note: "$p$ in $\\text{Pa}$; $\\gamma$ in $\\text{N}/\\text{m}^3$; $h$ = depth below free surface in $\\text{m}$."
+      }
+    ]
+  }
+  ,{
+    id: "hyd-07",
+    course: "hydraulics",
     moduleNumber: "Chapter 3",
     title: "Hydrostatic Force on Surfaces Part 1",
     youtubeId: "9sH8VccJSEA",
