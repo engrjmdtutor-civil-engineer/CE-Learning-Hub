@@ -1501,5 +1501,235 @@ const MODULES_DATA = [
         note: "$I_{cg}$ in $\\text{m}^4$; $d$ = diameter in $\\text{m}$; the axis passes through the center."
       }
     ]
+  },
+  {
+    id: "hyd-08",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Hydrostatic Force on Surfaces Part 2",
+    youtubeId: "c0Nhu2hwaIA",
+    description: "Solves sample problems on hydrostatic forces acting on plane submerged surfaces, covering resultant force magnitude via unit weight, centroidal depth, and area, eccentricity and center-of-pressure location with proper reference benchmarks, inclined plates, hinged flood gates with moment equilibrium including gate weight, and support reactions.",
+    formulas: [
+      {
+        name: "Hydrostatic Resultant Force on a Plane Surface",
+        equation: "$F = \\gamma \\bar{h} A$",
+        note: "$F$ in $\\text{kN}$ or $\\text{N}$, specific weight $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, vertical centroidal depth $\\bar{h}$ in $\\text{m}$, and surface area $A$ in $\\text{m}^2$."
+      },
+      {
+        name: "Eccentricity of Center of Pressure",
+        equation: "$e = \\dfrac{I_g}{A \\bar{y}}$",
+        note: "$e$ in $\\text{m}$ measured from the centroid to the center of pressure along the plane, centroidal moment of inertia $I_g$ in $\\text{m}^4$, area $A$ in $\\text{m}^2$, and inclined centroidal depth $\\bar{y}$ in $\\text{m}$."
+      },
+      {
+        name: "Inclined Depth and Vertical Depth Relation",
+        equation: "$\\bar{h} = \\bar{y} \\sin\\theta$",
+        note: "$\\bar{h}$ and $\\bar{y}$ in $\\text{m}$, and $\\theta$ is the inclination angle of the plane relative to the liquid surface or horizontal."
+      },
+      {
+        name: "Rotational Equilibrium About a Hinge",
+        equation: "$\\sum M_{\\text{hinge}} = 0$",
+        note: "Sum moments in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$ about the hinge using perpendicular moment arms for hydrostatic force, gate weight, and restraining forces."
+      }
+    ]
+  },
+  {
+    id: "hyd-09",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Hydrostatic Force on Surfaces Part 3",
+    youtubeId: "ADNTtcW51Uo",
+    description: "Continues worked problems on plane and curved submerged surfaces, solving for seawater hydrostatic force, smooth-wall and pinned-hinge reactions, horizontal and vertical components on quarter-circular and cylindrical curved gates, composite area centroids via Varignon's theorem, and moment equilibrium about the circle center.",
+    formulas: [
+      {
+        name: "Horizontal Force Component on a Curved Surface",
+        equation: "$F_H = \\gamma \\bar{h}_p A_p$",
+        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$, liquid specific weight $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, centroidal depth $\\bar{h}_p$ in $\\text{m}$ of the vertical projection, and projected area $A_p$ in $\\text{m}^2$."
+      },
+      {
+        name: "Vertical Force Component on a Curved Surface",
+        equation: "$F_V = \\gamma V$",
+        note: "$F_V$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, and $V$ in $\\text{m}^3$ equals the volume of actual or imaginary liquid bounded above or below the curved surface."
+      },
+      {
+        name: "Resultant Force Magnitude from Orthogonal Components",
+        equation: "$F_R = \\sqrt{F_H^2 + F_V^2}$",
+        note: "$F_R$, $F_H$, and $F_V$ in $\\text{kN}$ or $\\text{N}$."
+      },
+      {
+        name: "Varignon's Theorem for Composite Centroid",
+        equation: "$\\bar{x} = \\dfrac{\\sum (A_i x_i)}{\\sum A_i}$",
+        note: "$\\bar{x}$ and sub-area centroid distances $x_i$ in $\\text{m}$ from a common reference axis, with sub-areas $A_i$ in $\\text{m}^2$."
+      }
+    ]
+  }
+  ,{
+    id: "hyd-10",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Hydrostatic Force in a Plane surface with two layers of fluids",
+    youtubeId: "7QMJztMDu8g",
+    description: "Determines the combined resultant hydrostatic force and its vertical location from the tank top on a vertical plane wall holding layered oil above water. Covers pressure head conversion to an equivalent water head, individual layer forces and centers of pressure, and Varignon's theorem for the combined resultant.",
+    formulas: [
+      {
+        name: "Equivalent Liquid Pressure Head",
+        equation: "$\\gamma_A h_A = \\gamma_B h_B$",
+        note: "$\\gamma_A$ and $\\gamma_B$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$ (or proportional densities $\\rho$ / specific gravities $SG$), and heights $h_A, h_B$ in $\\text{m}$."
+      },
+      {
+        name: "Hydrostatic Force on a Plane Layer",
+        equation: "$F = \\gamma \\bar{h} A$",
+        note: "$F$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, centroidal depth $\\bar{h}$ in $\\text{m}$ below the governing/equivalent liquid surface, and area $A$ in $\\text{m}^2$."
+      },
+      {
+        name: "Eccentricity of Center of Pressure",
+        equation: "$e = \\dfrac{I_g}{A \\bar{y}}$",
+        note: "$e$ in $\\text{m}$, $I_g = \\dfrac{b h^3}{12}$ in $\\text{m}^4$, $A$ in $\\text{m}^2$, and $\\bar{y}$ in $\\text{m}$."
+      },
+      {
+        name: "Resultant Force and Line of Action (Varignon's Theorem)",
+        equation: "$F_R = F_1 + F_2, \\qquad y_p = \\dfrac{F_1 d_1 + F_2 d_2}{F_1 + F_2}$",
+        note: "$F_1, F_2, F_R$ in $\\text{kN}$ or $\\text{N}$, and distances $d_1, d_2, y_p$ in $\\text{m}$ measured from the top reference."
+      }
+    ]
+  },
+  {
+    id: "hyd-11",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Hydrostatic Force in an Inclined Surface Sample Problem ",
+    youtubeId: "JcvPxMKOR0c",
+    description: "Solves a static equilibrium problem for a uniform submerged swamp gate of given mass, width, and water depth to determine the equilibrium inclination angle theta. Demonstrates expressing hydrostatic force, moment arm, and gate weight moment in terms of theta and verifying root validity against gate geometry.",
+    formulas: [
+      {
+        name: "Hydrostatic Force on Submerged Inclined Gate",
+        equation: "$F = \\gamma \\bar{h} A$",
+        note: "$F$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, $\\bar{h}$ in $\\text{m}$, and wetted area $A$ in $\\text{m}^2$."
+      },
+      {
+        name: "Gate Weight Force",
+        equation: "$W = m g$",
+        note: "$W$ in $\\text{N}$ or $\\text{kN}$ ($1\\text{ kN} = 1,000\\text{ N}$), mass $m$ in $\\text{kg}$ or $\\text{Mg}$ ($1\\text{ Mg} = 1,000\\text{ kg}$), and $g = 9.81\\text{ m}/\\text{s}^2$."
+      },
+      {
+        name: "Moment Equilibrium About Hinge",
+        equation: "$\\sum M_{\\text{hinge}} = 0$",
+        note: "Balance hydrostatic moment and weight moment in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$ in terms of $\\theta$, checking that resulting wetted lengths do not exceed total gate length."
+      }
+    ]
+  },
+  {
+    id: "hyd-12",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Hydrostatic Force on Curve Surfaces Problem 1",
+    youtubeId: "sSqnBTKjkNs",
+    description: "Solves curved-surface hydrostatic force problems per unit length for a submerged cylinder and a radial tainter gate. Covers canceling equal-and-opposite horizontal projections, partitioning combined fluid-above and fluid-below volumes into elementary shapes, and computing resultant force magnitude.",
+    formulas: [
+      {
+        name: "Horizontal Force on Projected Area",
+        equation: "$F_H = \\gamma \\bar{h}_p (b_p h_p)$",
+        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, $\\bar{h}_p$ in $\\text{m}$, projected width $b_p$ in $\\text{m}$ (often $1\\text{ m}$ per unit length), and vertical projected height $h_p$ in $\\text{m}$."
+      },
+      {
+        name: "Vertical Force from Enclosed Liquid Volume",
+        equation: "$F_V = \\gamma A_{\\text{eff}} L$",
+        note: "$F_V$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, effective cross-sectional area $A_{\\text{eff}}$ in $\\text{m}^2$, and length $L$ in $\\text{m}$."
+      },
+      {
+        name: "Circular Sector Area",
+        equation: "$A_{\\text{sector}} = \\dfrac{\\alpha}{360^\\circ} \\pi R^2$",
+        note: "$A_{\\text{sector}}$ in $\\text{m}^2$, included central angle $\\alpha$ in degrees, and radius $R$ in $\\text{m}$."
+      },
+      {
+        name: "Resultant Force Magnitude",
+        equation: "$F_R = \\sqrt{F_H^2 + F_V^2}$",
+        note: "$F_R$, $F_H$, and $F_V$ in $\\text{kN}$ or $\\text{N}$."
+      }
+    ]
+  },
+  {
+    id: "hyd-13",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Hydrostatic Force on Curve Surfaces Problem 2",
+    youtubeId: "YhNMKbruraY",
+    description: "Solves for the horizontal and vertical hydrostatic force components per meter of length on a submerged cylinder exposed to water above and below. Demonstrates horizontal projection cancellation on symmetric opposing faces, combining case-2 and case-3 fluid areas, and summing elementary areas to find vertical force.",
+    formulas: [
+      {
+        name: "Horizontal Force Component",
+        equation: "$F_H = \\gamma \\bar{h}_p A_p$",
+        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, $\\bar{h}_p$ in $\\text{m}$, and projected area $A_p$ in $\\text{m}^2$."
+      },
+      {
+        name: "Vertical Force Component",
+        equation: "$F_V = \\gamma V$",
+        note: "$F_V$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, and enclosed/projected fluid volume $V = A_{\\text{total}} L$ in $\\text{m}^3$ with $L$ in $\\text{m}$."
+      },
+      {
+        name: "Composite Area Summation",
+        equation: "$A_{\\text{total}} = \\sum A_i$",
+        note: "$A_{\\text{total}}$ and component areas $A_i$ (semicircle, triangle, rectangle) in $\\text{m}^2$."
+      }
+    ]
+  },
+  {
+    id: "hyd-14",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Hydrostatic Force on Curve Surfaces Problem 3",
+    youtubeId: "7jmHO9EYvDs",
+    description: "Solves a curved-surface gate problem involving a submerged semicircular plate with water above and below to find resultant hydrostatic force, hinge reaction, and smooth-support reaction. Covers net vertical force from overlapping fluid volumes, horizontal projection force, centroidal moment arms, and planar equilibrium.",
+    formulas: [
+      {
+        name: "Horizontal Force on Curved Gate",
+        equation: "$F_H = \\gamma \\bar{h}_p A_p$",
+        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$ (or $\\text{lb}$ / $\\text{kip}$ in US customary problem units), $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, $\\bar{h}_p$ in $\\text{m}$, and $A_p$ in $\\text{m}^2$."
+      },
+      {
+        name: "Vertical Force from Enclosed Fluid Volume",
+        equation: "$F_V = \\gamma V$",
+        note: "$F_V$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, and net volume $V$ in $\\text{m}^3$."
+      },
+      {
+        name: "Semicircle Centroidal Offset",
+        equation: "$\\bar{x} = \\dfrac{4 R}{3 \\pi}$",
+        note: "$\\bar{x}$ in $\\text{m}$ measured from the diametral base of a semicircle of radius $R$ in $\\text{m}$."
+      },
+      {
+        name: "Static Equilibrium Equations",
+        equation: "$\\sum F_x = 0, \\qquad \\sum F_y = 0, \\qquad \\sum M = 0$",
+        note: "Forces in $\\text{kN}$ or $\\text{N}$ and moments in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$ applied to the free-body diagram of the gate."
+      }
+    ]
+  },
+  {
+    id: "hyd-15",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Hydrostatic Force on Curve Surfaces Problem 4",
+    youtubeId: "htJ8OVWWCZM",
+    description: "Analyzes a submerged quarter-circular gate pinned at one end and resting on a smooth support to determine resultant hydrostatic force and pin support reaction. Covers horizontal projection area, spandrel volume via square minus quarter-circle area, composite centroid from Varignon's theorem, and equilibrium equations.",
+    formulas: [
+      {
+        name: "Horizontal Hydrostatic Force",
+        equation: "$F_H = \\gamma \\bar{h}_p A_p$",
+        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, $\\bar{h}_p$ in $\\text{m}$, and projected area $A_p$ in $\\text{m}^2$."
+      },
+      {
+        name: "Vertical Hydrostatic Force",
+        equation: "$F_V = \\gamma V$",
+        note: "$F_V$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, and fluid volume $V = A_{\\text{spandrel}} L$ in $\\text{m}^3$ with length $L$ in $\\text{m}$."
+      },
+      {
+        name: "Composite Centroid (Difference of Areas)",
+        equation: "$A_{\\text{net}} \\bar{x} = A_1 x_1 - A_2 x_2$",
+        note: "$A_{\\text{net}}, A_1, A_2$ in $\\text{m}^2$, and centroidal distances $\\bar{x}, x_1, x_2$ in $\\text{m}$ measured from a common reference line."
+      },
+      {
+        name: "Resultant Pin Reaction Magnitude",
+        equation: "$R_A = \\sqrt{A_x^2 + A_y^2}$",
+        note: "$R_A$, horizontal component $A_x$, and vertical component $A_y$ in $\\text{kN}$ or $\\text{N}$."
+      }
+    ]
   }
 ];
