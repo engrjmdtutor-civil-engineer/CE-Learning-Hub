@@ -1409,7 +1409,7 @@ const MODULES_DATA = [
     id: "hyd-06",
     course: "hydraulics",
     moduleNumber: "Chapter 2",
-    title: "Static Pressure Variations Part 4 — Manometers",
+    title: "Static Pressure Variations Part 4",
     youtubeId: "xiVP8rEj6hE",
     description:
       "Presents additional worked sample problems on manometers, applying the manometer equation to multi-fluid systems, differential manometers, and inclined manometer configurations. Covers step-by-step pressure tracing through connected tubes, identification of manometric versus flowing fluid densities, and verification of computed pressure differences between points in a fluid system.",
