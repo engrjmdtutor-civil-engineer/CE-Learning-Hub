@@ -10,7 +10,7 @@ const MODULES_DATA = [
   {
     id: "som-01",
     course: "strength",
-    moduleNumber: "Module 01",
+    moduleNumber: "Chapter 1",
     title: "Bending Stress, Moment of Inertia & Transfer Formula",
     youtubeId: "vuDJr9ZRRTM",
     description:
@@ -45,7 +45,7 @@ const MODULES_DATA = [
   {
     id: "stl-01",
     course: "steel",
-    moduleNumber: "Module 01",
+    moduleNumber: "Chapter 1",
     title: "Steel Design Lecture",
     youtubeId: "ZlFOQvpyIDw",
     description:
@@ -60,6 +60,40 @@ const MODULES_DATA = [
         name: "Net Section Rupture Strength (LRFD)",
         equation: "$\\phi P_n = \\phi_t F_u A_e$",
         note: "$\\phi P_n$ in $\\text{N}$ or $\\text{kN}$, $F_u$ in $\\text{MPa}$, effective net area $A_e$ in $\\text{mm}^2$, and $\\phi_t = 0.75$ per NSCP/AISC."
+      }
+    ]
+  }  ,{
+    id: "stl-02",
+    course: "steel",
+    moduleNumber: "Chapter 1",
+    title: "Staggered Fasteners — Critical Net Area",
+    youtubeId: "UKvchkGGBks",
+    description: "This lecture covers staggered bolt connections in steel tension members, focusing on the critical net area along the weakest fracture path. It demonstrates the application of the pitch-gage adjustment term $s^2/4g$ to account for diagonal failure lines, evaluates competing paths to identify the governing net section, and verifies connection safety against tensile rupture in accordance with NSCP/AISC provisions.",
+    formulas: [
+      {
+        name: "Net Width — Staggered Fasteners",
+        equation: "$w_n = w_g - \\sum d + \\sum \\frac{s^2}{4g}$",
+        note: "$w_n$ = net width (mm); $w_g$ = gross width (mm); $d$ = bolt hole diameter (mm); $s$ = longitudinal pitch between consecutive holes (mm); $g$ = transverse gage between fastener lines (mm)."
+      },
+      {
+        name: "Critical Net Area",
+        equation: "$A_n = w_n \\cdot t$",
+        note: "$A_n$ = net cross-sectional area (mm²); $t$ = plate thickness (mm). Evaluate every plausible failure path and use the smallest $A_n$."
+      },
+      {
+        name: "Pitch-Gage Adjustment Term (s²/4g)",
+        equation: "$\\Delta = \\frac{s^2}{4g}$",
+        note: "Added to the net width for each diagonal segment in a staggered path; reflects the additional shear resistance along the inclined failure plane."
+      },
+      {
+        name: "Nominal Tensile Rupture Strength",
+        equation: "$P_n = F_u A_e$",
+        note: "$P_n$ = nominal rupture strength (N); $F_u$ = specified minimum tensile strength (MPa); $A_e$ = effective net area (mm²). In NSCP/AISC, $A_e = U A_n$, where $U$ is the shear lag factor."
+      },
+      {
+        name: "Design Tensile Strength (LRFD)",
+        equation: "$\\phi_t P_n = \\phi_t F_u A_e$",
+        note: "$\\phi_t = 0.75$ for tensile rupture; use $\\phi_t = 0.90$ for tensile yielding in the gross section. Compare all limit states and adopt the smallest design strength."
       }
     ]
   }
