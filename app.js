@@ -1,20 +1,16 @@
 document.addEventListener("DOMContentLoaded", () => {
   let selectedCourse = "all";
   let searchQuery = "";
-  let activeModuleId =
-    Array.isArray(MODULES_DATA) && MODULES_DATA.length > 0
-      ? MODULES_DATA[0].id
-      : null;
 
   // Safe references
   const courseLabels =
     typeof COURSES === "object" && COURSES !== null ? COURSES : {};
   const modules = Array.isArray(MODULES_DATA) ? MODULES_DATA : [];
+  let activeModuleId = modules.length > 0 ? modules[0].id : null;
 
   // DOM Elements
   const navButtons = document.querySelectorAll(".nav-btn");
   const viewSections = document.querySelectorAll(".view-section");
-  const courseTabs = document.querySelectorAll(".course-tab");
   const searchInput = document.getElementById("searchInput");
 
   const moduleListEl = document.getElementById("moduleList");
@@ -60,14 +56,18 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // 2. Course Filter Tabs
-  courseTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      courseTabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-      selectedCourse = tab.dataset.course;
-      renderAll();
+  function bindCourseTabs() {
+    const courseTabs = document.querySelectorAll(".course-tab");
+    courseTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        courseTabs.forEach((t) =>
+          t.classList.toggle("active", t === tab)
+        );
+        selectedCourse = tab.dataset.course;
+        renderAll();
+      });
     });
-  });
+  }
 
   // 3. Keyword Search
   if (searchInput) {
@@ -159,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Ensure active module is valid within filtered view
+    // Ensure active module is valid within filtered view BEFORE rendering active class
     if (!filtered.some((m) => m.id === activeModuleId)) {
       loadLesson(filtered[0]);
     }
@@ -316,6 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Initial Load
+  bindCourseTabs();
   if (modules.length > 0) {
     loadLesson(modules[0]);
   }
