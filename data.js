@@ -45,7 +45,7 @@ const MODULES_DATA = [
   {
     id: "stl-01",
     course: "steel",
-    moduleNumber: "Analysis of Tension Members",
+    moduleNumber: "Tension Members",
     title: "Tension Members — Yielding and Rupture",
     youtubeId: "ZlFOQvpyIDw",
     description:
@@ -66,7 +66,7 @@ const MODULES_DATA = [
   {
     id: "stl-02",
     course: "steel",
-    moduleNumber: "Analysis of Tension Members",
+    moduleNumber: "Tension Members",
     title: "Staggered Fasteners — Critical Net Area",
     youtubeId: "UKvchkGGBks",
     description:
@@ -102,7 +102,7 @@ const MODULES_DATA = [
   {
     id: "stl-03",
     course: "steel",
-    moduleNumber: "Analysis of Tension Members",
+    moduleNumber: "Tension Members",
     title: "Block Shear",
     youtubeId: "Z3-rhHSQ4Tg",
     description:
@@ -137,7 +137,7 @@ const MODULES_DATA = [
   }    ,{
     id: "stl-04",
     course: "steel",
-    moduleNumber: "Analysis of Compression Members",
+    moduleNumber: "Compression Members",
     title: "Compression Members — Sample Problems (Part 1)",
     youtubeId: "2UJnkCCrcf4",
     description:
@@ -187,7 +187,7 @@ const MODULES_DATA = [
   }  ,{
     id: "stl-05",
     course: "steel",
-    moduleNumber: "Analysis of Compression Members",
+    moduleNumber: "Compression Members",
     title: "Compression Members — Flexural Buckling",
     youtubeId: "OgN6BOiSgzY",
     description:
@@ -232,7 +232,7 @@ const MODULES_DATA = [
   }  ,{
     id: "stl-06",
     course: "steel",
-    moduleNumber: "Analysis of Compression Members",
+    moduleNumber: "Compression Members",
     title: "Compression Members — Sample Problems (Part 2)",
     youtubeId: "UOE27UTY-FE",
     description:
@@ -282,6 +282,37 @@ const MODULES_DATA = [
         name: "Effective Net Area for Slender Compression Elements",
         equation: "$A_e = A_g - \\sum (b - b_e)\\,t$",
         note: "$A_e$ = effective area in mm²; $A_g$ = gross area in mm²; $b$ and $b_e$ in mm; $t$ in mm. Replace $A_g$ with $A_e$ in the design strength equation when local buckling governs."
+      }
+    ]
+  },
+  {
+    id: "stl-06",
+    course: "steel",
+    moduleNumber: "Compression Members",
+    title: "Design of Compression Members",
+    youtubeId: "Cxd6B3i4g_0",
+    description:
+      "Explains structural steel compression member design using AISC column load tables and manual trial-and-error procedures under LRFD. Covers determining factored axial load, assuming an initial critical buckling stress to estimate required gross area, checking slenderness and local width-to-thickness stability limits, and verifying elastic or inelastic flexural buckling design strength against required strength per AISC/NSCP conventions.",
+    formulas: [
+      {
+        name: "Initial Required Gross Area (Trial Design)",
+        equation: "$A_{g,\\text{req}} = \\dfrac{P_u}{\\phi_c F_{cr,\\text{assumed}}}$",
+        note: "$A_{g,\\text{req}}$ in $\\text{mm}^2$, factored compressive load $P_u$ in $\\text{N}$ or $\\text{kN}$ ($1\\text{ kN} = 1,000\\text{ N}$), assumed buckling stress $F_{cr,\\text{assumed}}$ in $\\text{MPa}$ (typically $50\\%\\text{--}70\\%$ of $F_y$), and $\\phi_c = 0.90$ per AISC/NSCP LRFD."
+      },
+      {
+        name: "Slenderness Ratio Limit",
+        equation: "$\\dfrac{K L}{r} \\leq 200$",
+        note: "$K$ = effective length factor, $L$ = unbraced length in $\\text{mm}$, and $r$ = governing radius of gyration in $\\text{mm}$."
+      },
+      {
+        name: "Elastic Buckling Stress (Euler)",
+        equation: "$F_e = \\dfrac{\\pi^2 E}{(KL/r)^2}$",
+        note: "$F_e$ in $\\text{MPa}$, modulus of elasticity $E$ in $\\text{MPa}$ ($E = 200,000\\text{ MPa}$ for structural steel), and $KL/r$ dimensionless."
+      },
+      {
+        name: "LRFD Compressive Design Strength",
+        equation: "$\\phi_c P_n = \\phi_c F_{cr} A_g$",
+        note: "$\\phi_c P_n$ in $\\text{N}$ or $\\text{kN}$, $\\phi_c = 0.90$, $F_{cr}$ in $\\text{MPa}$, and $A_g$ in $\\text{mm}^2$; verify $\\phi_c P_n \\geq P_u$."
       }
     ]
   }
