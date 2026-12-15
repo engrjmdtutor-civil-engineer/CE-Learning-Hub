@@ -2642,5 +2642,135 @@ const MODULES_DATA = [
         note: "Flow rates $Q_{\\text{new}}, Q_a$, and net loop correction $\\Delta Q_{\\text{net}}$ in $\\text{m}^3/\\text{s}$ (add correction for clockwise flow, subtract for counter-clockwise flow, and combine corrections for pipes shared by adjacent loops)."
       }
     ]
+  },
+  {
+    id: "hyd-48",
+    course: "hydraulics",
+    moduleNumber: "Chapter 8",
+    title: "Open Channel and Most Efficient Section Part 1",
+    youtubeId: "tpokTATbU3A",
+    description: "Introduces open channel flow concepts for free-surface, gravity-driven conduits such as canals, ditches, and drainage channels. Covers uniform versus non-uniform flow, specific energy, energy grade line and bed slope relationships, head loss via Darcy-Weisbach, Chezy, and Manning equations, hydraulic radius and wetted perimeter, average boundary shear stress, and calculus derivation of the most efficient rectangular cross section.",
+    formulas: [
+      {
+        name: "Continuity Equation (Discharge)",
+        equation: "$Q = A V$",
+        note: "Discharge $Q$ in $\\text{m}^3/\\text{s}$, cross-sectional flow area $A$ in $\\text{m}^2$, and mean flow velocity $V$ in $\\text{m}/\\text{s}$."
+      },
+      {
+        name: "Specific Energy",
+        equation: "$E_s = d + \\dfrac{V^2}{2g}$",
+        note: "Specific energy $E_s$ and flow depth $d$ in $\\text{m}$, mean velocity $V$ in $\\text{m}/\\text{s}$, and gravitational acceleration $g = 9.81\\text{ m}/\\text{s}^2$."
+      },
+      {
+        name: "Hydraulic Radius",
+        equation: "$R = \\dfrac{A}{P}$",
+        note: "Hydraulic radius $R$ in $\\text{m}$, flow area $A$ in $\\text{m}^2$, and wetted perimeter $P$ in $\\text{m}$ excluding the free water surface."
+      },
+      {
+        name: "Manning Equation (Uniform Flow)",
+        equation: "$V = \\dfrac{1}{n} R^{2/3} S^{1/2}$",
+        note: "Velocity $V$ in $\\text{m}/\\text{s}$, Manning roughness coefficient $n$ (dimensionless), hydraulic radius $R$ in $\\text{m}$, and energy slope $S$ (equal to bed slope $S_0$ in uniform flow)."
+      },
+      {
+        name: "Chezy Formula",
+        equation: "$V = C \\sqrt{R S}$",
+        note: "Velocity $V$ in $\\text{m}/\\text{s}$, Chezy coefficient $C$ in $\\text{m}^{1/2}/\\text{s}$, hydraulic radius $R$ in $\\text{m}$, and slope $S$."
+      },
+      {
+        name: "Average Boundary Shear Stress",
+        equation: "$\\tau_0 = \\gamma R S_0$",
+        note: "Boundary shear stress $\\tau_0$ in $\\text{Pa}$ ($\\text{N}/\\text{m}^2$), unit weight $\\gamma$ in $\\text{N}/\\text{m}^3$ ($9,810\\text{ N}/\\text{m}^3$ for water), hydraulic radius $R$ in $\\text{m}$, and bed slope $S_0$."
+      },
+      {
+        name: "Most Efficient Rectangular Cross Section",
+        equation: "$b = 2d$",
+        note: "Channel base width $b$ and flow depth $d$ in $\\text{m}$, minimizing wetted perimeter $P = b + 2d$ for a given flow area $A$."
+      }
+    ]
+  },
+  {
+    id: "hyd-49",
+    course: "hydraulics",
+    moduleNumber: "Chapter 8",
+    title: "Open Channel and Most Efficient Section Part 2",
+    youtubeId: "Kxl0BulpTQQ",
+    description: "Summarizes geometric efficiency criteria for trapezoidal, triangular, 90-degree V-notch, circular, and semicircular open channels—highlighting the semicircle as the most efficient section—and solves a step-by-step uniform flow sample problem for a rectangular concrete open channel to determine velocity, discharge, and boundary shear stress.",
+    formulas: [
+      {
+        name: "Manning Flow Velocity",
+        equation: "$V = \\dfrac{1}{n} R^{2/3} S^{1/2}$",
+        note: "Velocity $V$ in $\\text{m}/\\text{s}$, roughness $n$ (dimensionless), hydraulic radius $R = A/P$ in $\\text{m}$, and channel slope $S$."
+      },
+      {
+        name: "Discharge (Flow Rate)",
+        equation: "$Q = A V = \\dfrac{A}{n} R^{2/3} S^{1/2}$",
+        note: "Flow rate $Q$ in $\\text{m}^3/\\text{s}$, wetted cross-sectional area $A$ in $\\text{m}^2$, and velocity $V$ in $\\text{m}/\\text{s}$."
+      },
+      {
+        name: "Average Boundary Shear Stress",
+        equation: "$\\tau_0 = \\gamma R S$",
+        note: "Shear stress $\\tau_0$ in $\\text{Pa}$ ($\\text{N}/\\text{m}^2$), specific weight $\\gamma = 9.81\\text{ kN}/\\text{m}^3$ ($9,810\\text{ N}/\\text{m}^3$) for water, hydraulic radius $R$ in $\\text{m}$, and slope $S$."
+      },
+      {
+        name: "Maximum Discharge & Velocity Depth in Circular Conduits",
+        equation: "$d_{\\max Q} = 0.938 D, \\quad d_{\\max V} = 0.82 D$",
+        note: "Flow depths $d_{\\max Q}$ and $d_{\\max V}$ in $\\text{m}$ relative to conduit diameter $D$ in $\\text{m}$."
+      }
+    ]
+  },
+  {
+    id: "hyd-50",
+    course: "hydraulics",
+    moduleNumber: "Chapter 8",
+    title: "Open Channel and Most Efficient Section Part 3",
+    youtubeId: "CSZO6SB6vOQ",
+    description: "Solves two uniform open-channel flow problems involving trapezoidal concrete-lined canals using side-slope geometry, wetted area and wetted perimeter calculations, Manning's equation for discharge and channel slope, specific energy head, and average boundary shear stress.",
+    formulas: [
+      {
+        name: "Trapezoidal Flow Area",
+        equation: "$A = \\dfrac{b + T}{2} y = \\left(b + z y\\right) y$",
+        note: "Area $A$ in $\\text{m}^2$, bottom width $b$ in $\\text{m}$, top water width $T$ in $\\text{m}$, flow depth $y$ in $\\text{m}$, and horizontal-to-vertical side slope ratio $z$ ($H:1V$)."
+      },
+      {
+        name: "Trapezoidal Wetted Perimeter & Hydraulic Radius",
+        equation: "$P = b + 2 y \\sqrt{1 + z^2}, \\quad R = \\dfrac{A}{P}$",
+        note: "Wetted perimeter $P$ and hydraulic radius $R$ in $\\text{m}$, bottom width $b$ in $\\text{m}$, flow depth $y$ in $\\text{m}$, and side slope ratio $z$."
+      },
+      {
+        name: "Manning Discharge & Slope Formulations",
+        equation: "$Q = \\dfrac{A}{n} R^{2/3} S^{1/2}, \\quad S = \\left(\\dfrac{Q n}{A R^{2/3}}\\right)^2$",
+        note: "Discharge $Q$ in $\\text{m}^3/\\text{s}$, Manning roughness $n$ (dimensionless), area $A$ in $\\text{m}^2$, hydraulic radius $R$ in $\\text{m}$, and dimensionless slope $S$."
+      },
+      {
+        name: "Specific Energy & Boundary Shear Stress",
+        equation: "$E = y + \\dfrac{V^2}{2g}, \\quad \\tau_0 = \\gamma R S$",
+        note: "Specific energy $E$ in $\\text{m}$, velocity $V = Q/A$ in $\\text{m}/\\text{s}$, depth $y$ in $\\text{m}$, $g = 9.81\\text{ m}/\\text{s}^2$, $\\gamma = 9,810\\text{ N}/\\text{m}^3$ for water, and shear stress $\\tau_0$ in $\\text{Pa}$."
+      }
+    ]
+  },
+  {
+    id: "hyd-51",
+    course: "hydraulics",
+    moduleNumber: "Chapter 8",
+    title: "Open Channel and Most Efficient Section Part 4",
+    youtubeId: "1WHa8Fsv2qk",
+    description: "Solves a partially full circular sewer pipe uniform flow problem at three-fourths full area using circular sector and triangle geometry to find the central angle, wetted perimeter, hydraulic radius, flow velocity, and discharge via Manning's equation.",
+    formulas: [
+      {
+        name: "Circular Conduit Area & Partially Full Water Area",
+        equation: "$A_{\\text{full}} = \\pi r^2, \\quad A_w = \\dfrac{3}{4} A_{\\text{full}}$",
+        note: "Full area $A_{\\text{full}}$ and water area $A_w$ in $\\text{m}^2$, and pipe radius $r$ in $\\text{m}$."
+      },
+      {
+        name: "Circular Wetted Perimeter & Central Angle Relation",
+        equation: "$P_w = 2 \\pi r \\left(\\dfrac{360^\\circ - 2\\theta}{360^\\circ}\\right)$",
+        note: "Wetted perimeter $P_w$ in $\\text{m}$, radius $r$ in $\\text{m}$, and half-angle $\\theta$ in degrees ($^\\circ$) measured from the vertical centerline to the water surface edge."
+      },
+      {
+        name: "Manning Discharge in Partially Full Conduit",
+        equation: "$Q = \\dfrac{A_w}{n} R_h^{2/3} S^{1/2}, \\quad R_h = \\dfrac{A_w}{P_w}$",
+        note: "Discharge $Q$ in $\\text{m}^3/\\text{s}$, water area $A_w$ in $\\text{m}^2$, hydraulic radius $R_h$ in $\\text{m}$, Manning coefficient $n$, and slope $S$."
+      }
+    ]
   }
 ];
