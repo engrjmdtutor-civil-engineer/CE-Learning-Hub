@@ -148,7 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 5. Render Sequential Syllabus List
   function renderModuleList(filtered) {
     if (moduleCountEl) {
-      moduleCountEl.textContent = `${filtered.length} Module${filtered.length === 1 ? "" : "s"}`;
+      moduleCountEl.textContent = `${filtered.length} Video${filtered.length === 1 ? "" : "s"}`;
     }
 
     if (!moduleListEl) return;
