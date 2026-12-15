@@ -1,6 +1,6 @@
 const COURSES = {
   strength: "Strength of Materials",
-  steel: "Steel Design"
+  steel: "Steel Design",
   hydraulics: "Hydraulics"
 };
 
