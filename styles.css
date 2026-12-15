@@ -1,0 +1,490 @@
+:root {
+  --navy-dark: #0a192f;
+  --navy-mid: #112240;
+  --navy-light: #1d3557;
+  --yellow-accent: #facc15;
+  --yellow-hover: #eab308;
+  --white: #ffffff;
+  --bg-light: #f4f7fb;
+  --text-dark: #0f172a;
+  --text-muted: #475569;
+  --border-color: #cbd5e1;
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.site-header {
+  background-color: var(--navy-dark);
+  color: var(--white);
+  border-bottom: 4px solid var(--yellow-accent);
+  padding: 20px 0;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-badge {
+  background-color: var(--yellow-accent);
+  color: var(--navy-dark);
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.brand h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+/* Top Navigation */
+.main-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: var(--navy-mid);
+  color: var(--white);
+  border: 1px solid #334155;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  border-color: var(--yellow-accent);
+}
+
+.nav-btn.active {
+  background-color: var(--yellow-accent);
+  color: var(--navy-dark);
+  border-color: var(--yellow-accent);
+}
+
+/* Controls Bar */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0;
+  background: var(--white);
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+}
+
+.course-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.course-tab {
+  background: var(--bg-light);
+  color: var(--navy-dark);
+  border: 1px solid var(--border-color);
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.course-tab.active {
+  background-color: var(--navy-dark);
+  color: var(--white);
+  border-color: var(--navy-dark);
+}
+
+.search-box input {
+  width: 320px;
+  max-width: 100%;
+  padding: 9px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+
+/* View Sections */
+.view-section {
+  display: none;
+  margin-bottom: 40px;
+}
+
+.view-section.active {
+  display: block;
+}
+
+/* Lecture Layout */
+.lecture-layout {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.video-stage,
+.syllabus-sidebar {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+  height: 0;
+  background: #000;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-details {
+  padding: 20px;
+}
+
+.meta-tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.badge-blue {
+  background: var(--navy-dark);
+  color: var(--white);
+}
+
+.badge-yellow {
+  background: var(--yellow-accent);
+  color: var(--navy-dark);
+}
+
+.video-details h2 {
+  font-size: 1.3rem;
+  color: var(--navy-dark);
+  margin-bottom: 8px;
+}
+
+.video-details p {
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.lesson-formulas-box {
+  background: var(--bg-light);
+  border-left: 4px solid var(--navy-dark);
+  padding: 14px 16px;
+  border-radius: 4px;
+}
+
+.lesson-formulas-box h3 {
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  color: var(--navy-dark);
+}
+
+.lesson-formulas-box ul {
+  padding-left: 18px;
+}
+
+.lesson-formulas-box li {
+  margin-bottom: 6px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.92rem;
+}
+
+/* Syllabus Sidebar */
+.sidebar-header {
+  background: var(--navy-dark);
+  color: var(--white);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sidebar-header h2 {
+  font-size: 1.05rem;
+}
+
+.count-pill {
+  background: var(--yellow-accent);
+  color: var(--navy-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.module-list {
+  max-height: 620px;
+  overflow-y: auto;
+}
+
+.module-item {
+  width: 100%;
+  text-align: left;
+  background: var(--white);
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 18px;
+  cursor: pointer;
+  display: block;
+  transition: background 0.15s ease;
+}
+
+.module-item:hover {
+  background: #eff6ff;
+}
+
+.module-item.active {
+  background: #fef9c3;
+  border-left: 5px solid var(--navy-dark);
+}
+
+.module-item-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--navy-light);
+  margin-bottom: 4px;
+}
+
+.module-item-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text-dark);
+}
+
+/* Formula Sheets */
+.section-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.btn-primary {
+  background: var(--navy-dark);
+  color: var(--white);
+  border: 2px solid var(--navy-dark);
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--yellow-accent);
+  color: var(--navy-dark);
+}
+
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.formula-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--navy-dark);
+  border-radius: var(--radius);
+  padding: 18px;
+  break-inside: avoid;
+}
+
+.formula-card h3 {
+  color: var(--navy-dark);
+  margin: 8px 0 12px;
+  font-size: 1.1rem;
+}
+
+.equation-block {
+  background: var(--bg-light);
+  border: 1px solid var(--border-color);
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.equation-math {
+  font-family: "Consolas", "Courier New", monospace;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--navy-dark);
+}
+
+.equation-note {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Calculators */
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 24px;
+}
+
+.calc-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.calc-header h3 {
+  margin: 8px 0 4px;
+  color: var(--navy-dark);
+}
+
+.formula-ref {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.calc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calc-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.92rem;
+  font-weight: 600;
+  gap: 4px;
+}
+
+.calc-form input {
+  padding: 9px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.calc-result {
+  margin-top: 16px;
+  padding: 14px;
+  background: #fef9c3;
+  border-left: 4px solid var(--navy-dark);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  display: none;
+}
+
+.calc-result.visible {
+  display: block;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--navy-dark);
+  color: #cbd5e1;
+  text-align: center;
+  padding: 18px 0;
+  margin-top: 40px;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .lecture-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Print Styles for Clean PDF Formula Sheets */
+@media print {
+  body {
+    background: #ffffff;
+  }
+  .no-print,
+  .main-nav {
+    display: none !important;
+  }
+  .site-header {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-bottom: 2px solid #000000;
+    padding: 10px 0;
+  }
+  .brand-badge {
+    border: 1px solid #000000;
+  }
+  .view-section {
+    display: none !important;
+  }
+  #view-formulas {
+    display: block !important;
+  }
+  .formula-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

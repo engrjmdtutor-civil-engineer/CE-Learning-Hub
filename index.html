@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENGR. JMD — Civil Engineering Lecture & Formula Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header & Branding -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">ENGR. JMD</span>
+        <div>
+          <h1>Civil Engineering Lecture &amp; Formula Hub</h1>
+          <p class="subtitle">Structured Video Modules, Printable Formula Sheets &amp; Self-Check Calculators</p>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Primary Views">
+        <button class="nav-btn active" data-view="lectures">Lectures &amp; Modules</button>
+        <button class="nav-btn" data-view="formulas">Formula Sheets</button>
+        <button class="nav-btn" data-view="calculators">Self-Check Calculators</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Course Filter & Search Controls -->
+    <section class="controls-bar no-print">
+      <div class="course-tabs" role="tablist" aria-label="Course Filter">
+        <button class="course-tab active" data-course="all">All Courses</button>
+        <button class="course-tab" data-course="strength">Strength of Materials</button>
+        <button class="course-tab" data-course="steel">Steel Design</button>
+      </div>
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search modules, topics, or formulas (e.g., shear, bolt, bending)..."
+          aria-label="Search modules and formulas"
+        />
+      </div>
+    </section>
+
+    <!-- VIEW 1: LECTURES & SEQUENTIAL MODULES -->
+    <section id="view-lectures" class="view-section active">
+      <div class="lecture-layout">
+        <!-- Video Player Stage -->
+        <div class="video-stage">
+          <div class="video-wrapper">
+            <iframe
+              id="youtubePlayer"
+              src=""
+              title="ENGR. JMD Lecture Video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="video-details">
+            <div class="meta-tags">
+              <span id="activeCourseBadge" class="badge badge-blue">Course</span>
+              <span id="activeModuleNum" class="badge badge-yellow">Module 01</span>
+            </div>
+            <h2 id="activeLessonTitle">Select a Module</h2>
+            <p id="activeLessonDesc">Choose any module from the syllabus list to watch the lecture and review key equations.</p>
+            <div class="lesson-formulas-box">
+              <h3>Key Equations in This Module</h3>
+              <ul id="activeLessonFormulas"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sequential Syllabus List -->
+        <aside class="syllabus-sidebar">
+          <div class="sidebar-header">
+            <h2>Course Syllabus</h2>
+            <span id="moduleCount" class="count-pill">6 Modules</span>
+          </div>
+          <div id="moduleList" class="module-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PRINTABLE COMPANION FORMULA SHEETS -->
+    <section id="view-formulas" class="view-section">
+      <div class="section-toolbar no-print">
+        <div>
+          <h2>Companion Formula Sheets</h2>
+          <p>Filter by course above, then click Print / Save as PDF for clean study sheets.</p>
+        </div>
+        <button id="printFormulasBtn" class="btn-primary">Print / Save Formula Sheet (PDF)</button>
+      </div>
+      <div id="formulaSheetsContainer" class="formula-grid"></div>
+    </section>
+
+    <!-- VIEW 3: INTERACTIVE SELF-CHECK CALCULATORS -->
+    <section id="view-calculators" class="view-section">
+      <div class="section-toolbar">
+        <div>
+          <h2>Interactive Self-Check Calculators</h2>
+          <p>Verify manual homework calculations using standard SI metric units (N, mm, MPa).</p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <!-- Calculator 1: Strength of Materials -->
+        <article class="calc-card">
+          <div class="calc-header">
+            <span class="badge badge-blue">Strength of Materials</span>
+            <h3>Axial Normal Stress (&sigma;) &amp; Elongation (&delta;)</h3>
+            <p class="formula-ref">Equations: &sigma; = P / A &nbsp;|&nbsp; &delta; = (P &middot; L) / (A &middot; E)</p>
+          </div>
+          <form id="axialCalcForm" class="calc-form">
+            <label>
+              Axial Load, <strong>P</strong> (kN):
+              <input type="number" step="any" id="axialP" value="150" required />
+            </label>
+            <label>
+              Cross-Sectional Area, <strong>A</strong> (mm&sup2;):
+              <input type="number" step="any" id="axialA" value="2500" required />
+            </label>
+            <label>
+              Member Length, <strong>L</strong> (m):
+              <input type="number" step="any" id="axialL" value="3.0" required />
+            </label>
+            <label>
+              Modulus of Elasticity, <strong>E</strong> (GPa):
+              <input type="number" step="any" id="axialE" value="200" required />
+            </label>
+            <button type="submit" class="btn-primary">Calculate Stress &amp; Elongation</button>
+          </form>
+          <div id="axialResult" class="calc-result" aria-live="polite"></div>
+        </article>
+
+        <!-- Calculator 2: Steel Design -->
+        <article class="calc-card">
+          <div class="calc-header">
+            <span class="badge badge-yellow">Steel Design</span>
+            <h3>Tension Member Net Area (A<sub>n</sub>) &amp; Yielding Check</h3>
+            <p class="formula-ref">Equations: A<sub>n</sub> = A<sub>g</sub> &minus; n(d<sub>h</sub> &middot; t) &nbsp;|&nbsp; &phi;P<sub>n</sub> = 0.90 F<sub>y</sub> A<sub>g</sub></p>
+          </div>
+          <form id="steelCalcForm" class="calc-form">
+            <label>
+              Gross Area, <strong>A<sub>g</sub></strong> (mm&sup2;):
+              <input type="number" step="any" id="steelAg" value="3200" required />
+            </label>
+            <label>
+              Plate Thickness, <strong>t</strong> (mm):
+              <input type="number" step="any" id="steelT" value="12" required />
+            </label>
+            <label>
+              Bolt Diameter, <strong>d<sub>b</sub></strong> (mm) <em>(adds 2 mm standard clearance)</em>:
+              <input type="number" step="any" id="steelDb" value="20" required />
+            </label>
+            <label>
+              Number of Bolt Holes in Line, <strong>n</strong>:
+              <input type="number" step="1" min="0" id="steelN" value="2" required />
+            </label>
+            <label>
+              Steel Yield Strength, <strong>F<sub>y</sub></strong> (MPa):
+              <input type="number" step="any" id="steelFy" value="248" required />
+            </label>
+            <button type="submit" class="btn-primary">Check Net Area &amp; LRFD Yield Capacity</button>
+          </form>
+          <div id="steelResult" class="calc-result" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <p><strong>ENGR. JMD</strong> — Civil Engineering Lecture &amp; Formula Hub &bull; Built for Engineering Students</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
