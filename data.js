@@ -45,7 +45,7 @@ const MODULES_DATA = [
   {
     id: "stl-01",
     course: "steel",
-    moduleNumber: "Chapter 1",
+    moduleNumber: "Analysis of Tension Members",
     title: "Steel Design Lecture",
     youtubeId: "ZlFOQvpyIDw",
     description:
@@ -65,7 +65,7 @@ const MODULES_DATA = [
   }  ,{
     id: "stl-02",
     course: "steel",
-    moduleNumber: "Chapter 1",
+    moduleNumber: "Analysis of Tension Members",
     title: "Staggered Fasteners — Critical Net Area",
     youtubeId: "UKvchkGGBks",
     description: "This lecture covers staggered bolt connections in steel tension members, focusing on the critical net area along the weakest fracture path. It demonstrates the application of the pitch-gage adjustment term $s^2/4g$ to account for diagonal failure lines, evaluates competing paths to identify the governing net section, and verifies connection safety against tensile rupture in accordance with NSCP/AISC provisions.",
