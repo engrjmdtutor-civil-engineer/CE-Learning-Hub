@@ -37,12 +37,226 @@ const MODULES_DATA = [
         note: "$I_{gx}$ in mm⁴, $b$ in mm width parallel to bending axis $x$, and $h$ in mm depth perpendicular to bending axis $x$."
       }
     ]
-  },
+  }  ,{
+    id: "som-02",
+    course: "strength",
+    moduleNumber: "Module 02",
+    title: "Review of Force Mechanics — Part 1",
+    youtubeId: "_AGMTnr8BwI",
+    description:
+      "Reviews the fundamental principles of force mechanics required for strength of materials, including vector resolution, resultant of concurrent coplanar forces, moment of a force about a point, free-body diagrams, and the equations of static equilibrium for rigid bodies.",
+    formulas: [
+      {
+        name: "Resultant of Concurrent Coplanar Forces",
+        equation: "$R = \\sqrt{\\left(\\sum F_x\\right)^2 + \\left(\\sum F_y\\right)^2}$",
+        note: "$R$ in N; $\\sum F_x$ and $\\sum F_y$ are algebraic sums of force components in N."
+      },
+      {
+        name: "Direction of Resultant",
+        equation: "$\\theta = \\tan^{-1}\\left(\\dfrac{|\\sum F_y|}{|\\sum F_x|}\\right)$",
+        note: "$\\theta$ in degrees; quadrant is determined from the signs of $\\sum F_x$ and $\\sum F_y$."
+      },
+      {
+        name: "Force Components",
+        equation: "$F_x = F \\cos\\theta, \\qquad F_y = F \\sin\\theta$",
+        note: "$F$ in N; $\\theta$ = angle of force from the horizontal in degrees."
+      },
+      {
+        name: "Moment of a Force about a Point",
+        equation: "$M_O = F d$",
+        note: "$M_O$ in N·mm or N·m; $F$ in N; $d$ = perpendicular distance from point $O$ to the line of action in mm or m."
+      },
+      {
+        name: "Equations of Static Equilibrium",
+        equation: "$\\sum F_x = 0, \\qquad \\sum F_y = 0, \\qquad \\sum M = 0$",
+        note: "Applicable to a rigid body in static equilibrium under coplanar forces; moments may be summed about any convenient point."
+      },
+      {
+        name: "Resultant of Parallel Forces",
+        equation: "$R = \\sum F, \\qquad x_R = \\dfrac{\\sum M_O}{R}$",
+        note: "$R$ in N; $x_R$ = location of resultant from reference point $O$ in mm or m; $\\sum M_O$ in N·mm or N·m."
+      }
+    ]
+  }
+  ,{
+    id: "som-03",
+    course: "strength",
+    moduleNumber: "Module 03",
+    title: "Review of Force Mechanics — Part 2: Sample Problems",
+    youtubeId: "VE-997ycH04",
+    description:
+      "Continues the review of force mechanics with worked sample problems on the resultant and direction of concurrent force systems, moments about a point, support reactions, and the application of equilibrium equations to determine unknown forces in statically determinate systems.",
+    formulas: [
+      {
+        name: "Resultant of Concurrent Coplanar Forces",
+        equation: "$R = \\sqrt{\\left(\\sum F_x\\right)^2 + \\left(\\sum F_y\\right)^2}$",
+        note: "$R$ in N; $\\sum F_x$ and $\\sum F_y$ in N."
+      },
+      {
+        name: "Equilibrium Equations",
+        equation: "$\\sum F_x = 0, \\qquad \\sum F_y = 0, \\qquad \\sum M = 0$",
+        note: "Use with a complete free-body diagram; moments in N·mm or N·m."
+      },
+      {
+        name: "Moment Equilibrium about a Point",
+        equation: "$\\sum M_A = 0$",
+        note: "$M_A$ in N·mm or N·m; choose point $A$ to eliminate one unknown reaction."
+      },
+      {
+        name: "Simply Supported Beam Reactions — Point Load",
+        equation: "$R_A = \\dfrac{P b}{L}, \\qquad R_B = \\dfrac{P a}{L}$",
+        note: "$R_A$ and $R_B$ in N; $P$ in N; $a$ and $b$ = distances from supports to the load in mm or m; $L = a + b$ in mm or m."
+      },
+      {
+        name: "Force Components",
+        equation: "$F_x = F \\cos\\theta, \\qquad F_y = F \\sin\\theta$",
+        note: "$F$ in N; $\\theta$ in degrees from the horizontal."
+      },
+      {
+        name: "Resultant of Parallel Forces",
+        equation: "$R = \\sum F, \\qquad x_R = \\dfrac{\\sum M_O}{R}$",
+        note: "$R$ in N; $x_R$ in mm or m; $\\sum M_O$ in N·mm or N·m."
+      }
+    ]
+  }
+  ,{
+    id: "som-04",
+    course: "strength",
+    moduleNumber: "Module 04",
+    title: "Review of Force Mechanics — Sample Problem 3",
+    youtubeId: "Blb5ZMMkCi4",
+    description:
+      "Presents an additional worked sample problem on force mechanics, applying equilibrium equations, moment summation, and force resolution to solve for unknown reactions and internal forces in a statically determinate structure.",
+    formulas: [
+      {
+        name: "Equilibrium Equations",
+        equation: "$\\sum F_x = 0, \\qquad \\sum F_y = 0, \\qquad \\sum M = 0$",
+        note: "Apply to the free-body diagram of the entire structure or a selected part."
+      },
+      {
+        name: "Moment of a Force about a Point",
+        equation: "$M_O = F d$",
+        note: "$M_O$ in N·mm or N·m; $F$ in N; $d$ in mm or m."
+      },
+      {
+        name: "Resultant of Concurrent Forces",
+        equation: "$R = \\sqrt{\\left(\\sum F_x\\right)^2 + \\left(\\sum F_y\\right)^2}$",
+        note: "$R$ in N; $\\sum F_x$ and $\\sum F_y$ in N."
+      },
+      {
+        name: "Moment Equilibrium about a Joint",
+        equation: "$\\sum M_A = 0$",
+        note: "$M_A$ in N·mm or N·m; select $A$ to eliminate an unknown force that passes through $A$."
+      },
+      {
+        name: "Force Resolution",
+        equation: "$F_x = F \\cos\\theta, \\qquad F_y = F \\sin\\theta$",
+        note: "$F$ in N; $\\theta$ in degrees."
+      }
+    ]
+  }
+  ,{
+    id: "som-05",
+    course: "strength",
+    moduleNumber: "Module 05",
+    title: "Normal Stress — Sample Problems",
+    youtubeId: "2349IyLFgHc",
+    description:
+      "Covers worked sample problems on normal stress, applying the average normal stress formula to axially loaded members, evaluating stress on inclined planes, and verifying allowable stress and factor of safety.",
+    formulas: [
+      {
+        name: "Average Normal Stress",
+        equation: "$\\sigma = \\dfrac{P}{A}$",
+        note: "$\\sigma$ in MPa; $P$ = axial force in N; $A$ = cross-sectional area in mm². Tension is positive, compression is negative."
+      },
+      {
+        name: "Normal Stress on an Inclined Plane",
+        equation: "$\\sigma_\\theta = \\sigma \\cos^2\\theta$",
+        note: "$\\sigma_\\theta$ and $\\sigma$ in MPa; $\\theta$ in degrees measured from the plane normal to the cross section."
+      },
+      {
+        name: "Shear Stress on an Inclined Plane",
+        equation: "$\\tau_\\theta = \\sigma \\sin\\theta \\cos\\theta$",
+        note: "$\\tau_\\theta$ and $\\sigma$ in MPa; $\\theta$ in degrees."
+      },
+      {
+        name: "Maximum In-Plane Shear Stress",
+        equation: "$\\tau_{max} = \\dfrac{\\sigma}{2}$",
+        note: "Occurs at $\\theta = 45^\\circ$; $\\tau_{max}$ and $\\sigma$ in MPa."
+      },
+      {
+        name: "Factor of Safety",
+        equation: "$FS = \\dfrac{\\sigma_{fail}}{\\sigma_{allow}}$",
+        note: "Dimensionless; $\\sigma_{fail}$ and $\\sigma_{allow}$ in MPa. Use yield or ultimate stress as appropriate."
+      },
+      {
+        name: "Axial Deformation",
+        equation: "$\\delta = \\dfrac{P L}{A E}$",
+        note: "$\\delta$ in mm; $P$ in N; $L$ in mm; $A$ in mm²; $E$ in MPa."
+      },
+      {
+        name: "Normal Strain",
+        equation: "$\\epsilon = \\dfrac{\\delta}{L}$",
+        note: "Dimensionless; $\\delta$ and $L$ in mm."
+      },
+      {
+        name: "Hooke's Law — Uniaxial",
+        equation: "$\\sigma = E \\epsilon$",
+        note: "$\\sigma$ and $E$ in MPa; $\\epsilon$ dimensionless."
+      }
+    ]
+  }
+  ,{
+    id: "som-06",
+    course: "strength",
+    moduleNumber: "Module 06",
+    title: "Shear Stress",
+    youtubeId: "DR7qytTKk08",
+    description:
+      "Introduces shear stress in materials and connections, covering average shear stress, single and double shear in bolted or pinned connections, punching shear, and the state of shear stress on inclined planes.",
+    formulas: [
+      {
+        name: "Average Shear Stress",
+        equation: "$\\tau = \\dfrac{V}{A}$",
+        note: "$\\tau$ in MPa; $V$ = internal shear force in N; $A$ = shear area in mm²."
+      },
+      {
+        name: "Shear Stress in a Single-Shear Bolt",
+        equation: "$\\tau = \\dfrac{P}{A_b}, \\qquad A_b = \\dfrac{\\pi d^2}{4}$",
+        note: "$\\tau$ in MPa; $P$ in N; $d$ = bolt diameter in mm; $A_b$ in mm²."
+      },
+      {
+        name: "Shear Stress in a Double-Shear Bolt",
+        equation: "$\\tau = \\dfrac{P}{2 A_b}$",
+        note: "$\\tau$ in MPa; $P$ in N; $A_b$ in mm². Two shear planes share the load."
+      },
+      {
+        name: "Punching Shear Stress",
+        equation: "$\\tau = \\dfrac{P}{\\pi d t}$",
+        note: "$\\tau$ in MPa; $P$ in N; $d$ = punch diameter in mm; $t$ = plate thickness in mm."
+      },
+      {
+        name: "Shear Stress on an Inclined Plane under Axial Load",
+        equation: "$\\tau_\\theta = \\dfrac{\\sigma}{2}\\sin 2\\theta$",
+        note: "$\\tau_\\theta$ and $\\sigma = P/A$ in MPa; $\\theta$ in degrees; maximum at $\\theta = 45^\\circ$."
+      },
+      {
+        name: "Shear Strain",
+        equation: "$\\gamma = \\dfrac{\\delta_s}{L}$",
+        note: "Dimensionless; $\\delta_s$ = shear displacement in mm; $L$ in mm."
+      },
+      {
+        name: "Shear Modulus",
+        equation: "$\\tau = G \\gamma$",
+        note: "$\\tau$ and $G$ in MPa; $\\gamma$ dimensionless."
+      }
+    ]
+  }
 
   // ==========================================
   // COURSE 2: STEEL DESIGN (NSCP / AISC)
   // ==========================================
-  {
+  ,{
     id: "stl-01",
     course: "steel",
     moduleNumber: "Tension Members",
