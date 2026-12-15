@@ -2409,5 +2409,98 @@ const MODULES_DATA = [
       note: "Turbine output power $P_{\\text{out}}$ is in $\\text{W}$ (or $\\text{kW}$), efficiency $\\eta$ is expressed as a decimal, $\\gamma$ is in $\\text{N/m}^3$, $Q$ is in $\\text{m}^3/\\text{s}$, and head extracted $h_e$ is in $\\text{m}$."
     }
   ]
-}
+},
+  {
+    id: "hyd-40",
+    course: "hydraulics",
+    moduleNumber: "Chapter 6",
+    title: "Device Coefficients and Orifice Part 1",
+    youtubeId: "bwcpVMRkiJo",
+    description:
+      "Introduces fluid flow measurement concepts for orifices and small openings, covering theoretical versus actual velocity, area, and discharge, vena contracta contraction, device coefficients, Torricelli's theorem derived from Bernoulli's energy equation, and equivalent head differences across various tank and pressure conditions.",
+    formulas: [
+      {
+        name: "Theoretical Velocity (Torricelli's Theorem)",
+        equation: "$V_t = \\sqrt{2 g H}$",
+        note: "$V_t$ in $\\text{m/s}$, acceleration due to gravity $g = 9.81\\text{ m/s}^2$, and equivalent head difference $H$ in $\\text{m}$."
+      },
+      {
+        name: "Actual Velocity & Coefficient of Velocity",
+        equation: "$V_a = C_v V_t$",
+        note: "$V_a$ and $V_t$ in $\\text{m/s}$, and $C_v$ is the dimensionless coefficient of velocity."
+      },
+      {
+        name: "Actual Area & Coefficient of Contraction",
+        equation: "$A_c = C_c A_t$",
+        note: "$A_c$ (area at vena contracta) and theoretical orifice area $A_t$ in $\\text{m}^2$, with dimensionless coefficient of contraction $C_c$."
+      },
+      {
+        name: "Actual Discharge & Coefficient of Discharge",
+        equation: "$Q_a = C_d A_t V_t = C_c C_v A_t \\sqrt{2 g H}$",
+        note: "$Q_a$ in $\\text{m}^3/\\text{s}$, $A_t$ in $\\text{m}^2$, $H$ in $\\text{m}$, and discharge coefficient $C_d = C_c C_v$."
+      },
+      {
+        name: "Equivalent Pressure Head",
+        equation: "$h_p = \\dfrac{p}{\\gamma}$",
+        note: "$h_p$ in $\\text{m}$, fluid pressure $p$ in $\\text{kPa}$ (convert using $1\\text{ kPa} = 1\\text{ kN/m}^2$), and specific weight $\\gamma$ in $\\text{kN/m}^3$."
+      }
+    ]
+  },
+  {
+    id: "hyd-41",
+    course: "hydraulics",
+    moduleNumber: "Chapter 6",
+    title: "Device Coefficients and Orifice Part 2",
+    youtubeId: "0pSdgvcw5LY",
+    description:
+      "Demonstrates step-by-step solutions for orifice discharge problems involving given device coefficients and pressurized tank boundaries. Covers computing orifice area and theoretical velocity, applying Bernoulli's energy equation with pressure heads in kPa and specific weight in kN/m³ or N/m³, and converting discharge between m³/s and L/s.",
+    formulas: [
+      {
+        name: "Actual Orifice Discharge",
+        equation: "$Q = C_d A_t \\sqrt{2 g H}$",
+        note: "$Q$ in $\\text{m}^3/\\text{s}$ (multiply by $1,000$ for $\\text{L/s}$), $C_d = C_c C_v$, orifice area $A_t = \\dfrac{\\pi}{4} d^2$ in $\\text{m}^2$, $g = 9.81\\text{ m/s}^2$, and head difference $H$ in $\\text{m}$."
+      },
+      {
+        name: "Bernoulli Energy Head Balance",
+        equation: "$\\dfrac{p_1}{\\gamma} + z_1 + \\dfrac{V_1^2}{2 g} = \\dfrac{p_2}{\\gamma} + z_2 + \\dfrac{V_2^2}{2 g}$",
+        note: "Pressure $p$ in $\\text{kPa}$ with $\\gamma$ in $\\text{kN/m}^3$ (or $p$ in $\\text{Pa}$ with $\\gamma$ in $\\text{N/m}^3$), elevation $z$ in $\\text{m}$, and velocity $V$ in $\\text{m/s}$."
+      },
+      {
+        name: "Discharge Unit Conversion (Cubic Meters per Second to Liters per Second)",
+        equation: "$Q_{\\text{L/s}} = 1000\\, Q_{\\text{m}^3/\\text{s}}$",
+        note: "$Q_{\\text{L/s}}$ in $\\text{L/s}$ and $Q_{\\text{m}^3/\\text{s}}$ in $\\text{m}^3/\\text{s}$."
+      }
+    ]
+  },
+  {
+    id: "hyd-42",
+    course: "hydraulics",
+    moduleNumber: "Chapter 6",
+    title: "Device Coefficients and Orifice Part 3",
+    youtubeId: "tPt5W2GwPWg",
+    description:
+      "Solves a horizontal orifice jet trajectory problem under a constant head to find the horizontal distance where the jet strikes the ground below the orifice. Compares kinematic vertical/horizontal motion equations with the projectile trajectory equation and explains velocity components, inclination angle, and coordinate origin selection.",
+    formulas: [
+      {
+        name: "Horizontal Orifice Jet Velocity",
+        equation: "$V_x = \\sqrt{2 g H}$",
+        note: "$V_x$ in $\\text{m/s}$, gravitational acceleration $g = 9.81\\text{ m/s}^2$, and constant head $H$ in $\\text{m}$."
+      },
+      {
+        name: "Vertical Fall Time from Rest",
+        equation: "$t = \\sqrt{\\dfrac{2 y}{g}}$",
+        note: "Time $t$ in $\\text{s}$, vertical drop $y$ in $\\text{m}$, and $g = 9.81\\text{ m/s}^2$ for zero initial vertical velocity."
+      },
+      {
+        name: "Horizontal Jet Range",
+        equation: "$x = V_x t$",
+        note: "$x$ in $\\text{m}$, horizontal velocity $V_x$ in $\\text{m/s}$, and flight time $t$ in $\\text{s}$."
+      },
+      {
+        name: "Projectile Trajectory Equation",
+        equation: "$y = x \\tan\\theta - \\dfrac{g x^2}{2 V_0^2 \\cos^2\\theta}$",
+        note: "Coordinates $x$ and $y$ in $\\text{m}$ relative to the launch origin, initial resultant speed $V_0$ in $\\text{m/s}$, launch angle $\\theta$ above horizontal, and $g = 9.81\\text{ m/s}^2$."
+      }
+    ]
+  }
 ];
