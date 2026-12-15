@@ -224,5 +224,60 @@ const MODULES_DATA = [
         note: "$\\phi_c P_n$ in N or kN (1 kN = 1,000 N); $\\phi_c = 0.90$ for compression members per NSCP/AISC; $F_{cr}$ in MPa; $A_g$ = gross area in mm²."
       }
     ]
+  }  ,{
+    id: "stl-06",
+    course: "steel",
+    moduleNumber: "Analysis of Compression Members",
+    title: "Compression Members — Sample Problems (Part 2)",
+    youtubeId: "UOE27UTY-FE",
+    description:
+      "Presents worked sample problems on the design of steel compression members using NSCP/AISC provisions. Applies the flexural buckling equations to determine the effective length, slenderness ratio, elastic and critical buckling stresses, and the LRFD design compressive strength for given column sections. Includes checks for local buckling of slender elements and selection of the governing limit state.",
+    formulas: [
+      {
+        name: "Euler Critical Buckling Load",
+        equation: "$P_{cr} = \\dfrac{\\pi^2 E I}{(K L)^2}$",
+        note: "$P_{cr}$ in N; $E$ = modulus of elasticity of steel, 200,000 MPa; $I$ = moment of inertia about the buckling axis in mm⁴; $K$ = effective length factor; $L$ = unbraced length in mm."
+      },
+      {
+        name: "Slenderness Ratio",
+        equation: "$\\lambda = \\dfrac{K L}{r}$",
+        note: "$\\lambda$ dimensionless; $K L$ = effective length in mm; $r$ = radius of gyration in mm. Use the larger of $KL_x/r_x$ and $KL_y/r_y$ to govern."
+      },
+      {
+        name: "Radius of Gyration",
+        equation: "$r = \\sqrt{\\dfrac{I}{A_g}}$",
+        note: "$r$ in mm; $I$ = moment of inertia about the axis considered in mm⁴; $A_g$ = gross cross-sectional area in mm²."
+      },
+      {
+        name: "Elastic Buckling Stress",
+        equation: "$F_e = \\dfrac{\\pi^2 E}{(K L / r)^2}$",
+        note: "$F_e$ in MPa; $E = 200{,}000$ MPa; $K L / r$ = slenderness ratio."
+      },
+      {
+        name: "Critical Flexural Buckling Stress — Inelastic Range",
+        equation: "$F_{cr} = \\left(0.658^{F_y / F_e}\\right) F_y \\quad \\text{for} \\quad \\dfrac{F_y}{F_e} \\leq 2.25$",
+        note: "$F_{cr}$ in MPa; $F_y$ = specified minimum yield stress in MPa; $F_e$ = elastic buckling stress in MPa."
+      },
+      {
+        name: "Critical Flexural Buckling Stress — Elastic Range",
+        equation: "$F_{cr} = 0.877 F_e \\quad \\text{for} \\quad \\dfrac{F_y}{F_e} > 2.25$",
+        note: "Applies when the column is slender and buckling occurs in the elastic range; $F_{cr}$ and $F_e$ in MPa."
+      },
+      {
+        name: "Design Compressive Strength (LRFD)",
+        equation: "$\\phi_c P_n = \\phi_c F_{cr} A_g$",
+        note: "$\\phi_c P_n$ in N or kN (1 kN = 1,000 N); $\\phi_c = 0.90$ for compression members per NSCP/AISC; $F_{cr}$ in MPa; $A_g$ = gross area in mm²."
+      },
+      {
+        name: "Effective Width of Slender Compression Elements",
+        equation: "$b_e = 1.92\\,t\\sqrt{\\dfrac{E}{f}}\\left[1 - \\dfrac{0.38}{b/t}\\sqrt{\\dfrac{E}{f}}\\right] \\leq b$",
+        note: "$b_e$ = effective width in mm; $b$ = flat width in mm; $t$ = element thickness in mm; $f$ = computed elastic compressive stress in MPa; $E = 200{,}000$ MPa. Use the reduced effective area $A_e$ when slender elements are present."
+      },
+      {
+        name: "Effective Net Area for Slender Compression Elements",
+        equation: "$A_e = A_g - \\sum (b - b_e)\\,t$",
+        note: "$A_e$ = effective area in mm²; $A_g$ = gross area in mm²; $b$ and $b_e$ in mm; $t$ in mm. Replace $A_g$ with $A_e$ in the design strength equation when local buckling governs."
+      }
+    ]
   }
 ];
