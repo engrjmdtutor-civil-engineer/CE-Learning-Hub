@@ -286,7 +286,7 @@ const MODULES_DATA = [
     ]
   },
   {
-    id: "stl-06",
+    id: "stl-07",
     course: "steel",
     moduleNumber: "Compression Members",
     title: "Design of Compression Members",
