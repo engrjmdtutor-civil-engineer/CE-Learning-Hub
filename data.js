@@ -97,7 +97,7 @@ const MODULES_DATA = [
       }
     ]
   }  ,{
-    id: "stl-05",
+    id: "stl-03",
     course: "steel",
     moduleNumber: "Analysis of Tension Members",
     title: "Block Shear",
