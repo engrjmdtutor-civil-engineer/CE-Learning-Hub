@@ -2304,5 +2304,110 @@ const MODULES_DATA = [
         note: "Relates radial coordinate $x$ and height $y$ in $\\text{m}$ along the paraboloid to find uncovered bottom radius $r_{\\text{unc}}$ in $\\text{m}$."
       }
     ]
-  }
+  },
+  {
+  id: "hyd-36",
+  course: "hydraulics",
+  moduleNumber: "Chapter 5",
+  title: "Fundamentals of Fluid Flow Part 1",
+  youtubeId: "h1JLrt0essw",
+  description: "Covers volumetric, mass, and weight flow rates, the continuity equation for incompressible fluids, total energy head components including velocity, pressure, and elevation heads, hydraulic and energy grade lines, fluid power and machine efficiency, and worked sample problems.",
+  formulas: [
+    {
+      name: "Volumetric Flow Rate (Discharge)",
+      equation: "$$Q = A V$$",
+      note: "Discharge $Q$ is in $\\text{m}^3/\\text{s}$, cross-sectional area $A$ is in $\\text{m}^2$, and mean flow velocity $V$ is in $\\text{m/s}$."
+    },
+    {
+      name: "Mass and Weight Flow Rates",
+      equation: "$$\\dot{m} = \\rho Q, \\quad \\dot{W} = \\gamma Q$$",
+      note: "Mass flow rate $\\dot{m}$ is in $\\text{kg/s}$ with density $\\rho$ in $\\text{kg/m}^3$; weight flow rate $\\dot{W}$ is in $\\text{N/s}$ with unit weight $\\gamma$ in $\\text{N/m}^3$."
+    },
+    {
+      name: "Continuity Equation",
+      equation: "$$Q_1 = Q_2 \\implies A_1 V_1 = A_2 V_2$$",
+      note: "Applies to steady flow of an incompressible fluid between sections $1$ and $2$ with areas $A_1, A_2$ in $\\text{m}^2$ and velocities $V_1, V_2$ in $\\text{m/s}$."
+    },
+    {
+      name: "Total Energy Head",
+      equation: "$$E = \\frac{V^2}{2g} + \\frac{p}{\\gamma} + z$$",
+      note: "Total energy head $E$ is in $\\text{m}$, comprising velocity head $V^2/(2g)$, pressure head $p/\\gamma$ with gauge pressure $p$ in $\\text{kPa}$ and $\\gamma$ in $\\text{kN/m}^3$, and elevation head $z$ in $\\text{m}$ with $g = 9.81\\text{ m/s}^2$."
+    },
+    {
+      name: "Fluid Power and Efficiency",
+      equation: "$$P = \\gamma Q E, \\quad \\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}} \\times 100\\%$$",
+      note: "Power $P$ is in $\\text{W}$ (where $1\\text{ W} = 1\\text{ N}\\cdot\\text{m/s}$ and $1\\text{ hp} = 746\\text{ W}$), with $\\gamma$ in $\\text{N/m}^3$, $Q$ in $\\text{m}^3/\\text{s}$, and head $E$ in $\\text{m}$."
+    }
+  ]
+},
+{
+  id: "hyd-37",
+  course: "hydraulics",
+  moduleNumber: "Chapter 5",
+  title: "Fundamentals of Fluid Flow Part 2",
+  youtubeId: "Wgsq4pSgHko",
+  description: "Applies Bernoulli's energy theorem with friction head loss, pump head added, and turbine head extracted across open channels, pressurized pipelines, suction pumps, turbines, and siphons through comprehensive worked problems.",
+  formulas: [
+    {
+      name: "Bernoulli's Energy Equation with Losses, Pump, and Turbine",
+      equation: "$$\\frac{p_1}{\\gamma} + \\frac{V_1^2}{2g} + z_1 - h_L + h_a - h_e = \\frac{p_2}{\\gamma} + \\frac{V_2^2}{2g} + z_2$$",
+      note: "All head terms are in $\\text{m}$, with head loss $h_L$, pump head added $h_a$, turbine head extracted $h_e$, gauge pressure $p$ in $\\text{kPa}$, unit weight $\\gamma$ in $\\text{kN/m}^3$, velocity $V$ in $\\text{m/s}$, and elevation $z$ in $\\text{m}$."
+    },
+    {
+      name: "Absolute Pressure from Gauge Pressure",
+      equation: "$$p_{\\text{abs}} = p_{\\text{gage}} + p_{\\text{atm}}$$",
+      note: "Absolute pressure $p_{\\text{abs}}$ and gauge pressure $p_{\\text{gage}}$ are in $\\text{kPa}$, with standard atmospheric pressure $p_{\\text{atm}} = 101.325\\text{ kPa}$."
+    }
+  ]
+},
+{
+  id: "hyd-38",
+  course: "hydraulics",
+  moduleNumber: "Chapter 5",
+  title: "Head Loss in Pipes Part 1",
+  youtubeId: "AnKKp-SGaN8",
+  description: "Introduces major friction head losses in pipes using the Darcy-Weisbach, Manning, and Hazen-Williams equations, hydraulic radius and hydraulic diameter for non-circular or annular sections, and worked sample problems.",
+  formulas: [
+    {
+      name: "Darcy-Weisbach Head Loss (General and Circular)",
+      equation: "$$h_L = \\frac{f L V^2}{2 g D} = \\frac{0.0826 f L Q^2}{D^5}$$",
+      note: "Head loss $h_L$ and pipe length $L$ are in $\\text{m}$, friction factor $f$ is dimensionless, velocity $V$ is in $\\text{m/s}$, discharge $Q$ is in $\\text{m}^3/\\text{s}$, diameter $D$ is in $\\text{m}$, and $g = 9.81\\text{ m/s}^2$."
+    },
+    {
+      name: "Hydraulic Radius and Hydraulic Diameter",
+      equation: "$$R_h = \\frac{A}{P_w}, \\quad D_h = 4 R_h$$",
+      note: "Hydraulic radius $R_h$ and hydraulic diameter $D_h$ are in $\\text{m}$, flow cross-sectional area $A$ is in $\\text{m}^2$, and wetted perimeter $P_w$ is in $\\text{m}$."
+    },
+    {
+      name: "Manning Head Loss Equation (Circular Pipe)",
+      equation: "$$h_L = \\frac{10.29 n^2 L Q^2}{D^{16/3}}$$",
+      note: "Head loss $h_L$ and length $L$ are in $\\text{m}$, Manning roughness coefficient $n$ is dimensionless, discharge $Q$ is in $\\text{m}^3/\\text{s}$, and diameter $D$ is in $\\text{m}$."
+    },
+    {
+      name: "Hazen-Williams Head Loss Equation (Circular Pipe)",
+      equation: "$$h_L = \\frac{10.64 L Q^{1.85}}{C^{1.85} D^{4.87}}$$",
+      note: "Head loss $h_L$ and length $L$ are in $\\text{m}$, discharge $Q$ is in $\\text{m}^3/\\text{s}$, Hazen-Williams coefficient $C$ is dimensionless, and diameter $D$ is in $\\text{m}$."
+    }
+  ]
+},
+{
+  id: "hyd-39",
+  course: "hydraulics",
+  moduleNumber: "Chapter 5",
+  title: "Head Losses in Pipes Part 2",
+  youtubeId: "bMkzLYx1o-E",
+  description: "Solves multi-stage pipeline flow problems combining Darcy-Weisbach and Hazen-Williams major friction losses with Bernoulli's energy equation to find gravity tank discharge, pump delivered horsepower, and hydroelectric turbine power output.",
+  formulas: [
+    {
+      name: "Pump Delivered Power",
+      equation: "$$P_{\\text{pump}} = \\gamma Q h_a$$",
+      note: "Power $P_{\\text{pump}}$ is in $\\text{W}$ (convert to $\\text{hp}$ via $1\\text{ hp} = 746\\text{ W}$), with unit weight $\\gamma$ in $\\text{N/m}^3$, discharge $Q$ in $\\text{m}^3/\\text{s}$, and head added $h_a$ in $\\text{m}$."
+    },
+    {
+      name: "Turbine Output Power with Efficiency",
+      equation: "$$P_{\\text{out}} = \\eta \\gamma Q h_e$$",
+      note: "Turbine output power $P_{\\text{out}}$ is in $\\text{W}$ (or $\\text{kW}$), efficiency $\\eta$ is expressed as a decimal, $\\gamma$ is in $\\text{N/m}^3$, $Q$ is in $\\text{m}^3/\\text{s}$, and head extracted $h_e$ is in $\\text{m}$."
+    }
+  ]
+}
 ];
