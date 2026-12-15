@@ -134,8 +134,53 @@ const MODULES_DATA = [
         note: "$A_{gt} = L_t \\, t$ = gross tension area in mm²; $L_t$ = length of the tension plane perpendicular to the load in mm."
       }
     ]
-  }    ,{
+  }  ,{
     id: "stl-04",
+    course: "steel",
+    moduleNumber: "Compression Members",
+    title: "Compression Members — Flexural Buckling",
+    youtubeId: "OgN6BOiSgzY",
+    description:
+      "Introduces the analysis and design of steel compression members governed by flexural buckling and material yielding. Covers the effective length factor $K$, the slenderness ratio $KL/r$, the radius of gyration, and the evaluation of the elastic buckling stress $F_e$ and critical buckling stress $F_{cr}$ for both inelastic and elastic ranges. Verifies the LRFD design compressive strength $\\phi_c F_{cr} A_g$ against the required strength in accordance with NSCP/AISC provisions.",
+    formulas: [
+      {
+        name: "Euler Critical Buckling Load",
+        equation: "$P_{cr} = \\dfrac{\\pi^2 E I}{(K L)^2}$",
+        note: "$P_{cr}$ in N; $E$ = modulus of elasticity of steel, 200,000 MPa; $I$ = moment of inertia about the buckling axis in mm⁴; $K$ = effective length factor; $L$ = unbraced length in mm."
+      },
+      {
+        name: "Slenderness Ratio",
+        equation: "$\\lambda = \\dfrac{K L}{r}$",
+        note: "$\\lambda$ dimensionless; $K L$ = effective length in mm; $r$ = radius of gyration in mm. Use the larger of $KL_x/r_x$ and $KL_y/r_y$ to govern."
+      },
+      {
+        name: "Radius of Gyration",
+        equation: "$r = \\sqrt{\\dfrac{I}{A_g}}$",
+        note: "$r$ in mm; $I$ = moment of inertia about the axis considered in mm⁴; $A_g$ = gross cross-sectional area in mm²."
+      },
+      {
+        name: "Elastic Buckling Stress",
+        equation: "$F_e = \\dfrac{\\pi^2 E}{(K L / r)^2}$",
+        note: "$F_e$ in MPa; $E = 200{,}000$ MPa; $K L / r$ = slenderness ratio."
+      },
+      {
+        name: "Critical Flexural Buckling Stress — Inelastic Range",
+        equation: "$F_{cr} = \\left(0.658^{F_y / F_e}\\right) F_y \\quad \\text{for} \\quad \\dfrac{F_y}{F_e} \\leq 2.25$",
+        note: "$F_{cr}$ in MPa; $F_y$ = specified minimum yield stress in MPa; $F_e$ = elastic buckling stress in MPa."
+      },
+      {
+        name: "Critical Flexural Buckling Stress — Elastic Range",
+        equation: "$F_{cr} = 0.877 F_e \\quad \\text{for} \\quad \\dfrac{F_y}{F_e} > 2.25$",
+        note: "Applies when the column is slender and buckling occurs in the elastic range; $F_{cr}$ and $F_e$ in MPa."
+      },
+      {
+        name: "Design Compressive Strength (LRFD)",
+        equation: "$\\phi_c P_n = \\phi_c F_{cr} A_g$",
+        note: "$\\phi_c P_n$ in N or kN (1 kN = 1,000 N); $\\phi_c = 0.90$ for compression members per NSCP/AISC; $F_{cr}$ in MPa; $A_g$ = gross area in mm²."
+      }
+    ]
+  }  ,{
+    id: "stl-05",
     course: "steel",
     moduleNumber: "Compression Members",
     title: "Compression Members — Sample Problems (Part 1)",
@@ -184,52 +229,7 @@ const MODULES_DATA = [
         note: "$b_e$ = effective width in mm; $b$ = flat width in mm; $t$ = element thickness in mm; $f$ = computed elastic compressive stress in MPa; $E = 200{,}000$ MPa."
       }
     ]
-  }  ,{
-    id: "stl-05",
-    course: "steel",
-    moduleNumber: "Compression Members",
-    title: "Compression Members — Flexural Buckling",
-    youtubeId: "OgN6BOiSgzY",
-    description:
-      "Introduces the analysis and design of steel compression members governed by flexural buckling and material yielding. Covers the effective length factor $K$, the slenderness ratio $KL/r$, the radius of gyration, and the evaluation of the elastic buckling stress $F_e$ and critical buckling stress $F_{cr}$ for both inelastic and elastic ranges. Verifies the LRFD design compressive strength $\\phi_c F_{cr} A_g$ against the required strength in accordance with NSCP/AISC provisions.",
-    formulas: [
-      {
-        name: "Euler Critical Buckling Load",
-        equation: "$P_{cr} = \\dfrac{\\pi^2 E I}{(K L)^2}$",
-        note: "$P_{cr}$ in N; $E$ = modulus of elasticity of steel, 200,000 MPa; $I$ = moment of inertia about the buckling axis in mm⁴; $K$ = effective length factor; $L$ = unbraced length in mm."
-      },
-      {
-        name: "Slenderness Ratio",
-        equation: "$\\lambda = \\dfrac{K L}{r}$",
-        note: "$\\lambda$ dimensionless; $K L$ = effective length in mm; $r$ = radius of gyration in mm. Use the larger of $KL_x/r_x$ and $KL_y/r_y$ to govern."
-      },
-      {
-        name: "Radius of Gyration",
-        equation: "$r = \\sqrt{\\dfrac{I}{A_g}}$",
-        note: "$r$ in mm; $I$ = moment of inertia about the axis considered in mm⁴; $A_g$ = gross cross-sectional area in mm²."
-      },
-      {
-        name: "Elastic Buckling Stress",
-        equation: "$F_e = \\dfrac{\\pi^2 E}{(K L / r)^2}$",
-        note: "$F_e$ in MPa; $E = 200{,}000$ MPa; $K L / r$ = slenderness ratio."
-      },
-      {
-        name: "Critical Flexural Buckling Stress — Inelastic Range",
-        equation: "$F_{cr} = \\left(0.658^{F_y / F_e}\\right) F_y \\quad \\text{for} \\quad \\dfrac{F_y}{F_e} \\leq 2.25$",
-        note: "$F_{cr}$ in MPa; $F_y$ = specified minimum yield stress in MPa; $F_e$ = elastic buckling stress in MPa."
-      },
-      {
-        name: "Critical Flexural Buckling Stress — Elastic Range",
-        equation: "$F_{cr} = 0.877 F_e \\quad \\text{for} \\quad \\dfrac{F_y}{F_e} > 2.25$",
-        note: "Applies when the column is slender and buckling occurs in the elastic range; $F_{cr}$ and $F_e$ in MPa."
-      },
-      {
-        name: "Design Compressive Strength (LRFD)",
-        equation: "$\\phi_c P_n = \\phi_c F_{cr} A_g$",
-        note: "$\\phi_c P_n$ in N or kN (1 kN = 1,000 N); $\\phi_c = 0.90$ for compression members per NSCP/AISC; $F_{cr}$ in MPa; $A_g$ = gross area in mm²."
-      }
-    ]
-  }  ,{
+  } ,{
     id: "stl-06",
     course: "steel",
     moduleNumber: "Compression Members",
@@ -313,6 +313,210 @@ const MODULES_DATA = [
         name: "LRFD Compressive Design Strength",
         equation: "$\\phi_c P_n = \\phi_c F_{cr} A_g$",
         note: "$\\phi_c P_n$ in $\\text{N}$ or $\\text{kN}$, $\\phi_c = 0.90$, $F_{cr}$ in $\\text{MPa}$, and $A_g$ in $\\text{mm}^2$; verify $\\phi_c P_n \\geq P_u$."
+      }
+    ]
+  }  ,{
+    id: "stl-08",
+    course: "steel",
+    moduleNumber: "Beams",
+    title: "Analysis of Beams — Concept",
+    youtubeId: "-FV0dOjKEHs",
+    description:
+      "Introduces the fundamental behavior and analysis of steel beams under flexure, including section classification as compact, noncompact, or slender, the yielding and lateral-torsional buckling limit states, and the determination of nominal and design flexural strength using NSCP 2015 provisions.",
+    formulas: [
+      {
+        name: "Elastic Flexural Stress",
+        equation: "$f_b = \\dfrac{M c}{I_x}$",
+        note: "$f_b$ in MPa; $M$ in N·mm; $c$ = distance from neutral axis to extreme fiber in mm; $I_x$ = moment of inertia about the bending axis in mm⁴."
+      },
+      {
+        name: "Plastic Moment",
+        equation: "$M_p = F_y Z_x$",
+        note: "$M_p$ in N·mm; $F_y$ = specified minimum yield stress in MPa; $Z_x$ = plastic section modulus about the bending axis in mm³."
+      },
+      {
+        name: "Nominal Flexural Strength — Compact Section, Full Bracing",
+        equation: "$M_n = M_p = F_y Z_x \\quad \\text{for} \\quad L_b \\leq L_p$",
+        note: "$M_n$ in N·mm; $L_b$ = unbraced length in mm; $L_p$ = limiting laterally unbraced length for plastic behavior in mm."
+      },
+      {
+        name: "Nominal Flexural Strength — Inelastic Lateral-Torsional Buckling",
+        equation: "$M_n = C_b \\left[ M_p - (M_p - 0.7F_y S_x)\\left(\\dfrac{L_b - L_p}{L_r - L_p}\\right) \\right] \\leq M_p \\quad \\text{for} \\quad L_p < L_b \\leq L_r$",
+        note: "$C_b$ = moment gradient factor; $S_x$ = elastic section modulus in mm³; $L_r$ = limiting unbraced length for elastic buckling in mm."
+      },
+      {
+        name: "Nominal Flexural Strength — Elastic Lateral-Torsional Buckling",
+        equation: "$M_n = F_{cr} S_x \\leq M_p \\quad \\text{for} \\quad L_b > L_r$",
+        note: "$F_{cr}$ = critical buckling stress in MPa, $F_{cr} = \\dfrac{C_b \\pi^2 E}{(L_b/r_{ts})^2} \\sqrt{1 + 0.078 \\dfrac{J c}{S_x h_o}\\left(\\dfrac{L_b}{r_{ts}}\\right)^2}$; $r_{ts}$ = effective radius of gyration in mm; $J$ = torsional constant in mm⁴; $h_o$ = distance between flange centroids in mm."
+      },
+      {
+        name: "Design Flexural Strength (LRFD)",
+        equation: "$\\phi_b M_n = 0.90 M_n$",
+        note: "$\\phi_b M_n$ in N·mm; $\\phi_b = 0.90$ for flexure per NSCP 2015/AISC 360."
+      },
+      {
+        name: "Limiting Unbraced Lengths",
+        equation: "$L_p = 1.76 r_y \\sqrt{\\dfrac{E}{F_y}}, \\qquad L_r = 1.95 r_{ts} \\dfrac{E}{0.7F_y}\\sqrt{\\dfrac{Jc}{S_x h_o} + \\sqrt{\\left(\\dfrac{Jc}{S_x h_o}\\right)^2 + 6.76\\left(\\dfrac{0.7F_y}{E}\\right)^2}}$",
+        note: "$L_p$ and $L_r$ in mm; $r_y$ = radius of gyration about the minor axis in mm; $E = 200{,}000$ MPa."
+      }
+    ]
+  }
+  ,{
+    id: "stl-09",
+    course: "steel",
+    moduleNumber: "Beams",
+    title: "Analysis of Beams — Sample Problem 1",
+    youtubeId: "06tabFHfkHg",
+    description:
+      "Presents a worked sample problem on the analysis of steel beams using NSCP 2015, covering section classification, the determination of nominal flexural strength for a compact section, and verification of the available design strength against the required flexural strength.",
+    formulas: [
+      {
+        name: "Required Flexural Strength",
+        equation: "$M_u \\leq \\phi_b M_n$",
+        note: "$M_u$ = factored moment in N·mm; $\\phi_b M_n$ = design flexural strength in N·mm; $\\phi_b = 0.90$."
+      },
+      {
+        name: "Elastic Section Modulus",
+        equation: "$S_x = \\dfrac{I_x}{c}$",
+        note: "$S_x$ in mm³; $I_x$ in mm⁴; $c$ = distance from neutral axis to extreme fiber in mm."
+      },
+      {
+        name: "Flexural Stress Check",
+        equation: "$f_b = \\dfrac{M}{S_x} \\leq F_b$",
+        note: "$f_b$ in MPa; $M$ in N·mm; $S_x$ in mm³; $F_b$ = allowable flexural stress in MPa where allowable-stress design is used."
+      },
+      {
+        name: "Nominal Flexural Strength — Compact Section",
+        equation: "$M_n = M_p = F_y Z_x$",
+        note: "$M_n$ in N·mm; $F_y$ in MPa; $Z_x$ = plastic section modulus in mm³."
+      },
+      {
+        name: "Design Flexural Strength (LRFD)",
+        equation: "$\\phi_b M_n = 0.90 F_y Z_x$",
+        note: "$\\phi_b M_n$ in N·mm; $\\phi_b = 0.90$ per NSCP 2015/AISC 360."
+      }
+    ]
+  }
+  ,{
+    id: "stl-10",
+    course: "steel",
+    moduleNumber: "Beams",
+    title: "Analysis of Beams — Sample Problem 2",
+    youtubeId: "ewWoly4_OcE",
+    description:
+      "Presents a second worked sample problem on the analysis of steel beams using NSCP 2015, including the evaluation of lateral-torsional buckling, calculation of limiting unbraced lengths, determination of the moment gradient factor, and selection of the governing flexural strength for a beam with given bracing conditions.",
+    formulas: [
+      {
+        name: "Moment Gradient Factor",
+        equation: "$C_b = \\dfrac{12.5 M_{max}}{2.5M_{max} + 3M_A + 4M_B + 3M_C} \\leq 3.0$",
+        note: "$M_{max}$ = absolute maximum moment in the unbraced segment in N·mm; $M_A$, $M_B$, $M_C$ = moments at quarter, midpoint, and three-quarter points in N·mm."
+      },
+      {
+        name: "Limiting Laterally Unbraced Length for Plastic Behavior",
+        equation: "$L_p = 1.76 r_y \\sqrt{\\dfrac{E}{F_y}}$",
+        note: "$L_p$ in mm; $r_y$ in mm; $E = 200{,}000$ MPa; $F_y$ in MPa."
+      },
+      {
+        name: "Limiting Laterally Unbraced Length for Elastic Buckling",
+        equation: "$L_r = 1.95 r_{ts} \\dfrac{E}{0.7F_y}\\sqrt{\\dfrac{Jc}{S_x h_o} + \\sqrt{\\left(\\dfrac{Jc}{S_x h_o}\\right)^2 + 6.76\\left(\\dfrac{0.7F_y}{E}\\right)^2}}$",
+        note: "$L_r$ in mm; $r_{ts}$ = effective radius of gyration in mm; $J$ = torsional constant in mm⁴; $h_o$ = distance between flange centroids in mm."
+      },
+      {
+        name: "Nominal Flexural Strength — Inelastic LTB",
+        equation: "$M_n = C_b \\left[ M_p - (M_p - 0.7F_y S_x)\\left(\\dfrac{L_b - L_p}{L_r - L_p}\\right) \\right] \\leq M_p$",
+        note: "Applies for $L_p < L_b \\leq L_r$; $M_n$ and $M_p$ in N·mm; $L_b$ in mm."
+      },
+      {
+        name: "Nominal Flexural Strength — Elastic LTB",
+        equation: "$M_n = F_{cr} S_x \\leq M_p$",
+        note: "Applies for $L_b > L_r$; $F_{cr}$ in MPa; $S_x$ in mm³; $M_p$ in N·mm."
+      },
+      {
+        name: "Design Flexural Strength (LRFD)",
+        equation: "$\\phi_b M_n = 0.90 M_n$",
+        note: "$\\phi_b M_n$ in N·mm; compare with the required flexural strength $M_u$ in N·mm."
+      }
+    ]
+  }
+  ,{
+    id: "stl-11",
+    course: "steel",
+    moduleNumber: "Beams",
+    title: "Design of Beams — Shear and Deflection",
+    youtubeId: "zhXtEiSHUhA",
+    description:
+      "Covers the design of steel beams using NSCP 2015, including flexural proportioning, shear strength verification, and deflection checks. Applies limit state equations for shear yielding and rupture, computes beam deflection under service loads, and compares the result with serviceability deflection limits.",
+    formulas: [
+      {
+        name: "Required Section Modulus",
+        equation: "$S_{req} = \\dfrac{M_u}{\\phi_b F_y}$",
+        note: "$S_{req}$ in mm³; $M_u$ in N·mm; $\\phi_b = 0.90$; $F_y$ in MPa. Applicable to compact sections with adequate lateral bracing."
+      },
+      {
+        name: "Beam Shear Stress",
+        equation: "$f_v = \\dfrac{V}{A_w}$",
+        note: "$f_v$ in MPa; $V$ = shear force in N; $A_w = d t_w$ = web area in mm²; $d$ = overall depth in mm; $t_w$ = web thickness in mm."
+      },
+      {
+        name: "Nominal Shear Strength",
+        equation: "$V_n = 0.6 F_y A_w C_v$",
+        note: "$V_n$ in N; $F_y$ in MPa; $A_w$ in mm²; $C_v$ = web shear buckling coefficient (1.0 for compact webs)."
+      },
+      {
+        name: "Design Shear Strength (LRFD)",
+        equation: "$\\phi_v V_n = 1.0 V_n$",
+        note: "$\\phi_v V_n$ in N; $\\phi_v = 1.0$ for shear yielding per NSCP 2015/AISC 360."
+      },
+      {
+        name: "Beam Deflection — Uniformly Distributed Load",
+        equation: "$\\delta_{max} = \\dfrac{5 w L^4}{384 E I}$",
+        note: "$\\delta_{max}$ in mm; $w$ = service uniform load in N/mm; $L$ = span in mm; $E = 200{,}000$ MPa; $I$ in mm⁴."
+      },
+      {
+        name: "Beam Deflection — Concentrated Load at Midspan",
+        equation: "$\\delta_{max} = \\dfrac{P L^3}{48 E I}$",
+        note: "$\\delta_{max}$ in mm; $P$ = service point load in N; $L$ in mm; $E$ in MPa; $I$ in mm⁴."
+      },
+      {
+        name: "Serviceability Deflection Limit",
+        equation: "$\\delta_{allow} = \\dfrac{L}{360} \\quad \\text{or} \\quad \\dfrac{L}{240}$",
+        note: "$\\delta_{allow}$ in mm; $L$ = span in mm. Use $L/360$ where deflections may affect nonstructural elements and $L/240$ for typical roof or floor beams, per NSCP 2015."
+      }
+    ]
+  }
+  ,{
+    id: "stl-12",
+    course: "steel",
+    moduleNumber: "Module 12",
+    title: "Design of Base Plates — Concepts",
+    youtubeId: "iHbHzZmpPDk",
+    description:
+      "Introduces the concepts and design of steel column base plates using NSCP 2015, covering the bearing strength of the concrete foundation, required plate area and dimensions, plate thickness for cantilever bending, and the treatment of axial load and moment transfer through the base plate.",
+    formulas: [
+      {
+        name: "Design Bearing Strength of Concrete Foundation",
+        equation: "$\\phi_c P_p = \\phi_c 0.85 f'_c A_1 \\sqrt{\\dfrac{A_2}{A_1}} \\leq \\phi_c 0.85 f'_c A_1 (2)$",
+        note: "$\\phi_c P_p$ in N; $\\phi_c = 0.65$ for bearing on concrete; $f'_c$ = concrete compressive strength in MPa; $A_1$ = base plate area in mm²; $A_2$ = maximum supporting area in mm²; $\\sqrt{A_2/A_1} \\leq 2$."
+      },
+      {
+        name: "Required Base Plate Area",
+        equation: "$A_{1,req} = \\dfrac{P_u}{q_{max}}$",
+        note: "$A_{1,req}$ in mm²; $P_u$ = factored axial load in N; $q_{max}$ = design bearing pressure in MPa."
+      },
+      {
+        name: "Bearing Pressure under Axial Load and Moment",
+        equation: "$q_{max,min} = \\dfrac{P}{A} \\pm \\dfrac{M}{S}$",
+        note: "$q_{max,min}$ in MPa; $P$ in N; $A$ = base plate area in mm²; $M$ in N·mm; $S$ = elastic section modulus of the base plate area in mm³."
+      },
+      {
+        name: "Plate Thickness for Cantilever Bending",
+        equation: "$t_p = \\sqrt{\\dfrac{4 M_{pl}}{\\phi_b F_y}}$",
+        note: "$t_p$ in mm; $M_{pl} = \\dfrac{q l^2}{2}$ = cantilever moment per unit width in N·mm/mm; $q$ in MPa; $l$ = cantilever projection in mm; $\\phi_b = 0.90$; $F_y$ in MPa."
+      },
+      {
+        name: "Anchor Rod Tension from Moment",
+        equation: "$T_u = \\dfrac{M_u}{d} - \\dfrac{P_u}{2}$",
+        note: "$T_u$ in N; $M_u$ in N·mm; $d$ = distance between anchor rods in mm; $P_u$ in N. Use when the base plate is subjected to axial compression plus moment."
       }
     ]
   }
