@@ -40,7 +40,7 @@ const MODULES_DATA = [
   }  ,{
     id: "som-02",
     course: "strength",
-    moduleNumber: "Module 02",
+    moduleNumber: "Chapter 1",
     title: "Review of Force Mechanics — Part 1",
     youtubeId: "_AGMTnr8BwI",
     description:
@@ -81,7 +81,7 @@ const MODULES_DATA = [
   ,{
     id: "som-03",
     course: "strength",
-    moduleNumber: "Module 03",
+    moduleNumber: "Chapter 1",
     title: "Review of Force Mechanics — Part 2: Sample Problems",
     youtubeId: "VE-997ycH04",
     description:
@@ -122,7 +122,7 @@ const MODULES_DATA = [
   ,{
     id: "som-04",
     course: "strength",
-    moduleNumber: "Module 04",
+    moduleNumber: "Chapter 1",
     title: "Review of Force Mechanics — Sample Problem 3",
     youtubeId: "Blb5ZMMkCi4",
     description:
@@ -158,7 +158,7 @@ const MODULES_DATA = [
   ,{
     id: "som-05",
     course: "strength",
-    moduleNumber: "Module 05",
+    moduleNumber: "Chapter 2",
     title: "Normal Stress — Sample Problems",
     youtubeId: "2349IyLFgHc",
     description:
@@ -209,7 +209,7 @@ const MODULES_DATA = [
   ,{
     id: "som-06",
     course: "strength",
-    moduleNumber: "Module 06",
+    moduleNumber: "Chapter 2",
     title: "Shear Stress",
     youtubeId: "DR7qytTKk08",
     description:
