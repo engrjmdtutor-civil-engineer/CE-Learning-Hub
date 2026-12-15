@@ -221,7 +221,221 @@ const MODULES_DATA = [
         note: "$\\tau$ and $G$ in MPa; $\\gamma$ dimensionless."
       }
     ]
-  } ,{
+  }   ,{
+    id: "som-07",
+    course: "strength",
+    moduleNumber: "Chapter 2",
+    title: "Stress — Sample Problems",
+    youtubeId: "17ietwS6kjo",
+    description:
+      "Presents worked sample problems on normal, shear, and bearing stress in axially loaded members and bolted or pinned connections. Includes evaluation of stress on inclined planes, identification of the critical stress component, and verification of allowable stress and factor of safety.",
+    formulas: [
+      {
+        name: "Average Normal Stress",
+        equation: "$\\sigma = \\dfrac{P}{A}$",
+        note: "$\\sigma$ in MPa; $P$ = axial force in N; $A$ = cross-sectional area in mm². Tension is positive and compression is negative."
+      },
+      {
+        name: "Average Shear Stress",
+        equation: "$\\tau = \\dfrac{V}{A}$",
+        note: "$\\tau$ in MPa; $V$ = internal shear force in N; $A$ = shear area in mm²."
+      },
+      {
+        name: "Bearing Stress",
+        equation: "$\\sigma_b = \\dfrac{P}{d t}$",
+        note: "$\\sigma_b$ in MPa; $P$ in N; $d$ = bolt or pin diameter in mm; $t$ = plate thickness in mm."
+      },
+      {
+        name: "Normal Stress on an Inclined Plane",
+        equation: "$\\sigma_\\theta = \\sigma \\cos^2\\theta$",
+        note: "$\\sigma_\\theta$ and $\\sigma$ in MPa; $\\theta$ in degrees measured from the normal to the cross section."
+      },
+      {
+        name: "Shear Stress on an Inclined Plane",
+        equation: "$\\tau_\\theta = \\sigma \\sin\\theta \\cos\\theta = \\dfrac{\\sigma}{2}\\sin 2\\theta$",
+        note: "$\\tau_\\theta$ and $\\sigma$ in MPa; maximum shear stress occurs at $\\theta = 45^\\circ$."
+      },
+      {
+        name: "Allowable Stress",
+        equation: "$\\sigma_{allow} = \\dfrac{\\sigma_{fail}}{FS}$",
+        note: "$\\sigma_{allow}$ and $\\sigma_{fail}$ in MPa; $FS$ = factor of safety, dimensionless. Use yield or ultimate stress as appropriate."
+      }
+    ]
+  }
+  ,{
+    id: "som-08",
+    course: "strength",
+    moduleNumber: "Chapter 3",
+    title: "Axial Deformation — Sample Problems",
+    youtubeId: "KHRjxtb7tNs",
+    description:
+      "Covers worked sample problems on axial deformation of prismatic and stepped members under axial loads. Applies the axial deformation formula to single and multi-segment bars, evaluates normal strain and stress from deformation, and verifies compatibility of displacements in connected members.",
+    formulas: [
+      {
+        name: "Axial Deformation",
+        equation: "$\\delta = \\dfrac{P L}{A E}$",
+        note: "$\\delta$ in mm; $P$ in N; $L$ in mm; $A$ in mm²; $E$ in MPa."
+      },
+      {
+        name: "Total Axial Deformation — Multi-Segment Bar",
+        equation: "$\\delta_{total} = \\sum \\dfrac{P_i L_i}{A_i E_i}$",
+        note: "$\\delta_{total}$ in mm; sum over each segment with constant $P_i$, $L_i$, $A_i$, and $E_i$; use tension positive and compression negative."
+      },
+      {
+        name: "Normal Strain",
+        equation: "$\\varepsilon = \\dfrac{\\delta}{L}$",
+        note: "$\\varepsilon$ dimensionless; $\\delta$ and $L$ in mm."
+      },
+      {
+        name: "Hooke's Law — Uniaxial",
+        equation: "$\\sigma = E \\varepsilon$",
+        note: "$\\sigma$ and $E$ in MPa; $\\varepsilon$ dimensionless."
+      },
+      {
+        name: "Axial Stiffness",
+        equation: "$k = \\dfrac{A E}{L}$",
+        note: "$k$ in N/mm; $A$ in mm²; $E$ in MPa; $L$ in mm. Relation: $P = k \\delta$."
+      },
+      {
+        name: "Poisson's Ratio",
+        equation: "$\\nu = -\\dfrac{\\varepsilon_{lat}}{\\varepsilon_{long}}$",
+        note: "$\\nu$ dimensionless; $\\varepsilon_{lat}$ and $\\varepsilon_{long}$ are lateral and longitudinal strains."
+      }
+    ]
+  }
+  ,{
+    id: "som-09",
+    course: "strength",
+    moduleNumber: "Chapter 3",
+    title: "Axial Deformation — Sample Problem",
+    youtubeId: "NW69CD4AH6k",
+    description:
+      "Presents a worked sample problem on axial deformation involving a stepped or compound bar under concentrated axial loads. Determines the internal axial force in each segment, computes individual and total deformations, and applies compatibility to verify the displacement of the loaded point.",
+    formulas: [
+      {
+        name: "Axial Deformation",
+        equation: "$\\delta = \\dfrac{P L}{A E}$",
+        note: "$\\delta$ in mm; $P$ in N; $L$ in mm; $A$ in mm²; $E$ in MPa."
+      },
+      {
+        name: "Total Deformation",
+        equation: "$\\delta_{total} = \\sum \\delta_i = \\sum \\dfrac{P_i L_i}{A_i E_i}$",
+        note: "$\\delta_{total}$ in mm; sum segment deformations with consistent sign convention."
+      },
+      {
+        name: "Internal Axial Force by Sectioning",
+        equation: "$P_{internal} = \\sum F_{axial}$",
+        note: "$P_{internal}$ in N; sum forces on one side of the cut using the free-body diagram."
+      },
+      {
+        name: "Compatibility of Displacements",
+        equation: "$\\sum \\delta_i = \\delta_{specified} \\quad \\text{or} \\quad \\sum \\delta_i = 0$",
+        note: "Use for rigid bars or linked members; $\\delta_i$ in mm; include geometry relations when the bar rotates."
+      },
+      {
+        name: "Normal Stress Check",
+        equation: "$\\sigma = \\dfrac{P}{A} \\leq \\sigma_{allow}$",
+        note: "$\\sigma$ and $\\sigma_{allow}$ in MPa; $P$ in N; $A$ in mm²."
+      },
+      {
+        name: "Normal Strain",
+        equation: "$\\varepsilon = \\dfrac{\\delta}{L}$",
+        note: "$\\varepsilon$ dimensionless; $\\delta$ and $L$ in mm."
+      }
+    ]
+  }
+  ,{
+    id: "som-10",
+    course: "strength",
+    moduleNumber: "Chapter 3",
+    title: "Statically Indeterminate Axially Loaded Members and Thermal Stresses",
+    youtubeId: "FHdnyfuhOFg",
+    description:
+      "Covers the analysis of statically indeterminate axially loaded members and thermal stresses using equilibrium, compatibility, and force-displacement relations. Includes superposition of mechanical and thermal deformations, solution of restrained bars with temperature changes, and determination of thermal stress in fully or partially restrained members.",
+    formulas: [
+      {
+        name: "Compatibility Equation — General",
+        equation: "$\\delta_{total} = \\sum \\dfrac{P_i L_i}{A_i E_i} + \\sum \\alpha_i L_i \\Delta T_i = \\delta_{support}$",
+        note: "$\\delta_{total}$ in mm; for a bar restrained at both ends with no gap, $\\delta_{support} = 0$; $\\alpha$ in 1/°C; $\\Delta T$ in °C."
+      },
+      {
+        name: "Thermal Deformation",
+        equation: "$\\delta_T = \\alpha L \\Delta T$",
+        note: "$\\delta_T$ in mm; $\\alpha$ = coefficient of thermal expansion in 1/°C; $L$ in mm; $\\Delta T$ in °C."
+      },
+      {
+        name: "Mechanical Deformation",
+        equation: "$\\delta_P = \\dfrac{P L}{A E}$",
+        note: "$\\delta_P$ in mm; $P$ in N; $L$ in mm; $A$ in mm²; $E$ in MPa."
+      },
+      {
+        name: "Thermal Stress — Fully Restrained Bar",
+        equation: "$\\sigma_T = -E \\alpha \\Delta T$",
+        note: "$\\sigma_T$ in MPa; negative indicates compression when $\\Delta T$ is positive and the bar is fully restrained; $E$ in MPa; $\\alpha$ in 1/°C."
+      },
+      {
+        name: "Thermal Stress — Partially Restrained Bar",
+        equation: "$\\sigma = E\\left(\\alpha \\Delta T - \\dfrac{\\delta}{L}\\right)$",
+        note: "$\\sigma$ in MPa; $\\delta$ = actual elongation in mm; $L$ in mm; $E$ in MPa."
+      },
+      {
+        name: "Reaction for a Bar with a Gap",
+        equation: "$R = A E\\left(\\alpha \\Delta T - \\dfrac{\\delta_{gap}}{L}\\right) \\quad \\text{for} \\quad \\alpha L \\Delta T > \\delta_{gap}$",
+        note: "$R$ in N; $\\delta_{gap}$ in mm; $A$ in mm²; $E$ in MPa; $L$ in mm. Contact occurs only when thermal expansion exceeds the gap."
+      },
+      {
+        name: "Superposition of Deformations",
+        equation: "$\\delta = \\delta_P + \\delta_T = \\dfrac{P L}{A E} + \\alpha L \\Delta T$",
+        note: "$\\delta$ in mm; use consistent sign convention for mechanical and thermal effects."
+      }
+    ]
+  }
+  ,{
+    id: "som-11",
+    course: "strength",
+    moduleNumber: "Chapter 4",
+    title: "Bending Concepts",
+    youtubeId: "jDWpJmU1HAg",
+    description:
+      "Introduces the fundamental concepts of bending in beams, including internal shear force and bending moment, differential relationships between load, shear, and moment, the flexure formula, and the moment-curvature relationship. Covers section modulus and the distribution of bending stress across the depth of a beam.",
+    formulas: [
+      {
+        name: "Internal Shear Force",
+        equation: "$V = \\sum F_y$",
+        note: "$V$ in N; sum of transverse forces on one side of the section using the free-body diagram and sign convention."
+      },
+      {
+        name: "Internal Bending Moment",
+        equation: "$M = \\sum M_{section}$",
+        note: "$M$ in N·mm; sum of moments about the section on one side of the cut."
+      },
+      {
+        name: "Differential Relationships",
+        equation: "$\\dfrac{dV}{dx} = -w, \\qquad \\dfrac{dM}{dx} = V$",
+        note: "$V$ in N; $M$ in N·mm; $w$ = distributed load in N/mm; $x$ in mm."
+      },
+      {
+        name: "Flexure Formula",
+        equation: "$\\sigma = -\\dfrac{M y}{I}$",
+        note: "$\\sigma$ in MPa; $M$ in N·mm; $y$ in mm from the neutral axis; $I$ in mm⁴. The sign depends on the chosen sign convention."
+      },
+      {
+        name: "Maximum Bending Stress",
+        equation: "$\\sigma_{max} = \\dfrac{M c}{I} = \\dfrac{M}{S}$",
+        note: "$\\sigma_{max}$ in MPa; $c$ = distance from neutral axis to extreme fiber in mm; $S$ = section modulus in mm³."
+      },
+      {
+        name: "Section Modulus",
+        equation: "$S = \\dfrac{I}{c}$",
+        note: "$S$ in mm³; $I$ in mm⁴; $c$ in mm."
+      },
+      {
+        name: "Moment-Curvature Relationship",
+        equation: "$\\dfrac{1}{\\rho} = \\dfrac{M}{E I}$",
+        note: "$\\rho$ = radius of curvature in mm; $M$ in N·mm; $E$ in MPa; $I$ in mm⁴."
+      }
+    ]
+  },{
     id: "som-01",
     course: "strength",
     moduleNumber: "Chapter 5",
