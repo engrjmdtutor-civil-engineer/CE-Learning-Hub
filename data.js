@@ -224,7 +224,7 @@ const MODULES_DATA = [
   } ,{
     id: "som-01",
     course: "strength",
-    moduleNumber: "Chapter 1",
+    moduleNumber: "Chapter 5",
     title: "Bending Stress, Moment of Inertia & Transfer Formula",
     youtubeId: "vuDJr9ZRRTM",
     description:
