@@ -28,13 +28,9 @@
   </header>
 
   <main class="container">
-    <!-- Course Filter & Search Controls -->
+    <!-- Course Filter & Search Controls (Populated Automatically from COURSES in data.js) -->
     <section class="controls-bar no-print">
-      <div class="course-tabs" role="tablist" aria-label="Course Filter">
-        <button type="button" class="course-tab active" data-course="all">All Courses</button>
-        <button type="button" class="course-tab" data-course="strength">Strength of Materials</button>
-        <button type="button" class="course-tab" data-course="steel">Steel Design</button>
-      </div>
+      <div class="course-tabs" role="tablist" aria-label="Course Filter"></div>
       <div class="search-box">
         <input
           type="search"
@@ -78,7 +74,7 @@
         <aside class="syllabus-sidebar">
           <div class="sidebar-header">
             <h2>Course Syllabus</h2>
-            <span id="moduleCount" class="count-pill">0 Modules</span>
+            <span id="moduleCount" class="count-pill">0 Videos</span>
           </div>
           <div id="moduleList" class="module-list"></div>
         </aside>
