@@ -1811,5 +1811,147 @@ const MODULES_DATA = [
         note: "Used when $e \\leq b/6$; $e$ and base width $b$ in $\\text{m}$, $R_Y$ in $\\text{kN}$, and $q$ in $\\text{kPa}$ ($\\text{kN/m}^2$)."
       }
     ]
-  }
+  },
+  {
+    id: "hyd-18",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Buoyancy Part 1",
+    youtubeId: "lpZilyI1Xhw",
+    description: "Introduces Archimedes' principle and the equilibrium of floating and submerged bodies in fluids, distinguishing downward weight from upward buoyant force, relating displaced fluid volume to submerged volume, and establishing how buoyant force governs depth of flotation and immersion.",
+    formulas: [
+      {
+        name: "Buoyant Force",
+        equation: "$F_B = \\gamma_f V_{\\text{sub}}$",
+        note: "$F_B$ in $\\text{kN}$ or $\\text{N}$, fluid specific weight $\\gamma_f$ in $\\text{kN/m}^3$ or $\\text{N/m}^3$, and submerged or displaced fluid volume $V_{\\text{sub}}$ in $\\text{m}^3$."
+      },
+      {
+        name: "Weight of Body",
+        equation: "$W = \\gamma_b V_b = \\rho_b g V_b$",
+        note: "$W$ in $\\text{kN}$ or $\\text{N}$, body unit weight $\\gamma_b$ in $\\text{kN/m}^3$ or $\\text{N/m}^3$, density $\\rho_b$ in $\\text{kg/m}^3$, $g = 9.81\\text{ m/s}^2$, and total body volume $V_b$ in $\\text{m}^3$."
+      },
+      {
+        name: "Vertical Equilibrium for Floating Body",
+        equation: "$\\sum F_y = 0 \\implies F_B = W$",
+        note: "Upward buoyant force $F_B$ balances downward weight $W$ in $\\text{kN}$ or $\\text{N}$ when a body floats in static equilibrium."
+      }
+    ]
+  },
+  {
+    id: "hyd-19",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Buoyancy Part 2",
+    youtubeId: "9BfZSQw_ut8",
+    description: "Analyzes a flat-bottom container carrying a steel block to determine equilibrium floating depth in two configurations: with the block resting inside the container and with the block suspended beneath it so both container and steel experience buoyancy.",
+    formulas: [
+      {
+        name: "Buoyant Force on Submerged Volume",
+        equation: "$F_B = \\gamma_f A_{\\text{sub}} d$",
+        note: "$F_B$ in $\\text{kN}$ or $\\text{N}$, fluid unit weight $\\gamma_f$ in $\\text{kN/m}^3$ or $\\text{N/m}^3$, horizontal submerged area $A_{\\text{sub}}$ in $\\text{m}^2$, and submerged depth $d$ in $\\text{m}$."
+      },
+      {
+        name: "Vertical Force Equilibrium",
+        equation: "$\\sum F_y = 0 \\implies \\sum F_B = \\sum W$",
+        note: "Sum of upward buoyant forces equals total downward weights in $\\text{kN}$ or $\\text{N}$, including buoyant force on any submerged suspended weight."
+      },
+      {
+        name: "Volume from Weight and Unit Weight",
+        equation: "$V = \\dfrac{W}{\\gamma}$",
+        note: "$V$ in $\\text{m}^3$, weight $W$ in $\\text{kN}$ or $\\text{N}$, and material unit weight $\\gamma$ in $\\text{kN/m}^3$ or $\\text{N/m}^3$."
+      }
+    ]
+  },
+  {
+    id: "hyd-20",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Buoyancy Part 3",
+    youtubeId: "a6a1g-WCbaA",
+    description: "Determines the total height, specific gravity, and weight of a prismatic wooden block floating in water and in a second liquid of known specific gravity from the measured heights projecting above each liquid surface.",
+    formulas: [
+      {
+        name: "Floating Equilibrium in a Liquid",
+        equation: "$SG_b \\gamma_w A h = SG_f \\gamma_w A (h - h_{\\text{proj}})$",
+        note: "$SG_b$ and $SG_f$ are dimensionless specific gravities of block and fluid, $\\gamma_w = 9.81\\text{ kN/m}^3$, plan area $A$ in $\\text{m}^2$, total height $h$ in $\\text{m}$, and protruding height $h_{\\text{proj}}$ in $\\text{m}$."
+      },
+      {
+        name: "Specific Gravity from Flotation Depth Ratio",
+        equation: "$SG_b = SG_f \\left(1 - \\dfrac{h_{\\text{proj}}}{h}\\right)$",
+        note: "Dimensionless specific gravity $SG_b$ of a floating uniform prism with total height $h$ in $\\text{m}$ and height above fluid surface $h_{\\text{proj}}$ in $\\text{m}$ ($SG_f = 1.00$ for water)."
+      },
+      {
+        name: "Block Weight",
+        equation: "$W = SG_b \\gamma_w V_b$",
+        note: "$W$ in $\\text{kN}$ or $\\text{N}$, dimensionless specific gravity $SG_b$, $\\gamma_w = 9.81\\text{ kN/m}^3$, and total block volume $V_b$ in $\\text{m}^3$."
+      }
+    ]
+  },
+  {
+    id: "hyd-21",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Buoyancy Part 4",
+    youtubeId: "uH1wA2EINCE",
+    description: "Solves buoyancy problems involving a block floating across two immiscible liquid layers and an inclined wooden beam hinged at one end in water, applying vertical force equilibrium and moment equilibrium about the hinge to find submerged depth and inclination angle.",
+    formulas: [
+      {
+        name: "Multi-Layer Buoyant Force Equilibrium",
+        equation: "$W = \\sum (\\gamma_i V_{\\text{sub},i})$",
+        note: "$W$ in $\\text{kN}$ or $\\text{N}$, $\\gamma_i = SG_i \\gamma_w$ in $\\text{kN/m}^3$ or $\\text{N/m}^3$ for each liquid layer $i$, and $V_{\\text{sub},i}$ in $\\text{m}^3$ is the volume submerged in layer $i$."
+      },
+      {
+        name: "Moment Equilibrium About Hinge",
+        equation: "$\\sum M_{\\text{hinge}} = 0$",
+        note: "Counterclockwise and clockwise moments about the hinge are equal in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$, with weight acting at the center of gravity and buoyant force acting at the center of buoyancy of the submerged portion."
+      },
+      {
+        name: "Inclined Geometry Relation",
+        equation: "$\\sin\\theta = \\dfrac{h_{\\text{hinge}}}{L - x}$",
+        note: "$\\theta$ is inclination angle, $h_{\\text{hinge}}$ is vertical height from water surface to hinge in $\\text{m}$, $L$ is beam length in $\\text{m}$, and $x$ is submerged length along the beam in $\\text{m}$."
+      }
+    ]
+  },
+  {
+    id: "hyd-22",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Buoyancy Part 5",
+    youtubeId: "H2f79AY9VMQ",
+    description: "Analyzes a solid cylinder submerged or floating in a cylindrical container of liquid where immersing the body raises the liquid surface elevation, solving for the resulting liquid height and submerged depth from force balance and volume displacement.",
+    formulas: [
+      {
+        name: "Buoyant Force",
+        equation: "$F_B = \\gamma_f V_{\\text{sub}}$",
+        note: "$F_B$ in $\\text{N}$ or $\\text{kN}$, fluid unit weight $\\gamma_f$ in $\\text{N/m}^3$ or $\\text{kN/m}^3$, and submerged volume $V_{\\text{sub}}$ in $\\text{m}^3$."
+      },
+      {
+        name: "Liquid Level Rise in Confined Container",
+        equation: "$\\Delta h = \\dfrac{V_{\\text{sub}}}{A_{\\text{tank}} - A_{\\text{body}}}$",
+        note: "$\\Delta h$ is liquid surface rise in $\\text{m}$ or $\\text{mm}$, $V_{\\text{sub}}$ is submerged volume in $\\text{m}^3$ or $\\text{mm}^3$, and $A_{\\text{tank}}, A_{\\text{body}}$ are horizontal cross-sectional areas in $\\text{m}^2$ or $\\text{mm}^2$."
+      },
+      {
+        name: "Vertical Equilibrium",
+        equation: "$\\sum F_y = 0$",
+        note: "Balances downward weight and upward buoyant force (plus any supporting reaction if resting on the bottom) in $\\text{N}$ or $\\text{kN}$."
+      }
+    ]
+  },
+  {
+    id: "hyd-23",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Buoyancy Part 6",
+    youtubeId: "8C4LzB0aiUs",
+    description: "Calculates the submerged depth of a horizontal cylindrical log floating in water from its diameter, length, and specific gravity by equating weight to buoyant force, solving for the circular segment area and central angle, and applying right-triangle trigonometry.",
+    formulas: [
+      {
+        name: "Horizontal Cylinder Flotation Balance",
+        equation: "$SG_b \\gamma_w \\left(\\dfrac{\\pi D^2}{4}\\right) L = \\gamma_w A_{\\text{sub}} L$",
+        note: "$SG_b$ is dimensionless specific gravity of the log, $\\gamma_w = 9.81\\text{ kN/m}^3$, diameter $D$ and length $L$ in $\\text{m}$, and submerged cross-sectional area $A_{\\text{sub}}$ in $\\text{m}^2$."
+      },
+      {
+        name: "Circular Sector and Triangle Area",
+        equation: "$A_{\\text{sector}} = \\dfrac{1}{2} R^2 \\theta_{\\text{rad}}, \\qquad A_{\\triangle} = \\dfrac{1}{2} R^2 \\sin\\theta$",
+        note: "Radius $R = D/2$ in $\\text{m}$, central angle $\\theta_{\\text{rad}}$ in $\\text{rad}$, and $\\theta$ in degrees
 ];
