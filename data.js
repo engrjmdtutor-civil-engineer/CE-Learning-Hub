@@ -1195,8 +1195,8 @@ const MODULES_DATA = [
         note: "$T_u$ in $\\text{N}$; $M_u$ in $\\text{N}\\cdot\\text{mm}$; $d$ = distance between anchor rods in $\\text{mm}$; $P_u$ in $\\text{N}$. Use when the base plate is subjected to axial compression plus moment."
       }
     ]
-  }
-  ,
+  },
+  
   // ==========================================
   // COURSE 3: HYDRAULICS
   // ==========================================
