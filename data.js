@@ -19,22 +19,22 @@ const MODULES_DATA = [
       {
         name: "Maximum Bending Stress (Flexure Formula)",
         equation: "$f_b = \\dfrac{M c}{I_x}$",
-        note: "f_b in MPa (N/mm^2), M in N·mm (convert kN·m by multiplying by 10^6), c in mm from neutral axis to extreme fiber, and I_x in mm^4; consistent with NSCP and AISC flexural stress conventions."
+        note: "$f_b$ in $\\text{MPa}$ ($\\text{N}/\\text{mm}^2$), $M$ in $\\text{N}\\cdot\\text{mm}$ (convert $\\text{kN}\\cdot\\text{m}$ by multiplying by $10^6$), $c$ in $\\text{mm}$ from neutral axis to extreme fiber, and $I_x$ in $\\text{mm}^4$; consistent with NSCP and AISC flexural stress conventions."
       },
       {
         name: "General Bending Stress at Any Fiber",
         equation: "$f_b(y) = \\dfrac{M y}{I_x}$",
-        note: "f_b(y) in MPa, M in N·mm, y in mm measured from the centroidal neutral axis to any point across the depth, and I_x in mm^4."
+        note: "$f_b(y)$ in $\\text{MPa}$, $M$ in $\\text{N}\\cdot\\text{mm}$, $y$ in $\\text{mm}$ measured from the centroidal neutral axis to any point across the depth, and $I_x$ in $\\text{mm}^4$."
       },
       {
         name: "Transfer Formula (Parallel Axis Theorem)",
         equation: "$I_x = \\sum (I_{gx} + A d^2)$",
-        note: "I_x and I_gx in mm^4, A in mm^2, and d in mm perpendicular distance between the individual sub-area centroid and the overall section neutral axis."
+        note: "$I_x$ and $I_{gx}$ in $\\text{mm}^4$, $A$ in $\\text{mm}^2$, and $d$ in $\\text{mm}$ perpendicular distance between the individual sub-area centroid and the overall section neutral axis."
       },
       {
         name: "Centroidal Moment of Inertia of a Rectangle",
         equation: "$I_{gx} = \\dfrac{b h^3}{12}$",
-        note: "I_gx in mm^4, b in mm (width parallel to bending axis x), and h in mm (depth perpendicular to bending axis x)."
+        note: "$I_{gx}$ in $\\text{mm}^4$, $b$ in $\\text{mm}$ width parallel to bending axis $x$, and $h$ in $\\text{mm}$ depth perpendicular to bending axis $x$."
       }
     ]
   },
@@ -54,12 +54,12 @@ const MODULES_DATA = [
       {
         name: "Gross Section Yielding Strength (LRFD)",
         equation: "$\\phi P_n = \\phi_t F_y A_g$",
-        note: "phi * P_n and F_y * A_g in N or kN (1 kN = 1,000 N), F_y in MPa, A_g in mm^2, and phi_t = 0.90 per NSCP/AISC."
+        note: "$\\phi P_n$ and $\\phi_t F_y A_g$ in $\\text{N}$ or $\\text{kN}$ ($1\\text{ kN} = 1,000\\text{ N}$), $F_y$ in $\\text{MPa}$, $A_g$ in $\\text{mm}^2$, and $\\phi_t = 0.90$ per NSCP/AISC."
       },
       {
         name: "Net Section Rupture Strength (LRFD)",
         equation: "$\\phi P_n = \\phi_t F_u A_e$",
-        note: "phi * P_n in N or kN, F_u in MPa, effective net area A_e in mm^2, and phi_t = 0.75 per NSCP/AISC."
+        note: "$\\phi P_n$ in $\\text{N}$ or $\\text{kN}$, $F_u$ in $\\text{MPa}$, effective net area $A_e$ in $\\text{mm}^2$, and $\\phi_t = 0.75$ per NSCP/AISC."
       }
     ]
   }
