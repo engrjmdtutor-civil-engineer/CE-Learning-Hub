@@ -1953,5 +1953,133 @@ const MODULES_DATA = [
       {
         name: "Circular Sector and Triangle Area",
         equation: "$A_{\\text{sector}} = \\dfrac{1}{2} R^2 \\theta_{\\text{rad}}, \\qquad A_{\\triangle} = \\dfrac{1}{2} R^2 \\sin\\theta$",
-        note: "Radius $R = D/2$ in $\\text{m}$, central angle $\\theta_{\\text{rad}}$ in $\\text{rad}$, and $\\theta$ in degrees
+        note: "Radius $R = D/2$ in $\\text{m}$, central angle $\\theta_{\\text{rad}}$ in $\\text{rad}$, and $\\theta$ in degrees for the included angle between radii."
+      },
+      {
+        name: "Submerged Depth of Horizontal Cylinder",
+        equation: "$d = R \\pm R \\cos\\left(\\dfrac{\\theta}{2}\\right)$",
+        note: "$d$ and radius $R$ in $\\text{m}$; use plus when the submerged portion exceeds a semicircle ($d > R$) and minus when less than a semicircle ($d < R$)."
+      }
+    ]
+  },
+  {
+    id: "hyd-24",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Stability Part 1",
+    youtubeId: "Kdl4f9TQlOE",
+    description: "Introduces the stability of floating bodies in fluid mechanics, covering stable, unstable, and neutral equilibrium, center of gravity versus center of buoyancy, the metacenter and metacentric height, rolling versus pitching, righting and overturning couple moments, and formulas for metacentric height and moment calculations.",
+    formulas: [
+      {
+        name: "Metacentric Height",
+        equation: "$MG = MB_o \\pm GB_o$",
+        note: "$MG$, $MB_o$, and $GB_o$ in $\\text{m}$; $MB_o$ is distance from metacenter $M$ to initial center of buoyancy $B_o$, and $GB_o$ is vertical distance between center of gravity $G$ and $B_o$."
+      },
+      {
+        name: "General Metacenter-to-Buoyancy Distance",
+        equation: "$MB_o = \\dfrac{I}{V_{\\text{sub}}}$",
+        note: "$MB_o$ in $\\text{m}$, plan moment of inertia $I$ in $\\text{m}^4$ about the inclination axis (rolling by default), and submerged volume $V_{\\text{sub}}$ in $\\text{m}^3$."
+      },
+      {
+        name: "Rectangular Floating Body Metacentric Distance",
+        equation: "$MB_o = \\dfrac{B^2}{12 D}\\left(1 + \\dfrac{\\tan^2\\theta}{2}\\right)$",
+        note: "$MB_o$, beam width $B$ (perpendicular to rolling axis), and draft $D$ in $\\text{m}$, with tilt angle $\\theta$ in degrees or radians ($\\theta = 0$ in upright position)."
+      },
+      {
+        name: "Righting or Overturning Couple Moment",
+        equation: "$RM\\text{ or }OM = W \\cdot MG \\sin\\theta$",
+        note: "Moment in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$, floating body weight $W = F_B$ in $\\text{kN}$ or $\\text{N}$, metacentric height $MG$ in $\\text{m}$, and tilt angle $\\theta$."
+      }
+    ]
+  },
+  {
+    id: "hyd-25",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Stability Part 2",
+    youtubeId: "SemYxGblnBs",
+    description: "Solves a rectangular scow stability problem in seawater to determine initial upright metacentric height and the righting or overturning moment when tilted until one side reaches the point of submergence, using draft, center of gravity elevation, buoyancy equilibrium, and tilted geometry.",
+    formulas: [
+      {
+        name: "Center-of-Gravity to Initial Buoyancy Distance",
+        equation: "$GB_o = \\left|y_G - y_{B_o}\\right|$",
+        note: "$GB_o$, center of gravity elevation $y_G$, and upright center of buoyancy elevation $y_{B_o}$ measured from the bottom in $\\text{m}$ (for rectangular draft $D$, $y_{B_o} = D/2$)."
+      },
+      {
+        name: "Tilted Metacentric Distance (Rectangular Section)",
+        equation: "$MB_o = \\dfrac{B^2}{12 D}\\left(1 + \\dfrac{\\tan^2\\theta}{2}\\right)$",
+        note: "$MB_o$, critical width $B$, and draft $D$ in $\\text{m}$, with tilt angle $\\theta$ determined from freeboard and half-width geometry."
+      },
+      {
+        name: "Buoyant Force & Weight in Equilibrium",
+        equation: "$W = F_B = \\gamma_f V_{\\text{sub}}$",
+        note: "$W$ and $F_B$ in $\\text{kN}$ or $\\text{N}$, fluid specific weight $\\gamma_f = SG_f \\gamma_w$ in $\\text{kN/m}^3$ ($\\gamma_w = 9.81\\text{ kN/m}^3$, seawater typically $1.025\\text{--}1.03\\text{ SG}$), and $V_{\\text{sub}}$ in $\\text{m}^3$."
+      },
+      {
+        name: "Righting / Overturning Moment",
+        equation: "$RM\\text{ or }OM = W \\cdot MG \\sin\\theta$",
+        note: "Moment in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$, weight $W$ in $\\text{kN}$ or $\\text{N}$, metacentric height $MG$ in $\\text{m}$, and tilt angle $\\theta$."
+      }
+    ]
+  },
+  {
+    id: "hyd-26",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Stability Part 3",
+    youtubeId: "HMFClfyWqDw",
+    description: "Solves two stability of floating bodies problems: finding the maximum height of a square-base wooden block for upright stable equilibrium in salt water, and determining the buoyant force, stability check, and righting moment of a cubic wooden block tilted to submergence edge.",
+    formulas: [
+      {
+        name: "Neutral Stability Boundary Condition",
+        equation: "$MB_o = GB_o$",
+        note: "Threshold between stable equilibrium ($MB_o > GB_o$) and unstable equilibrium ($MB_o < GB_o$) used to find maximum upright height for stability."
+      },
+      {
+        name: "Flotation Draft from Specific Gravity",
+        equation: "$D = \\dfrac{SG_b}{SG_f} H$",
+        note: "Draft $D$ and total height $H$ in $\\text{m}$ or $\\text{cm}$, dimensionless block specific gravity $SG_b$, and fluid specific gravity $SG_f$."
+      },
+      {
+        name: "Buoyant Force on Submerged Volume",
+        equation: "$F_B = \\gamma_f V_{\\text{sub}}$",
+        note: "$F_B$ in $\\text{N}$ or $\\text{kN}$, fluid unit weight $\\gamma_f$ in $\\text{N/m}^3$ or $\\text{kN/m}^3$, and submerged volume $V_{\\text{sub}}$ in $\\text{m}^3$ or $\\text{cm}^3$."
+      },
+      {
+        name: "Righting Couple Moment",
+        equation: "$RM = W \\cdot MG \\sin\\theta$",
+        note: "$RM$ in $\\text{N}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{mm}$, weight $W = F_B$ in $\\text{N}$, metacentric height $MG$ in $\\text{m}$, and tilt angle $\\theta$."
+      }
+    ]
+  },
+  {
+    id: "hyd-27",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Thin-Walled Pressure Vessels",
+    youtubeId: "gjuG81KzV2s",
+    description: "Covers stress analysis in thin-walled pressure vessels and fluid containers, deriving tangential (hoop) stress, longitudinal stress, spherical shell stress, and wood stave pipe hoop spacing, followed by sample problems on pipe wall stress and hoop tensions under hydrostatic pressure.",
+    formulas: [
+      {
+        name: "Tangential (Hoop) Stress in Cylinder",
+        equation: "$\\sigma_t = \\dfrac{p D}{2 t}$",
+        note: "$\\sigma_t$ and internal pressure $p$ in $\\text{kPa}$ or $\\text{MPa}$ ($1\\text{ MPa} = 1,000\\text{ kPa}$), inner diameter $D$ in $\\text{m}$ or $\\text{mm}$, and wall thickness $t$ in $\\text{m}$ or $\\text{mm}$."
+      },
+      {
+        name: "Longitudinal Stress in Cylinder",
+        equation: "$\\sigma_l = \\dfrac{p D}{4 t}$",
+        note: "$\\sigma_l$ and pressure $p$ in $\\text{kPa}$ or $\\text{MPa}$, inner diameter $D$ in $\\text{m}$ or $\\text{mm}$, and wall thickness $t$ in $\\text{m}$ or $\\text{mm}$."
+      },
+      {
+        name: "Wall Stress in Spherical Shell",
+        equation: "$\\sigma = \\dfrac{p D}{4 t}$",
+        note: "$\\sigma$ and internal pressure $p$ in $\\text{kPa}$ or $\\text{MPa}$, inner diameter $D$ in $\\text{m}$ or $\\text{mm}$, and wall thickness $t$ in $\\text{m}$ or $\\text{mm}$."
+      },
+      {
+        name: "Spacing of Tension Hoops",
+        equation: "$s = \\dfrac{2 \\sigma_h A_h}{p D}$",
+        note: "Hoop spacing $s$ and diameter $D$ in $\\text{m}$, allowable hoop stress $\\sigma_h$ in $\\text{kPa}$ or $\\text{MPa}$, hoop cross-sectional area $A_h$ in $\\text{m}^2$ or $\\text{mm}^2$, and pressure $p$ in $\\text{kPa}$ or $\\text{MPa}$."
+      }
+    ]
+  }
 ];
