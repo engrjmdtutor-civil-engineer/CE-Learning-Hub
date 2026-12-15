@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ENGR. JMD — Civil Engineering Lecture &amp; Formula Hub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -109,24 +110,24 @@
         <article class="calc-card">
           <div class="calc-header">
             <span class="badge badge-blue">Strength of Materials</span>
-            <h3>Axial Normal Stress (&sigma;) &amp; Elongation (&delta;)</h3>
-            <p class="formula-ref">Equations: &sigma; = P / A &nbsp;|&nbsp; &delta; = (P &middot; L) / (A &middot; E)</p>
+            <h3>Axial Normal Stress ($\sigma$) &amp; Elongation ($\delta$)</h3>
+            <p class="formula-ref">Equations: $\sigma = \dfrac{P}{A}$ &nbsp;|&nbsp; $\delta = \dfrac{P \cdot L}{A \cdot E}$</p>
           </div>
           <form id="axialCalcForm" class="calc-form">
             <label>
-              Axial Load, <strong>P</strong> (kN):
+              Axial Load, $P$ ($\text{kN}$):
               <input type="number" step="any" id="axialP" value="150" required />
             </label>
             <label>
-              Cross-Sectional Area, <strong>A</strong> (mm&sup2;):
+              Cross-Sectional Area, $A$ ($\text{mm}^2$):
               <input type="number" step="any" id="axialA" value="2500" required />
             </label>
             <label>
-              Member Length, <strong>L</strong> (m):
+              Member Length, $L$ ($\text{m}$):
               <input type="number" step="any" id="axialL" value="3.0" required />
             </label>
             <label>
-              Modulus of Elasticity, <strong>E</strong> (GPa):
+              Modulus of Elasticity, $E$ ($\text{GPa}$):
               <input type="number" step="any" id="axialE" value="200" required />
             </label>
             <button type="submit" class="btn-primary">Calculate Stress &amp; Elongation</button>
@@ -138,28 +139,28 @@
         <article class="calc-card">
           <div class="calc-header">
             <span class="badge badge-yellow">Steel Design</span>
-            <h3>Tension Member Net Area (A<sub>n</sub>) &amp; Yielding Check</h3>
-            <p class="formula-ref">Equations: A<sub>n</sub> = A<sub>g</sub> &minus; n(d<sub>h</sub> &middot; t) &nbsp;|&nbsp; &phi;P<sub>n</sub> = 0.90 F<sub>y</sub> A<sub>g</sub></p>
+            <h3>Tension Member Net Area ($A_n$) &amp; Yielding Check</h3>
+            <p class="formula-ref">Equations: $A_n = A_g - n(d_h \cdot t)$ &nbsp;|&nbsp; $\phi P_n = 0.90 F_y A_g$</p>
           </div>
           <form id="steelCalcForm" class="calc-form">
             <label>
-              Gross Area, <strong>A<sub>g</sub></strong> (mm&sup2;):
+              Gross Area, $A_g$ ($\text{mm}^2$):
               <input type="number" step="any" id="steelAg" value="3200" required />
             </label>
             <label>
-              Plate Thickness, <strong>t</strong> (mm):
+              Plate Thickness, $t$ ($\text{mm}$):
               <input type="number" step="any" id="steelT" value="12" required />
             </label>
             <label>
-              Bolt Diameter, <strong>d<sub>b</sub></strong> (mm) <em>(adds 2 mm standard clearance)</em>:
+              Bolt Diameter, $d_b$ ($\text{mm}$) <em>(adds $2\text{ mm}$ standard clearance)</em>:
               <input type="number" step="any" id="steelDb" value="20" required />
             </label>
             <label>
-              Number of Bolt Holes in Line, <strong>n</strong>:
+              Number of Bolt Holes in Line, $n$:
               <input type="number" step="1" min="0" id="steelN" value="2" required />
             </label>
             <label>
-              Steel Yield Strength, <strong>F<sub>y</sub></strong> (MPa):
+              Steel Yield Strength, $F_y$ ($\text{MPa}$):
               <input type="number" step="any" id="steelFy" value="248" required />
             </label>
             <button type="submit" class="btn-primary">Check Net Area &amp; LRFD Yield Capacity</button>
@@ -176,6 +177,8 @@
     </div>
   </footer>
 
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
