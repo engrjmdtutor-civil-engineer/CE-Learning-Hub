@@ -96,5 +96,39 @@ const MODULES_DATA = [
         note: "$\\phi_t = 0.75$ for tensile rupture; use $\\phi_t = 0.90$ for tensile yielding in the gross section. Compare all limit states and adopt the smallest design strength."
       }
     ]
+  }  ,{
+    id: "stl-05",
+    course: "steel",
+    moduleNumber: "Module 05",
+    title: "Block Shear",
+    youtubeId: "Z3-rhHSQ4Tg",
+    description: "This lecture examines block shear failure in bolted steel connections, where a block of material tears out along a combined tension plane and shear plane. It covers the identification of governing failure paths, the calculation of gross and net areas for both tension and shear planes, and the application of the AISC/NSCP block shear strength equation to ensure connection safety.",
+    formulas: [
+      {
+        name: "Block Shear Nominal Strength (AISC/NSCP)",
+        equation: "$R_n = 0.6F_u A_{nv} + U_{bs} F_u A_{nt} \\leq 0.6F_y A_{gv} + U_{bs} F_u A_{nt}$",
+        note: "$R_n$ = nominal block shear strength (N); $F_u$ = tensile strength (MPa); $F_y$ = yield strength (MPa); $A_{nv}$ = net shear area (mm²); $A_{nt}$ = net tension area (mm²); $A_{gv}$ = gross shear area (mm²); $U_{bs}$ = reduction coefficient for block shear (1.0 for uniform stress, 0.5 for non-uniform stress)."
+      },
+      {
+        name: "Design Block Shear Strength (LRFD)",
+        equation: "$\\phi R_n = 0.75 \\, R_n$",
+        note: "$\\phi = 0.75$ for block shear rupture; compare the design strength with the required strength $R_u$ (N)."
+      },
+      {
+        name: "Gross Shear Area",
+        equation: "$A_{gv} = L_v \\, t$",
+        note: "$L_v$ = length of the shear plane parallel to the load (mm); $t$ = plate thickness (mm)."
+      },
+      {
+        name: "Net Shear Area",
+        equation: "$A_{nv} = A_{gv} - n \\, d_h \\, t$",
+        note: "$n$ = number of shear planes with holes; $d_h$ = hole diameter (mm); for staggered holes, use the minimum net section."
+      },
+      {
+        name: "Net Tension Area",
+        equation: "$A_{nt} = A_{gt} - n \\, d_h \\, t$",
+        note: "$A_{gt} = L_t \\, t$ = gross tension area (mm²); $L_t$ = length of the tension plane perpendicular to the load (mm)."
+      }
+    ]
   }
 ];
