@@ -8,9 +8,9 @@ const MODULES_DATA = [
   // COURSE 1: STRENGTH OF MATERIALS
   // ==========================================
   {
-    id: "som-03",
+    id: "som-01",
     course: "strength",
-    moduleNumber: "Module 03",
+    moduleNumber: "Chapter 1",
     title: "Bending Stress, Moment of Inertia & Transfer Formula",
     youtubeId: "vuDJr9ZRRTM",
     description: "Walks through a sample problem comparing two built-up cross sections subjected to a given bending moment to determine which section produces the lower maximum bending stress. Covers symmetry and centroidal distance to the extreme fiber, composite moment of inertia via the transfer formula (parallel axis theorem), and flexural stress evaluation for beam sizing and allowable stress checks.",
