@@ -47,7 +47,7 @@ const MODULES_DATA = [
     course: "steel",
     moduleNumber: "Module 01",
     title: "Steel Design Lecture",
-    youtubeId: "Pj5AyFlWIDM",
+    youtubeId: "ZlFOQvpyIDw",
     description:
       "Steel Design lecture covering structural steel member analysis and design principles using SI metric units and NSCP/AISC provisions. Video metadata and transcript could not be retrieved from the link, so review and refine the module title, summary, and equations once confirmed.",
     formulas: [
