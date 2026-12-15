@@ -6,6 +6,11 @@ document.addEventListener("DOMContentLoaded", () => {
       ? MODULES_DATA[0].id
       : null;
 
+  // Safe references
+  const courseLabels =
+    typeof COURSES === "object" && COURSES !== null ? COURSES : {};
+  const modules = Array.isArray(MODULES_DATA) ? MODULES_DATA : [];
+
   // DOM Elements
   const navButtons = document.querySelectorAll(".nav-btn");
   const viewSections = document.querySelectorAll(".view-section");
@@ -23,8 +28,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const formulaSheetsContainer = document.getElementById("formulaSheetsContainer");
   const printFormulasBtn = document.getElementById("printFormulasBtn");
-
-  const courseLabels = typeof COURSES === "object" && COURSES !== null ? COURSES : {};
 
   // KaTeX Auto-Render Helper for Dynamic DOM Updates
   function renderMath(targetEl) {
@@ -51,9 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
       viewSections.forEach((section) => {
         const isTarget = section.id === `view-${targetView}`;
         section.classList.toggle("active", isTarget);
-        if (isTarget) {
-          renderMath(section);
-        }
+        if (isTarget) renderMath(section);
       });
     });
   });
@@ -78,12 +79,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Filter Helper
   function getFilteredModules() {
-    if (!Array.isArray(MODULES_DATA)) return [];
-
-    return MODULES_DATA.filter((mod) => {
-      const matchesCourse = selectedCourse === "all" || mod.course === selectedCourse;
+    return modules.filter((mod) => {
+      const matchesCourse =
+        selectedCourse === "all" || mod.course === selectedCourse;
       if (!matchesCourse) return false;
-
       if (!searchQuery) return true;
 
       const inTitle = (mod.title || "").toLowerCase().includes(searchQuery);
@@ -106,7 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function loadLesson(moduleObj) {
     if (!moduleObj) {
       activeModuleId = null;
-      if (youtubePlayer) youtubePlayer.src = "";
+      if (youtubePlayer) youtubePlayer.removeAttribute("src");
       if (activeCourseBadge) activeCourseBadge.textContent = "Course";
       if (activeModuleNum) activeModuleNum.textContent = "Module --";
       if (activeLessonTitle) activeLessonTitle.textContent = "No Module Selected";
@@ -139,10 +138,11 @@ document.addEventListener("DOMContentLoaded", () => {
             `<li><strong>${f.name}:</strong> ${f.equation} — <em>${f.note}</em></li>`
         )
         .join("");
-      renderMath(activeLessonFormulas);
     }
 
+    // Render KaTeX on lesson description (which may contain $...$) and formulas list
     renderMath(activeLessonDesc);
+    renderMath(activeLessonFormulas);
   }
 
   // 5. Render Sequential Syllabus List
@@ -180,7 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll(".module-item").forEach((item) => {
       item.addEventListener("click", () => {
-        const chosen = MODULES_DATA.find((m) => m.id === item.dataset.id);
+        const chosen = modules.find((m) => m.id === item.dataset.id);
         loadLesson(chosen);
         renderModuleList(filtered);
       });
@@ -249,9 +249,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const L_m = parseFloat(document.getElementById("axialL").value);
       const E_GPa = parseFloat(document.getElementById("axialE").value);
 
-      if (A_mm2 <= 0 || E_GPa <= 0) {
+      if (
+        isNaN(P_kN) || isNaN(A_mm2) || isNaN(L_m) || isNaN(E_GPa) ||
+        A_mm2 <= 0 || E_GPa <= 0 || L_m < 0
+      ) {
         axialResult.innerHTML =
-          "<strong>Error:</strong> Area (A) and Modulus (E) must be greater than zero.";
+          "<strong>Error:</strong> Enter valid numeric values. Area (A) and Modulus (E) must be greater than zero.";
         axialResult.classList.add("visible");
         return;
       }
@@ -287,9 +290,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const n = parseInt(document.getElementById("steelN").value, 10);
       const Fy = parseFloat(document.getElementById("steelFy").value);
 
-      if (Ag <= 0 || t <= 0 || db < 0 || n < 0 || Fy <= 0) {
+      if (
+        isNaN(Ag) || isNaN(t) || isNaN(db) || isNaN(n) || isNaN(Fy) ||
+        Ag <= 0 || t <= 0 || db < 0 || n < 0 || Fy <= 0
+      ) {
         steelResult.innerHTML =
-          "<strong>Error:</strong> Enter positive values for gross area, thickness, and yield strength (and non-negative bolt count/diameter).";
+          "<strong>Error:</strong> Enter valid numeric values. Gross area, thickness, and yield strength must be positive; bolt count and diameter must be non-negative.";
         steelResult.classList.add("visible");
         return;
       }
@@ -310,8 +316,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Initial Load
-  if (Array.isArray(MODULES_DATA) && MODULES_DATA.length > 0) {
-    loadLesson(MODULES_DATA[0]);
+  if (modules.length > 0) {
+    loadLesson(modules[0]);
   }
   renderAll();
 
