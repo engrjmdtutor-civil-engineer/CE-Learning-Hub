@@ -121,7 +121,9 @@ document.addEventListener("DOMContentLoaded", () => {
     activeModuleId = moduleObj.id;
 
     if (youtubePlayer) {
-      youtubePlayer.src = `https://www.youtube.com/embed/${moduleObj.youtubeId}?rel=0`;
+      youtubePlayer.src = moduleObj.youtubeId
+        ? `https://www.youtube.com/embed/${moduleObj.youtubeId}?rel=0`
+        : "";
     }
     if (activeCourseBadge) {
       activeCourseBadge.textContent = courseLabels[moduleObj.course] || moduleObj.course;
