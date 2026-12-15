@@ -46,25 +46,19 @@ const MODULES_DATA = [
     id: "stl-01",
     course: "steel",
     moduleNumber: "Module 01",
-    title: "Tension Members: Gross & Net Area",
-    youtubeId: "jNQXAC9IVRw", // Replace with your ENGR. JMD YouTube Video ID
-    description:
-      "Limit states of tensile yielding in the gross section and tensile rupture in the net section, including standard bolt hole clearances and shear lag factor (U).",
+    title: "Steel Design Lecture (Video ID: Pj5AyFlWIDM)",
+    youtubeId: "Pj5AyFlWIDM",
+    description: "Steel Design lecture covering structural steel member analysis and design principles using SI metric units and NSCP/AISC provisions. Video metadata and transcript could not be retrieved from the link, so review and refine the module title, summary, and equations once confirmed.",
     formulas: [
       {
-        name: "Net Area (Non-Staggered Holes)",
-        equation: "A_n = A_g - Σ (d_h · t)",
-        note: "d_h = bolt diameter + 2 mm standard hole clearance (NSCP/AISC metric)"
+        name: "Gross Section Yielding Strength (LRFD)",
+        equation: "phi * P_n = phi_t * F_y * A_g",
+        note: "phi * P_n and F_y * A_g in N or kN (1 kN = 1,000 N), F_y in MPa, A_g in mm^2, and phi_t = 0.90 per NSCP/AISC."
       },
       {
-        name: "Effective Net Area",
-        equation: "A_e = U · A_n",
-        note: "U = shear lag reduction factor (U = 1.0 when all elements are connected)"
-      },
-      {
-        name: "LRFD Tensile Yielding & Rupture",
-        equation: "φP_n = 0.90 F_y A_g   |   φP_n = 0.75 F_u A_e",
-        note: "Control capacity is the smaller of gross yielding and net section fracture"
+        name: "Net Section Rupture Strength (LRFD)",
+        equation: "phi * P_n = phi_t * F_u * A_e",
+        note: "phi * P_n in N or kN, F_u in MPa, effective net area A_e in mm^2, and phi_t = 0.75 per NSCP/AISC."
       }
     ]
   }
