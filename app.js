@@ -26,6 +26,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const courseLabels = typeof COURSES === "object" && COURSES !== null ? COURSES : {};
 
+  // KaTeX Auto-Render Helper for Dynamic DOM Updates
+  function renderMath(targetEl) {
+    if (typeof window.renderMathInElement === "function" && targetEl) {
+      window.renderMathInElement(targetEl, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ],
+        throwOnError: false
+      });
+    }
+  }
+
   // 1. Top View Switcher (Lectures / Formula Sheets / Calculators)
   navButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -34,7 +49,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const targetView = btn.dataset.view;
       viewSections.forEach((section) => {
-        section.classList.toggle("active", section.id === `view-${targetView}`);
+        const isTarget = section.id === `view-${targetView}`;
+        section.classList.toggle("active", isTarget);
+        if (isTarget) {
+          renderMath(section);
+        }
       });
     });
   });
@@ -118,7 +137,10 @@ document.addEventListener("DOMContentLoaded", () => {
             `<li><strong>${f.name}:</strong> ${f.equation} — <em>${f.note}</em></li>`
         )
         .join("");
+      renderMath(activeLessonFormulas);
     }
+
+    renderMath(activeLessonDesc);
   }
 
   // 5. Render Sequential Syllabus List
@@ -195,6 +217,8 @@ document.addEventListener("DOMContentLoaded", () => {
       `
       )
       .join("");
+
+    renderMath(formulaSheetsContainer);
   }
 
   function renderAll() {
@@ -206,6 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Print Formula Sheet Button
   if (printFormulasBtn) {
     printFormulasBtn.addEventListener("click", () => {
+      renderMath(formulaSheetsContainer);
       window.print();
     });
   }
@@ -239,10 +264,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       axialResult.innerHTML = `
         <strong>Self-Check Results:</strong><br/>
-        &bull; Normal Stress (&sigma; = P / A): <strong>${sigma_MPa.toFixed(2)} MPa</strong><br/>
-        &bull; Axial Elongation (&delta; = PL / AE): <strong>${delta_mm.toFixed(3)} mm</strong>
+        &bull; Normal Stress ($\\sigma = P / A$): <strong>${sigma_MPa.toFixed(2)} MPa</strong><br/>
+        &bull; Axial Elongation ($\\delta = PL / AE$): <strong>${delta_mm.toFixed(3)} mm</strong>
       `;
       axialResult.classList.add("visible");
+      renderMath(axialResult);
     });
   }
 
@@ -272,11 +298,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       steelResult.innerHTML = `
         <strong>Self-Check Results:</strong><br/>
-        &bull; Effective Hole Diameter (d<sub>h</sub> = d<sub>b</sub> + 2 mm): <strong>${dh.toFixed(1)} mm</strong><br/>
-        &bull; Net Cross-Sectional Area (A<sub>n</sub>): <strong>${An.toFixed(1)} mm&sup2;</strong><br/>
-        &bull; LRFD Gross Yielding Capacity (&phi;P<sub>n</sub> = 0.90 F<sub>y</sub> A<sub>g</sub>): <strong>${phiPn_kN.toFixed(2)} kN</strong>
+        &bull; Effective Hole Diameter ($d_h = d_b + 2\\text{ mm}$): <strong>${dh.toFixed(1)} mm</strong><br/>
+        &bull; Net Cross-Sectional Area ($A_n$): <strong>${An.toFixed(1)} mm&sup2;</strong><br/>
+        &bull; LRFD Gross Yielding Capacity ($\\phi P_n = 0.90 F_y A_g$): <strong>${phiPn_kN.toFixed(2)} kN</strong>
       `;
       steelResult.classList.add("visible");
+      renderMath(steelResult);
     });
   }
 
@@ -285,4 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loadLesson(MODULES_DATA[0]);
   }
   renderAll();
+
+  // Render any static LaTeX already present in index.html
+  renderMath(document.body);
 });
