@@ -134,5 +134,50 @@ const MODULES_DATA = [
         note: "$A_{gt} = L_t \\, t$ = gross tension area in mm²; $L_t$ = length of the tension plane perpendicular to the load in mm."
       }
     ]
+  }  ,{
+    id: "stl-04",
+    course: "steel",
+    moduleNumber: "Module 04",
+    title: "Compression Members — Flexural Buckling",
+    youtubeId: "OgN6BOiSgzY",
+    description:
+      "Introduces the analysis and design of steel compression members governed by flexural buckling and material yielding. Covers the effective length factor $K$, the slenderness ratio $KL/r$, the radius of gyration, and the evaluation of the elastic buckling stress $F_e$ and critical buckling stress $F_{cr}$ for both inelastic and elastic ranges. Verifies the LRFD design compressive strength $\\phi_c F_{cr} A_g$ against the required strength in accordance with NSCP/AISC provisions.",
+    formulas: [
+      {
+        name: "Euler Critical Buckling Load",
+        equation: "$P_{cr} = \\dfrac{\\pi^2 E I}{(K L)^2}$",
+        note: "$P_{cr}$ in N; $E$ = modulus of elasticity of steel, 200,000 MPa; $I$ = moment of inertia about the buckling axis in mm⁴; $K$ = effective length factor; $L$ = unbraced length in mm."
+      },
+      {
+        name: "Slenderness Ratio",
+        equation: "$\\lambda = \\dfrac{K L}{r}$",
+        note: "$\\lambda$ dimensionless; $K L$ = effective length in mm; $r$ = radius of gyration in mm. Use the larger of $KL_x/r_x$ and $KL_y/r_y$ to govern."
+      },
+      {
+        name: "Radius of Gyration",
+        equation: "$r = \\sqrt{\\dfrac{I}{A_g}}$",
+        note: "$r$ in mm; $I$ = moment of inertia about the axis considered in mm⁴; $A_g$ = gross cross-sectional area in mm²."
+      },
+      {
+        name: "Elastic Buckling Stress",
+        equation: "$F_e = \\dfrac{\\pi^2 E}{(K L / r)^2}$",
+        note: "$F_e$ in MPa; $E = 200{,}000$ MPa; $K L / r$ = slenderness ratio."
+      },
+      {
+        name: "Critical Flexural Buckling Stress — Inelastic Range",
+        equation: "$F_{cr} = \\left(0.658^{F_y / F_e}\\right) F_y \\quad \\text{for} \\quad \\dfrac{F_y}{F_e} \\leq 2.25$",
+        note: "$F_{cr}$ in MPa; $F_y$ = specified minimum yield stress in MPa; $F_e$ = elastic buckling stress in MPa."
+      },
+      {
+        name: "Critical Flexural Buckling Stress — Elastic Range",
+        equation: "$F_{cr} = 0.877 F_e \\quad \\text{for} \\quad \\dfrac{F_y}{F_e} > 2.25$",
+        note: "Applies when the column is slender and buckling occurs in the elastic range; $F_{cr}$ and $F_e$ in MPa."
+      },
+      {
+        name: "Design Compressive Strength (LRFD)",
+        equation: "$\\phi_c P_n = \\phi_c F_{cr} A_g$",
+        note: "$\\phi_c P_n$ in N or kN (1 kN = 1,000 N); $\\phi_c = 0.90$ for compression members per NSCP/AISC; $F_{cr}$ in MPa; $A_g$ = gross area in mm²."
+      }
+    ]
   }
 ];
