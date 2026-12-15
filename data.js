@@ -137,7 +137,7 @@ const MODULES_DATA = [
   }  ,{
     id: "stl-04",
     course: "steel",
-    moduleNumber: "Module 04",
+    moduleNumber: "Analysis of Compression Members",
     title: "Compression Members — Flexural Buckling",
     youtubeId: "OgN6BOiSgzY",
     description:
