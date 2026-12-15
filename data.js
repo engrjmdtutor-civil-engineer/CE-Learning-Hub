@@ -134,14 +134,14 @@ const MODULES_DATA = [
         note: "$A_{gt} = L_t \\, t$ = gross tension area in mm²; $L_t$ = length of the tension plane perpendicular to the load in mm."
       }
     ]
-  }  ,{
+  }    ,{
     id: "stl-04",
     course: "steel",
     moduleNumber: "Analysis of Compression Members",
-    title: "Compression Members — Flexural Buckling",
-    youtubeId: "OgN6BOiSgzY",
+    title: "Compression Members — Sample Problems (Part 1)",
+    youtubeId: "2UJnkCCrcf4",
     description:
-      "Introduces the analysis and design of steel compression members governed by flexural buckling and material yielding. Covers the effective length factor $K$, the slenderness ratio $KL/r$, the radius of gyration, and the evaluation of the elastic buckling stress $F_e$ and critical buckling stress $F_{cr}$ for both inelastic and elastic ranges. Verifies the LRFD design compressive strength $\\phi_c F_{cr} A_g$ against the required strength in accordance with NSCP/AISC provisions.",
+      "Presents the first set of worked sample problems on the design of steel compression members using NSCP/AISC provisions. Applies the flexural buckling equations to determine the effective length, slenderness ratio, elastic and critical buckling stresses, and the LRFD design compressive strength for given column sections. Includes checks for slender compression elements and identification of the governing limit state.",
     formulas: [
       {
         name: "Euler Critical Buckling Load",
@@ -177,6 +177,11 @@ const MODULES_DATA = [
         name: "Design Compressive Strength (LRFD)",
         equation: "$\\phi_c P_n = \\phi_c F_{cr} A_g$",
         note: "$\\phi_c P_n$ in N or kN (1 kN = 1,000 N); $\\phi_c = 0.90$ for compression members per NSCP/AISC; $F_{cr}$ in MPa; $A_g$ = gross area in mm²."
+      },
+      {
+        name: "Effective Width of Slender Compression Elements",
+        equation: "$b_e = 1.92\\,t\\sqrt{\\dfrac{E}{f}}\\left[1 - \\dfrac{0.38}{b/t}\\sqrt{\\dfrac{E}{f}}\\right] \\leq b$",
+        note: "$b_e$ = effective width in mm; $b$ = flat width in mm; $t$ = element thickness in mm; $f$ = computed elastic compressive stress in MPa; $E = 200{,}000$ MPa."
       }
     ]
   }  ,{
