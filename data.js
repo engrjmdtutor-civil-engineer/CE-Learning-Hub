@@ -629,6 +629,51 @@ const MODULES_DATA = [
         note: "$\\sigma_{max}$ and $\\sigma_{allow}$ in MPa; verify that the computed maximum bending stress does not exceed the allowable value."
       }
     ]
+  }  ,{
+    id: "som-17",
+    course: "strength",
+    moduleNumber: "Chapter 4",
+    title: "Area Method — Shear and Moment Diagram Sample Problem",
+    youtubeId: "cKAFMrVtCrk",
+    description:
+      "Presents a sample problem on constructing shear and moment diagrams using the area method. Covers computation of support reactions from equilibrium, construction of the shear diagram by accumulating areas under the load diagram and applying jumps at concentrated loads, construction of the moment diagram by accumulating areas under the shear diagram and applying jumps at concentrated moments, and verification of closure at the ends of the beam.",
+    formulas: [
+      {
+        name: "Support Reactions from Equilibrium",
+        equation: "$\\sum F_y = 0, \\qquad \\sum M = 0$",
+        note: "Applied to the free-body diagram of the entire beam before constructing the diagrams; forces in N, moments in N·mm."
+      },
+      {
+        name: "Change in Shear from Uniform Load",
+        equation: "$\\Delta V = -w L$",
+        note: "$\\Delta V$ in N; $w$ = uniform load in N/mm; $L$ = length of loaded segment in mm. Downward load reduces shear in the area-method sign convention."
+      },
+      {
+        name: "Change in Shear from Triangular Load",
+        equation: "$\\Delta V = -\\dfrac{1}{2} w_0 L$",
+        note: "$\\Delta V$ in N; $w_0$ = peak triangular load in N/mm; $L$ = base length in mm."
+      },
+      {
+        name: "Change in Moment from Shear Diagram Area",
+        equation: "$\\Delta M = \\text{area under shear diagram}$",
+        note: "$\\Delta M$ in N·mm; area is computed between two sections along the beam using the shear diagram in N and the segment length in mm."
+      },
+      {
+        name: "Jump in Shear at a Concentrated Load",
+        equation: "$V_{\\text{after}} = V_{\\text{before}} - P$",
+        note: "$V_{\\text{after}}$ and $V_{\\text{before}}$ in N; $P$ = downward concentrated load in N."
+      },
+      {
+        name: "Jump in Moment at a Concentrated Moment",
+        equation: "$M_{\\text{after}} = M_{\\text{before}} + M_0$",
+        note: "$M_{\\text{after}}$ and $M_{\\text{before}}$ in N·mm; $M_0$ = applied concentrated moment in N·mm."
+      },
+      {
+        name: "Diagram Closure Check",
+        equation: "$V_{\\text{end}} = 0, \\qquad M_{\\text{end}} = 0$",
+        note: "For a simply supported beam with no applied end moment, the shear and moment diagrams must close to zero at the right end; values in N and N·mm."
+      }
+    ]
   },{
     id: "som-01",
     course: "strength",
