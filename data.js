@@ -2081,5 +2081,228 @@ const MODULES_DATA = [
         note: "Hoop spacing $s$ and diameter $D$ in $\\text{m}$, allowable hoop stress $\\sigma_h$ in $\\text{kPa}$ or $\\text{MPa}$, hoop cross-sectional area $A_h$ in $\\text{m}^2$ or $\\text{mm}^2$, and pressure $p$ in $\\text{kPa}$ or $\\text{MPa}$."
       }
     ]
+  },
+  {
+    id: "hyd-28",
+    course: "hydraulics",
+    moduleNumber: "Chapter 4",
+    title: "Relative Equilibrium of Fluids — Rectilinear Motion Part 1",
+    youtubeId: "vjL6vJpudZ8",
+    description:
+      "Introduces relative equilibrium of fluids in accelerating vessels across horizontal and inclined planes. Explains the observer frame of reference, reverse effective force ($ma$) and triangle-law equilibrium, free-surface tilt derivation, and horizontal/vertical acceleration components on an inclined plane.",
+    formulas: [
+      {
+        name: "Horizontal Rectilinear Motion Tilt",
+        equation: "$\\tan\\theta = \\dfrac{a}{g}$",
+        note: "$\\theta$ is the free-surface inclination angle with the horizontal, $a$ is constant horizontal acceleration in $\\text{m}/\\text{s}^2$, and $g$ is gravitational acceleration in $\\text{m}/\\text{s}^2$."
+      },
+      {
+        name: "Inclined Plane Rectilinear Motion Tilt",
+        equation: "$\\tan\\theta = \\dfrac{a_h}{g \\pm a_v}$",
+        note: "$a_h$ and $a_v$ are horizontal and vertical acceleration components in $\\text{m}/\\text{s}^2$, with $+a_v$ for upward motion and $-a_v$ for downward motion relative to gravity."
+      },
+      {
+        name: "Reverse Effective Force Magnitude",
+        equation: "$F_{\\text{ref}} = m a$",
+        note: "$F_{\\text{ref}}$ in $\\text{N}$, mass $m$ in $\\text{kg}$, and acceleration $a$ in $\\text{m}/\\text{s}^2$, acting opposite to the direction of acceleration in relative equilibrium."
+      }
+    ]
+  },
+  {
+    id: "hyd-29",
+    course: "hydraulics",
+    moduleNumber: "Chapter 4",
+    title: "Relative Equilibrium of Fluids — Rectilinear Motion Part 2",
+    youtubeId: "mvQujMtvEto",
+    description:
+      "Solves a step-by-step rectilinear motion problem for an open rectangular water tank mounted on a moving truck. Covers finding the maximum horizontal acceleration without spillage using free-surface tilt symmetry, computing the accelerating force on the fluid mass, and determining the volume of water spilled when acceleration exceeds the non-spill limit.",
+    formulas: [
+      {
+        name: "Free-Surface Inclination & Acceleration",
+        equation: "$\\tan\\theta = \\dfrac{a}{g}$",
+        note: "$\\theta$ is the free-surface tilt angle from horizontal, $a$ is horizontal acceleration in $\\text{m}/\\text{s}^2$, and $g = 9.81\\text{ m}/\\text{s}^2$."
+      },
+      {
+        name: "Symmetric Non-Spillage Tilt Geometry",
+        equation: "$\\tan\\theta = \\dfrac{y}{L/2}$",
+        note: "$y$ is the maximum rise/drop at the tank end from the initial level in $\\text{m}$, and $L$ is the tank length along the motion direction in $\\text{m}$."
+      },
+      {
+        name: "Accelerating Force on Fluid Mass",
+        equation: "$F = m a = \\rho V a$",
+        note: "$F$ in $\\text{N}$ or $\\text{kN}$, fluid density $\\rho$ in $\\text{kg}/\\text{m}^3$ ($1,000\\text{ kg}/\\text{m}^3$ for water), fluid volume $V$ in $\\text{m}^3$, and acceleration $a$ in $\\text{m}/\\text{s}^2$."
+      },
+      {
+        name: "Volume of Liquid Spilled",
+        equation: "$V_{\\text{spill}} = V_{\\text{initial}} - V_{\\text{final}}$",
+        note: "$V_{\\text{spill}}$, $V_{\\text{initial}}$, and $V_{\\text{final}}$ in $\\text{m}^3$; can also be evaluated via void/air volume change $V_{\\text{air,final}} - V_{\\text{air,initial}}$."
+      }
+    ]
+  },
+  {
+    id: "hyd-30",
+    course: "hydraulics",
+    moduleNumber: "Chapter 4",
+    title: "Relative Equilibrium of Fluids — Rectilinear Motion Part 3",
+    youtubeId: "xYvrHSo6vvw",
+    description:
+      "Covers multiple rectilinear motion cases on an open and closed rectangular tank in a single comprehensive problem. Determines maximum non-spillage acceleration, accelerating force on the water mass, spilled volumes across distinct acceleration regimes, and total hydrostatic force on the rear wall of a full closed accelerating tank.",
+    formulas: [
+      {
+        name: "Free-Surface Slope & Acceleration",
+        equation: "$\\tan\\theta = \\dfrac{a}{g}$",
+        note: "$\\theta$ is the tilted surface angle from horizontal, $a$ is horizontal acceleration in $\\text{m}/\\text{s}^2$, and $g = 9.81\\text{ m}/\\text{s}^2$."
+      },
+      {
+        name: "Accelerating Force on Liquid Mass",
+        equation: "$F = \\rho V a$",
+        note: "$F$ in $\\text{N}$, density $\\rho$ in $\\text{kg}/\\text{m}^3$, liquid volume $V$ in $\\text{m}^3$, and acceleration $a$ in $\\text{m}/\\text{s}^2$."
+      },
+      {
+        name: "Spillage via Void/Air Volume Change",
+        equation: "$V_{\\text{spill}} = V_{\\text{air,final}} - V_{\\text{air,initial}}$",
+        note: "$V_{\\text{spill}}$ and air volumes in $\\text{m}^3$, useful when the final air space forms a simple geometric cross section times tank width."
+      },
+      {
+        name: "Total Hydrostatic Force on Tank Wall",
+        equation: "$F_H = \\gamma \\bar{h} A$",
+        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$, unit weight $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, centroidal depth $\\bar{h}$ (including imaginary pressure head $h$ in closed tanks) in $\\text{m}$, and wall area $A$ in $\\text{m}^2$."
+      }
+    ]
+  },
+  {
+    id: "hyd-31",
+    course: "hydraulics",
+    moduleNumber: "Chapter 4",
+    title: "Relative Equilibrium of Fluids — Rectilinear Motion Part 4",
+    youtubeId: "gEUj-e-zCkA",
+    description:
+      "Solves a horizontally accelerated closed cylindrical tank completely filled with a liquid of specific gravity $0.82$. Computes the imaginary pressure head at the rear end, total hydrostatic forces on the rear and front circular end walls, and the net force required to accelerate the liquid mass.",
+    formulas: [
+      {
+        name: "Imaginary Pressure Head in Closed Tank",
+        equation: "$\\tan\\theta = \\dfrac{h}{L} = \\dfrac{a}{g}$",
+        note: "$h$ is the imaginary liquid head rise at the rear wall in $\\text{m}$, $L$ is tank length in $\\text{m}$, $a$ is horizontal acceleration in $\\text{m}/\\text{s}^2$, and $g = 9.81\\text{ m}/\\text{s}^2$."
+      },
+      {
+        name: "Hydrostatic Force on End Wall",
+        equation: "$F = \\gamma \\bar{h} A$",
+        note: "$F$ in $\\text{kN}$, $\\gamma = SG \\cdot \\gamma_w$ in $\\text{kN}/\\text{m}^3$, $\\bar{h}$ is depth from the (actual or imaginary) free surface to the circle centroid in $\\text{m}$, and $A = \\dfrac{\\pi D^2}{4}$ in $\\text{m}^2$."
+      },
+      {
+        name: "Force Required to Accelerate Fluid Mass",
+        equation: "$F_a = \\rho V a$",
+        note: "$F_a$ in $\\text{N}$, $\\rho = SG \\cdot \\rho_w$ in $\\text{kg}/\\text{m}^3$, cylindrical volume $V = \\dfrac{\\pi D^2}{4} L$ in $\\text{m}^3$, and $a$ in $\\text{m}/\\text{s}^2$."
+      }
+    ]
+  },
+  {
+    id: "hyd-32",
+    course: "hydraulics",
+    moduleNumber: "Chapter 4",
+    title: "Relative Equilibrium of Fluids — Rectilinear Motion Part 5",
+    youtubeId: "-BEO0edotiA",
+    description:
+      "Solves a closed rectangular tank partially filled with water undergoing horizontal acceleration. Determines the acceleration needed for the free surface to touch the bottom of the front wall via air-volume conservation, pressure at the bottom of the rear wall, and vertical liquid forces on the top and bottom of the tank.",
+    formulas: [
+      {
+        name: "Acceleration & Free-Surface Slope",
+        equation: "$\\tan\\theta = \\dfrac{a}{g}$",
+        note: "$a$ is horizontal acceleration in $\\text{m}/\\text{s}^2$ and $g = 9.81\\text{ m}/\\text{s}^2$."
+      },
+      {
+        name: "Constant Air/Void Volume Condition",
+        equation: "$V_{\\text{air,initial}} = V_{\\text{air,final}}$",
+        note: "Applies in a closed tank with no spillage; equates initial air prism volume to final void volume in $\\text{m}^3$."
+      },
+      {
+        name: "Gauge Pressure from Equivalent Head",
+        equation: "$p = \\gamma h$",
+        note: "$p$ in $\\text{kPa}$, unit weight $\\gamma$ in $\\text{kN}/\\text{m}^3$, and total vertical liquid/imaginary head $h$ in $\\text{m}$."
+      },
+      {
+        name: "Vertical Force on Top or Bottom Surface",
+        equation: "$F_V = \\gamma V_{\\text{eff}}$",
+        note: "$F_V$ in $\\text{kN}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$, and $V_{\\text{eff}}$ is the relevant liquid or imaginary liquid volume above the surface in $\\text{m}^3$."
+      }
+    ]
+  },
+  {
+    id: "hyd-33",
+    course: "hydraulics",
+    moduleNumber: "Chapter 4",
+    title: "Relative Equilibrium of Fluids — Rectilinear Motion Part 6",
+    youtubeId: "wV3oUohy2BQ",
+    description:
+      "Demonstrates direct calculation of the fluid free-surface inclination angle for a container accelerated along an inclined plane. Compares upward and downward motion along a $15^\\circ$ incline using horizontal and vertical acceleration components.",
+    formulas: [
+      {
+        name: "Inclined Plane Free-Surface Angle",
+        equation: "$\\tan\\theta = \\dfrac{a_h}{g \\pm a_v}$",
+        note: "$\\theta$ is liquid surface inclination from horizontal, $a_h = a\\cos\\alpha$ in $\\text{m}/\\text{s}^2$, $a_v = a\\sin\\alpha$ in $\\text{m}/\\text{s}^2$, use $+$ for upward motion and $-$ for downward motion."
+      },
+      {
+        name: "Acceleration Components Along Incline",
+        equation: "$a_h = a\\cos\\alpha, \\quad a_v = a\\sin\\alpha$",
+        note: "$a$ is acceleration magnitude along the incline in $\\text{m}/\\text{s}^2$ and $\\alpha$ is the incline angle with the horizontal."
+      }
+    ]
+  },
+  {
+    id: "hyd-34",
+    course: "hydraulics",
+    moduleNumber: "Chapter 4",
+    title: "Relative Equilibrium of Fluids — Rectilinear Motion Part 7",
+    youtubeId: "pxsNcjVLrhM",
+    description:
+      "Solves a horizontal rectilinear motion problem for an open trapezoidal tank accelerated at $4.5\\text{ m}/\\text{s}^2$. Checks the maximum non-spillage acceleration, computes initial trapezoidal air volume and final triangular void volume using trigonometry and law of sines, and finds the spilled water volume.",
+    formulas: [
+      {
+        name: "Acceleration & Free-Surface Tilt",
+        equation: "$\\tan\\theta = \\dfrac{a}{g}$",
+        note: "$a$ is horizontal acceleration in $\\text{m}/\\text{s}^2$ and $g = 9.81\\text{ m}/\\text{s}^2$."
+      },
+      {
+        name: "Spilled Volume via Air Space",
+        equation: "$V_{\\text{spill}} = V_{\\text{air,final}} - V_{\\text{air,initial}}$",
+        note: "$V_{\\text{spill}}$ in $\\text{m}^3$, calculated from cross-sectional areas multiplied by perpendicular tank width $b$ in $\\text{m}$."
+      },
+      {
+        name: "Triangle Area with Included Angle",
+        equation: "$A_{\\triangle} = \\dfrac{1}{2} a_s b_s \\sin\\gamma$",
+        note: "$A_{\\triangle}$ in $\\text{m}^2$, $a_s$ and $b_s$ are adjacent sides in $\\text{m}$, and $\\gamma$ is the included angle."
+      }
+    ]
+  },
+  {
+    id: "hyd-35",
+    course: "hydraulics",
+    moduleNumber: "Chapter 4",
+    title: "Relative Equilibrium of Fluids — Vertical Motion and Rotating Vessels",
+    youtubeId: "pbIPOt89wuo",
+    description:
+      "Covers vertical acceleration pressure variation and forced vortex paraboloid formation in rotating vessels with worked problems. Includes vertical motion pressure formulas, paraboloid height equation, non-spillage volume relation, unit conversions between $\\text{rad}/\\text{s}$ and $\\text{RPM}$, uncovered bottom area, and side wall force in a closed rotating cylinder.",
+    formulas: [
+      {
+        name: "Pressure Under Vertical Acceleration",
+        equation: "$p = \\gamma h \\left(1 \\pm \\dfrac{a_v}{g}\\right)$",
+        note: "$p$ in $\\text{kPa}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$, liquid depth $h$ in $\\text{m}$, $a_v$ in $\\text{m}/\\text{s}^2$ ($+$ for upward acceleration, $-$ for downward acceleration), and $g = 9.81\\text{ m}/\\text{s}^2$."
+      },
+      {
+        name: "Paraboloid Height in Rotating Vessel",
+        equation: "$y = \\dfrac{\\omega^2 r^2}{2g}$",
+        note: "$y$ is paraboloid height from vertex to rim in $\\text{m}$, $\\omega$ is angular speed in $\\text{rad}/\\text{s}$ ($\\omega = \\dfrac{2\\pi N}{60}$ with $N$ in $\\text{RPM}$), $r$ is radial distance in $\\text{m}$, and $g = 9.81\\text{ m}/\\text{s}^2$."
+      },
+      {
+        name: "Non-Spillage Height Relation in Cylinder",
+        equation: "$\\bar{y} = \\dfrac{y}{2}$",
+        note: "$\\bar{y}$ is initial air/freeboard depth above liquid in $\\text{m}$ and $y$ is paraboloid height in $\\text{m}$ at the onset of spilling."
+      },
+      {
+        name: "Parabola Squared Property",
+        equation: "$\\dfrac{x^2}{y} = \\dfrac{r_{\\text{unc}}^2}{h_{\\text{unc}}}$",
+        note: "Relates radial coordinate $x$ and height $y$ in $\\text{m}$ along the paraboloid to find uncovered bottom radius $r_{\\text{unc}}$ in $\\text{m}$."
+      }
+    ]
   }
 ];
