@@ -487,7 +487,7 @@ const MODULES_DATA = [
   ,{
     id: "stl-12",
     course: "steel",
-    moduleNumber: "Module 12",
+    moduleNumber: "Base Plates",
     title: "Design of Base Plates — Concepts",
     youtubeId: "iHbHzZmpPDk",
     description:
