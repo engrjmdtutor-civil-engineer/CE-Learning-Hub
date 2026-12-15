@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ENGR. JMD — Civil Engineering Lecture & Formula Hub</title>
+  <title>ENGR. JMD — Civil Engineering Lecture &amp; Formula Hub</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -18,9 +18,9 @@
         </div>
       </div>
       <nav class="main-nav" aria-label="Primary Views">
-        <button class="nav-btn active" data-view="lectures">Lectures &amp; Modules</button>
-        <button class="nav-btn" data-view="formulas">Formula Sheets</button>
-        <button class="nav-btn" data-view="calculators">Self-Check Calculators</button>
+        <button type="button" class="nav-btn active" data-view="lectures">Lectures &amp; Modules</button>
+        <button type="button" class="nav-btn" data-view="formulas">Formula Sheets</button>
+        <button type="button" class="nav-btn" data-view="calculators">Self-Check Calculators</button>
       </nav>
     </div>
   </header>
@@ -29,9 +29,9 @@
     <!-- Course Filter & Search Controls -->
     <section class="controls-bar no-print">
       <div class="course-tabs" role="tablist" aria-label="Course Filter">
-        <button class="course-tab active" data-course="all">All Courses</button>
-        <button class="course-tab" data-course="strength">Strength of Materials</button>
-        <button class="course-tab" data-course="steel">Steel Design</button>
+        <button type="button" class="course-tab active" data-course="all">All Courses</button>
+        <button type="button" class="course-tab" data-course="strength">Strength of Materials</button>
+        <button type="button" class="course-tab" data-course="steel">Steel Design</button>
       </div>
       <div class="search-box">
         <input
@@ -53,7 +53,8 @@
               id="youtubePlayer"
               src=""
               title="ENGR. JMD Lecture Video"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen
             ></iframe>
           </div>
@@ -75,7 +76,7 @@
         <aside class="syllabus-sidebar">
           <div class="sidebar-header">
             <h2>Course Syllabus</h2>
-            <span id="moduleCount" class="count-pill">6 Modules</span>
+            <span id="moduleCount" class="count-pill">0 Modules</span>
           </div>
           <div id="moduleList" class="module-list"></div>
         </aside>
@@ -89,7 +90,7 @@
           <h2>Companion Formula Sheets</h2>
           <p>Filter by course above, then click Print / Save as PDF for clean study sheets.</p>
         </div>
-        <button id="printFormulasBtn" class="btn-primary">Print / Save Formula Sheet (PDF)</button>
+        <button type="button" id="printFormulasBtn" class="btn-primary">Print / Save Formula Sheet (PDF)</button>
       </div>
       <div id="formulaSheetsContainer" class="formula-grid"></div>
     </section>
