@@ -955,4 +955,49 @@ const MODULES_DATA = [
       }
     ]
   }
+  ,
+  // ==========================================
+  // COURSE 3: HYDRAULICS
+  // ==========================================
+  {
+    id: "hyd-01",
+    course: "hydraulics",
+    moduleNumber: "Chapter 1",
+    title: "Properties of Fluids Part I",
+    youtubeId: "MMxUz22bzxk",
+    description:
+      "Introduces fluid mechanics branches (hydrostatics, kinematics, and fluid dynamics), physical quantities, SI/English units, dimensional homogeneity, problem-solving habits, and core fluid properties including density, unit weight, specific gravity, ideal gas behavior, bulk modulus of elasticity, viscosity, and capillarity.",
+    formulas: [
+      {
+        name: "Mass Density",
+        equation: "$\\rho = \\dfrac{m}{V}$",
+        note: "$\\rho$ in $\\text{kg}/\\text{m}^3$ (standard water $\\approx 1,000\\text{ kg}/\\text{m}^3$), mass $m$ in $\\text{kg}$, and volume $V$ in $\\text{m}^3$."
+      },
+      {
+        name: "Specific Weight (Unit Weight)",
+        equation: "$\\gamma = \\dfrac{W}{V} = \\rho g$",
+        note: "$\\gamma$ in $\\text{N}/\\text{m}^3$ or $\\text{kN}/\\text{m}^3$ (standard water $\\approx 9,810\\text{ N}/\\text{m}^3 = 9.81\\text{ kN}/\\text{m}^3$), weight $W$ in $\\text{N}$ or $\\text{kN}$, and $g \\approx 9.81\\text{ m}/\\text{s}^2$."
+      },
+      {
+        name: "Specific Gravity",
+        equation: "$SG = \\dfrac{\\rho}{\\rho_w} = \\dfrac{\\gamma}{\\gamma_w}$",
+        note: "Dimensionless ratio relative to pure water ($SG = 1.00$ for water, $\\approx 1.03$ for seawater, and $\\approx 13.55$ for mercury as noted in the lecture)."
+      },
+      {
+        name: "Bulk Modulus of Elasticity",
+        equation: "$E_v = -\\dfrac{\\Delta p}{\\Delta V / V}$",
+        note: "$E_v$ and pressure change $\\Delta p$ in $\\text{Pa}$ ($\\text{N}/\\text{m}^2$), with volume change $\\Delta V$ and original volume $V$ in $\\text{m}^3$."
+      },
+      {
+        name: "Kinematic Viscosity",
+        equation: "$\\nu = \\dfrac{\\mu}{\\rho}$",
+        note: "$\\nu$ in $\\text{m}^2/\\text{s}$, dynamic viscosity $\\mu$ in $\\text{N}\\cdot\\text{s}/\\text{m}^2$ ($\\text{Pa}\\cdot\\text{s}$), and density $\\rho$ in $\\text{kg}/\\text{m}^3$."
+      },
+      {
+        name: "Capillary Rise / Depression",
+        equation: "$h = \\dfrac{4 \\sigma \\cos\\theta}{\\gamma d}$",
+        note: "$h$ and tube diameter $d$ in $\\text{m}$, surface tension $\\sigma$ in $\\text{N}/\\text{m}$, contact angle $\\theta$ ($\\theta = 0^\\circ$ for water), and unit weight $\\gamma$ in $\\text{N}/\\text{m}^3$."
+      }
+    ]
+  }
 ];
