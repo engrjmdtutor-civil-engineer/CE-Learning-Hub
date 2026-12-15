@@ -1731,5 +1731,85 @@ const MODULES_DATA = [
         note: "$R_A$, horizontal component $A_x$, and vertical component $A_y$ in $\\text{kN}$ or $\\text{N}$."
       }
     ]
+  },
+  {
+    id: "hyd-16",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Analysis of Gravity Dams Part 1",
+    youtubeId: "Wt9jhcHX0Rc",
+    description: "Introduces gravity dam stability analysis under hydrostatic, self-weight, and uplift forces, covering heel and toe conventions, horizontal and vertical resultant reactions, resultant location via Varignon's theorem, factors of safety against sliding and overturning, and foundation unit pressure for middle-third versus outside-middle-third cases.",
+    formulas: [
+      {
+        name: "Hydrostatic Force on Dam Face",
+        equation: "$F_H = \\gamma_w \\bar{h} A$",
+        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$, $\\gamma_w$ in $\\text{kN/m}^3$ or $\\text{N/m}^3$ ($9.81\\text{ kN/m}^3$ for water), $\\bar{h}$ in $\\text{m}$ from water surface to area centroid, and area $A$ in $\\text{m}^2$ per unit length ($1\\text{ m}$ width)."
+      },
+      {
+        name: "Self-Weight of Dam Section",
+        equation: "$W = \\gamma_c V$",
+        note: "$W$ in $\\text{kN}$ or $\\text{N}$, concrete unit weight $\\gamma_c$ in $\\text{kN/m}^3$ or $\\text{N/m}^3$ (commonly $23.5\\text{ kN/m}^3$ to $24\\text{ kN/m}^3$), and volume $V$ in $\\text{m}^3$ per unit width."
+      },
+      {
+        name: "Resultant Location from Toe",
+        equation: "$\\bar{x} = \\dfrac{RM - OM}{R_Y}$",
+        note: "$\\bar{x}$ in $\\text{m}$ measured from the toe, righting moment $RM$ and overturning moment $OM$ in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$, and vertical resultant $R_Y$ in $\\text{kN}$ or $\\text{N}$."
+      },
+      {
+        name: "Factor of Safety Against Sliding",
+        equation: "$FS_{\\text{sliding}} = \\dfrac{\\mu R_Y}{R_X}$",
+        note: "Dimensionless ratio; $\\mu$ is coefficient of static friction, $R_Y$ is vertical resultant in $\\text{kN}$ or $\\text{N}$, and $R_X$ is horizontal resultant in $\\text{kN}$ or $\\text{N}$."
+      },
+      {
+        name: "Factor of Safety Against Overturning",
+        equation: "$FS_{\\text{overturning}} = \\dfrac{RM}{OM}$",
+        note: "Dimensionless ratio of stabilizing righting moment $RM$ to destabilizing overturning moment $OM$ about the toe (in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$)."
+      },
+      {
+        name: "Eccentricity & Middle-Third Foundation Pressure (Case 1)",
+        equation: "$e = \\left| \\dfrac{b}{2} - \\bar{x} \\right|, \\qquad q = \\dfrac{R_Y}{b}\\left(1 \\pm \\dfrac{6e}{b}\\right)$",
+        note: "Applies when $e \\leq b/6$ (trapezoidal distribution); $e$ and base width $b$ in $\\text{m}$, $R_Y$ in $\\text{kN}$, and $q$ in $\\text{kPa}$ ($\\text{kN/m}^2$)."
+      },
+      {
+        name: "Triangular Foundation Pressure (Case 2)",
+        equation: "$q_{\\max} = \\dfrac{2 R_Y}{3 \\bar{x}}$",
+        note: "Applies when $e > b/6$ (resultant outside middle third, zero tension on soil); $q_{\\max}$ in $\\text{kPa}$ ($\\text{kN/m}^2$), $R_Y$ in $\\text{kN}$, and $\\bar{x}$ in $\\text{m}$."
+      }
+    ]
+  },
+  {
+    id: "hyd-17",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Analysis of Gravity Dams Part 2",
+    youtubeId: "n2nJYLBGKlg",
+    description: "Solves a worked sample problem for a triangular gravity dam with a vertical upstream face, water flush with the top, given concrete density and base friction coefficient, determining horizontal water force, dam weight, resultant position and eccentricity, factors of safety against sliding and overturning, and Case 1 foundation pressures.",
+    formulas: [
+      {
+        name: "Hydrostatic Force on Dam Face",
+        equation: "$F_H = \\gamma_w \\bar{h} A$",
+        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$, $\\gamma_w = 9.81\\text{ kN/m}^3$ for water, $\\bar{h}$ in $\\text{m}$ from water surface to centroid, and area $A$ in $\\text{m}^2$ (unit width $1\\text{ m}$)."
+      },
+      {
+        name: "Self-Weight from Density or Specific Gravity",
+        equation: "$W = (SG \\cdot \\gamma_w) V$",
+        note: "$W$ in $\\text{kN}$ or $\\text{N}$, specific gravity $SG = \\rho / 1,000$ with $\\rho$ in $\\text{kg/m}^3$, $\\gamma_w = 9.81\\text{ kN/m}^3$, and volume $V$ in $\\text{m}^3$."
+      },
+      {
+        name: "Resultant Location from Toe",
+        equation: "$\\bar{x} = \\dfrac{RM - OM}{R_Y}$",
+        note: "$\\bar{x}$ in $\\text{m}$ from the toe, $RM$ and $OM$ in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$, and $R_Y$ in $\\text{kN}$ or $\\text{N}$."
+      },
+      {
+        name: "Factors of Safety (Sliding & Overturning)",
+        equation: "$FS_{\\text{sliding}} = \\dfrac{\\mu R_Y}{R_X}, \\qquad FS_{\\text{overturning}} = \\dfrac{RM}{OM}$",
+        note: "Dimensionless safety ratios; $\\mu$ is static friction coefficient, $R_Y$ and $R_X$ in $\\text{kN}$ or $\\text{N}$, and $RM, OM$ in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$."
+      },
+      {
+        name: "Eccentricity & Middle-Third Foundation Pressure (Case 1)",
+        equation: "$e = \\left| \\dfrac{b}{2} - \\bar{x} \\right|, \\qquad q = \\dfrac{R_Y}{b}\\left(1 \\pm \\dfrac{6e}{b}\\right)$",
+        note: "Used when $e \\leq b/6$; $e$ and base width $b$ in $\\text{m}$, $R_Y$ in $\\text{kN}$, and $q$ in $\\text{kPa}$ ($\\text{kN/m}^2$)."
+      }
+    ]
   }
 ];
