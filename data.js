@@ -53,7 +53,7 @@ const MODULES_DATA = [
     id: "som-02",
     course: "strength",
     moduleNumber: "Chapter 1",
-    title: "Review of Force Mechanics — Part 2: Sample Problems",
+    title: "Review of Force Mechanics — Part 2",
     youtubeId: "VE-997ycH04",
     description:
       "Continues the review of force mechanics with worked sample problems on the resultant and direction of concurrent force systems, moments about a point, support reactions, and the application of equilibrium equations to determine unknown forces in statically determinate systems.",
@@ -94,7 +94,7 @@ const MODULES_DATA = [
     id: "som-03",
     course: "strength",
     moduleNumber: "Chapter 1",
-    title: "Review of Force Mechanics — Sample Problem 3",
+    title: "Review of Force Mechanics — Part 3",
     youtubeId: "Blb5ZMMkCi4",
     description:
       "Presents an additional worked sample problem on force mechanics, applying equilibrium equations, moment summation, and force resolution to solve for unknown reactions and internal forces in a statically determinate structure.",
@@ -130,7 +130,7 @@ const MODULES_DATA = [
     id: "som-04",
     course: "strength",
     moduleNumber: "Chapter 2",
-    title: "Normal Stress — Sample Problems",
+    title: "Normal Stress",
     youtubeId: "2349IyLFgHc",
     description:
       "Covers worked sample problems on normal stress, applying the average normal stress formula to axially loaded members, evaluating stress on inclined planes, and verifying allowable stress and factor of safety.",
@@ -268,7 +268,7 @@ const MODULES_DATA = [
     id: "som-07",
     course: "strength",
     moduleNumber: "Chapter 3",
-    title: "Axial Deformation — Sample Problems",
+    title: "Axial Deformation Part 1",
     youtubeId: "KHRjxtb7tNs",
     description:
       "Covers worked sample problems on axial deformation of prismatic and stepped members under axial loads. Applies the axial deformation formula to single and multi-segment bars, evaluates normal strain and stress from deformation, and verifies compatibility of displacements in connected members.",
@@ -309,7 +309,7 @@ const MODULES_DATA = [
     id: "som-08",
     course: "strength",
     moduleNumber: "Chapter 3",
-    title: "Axial Deformation — Sample Problem",
+    title: "Axial Deformation Part 2",
     youtubeId: "NW69CD4AH6k",
     description:
       "Presents a worked sample problem on axial deformation involving a stepped or compound bar under concentrated axial loads. Determines the internal axial force in each segment, computes individual and total deformations, and applies compatibility to verify the displacement of the loaded point.",
@@ -396,7 +396,7 @@ const MODULES_DATA = [
     id: "som-10",
     course: "strength",
     moduleNumber: "Chapter 4",
-    title: "Bending Concepts",
+    title: "Bending",
     youtubeId: "jDWpJmU1HAg",
     description:
       "Introduces the fundamental concepts of bending in beams, including internal shear force and bending moment, differential relationships between load, shear, and moment, the flexure formula, and the moment-curvature relationship. Covers section modulus and the distribution of bending stress across the depth of a beam.",
@@ -442,7 +442,7 @@ const MODULES_DATA = [
     id: "som-11",
     course: "strength",
     moduleNumber: "Chapter 4",
-    title: "Shear and Moment Diagram — Function Method (Sample Problem 1)",
+    title: "Shear and Moment Diagram — Function Method Problem 1",
     youtubeId: "E3Fzp-yJ02U",
     description: "Presents a sample problem on constructing shear and moment diagrams using the function method, where shear and moment equations are derived as functions of position x along the beam. Covers beam sectioning, equilibrium of free-body diagrams, integration of the load-shear-moment relationships, and plotting of the resulting diagrams.",
     formulas: [
@@ -477,7 +477,7 @@ const MODULES_DATA = [
     id: "som-12",
     course: "strength",
     moduleNumber: "Chapter 4",
-    title: "Shear and Moment Diagram — Function and Area Methods (Sample Problem)",
+    title: "Shear and Moment Diagram — Function and Area Methods Problem 2",
     youtubeId: "U6uBznIRr38",
     description: "Demonstrates the construction of shear and moment diagrams using both the function method and the area method on the same beam problem. Covers derivation of shear and moment equations, evaluation of areas under the load and shear diagrams, and verification that both methods produce identical diagrams.",
     formulas: [
@@ -517,7 +517,7 @@ const MODULES_DATA = [
     id: "som-13",
     course: "strength",
     moduleNumber: "Chapter 4",
-    title: "Shear and Moment Diagram — Area Method (Sample Problem)",
+    title: "Shear and Moment Diagram — Area Method Problem 1",
     youtubeId: "oFlHq01Ozcg",
     description: "Presents a sample problem on constructing shear and moment diagrams exclusively by the area method. Covers calculation of support reactions, construction of the shear diagram by accumulating areas under the load diagram, and construction of the moment diagram by accumulating areas under the shear diagram, with checks at concentrated loads and moments.",
     formulas: [
@@ -557,7 +557,7 @@ const MODULES_DATA = [
     id: "som-14",
     course: "strength",
     moduleNumber: "Chapter 4",
-    title: "Area Method — Shear and Moment Diagram Sample Problem",
+    title: "Shear and Moment Diagram — Area Method Problem 2",
     youtubeId: "cKAFMrVtCrk",
     description:
       "Presents a sample problem on constructing shear and moment diagrams using the area method. Covers computation of support reactions from equilibrium, construction of the shear diagram by accumulating areas under the load diagram and applying jumps at concentrated loads, construction of the moment diagram by accumulating areas under the shear diagram and applying jumps at concentrated moments, and verification of closure at the ends of the beam.",
@@ -603,7 +603,7 @@ const MODULES_DATA = [
     id: "som-15",
     course: "strength",
     moduleNumber: "Chapter 5",
-    title: "Flexure Formula Concept — Bending Stress",
+    title: "Flexure Formula Part 1",
     youtubeId: "6MwB7ha18uc",
     description: "Introduces the flexure formula for bending stress in beams, covering its derivation from the moment-curvature relationship, the assumption that plane sections remain plane, the linear distribution of strain and stress across the depth, and the location of the neutral axis at the centroid. Explains the roles of moment of inertia, distance from the neutral axis, and section modulus in determining maximum bending stress.",
     formulas: [
@@ -643,7 +643,7 @@ const MODULES_DATA = [
     id: "som-16",
     course: "strength",
     moduleNumber: "Chapter 5",
-    title: "Flexure Formula — Sample Problems",
+    title: "Flexure Formula Part 2",
     youtubeId: "umZuUjfp3Js",
     description: "Presents sample problems applying the flexure formula to determine bending stresses in beams with various cross sections. Covers calculation of centroid and moment of inertia for built-up and composite sections, evaluation of maximum tensile and compressive bending stresses, and verification against allowable stresses.",
     formulas: [
@@ -1238,6 +1238,226 @@ const MODULES_DATA = [
         name: "Capillary Rise / Depression",
         equation: "$h = \\dfrac{4 \\sigma \\cos\\theta}{\\gamma d}$",
         note: "$h$ and tube diameter $d$ in $\\text{m}$, surface tension $\\sigma$ in $\\text{N}/\\text{m}$, contact angle $\\theta$ ($\\theta = 0^\\circ$ for water), and unit weight $\\gamma$ in $\\text{N}/\\text{m}^3$."
+      }
+    ]
+  },
+  {
+    id: "hyd-02",
+    course: "hydraulics",
+    moduleNumber: "Chapter 1",
+    title: "Properties of Fluids Part II",
+    youtubeId: "9eOW2m8SxlQ",
+    description:
+      "Presents worked sample problems on fluid properties, applying the density, specific weight, specific gravity, viscosity, bulk modulus, and capillarity formulas to solve for unknown fluid quantities. Covers unit conversions, interpretation of specific gravity values for common fluids, and verification of computed properties against standard reference values.",
+    formulas: [
+      {
+        name: "Mass Density",
+        equation: "$\\rho = \\dfrac{m}{V}$",
+        note: "$\\rho$ in $\\text{kg}/\\text{m}^3$ (standard water $\\approx 1,000\\text{ kg}/\\text{m}^3$), mass $m$ in $\\text{kg}$, and volume $V$ in $\\text{m}^3$."
+      },
+      {
+        name: "Specific Weight (Unit Weight)",
+        equation: "$\\gamma = \\rho g$",
+        note: "$\\gamma$ in $\\text{N}/\\text{m}^3$ or $\\text{kN}/\\text{m}^3$ (standard water $\\approx 9,810\\text{ N}/\\text{m}^3 = 9.81\\text{ kN}/\\text{m}^3$), density $\\rho$ in $\\text{kg}/\\text{m}^3$, and $g \\approx 9.81\\text{ m}/\\text{s}^2$."
+      },
+      {
+        name: "Specific Gravity",
+        equation: "$SG = \\dfrac{\\rho}{\\rho_w} = \\dfrac{\\gamma}{\\gamma_w}$",
+        note: "Dimensionless ratio relative to pure water ($SG = 1.00$ for water, $\\approx 1.03$ for seawater, and $\\approx 13.55$ for mercury as noted in the lecture)."
+      },
+      {
+        name: "Dynamic Viscosity",
+        equation: "$\\tau = \\mu \\dfrac{dv}{dy}$",
+        note: "$\\tau$ = shear stress in $\\text{Pa}$ ($\\text{N}/\\text{m}^2$); $\\mu$ = dynamic viscosity in $\\text{Pa}\\cdot\\text{s}$ ($\\text{N}\\cdot\\text{s}/\\text{m}^2$); $dv/dy$ = velocity gradient in $1/\\text{s}$."
+      },
+      {
+        name: "Kinematic Viscosity",
+        equation: "$\\nu = \\dfrac{\\mu}{\\rho}$",
+        note: "$\\nu$ in $\\text{m}^2/\\text{s}$, dynamic viscosity $\\mu$ in $\\text{Pa}\\cdot\\text{s}$, and density $\\rho$ in $\\text{kg}/\\text{m}^3$."
+      },
+      {
+        name: "Bulk Modulus of Elasticity",
+        equation: "$E_v = -\\dfrac{\\Delta p}{\\Delta V / V}$",
+        note: "$E_v$ and pressure change $\\Delta p$ in $\\text{Pa}$ ($\\text{N}/\\text{m}^2$), with volume change $\\Delta V$ and original volume $V$ in $\\text{m}^3$."
+      },
+      {
+        name: "Capillary Rise / Depression",
+        equation: "$h = \\dfrac{4 \\sigma \\cos\\theta}{\\gamma d}$",
+        note: "$h$ and tube diameter $d$ in $\\text{m}$, surface tension $\\sigma$ in $\\text{N}/\\text{m}$, contact angle $\\theta$ ($\\theta = 0^\\circ$ for water), and unit weight $\\gamma$ in $\\text{N}/\\text{m}^3$."
+      }
+    ]
+  }
+  ,{
+    id: "hyd-03",
+    course: "hydraulics",
+    moduleNumber: "Chapter 2",
+    title: "Static Pressure Variations Part 1",
+    youtubeId: "_dLMtbY2YhM",
+    description:
+      "Introduces static pressure variations in fluids, covering hydrostatic equilibrium, Pascal's Law, and the variation of pressure with depth. Explains the relationship between absolute and gage pressure, pressure head, and the use of barometers to measure atmospheric pressure.",
+    formulas: [
+      {
+        name: "Hydrostatic Pressure",
+        equation: "$p = \\gamma h$",
+        note: "$p$ in $\\text{Pa}$ ($\\text{N}/\\text{m}^2$); $\\gamma$ = unit weight of fluid in $\\text{N}/\\text{m}^3$; $h$ = depth below free surface in $\\text{m}$."
+      },
+      {
+        name: "Pressure Variation with Depth",
+        equation: "$\\Delta p = \\gamma \\Delta h$",
+        note: "$\\Delta p$ in $\\text{Pa}$; $\\Delta h$ = change in elevation in $\\text{m}$; pressure increases with depth and decreases with elevation."
+      },
+      {
+        name: "Absolute and Gage Pressure",
+        equation: "$p_{abs} = p_{gage} + p_{atm}$",
+        note: "All pressures in $\\text{Pa}$ or $\\text{kPa}$; $p_{atm} \\approx 101.325\\text{ kPa}$ at standard conditions."
+      },
+      {
+        name: "Pressure Head",
+        equation: "$h = \\dfrac{p}{\\gamma}$",
+        note: "$h$ in $\\text{m}$; $p$ in $\\text{Pa}$; $\\gamma$ in $\\text{N}/\\text{m}^3$. Expresses pressure as an equivalent column height of fluid."
+      },
+      {
+        name: "Pascal's Law",
+        equation: "$p_1 = p_2$",
+        note: "Pressure applied to an enclosed fluid is transmitted undiminished to every portion of the fluid and the walls of the container."
+      },
+      {
+        name: "Hydrostatic Equilibrium (Differential Form)",
+        equation: "$\\dfrac{dp}{dz} = -\\rho g$",
+        note: "$p$ in $\\text{Pa}$; $z$ = elevation in $\\text{m}$; $\\rho$ in $\\text{kg}/\\text{m}^3$; $g \\approx 9.81\\text{ m}/\\text{s}^2$. The negative sign indicates pressure decreases with increasing elevation."
+      },
+      {
+        name: "Barometric Pressure",
+        equation: "$p_{atm} = \\gamma h$",
+        note: "$p_{atm}$ in $\\text{Pa}$; $\\gamma$ = unit weight of barometer fluid (mercury $\\approx 133.3\\text{ kN}/\\text{m}^3$) in $\\text{N}/\\text{m}^3$; $h$ = height of fluid column in $\\text{m}$."
+      }
+    ]
+  }
+  ,{
+    id: "hyd-04",
+    course: "hydraulics",
+    moduleNumber: "Chapter 2",
+    title: "Static Pressure Variations Part 2 — Manometers",
+    youtubeId: "PB-_zXdCpUA",
+    description:
+      "Covers the analysis of manometers for measuring pressure, including simple, differential, and inclined manometers. Applies the manometer equation to determine pressure differences between points in a fluid system and explains the role of manometric fluid specific gravity in pressure measurement.",
+    formulas: [
+      {
+        name: "Manometer Equation (General)",
+        equation: "$p_A + \\sum \\gamma_i h_i = p_B$",
+        note: "$p_A$ and $p_B$ in $\\text{Pa}$; $\\gamma_i$ in $\\text{N}/\\text{m}^3$; $h_i$ in $\\text{m}$. Add terms for downward pressure increase and subtract for upward pressure decrease along the continuous fluid path."
+      },
+      {
+        name: "Simple U-Tube Manometer",
+        equation: "$p_A + \\gamma_1 h_1 - \\gamma_2 h_2 = p_B$",
+        note: "$p_A$ and $p_B$ in $\\text{Pa}$; $\\gamma_1$ and $\\gamma_2$ in $\\text{N}/\\text{m}^3$; $h_1$ and $h_2$ in $\\text{m}$. Use the same reference elevation when tracing between the two points."
+      },
+      {
+        name: "Differential Manometer",
+        equation: "$\\Delta p = (\\gamma_{man} - \\gamma_{fluid}) h$",
+        note: "$\\Delta p$ in $\\text{Pa}$; $\\gamma_{man}$ = unit weight of manometric fluid in $\\text{N}/\\text{m}^3$; $\\gamma_{fluid}$ = unit weight of flowing fluid in $\\text{N}/\\text{m}^3$; $h$ = manometer deflection in $\\text{m}$."
+      },
+      {
+        name: "Inclined Manometer",
+        equation: "$p = \\gamma L \\sin\\theta$",
+        note: "$p$ in $\\text{Pa}$; $\\gamma$ in $\\text{N}/\\text{m}^3$; $L$ = length along the inclined tube in $\\text{m}$; $\\theta$ = angle of inclination from the horizontal."
+      },
+      {
+        name: "Piezometer",
+        equation: "$p = \\gamma h$",
+        note: "$p$ in $\\text{Pa}$; $\\gamma$ in $\\text{N}/\\text{m}^3$; $h$ = height of liquid column in $\\text{m}$. Suitable for measuring positive gage pressure in liquids."
+      }
+    ]
+  }
+  ,{
+    id: "hyd-05",
+    course: "hydraulics",
+    moduleNumber: "Chapter 2",
+    title: "Static Pressure Variations Part 3 — Manometers",
+    youtubeId: "d6fLEBPiJZ8",
+    description:
+      "Presents worked sample problems on manometers, applying the manometer equation to multi-fluid systems and differential manometer configurations. Covers step-by-step pressure tracing through connected tubes and verification of computed pressure differences between points in a fluid system.",
+    formulas: [
+      {
+        name: "Manometer Equation (Multi-Fluid)",
+        equation: "$p_A + \\sum_{down} \\gamma_i h_i - \\sum_{up} \\gamma_i h_i = p_B$",
+        note: "$p_A$ and $p_B$ in $\\text{Pa}$; $\\gamma_i$ in $\\text{N}/\\text{m}^3$; $h_i$ in $\\text{m}$. Trace a continuous path from $A$ to $B$, adding for downward segments and subtracting for upward segments."
+      },
+      {
+        name: "Pressure Difference",
+        equation: "$\\Delta p = p_A - p_B$",
+        note: "$\\Delta p$ in $\\text{Pa}$; positive value indicates higher pressure at point $A$."
+      },
+      {
+        name: "Differential Manometer",
+        equation: "$\\Delta p = (\\gamma_{man} - \\gamma_{fluid}) h$",
+        note: "$\\Delta p$ in $\\text{Pa}$; $\\gamma_{man}$ and $\\gamma_{fluid}$ in $\\text{N}/\\text{m}^3$; $h$ = manometer deflection in $\\text{m}$."
+      },
+      {
+        name: "Simple U-Tube Manometer",
+        equation: "$p_A + \\gamma_1 h_1 - \\gamma_2 h_2 = p_B$",
+        note: "$p_A$ and $p_B$ in $\\text{Pa}$; $\\gamma_1$ and $\\gamma_2$ in $\\text{N}/\\text{m}^3$; $h_1$ and $h_2$ in $\\text{m}$."
+      },
+      {
+        name: "Inclined Manometer",
+        equation: "$p = \\gamma L \\sin\\theta$",
+        note: "$p$ in $\\text{Pa}$; $\\gamma$ in $\\text{N}/\\text{m}^3$; $L$ in $\\text{m}$; $\\theta$ in degrees from the horizontal."
+      }
+    ]
+  }
+  ,{
+    id: "hyd-06",
+    course: "hydraulics",
+    moduleNumber: "Chapter 3",
+    title: "Hydrostatic Force on Surfaces Part 1",
+    youtubeId: "9sH8VccJSEA",
+    description:
+      "Introduces the concept of hydrostatic force on plane and curved surfaces, covering the derivation of the total force formula and the location of the center of pressure. Explains the horizontal and vertical components of force on curved surfaces and the direction of the resultant force.",
+    formulas: [
+      {
+        name: "Total Hydrostatic Force on a Plane Surface",
+        equation: "$F = \\gamma \\bar{h} A$",
+        note: "$F$ in $\\text{N}$; $\\gamma$ = unit weight of fluid in $\\text{N}/\\text{m}^3$; $\\bar{h}$ = depth from free surface to the centroid of the area in $\\text{m}$; $A$ = submerged area in $\\text{m}^2$."
+      },
+      {
+        name: "Center of Pressure — Inclined Plane Surface",
+        equation: "$y_p = \\bar{y} + \\dfrac{I_{cg}}{A \\bar{y}}$",
+        note: "$y_p$ and $\\bar{y}$ in $\\text{m}$ measured along the incline from the free surface to the center of pressure and centroid respectively; $I_{cg}$ = moment of inertia about the centroidal axis parallel to the free surface in $\\text{m}^4$; $A$ in $\\text{m}^2$."
+      },
+      {
+        name: "Center of Pressure — Vertical Plane Surface",
+        equation: "$h_p = \\bar{h} + \\dfrac{I_{cg}}{A \\bar{h}}$",
+        note: "$h_p$ and $\\bar{h}$ in $\\text{m}$; $I_{cg}$ in $\\text{m}^4$; $A$ in $\\text{m}^2$. The center of pressure is always below the centroid."
+      },
+      {
+        name: "Horizontal Component on a Curved Surface",
+        equation: "$F_H = \\gamma \\bar{h} A_v$",
+        note: "$F_H$ in $\\text{N}$; $A_v$ = vertical projection of the curved surface in $\\text{m}^2$; $\\bar{h}$ = depth to the centroid of the projected area in $\\text{m}$."
+      },
+      {
+        name: "Vertical Component on a Curved Surface",
+        equation: "$F_V = \\gamma V$",
+        note: "$F_V$ in $\\text{N}$; $V$ = volume of real or imaginary liquid directly above the curved surface in $\\text{m}^3$; $\\gamma$ in $\\text{N}/\\text{m}^3$."
+      },
+      {
+        name: "Resultant Hydrostatic Force",
+        equation: "$F_R = \\sqrt{F_H^2 + F_V^2}$",
+        note: "$F_R$, $F_H$, and $F_V$ in $\\text{N}$."
+      },
+      {
+        name: "Direction of Resultant Force",
+        equation: "$\\theta = \\tan^{-1}\\left(\\dfrac{F_V}{F_H}\\right)$",
+        note: "$\\theta$ in degrees measured from the horizontal; the resultant acts through the center of curvature for a circular arc."
+      },
+      {
+        name: "Moment of Inertia — Rectangle",
+        equation: "$I_{cg} = \\dfrac{b h^3}{12}$",
+        note: "$I_{cg}$ in $\\text{m}^4$; $b$ = base width in $\\text{m}$; $h$ = height in $\\text{m}$, with the axis passing through the centroid parallel to $b$."
+      },
+      {
+        name: "Moment of Inertia — Circle",
+        equation: "$I_{cg} = \\dfrac{\\pi d^4}{64}$",
+        note: "$I_{cg}$ in $\\text{m}^4$; $d$ = diameter in $\\text{m}$; the axis passes through the center."
       }
     ]
   }
