@@ -27,15 +27,29 @@ body {
   line-height: 1.6;
 }
 
+/* Buttons and inputs previously only inherited font-family, which left
+   buttons with UA font-size/line-height. `font: inherit` fixes sizing,
+   weight, and line-height consistently. */
 button,
 input {
-  font-family: inherit;
+  font: inherit;
 }
 
+/* Focus: navy outline has strong contrast on light surfaces; the header
+   nav switches to yellow because it sits on navy. */
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid var(--yellow-hover);
+  outline: 3px solid var(--navy-dark);
   outline-offset: 2px;
+}
+
+.site-header .nav-btn:focus-visible {
+  outline-color: var(--yellow-accent);
+}
+
+/* Module list scroll container clips outward outlines, so draw inside. */
+.module-item:focus-visible {
+  outline-offset: -3px;
 }
 
 .container {
@@ -350,6 +364,8 @@ input:focus-visible {
 }
 
 .btn-primary {
+  display: inline-block;
+  text-decoration: none;
   background: var(--navy-dark);
   color: var(--white);
   border: 2px solid var(--navy-dark);
@@ -365,9 +381,10 @@ input:focus-visible {
   color: var(--navy-dark);
 }
 
+/* min() prevents fixed 340px tracks from overflowing narrow viewports. */
 .formula-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -378,6 +395,7 @@ input:focus-visible {
   border-radius: var(--radius);
   padding: 18px;
   break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .formula-card h3 {
@@ -423,10 +441,10 @@ input:focus-visible {
   overflow-y: hidden;
 }
 
-/* Calculators */
+/* Calculators & Problem Solver Cards */
 .calc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
   gap: 24px;
 }
 
@@ -488,6 +506,12 @@ input:focus-visible {
   display: block;
 }
 
+.empty-state {
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
 /* Footer */
 .site-footer {
   background: var(--navy-dark);
@@ -515,6 +539,17 @@ input:focus-visible {
   }
 }
 
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Print Styles for Clean PDF Formula Sheets */
 @media print {
   body {
@@ -523,7 +558,10 @@ input:focus-visible {
   }
 
   .no-print,
-  .main-nav {
+  .main-nav,
+  .controls-bar,
+  .site-footer,
+  button {
     display: none !important;
   }
 
@@ -534,7 +572,13 @@ input:focus-visible {
     padding: 10px 0;
   }
 
+  .subtitle {
+    color: #000000 !important;
+  }
+
   .brand-badge {
+    background: #ffffff !important;
+    color: #000000 !important;
     border: 1px solid #000000;
   }
 
@@ -551,11 +595,28 @@ input:focus-visible {
     border-top: 3px solid #000000;
   }
 
-  .equation-block {
+  .formula-card h3,
+  .equation-math {
+    color: #000000 !important;
+  }
+
+  .badge {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #000000;
+  }
+
+  .equation-block,
+  .katex-display {
     overflow: visible;
   }
 
   .formula-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .calc-result {
+    display: none !important;
   }
 }
