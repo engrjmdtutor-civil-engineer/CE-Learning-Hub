@@ -2031,7 +2031,7 @@ const MODULES_DATA = [
 const SOLVERS_DATA = [
   {
     id: "solver-beam-reactions",
-    course: "strength",
+    course: "statics",
     title: "Simply Supported Beam Support Reactions",
     summary: "Interactive SI solver for reactions, force components, and step-by-step equilibrium.",
     url: "solvers/beam-solver.html",
