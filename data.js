@@ -60,16 +60,6 @@ const MODULES_DATA = [
       "Continues the review of force mechanics with worked sample problems on the resultant and direction of concurrent force systems, moments about a point, support reactions, and the application of equilibrium equations to determine unknown forces in statically determinate systems.",
     formulas: [
       {
-        name: "Resultant of Concurrent Coplanar Forces",
-        equation: "$R = \\sqrt{\\left(\\sum F_x\\right)^2 + \\left(\\sum F_y\\right)^2}$",
-        note: "$R$ in $\\text{N}$; $\\sum F_x$ and $\\sum F_y$ in $\\text{N}$."
-      },
-      {
-        name: "Equilibrium Equations",
-        equation: "$\\sum F_x = 0, \\qquad \\sum F_y = 0, \\qquad \\sum M = 0$",
-        note: "Use with a complete free-body diagram; moments in $\\text{N}\\cdot\\text{mm}$ or $\\text{N}\\cdot\\text{m}$."
-      },
-      {
         name: "Moment Equilibrium about a Point",
         equation: "$\\sum M_A = 0$",
         note: "$M_A$ in $\\text{N}\\cdot\\text{mm}$ or $\\text{N}\\cdot\\text{m}$; choose point $A$ to eliminate one unknown reaction."
@@ -78,16 +68,6 @@ const MODULES_DATA = [
         name: "Simply Supported Beam Reactions — Point Load",
         equation: "$R_A = \\dfrac{P b}{L}, \\qquad R_B = \\dfrac{P a}{L}$",
         note: "$R_A$ and $R_B$ in $\\text{N}$; $P$ in $\\text{N}$; $a$ and $b$ = distances from supports to the load in $\\text{mm}$ or $\\text{m}$; $L = a + b$ in $\\text{mm}$ or $\\text{m}$."
-      },
-      {
-        name: "Force Components",
-        equation: "$F_x = F \\cos\\theta, \\qquad F_y = F \\sin\\theta$",
-        note: "$F$ in $\\text{N}$; $\\theta$ in degrees from the horizontal."
-      },
-      {
-        name: "Resultant of Parallel Forces",
-        equation: "$R = \\sum F, \\qquad x_R = \\dfrac{\\sum M_O}{R}$",
-        note: "$R$ in $\\text{N}$; $x_R$ in $\\text{mm}$ or $\\text{m}$; $\\sum M_O$ in $\\text{N}\\cdot\\text{mm}$ or $\\text{N}\\cdot\\text{m}$."
       }
     ]
   },
@@ -99,33 +79,7 @@ const MODULES_DATA = [
     youtubeId: "Blb5ZMMkCi4",
     description:
       "Presents an additional worked sample problem on force mechanics, applying equilibrium equations, moment summation, and force resolution to solve for unknown reactions and internal forces in a statically determinate structure.",
-    formulas: [
-      {
-        name: "Equilibrium Equations",
-        equation: "$\\sum F_x = 0, \\qquad \\sum F_y = 0, \\qquad \\sum M = 0$",
-        note: "Apply to the free-body diagram of the entire structure or a selected part."
-      },
-      {
-        name: "Moment of a Force about a Point",
-        equation: "$M_O = F d$",
-        note: "$M_O$ in $\\text{N}\\cdot\\text{mm}$ or $\\text{N}\\cdot\\text{m}$; $F$ in $\\text{N}$; $d$ in $\\text{mm}$ or $\\text{m}$."
-      },
-      {
-        name: "Resultant of Concurrent Forces",
-        equation: "$R = \\sqrt{\\left(\\sum F_x\\right)^2 + \\left(\\sum F_y\\right)^2}$",
-        note: "$R$ in $\\text{N}$; $\\sum F_x$ and $\\sum F_y$ in $\\text{N}$."
-      },
-      {
-        name: "Moment Equilibrium about a Joint",
-        equation: "$\\sum M_A = 0$",
-        note: "$M_A$ in $\\text{N}\\cdot\\text{mm}$ or $\\text{N}\\cdot\\text{m}$; select $A$ to eliminate an unknown force that passes through $A$."
-      },
-      {
-        name: "Force Resolution",
-        equation: "$F_x = F \\cos\\theta, \\qquad F_y = F \\sin\\theta$",
-        note: "$F$ in $\\text{N}$; $\\theta$ in degrees."
-      }
-    ]
+    formulas: []
   },
   {
     id: "som-04",
@@ -208,11 +162,6 @@ const MODULES_DATA = [
         note: "$\\tau$ in $\\text{MPa}$; $P$ in $\\text{N}$; $d$ = punch diameter in $\\text{mm}$; $t$ = plate thickness in $\\text{mm}$."
       },
       {
-        name: "Shear Stress on an Inclined Plane under Axial Load",
-        equation: "$\\tau_\\theta = \\dfrac{\\sigma}{2}\\sin 2\\theta$",
-        note: "$\\tau_\\theta$ and $\\sigma = P/A$ in $\\text{MPa}$; $\\theta$ in degrees; maximum at $\\theta = 45^\\circ$."
-      },
-      {
         name: "Shear Strain",
         equation: "$\\gamma = \\dfrac{\\delta_s}{L}$",
         note: "Dimensionless; $\\delta_s$ = shear displacement in $\\text{mm}$; $L$ in $\\text{mm}$."
@@ -234,34 +183,9 @@ const MODULES_DATA = [
       "Presents worked sample problems on normal, shear, and bearing stress in axially loaded members and bolted or pinned connections. Includes evaluation of stress on inclined planes, identification of the critical stress component, and verification of allowable stress and factor of safety.",
     formulas: [
       {
-        name: "Average Normal Stress",
-        equation: "$\\sigma = \\dfrac{P}{A}$",
-        note: "$\\sigma$ in $\\text{MPa}$; $P$ = axial force in $\\text{N}$; $A$ = cross-sectional area in $\\text{mm}^2$. Tension is positive and compression is negative."
-      },
-      {
-        name: "Average Shear Stress",
-        equation: "$\\tau = \\dfrac{V}{A}$",
-        note: "$\\tau$ in $\\text{MPa}$; $V$ = internal shear force in $\\text{N}$; $A$ = shear area in $\\text{mm}^2$."
-      },
-      {
         name: "Bearing Stress",
         equation: "$\\sigma_b = \\dfrac{P}{d t}$",
         note: "$\\sigma_b$ in $\\text{MPa}$; $P$ in $\\text{N}$; $d$ = bolt or pin diameter in $\\text{mm}$; $t$ = plate thickness in $\\text{mm}$."
-      },
-      {
-        name: "Normal Stress on an Inclined Plane",
-        equation: "$\\sigma_\\theta = \\sigma \\cos^2\\theta$",
-        note: "$\\sigma_\\theta$ and $\\sigma$ in $\\text{MPa}$; $\\theta$ in degrees measured from the normal to the cross section."
-      },
-      {
-        name: "Shear Stress on an Inclined Plane",
-        equation: "$\\tau_\\theta = \\sigma \\sin\\theta \\cos\\theta = \\dfrac{\\sigma}{2}\\sin 2\\theta$",
-        note: "$\\tau_\\theta$ and $\\sigma$ in $\\text{MPa}$; maximum shear stress occurs at $\\theta = 45^\\circ$."
-      },
-      {
-        name: "Allowable Stress",
-        equation: "$\\sigma_{allow} = \\dfrac{\\sigma_{fail}}{FS}$",
-        note: "$\\sigma_{allow}$ and $\\sigma_{fail}$ in $\\text{MPa}$; $FS$ = factor of safety, dimensionless. Use yield or ultimate stress as appropriate."
       }
     ]
   },
@@ -275,24 +199,9 @@ const MODULES_DATA = [
       "Covers worked sample problems on axial deformation of prismatic and stepped members under axial loads. Applies the axial deformation formula to single and multi-segment bars, evaluates normal strain and stress from deformation, and verifies compatibility of displacements in connected members.",
     formulas: [
       {
-        name: "Axial Deformation",
-        equation: "$\\delta = \\dfrac{P L}{A E}$",
-        note: "$\\delta$ in $\\text{mm}$; $P$ in $\\text{N}$; $L$ in $\\text{mm}$; $A$ in $\\text{mm}^2$; $E$ in $\\text{MPa}$."
-      },
-      {
         name: "Total Axial Deformation — Multi-Segment Bar",
         equation: "$\\delta_{total} = \\sum \\dfrac{P_i L_i}{A_i E_i}$",
         note: "$\\delta_{total}$ in $\\text{mm}$; sum over each segment with constant $P_i$, $L_i$, $A_i$, and $E_i$; use tension positive and compression negative."
-      },
-      {
-        name: "Normal Strain",
-        equation: "$\\varepsilon = \\dfrac{\\delta}{L}$",
-        note: "$\\varepsilon$ dimensionless; $\\delta$ and $L$ in $\\text{mm}$."
-      },
-      {
-        name: "Hooke's Law — Uniaxial",
-        equation: "$\\sigma = E \\varepsilon$",
-        note: "$\\sigma$ and $E$ in $\\text{MPa}$; $\\varepsilon$ dimensionless."
       },
       {
         name: "Axial Stiffness",
@@ -316,16 +225,6 @@ const MODULES_DATA = [
       "Presents a worked sample problem on axial deformation involving a stepped or compound bar under concentrated axial loads. Determines the internal axial force in each segment, computes individual and total deformations, and applies compatibility to verify the displacement of the loaded point.",
     formulas: [
       {
-        name: "Axial Deformation",
-        equation: "$\\delta = \\dfrac{P L}{A E}$",
-        note: "$\\delta$ in $\\text{mm}$; $P$ in $\\text{N}$; $L$ in $\\text{mm}$; $A$ in $\\text{mm}^2$; $E$ in $\\text{MPa}$."
-      },
-      {
-        name: "Total Deformation",
-        equation: "$\\delta_{total} = \\sum \\delta_i = \\sum \\dfrac{P_i L_i}{A_i E_i}$",
-        note: "$\\delta_{total}$ in $\\text{mm}$; sum segment deformations with consistent sign convention."
-      },
-      {
         name: "Internal Axial Force by Sectioning",
         equation: "$P_{internal} = \\sum F_{axial}$",
         note: "$P_{internal}$ in $\\text{N}$; sum forces on one side of the cut using the free-body diagram."
@@ -339,11 +238,6 @@ const MODULES_DATA = [
         name: "Normal Stress Check",
         equation: "$\\sigma = \\dfrac{P}{A} \\leq \\sigma_{allow}$",
         note: "$\\sigma$ and $\\sigma_{allow}$ in $\\text{MPa}$; $P$ in $\\text{N}$; $A$ in $\\text{mm}^2$."
-      },
-      {
-        name: "Normal Strain",
-        equation: "$\\varepsilon = \\dfrac{\\delta}{L}$",
-        note: "$\\varepsilon$ dimensionless; $\\delta$ and $L$ in $\\text{mm}$."
       }
     ]
   },
@@ -365,11 +259,6 @@ const MODULES_DATA = [
         name: "Thermal Deformation",
         equation: "$\\delta_T = \\alpha L \\Delta T$",
         note: "$\\delta_T$ in $\\text{mm}$; $\\alpha$ = coefficient of thermal expansion in $1/\\text{°C}$; $L$ in $\\text{mm}$; $\\Delta T$ in $\\text{°C}$."
-      },
-      {
-        name: "Mechanical Deformation",
-        equation: "$\\delta_P = \\dfrac{P L}{A E}$",
-        note: "$\\delta_P$ in $\\text{mm}$; $P$ in $\\text{N}$; $L$ in $\\text{mm}$; $A$ in $\\text{mm}^2$; $E$ in $\\text{MPa}$."
       },
       {
         name: "Thermal Stress — Fully Restrained Bar",
@@ -468,7 +357,7 @@ const MODULES_DATA = [
         note: "$M$ in N·mm; $V$ in N; $x$ in mm."
       },
       {
-        name: "Equilibrium Equations",
+        name: "Equilibrium Equations (Beam)",
         equation: "$\\sum F_y = 0, \\qquad \\sum M = 0$",
         note: "Applied to the free-body diagram of the beam or of a cut segment; moments in N·mm."
       }
@@ -482,16 +371,6 @@ const MODULES_DATA = [
     youtubeId: "U6uBznIRr38",
     description: "Demonstrates the construction of shear and moment diagrams using both the function method and the area method on the same beam problem. Covers derivation of shear and moment equations, evaluation of areas under the load and shear diagrams, and verification that both methods produce identical diagrams.",
     formulas: [
-      {
-        name: "Shear Function (Function Method)",
-        equation: "$V(x) = \\sum F_y$",
-        note: "$V(x)$ in N; sum of vertical forces to one side of the section at position $x$ in mm."
-      },
-      {
-        name: "Moment Function (Function Method)",
-        equation: "$M(x) = \\sum M_{\\text{section}}$",
-        note: "$M(x)$ in N·mm; sum of moments about the section at position $x$ in mm."
-      },
       {
         name: "Change in Shear (Area Method)",
         equation: "$V_2 - V_1 = \\text{area under load diagram}$",
@@ -531,26 +410,6 @@ const MODULES_DATA = [
         name: "Area Under Load Diagram — Triangular Load",
         equation: "$\\Delta V = -\\dfrac{1}{2} w_0 L$",
         note: "$\\Delta V$ in N; $w_0$ = peak triangular load in N/mm; $L$ = base length in mm."
-      },
-      {
-        name: "Area Under Shear Diagram — Change in Moment",
-        equation: "$\\Delta M = \\text{area of shear diagram}$",
-        note: "$\\Delta M$ in N·mm; area computed from the shear diagram between two points in mm."
-      },
-      {
-        name: "Concentrated Load Jump in Shear",
-        equation: "$V_{\\text{after}} = V_{\\text{before}} - P$",
-        note: "$V_{\\text{after}}$ and $V_{\\text{before}}$ in N; $P$ in N; the shear diagram drops by $P$ at the load point for a downward load."
-      },
-      {
-        name: "Concentrated Moment Jump in Moment",
-        equation: "$M_{\\text{after}} = M_{\\text{before}} + M_0$",
-        note: "$M_{\\text{after}}$ and $M_{\\text{before}}$ in N·mm; $M_0$ in N·mm; the moment diagram jumps by the magnitude of the applied moment."
-      },
-      {
-        name: "Equilibrium Check",
-        equation: "$\\sum F_y = 0, \\qquad \\sum M = 0$",
-        note: "Used to compute reactions before constructing the diagrams; forces in N; moments in N·mm."
       }
     ]
   },
@@ -569,38 +428,13 @@ const MODULES_DATA = [
         note: "Applied to the free-body diagram of the entire beam before constructing the diagrams; forces in N, moments in N·mm."
       },
       {
-        name: "Change in Shear from Uniform Load",
-        equation: "$\\Delta V = -w L$",
-        note: "$\\Delta V$ in N; $w$ = uniform load in N/mm; $L$ = length of loaded segment in mm. Downward load reduces shear in the area-method sign convention."
-      },
-      {
-        name: "Change in Shear from Triangular Load",
-        equation: "$\\Delta V = -\\dfrac{1}{2} w_0 L$",
-        note: "$\\Delta V$ in N; $w_0$ = peak triangular load in N/mm; $L$ = base length in mm."
-      },
-      {
-        name: "Change in Moment from Shear Diagram Area",
-        equation: "$\\Delta M = \\text{area under shear diagram}$",
-        note: "$\\Delta M$ in N·mm; area is computed between two sections along the beam using the shear diagram in N and the segment length in mm."
-      },
-      {
-        name: "Jump in Shear at a Concentrated Load",
-        equation: "$V_{\\text{after}} = V_{\\text{before}} - P$",
-        note: "$V_{\\text{after}}$ and $V_{\\text{before}}$ in N; $P$ = downward concentrated load in N."
-      },
-      {
-        name: "Jump in Moment at a Concentrated Moment",
-        equation: "$M_{\\text{after}} = M_{\\text{before}} + M_0$",
-        note: "$M_{\\text{after}}$ and $M_{\\text{before}}$ in N·mm; $M_0$ = applied concentrated moment in N·mm."
-      },
-      {
         name: "Diagram Closure Check",
         equation: "$V_{\\text{end}} = 0, \\qquad M_{\\text{end}} = 0$",
         note: "For a simply supported beam with no applied end moment, the shear and moment diagrams must close to zero at the right end; values in N and N·mm."
       }
     ]
-  }
-  ,{
+  },
+  {
     id: "som-15",
     course: "strength",
     moduleNumber: "Chapter 5",
@@ -608,26 +442,6 @@ const MODULES_DATA = [
     youtubeId: "6MwB7ha18uc",
     description: "Introduces the flexure formula for bending stress in beams, covering its derivation from the moment-curvature relationship, the assumption that plane sections remain plane, the linear distribution of strain and stress across the depth, and the location of the neutral axis at the centroid. Explains the roles of moment of inertia, distance from the neutral axis, and section modulus in determining maximum bending stress.",
     formulas: [
-      {
-        name: "Flexure Formula",
-        equation: "$\\sigma = -\\dfrac{M y}{I}$",
-        note: "$\\sigma$ in MPa; $M$ in N·mm; $y$ = distance from neutral axis in mm (positive upward); $I$ = moment of inertia about the neutral axis in mm⁴."
-      },
-      {
-        name: "Maximum Bending Stress",
-        equation: "$\\sigma_{max} = \\dfrac{M c}{I} = \\dfrac{M}{S}$",
-        note: "$\\sigma_{max}$ in MPa; $c$ = distance from neutral axis to extreme fiber in mm; $S$ = section modulus in mm³."
-      },
-      {
-        name: "Section Modulus",
-        equation: "$S = \\dfrac{I}{c}$",
-        note: "$S$ in mm³; $I$ in mm⁴; $c$ in mm."
-      },
-      {
-        name: "Moment-Curvature Relationship",
-        equation: "$\\dfrac{1}{\\rho} = \\dfrac{M}{E I}$",
-        note: "$\\rho$ = radius of curvature in mm; $M$ in N·mm; $E$ in MPa; $I$ in mm⁴."
-      },
       {
         name: "Strain Distribution",
         equation: "$\\varepsilon = -\\dfrac{y}{\\rho}$",
@@ -639,8 +453,8 @@ const MODULES_DATA = [
         note: "Condition that locates the neutral axis at the centroid of the cross section; $y$ in mm from the neutral axis; $A$ in mm²."
       }
     ]
-  }
-  ,{
+  },
+  {
     id: "som-16",
     course: "strength",
     moduleNumber: "Chapter 5",
@@ -648,16 +462,6 @@ const MODULES_DATA = [
     youtubeId: "umZuUjfp3Js",
     description: "Presents sample problems applying the flexure formula to determine bending stresses in beams with various cross sections. Covers calculation of centroid and moment of inertia for built-up and composite sections, evaluation of maximum tensile and compressive bending stresses, and verification against allowable stresses.",
     formulas: [
-      {
-        name: "Flexure Formula",
-        equation: "$\\sigma = -\\dfrac{M y}{I}$",
-        note: "$\\sigma$ in MPa; $M$ in N·mm; $y$ in mm from neutral axis; $I$ in mm⁴."
-      },
-      {
-        name: "Maximum Bending Stress",
-        equation: "$\\sigma_{max} = \\dfrac{M c}{I}$",
-        note: "$\\sigma_{max}$ in MPa; $c$ = distance from neutral axis to extreme fiber in mm; $M$ in N·mm; $I$ in mm⁴."
-      },
       {
         name: "Centroid of Composite Section",
         equation: "$\\bar{y} = \\dfrac{\\sum A_i y_i}{\\sum A_i}$",
@@ -679,8 +483,8 @@ const MODULES_DATA = [
         note: "$\\sigma_{max}$ and $\\sigma_{allow}$ in MPa; verify that the computed maximum bending stress does not exceed the allowable value."
       }
     ]
-  }
-  ,{
+  },
+  {
     id: "som-17",
     course: "strength",
     moduleNumber: "Chapter 5",
@@ -689,21 +493,6 @@ const MODULES_DATA = [
     description:
       "Walks through a sample problem comparing two built-up cross sections subjected to a given bending moment to determine which section produces the lower maximum bending stress. Covers symmetry and centroidal distance to the extreme fiber, composite moment of inertia via the transfer formula (parallel axis theorem), and flexural stress evaluation for beam sizing and allowable stress checks.",
     formulas: [
-      {
-        name: "Maximum Bending Stress (Flexure Formula)",
-        equation: "$f_b = \\dfrac{M c}{I_x}$",
-        note: "$f_b$ in $\\text{MPa}$ ($\\text{N}/\\text{mm}^2$), $M$ in $\\text{N}\\cdot\\text{mm}$ (convert $\\text{kN}\\cdot\\text{m}$ by multiplying by $10^6$), $c$ in $\\text{mm}$ from neutral axis to extreme fiber, and $I_x$ in $\\text{mm}^4$; consistent with NSCP and AISC flexural stress conventions."
-      },
-      {
-        name: "General Bending Stress at Any Fiber",
-        equation: "$f_b(y) = \\dfrac{M y}{I_x}$",
-        note: "$f_b(y)$ in $\\text{MPa}$, $M$ in $\\text{N}\\cdot\\text{mm}$, $y$ in $\\text{mm}$ measured from the centroidal neutral axis to any point across the depth, and $I_x$ in $\\text{mm}^4$."
-      },
-      {
-        name: "Transfer Formula (Parallel Axis Theorem)",
-        equation: "$I_x = \\sum (I_{gx} + A d^2)$",
-        note: "$I_x$ and $I_{gx}$ in $\\text{mm}^4$, $A$ in $\\text{mm}^2$, and $d$ in $\\text{mm}$ perpendicular distance between the individual sub-area centroid and the overall section neutral axis."
-      },
       {
         name: "Centroidal Moment of Inertia of a Rectangle",
         equation: "$I_{gx} = \\dfrac{b h^3}{12}$",
@@ -764,11 +553,6 @@ const MODULES_DATA = [
         name: "Nominal Tensile Rupture Strength",
         equation: "$P_n = F_u A_e$",
         note: "$P_n$ in $\\text{N}$; $F_u$ = specified minimum tensile strength in $\\text{MPa}$; $A_e$ = effective net area in $\\text{mm}^2$. In NSCP/AISC, $A_e = U A_n$, where $U$ is the shear lag factor."
-      },
-      {
-        name: "Design Tensile Strength (LRFD)",
-        equation: "$\\phi_t P_n = \\phi_t F_u A_e$",
-        note: "$\\phi_t = 0.75$ for tensile rupture; use $\\phi_t = 0.90$ for tensile yielding in the gross section. Compare all limit states and adopt the smallest design strength."
       }
     ]
   },
@@ -864,41 +648,6 @@ const MODULES_DATA = [
       "Presents the first set of worked sample problems on the design of steel compression members using NSCP/AISC provisions. Applies the flexural buckling equations to determine the effective length, slenderness ratio, elastic and critical buckling stresses, and the LRFD design compressive strength for given column sections. Includes checks for slender compression elements and identification of the governing limit state.",
     formulas: [
       {
-        name: "Euler Critical Buckling Load",
-        equation: "$P_{cr} = \\dfrac{\\pi^2 E I}{(K L)^2}$",
-        note: "$P_{cr}$ in $\\text{N}$; $E$ = modulus of elasticity of steel, $200{,}000\\text{ MPa}$; $I$ = moment of inertia about the buckling axis in $\\text{mm}^4$; $K$ = effective length factor; $L$ = unbraced length in $\\text{mm}$."
-      },
-      {
-        name: "Slenderness Ratio",
-        equation: "$\\lambda = \\dfrac{K L}{r}$",
-        note: "$\\lambda$ dimensionless; $K L$ = effective length in $\\text{mm}$; $r$ = radius of gyration in $\\text{mm}$. Use the larger of $KL_x/r_x$ and $KL_y/r_y$ to govern."
-      },
-      {
-        name: "Radius of Gyration",
-        equation: "$r = \\sqrt{\\dfrac{I}{A_g}}$",
-        note: "$r$ in $\\text{mm}$; $I$ = moment of inertia about the axis considered in $\\text{mm}^4$; $A_g$ = gross cross-sectional area in $\\text{mm}^2$."
-      },
-      {
-        name: "Elastic Buckling Stress",
-        equation: "$F_e = \\dfrac{\\pi^2 E}{(K L / r)^2}$",
-        note: "$F_e$ in $\\text{MPa}$; $E = 200{,}000\\text{ MPa}$; $K L / r$ = slenderness ratio."
-      },
-      {
-        name: "Critical Flexural Buckling Stress — Inelastic Range",
-        equation: "$F_{cr} = \\left(0.658^{F_y / F_e}\\right) F_y \\quad \\text{for} \\quad \\dfrac{F_y}{F_e} \\leq 2.25$",
-        note: "$F_{cr}$ in $\\text{MPa}$; $F_y$ = specified minimum yield stress in $\\text{MPa}$; $F_e$ = elastic buckling stress in $\\text{MPa}$."
-      },
-      {
-        name: "Critical Flexural Buckling Stress — Elastic Range",
-        equation: "$F_{cr} = 0.877 F_e \\quad \\text{for} \\quad \\dfrac{F_y}{F_e} > 2.25$",
-        note: "Applies when the column is slender and buckling occurs in the elastic range; $F_{cr}$ and $F_e$ in $\\text{MPa}$."
-      },
-      {
-        name: "Design Compressive Strength (LRFD)",
-        equation: "$\\phi_c P_n = \\phi_c F_{cr} A_g$",
-        note: "$\\phi_c P_n$ in $\\text{N}$ or $\\text{kN}$ ($1\\text{ kN} = 1,000\\text{ N}$); $\\phi_c = 0.90$ for compression members per NSCP/AISC; $F_{cr}$ in $\\text{MPa}$; $A_g$ = gross area in $\\text{mm}^2$."
-      },
-      {
         name: "Effective Width of Slender Compression Elements",
         equation: "$b_e = 1.92\\,t\\sqrt{\\dfrac{E}{f}}\\left[1 - \\dfrac{0.38}{b/t}\\sqrt{\\dfrac{E}{f}}\\right] \\leq b$",
         note: "$b_e$ = effective width in $\\text{mm}$; $b$ = flat width in $\\text{mm}$; $t$ = element thickness in $\\text{mm}$; $f$ = computed elastic compressive stress in $\\text{MPa}$; $E = 200{,}000\\text{ MPa}$."
@@ -914,46 +663,6 @@ const MODULES_DATA = [
     description:
       "Presents worked sample problems on the design of steel compression members using NSCP/AISC provisions. Applies the flexural buckling equations to determine the effective length, slenderness ratio, elastic and critical buckling stresses, and the LRFD design compressive strength for given column sections. Includes checks for local buckling of slender elements and selection of the governing limit state.",
     formulas: [
-      {
-        name: "Euler Critical Buckling Load",
-        equation: "$P_{cr} = \\dfrac{\\pi^2 E I}{(K L)^2}$",
-        note: "$P_{cr}$ in $\\text{N}$; $E$ = modulus of elasticity of steel, $200{,}000\\text{ MPa}$; $I$ = moment of inertia about the buckling axis in $\\text{mm}^4$; $K$ = effective length factor; $L$ = unbraced length in $\\text{mm}$."
-      },
-      {
-        name: "Slenderness Ratio",
-        equation: "$\\lambda = \\dfrac{K L}{r}$",
-        note: "$\\lambda$ dimensionless; $K L$ = effective length in $\\text{mm}$; $r$ = radius of gyration in $\\text{mm}$. Use the larger of $KL_x/r_x$ and $KL_y/r_y$ to govern."
-      },
-      {
-        name: "Radius of Gyration",
-        equation: "$r = \\sqrt{\\dfrac{I}{A_g}}$",
-        note: "$r$ in $\\text{mm}$; $I$ = moment of inertia about the axis considered in $\\text{mm}^4$; $A_g$ = gross cross-sectional area in $\\text{mm}^2$."
-      },
-      {
-        name: "Elastic Buckling Stress",
-        equation: "$F_e = \\dfrac{\\pi^2 E}{(K L / r)^2}$",
-        note: "$F_e$ in $\\text{MPa}$; $E = 200{,}000\\text{ MPa}$; $K L / r$ = slenderness ratio."
-      },
-      {
-        name: "Critical Flexural Buckling Stress — Inelastic Range",
-        equation: "$F_{cr} = \\left(0.658^{F_y / F_e}\\right) F_y \\quad \\text{for} \\quad \\dfrac{F_y}{F_e} \\leq 2.25$",
-        note: "$F_{cr}$ in $\\text{MPa}$; $F_y$ = specified minimum yield stress in $\\text{MPa}$; $F_e$ = elastic buckling stress in $\\text{MPa}$."
-      },
-      {
-        name: "Critical Flexural Buckling Stress — Elastic Range",
-        equation: "$F_{cr} = 0.877 F_e \\quad \\text{for} \\quad \\dfrac{F_y}{F_e} > 2.25$",
-        note: "Applies when the column is slender and buckling occurs in the elastic range; $F_{cr}$ and $F_e$ in $\\text{MPa}$."
-      },
-      {
-        name: "Design Compressive Strength (LRFD)",
-        equation: "$\\phi_c P_n = \\phi_c F_{cr} A_g$",
-        note: "$\\phi_c P_n$ in $\\text{N}$ or $\\text{kN}$ ($1\\text{ kN} = 1,000\\text{ N}$); $\\phi_c = 0.90$ for compression members per NSCP/AISC; $F_{cr}$ in $\\text{MPa}$; $A_g$ = gross area in $\\text{mm}^2$."
-      },
-      {
-        name: "Effective Width of Slender Compression Elements",
-        equation: "$b_e = 1.92\\,t\\sqrt{\\dfrac{E}{f}}\\left[1 - \\dfrac{0.38}{b/t}\\sqrt{\\dfrac{E}{f}}\\right] \\leq b$",
-        note: "$b_e$ = effective width in $\\text{mm}$; $b$ = flat width in $\\text{mm}$; $t$ = element thickness in $\\text{mm}$; $f$ = computed elastic compressive stress in $\\text{MPa}$; $E = 200{,}000\\text{ MPa}$. Use the reduced effective area $A_e$ when slender elements are present."
-      },
       {
         name: "Effective Net Area for Slender Compression Elements",
         equation: "$A_e = A_g - \\sum (b - b_e)\\,t$",
@@ -979,16 +688,6 @@ const MODULES_DATA = [
         name: "Slenderness Ratio Limit",
         equation: "$\\dfrac{K L}{r} \\leq 200$",
         note: "$K$ = effective length factor, $L$ = unbraced length in $\\text{mm}$, and $r$ = governing radius of gyration in $\\text{mm}$."
-      },
-      {
-        name: "Elastic Buckling Stress (Euler)",
-        equation: "$F_e = \\dfrac{\\pi^2 E}{(KL/r)^2}$",
-        note: "$F_e$ in $\\text{MPa}$, modulus of elasticity $E$ in $\\text{MPa}$ ($E = 200{,}000\\text{ MPa}$ for structural steel), and $KL/r$ dimensionless."
-      },
-      {
-        name: "LRFD Compressive Design Strength",
-        equation: "$\\phi_c P_n = \\phi_c F_{cr} A_g$",
-        note: "$\\phi_c P_n$ in $\\text{N}$ or $\\text{kN}$, $\\phi_c = 0.90$, $F_{cr}$ in $\\text{MPa}$, and $A_g$ in $\\text{mm}^2$; verify $\\phi_c P_n \\geq P_u$."
       }
     ]
   },
@@ -1061,16 +760,6 @@ const MODULES_DATA = [
         name: "Flexural Stress Check",
         equation: "$f_b = \\dfrac{M}{S_x} \\leq F_b$",
         note: "$f_b$ in $\\text{MPa}$; $M$ in $\\text{N}\\cdot\\text{mm}$; $S_x$ in $\\text{mm}^3$; $F_b$ = allowable flexural stress in $\\text{MPa}$ where allowable-stress design is used."
-      },
-      {
-        name: "Nominal Flexural Strength — Compact Section",
-        equation: "$M_n = M_p = F_y Z_x$",
-        note: "$M_n$ in $\\text{N}\\cdot\\text{mm}$; $F_y$ in $\\text{MPa}$; $Z_x$ = plastic section modulus in $\\text{mm}^3$."
-      },
-      {
-        name: "Design Flexural Strength (LRFD)",
-        equation: "$\\phi_b M_n = 0.90 F_y Z_x$",
-        note: "$\\phi_b M_n$ in $\\text{N}\\cdot\\text{mm}$; $\\phi_b = 0.90$ per NSCP 2015/AISC 360."
       }
     ]
   },
@@ -1087,31 +776,6 @@ const MODULES_DATA = [
         name: "Moment Gradient Factor",
         equation: "$C_b = \\dfrac{12.5 M_{max}}{2.5M_{max} + 3M_A + 4M_B + 3M_C} \\leq 3.0$",
         note: "$M_{max}$ = absolute maximum moment in the unbraced segment in $\\text{N}\\cdot\\text{mm}$; $M_A$, $M_B$, $M_C$ = moments at quarter, midpoint, and three-quarter points in $\\text{N}\\cdot\\text{mm}$."
-      },
-      {
-        name: "Limiting Laterally Unbraced Length for Plastic Behavior",
-        equation: "$L_p = 1.76 r_y \\sqrt{\\dfrac{E}{F_y}}$",
-        note: "$L_p$ in $\\text{mm}$; $r_y$ in $\\text{mm}$; $E = 200{,}000\\text{ MPa}$; $F_y$ in $\\text{MPa}$."
-      },
-      {
-        name: "Limiting Laterally Unbraced Length for Elastic Buckling",
-        equation: "$L_r = 1.95 r_{ts} \\dfrac{E}{0.7F_y}\\sqrt{\\dfrac{Jc}{S_x h_o} + \\sqrt{\\left(\\dfrac{Jc}{S_x h_o}\\right)^2 + 6.76\\left(\\dfrac{0.7F_y}{E}\\right)^2}}$",
-        note: "$L_r$ in $\\text{mm}$; $r_{ts}$ = effective radius of gyration in $\\text{mm}$; $J$ = torsional constant in $\\text{mm}^4$; $h_o$ = distance between flange centroids in $\\text{mm}$."
-      },
-      {
-        name: "Nominal Flexural Strength — Inelastic LTB",
-        equation: "$M_n = C_b \\left[ M_p - (M_p - 0.7F_y S_x)\\left(\\dfrac{L_b - L_p}{L_r - L_p}\\right) \\right] \\leq M_p$",
-        note: "Applies for $L_p < L_b \\leq L_r$; $M_n$ and $M_p$ in $\\text{N}\\cdot\\text{mm}$; $L_b$ in $\\text{mm}$."
-      },
-      {
-        name: "Nominal Flexural Strength — Elastic LTB",
-        equation: "$M_n = F_{cr} S_x \\leq M_p$",
-        note: "Applies for $L_b > L_r$; $F_{cr}$ in $\\text{MPa}$; $S_x$ in $\\text{mm}^3$; $M_p$ in $\\text{N}\\cdot\\text{mm}$."
-      },
-      {
-        name: "Design Flexural Strength (LRFD)",
-        equation: "$\\phi_b M_n = 0.90 M_n$",
-        note: "$\\phi_b M_n$ in $\\text{N}\\cdot\\text{mm}$; compare with the required flexural strength $M_u$ in $\\text{N}\\cdot\\text{mm}$."
       }
     ]
   },
@@ -1197,7 +861,7 @@ const MODULES_DATA = [
       }
     ]
   },
-  
+
   // ==========================================
   // COURSE 3: HYDRAULICS
   // ==========================================
@@ -1252,43 +916,13 @@ const MODULES_DATA = [
       "Presents worked sample problems on fluid properties, applying the density, specific weight, specific gravity, viscosity, bulk modulus, and capillarity formulas to solve for unknown fluid quantities. Covers unit conversions, interpretation of specific gravity values for common fluids, and verification of computed properties against standard reference values.",
     formulas: [
       {
-        name: "Mass Density",
-        equation: "$\\rho = \\dfrac{m}{V}$",
-        note: "$\\rho$ in $\\text{kg}/\\text{m}^3$ (standard water $\\approx 1,000\\text{ kg}/\\text{m}^3$), mass $m$ in $\\text{kg}$, and volume $V$ in $\\text{m}^3$."
-      },
-      {
-        name: "Specific Weight (Unit Weight)",
-        equation: "$\\gamma = \\rho g$",
-        note: "$\\gamma$ in $\\text{N}/\\text{m}^3$ or $\\text{kN}/\\text{m}^3$ (standard water $\\approx 9,810\\text{ N}/\\text{m}^3 = 9.81\\text{ kN}/\\text{m}^3$), density $\\rho$ in $\\text{kg}/\\text{m}^3$, and $g \\approx 9.81\\text{ m}/\\text{s}^2$."
-      },
-      {
-        name: "Specific Gravity",
-        equation: "$SG = \\dfrac{\\rho}{\\rho_w} = \\dfrac{\\gamma}{\\gamma_w}$",
-        note: "Dimensionless ratio relative to pure water ($SG = 1.00$ for water, $\\approx 1.03$ for seawater, and $\\approx 13.55$ for mercury as noted in the lecture)."
-      },
-      {
         name: "Dynamic Viscosity",
         equation: "$\\tau = \\mu \\dfrac{dv}{dy}$",
         note: "$\\tau$ = shear stress in $\\text{Pa}$ ($\\text{N}/\\text{m}^2$); $\\mu$ = dynamic viscosity in $\\text{Pa}\\cdot\\text{s}$ ($\\text{N}\\cdot\\text{s}/\\text{m}^2$); $dv/dy$ = velocity gradient in $1/\\text{s}$."
-      },
-      {
-        name: "Kinematic Viscosity",
-        equation: "$\\nu = \\dfrac{\\mu}{\\rho}$",
-        note: "$\\nu$ in $\\text{m}^2/\\text{s}$, dynamic viscosity $\\mu$ in $\\text{Pa}\\cdot\\text{s}$, and density $\\rho$ in $\\text{kg}/\\text{m}^3$."
-      },
-      {
-        name: "Bulk Modulus of Elasticity",
-        equation: "$E_v = -\\dfrac{\\Delta p}{\\Delta V / V}$",
-        note: "$E_v$ and pressure change $\\Delta p$ in $\\text{Pa}$ ($\\text{N}/\\text{m}^2$), with volume change $\\Delta V$ and original volume $V$ in $\\text{m}^3$."
-      },
-      {
-        name: "Capillary Rise / Depression",
-        equation: "$h = \\dfrac{4 \\sigma \\cos\\theta}{\\gamma d}$",
-        note: "$h$ and tube diameter $d$ in $\\text{m}$, surface tension $\\sigma$ in $\\text{N}/\\text{m}$, contact angle $\\theta$ ($\\theta = 0^\\circ$ for water), and unit weight $\\gamma$ in $\\text{N}/\\text{m}^3$."
       }
     ]
-  }
-  ,{
+  },
+  {
     id: "hyd-03",
     course: "hydraulics",
     moduleNumber: "Chapter 2",
@@ -1333,8 +967,8 @@ const MODULES_DATA = [
         note: "$p_{atm}$ in $\\text{Pa}$; $\\gamma$ = unit weight of barometer fluid (mercury $\\approx 133.3\\text{ kN}/\\text{m}^3$) in $\\text{N}/\\text{m}^3$; $h$ = height of fluid column in $\\text{m}$."
       }
     ]
-  }
-  ,{
+  },
+  {
     id: "hyd-04",
     course: "hydraulics",
     moduleNumber: "Chapter 2",
@@ -1369,8 +1003,8 @@ const MODULES_DATA = [
         note: "$p$ in $\\text{Pa}$; $\\gamma$ in $\\text{N}/\\text{m}^3$; $h$ = height of liquid column in $\\text{m}$. Suitable for measuring positive gage pressure in liquids."
       }
     ]
-  }
-  ,{
+  },
+  {
     id: "hyd-05",
     course: "hydraulics",
     moduleNumber: "Chapter 2",
@@ -1380,33 +1014,13 @@ const MODULES_DATA = [
       "Presents worked sample problems on manometers, applying the manometer equation to multi-fluid systems and differential manometer configurations. Covers step-by-step pressure tracing through connected tubes and verification of computed pressure differences between points in a fluid system.",
     formulas: [
       {
-        name: "Manometer Equation (Multi-Fluid)",
-        equation: "$p_A + \\sum_{down} \\gamma_i h_i - \\sum_{up} \\gamma_i h_i = p_B$",
-        note: "$p_A$ and $p_B$ in $\\text{Pa}$; $\\gamma_i$ in $\\text{N}/\\text{m}^3$; $h_i$ in $\\text{m}$. Trace a continuous path from $A$ to $B$, adding for downward segments and subtracting for upward segments."
-      },
-      {
         name: "Pressure Difference",
         equation: "$\\Delta p = p_A - p_B$",
         note: "$\\Delta p$ in $\\text{Pa}$; positive value indicates higher pressure at point $A$."
-      },
-      {
-        name: "Differential Manometer",
-        equation: "$\\Delta p = (\\gamma_{man} - \\gamma_{fluid}) h$",
-        note: "$\\Delta p$ in $\\text{Pa}$; $\\gamma_{man}$ and $\\gamma_{fluid}$ in $\\text{N}/\\text{m}^3$; $h$ = manometer deflection in $\\text{m}$."
-      },
-      {
-        name: "Simple U-Tube Manometer",
-        equation: "$p_A + \\gamma_1 h_1 - \\gamma_2 h_2 = p_B$",
-        note: "$p_A$ and $p_B$ in $\\text{Pa}$; $\\gamma_1$ and $\\gamma_2$ in $\\text{N}/\\text{m}^3$; $h_1$ and $h_2$ in $\\text{m}$."
-      },
-      {
-        name: "Inclined Manometer",
-        equation: "$p = \\gamma L \\sin\\theta$",
-        note: "$p$ in $\\text{Pa}$; $\\gamma$ in $\\text{N}/\\text{m}^3$; $L$ in $\\text{m}$; $\\theta$ in degrees from the horizontal."
       }
     ]
-  }
-  ,{
+  },
+  {
     id: "hyd-06",
     course: "hydraulics",
     moduleNumber: "Chapter 2",
@@ -1414,40 +1028,9 @@ const MODULES_DATA = [
     youtubeId: "xiVP8rEj6hE",
     description:
       "Presents additional worked sample problems on manometers, applying the manometer equation to multi-fluid systems, differential manometers, and inclined manometer configurations. Covers step-by-step pressure tracing through connected tubes, identification of manometric versus flowing fluid densities, and verification of computed pressure differences between points in a fluid system.",
-    formulas: [
-      {
-        name: "Manometer Equation (Multi-Fluid)",
-        equation: "$p_A + \\sum_{down} \\gamma_i h_i - \\sum_{up} \\gamma_i h_i = p_B$",
-        note: "$p_A$ and $p_B$ in $\\text{Pa}$; $\\gamma_i$ in $\\text{N}/\\text{m}^3$; $h_i$ in $\\text{m}$. Trace a continuous path from $A$ to $B$, adding for downward segments and subtracting for upward segments."
-      },
-      {
-        name: "Pressure Difference",
-        equation: "$\\Delta p = p_A - p_B$",
-        note: "$\\Delta p$ in $\\text{Pa}$; positive value indicates higher pressure at point $A$."
-      },
-      {
-        name: "Differential Manometer",
-        equation: "$\\Delta p = (\\gamma_{man} - \\gamma_{fluid}) h$",
-        note: "$\\Delta p$ in $\\text{Pa}$; $\\gamma_{man}$ = unit weight of manometric fluid in $\\text{N}/\\text{m}^3$; $\\gamma_{fluid}$ = unit weight of flowing fluid in $\\text{N}/\\text{m}^3$; $h$ = manometer deflection in $\\text{m}$."
-      },
-      {
-        name: "Simple U-Tube Manometer",
-        equation: "$p_A + \\gamma_1 h_1 - \\gamma_2 h_2 = p_B$",
-        note: "$p_A$ and $p_B$ in $\\text{Pa}$; $\\gamma_1$ and $\\gamma_2$ in $\\text{N}/\\text{m}^3$; $h_1$ and $h_2$ in $\\text{m}$."
-      },
-      {
-        name: "Inclined Manometer",
-        equation: "$p = \\gamma L \\sin\\theta$",
-        note: "$p$ in $\\text{Pa}$; $\\gamma$ in $\\text{N}/\\text{m}^3$; $L$ in $\\text{m}$; $\\theta$ in degrees from the horizontal."
-      },
-      {
-        name: "Hydrostatic Pressure",
-        equation: "$p = \\gamma h$",
-        note: "$p$ in $\\text{Pa}$; $\\gamma$ in $\\text{N}/\\text{m}^3$; $h$ = depth below free surface in $\\text{m}$."
-      }
-    ]
-  }
-  ,{
+    formulas: []
+  },
+  {
     id: "hyd-07",
     course: "hydraulics",
     moduleNumber: "Chapter 3",
@@ -1512,11 +1095,6 @@ const MODULES_DATA = [
     description: "Solves sample problems on hydrostatic forces acting on plane submerged surfaces, covering resultant force magnitude via unit weight, centroidal depth, and area, eccentricity and center-of-pressure location with proper reference benchmarks, inclined plates, hinged flood gates with moment equilibrium including gate weight, and support reactions.",
     formulas: [
       {
-        name: "Hydrostatic Resultant Force on a Plane Surface",
-        equation: "$F = \\gamma \\bar{h} A$",
-        note: "$F$ in $\\text{kN}$ or $\\text{N}$, specific weight $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, vertical centroidal depth $\\bar{h}$ in $\\text{m}$, and surface area $A$ in $\\text{m}^2$."
-      },
-      {
         name: "Eccentricity of Center of Pressure",
         equation: "$e = \\dfrac{I_g}{A \\bar{y}}$",
         note: "$e$ in $\\text{m}$ measured from the centroid to the center of pressure along the plane, centroidal moment of inertia $I_g$ in $\\text{m}^4$, area $A$ in $\\text{m}^2$, and inclined centroidal depth $\\bar{y}$ in $\\text{m}$."
@@ -1542,28 +1120,13 @@ const MODULES_DATA = [
     description: "Continues worked problems on plane and curved submerged surfaces, solving for seawater hydrostatic force, smooth-wall and pinned-hinge reactions, horizontal and vertical components on quarter-circular and cylindrical curved gates, composite area centroids via Varignon's theorem, and moment equilibrium about the circle center.",
     formulas: [
       {
-        name: "Horizontal Force Component on a Curved Surface",
-        equation: "$F_H = \\gamma \\bar{h}_p A_p$",
-        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$, liquid specific weight $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, centroidal depth $\\bar{h}_p$ in $\\text{m}$ of the vertical projection, and projected area $A_p$ in $\\text{m}^2$."
-      },
-      {
-        name: "Vertical Force Component on a Curved Surface",
-        equation: "$F_V = \\gamma V$",
-        note: "$F_V$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, and $V$ in $\\text{m}^3$ equals the volume of actual or imaginary liquid bounded above or below the curved surface."
-      },
-      {
-        name: "Resultant Force Magnitude from Orthogonal Components",
-        equation: "$F_R = \\sqrt{F_H^2 + F_V^2}$",
-        note: "$F_R$, $F_H$, and $F_V$ in $\\text{kN}$ or $\\text{N}$."
-      },
-      {
         name: "Varignon's Theorem for Composite Centroid",
         equation: "$\\bar{x} = \\dfrac{\\sum (A_i x_i)}{\\sum A_i}$",
         note: "$\\bar{x}$ and sub-area centroid distances $x_i$ in $\\text{m}$ from a common reference axis, with sub-areas $A_i$ in $\\text{m}^2$."
       }
     ]
-  }
-  ,{
+  },
+  {
     id: "hyd-10",
     course: "hydraulics",
     moduleNumber: "Chapter 3",
@@ -1575,16 +1138,6 @@ const MODULES_DATA = [
         name: "Equivalent Liquid Pressure Head",
         equation: "$\\gamma_A h_A = \\gamma_B h_B$",
         note: "$\\gamma_A$ and $\\gamma_B$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$ (or proportional densities $\\rho$ / specific gravities $SG$), and heights $h_A, h_B$ in $\\text{m}$."
-      },
-      {
-        name: "Hydrostatic Force on a Plane Layer",
-        equation: "$F = \\gamma \\bar{h} A$",
-        note: "$F$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, centroidal depth $\\bar{h}$ in $\\text{m}$ below the governing/equivalent liquid surface, and area $A$ in $\\text{m}^2$."
-      },
-      {
-        name: "Eccentricity of Center of Pressure",
-        equation: "$e = \\dfrac{I_g}{A \\bar{y}}$",
-        note: "$e$ in $\\text{m}$, $I_g = \\dfrac{b h^3}{12}$ in $\\text{m}^4$, $A$ in $\\text{m}^2$, and $\\bar{y}$ in $\\text{m}$."
       },
       {
         name: "Resultant Force and Line of Action (Varignon's Theorem)",
@@ -1602,19 +1155,9 @@ const MODULES_DATA = [
     description: "Solves a static equilibrium problem for a uniform submerged swamp gate of given mass, width, and water depth to determine the equilibrium inclination angle theta. Demonstrates expressing hydrostatic force, moment arm, and gate weight moment in terms of theta and verifying root validity against gate geometry.",
     formulas: [
       {
-        name: "Hydrostatic Force on Submerged Inclined Gate",
-        equation: "$F = \\gamma \\bar{h} A$",
-        note: "$F$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, $\\bar{h}$ in $\\text{m}$, and wetted area $A$ in $\\text{m}^2$."
-      },
-      {
         name: "Gate Weight Force",
         equation: "$W = m g$",
         note: "$W$ in $\\text{N}$ or $\\text{kN}$ ($1\\text{ kN} = 1,000\\text{ N}$), mass $m$ in $\\text{kg}$ or $\\text{Mg}$ ($1\\text{ Mg} = 1,000\\text{ kg}$), and $g = 9.81\\text{ m}/\\text{s}^2$."
-      },
-      {
-        name: "Moment Equilibrium About Hinge",
-        equation: "$\\sum M_{\\text{hinge}} = 0$",
-        note: "Balance hydrostatic moment and weight moment in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$ in terms of $\\theta$, checking that resulting wetted lengths do not exceed total gate length."
       }
     ]
   },
@@ -1627,24 +1170,9 @@ const MODULES_DATA = [
     description: "Solves curved-surface hydrostatic force problems per unit length for a submerged cylinder and a radial tainter gate. Covers canceling equal-and-opposite horizontal projections, partitioning combined fluid-above and fluid-below volumes into elementary shapes, and computing resultant force magnitude.",
     formulas: [
       {
-        name: "Horizontal Force on Projected Area",
-        equation: "$F_H = \\gamma \\bar{h}_p (b_p h_p)$",
-        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, $\\bar{h}_p$ in $\\text{m}$, projected width $b_p$ in $\\text{m}$ (often $1\\text{ m}$ per unit length), and vertical projected height $h_p$ in $\\text{m}$."
-      },
-      {
-        name: "Vertical Force from Enclosed Liquid Volume",
-        equation: "$F_V = \\gamma A_{\\text{eff}} L$",
-        note: "$F_V$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, effective cross-sectional area $A_{\\text{eff}}$ in $\\text{m}^2$, and length $L$ in $\\text{m}$."
-      },
-      {
         name: "Circular Sector Area",
         equation: "$A_{\\text{sector}} = \\dfrac{\\alpha}{360^\\circ} \\pi R^2$",
         note: "$A_{\\text{sector}}$ in $\\text{m}^2$, included central angle $\\alpha$ in degrees, and radius $R$ in $\\text{m}$."
-      },
-      {
-        name: "Resultant Force Magnitude",
-        equation: "$F_R = \\sqrt{F_H^2 + F_V^2}$",
-        note: "$F_R$, $F_H$, and $F_V$ in $\\text{kN}$ or $\\text{N}$."
       }
     ]
   },
@@ -1656,16 +1184,6 @@ const MODULES_DATA = [
     youtubeId: "YhNMKbruraY",
     description: "Solves for the horizontal and vertical hydrostatic force components per meter of length on a submerged cylinder exposed to water above and below. Demonstrates horizontal projection cancellation on symmetric opposing faces, combining case-2 and case-3 fluid areas, and summing elementary areas to find vertical force.",
     formulas: [
-      {
-        name: "Horizontal Force Component",
-        equation: "$F_H = \\gamma \\bar{h}_p A_p$",
-        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, $\\bar{h}_p$ in $\\text{m}$, and projected area $A_p$ in $\\text{m}^2$."
-      },
-      {
-        name: "Vertical Force Component",
-        equation: "$F_V = \\gamma V$",
-        note: "$F_V$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, and enclosed/projected fluid volume $V = A_{\\text{total}} L$ in $\\text{m}^3$ with $L$ in $\\text{m}$."
-      },
       {
         name: "Composite Area Summation",
         equation: "$A_{\\text{total}} = \\sum A_i$",
@@ -1681,16 +1199,6 @@ const MODULES_DATA = [
     youtubeId: "7jmHO9EYvDs",
     description: "Solves a curved-surface gate problem involving a submerged semicircular plate with water above and below to find resultant hydrostatic force, hinge reaction, and smooth-support reaction. Covers net vertical force from overlapping fluid volumes, horizontal projection force, centroidal moment arms, and planar equilibrium.",
     formulas: [
-      {
-        name: "Horizontal Force on Curved Gate",
-        equation: "$F_H = \\gamma \\bar{h}_p A_p$",
-        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$ (or $\\text{lb}$ / $\\text{kip}$ in US customary problem units), $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, $\\bar{h}_p$ in $\\text{m}$, and $A_p$ in $\\text{m}^2$."
-      },
-      {
-        name: "Vertical Force from Enclosed Fluid Volume",
-        equation: "$F_V = \\gamma V$",
-        note: "$F_V$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, and net volume $V$ in $\\text{m}^3$."
-      },
       {
         name: "Semicircle Centroidal Offset",
         equation: "$\\bar{x} = \\dfrac{4 R}{3 \\pi}$",
@@ -1711,16 +1219,6 @@ const MODULES_DATA = [
     youtubeId: "htJ8OVWWCZM",
     description: "Analyzes a submerged quarter-circular gate pinned at one end and resting on a smooth support to determine resultant hydrostatic force and pin support reaction. Covers horizontal projection area, spandrel volume via square minus quarter-circle area, composite centroid from Varignon's theorem, and equilibrium equations.",
     formulas: [
-      {
-        name: "Horizontal Hydrostatic Force",
-        equation: "$F_H = \\gamma \\bar{h}_p A_p$",
-        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, $\\bar{h}_p$ in $\\text{m}$, and projected area $A_p$ in $\\text{m}^2$."
-      },
-      {
-        name: "Vertical Hydrostatic Force",
-        equation: "$F_V = \\gamma V$",
-        note: "$F_V$ in $\\text{kN}$ or $\\text{N}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, and fluid volume $V = A_{\\text{spandrel}} L$ in $\\text{m}^3$ with length $L$ in $\\text{m}$."
-      },
       {
         name: "Composite Centroid (Difference of Areas)",
         equation: "$A_{\\text{net}} \\bar{x} = A_1 x_1 - A_2 x_2$",
@@ -1774,7 +1272,7 @@ const MODULES_DATA = [
       {
         name: "Triangular Foundation Pressure (Case 2)",
         equation: "$q_{\\max} = \\dfrac{2 R_Y}{3 \\bar{x}}$",
-        note: "Applies when $e > b/6$ (resultant outside middle third, zero tension on soil); $q_{\\max}$ in $\\text{kPa}$ ($\\text{kN/m}^2$), $R_Y$ in $\\text{kN}$, and $\\bar{x}$ in $\\text{m}$."
+        note: "Applies when $e > b/6$ (triangular distribution with zero pressure over part of the base); $R_Y$ in $\\text{kN}$, $\\bar{x}$ in $\\text{m}$ measured from the toe, and $q_{\\max}$ in $\\text{kPa}$ ($\\text{kN/m}^2$)."
       }
     ]
   },
