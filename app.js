@@ -1,12 +1,19 @@
 document.addEventListener("DOMContentLoaded", () => {
   let selectedCourse = "all";
   let searchQuery = "";
+  let activeView = "lectures";
 
   // Safe references
   const courseLabels =
-    typeof COURSES === "object" && COURSES !== null ? COURSES : {};
+    typeof COURSES === "object" && COURSES !== null && !Array.isArray(COURSES)
+      ? COURSES
+      : {};
   const modules = Array.isArray(MODULES_DATA) ? MODULES_DATA : [];
-  let activeModuleId = modules.length > 0 ? modules[0].id : null;
+  let activeModuleId = modules.length > 0 ? String(modules[0].id) : null;
+
+  // Cache state for Formula Sheets
+  let formulaCacheKey = null;
+  let formulaMathRendered = false;
 
   // DOM Elements
   const navButtons = document.querySelectorAll(".nav-btn");
@@ -26,7 +33,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const formulaSheetsContainer = document.getElementById("formulaSheetsContainer");
   const printFormulasBtn = document.getElementById("printFormulasBtn");
 
-  // KaTeX Auto-Render Helper for Dynamic DOM Updates
+  const axialResult = document.getElementById("axialResult");
+  const steelResult = document.getElementById("steelResult");
+  [axialResult, steelResult].forEach((el) => {
+    if (el) el.setAttribute("aria-live", "polite");
+  });
+
+  const esc = (s) =>
+    String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
   function renderMath(targetEl) {
     if (typeof window.renderMathInElement === "function" && targetEl) {
       window.renderMathInElement(targetEl, {
@@ -41,22 +61,65 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  function getFilterSignature() {
+    return `${selectedCourse}::${searchQuery}`;
+  }
+
+  // Filter Helper
+  function getFilteredModules() {
+    return modules.filter((mod) => {
+      const matchesCourse =
+        selectedCourse === "all" || mod.course === selectedCourse;
+      if (!matchesCourse) return false;
+      if (!searchQuery) return true;
+
+      const q = searchQuery;
+      const inTitle = (mod.title || "").toLowerCase().includes(q);
+      const inDesc = (mod.description || "").toLowerCase().includes(q);
+      const inModule = (mod.moduleNumber || "").toLowerCase().includes(q);
+      const inCourse =
+        (mod.course || "").toLowerCase().includes(q) ||
+        (courseLabels[mod.course] || "").toLowerCase().includes(q);
+      const inFormulas =
+        Array.isArray(mod.formulas) &&
+        mod.formulas.some(
+          (f) =>
+            (f.name || "").toLowerCase().includes(q) ||
+            (f.equation || "").toLowerCase().includes(q) ||
+            (f.note || "").toLowerCase().includes(q)
+        );
+
+      return inTitle || inDesc || inModule || inCourse || inFormulas;
+    });
+  }
+
   // 1. Top View Switcher (Lectures / Formula Sheets / Calculators)
   navButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
+      const targetView = btn.dataset.view;
+      if (!targetView) return;
+      const targetSection = document.getElementById(`view-${targetView}`);
+      if (!targetSection) return;
+
+      activeView = targetView;
+
       navButtons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
 
-      const targetView = btn.dataset.view;
       viewSections.forEach((section) => {
-        const isTarget = section.id === `view-${targetView}`;
-        section.classList.toggle("active", isTarget);
-        if (isTarget) renderMath(section);
+        section.classList.toggle("active", section === targetSection);
       });
+
+      // Lazy + cached render for Formula Sheets only when opened
+      if (targetView === "formulas") {
+        ensureFormulaSheets(getFilteredModules());
+      } else if (targetView === "calculators") {
+        renderMath(targetSection);
+      }
     });
   });
 
-  // 2. Course Filter Tabs (Built dynamically from COURSES, preserving "All Courses")
+  // 2. Course Filter Tabs
   function renderCourseTabs() {
     if (!courseTabsContainer) return;
 
@@ -72,48 +135,42 @@ document.addEventListener("DOMContentLoaded", () => {
     courseTabsContainer.innerHTML = entries
       .map(
         ({ key, label }) =>
-          `<button type="button" class="course-tab ${key === selectedCourse ? "active" : ""}" data-course="${key}">${label}</button>`
+          `<button type="button" class="course-tab ${
+            key === selectedCourse ? "active" : ""
+          }" data-course="${esc(key)}" aria-pressed="${
+            key === selectedCourse
+          }">${esc(label)}</button>`
       )
       .join("");
+  }
 
-    courseTabsContainer.querySelectorAll(".course-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        selectedCourse = tab.dataset.course;
-        renderCourseTabs();
-        renderAll();
+  if (courseTabsContainer) {
+    courseTabsContainer.addEventListener("click", (e) => {
+      const tab = e.target.closest(".course-tab");
+      if (!tab || !courseTabsContainer.contains(tab)) return;
+      if (selectedCourse === tab.dataset.course) return;
+
+      selectedCourse = tab.dataset.course;
+      courseTabsContainer.querySelectorAll(".course-tab").forEach((t) => {
+        const isActive = t === tab;
+        t.classList.toggle("active", isActive);
+        t.setAttribute("aria-pressed", String(isActive));
       });
+      renderForFilterChange();
     });
   }
 
-  // 3. Keyword Search
+  // 3. Keyword Search (debounced)
   if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value.trim().toLowerCase();
-      renderAll();
-    });
-  }
-
-  // Filter Helper
-  function getFilteredModules() {
-    return modules.filter((mod) => {
-      const matchesCourse =
-        selectedCourse === "all" || mod.course === selectedCourse;
-      if (!matchesCourse) return false;
-      if (!searchQuery) return true;
-
-      const inTitle = (mod.title || "").toLowerCase().includes(searchQuery);
-      const inDesc = (mod.description || "").toLowerCase().includes(searchQuery);
-      const inModule = (mod.moduleNumber || "").toLowerCase().includes(searchQuery);
-      const inFormulas =
-        Array.isArray(mod.formulas) &&
-        mod.formulas.some(
-          (f) =>
-            (f.name || "").toLowerCase().includes(searchQuery) ||
-            (f.equation || "").toLowerCase().includes(searchQuery) ||
-            (f.note || "").toLowerCase().includes(searchQuery)
-        );
-
-      return inTitle || inDesc || inModule || inFormulas;
+    let searchTimer = null;
+    searchInput.addEventListener("input", () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        const nextQuery = searchInput.value.trim().toLowerCase();
+        if (nextQuery === searchQuery) return;
+        searchQuery = nextQuery;
+        renderForFilterChange();
+      }, 150);
     });
   }
 
@@ -133,15 +190,23 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    activeModuleId = moduleObj.id;
+    const nextId = String(moduleObj.id);
+    const sameModule = activeModuleId === nextId;
+    activeModuleId = nextId;
 
-    if (youtubePlayer) {
-      youtubePlayer.src = moduleObj.youtubeId
-        ? `https://www.youtube.com/embed/${moduleObj.youtubeId}?rel=0`
-        : "";
+    if (youtubePlayer && !sameModule) {
+      if (moduleObj.youtubeId) {
+        youtubePlayer.src = `https://www.youtube.com/embed/${encodeURIComponent(
+          moduleObj.youtubeId
+        )}?rel=0`;
+      } else {
+        youtubePlayer.removeAttribute("src");
+      }
     }
+
     if (activeCourseBadge) {
-      activeCourseBadge.textContent = courseLabels[moduleObj.course] || moduleObj.course;
+      activeCourseBadge.textContent =
+        courseLabels[moduleObj.course] || moduleObj.course || "—";
     }
     if (activeModuleNum) activeModuleNum.textContent = moduleObj.moduleNumber || "";
     if (activeLessonTitle) activeLessonTitle.textContent = moduleObj.title || "";
@@ -151,20 +216,31 @@ document.addEventListener("DOMContentLoaded", () => {
       activeLessonFormulas.innerHTML = (moduleObj.formulas || [])
         .map(
           (f) =>
-            `<li><strong>${f.name}:</strong> ${f.equation} — <em>${f.note}</em></li>`
+            `<li><strong>${esc(f.name)}:</strong> ${esc(f.equation)} — <em>${esc(
+              f.note
+            )}</em></li>`
         )
         .join("");
     }
 
-    // Render KaTeX on lesson description and formulas list
     renderMath(activeLessonDesc);
     renderMath(activeLessonFormulas);
+  }
+
+  // Lightweight active state update without rebuilding list or formula sheets
+  function setActiveModuleItem(targetItem) {
+    if (!moduleListEl || !targetItem) return;
+    moduleListEl.querySelectorAll(".module-item").forEach((el) => {
+      el.classList.toggle("active", el === targetItem);
+    });
   }
 
   // 5. Render Sequential Syllabus List
   function renderModuleList(filtered) {
     if (moduleCountEl) {
-      moduleCountEl.textContent = `${filtered.length} Video${filtered.length === 1 ? "" : "s"}`;
+      moduleCountEl.textContent = `${filtered.length} Video${
+        filtered.length === 1 ? "" : "s"
+      }`;
     }
 
     if (!moduleListEl) return;
@@ -175,40 +251,58 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Ensure active module is valid within filtered view BEFORE rendering active class
-    if (!filtered.some((m) => m.id === activeModuleId)) {
+    const activeStillVisible = filtered.some(
+      (m) => String(m.id) === activeModuleId
+    );
+    if (!activeStillVisible) {
       loadLesson(filtered[0]);
     }
 
     moduleListEl.innerHTML = filtered
       .map(
         (mod) => `
-        <button type="button" class="module-item ${mod.id === activeModuleId ? "active" : ""}" data-id="${mod.id}">
-          <div class="module-item-top">
-            <span>${courseLabels[mod.course] || mod.course}</span>
-            <span>${mod.moduleNumber || ""}</span>
-          </div>
-          <div class="module-item-title">${mod.title || ""}</div>
+        <button type="button" class="module-item ${
+          String(mod.id) === activeModuleId ? "active" : ""
+        }" data-id="${esc(mod.id)}">
+          <span class="module-item-top">
+            <span>${esc(courseLabels[mod.course] || mod.course || "—")}</span>
+            <span>${esc(mod.moduleNumber || "")}</span>
+          </span>
+          <span class="module-item-title">${esc(mod.title || "")}</span>
         </button>
       `
       )
       .join("");
 
-    moduleListEl.querySelectorAll(".module-item").forEach((item) => {
-      item.addEventListener("click", () => {
-        const chosen = modules.find((m) => m.id === item.dataset.id);
+    if (!moduleListEl.dataset.delegated) {
+      moduleListEl.dataset.delegated = "1";
+      moduleListEl.addEventListener("click", (e) => {
+        const item = e.target.closest(".module-item");
+        if (!item || !moduleListEl.contains(item)) return;
+
+        const chosen = modules.find((m) => String(m.id) === item.dataset.id);
+        if (!chosen) return;
+
+        // Lightweight selection: only update active class + load active lesson
+        setActiveModuleItem(item);
         loadLesson(chosen);
-        renderModuleList(filtered);
       });
-    });
+    }
   }
 
-  // 6. Render Companion Formula Sheets
-  function renderFormulaSheets(filtered) {
+  // 6. Render Companion Formula Sheets (Lazy + Cached)
+  function ensureFormulaSheets(filtered) {
     if (!formulaSheetsContainer) return;
+
+    const currentKey = getFilterSignature();
+    if (formulaCacheKey === currentKey && formulaMathRendered) {
+      return;
+    }
 
     if (filtered.length === 0) {
       formulaSheetsContainer.innerHTML = `<p>No formula sheets match your current filter.</p>`;
+      formulaCacheKey = currentKey;
+      formulaMathRendered = true;
       return;
     }
 
@@ -217,16 +311,18 @@ document.addEventListener("DOMContentLoaded", () => {
         (mod) => `
         <article class="formula-card">
           <div class="meta-tags">
-            <span class="badge badge-blue">${courseLabels[mod.course] || mod.course}</span>
-            <span class="badge badge-yellow">${mod.moduleNumber || ""}</span>
+            <span class="badge badge-blue">${esc(
+              courseLabels[mod.course] || mod.course || "—"
+            )}</span>
+            <span class="badge badge-yellow">${esc(mod.moduleNumber || "")}</span>
           </div>
-          <h3>${mod.title || ""}</h3>
+          <h3>${esc(mod.title || "")}</h3>
           ${(mod.formulas || [])
             .map(
               (f) => `
               <div class="equation-block">
-                <div class="equation-math">${f.name}: ${f.equation}</div>
-                <div class="equation-note">${f.note}</div>
+                <div class="equation-math">${esc(f.name)}: ${esc(f.equation)}</div>
+                <div class="equation-note">${esc(f.note)}</div>
               </div>
             `
             )
@@ -237,25 +333,32 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
 
     renderMath(formulaSheetsContainer);
+    formulaCacheKey = currentKey;
+    formulaMathRendered = true;
   }
 
-  function renderAll() {
+  function renderForFilterChange() {
     const filtered = getFilteredModules();
     renderModuleList(filtered);
-    renderFormulaSheets(filtered);
+
+    // Invalidate cache; only render DOM/KaTeX now if Formula Sheets is active
+    formulaCacheKey = null;
+    formulaMathRendered = false;
+    if (activeView === "formulas") {
+      ensureFormulaSheets(filtered);
+    }
   }
 
   // Print Formula Sheet Button
   if (printFormulasBtn) {
     printFormulasBtn.addEventListener("click", () => {
-      renderMath(formulaSheetsContainer);
+      ensureFormulaSheets(getFilteredModules());
       window.print();
     });
   }
 
   // 7. Calculator 1: Axial Stress & Elongation
   const axialCalcForm = document.getElementById("axialCalcForm");
-  const axialResult = document.getElementById("axialResult");
 
   if (axialCalcForm && axialResult) {
     axialCalcForm.addEventListener("submit", (e) => {
@@ -266,16 +369,20 @@ document.addEventListener("DOMContentLoaded", () => {
       const E_GPa = parseFloat(document.getElementById("axialE").value);
 
       if (
-        !Number.isFinite(P_kN) || !Number.isFinite(A_mm2) || !Number.isFinite(L_m) || !Number.isFinite(E_GPa) ||
-        A_mm2 <= 0 || E_GPa <= 0 || L_m < 0
+        !Number.isFinite(P_kN) ||
+        !Number.isFinite(A_mm2) ||
+        !Number.isFinite(L_m) ||
+        !Number.isFinite(E_GPa) ||
+        A_mm2 <= 0 ||
+        E_GPa <= 0 ||
+        L_m <= 0
       ) {
         axialResult.innerHTML =
-          "<strong>Error:</strong> Enter valid numeric values. Area (A) and Modulus (E) must be greater than zero.";
+          "<strong>Error:</strong> Enter valid numeric values. Area (A), length (L), and Modulus (E) must be greater than zero.";
         axialResult.classList.add("visible");
         return;
       }
 
-      // Unit conversions: P (kN -> N), L (m -> mm), E (GPa -> MPa = N/mm²)
       const P_N = P_kN * 1000;
       const L_mm = L_m * 1000;
       const E_MPa = E_GPa * 1000;
@@ -285,8 +392,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       axialResult.innerHTML = `
         <strong>Self-Check Results:</strong><br/>
-        &bull; Normal Stress ($\\sigma = P / A$): <strong>${sigma_MPa.toFixed(2)} MPa</strong><br/>
-        &bull; Axial Elongation ($\\delta = PL / AE$): <strong>${delta_mm.toFixed(3)} mm</strong>
+        &bull; Normal Stress ($\\sigma = P / A$): <strong>${sigma_MPa.toFixed(
+          2
+        )} MPa</strong><br/>
+        &bull; Axial Elongation ($\\delta = PL / AE$): <strong>${delta_mm.toFixed(
+          3
+        )} mm</strong>
       `;
       axialResult.classList.add("visible");
       renderMath(axialResult);
@@ -295,7 +406,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 8. Calculator 2: Steel Tension Net Area & LRFD Yielding
   const steelCalcForm = document.getElementById("steelCalcForm");
-  const steelResult = document.getElementById("steelResult");
 
   if (steelCalcForm && steelResult) {
     steelCalcForm.addEventListener("submit", (e) => {
@@ -303,41 +413,71 @@ document.addEventListener("DOMContentLoaded", () => {
       const Ag = parseFloat(document.getElementById("steelAg").value);
       const t = parseFloat(document.getElementById("steelT").value);
       const db = parseFloat(document.getElementById("steelDb").value);
-      const n = parseInt(document.getElementById("steelN").value, 10);
       const Fy = parseFloat(document.getElementById("steelFy").value);
 
+      const nRaw = document.getElementById("steelN").value.trim();
+      const nNum = Number(nRaw);
+      const nValid = nRaw !== "" && Number.isInteger(nNum) && nNum >= 0;
+
       if (
-        !Number.isFinite(Ag) || !Number.isFinite(t) || !Number.isFinite(db) || !Number.isFinite(Fy) ||
-        Ag <= 0 || t <= 0 || db < 0 || n < 0 || Fy <= 0
+        !Number.isFinite(Ag) ||
+        !Number.isFinite(t) ||
+        !Number.isFinite(db) ||
+        !Number.isFinite(Fy) ||
+        !nValid ||
+        Ag <= 0 ||
+        t <= 0 ||
+        db <= 0 ||
+        Fy <= 0
       ) {
         steelResult.innerHTML =
-          "<strong>Error:</strong> Enter valid numeric values. Gross area, thickness, and yield strength must be positive; bolt count and diameter must be non-negative.";
+          "<strong>Error:</strong> Enter valid numeric values. Gross area, thickness, bolt diameter, and yield strength must be positive; bolt count must be a non-negative whole number.";
         steelResult.classList.add("visible");
         return;
       }
+      const n = nNum;
 
-      const dh = db + 2; // Standard 2 mm clearance in metric steel design
+      const dh = db + 2;
       const An = Ag - n * (dh * t);
+      if (An <= 0) {
+        steelResult.innerHTML =
+          "<strong>Error:</strong> The calculated net area must be greater than zero. Check the gross area, hole count, bolt diameter, and plate thickness.";
+        steelResult.classList.add("visible");
+        return;
+      }
       const phiPn_kN = (0.9 * Fy * Ag) / 1000;
 
       steelResult.innerHTML = `
         <strong>Self-Check Results:</strong><br/>
-        &bull; Effective Hole Diameter ($d_h = d_b + 2\\text{ mm}$): <strong>${dh.toFixed(1)} mm</strong><br/>
-        &bull; Net Cross-Sectional Area ($A_n$): <strong>${An.toFixed(1)} mm&sup2;</strong><br/>
-        &bull; LRFD Gross Yielding Capacity ($\\phi P_n = 0.90 F_y A_g$): <strong>${phiPn_kN.toFixed(2)} kN</strong>
+        &bull; Effective Hole Diameter ($d_h = d_b + 2\\text{ mm}$): <strong>${dh.toFixed(
+          1
+        )} mm</strong><br/>
+        &bull; Net Cross-Sectional Area ($A_n$): <strong>${An.toFixed(
+          1
+        )} mm&sup2;</strong><br/>
+        &bull; LRFD Gross Yielding Capacity ($\\phi P_n = 0.90 F_y A_g$): <strong>${phiPn_kN.toFixed(
+          2
+        )} kN</strong>
       `;
       steelResult.classList.add("visible");
       renderMath(steelResult);
     });
   }
 
-  // Initial Load
+  // Initial Load: render active view only (Lectures)
   renderCourseTabs();
-  if (modules.length > 0) {
-    loadLesson(modules[0]);
+  const initialFiltered = getFilteredModules();
+  if (initialFiltered.length > 0) {
+    const initialMod =
+      initialFiltered.find((m) => String(m.id) === activeModuleId) ||
+      initialFiltered[0];
+    loadLesson(initialMod);
   }
-  renderAll();
+  renderModuleList(initialFiltered);
 
-  // Render any static LaTeX already present in index.html
+  // Typeset static HTML math on startup
   renderMath(document.body);
+  window.addEventListener("load", () => {
+    renderMath(document.body);
+  });
 });
