@@ -27,18 +27,20 @@ body {
   line-height: 1.6;
 }
 
-/* Buttons and inputs previously only inherited font-family, which left
-   buttons with UA font-size/line-height. `font: inherit` fixes sizing,
-   weight, and line-height consistently. */
+/* `font: inherit` fixes UA sizing/weight/line-height on controls, but it also
+   makes inputs inherit the bold weight of their wrapping <label>. Inputs that
+   sit inside .calc-form / .search-box reset font-weight explicitly below. */
 button,
 input {
   font: inherit;
 }
 
 /* Focus: navy outline has strong contrast on light surfaces; the header
-   nav switches to yellow because it sits on navy. */
+   nav switches to yellow because it sits on navy. Anchors are included so
+   link-styled buttons (.btn-primary, .profile-link) keep the same ring. */
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+a:focus-visible {
   outline: 3px solid var(--navy-dark);
   outline-offset: 2px;
 }
@@ -179,6 +181,7 @@ input:focus-visible {
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
   font-size: 0.95rem;
+  font-weight: 400;
   color: var(--text-dark);
   background: var(--white);
 }
@@ -487,6 +490,9 @@ input:focus-visible {
   border: 1px solid var(--border-color);
   border-radius: 6px;
   font-size: 1rem;
+  /* Label is font-weight 600; `font: inherit` would carry that into the
+     input, so reset it to normal text weight. */
+  font-weight: 400;
   color: var(--text-dark);
   background: var(--white);
 }
@@ -510,6 +516,77 @@ input:focus-visible {
   grid-column: 1 / -1;
   color: var(--text-muted);
   font-size: 0.95rem;
+}
+
+/* Creator Profile Social Links */
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  color: var(--white);
+  border: 2px solid transparent;
+  transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.profile-link:hover {
+  transform: translateY(-1px);
+}
+
+/* Brand colors by platform.
+   The two lightest brand blues/reds are darkened slightly: white text at
+   ~14.7px bold needs 4.5:1, and #ff0000 (4.0:1) / #1877f2 (4.2:1) fall just
+   short. These shades keep the brand feel and clear AA. */
+.profile-link[href*="youtube.com"],
+.profile-link.social-youtube {
+  background-color: #cc0000;
+  border-color: #cc0000;
+  color: var(--white);
+}
+
+.profile-link[href*="youtube.com"]:hover,
+.profile-link.social-youtube:hover {
+  background-color: #a80000;
+  border-color: #a80000;
+  color: var(--white);
+}
+
+.profile-link[href*="facebook.com"],
+.profile-link.social-facebook {
+  background-color: #1466d6;
+  border-color: #1466d6;
+  color: var(--white);
+}
+
+.profile-link[href*="facebook.com"]:hover,
+.profile-link.social-facebook:hover {
+  background-color: #0f4fa8;
+  border-color: #0f4fa8;
+  color: var(--white);
+}
+
+.profile-link[href*="linkedin.com"],
+.profile-link.social-linkedin {
+  background-color: #0a66c2;
+  border-color: #0a66c2;
+  color: var(--white);
+}
+
+.profile-link[href*="linkedin.com"]:hover,
+.profile-link.social-linkedin:hover {
+  background-color: #004182;
+  border-color: #004182;
+  color: var(--white);
 }
 
 /* Footer */
@@ -548,6 +625,10 @@ input:focus-visible {
     animation: none !important;
     scroll-behavior: auto !important;
   }
+
+  .profile-link:hover {
+    transform: none;
+  }
 }
 
 /* Print Styles for Clean PDF Formula Sheets */
@@ -557,10 +638,14 @@ input:focus-visible {
     color: #000000;
   }
 
+  /* `.btn-primary` and `.profile-link` are anchors, not <button>, so they
+     need to be listed explicitly or they would print. */
   .no-print,
   .main-nav,
   .controls-bar,
   .site-footer,
+  .btn-primary,
+  .profile-link,
   button {
     display: none !important;
   }
