@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statics of Rigid Bodies — Interactive Problem Solver</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --blue: #1e56a0;
+      --accent: #f4b400;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    header p { margin: 0.25rem 0 0; font-size: 0.9rem; color: #dbeafe; }
+
+    main {
+      max-width: 1050px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .solver-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .solver-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .solver-header h2 { margin: 0; color: var(--navy); font-size: 1.2rem; }
+    .source-tag {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      background: #eff6ff;
+      color: var(--blue);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .diagram-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; }
+    .caption { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    input[type="number"] {
+      margin-top: 0.25rem;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    input[type="number"]:focus {
+      outline: 2px solid var(--blue);
+      border-color: var(--blue);
+    }
+
+    .results-panel {
+      margin-top: 1.25rem;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      padding: 1rem;
+      border-radius: 6px;
+    }
+    .results-panel h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+    .step-list {
+      margin: 0 0 0.85rem;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+    .final-box {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 0.65rem 0.85rem;
+      border-radius: 6px;
+    }
+    .final-box span { display: block; font-size: 0.78rem; color: #cbd5e1; }
+    .final-box strong { font-size: 1.1rem; color: var(--accent); }
+
+    .error-msg {
+      color: #b91c1c;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: none;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Statics of Rigid Bodies — Interactive Solver</h1>
+    <p>Student Name: [Last Name, First Name] | Section: [310X] | SI Units (kN, m, mm, deg)</p>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SIMPLY SUPPORTED BEAM WITH INCLINED POINT LOAD
+         ========================================================= -->
+    <section class="solver-card" id="solver-1">
+      <div class="solver-header">
+        <h2>Simply Supported Beam Support Reactions</h2>
+        <span class="source-tag">Source: Lecture Example / Quiz 2 — Beam Equilibrium</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Inline SVG Free-Body / Variable Diagram -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg" aria-label="Simply supported beam diagram">
+            <!-- Coordinate Axes -->
+            <line x1="20" y1="45" x2="60" y2="45" stroke="#1e56a0" stroke-width="2" />
+            <polygon points="60,45 53,41 53,49" fill="#1e56a0" />
+            <text x="64" y="49" font-size="11" fill="#1e56a0" font-weight="bold">+x</text>
+
+            <line x1="20" y1="45" x2="20" y2="12" stroke="#1e56a0" stroke-width="2" />
+            <polygon points="20,12 16,19 24,19" fill="#1e56a0" />
+            <text x="25" y="18" font-size="11" fill="#1e56a0" font-weight="bold">+y</text>
+
+            <!-- Beam Body -->
+            <rect x="65" y="110" width="290" height="14" fill="#cbd5e1" stroke="#0f2942" stroke-width="2" />
+
+            <!-- Pin Support A (Left) -->
+            <polygon points="65,124 53,146 77,146" fill="#0f2942" />
+            <text x="58" y="164" font-size="12" font-weight="bold" fill="#0f2942">Pin A</text>
+
+            <!-- Roller Support B (Right) -->
+            <polygon points="355,124 343,141 367,141" fill="#0f2942" />
+            <circle cx="349" cy="145" r="4" fill="#0f2942" />
+            <circle cx="361" cy="145" r="4" fill="#0f2942" />
+            <text x="336" y="164" font-size="12" font-weight="bold" fill="#0f2942">Roller B</text>
+
+            <!-- Inclined Force P acting down-left at angle theta from horizontal -->
+            <line x1="245" y1="42" x2="195" y2="110" stroke="#dc2626" stroke-width="3" />
+            <polygon points="195,110 205,104 198,98" fill="#dc2626" />
+            <!-- Horizontal reference dashed line -->
+            <line x1="155" y1="110" x2="245" y2="110" stroke="#6b7280" stroke-dasharray="4,3" />
+            <text x="235" y="36" font-size="13" font-weight="bold" fill="#dc2626">P (kN)</text>
+            <text x="220" y="98" font-size="12" font-weight="bold" fill="#dc2626">θ°</text>
+
+            <!-- Dimension line 'a' -->
+            <line x1="65" y1="182" x2="195" y2="182" stroke="#374151" stroke-width="1.5" />
+            <line x1="65" y1="176" x2="65" y2="188" stroke="#374151" stroke-width="1.5" />
+            <line x1="195" y1="176" x2="195" y2="188" stroke="#374151" stroke-width="1.5" />
+            <text x="122" y="177" font-size="12" font-weight="bold" fill="#374151">a (m)</text>
+
+            <!-- Dimension line 'L' -->
+            <line x1="65" y1="200" x2="355" y2="200" stroke="#0f2942" stroke-width="1.5" />
+            <line x1="65" y1="194" x2="65" y2="206" stroke="#0f2942" stroke-width="1.5" />
+            <line x1="355" y1="194" x2="355" y2="206" stroke="#0f2942" stroke-width="1.5" />
+            <text x="195" y="196" font-size="12" font-weight="bold" fill="#0f2942">Span L (m)</text>
+          </svg>
+          <div class="caption">Sign Convention: +x right, +y up, +M counterclockwise (↺).</div>
+        </div>
+
+        <!-- Dynamic Inputs -->
+        <div>
+          <div class="input-group">
+            <label>
+              Load Magnitude P (kN)
+              <input type="number" id="beam-P" value="20" step="0.1" />
+            </label>
+            <label>
+              Angle θ from Horizontal (deg)
+              <input type="number" id="beam-theta" value="60" step="0.5" min="0" max="90" />
+            </label>
+            <label>
+              Load Distance a from A (m)
+              <input type="number" id="beam-a" value="2.5" step="0.1" min="0" />
+            </label>
+            <label>
+              Total Beam Span L (m)
+              <input type="number" id="beam-L" value="6.0" step="0.1" min="0.1" />
+            </label>
+          </div>
+          <div class="error-msg" id="beam-error">Error: Span L must be greater than 0, and distance a must be between 0 and L.</div>
+        </div>
+      </div>
+
+      <!-- Intermediate & Final Outputs -->
+      <div class="results-panel">
+        <h3>Step-by-Step Equilibrium Calculation</h3>
+        <ul class="step-list" id="beam-steps"></ul>
+
+        <div class="final-grid">
+          <div class="final-box">
+            <span>Horizontal Reaction (Ax)</span>
+            <strong id="out-Ax">0.00 kN</strong>
+          </div>
+          <div class="final-box">
+            <span>Vertical Reaction at A (Ay)</span>
+            <strong id="out-Ay">0.00 kN</strong>
+          </div>
+          <div class="final-box">
+            <span>Vertical Reaction at B (By)</span>
+            <strong id="out-By">0.00 kN</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+```[cite: 1]
+
+---
+
+### JavaScript (`solveBeam()`)
+
+```javascript
+// ===============================================================
+// SOLVER LOGIC: SIMPLY SUPPORTED BEAM EQUILIBRIUM
+// ===============================================================
+function solveBeam() {
+  // 1. Read user inputs as floating-point numbers
+  const P = parseFloat(document.getElementById("beam-P").value);
+  const thetaDeg = parseFloat(document.getElementById("beam-theta").value);
+  const a = parseFloat(document.getElementById("beam-a").value);
+  const L = parseFloat(document.getElementById("beam-L").value);
+  const errorBox = document.getElementById("beam-error");
+
+  // 2. Basic geometry validation
+  if (isNaN(P) || isNaN(thetaDeg) || isNaN(a) || isNaN(L) || L <= 0 || a < 0 || a > L) {
+    errorBox.style.display = "block";
+    return;
+  }
+  errorBox.style.display = "none";
+
+  // 3. Convert angle from degrees to radians for JavaScript trig functions
+  const thetaRad = thetaDeg * (Math.PI / 180);
+
+  // 4. Resolve inclined load P into rectangular components (acting down and left)
+  const Px = P * Math.cos(thetaRad); // acts to the left (-x)
+  const Py = P * Math.sin(thetaRad); // acts downward (-y)
+
+  // 5. Apply Equilibrium Equations:
+  // ΣFx = 0  =>  Ax - Px = 0  =>  Ax = +Px (acting right)
+  const Ax = Px;
+
+  // ΣMA = 0 (counterclockwise +) => By * L - Py * a = 0
+  const momentPyAboutA = Py * a; // clockwise moment magnitude (kN·m)
+  const By = momentPyAboutA /
