@@ -464,6 +464,95 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // 9. Problem Solvers: Subject Picker -> Open Solver HTML
+  const solverSubjectTabsEl = document.getElementById("solverSubjectTabs");
+  const solverCardsContainerEl = document.getElementById("solverCardsContainer");
+  const solversList = Array.isArray(
+    typeof SOLVERS_DATA !== "undefined" ? SOLVERS_DATA : null
+  )
+    ? SOLVERS_DATA
+    : [];
+  let selectedSolverCourse = "all";
+
+  function renderSolverSubjectTabs() {
+    if (!solverSubjectTabsEl) return;
+
+    const subjects = [
+      { key: "all", label: "All Subjects" },
+      ...Object.entries(courseLabels).map(([key, label]) => ({ key, label }))
+    ];
+
+    if (!subjects.some((s) => s.key === selectedSolverCourse)) {
+      selectedSolverCourse = "all";
+    }
+
+    solverSubjectTabsEl.innerHTML = subjects
+      .map(
+        ({ key, label }) =>
+          `<button type="button" class="course-tab ${
+            key === selectedSolverCourse ? "active" : ""
+          }" data-solver-course="${esc(key)}" aria-pressed="${
+            key === selectedSolverCourse
+          }">${esc(label)}</button>`
+      )
+      .join("");
+  }
+
+  if (solverSubjectTabsEl) {
+    solverSubjectTabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-solver-course]");
+      if (!btn || !solverSubjectTabsEl.contains(btn)) return;
+
+      const nextCourse = btn.dataset.solverCourse;
+      if (nextCourse === selectedSolverCourse) return;
+
+      selectedSolverCourse = nextCourse;
+      solverSubjectTabsEl
+        .querySelectorAll("[data-solver-course]")
+        .forEach((tab) => {
+          const isActive = tab === btn;
+          tab.classList.toggle("active", isActive);
+          tab.setAttribute("aria-pressed", String(isActive));
+        });
+      renderSolverCards();
+    });
+  }
+
+  function renderSolverCards() {
+    if (!solverCardsContainerEl) return;
+
+    const matching = solversList.filter(
+      (solver) =>
+        selectedSolverCourse === "all" || solver.course === selectedSolverCourse
+    );
+
+    if (matching.length === 0) {
+      solverCardsContainerEl.innerHTML =
+        `<p style="color:#475569;">No problem solvers added for this subject yet.</p>`;
+      return;
+    }
+
+    solverCardsContainerEl.innerHTML = matching
+      .map((solver) => {
+        const targetAttr = solver.openInNewTab
+          ? ` target="_blank" rel="noopener noreferrer"`
+          : "";
+        const courseText =
+          courseLabels[solver.course] || solver.course || "General";
+        return `
+          <article class="calc-card">
+            <div class="calc-header">
+              <span class="badge badge-blue">${esc(courseText)}</span>
+              <h3>${esc(solver.title || "Problem Solver")}</h3>
+              <p class="formula-ref">${esc(solver.summary || "")}</p>
+            </div>
+            <a href="${esc(solver.url || "#")}" class="btn-primary"${targetAttr}>Open Problem Solver</a>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
   // Initial Load: render active view only (Lectures)
   renderCourseTabs();
   const initialFiltered = getFilteredModules();
@@ -474,6 +563,8 @@ document.addEventListener("DOMContentLoaded", () => {
     loadLesson(initialMod);
   }
   renderModuleList(initialFiltered);
+  renderSolverSubjectTabs();
+  renderSolverCards();
 
   // Typeset static HTML math on startup
   renderMath(document.body);
