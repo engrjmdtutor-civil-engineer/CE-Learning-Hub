@@ -1275,41 +1275,15 @@ const MODULES_DATA = [
         note: "Applies when $e > b/6$ (triangular distribution with zero pressure over part of the base); $R_Y$ in $\\text{kN}$, $\\bar{x}$ in $\\text{m}$ measured from the toe, and $q_{\\max}$ in $\\text{kPa}$ ($\\text{kN/m}^2$)."
       }
     ]
-  },
-  {
+  }
+  ,{
     id: "hyd-17",
     course: "hydraulics",
     moduleNumber: "Chapter 3",
     title: "Analysis of Gravity Dams Part 2",
     youtubeId: "n2nJYLBGKlg",
     description: "Solves a worked sample problem for a triangular gravity dam with a vertical upstream face, water flush with the top, given concrete density and base friction coefficient, determining horizontal water force, dam weight, resultant position and eccentricity, factors of safety against sliding and overturning, and Case 1 foundation pressures.",
-    formulas: [
-      {
-        name: "Hydrostatic Force on Dam Face",
-        equation: "$F_H = \\gamma_w \\bar{h} A$",
-        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$, $\\gamma_w = 9.81\\text{ kN/m}^3$ for water, $\\bar{h}$ in $\\text{m}$ from water surface to centroid, and area $A$ in $\\text{m}^2$ (unit width $1\\text{ m}$)."
-      },
-      {
-        name: "Self-Weight from Density or Specific Gravity",
-        equation: "$W = (SG \\cdot \\gamma_w) V$",
-        note: "$W$ in $\\text{kN}$ or $\\text{N}$, specific gravity $SG = \\rho / 1,000$ with $\\rho$ in $\\text{kg/m}^3$, $\\gamma_w = 9.81\\text{ kN/m}^3$, and volume $V$ in $\\text{m}^3$."
-      },
-      {
-        name: "Resultant Location from Toe",
-        equation: "$\\bar{x} = \\dfrac{RM - OM}{R_Y}$",
-        note: "$\\bar{x}$ in $\\text{m}$ from the toe, $RM$ and $OM$ in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$, and $R_Y$ in $\\text{kN}$ or $\\text{N}$."
-      },
-      {
-        name: "Factors of Safety (Sliding & Overturning)",
-        equation: "$FS_{\\text{sliding}} = \\dfrac{\\mu R_Y}{R_X}, \\qquad FS_{\\text{overturning}} = \\dfrac{RM}{OM}$",
-        note: "Dimensionless safety ratios; $\\mu$ is static friction coefficient, $R_Y$ and $R_X$ in $\\text{kN}$ or $\\text{N}$, and $RM, OM$ in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$."
-      },
-      {
-        name: "Eccentricity & Middle-Third Foundation Pressure (Case 1)",
-        equation: "$e = \\left| \\dfrac{b}{2} - \\bar{x} \\right|, \\qquad q = \\dfrac{R_Y}{b}\\left(1 \\pm \\dfrac{6e}{b}\\right)$",
-        note: "Used when $e \\leq b/6$; $e$ and base width $b$ in $\\text{m}$, $R_Y$ in $\\text{kN}$, and $q$ in $\\text{kPa}$ ($\\text{kN/m}^2$)."
-      }
-    ]
+    formulas: []
   },
   {
     id: "hyd-18",
@@ -1345,16 +1319,6 @@ const MODULES_DATA = [
     description: "Analyzes a flat-bottom container carrying a steel block to determine equilibrium floating depth in two configurations: with the block resting inside the container and with the block suspended beneath it so both container and steel experience buoyancy.",
     formulas: [
       {
-        name: "Buoyant Force on Submerged Volume",
-        equation: "$F_B = \\gamma_f A_{\\text{sub}} d$",
-        note: "$F_B$ in $\\text{kN}$ or $\\text{N}$, fluid unit weight $\\gamma_f$ in $\\text{kN/m}^3$ or $\\text{N/m}^3$, horizontal submerged area $A_{\\text{sub}}$ in $\\text{m}^2$, and submerged depth $d$ in $\\text{m}$."
-      },
-      {
-        name: "Vertical Force Equilibrium",
-        equation: "$\\sum F_y = 0 \\implies \\sum F_B = \\sum W$",
-        note: "Sum of upward buoyant forces equals total downward weights in $\\text{kN}$ or $\\text{N}$, including buoyant force on any submerged suspended weight."
-      },
-      {
         name: "Volume from Weight and Unit Weight",
         equation: "$V = \\dfrac{W}{\\gamma}$",
         note: "$V$ in $\\text{m}^3$, weight $W$ in $\\text{kN}$ or $\\text{N}$, and material unit weight $\\gamma$ in $\\text{kN/m}^3$ or $\\text{N/m}^3$."
@@ -1378,11 +1342,6 @@ const MODULES_DATA = [
         name: "Specific Gravity from Flotation Depth Ratio",
         equation: "$SG_b = SG_f \\left(1 - \\dfrac{h_{\\text{proj}}}{h}\\right)$",
         note: "Dimensionless specific gravity $SG_b$ of a floating uniform prism with total height $h$ in $\\text{m}$ and height above fluid surface $h_{\\text{proj}}$ in $\\text{m}$ ($SG_f = 1.00$ for water)."
-      },
-      {
-        name: "Block Weight",
-        equation: "$W = SG_b \\gamma_w V_b$",
-        note: "$W$ in $\\text{kN}$ or $\\text{N}$, dimensionless specific gravity $SG_b$, $\\gamma_w = 9.81\\text{ kN/m}^3$, and total block volume $V_b$ in $\\text{m}^3$."
       }
     ]
   },
@@ -1400,11 +1359,6 @@ const MODULES_DATA = [
         note: "$W$ in $\\text{kN}$ or $\\text{N}$, $\\gamma_i = SG_i \\gamma_w$ in $\\text{kN/m}^3$ or $\\text{N/m}^3$ for each liquid layer $i$, and $V_{\\text{sub},i}$ in $\\text{m}^3$ is the volume submerged in layer $i$."
       },
       {
-        name: "Moment Equilibrium About Hinge",
-        equation: "$\\sum M_{\\text{hinge}} = 0$",
-        note: "Counterclockwise and clockwise moments about the hinge are equal in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$, with weight acting at the center of gravity and buoyant force acting at the center of buoyancy of the submerged portion."
-      },
-      {
         name: "Inclined Geometry Relation",
         equation: "$\\sin\\theta = \\dfrac{h_{\\text{hinge}}}{L - x}$",
         note: "$\\theta$ is inclination angle, $h_{\\text{hinge}}$ is vertical height from water surface to hinge in $\\text{m}$, $L$ is beam length in $\\text{m}$, and $x$ is submerged length along the beam in $\\text{m}$."
@@ -1420,19 +1374,9 @@ const MODULES_DATA = [
     description: "Analyzes a solid cylinder submerged or floating in a cylindrical container of liquid where immersing the body raises the liquid surface elevation, solving for the resulting liquid height and submerged depth from force balance and volume displacement.",
     formulas: [
       {
-        name: "Buoyant Force",
-        equation: "$F_B = \\gamma_f V_{\\text{sub}}$",
-        note: "$F_B$ in $\\text{N}$ or $\\text{kN}$, fluid unit weight $\\gamma_f$ in $\\text{N/m}^3$ or $\\text{kN/m}^3$, and submerged volume $V_{\\text{sub}}$ in $\\text{m}^3$."
-      },
-      {
         name: "Liquid Level Rise in Confined Container",
         equation: "$\\Delta h = \\dfrac{V_{\\text{sub}}}{A_{\\text{tank}} - A_{\\text{body}}}$",
         note: "$\\Delta h$ is liquid surface rise in $\\text{m}$ or $\\text{mm}$, $V_{\\text{sub}}$ is submerged volume in $\\text{m}^3$ or $\\text{mm}^3$, and $A_{\\text{tank}}, A_{\\text{body}}$ are horizontal cross-sectional areas in $\\text{m}^2$ or $\\text{mm}^2$."
-      },
-      {
-        name: "Vertical Equilibrium",
-        equation: "$\\sum F_y = 0$",
-        note: "Balances downward weight and upward buoyant force (plus any supporting reaction if resting on the bottom) in $\\text{N}$ or $\\text{kN}$."
       }
     ]
   },
@@ -1503,21 +1447,6 @@ const MODULES_DATA = [
         name: "Center-of-Gravity to Initial Buoyancy Distance",
         equation: "$GB_o = \\left|y_G - y_{B_o}\\right|$",
         note: "$GB_o$, center of gravity elevation $y_G$, and upright center of buoyancy elevation $y_{B_o}$ measured from the bottom in $\\text{m}$ (for rectangular draft $D$, $y_{B_o} = D/2$)."
-      },
-      {
-        name: "Tilted Metacentric Distance (Rectangular Section)",
-        equation: "$MB_o = \\dfrac{B^2}{12 D}\\left(1 + \\dfrac{\\tan^2\\theta}{2}\\right)$",
-        note: "$MB_o$, critical width $B$, and draft $D$ in $\\text{m}$, with tilt angle $\\theta$ determined from freeboard and half-width geometry."
-      },
-      {
-        name: "Buoyant Force & Weight in Equilibrium",
-        equation: "$W = F_B = \\gamma_f V_{\\text{sub}}$",
-        note: "$W$ and $F_B$ in $\\text{kN}$ or $\\text{N}$, fluid specific weight $\\gamma_f = SG_f \\gamma_w$ in $\\text{kN/m}^3$ ($\\gamma_w = 9.81\\text{ kN/m}^3$, seawater typically $1.025\\text{--}1.03\\text{ SG}$), and $V_{\\text{sub}}$ in $\\text{m}^3$."
-      },
-      {
-        name: "Righting / Overturning Moment",
-        equation: "$RM\\text{ or }OM = W \\cdot MG \\sin\\theta$",
-        note: "Moment in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$, weight $W$ in $\\text{kN}$ or $\\text{N}$, metacentric height $MG$ in $\\text{m}$, and tilt angle $\\theta$."
       }
     ]
   },
@@ -1538,16 +1467,6 @@ const MODULES_DATA = [
         name: "Flotation Draft from Specific Gravity",
         equation: "$D = \\dfrac{SG_b}{SG_f} H$",
         note: "Draft $D$ and total height $H$ in $\\text{m}$ or $\\text{cm}$, dimensionless block specific gravity $SG_b$, and fluid specific gravity $SG_f$."
-      },
-      {
-        name: "Buoyant Force on Submerged Volume",
-        equation: "$F_B = \\gamma_f V_{\\text{sub}}$",
-        note: "$F_B$ in $\\text{N}$ or $\\text{kN}$, fluid unit weight $\\gamma_f$ in $\\text{N/m}^3$ or $\\text{kN/m}^3$, and submerged volume $V_{\\text{sub}}$ in $\\text{m}^3$ or $\\text{cm}^3$."
-      },
-      {
-        name: "Righting Couple Moment",
-        equation: "$RM = W \\cdot MG \\sin\\theta$",
-        note: "$RM$ in $\\text{N}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{mm}$, weight $W = F_B$ in $\\text{N}$, metacentric height $MG$ in $\\text{m}$, and tilt angle $\\theta$."
       }
     ]
   },
@@ -1617,19 +1536,9 @@ const MODULES_DATA = [
       "Solves a step-by-step rectilinear motion problem for an open rectangular water tank mounted on a moving truck. Covers finding the maximum horizontal acceleration without spillage using free-surface tilt symmetry, computing the accelerating force on the fluid mass, and determining the volume of water spilled when acceleration exceeds the non-spill limit.",
     formulas: [
       {
-        name: "Free-Surface Inclination & Acceleration",
-        equation: "$\\tan\\theta = \\dfrac{a}{g}$",
-        note: "$\\theta$ is the free-surface tilt angle from horizontal, $a$ is horizontal acceleration in $\\text{m}/\\text{s}^2$, and $g = 9.81\\text{ m}/\\text{s}^2$."
-      },
-      {
         name: "Symmetric Non-Spillage Tilt Geometry",
         equation: "$\\tan\\theta = \\dfrac{y}{L/2}$",
         note: "$y$ is the maximum rise/drop at the tank end from the initial level in $\\text{m}$, and $L$ is the tank length along the motion direction in $\\text{m}$."
-      },
-      {
-        name: "Accelerating Force on Fluid Mass",
-        equation: "$F = m a = \\rho V a$",
-        note: "$F$ in $\\text{N}$ or $\\text{kN}$, fluid density $\\rho$ in $\\text{kg}/\\text{m}^3$ ($1,000\\text{ kg}/\\text{m}^3$ for water), fluid volume $V$ in $\\text{m}^3$, and acceleration $a$ in $\\text{m}/\\text{s}^2$."
       },
       {
         name: "Volume of Liquid Spilled",
@@ -1646,28 +1555,7 @@ const MODULES_DATA = [
     youtubeId: "xYvrHSo6vvw",
     description:
       "Covers multiple rectilinear motion cases on an open and closed rectangular tank in a single comprehensive problem. Determines maximum non-spillage acceleration, accelerating force on the water mass, spilled volumes across distinct acceleration regimes, and total hydrostatic force on the rear wall of a full closed accelerating tank.",
-    formulas: [
-      {
-        name: "Free-Surface Slope & Acceleration",
-        equation: "$\\tan\\theta = \\dfrac{a}{g}$",
-        note: "$\\theta$ is the tilted surface angle from horizontal, $a$ is horizontal acceleration in $\\text{m}/\\text{s}^2$, and $g = 9.81\\text{ m}/\\text{s}^2$."
-      },
-      {
-        name: "Accelerating Force on Liquid Mass",
-        equation: "$F = \\rho V a$",
-        note: "$F$ in $\\text{N}$, density $\\rho$ in $\\text{kg}/\\text{m}^3$, liquid volume $V$ in $\\text{m}^3$, and acceleration $a$ in $\\text{m}/\\text{s}^2$."
-      },
-      {
-        name: "Spillage via Void/Air Volume Change",
-        equation: "$V_{\\text{spill}} = V_{\\text{air,final}} - V_{\\text{air,initial}}$",
-        note: "$V_{\\text{spill}}$ and air volumes in $\\text{m}^3$, useful when the final air space forms a simple geometric cross section times tank width."
-      },
-      {
-        name: "Total Hydrostatic Force on Tank Wall",
-        equation: "$F_H = \\gamma \\bar{h} A$",
-        note: "$F_H$ in $\\text{kN}$ or $\\text{N}$, unit weight $\\gamma$ in $\\text{kN}/\\text{m}^3$ or $\\text{N}/\\text{m}^3$, centroidal depth $\\bar{h}$ (including imaginary pressure head $h$ in closed tanks) in $\\text{m}$, and wall area $A$ in $\\text{m}^2$."
-      }
-    ]
+    formulas: []
   },
   {
     id: "hyd-31",
@@ -1677,23 +1565,7 @@ const MODULES_DATA = [
     youtubeId: "gEUj-e-zCkA",
     description:
       "Solves a horizontally accelerated closed cylindrical tank completely filled with a liquid of specific gravity $0.82$. Computes the imaginary pressure head at the rear end, total hydrostatic forces on the rear and front circular end walls, and the net force required to accelerate the liquid mass.",
-    formulas: [
-      {
-        name: "Imaginary Pressure Head in Closed Tank",
-        equation: "$\\tan\\theta = \\dfrac{h}{L} = \\dfrac{a}{g}$",
-        note: "$h$ is the imaginary liquid head rise at the rear wall in $\\text{m}$, $L$ is tank length in $\\text{m}$, $a$ is horizontal acceleration in $\\text{m}/\\text{s}^2$, and $g = 9.81\\text{ m}/\\text{s}^2$."
-      },
-      {
-        name: "Hydrostatic Force on End Wall",
-        equation: "$F = \\gamma \\bar{h} A$",
-        note: "$F$ in $\\text{kN}$, $\\gamma = SG \\cdot \\gamma_w$ in $\\text{kN}/\\text{m}^3$, $\\bar{h}$ is depth from the (actual or imaginary) free surface to the circle centroid in $\\text{m}$, and $A = \\dfrac{\\pi D^2}{4}$ in $\\text{m}^2$."
-      },
-      {
-        name: "Force Required to Accelerate Fluid Mass",
-        equation: "$F_a = \\rho V a$",
-        note: "$F_a$ in $\\text{N}$, $\\rho = SG \\cdot \\rho_w$ in $\\text{kg}/\\text{m}^3$, cylindrical volume $V = \\dfrac{\\pi D^2}{4} L$ in $\\text{m}^3$, and $a$ in $\\text{m}/\\text{s}^2$."
-      }
-    ]
+    formulas: []
   },
   {
     id: "hyd-32",
@@ -1703,28 +1575,7 @@ const MODULES_DATA = [
     youtubeId: "-BEO0edotiA",
     description:
       "Solves a closed rectangular tank partially filled with water undergoing horizontal acceleration. Determines the acceleration needed for the free surface to touch the bottom of the front wall via air-volume conservation, pressure at the bottom of the rear wall, and vertical liquid forces on the top and bottom of the tank.",
-    formulas: [
-      {
-        name: "Acceleration & Free-Surface Slope",
-        equation: "$\\tan\\theta = \\dfrac{a}{g}$",
-        note: "$a$ is horizontal acceleration in $\\text{m}/\\text{s}^2$ and $g = 9.81\\text{ m}/\\text{s}^2$."
-      },
-      {
-        name: "Constant Air/Void Volume Condition",
-        equation: "$V_{\\text{air,initial}} = V_{\\text{air,final}}$",
-        note: "Applies in a closed tank with no spillage; equates initial air prism volume to final void volume in $\\text{m}^3$."
-      },
-      {
-        name: "Gauge Pressure from Equivalent Head",
-        equation: "$p = \\gamma h$",
-        note: "$p$ in $\\text{kPa}$, unit weight $\\gamma$ in $\\text{kN}/\\text{m}^3$, and total vertical liquid/imaginary head $h$ in $\\text{m}$."
-      },
-      {
-        name: "Vertical Force on Top or Bottom Surface",
-        equation: "$F_V = \\gamma V_{\\text{eff}}$",
-        note: "$F_V$ in $\\text{kN}$, $\\gamma$ in $\\text{kN}/\\text{m}^3$, and $V_{\\text{eff}}$ is the relevant liquid or imaginary liquid volume above the surface in $\\text{m}^3$."
-      }
-    ]
+    formulas: []
   },
   {
     id: "hyd-33",
@@ -1735,11 +1586,6 @@ const MODULES_DATA = [
     description:
       "Demonstrates direct calculation of the fluid free-surface inclination angle for a container accelerated along an inclined plane. Compares upward and downward motion along a $15^\\circ$ incline using horizontal and vertical acceleration components.",
     formulas: [
-      {
-        name: "Inclined Plane Free-Surface Angle",
-        equation: "$\\tan\\theta = \\dfrac{a_h}{g \\pm a_v}$",
-        note: "$\\theta$ is liquid surface inclination from horizontal, $a_h = a\\cos\\alpha$ in $\\text{m}/\\text{s}^2$, $a_v = a\\sin\\alpha$ in $\\text{m}/\\text{s}^2$, use $+$ for upward motion and $-$ for downward motion."
-      },
       {
         name: "Acceleration Components Along Incline",
         equation: "$a_h = a\\cos\\alpha, \\quad a_v = a\\sin\\alpha$",
@@ -1756,16 +1602,6 @@ const MODULES_DATA = [
     description:
       "Solves a horizontal rectilinear motion problem for an open trapezoidal tank accelerated at $4.5\\text{ m}/\\text{s}^2$. Checks the maximum non-spillage acceleration, computes initial trapezoidal air volume and final triangular void volume using trigonometry and law of sines, and finds the spilled water volume.",
     formulas: [
-      {
-        name: "Acceleration & Free-Surface Tilt",
-        equation: "$\\tan\\theta = \\dfrac{a}{g}$",
-        note: "$a$ is horizontal acceleration in $\\text{m}/\\text{s}^2$ and $g = 9.81\\text{ m}/\\text{s}^2$."
-      },
-      {
-        name: "Spilled Volume via Air Space",
-        equation: "$V_{\\text{spill}} = V_{\\text{air,final}} - V_{\\text{air,initial}}$",
-        note: "$V_{\\text{spill}}$ in $\\text{m}^3$, calculated from cross-sectional areas multiplied by perpendicular tank width $b$ in $\\text{m}$."
-      },
       {
         name: "Triangle Area with Included Angle",
         equation: "$A_{\\triangle} = \\dfrac{1}{2} a_s b_s \\sin\\gamma$",
@@ -1805,110 +1641,105 @@ const MODULES_DATA = [
     ]
   },
   {
-  id: "hyd-36",
-  course: "hydraulics",
-  moduleNumber: "Chapter 5",
-  title: "Fundamentals of Fluid Flow Part 1",
-  youtubeId: "h1JLrt0essw",
-  description: "Covers volumetric, mass, and weight flow rates, the continuity equation for incompressible fluids, total energy head components including velocity, pressure, and elevation heads, hydraulic and energy grade lines, fluid power and machine efficiency, and worked sample problems.",
-  formulas: [
-    {
-      name: "Volumetric Flow Rate (Discharge)",
-      equation: "$$Q = A V$$",
-      note: "Discharge $Q$ is in $\\text{m}^3/\\text{s}$, cross-sectional area $A$ is in $\\text{m}^2$, and mean flow velocity $V$ is in $\\text{m/s}$."
-    },
-    {
-      name: "Mass and Weight Flow Rates",
-      equation: "$$\\dot{m} = \\rho Q, \\quad \\dot{W} = \\gamma Q$$",
-      note: "Mass flow rate $\\dot{m}$ is in $\\text{kg/s}$ with density $\\rho$ in $\\text{kg/m}^3$; weight flow rate $\\dot{W}$ is in $\\text{N/s}$ with unit weight $\\gamma$ in $\\text{N/m}^3$."
-    },
-    {
-      name: "Continuity Equation",
-      equation: "$$Q_1 = Q_2 \\implies A_1 V_1 = A_2 V_2$$",
-      note: "Applies to steady flow of an incompressible fluid between sections $1$ and $2$ with areas $A_1, A_2$ in $\\text{m}^2$ and velocities $V_1, V_2$ in $\\text{m/s}$."
-    },
-    {
-      name: "Total Energy Head",
-      equation: "$$E = \\frac{V^2}{2g} + \\frac{p}{\\gamma} + z$$",
-      note: "Total energy head $E$ is in $\\text{m}$, comprising velocity head $V^2/(2g)$, pressure head $p/\\gamma$ with gauge pressure $p$ in $\\text{kPa}$ and $\\gamma$ in $\\text{kN/m}^3$, and elevation head $z$ in $\\text{m}$ with $g = 9.81\\text{ m/s}^2$."
-    },
-    {
-      name: "Fluid Power and Efficiency",
-      equation: "$$P = \\gamma Q E, \\quad \\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}} \\times 100\\%$$",
-      note: "Power $P$ is in $\\text{W}$ (where $1\\text{ W} = 1\\text{ N}\\cdot\\text{m/s}$ and $1\\text{ hp} = 746\\text{ W}$), with $\\gamma$ in $\\text{N/m}^3$, $Q$ in $\\text{m}^3/\\text{s}$, and head $E$ in $\\text{m}$."
-    }
-  ]
-},
-{
-  id: "hyd-37",
-  course: "hydraulics",
-  moduleNumber: "Chapter 5",
-  title: "Fundamentals of Fluid Flow Part 2",
-  youtubeId: "Wgsq4pSgHko",
-  description: "Applies Bernoulli's energy theorem with friction head loss, pump head added, and turbine head extracted across open channels, pressurized pipelines, suction pumps, turbines, and siphons through comprehensive worked problems.",
-  formulas: [
-    {
-      name: "Bernoulli's Energy Equation with Losses, Pump, and Turbine",
-      equation: "$$\\frac{p_1}{\\gamma} + \\frac{V_1^2}{2g} + z_1 - h_L + h_a - h_e = \\frac{p_2}{\\gamma} + \\frac{V_2^2}{2g} + z_2$$",
-      note: "All head terms are in $\\text{m}$, with head loss $h_L$, pump head added $h_a$, turbine head extracted $h_e$, gauge pressure $p$ in $\\text{kPa}$, unit weight $\\gamma$ in $\\text{kN/m}^3$, velocity $V$ in $\\text{m/s}$, and elevation $z$ in $\\text{m}$."
-    },
-    {
-      name: "Absolute Pressure from Gauge Pressure",
-      equation: "$$p_{\\text{abs}} = p_{\\text{gage}} + p_{\\text{atm}}$$",
-      note: "Absolute pressure $p_{\\text{abs}}$ and gauge pressure $p_{\\text{gage}}$ are in $\\text{kPa}$, with standard atmospheric pressure $p_{\\text{atm}} = 101.325\\text{ kPa}$."
-    }
-  ]
-},
-{
-  id: "hyd-38",
-  course: "hydraulics",
-  moduleNumber: "Chapter 5",
-  title: "Head Loss in Pipes Part 1",
-  youtubeId: "AnKKp-SGaN8",
-  description: "Introduces major friction head losses in pipes using the Darcy-Weisbach, Manning, and Hazen-Williams equations, hydraulic radius and hydraulic diameter for non-circular or annular sections, and worked sample problems.",
-  formulas: [
-    {
-      name: "Darcy-Weisbach Head Loss (General and Circular)",
-      equation: "$$h_L = \\frac{f L V^2}{2 g D} = \\frac{0.0826 f L Q^2}{D^5}$$",
-      note: "Head loss $h_L$ and pipe length $L$ are in $\\text{m}$, friction factor $f$ is dimensionless, velocity $V$ is in $\\text{m/s}$, discharge $Q$ is in $\\text{m}^3/\\text{s}$, diameter $D$ is in $\\text{m}$, and $g = 9.81\\text{ m/s}^2$."
-    },
-    {
-      name: "Hydraulic Radius and Hydraulic Diameter",
-      equation: "$$R_h = \\frac{A}{P_w}, \\quad D_h = 4 R_h$$",
-      note: "Hydraulic radius $R_h$ and hydraulic diameter $D_h$ are in $\\text{m}$, flow cross-sectional area $A$ is in $\\text{m}^2$, and wetted perimeter $P_w$ is in $\\text{m}$."
-    },
-    {
-      name: "Manning Head Loss Equation (Circular Pipe)",
-      equation: "$$h_L = \\frac{10.29 n^2 L Q^2}{D^{16/3}}$$",
-      note: "Head loss $h_L$ and length $L$ are in $\\text{m}$, Manning roughness coefficient $n$ is dimensionless, discharge $Q$ is in $\\text{m}^3/\\text{s}$, and diameter $D$ is in $\\text{m}$."
-    },
-    {
-      name: "Hazen-Williams Head Loss Equation (Circular Pipe)",
-      equation: "$$h_L = \\frac{10.64 L Q^{1.85}}{C^{1.85} D^{4.87}}$$",
-      note: "Head loss $h_L$ and length $L$ are in $\\text{m}$, discharge $Q$ is in $\\text{m}^3/\\text{s}$, Hazen-Williams coefficient $C$ is dimensionless, and diameter $D$ is in $\\text{m}$."
-    }
-  ]
-},
-{
-  id: "hyd-39",
-  course: "hydraulics",
-  moduleNumber: "Chapter 5",
-  title: "Head Losses in Pipes Part 2",
-  youtubeId: "bMkzLYx1o-E",
-  description: "Solves multi-stage pipeline flow problems combining Darcy-Weisbach and Hazen-Williams major friction losses with Bernoulli's energy equation to find gravity tank discharge, pump delivered horsepower, and hydroelectric turbine power output.",
-  formulas: [
-    {
-      name: "Pump Delivered Power",
-      equation: "$$P_{\\text{pump}} = \\gamma Q h_a$$",
-      note: "Power $P_{\\text{pump}}$ is in $\\text{W}$ (convert to $\\text{hp}$ via $1\\text{ hp} = 746\\text{ W}$), with unit weight $\\gamma$ in $\\text{N/m}^3$, discharge $Q$ in $\\text{m}^3/\\text{s}$, and head added $h_a$ in $\\text{m}$."
-    },
-    {
-      name: "Turbine Output Power with Efficiency",
-      equation: "$$P_{\\text{out}} = \\eta \\gamma Q h_e$$",
-      note: "Turbine output power $P_{\\text{out}}$ is in $\\text{W}$ (or $\\text{kW}$), efficiency $\\eta$ is expressed as a decimal, $\\gamma$ is in $\\text{N/m}^3$, $Q$ is in $\\text{m}^3/\\text{s}$, and head extracted $h_e$ is in $\\text{m}$."
-    }
-  ]
-},
+    id: "hyd-36",
+    course: "hydraulics",
+    moduleNumber: "Chapter 5",
+    title: "Fundamentals of Fluid Flow Part 1",
+    youtubeId: "h1JLrt0essw",
+    description: "Covers volumetric, mass, and weight flow rates, the continuity equation for incompressible fluids, total energy head components including velocity, pressure, and elevation heads, hydraulic and energy grade lines, fluid power and machine efficiency, and worked sample problems.",
+    formulas: [
+      {
+        name: "Volumetric Flow Rate (Discharge)",
+        equation: "$Q = A V$",
+        note: "Discharge $Q$ is in $\\text{m}^3/\\text{s}$, cross-sectional area $A$ is in $\\text{m}^2$, and mean flow velocity $V$ is in $\\text{m/s}$."
+      },
+      {
+        name: "Mass and Weight Flow Rates",
+        equation: "$\\dot{m} = \\rho Q, \\quad \\dot{W} = \\gamma Q$",
+        note: "Mass flow rate $\\dot{m}$ is in $\\text{kg/s}$ with density $\\rho$ in $\\text{kg/m}^3$; weight flow rate $\\dot{W}$ is in $\\text{N/s}$ with unit weight $\\gamma$ in $\\text{N/m}^3$."
+      },
+      {
+        name: "Continuity Equation",
+        equation: "$Q_1 = Q_2 \\implies A_1 V_1 = A_2 V_2$",
+        note: "Applies to steady flow of an incompressible fluid between sections $1$ and $2$ with areas $A_1, A_2$ in $\\text{m}^2$ and velocities $V_1, V_2$ in $\\text{m/s}$."
+      },
+      {
+        name: "Total Energy Head",
+        equation: "$E = \\dfrac{V^2}{2g} + \\dfrac{p}{\\gamma} + z$",
+        note: "Total energy head $E$ is in $\\text{m}$, comprising velocity head $V^2/(2g)$, pressure head $p/\\gamma$ with gauge pressure $p$ in $\\text{kPa}$ and $\\gamma$ in $\\text{kN/m}^3$, and elevation head $z$ in $\\text{m}$ with $g = 9.81\\text{ m/s}^2$."
+      },
+      {
+        name: "Fluid Power and Efficiency",
+        equation: "$P = \\gamma Q E, \\quad \\eta = \\dfrac{P_{\\text{out}}}{P_{\\text{in}}} \\times 100\\%$",
+        note: "Power $P$ is in $\\text{W}$ (where $1\\text{ W} = 1\\text{ N}\\cdot\\text{m/s}$ and $1\\text{ hp} = 746\\text{ W}$), with $\\gamma$ in $\\text{N/m}^3$, $Q$ in $\\text{m}^3/\\text{s}$, and head $E$ in $\\text{m}$."
+      }
+    ]
+  },
+  {
+    id: "hyd-37",
+    course: "hydraulics",
+    moduleNumber: "Chapter 5",
+    title: "Fundamentals of Fluid Flow Part 2",
+    youtubeId: "Wgsq4pSgHko",
+    description: "Applies Bernoulli's energy theorem with friction head loss, pump head added, and turbine head extracted across open channels, pressurized pipelines, suction pumps, turbines, and siphons through comprehensive worked problems.",
+    formulas: [
+      {
+        name: "Bernoulli's Energy Equation with Losses, Pump, and Turbine",
+        equation: "$\\dfrac{p_1}{\\gamma} + \\dfrac{V_1^2}{2g} + z_1 - h_L + h_a - h_e = \\dfrac{p_2}{\\gamma} + \\dfrac{V_2^2}{2g} + z_2$",
+        note: "All head terms are in $\\text{m}$, with head loss $h_L$, pump head added $h_a$, turbine head extracted $h_e$, gauge pressure $p$ in $\\text{kPa}$, unit weight $\\gamma$ in $\\text{kN/m}^3$, velocity $V$ in $\\text{m/s}$, and elevation $z$ in $\\text{m}$."
+      }
+    ]
+  },
+  {
+    id: "hyd-38",
+    course: "hydraulics",
+    moduleNumber: "Chapter 5",
+    title: "Head Loss in Pipes Part 1",
+    youtubeId: "AnKKp-SGaN8",
+    description: "Introduces major friction head losses in pipes using the Darcy-Weisbach, Manning, and Hazen-Williams equations, hydraulic radius and hydraulic diameter for non-circular or annular sections, and worked sample problems.",
+    formulas: [
+      {
+        name: "Darcy-Weisbach Head Loss (General and Circular)",
+        equation: "$h_L = \\dfrac{f L V^2}{2 g D} = \\dfrac{0.0826 f L Q^2}{D^5}$",
+        note: "Head loss $h_L$ and pipe length $L$ are in $\\text{m}$, friction factor $f$ is dimensionless, velocity $V$ is in $\\text{m/s}$, discharge $Q$ is in $\\text{m}^3/\\text{s}$, diameter $D$ is in $\\text{m}$, and $g = 9.81\\text{ m/s}^2$."
+      },
+      {
+        name: "Hydraulic Radius and Hydraulic Diameter",
+        equation: "$R_h = \\dfrac{A}{P_w}, \\quad D_h = 4 R_h$",
+        note: "Hydraulic radius $R_h$ and hydraulic diameter $D_h$ are in $\\text{m}$, flow cross-sectional area $A$ is in $\\text{m}^2$, and wetted perimeter $P_w$ is in $\\text{m}$."
+      },
+      {
+        name: "Manning Head Loss Equation (Circular Pipe)",
+        equation: "$h_L = \\dfrac{10.29 n^2 L Q^2}{D^{16/3}}$",
+        note: "Head loss $h_L$ and length $L$ are in $\\text{m}$, Manning roughness coefficient $n$ is dimensionless, discharge $Q$ is in $\\text{m}^3/\\text{s}$, and diameter $D$ is in $\\text{m}$."
+      },
+      {
+        name: "Hazen-Williams Head Loss Equation (Circular Pipe)",
+        equation: "$h_L = \\dfrac{10.64 L Q^{1.85}}{C^{1.85} D^{4.87}}$",
+        note: "Head loss $h_L$ and length $L$ are in $\\text{m}$, discharge $Q$ is in $\\text{m}^3/\\text{s}$, Hazen-Williams coefficient $C$ is dimensionless, and diameter $D$ is in $\\text{m}$."
+      }
+    ]
+  },
+  {
+    id: "hyd-39",
+    course: "hydraulics",
+    moduleNumber: "Chapter 5",
+    title: "Head Losses in Pipes Part 2",
+    youtubeId: "bMkzLYx1o-E",
+    description: "Solves multi-stage pipeline flow problems combining Darcy-Weisbach and Hazen-Williams major friction losses with Bernoulli's energy equation to find gravity tank discharge, pump delivered horsepower, and hydroelectric turbine power output.",
+    formulas: [
+      {
+        name: "Pump Delivered Power",
+        equation: "$P_{\\text{pump}} = \\gamma Q h_a$",
+        note: "Power $P_{\\text{pump}}$ is in $\\text{W}$ (convert to $\\text{hp}$ via $1\\text{ hp} = 746\\text{ W}$), with unit weight $\\gamma$ in $\\text{N/m}^3$, discharge $Q$ in $\\text{m}^3/\\text{s}$, and head added $h_a$ in $\\text{m}$."
+      },
+      {
+        name: "Turbine Output Power with Efficiency",
+        equation: "$P_{\\text{out}} = \\eta \\gamma Q h_e$",
+        note: "Turbine output power $P_{\\text{out}}$ is in $\\text{W}$ (or $\\text{kW}$), efficiency $\\eta$ is expressed as a decimal, $\\gamma$ is in $\\text{N/m}^3$, $Q$ is in $\\text{m}^3/\\text{s}$, and head extracted $h_e$ is in $\\text{m}$."
+      }
+    ]
+  },
   {
     id: "hyd-40",
     course: "hydraulics",
@@ -1937,11 +1768,6 @@ const MODULES_DATA = [
         name: "Actual Discharge & Coefficient of Discharge",
         equation: "$Q_a = C_d A_t V_t = C_c C_v A_t \\sqrt{2 g H}$",
         note: "$Q_a$ in $\\text{m}^3/\\text{s}$, $A_t$ in $\\text{m}^2$, $H$ in $\\text{m}$, and discharge coefficient $C_d = C_c C_v$."
-      },
-      {
-        name: "Equivalent Pressure Head",
-        equation: "$h_p = \\dfrac{p}{\\gamma}$",
-        note: "$h_p$ in $\\text{m}$, fluid pressure $p$ in $\\text{kPa}$ (convert using $1\\text{ kPa} = 1\\text{ kN/m}^2$), and specific weight $\\gamma$ in $\\text{kN/m}^3$."
       }
     ]
   },
@@ -1954,11 +1780,6 @@ const MODULES_DATA = [
     description:
       "Demonstrates step-by-step solutions for orifice discharge problems involving given device coefficients and pressurized tank boundaries. Covers computing orifice area and theoretical velocity, applying Bernoulli's energy equation with pressure heads in kPa and specific weight in kN/m³ or N/m³, and converting discharge between m³/s and L/s.",
     formulas: [
-      {
-        name: "Actual Orifice Discharge",
-        equation: "$Q = C_d A_t \\sqrt{2 g H}$",
-        note: "$Q$ in $\\text{m}^3/\\text{s}$ (multiply by $1,000$ for $\\text{L/s}$), $C_d = C_c C_v$, orifice area $A_t = \\dfrac{\\pi}{4} d^2$ in $\\text{m}^2$, $g = 9.81\\text{ m/s}^2$, and head difference $H$ in $\\text{m}$."
-      },
       {
         name: "Bernoulli Energy Head Balance",
         equation: "$\\dfrac{p_1}{\\gamma} + z_1 + \\dfrac{V_1^2}{2 g} = \\dfrac{p_2}{\\gamma} + z_2 + \\dfrac{V_2^2}{2 g}$",
@@ -1980,11 +1801,6 @@ const MODULES_DATA = [
     description:
       "Solves a horizontal orifice jet trajectory problem under a constant head to find the horizontal distance where the jet strikes the ground below the orifice. Compares kinematic vertical/horizontal motion equations with the projectile trajectory equation and explains velocity components, inclination angle, and coordinate origin selection.",
     formulas: [
-      {
-        name: "Horizontal Orifice Jet Velocity",
-        equation: "$V_x = \\sqrt{2 g H}$",
-        note: "$V_x$ in $\\text{m/s}$, gravitational acceleration $g = 9.81\\text{ m/s}^2$, and constant head $H$ in $\\text{m}$."
-      },
       {
         name: "Vertical Fall Time from Rest",
         equation: "$t = \\sqrt{\\dfrac{2 y}{g}}$",
@@ -2017,26 +1833,6 @@ const MODULES_DATA = [
         note: "Dimensionless; fluid density $\\rho$ in $\\text{kg}/\\text{m}^3$, mean velocity $v$ in $\\text{m}/\\text{s}$, pipe diameter $D$ in $\\text{m}$, hydraulic radius $R$ in $\\text{m}$, dynamic viscosity $\\mu$ in $\\text{N}\\cdot\\text{s}/\\text{m}^2$, and kinematic viscosity $\\nu$ in $\\text{m}^2/\\text{s}$. Laminar flow typically occurs for $Re < 2,000$ and turbulent flow for $Re > 2,000$."
       },
       {
-        name: "Hydraulic Radius",
-        equation: "$R = \\dfrac{A}{P_w}$",
-        note: "$R$ in $\\text{m}$, cross-sectional flow area $A$ in $\\text{m}^2$, and wetted perimeter $P_w$ in $\\text{m}$ ($D = 4R$ for a circular pipe flowing full)."
-      },
-      {
-        name: "Darcy-Weisbach Head Loss Equation",
-        equation: "$h_f = f \\dfrac{L}{D} \\dfrac{v^2}{2g} = 0.0826 \\dfrac{f L Q^2}{D^5}$",
-        note: "Head loss $h_f$ (or $h_L$) and pipe length $L$ in $\\text{m}$, diameter $D$ in $\\text{m}$, mean velocity $v$ in $\\text{m}/\\text{s}$, volumetric discharge $Q$ in $\\text{m}^3/\\text{s}$, acceleration due to gravity $g \\approx 9.81\\text{ m}/\\text{s}^2$, and dimensionless friction factor $f$."
-      },
-      {
-        name: "Manning Formula (SI Units)",
-        equation: "$v = \\dfrac{1}{n} R^{2/3} S^{1/2}, \\quad h_f = \\dfrac{10.29 n^2 L Q^2}{D^{16/3}}$",
-        note: "$v$ in $\\text{m}/\\text{s}$, $h_f$ and $L$ in $\\text{m}$, $Q$ in $\\text{m}^3/\\text{s}$, $D$ and $R$ in $\\text{m}$, hydraulic/energy slope $S = h_f / L$ (dimensionless), and Manning roughness coefficient $n$."
-      },
-      {
-        name: "Hazen-Williams Head Loss & Velocity (SI Units)",
-        equation: "$v = 0.849 C R^{0.63} S^{0.54}, \\quad h_f = \\dfrac{10.67 L Q^{1.85}}{C^{1.85} D^{4.87}}$",
-        note: "$v$ in $\\text{m}/\\text{s}$, $h_f$ and $L$ in $\\text{m}$, $Q$ in $\\text{m}^3/\\text{s}$, $D$ and $R$ in $\\text{m}$, slope $S$ (dimensionless), and Hazen-Williams roughness coefficient $C$."
-      },
-      {
         name: "Minor Head Loss (Fittings, Valves & Enlargements/Contractions)",
         equation: "$h_m = K \\dfrac{v^2}{2g}, \\quad h_{se} = \\dfrac{(v_1 - v_2)^2}{2g}$",
         note: "Minor head loss $h_m$ and sudden enlargement head loss $h_{se}$ in $\\text{m}$, velocities $v, v_1, v_2$ in $\\text{m}/\\text{s}$, $g \\approx 9.81\\text{ m}/\\text{s}^2$, and loss coefficient $K$ (dimensionless)."
@@ -2061,11 +1857,6 @@ const MODULES_DATA = [
         name: "Pipes in Parallel — Continuity & Head Loss",
         equation: "$Q_A = Q_B = Q_1 + Q_2 + Q_3, \\quad h_{f,AB} = h_{f1} = h_{f2} = h_{f3}$",
         note: "Discharges $Q$ in $\\text{m}^3/\\text{s}$ or $\\text{L}/\\text{s}$, and equal head losses $h_f$ in $\\text{m}$ across parallel branches between junctions $A$ and $B$."
-      },
-      {
-        name: "Darcy-Weisbach Discharge Head Loss (SI)",
-        equation: "$h_f = 0.0826 \\dfrac{f L Q^2}{D^5}$",
-        note: "$h_f$ and pipe length $L$ in $\\text{m}$, diameter $D$ in $\\text{m}$, discharge $Q$ in $\\text{m}^3/\\text{s}$, and friction factor $f$ (dimensionless)."
       }
     ]
   },
@@ -2077,18 +1868,7 @@ const MODULES_DATA = [
     youtubeId: "fPy5stidM1Y",
     description:
       "Presents additional worked pipe network sample problems combining series and parallel branches under Darcy-Weisbach friction loss. Shows how to label pipes, write junction discharge and loop/series head loss equations, express head losses in terms of unknown discharges, solve simultaneous equations for flow in each pipe, and compute total head loss across the network.",
-    formulas: [
-      {
-        name: "Junction Continuity & Series/Parallel Head Loss",
-        equation: "$\\sum Q_{\\text{in}} = \\sum Q_{\\text{out}}, \\quad h_{f,\\text{series}} = \\sum h_{f,i}, \\quad h_{f,\\text{parallel}} = h_{f,j}$",
-        note: "Flow rates $Q$ in $\\text{m}^3/\\text{s}$ or $\\text{L}/\\text{s}$ and head losses $h_f$ in $\\text{m}$ across series paths and parallel branches."
-      },
-      {
-        name: "Darcy-Weisbach Head Loss in Terms of Discharge",
-        equation: "$h_f = 0.0826 \\dfrac{f L Q^2}{D^5}$",
-        note: "$h_f$ and length $L$ in $\\text{m}$, diameter $D$ in $\\text{m}$, discharge $Q$ in $\\text{m}^3/\\text{s}$, and friction factor $f$ (dimensionless)."
-      }
-    ]
+    formulas: []
   },
   {
     id: "hyd-46",
@@ -2108,11 +1888,6 @@ const MODULES_DATA = [
         name: "Pipe Head Loss Between Reservoir and Junction",
         equation: "$h_{fi} = |E_{\\text{res},i} - E_J| = 0.0826 \\dfrac{f_i L_i Q_i^2}{D_i^5}$",
         note: "$h_{fi}$, elevation/energy difference, and length $L_i$ in $\\text{m}$, diameter $D_i$ in $\\text{m}$, discharge $Q_i$ in $\\text{m}^3/\\text{s}$, and friction factor $f_i$ (dimensionless)."
-      },
-      {
-        name: "Junction Continuity Equation",
-        equation: "$\\sum Q_{\\text{inflow to } J} = \\sum Q_{\\text{outflow from } J}$",
-        note: "Discharge $Q$ in $\\text{m}^3/\\text{s}$; flow direction is governed by energy head from higher energy to lower energy."
       }
     ]
   },
@@ -2151,24 +1926,9 @@ const MODULES_DATA = [
     description: "Introduces open channel flow concepts for free-surface, gravity-driven conduits such as canals, ditches, and drainage channels. Covers uniform versus non-uniform flow, specific energy, energy grade line and bed slope relationships, head loss via Darcy-Weisbach, Chezy, and Manning equations, hydraulic radius and wetted perimeter, average boundary shear stress, and calculus derivation of the most efficient rectangular cross section.",
     formulas: [
       {
-        name: "Continuity Equation (Discharge)",
-        equation: "$Q = A V$",
-        note: "Discharge $Q$ in $\\text{m}^3/\\text{s}$, cross-sectional flow area $A$ in $\\text{m}^2$, and mean flow velocity $V$ in $\\text{m}/\\text{s}$."
-      },
-      {
         name: "Specific Energy",
         equation: "$E_s = d + \\dfrac{V^2}{2g}$",
         note: "Specific energy $E_s$ and flow depth $d$ in $\\text{m}$, mean velocity $V$ in $\\text{m}/\\text{s}$, and gravitational acceleration $g = 9.81\\text{ m}/\\text{s}^2$."
-      },
-      {
-        name: "Hydraulic Radius",
-        equation: "$R = \\dfrac{A}{P}$",
-        note: "Hydraulic radius $R$ in $\\text{m}$, flow area $A$ in $\\text{m}^2$, and wetted perimeter $P$ in $\\text{m}$ excluding the free water surface."
-      },
-      {
-        name: "Manning Equation (Uniform Flow)",
-        equation: "$V = \\dfrac{1}{n} R^{2/3} S^{1/2}$",
-        note: "Velocity $V$ in $\\text{m}/\\text{s}$, Manning roughness coefficient $n$ (dimensionless), hydraulic radius $R$ in $\\text{m}$, and energy slope $S$ (equal to bed slope $S_0$ in uniform flow)."
       },
       {
         name: "Chezy Formula",
@@ -2196,21 +1956,6 @@ const MODULES_DATA = [
     description: "Summarizes geometric efficiency criteria for trapezoidal, triangular, 90-degree V-notch, circular, and semicircular open channels—highlighting the semicircle as the most efficient section—and solves a step-by-step uniform flow sample problem for a rectangular concrete open channel to determine velocity, discharge, and boundary shear stress.",
     formulas: [
       {
-        name: "Manning Flow Velocity",
-        equation: "$V = \\dfrac{1}{n} R^{2/3} S^{1/2}$",
-        note: "Velocity $V$ in $\\text{m}/\\text{s}$, roughness $n$ (dimensionless), hydraulic radius $R = A/P$ in $\\text{m}$, and channel slope $S$."
-      },
-      {
-        name: "Discharge (Flow Rate)",
-        equation: "$Q = A V = \\dfrac{A}{n} R^{2/3} S^{1/2}$",
-        note: "Flow rate $Q$ in $\\text{m}^3/\\text{s}$, wetted cross-sectional area $A$ in $\\text{m}^2$, and velocity $V$ in $\\text{m}/\\text{s}$."
-      },
-      {
-        name: "Average Boundary Shear Stress",
-        equation: "$\\tau_0 = \\gamma R S$",
-        note: "Shear stress $\\tau_0$ in $\\text{Pa}$ ($\\text{N}/\\text{m}^2$), specific weight $\\gamma = 9.81\\text{ kN}/\\text{m}^3$ ($9,810\\text{ N}/\\text{m}^3$) for water, hydraulic radius $R$ in $\\text{m}$, and slope $S$."
-      },
-      {
         name: "Maximum Discharge & Velocity Depth in Circular Conduits",
         equation: "$d_{\\max Q} = 0.938 D, \\quad d_{\\max V} = 0.82 D$",
         note: "Flow depths $d_{\\max Q}$ and $d_{\\max V}$ in $\\text{m}$ relative to conduit diameter $D$ in $\\text{m}$."
@@ -2234,16 +1979,6 @@ const MODULES_DATA = [
         name: "Trapezoidal Wetted Perimeter & Hydraulic Radius",
         equation: "$P = b + 2 y \\sqrt{1 + z^2}, \\quad R = \\dfrac{A}{P}$",
         note: "Wetted perimeter $P$ and hydraulic radius $R$ in $\\text{m}$, bottom width $b$ in $\\text{m}$, flow depth $y$ in $\\text{m}$, and side slope ratio $z$."
-      },
-      {
-        name: "Manning Discharge & Slope Formulations",
-        equation: "$Q = \\dfrac{A}{n} R^{2/3} S^{1/2}, \\quad S = \\left(\\dfrac{Q n}{A R^{2/3}}\\right)^2$",
-        note: "Discharge $Q$ in $\\text{m}^3/\\text{s}$, Manning roughness $n$ (dimensionless), area $A$ in $\\text{m}^2$, hydraulic radius $R$ in $\\text{m}$, and dimensionless slope $S$."
-      },
-      {
-        name: "Specific Energy & Boundary Shear Stress",
-        equation: "$E = y + \\dfrac{V^2}{2g}, \\quad \\tau_0 = \\gamma R S$",
-        note: "Specific energy $E$ in $\\text{m}$, velocity $V = Q/A$ in $\\text{m}/\\text{s}$, depth $y$ in $\\text{m}$, $g = 9.81\\text{ m}/\\text{s}^2$, $\\gamma = 9,810\\text{ N}/\\text{m}^3$ for water, and shear stress $\\tau_0$ in $\\text{Pa}$."
       }
     ]
   },
@@ -2264,20 +1999,16 @@ const MODULES_DATA = [
         name: "Circular Wetted Perimeter & Central Angle Relation",
         equation: "$P_w = 2 \\pi r \\left(\\dfrac{360^\\circ - 2\\theta}{360^\\circ}\\right)$",
         note: "Wetted perimeter $P_w$ in $\\text{m}$, radius $r$ in $\\text{m}$, and half-angle $\\theta$ in degrees ($^\\circ$) measured from the vertical centerline to the water surface edge."
-      },
-      {
-        name: "Manning Discharge in Partially Full Conduit",
-        equation: "$Q = \\dfrac{A_w}{n} R_h^{2/3} S^{1/2}, \\quad R_h = \\dfrac{A_w}{P_w}$",
-        note: "Discharge $Q$ in $\\text{m}^3/\\text{s}$, water area $A_w$ in $\\text{m}^2$, hydraulic radius $R_h$ in $\\text{m}$, Manning coefficient $n$, and slope $S$."
       }
     ]
   }
-    // ==========================================
-  // COURSE 1: STRENGTH OF MATERIALS
+  ,
   // ==========================================
-  , {
+  // COURSE 4: STATICS OF RIGID BODIES
+  // ==========================================
+  {
     id: "srb-01",
-    course: "strength",
+    course: "statics",
     moduleNumber: "Module 01",
     title: "Effective Study Methods for Statics & Mechanics",
     youtubeId: "TjPFZaMe2yw",
@@ -2290,7 +2021,7 @@ const MODULES_DATA = [
       },
       {
         name: "Axial Normal Stress",
-        equation: "$\\sigma = \\frac{P}{A}$",
+        equation: "$\\sigma = \\dfrac{P}{A}$",
         note: "Normal stress $\\sigma$ in $\\text{MPa}$ ($\\text{N/mm}^2$), axial load $P$ in $\\text{N}$, and cross-sectional area $A$ in $\\text{mm}^2$."
       }
     ]
