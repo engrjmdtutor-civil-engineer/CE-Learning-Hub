@@ -44,7 +44,8 @@
     </div>
   </header>
 
-  <main id="mainContent" class="container">
+  <!-- FIX: tabindex="-1" so the skip-link actually moves keyboard focus to <main> -->
+  <main id="mainContent" class="container" tabindex="-1">
     <!-- Course Filter & Search Controls (populated from COURSES in data.js) -->
     <section class="controls-bar no-print" aria-label="Course filter and search">
       <div class="course-tabs" role="group" aria-label="Filter by course"></div>
@@ -57,6 +58,8 @@
           placeholder="Search modules, topics, or formulas (e.g., shear, bolt, bending)..."
           autocomplete="off"
           spellcheck="false"
+          autocapitalize="off"
+          enterkeyhint="search"
         />
       </div>
     </section>
