@@ -121,7 +121,7 @@
         <button type="button" id="printFormulasBtn" class="btn-primary">Print / Save Formula Sheet (PDF)</button>
       </div>
       <!-- Populated by app.js -->
-      <div id="formulaSheets" class="formula-sheets"></div>
+      <div id="formulaSheetsContainer" class="formula-grid"></div>
       <p id="formulaEmpty" class="empty-state" hidden>No formula sheets match your current filter or search.</p>
     </section>
 
@@ -130,11 +130,13 @@
       <div class="section-toolbar no-print">
         <div>
           <h2 id="calculatorsHeading">Interactive Problem Solvers</h2>
-          <p>Enter your values and get instant worked solutions for common civil engineering problems.</p>
+          <p>Select a subject or course first, then open its interactive HTML problem solver.</p>
         </div>
       </div>
-      <!-- Populated by app.js -->
-      <div id="calculatorGrid" class="calculator-grid"></div>
+      <!-- Step 1: Subject / Course Selector -->
+      <div id="solverSubjectTabs" class="course-tabs" role="group" aria-label="Problem Solver Subject Filter" style="margin-bottom: 18px;"></div>
+      <!-- Step 2: Matching Problem Solvers for the Selected Subject -->
+      <div id="solverCardsContainer" class="calc-grid"></div>
       <p id="calculatorEmpty" class="empty-state" hidden>No problem solvers match your current filter or search.</p>
     </section>
   </main>
