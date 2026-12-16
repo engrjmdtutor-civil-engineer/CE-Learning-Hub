@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ? COURSES
       : {};
   const modules = Array.isArray(MODULES_DATA) ? MODULES_DATA : [];
-  let activeModuleId = modules.length > 0 ? String(modules[0].id) : null;
+  let activeModuleId = null;
 
   // Cache state for Formula Sheets
   let formulaCacheKey = null;
@@ -47,6 +47,26 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
 
+  const getModuleFormulas = (moduleObj) =>
+    Array.isArray(moduleObj?.formulas) ? moduleObj.formulas : [];
+
+  function getSafeSolverUrl(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "#";
+
+    try {
+      const url = new URL(raw, window.location.href);
+      if (url.protocol !== "http:" && url.protocol !== "https:") {
+        console.error("Ignoring unsupported problem solver URL:", raw);
+        return "#";
+      }
+      return url.href;
+    } catch (error) {
+      console.error("Ignoring invalid problem solver URL:", raw, error);
+      return "#";
+    }
+  }
+
   function renderMath(targetEl) {
     if (typeof window.renderMathInElement === "function" && targetEl) {
       window.renderMathInElement(targetEl, {
@@ -80,14 +100,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const inCourse =
         (mod.course || "").toLowerCase().includes(q) ||
         (courseLabels[mod.course] || "").toLowerCase().includes(q);
-      const inFormulas =
-        Array.isArray(mod.formulas) &&
-        mod.formulas.some(
-          (f) =>
-            (f.name || "").toLowerCase().includes(q) ||
-            (f.equation || "").toLowerCase().includes(q) ||
-            (f.note || "").toLowerCase().includes(q)
-        );
+      const inFormulas = getModuleFormulas(mod).some(
+        (f) =>
+          (f.name || "").toLowerCase().includes(q) ||
+          (f.equation || "").toLowerCase().includes(q) ||
+          (f.note || "").toLowerCase().includes(q)
+      );
 
       return inTitle || inDesc || inModule || inCourse || inFormulas;
     });
@@ -213,7 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (activeLessonDesc) activeLessonDesc.textContent = moduleObj.description || "";
 
     if (activeLessonFormulas) {
-      activeLessonFormulas.innerHTML = (moduleObj.formulas || [])
+      activeLessonFormulas.innerHTML = getModuleFormulas(moduleObj)
         .map(
           (f) =>
             `<li><strong>${esc(f.name)}:</strong> ${esc(f.equation)} — <em>${esc(
@@ -317,7 +335,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <span class="badge badge-yellow">${esc(mod.moduleNumber || "")}</span>
           </div>
           <h3>${esc(mod.title || "")}</h3>
-          ${(mod.formulas || [])
+          ${getModuleFormulas(mod)
             .map(
               (f) => `
               <div class="equation-block">
@@ -546,7 +564,9 @@ document.addEventListener("DOMContentLoaded", () => {
               <h3>${esc(solver.title || "Problem Solver")}</h3>
               <p class="formula-ref">${esc(solver.summary || "")}</p>
             </div>
-            <a href="${esc(solver.url || "#")}" class="btn-primary"${targetAttr}>Open Problem Solver</a>
+            <a href="${esc(
+              getSafeSolverUrl(solver.url)
+            )}" class="btn-primary"${targetAttr}>Open Problem Solver</a>
           </article>
         `;
       })
