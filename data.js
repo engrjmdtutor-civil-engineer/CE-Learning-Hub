@@ -1,7 +1,8 @@
 const COURSES = {
   strength: "Strength of Materials",
   steel: "Steel Design",
-  hydraulics: "Hydraulics"
+  hydraulics: "Hydraulics",
+  statics:"Statics of Rigid Bodies"
 };
 
 const MODULES_DATA = [
