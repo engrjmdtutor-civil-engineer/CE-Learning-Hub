@@ -1,182 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ENGR. JMD — Civil Engineering Lecture Videos &amp; Formula Hub</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,3 57,17 57,47 32,61 7,47 7,17' fill='%230a192f' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpolygon points='32,7 53,19 53,45 32,57 11,45 11,19' fill='none' stroke='%23facc15' stroke-width='1.5'/%3E%3Cpath d='M21,21 C21,13 43,13 43,21 L45,23 L19,23 Z' fill='%23facc15'/%3E%3Crect x='29' y='13' width='6' height='9' rx='1.5' fill='%23eab308'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='18' font-weight='900' letter-spacing='0.5'%3EJMD%3C/text%3E%3Cline x1='18' y1='48' x2='46' y2='48' stroke='%23facc15' stroke-width='2'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <!-- Header & Branding -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <span class="brand-badge">ENGR. JMD</span>
-        <div>
-          <h1>Civil Engineering Lecture &amp; Formula Hub</h1>
-          <p class="subtitle">Structured Video Modules, Printable Formula Sheets &amp; Interactive Problem Solvers</p>
-        </div>
-      </div>
-      <nav class="main-nav" aria-label="Primary Views">
-        <button type="button" class="nav-btn active" data-view="lectures">Lectures &amp; Modules</button>
-        <button type="button" class="nav-btn" data-view="formulas">Formula Sheets</button>
-        <button type="button" class="nav-btn" data-view="calculators">Interactive Problem Solvers</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- Course Filter & Search Controls (Populated Automatically from COURSES in data.js) -->
-    <section class="controls-bar no-print">
-      <div class="course-tabs" role="tablist" aria-label="Course Filter"></div>
-      <div class="search-box">
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="Search modules, topics, or formulas (e.g., shear, bolt, bending)..."
-          aria-label="Search modules and formulas"
-        />
-      </div>
-    </section>
-
-    <!-- VIEW 1: LECTURES & SEQUENTIAL MODULES -->
-    <section id="view-lectures" class="view-section active">
-      <div class="lecture-layout">
-        <!-- Video Player Stage -->
-        <div class="video-stage">
-          <div class="video-wrapper">
-            <iframe
-              id="youtubePlayer"
-              src=""
-              title="ENGR. JMD Lecture Video"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-          <div class="video-details">
-            <div class="meta-tags">
-              <span id="activeCourseBadge" class="badge badge-blue">Course</span>
-              <span id="activeModuleNum" class="badge badge-yellow">Module 01</span>
-            </div>
-            <h2 id="activeLessonTitle">Select a Module</h2>
-            <p id="activeLessonDesc">Choose any module from the syllabus list to watch the lecture and review key equations.</p>
-            <div class="lesson-formulas-box">
-              <h3>Key Equations in This Module</h3>
-              <ul id="activeLessonFormulas"></ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sequential Syllabus List -->
-        <aside class="syllabus-sidebar">
-          <div class="sidebar-header">
-            <h2>Course Syllabus</h2>
-            <span id="moduleCount" class="count-pill">0 Videos</span>
-          </div>
-          <div id="moduleList" class="module-list"></div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- VIEW 2: PRINTABLE COMPANION FORMULA SHEETS -->
-    <section id="view-formulas" class="view-section">
-      <div class="section-toolbar no-print">
-        <div>
-          <h2>Companion Formula Sheets</h2>
-          <p>Filter by course above, then click Print / Save as PDF for clean study sheets.</p>
-        </div>
-        <button type="button" id="printFormulasBtn" class="btn-primary">Print / Save Formula Sheet (PDF)</button>
-      </div>
-      <div id="formulaSheetsContainer" class="formula-grid"></div>
-    </section>
-
-    <!-- VIEW 3: INTERACTIVE SELF-CHECK CALCULATORS -->
-    <section id="view-calculators" class="view-section">
-      <div class="section-toolbar">
-        <div>
-          <h2>Interactive Self-Check Calculators</h2>
-          <p>Verify manual homework calculations using standard SI metric units ($\text{N}$, $\text{mm}$, $\text{MPa}$).</p>
-        </div>
-      </div>
-
-      <div class="calc-grid">
-        <!-- Calculator 1: Strength of Materials -->
-        <article class="calc-card">
-          <div class="calc-header">
-            <span class="badge badge-blue">Strength of Materials</span>
-            <h3>Axial Normal Stress ($\sigma$) &amp; Elongation ($\delta$)</h3>
-            <p class="formula-ref">Equations: $\sigma = \dfrac{P}{A}$ &nbsp;|&nbsp; $\delta = \dfrac{P \cdot L}{A \cdot E}$</p>
-          </div>
-          <form id="axialCalcForm" class="calc-form">
-            <label>
-              Axial Load, $P$ ($\text{kN}$):
-              <input type="number" step="any" id="axialP" value="150" required />
-            </label>
-            <label>
-              Cross-Sectional Area, $A$ ($\text{mm}^2$):
-              <input type="number" step="any" id="axialA" value="2500" required />
-            </label>
-            <label>
-              Member Length, $L$ ($\text{m}$):
-              <input type="number" step="any" id="axialL" value="3.0" required />
-            </label>
-            <label>
-              Modulus of Elasticity, $E$ ($\text{GPa}$):
-              <input type="number" step="any" id="axialE" value="200" required />
-            </label>
-            <button type="submit" class="btn-primary">Calculate Stress &amp; Elongation</button>
-          </form>
-          <div id="axialResult" class="calc-result" aria-live="polite"></div>
-        </article>
-
-        <!-- Calculator 2: Steel Design -->
-        <article class="calc-card">
-          <div class="calc-header">
-            <span class="badge badge-yellow">Steel Design</span>
-            <h3>Tension Member Net Area ($A_n$) &amp; Yielding Check</h3>
-            <p class="formula-ref">Equations: $A_n = A_g - n(d_h \cdot t)$ &nbsp;|&nbsp; $\phi P_n = 0.90 F_y A_g$</p>
-          </div>
-          <form id="steelCalcForm" class="calc-form">
-            <label>
-              Gross Area, $A_g$ ($\text{mm}^2$):
-              <input type="number" step="any" id="steelAg" value="3200" required />
-            </label>
-            <label>
-              Plate Thickness, $t$ ($\text{mm}$):
-              <input type="number" step="any" id="steelT" value="12" required />
-            </label>
-            <label>
-              Bolt Diameter, $d_b$ ($\text{mm}$) <em>(adds $2\text{ mm}$ standard clearance)</em>:
-              <input type="number" step="any" id="steelDb" value="20" required />
-            </label>
-            <label>
-              Number of Bolt Holes in Line, $n$:
-              <input type="number" step="1" min="0" id="steelN" value="2" required />
-            </label>
-            <label>
-              Steel Yield Strength, $F_y$ ($\text{MPa}$):
-              <input type="number" step="any" id="steelFy" value="248" required />
-            </label>
-            <button type="submit" class="btn-primary">Check Net Area &amp; LRFD Yield Capacity</button>
-          </form>
-          <div id="steelResult" class="calc-result" aria-live="polite"></div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer no-print">
-    <div class="container">
-      <p><strong>ENGR. JMD</strong> — Civil Engineering Lecture &amp; Formula Hub &bull; Built for Engineering Students</p>
-    </div>
-  </footer>
-
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+diff --git a/root/engr-jmd-hub/index.html b/root/engr-jmd-hub/index.html
+index 0000000..0000000 100644
+--- a/root/engr-jmd-hub/index.html
++++ b/root/engr-jmd-hub/index.html
+@@ -30,7 +30,7 @@
+   <main class="container">
+     <!-- Course Filter & Search Controls (Populated Automatically from COURSES in data.js) -->
+     <section class="controls-bar no-print">
+-      <div class="course-tabs" role="tablist" aria-label="Course Filter"></div>
++      <div class="course-tabs" role="group" aria-label="Course Filter"></div>
+       <div class="search-box">
+         <input
+           type="search"
+@@ -117,15 +117,15 @@
+             </label>
+             <label>
+               Cross-Sectional Area, $A$ ($\text{mm}^2$):
+-              <input type="number" step="any" id="axialA" value="2500" required />
++              <input type="number" step="any" min="0" id="axialA" value="2500" required />
+             </label>
+             <label>
+               Member Length, $L$ ($\text{m}$):
+-              <input type="number" step="any" id="axialL" value="3.0" required />
++              <input type="number" step="any" min="0" id="axialL" value="3.0" required />
+             </label>
+             <label>
+               Modulus of Elasticity, $E$ ($\text{GPa}$):
+-              <input type="number" step="any" id="axialE" value="200" required />
++              <input type="number" step="any" min="0" id="axialE" value="200" required />
+             </label>
+             <button type="submit" class="btn-primary">Calculate Stress &amp; Elongation</button>
+           </form>
+@@ -142,15 +142,15 @@
+           <form id="steelCalcForm" class="calc-form">
+             <label>
+               Gross Area, $A_g$ ($\text{mm}^2$):
+-              <input type="number" step="any" id="steelAg" value="3200" required />
++              <input type="number" step="any" min="0" id="steelAg" value="3200" required />
+             </label>
+             <label>
+               Plate Thickness, $t$ ($\text{mm}$):
+-              <input type="number" step="any" id="steelT" value="12" required />
++              <input type="number" step="any" min="0" id="steelT" value="12" required />
+             </label>
+             <label>
+               Bolt Diameter, $d_b$ ($\text{mm}$) <em>(adds $2\text{ mm}$ standard clearance)</em>:
+-              <input type="number" step="any" id="steelDb" value="20" required />
++              <input type="number" step="any" min="0" id="steelDb" value="20" required />
+             </label>
+             <label>
+               Number of Bolt Holes in Line, $n$:
+@@ -158,7 +158,7 @@
+             </label>
+             <label>
+               Steel Yield Strength, $F_y$ ($\text{MPa}$):
+-              <input type="number" step="any" id="steelFy" value="248" required />
++              <input type="number" step="any" min="0" id="steelFy" value="248" required />
+             </label>
+             <button type="submit" class="btn-primary">Check Net Area &amp; LRFD Yield Capacity</button>
+           </form>
+@@ -176,8 +176,8 @@
+ 
+   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+-  <script src="data.js"></script>
+-  <script src="app.js"></script>
++  <script defer src="data.js"></script>
++  <script defer src="app.js"></script>
+ </body>
+ </html>
