@@ -17,9 +17,10 @@
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
@@ -32,7 +33,17 @@
       border-bottom: 4px solid var(--accent);
     }
     header h1 { margin: 0; font-size: 1.4rem; }
-    header p { margin: 0.25rem 0 0; font-size: 0.9rem; color: #dbeafe; }
+    header p { margin: 0.35rem 0 0; font-size: 0.9rem; color: #dbeafe; }
+
+    /* Editable placeholders for the student's name and section */
+    .fill {
+      display: inline-block;
+      min-width: 70px;
+      padding: 0 0.2rem;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.55);
+      outline: none;
+    }
+    .fill:focus { border-bottom-color: var(--accent); }
 
     main {
       max-width: 1050px;
@@ -129,6 +140,7 @@
       font-size: 0.9rem;
       color: #374151;
     }
+    .step-list li { margin-bottom: 0.3rem; }
     .final-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -156,7 +168,13 @@
 
   <header>
     <h1>Statics of Rigid Bodies — Interactive Solver</h1>
-    <p>Student Name: [Last Name, First Name] | Section: [310X] | SI Units (kN, m, mm, deg)</p>
+    <p>
+      Student Name:
+      <span class="fill" contenteditable="true" spellcheck="false">[Last Name, First Name]</span> |
+      Section:
+      <span class="fill" contenteditable="true" spellcheck="false">[310X]</span> |
+      SI Units (kN, m, mm, deg)
+    </p>
   </header>
 
   <main>
@@ -172,7 +190,8 @@
       <div class="grid-2">
         <!-- Inline SVG Free-Body / Variable Diagram -->
         <div class="diagram-box">
-          <svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg" aria-label="Simply supported beam diagram">
+          <svg viewBox="0 0 420 215" xmlns="http://www.w3.org/2000/svg" role="img"
+               aria-label="Simply supported beam AB with a pin at A, a roller at B, and an inclined load P applied at distance a from A, making angle theta with the horizontal.">
             <!-- Coordinate Axes -->
             <line x1="20" y1="45" x2="60" y2="45" stroke="#1e56a0" stroke-width="2" />
             <polygon points="60,45 53,41 53,49" fill="#1e56a0" />
@@ -183,39 +202,47 @@
             <text x="25" y="18" font-size="11" fill="#1e56a0" font-weight="bold">+y</text>
 
             <!-- Beam Body -->
-            <rect x="65" y="110" width="290" height="14" fill="#cbd5e1" stroke="#0f2942" stroke-width="2" />
+            <rect x="65" y="114" width="290" height="14" fill="#cbd5e1" stroke="#0f2942" stroke-width="2" />
 
             <!-- Pin Support A (Left) -->
-            <polygon points="65,124 53,146 77,146" fill="#0f2942" />
-            <text x="58" y="164" font-size="12" font-weight="bold" fill="#0f2942">Pin A</text>
+            <polygon points="65,128 53,150 77,150" fill="#0f2942" />
+            <line x1="45" y1="150" x2="85" y2="150" stroke="#0f2942" stroke-width="2" />
+            <text x="46" y="168" font-size="12" font-weight="bold" fill="#0f2942">Pin A</text>
 
             <!-- Roller Support B (Right) -->
-            <polygon points="355,124 343,141 367,141" fill="#0f2942" />
-            <circle cx="349" cy="145" r="4" fill="#0f2942" />
-            <circle cx="361" cy="145" r="4" fill="#0f2942" />
-            <text x="336" y="164" font-size="12" font-weight="bold" fill="#0f2942">Roller B</text>
+            <polygon points="355,128 343,147 367,147" fill="#0f2942" />
+            <circle cx="350" cy="151" r="4" fill="#0f2942" />
+            <circle cx="360" cy="151" r="4" fill="#0f2942" />
+            <line x1="335" y1="155" x2="375" y2="155" stroke="#0f2942" stroke-width="2" />
+            <text x="330" y="172" font-size="12" font-weight="bold" fill="#0f2942">Roller B</text>
 
-            <!-- Inclined Force P acting down-left at angle theta from horizontal -->
-            <line x1="245" y1="42" x2="195" y2="110" stroke="#dc2626" stroke-width="3" />
-            <polygon points="195,110 205,104 198,98" fill="#dc2626" />
-            <!-- Horizontal reference dashed line -->
-            <line x1="155" y1="110" x2="245" y2="110" stroke="#6b7280" stroke-dasharray="4,3" />
-            <text x="235" y="36" font-size="13" font-weight="bold" fill="#dc2626">P (kN)</text>
-            <text x="220" y="98" font-size="12" font-weight="bold" fill="#dc2626">θ°</text>
+            <!-- Inclined load P acting down-left at angle theta from the horizontal -->
+            <line x1="235" y1="42.7" x2="195" y2="112" stroke="#dc2626" stroke-width="3" />
+            <polygon points="195,112 197.6,98.5 205.4,103" fill="#dc2626" />
+            <circle cx="195" cy="112" r="3" fill="#dc2626" />
+            <text x="240" y="40" font-size="13" font-weight="bold" fill="#dc2626">P (kN)</text>
+
+            <!-- Horizontal reference + angle theta arc -->
+            <line x1="195" y1="112" x2="250" y2="112" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5,4" />
+            <path d="M 241 112 A 46 46 0 0 0 218 72.2" fill="none" stroke="#dc2626" stroke-width="1.5" />
+            <text x="220" y="104" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">θ</text>
 
             <!-- Dimension line 'a' -->
-            <line x1="65" y1="182" x2="195" y2="182" stroke="#374151" stroke-width="1.5" />
-            <line x1="65" y1="176" x2="65" y2="188" stroke="#374151" stroke-width="1.5" />
-            <line x1="195" y1="176" x2="195" y2="188" stroke="#374151" stroke-width="1.5" />
-            <text x="122" y="177" font-size="12" font-weight="bold" fill="#374151">a (m)</text>
+            <line x1="65" y1="184" x2="195" y2="184" stroke="#374151" stroke-width="1.5" />
+            <line x1="65" y1="178" x2="65" y2="190" stroke="#374151" stroke-width="1.5" />
+            <line x1="195" y1="178" x2="195" y2="190" stroke="#374151" stroke-width="1.5" />
+            <text x="130" y="179" font-size="12" font-weight="bold" fill="#374151" text-anchor="middle">a (m)</text>
 
             <!-- Dimension line 'L' -->
-            <line x1="65" y1="200" x2="355" y2="200" stroke="#0f2942" stroke-width="1.5" />
-            <line x1="65" y1="194" x2="65" y2="206" stroke="#0f2942" stroke-width="1.5" />
-            <line x1="355" y1="194" x2="355" y2="206" stroke="#0f2942" stroke-width="1.5" />
-            <text x="195" y="196" font-size="12" font-weight="bold" fill="#0f2942">Span L (m)</text>
+            <line x1="65" y1="202" x2="355" y2="202" stroke="#0f2942" stroke-width="1.5" />
+            <line x1="65" y1="196" x2="65" y2="208" stroke="#0f2942" stroke-width="1.5" />
+            <line x1="355" y1="196" x2="355" y2="208" stroke="#0f2942" stroke-width="1.5" />
+            <text x="210" y="198" font-size="12" font-weight="bold" fill="#0f2942" text-anchor="middle">Span L (m)</text>
           </svg>
-          <div class="caption">Sign Convention: +x right, +y up, +M counterclockwise (↺).</div>
+          <div class="caption">
+            Sign convention: +x right, +y up, +M counterclockwise (↺).<br />
+            Loads are applied on the beam centerline (beam depth neglected); θ is measured from the horizontal.
+          </div>
         </div>
 
         <!-- Dynamic Inputs -->
@@ -223,7 +250,7 @@
           <div class="input-group">
             <label>
               Load Magnitude P (kN)
-              <input type="number" id="beam-P" value="20" step="0.1" />
+              <input type="number" id="beam-P" value="20" step="0.1" min="0" />
             </label>
             <label>
               Angle θ from Horizontal (deg)
@@ -238,68 +265,142 @@
               <input type="number" id="beam-L" value="6.0" step="0.1" min="0.1" />
             </label>
           </div>
-          <div class="error-msg" id="beam-error">Error: Span L must be greater than 0, and distance a must be between 0 and L.</div>
+          <div class="error-msg" id="beam-error" role="alert">
+            Please check your inputs: P must be ≥ 0, 0° ≤ θ ≤ 90°, L must be &gt; 0, and 0 ≤ a ≤ L.
+          </div>
         </div>
       </div>
 
       <!-- Intermediate & Final Outputs -->
-      <div class="results-panel">
+      <div class="results-panel" aria-live="polite">
         <h3>Step-by-Step Equilibrium Calculation</h3>
         <ul class="step-list" id="beam-steps"></ul>
 
         <div class="final-grid">
           <div class="final-box">
-            <span>Horizontal Reaction (Ax)</span>
+            <span>Horizontal Reaction (A<sub>x</sub>)</span>
             <strong id="out-Ax">0.00 kN</strong>
           </div>
           <div class="final-box">
-            <span>Vertical Reaction at A (Ay)</span>
+            <span>Vertical Reaction at A (A<sub>y</sub>)</span>
             <strong id="out-Ay">0.00 kN</strong>
           </div>
           <div class="final-box">
-            <span>Vertical Reaction at B (By)</span>
+            <span>Vertical Reaction at B (B<sub>y</sub>)</span>
             <strong id="out-By">0.00 kN</strong>
           </div>
         </div>
       </div>
     </section>
   </main>
-```[cite: 1]
 
----
+  <script>
+    // ===============================================================
+    // SOLVER LOGIC: SIMPLY SUPPORTED BEAM EQUILIBRIUM
+    // ===============================================================
+    (function () {
+      "use strict";
 
-### JavaScript (`solveBeam()`)
+      var EPS = 1e-9;
+      var num = function (v) { return Math.abs(v) < EPS ? 0 : v; };
+      var fmt = function (v, d) {
+        d = (d === undefined) ? 2 : d;
+        return num(v).toFixed(d);
+      };
+      var el = function (id) { return document.getElementById(id); };
 
-```javascript
-// ===============================================================
-// SOLVER LOGIC: SIMPLY SUPPORTED BEAM EQUILIBRIUM
-// ===============================================================
-function solveBeam() {
-  // 1. Read user inputs as floating-point numbers
-  const P = parseFloat(document.getElementById("beam-P").value);
-  const thetaDeg = parseFloat(document.getElementById("beam-theta").value);
-  const a = parseFloat(document.getElementById("beam-a").value);
-  const L = parseFloat(document.getElementById("beam-L").value);
-  const errorBox = document.getElementById("beam-error");
+      var arrowX = function (v) {
+        return Math.abs(v) < EPS ? "" : (v > 0 ? "  \u2192" : "  \u2190");
+      };
+      var arrowY = function (v) {
+        return Math.abs(v) < EPS ? "" : (v > 0 ? "  \u2191" : "  \u2193");
+      };
 
-  // 2. Basic geometry validation
-  if (isNaN(P) || isNaN(thetaDeg) || isNaN(a) || isNaN(L) || L <= 0 || a < 0 || a > L) {
-    errorBox.style.display = "block";
-    return;
-  }
-  errorBox.style.display = "none";
+      function solveBeam() {
+        // 1. Read user inputs as floating-point numbers
+        var P        = parseFloat(el("beam-P").value);
+        var thetaDeg = parseFloat(el("beam-theta").value);
+        var a        = parseFloat(el("beam-a").value);
+        var L        = parseFloat(el("beam-L").value);
 
-  // 3. Convert angle from degrees to radians for JavaScript trig functions
-  const thetaRad = thetaDeg * (Math.PI / 180);
+        var errorBox = el("beam-error");
+        var stepsEl  = el("beam-steps");
 
-  // 4. Resolve inclined load P into rectangular components (acting down and left)
-  const Px = P * Math.cos(thetaRad); // acts to the left (-x)
-  const Py = P * Math.sin(thetaRad); // acts downward (-y)
+        // 2. Validation (HTML min/max can be bypassed by typing)
+        var invalid =
+          !isFinite(P) || !isFinite(thetaDeg) || !isFinite(a) || !isFinite(L) ||
+          P < 0 || L <= 0 || a < 0 || a > L ||
+          thetaDeg < 0 || thetaDeg > 90;
 
-  // 5. Apply Equilibrium Equations:
-  // ΣFx = 0  =>  Ax - Px = 0  =>  Ax = +Px (acting right)
-  const Ax = Px;
+        if (invalid) {
+          errorBox.style.display = "block";
+          stepsEl.innerHTML = "";
+          el("out-Ax").textContent = "\u2014";
+          el("out-Ay").textContent = "\u2014";
+          el("out-By").textContent = "\u2014";
+          return;
+        }
+        errorBox.style.display = "none";
 
-  // ΣMA = 0 (counterclockwise +) => By * L - Py * a = 0
-  const momentPyAboutA = Py * a; // clockwise moment magnitude (kN·m)
-  const By = momentPyAboutA /
+        // 3. Convert angle from degrees to radians
+        var theta = thetaDeg * (Math.PI / 180);
+
+        // 4. Resolve inclined load P into rectangular components
+        //    (load acts down and to the left)
+        var Px = num(P * Math.cos(theta)); // acts left  (-x)
+        var Py = num(P * Math.sin(theta)); // acts down  (-y)
+
+        // 5. Equilibrium equations
+        //    ΣFx = 0  ->  Ax - Px = 0            ->  Ax = Px (to the right)
+        var Ax = num(Px);
+
+        //    ΣMA = 0 (↺ +)  ->  By*L - Py*a = 0  ->  By = Py*a / L (upward)
+        var By = num((Py * a) / L);
+
+        //    ΣFy = 0 (↑ +)  ->  Ay + By - Py = 0 ->  Ay = Py - By (upward)
+        var Ay = num(Py - By);
+
+        var check = num(Ay + By - Py);
+
+        // 6. Step-by-step write-up
+        stepsEl.innerHTML = [
+          "Resolve the inclined load at its point of application: " +
+            "<strong>P<sub>x</sub></strong> = P cos θ = " + fmt(P) + " cos " + fmt(thetaDeg, 1) +
+            "° = <strong>" + fmt(Px) + " kN</strong> (acting left, −x) and " +
+            "<strong>P<sub>y</sub></strong> = P sin θ = " + fmt(P) + " sin " + fmt(thetaDeg, 1) +
+            "° = <strong>" + fmt(Py) + " kN</strong> (acting down, −y).",
+
+          "ΣF<sub>x</sub> = 0 (→ +): A<sub>x</sub> − P<sub>x</sub> = 0  ⟹  " +
+            "A<sub>x</sub> = <strong>" + fmt(Ax) + " kN</strong> (to the right).",
+
+          "ΣM<sub>A</sub> = 0 (↺ +): B<sub>y</sub>·L − P<sub>y</sub>·a = 0  ⟹  " +
+            "B<sub>y</sub> = (" + fmt(Py) + " × " + fmt(a) + ") / " + fmt(L) +
+            " = <strong>" + fmt(By) + " kN</strong> (upward).",
+
+          "ΣF<sub>y</sub> = 0 (↑ +): A<sub>y</sub> + B<sub>y</sub> − P<sub>y</sub> = 0  ⟹  " +
+            "A<sub>y</sub> = " + fmt(Py) + " − " + fmt(By) +
+            " = <strong>" + fmt(Ay) + " kN</strong> (upward).",
+
+          "Check — ΣF<sub>y</sub> = " + fmt(Ay) + " + " + fmt(By) + " − " + fmt(Py) +
+            " = " + fmt(check) + " kN ≈ 0 ✓"
+        ].map(function (s) { return "<li>" + s + "</li>"; }).join("");
+
+        // 7. Final answers
+        el("out-Ax").textContent = fmt(Ax) + " kN" + arrowX(Ax);
+        el("out-Ay").textContent = fmt(Ay) + " kN" + arrowY(Ay);
+        el("out-By").textContent = fmt(By) + " kN" + arrowY(By);
+      }
+
+      // 8. Wire up live recalculation
+      ["beam-P", "beam-theta", "beam-a", "beam-L"].forEach(function (id) {
+        var input = el(id);
+        input.addEventListener("input", solveBeam);
+        input.addEventListener("change", solveBeam);
+      });
+
+      // 9. Initial solve (script sits at the end of <body>, so DOM is ready)
+      solveBeam();
+    })();
+  </script>
+</body>
+</html>
