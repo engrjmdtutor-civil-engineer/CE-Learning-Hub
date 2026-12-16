@@ -266,7 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const E_GPa = parseFloat(document.getElementById("axialE").value);
 
       if (
-        isNaN(P_kN) || isNaN(A_mm2) || isNaN(L_m) || isNaN(E_GPa) ||
+        !Number.isFinite(P_kN) || !Number.isFinite(A_mm2) || !Number.isFinite(L_m) || !Number.isFinite(E_GPa) ||
         A_mm2 <= 0 || E_GPa <= 0 || L_m < 0
       ) {
         axialResult.innerHTML =
@@ -307,7 +307,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const Fy = parseFloat(document.getElementById("steelFy").value);
 
       if (
-        isNaN(Ag) || isNaN(t) || isNaN(db) || isNaN(n) || isNaN(Fy) ||
+        !Number.isFinite(Ag) || !Number.isFinite(t) || !Number.isFinite(db) || !Number.isFinite(Fy) ||
         Ag <= 0 || t <= 0 || db < 0 || n < 0 || Fy <= 0
       ) {
         steelResult.innerHTML =
