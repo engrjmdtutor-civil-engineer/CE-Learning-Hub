@@ -1,0 +1,22 @@
+name: Check JS Syntax
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check data.js and app.js syntax
+        run: |
+          node --check data.js
+          node --check app.js
