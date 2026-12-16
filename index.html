@@ -37,14 +37,15 @@
         </div>
       </div>
       <nav class="main-nav" aria-label="Primary views">
-        <button type="button" class="nav-btn active" data-view="lectures" aria-controls="view-lectures" aria-pressed="true">Lectures &amp; Modules</button>
+        <button type="button" class="nav-btn active" data-view="home" aria-controls="view-home" aria-pressed="true">Home</button>
+        <button type="button" class="nav-btn" data-view="lectures" aria-controls="view-lectures" aria-pressed="false">Lectures &amp; Modules</button>
         <button type="button" class="nav-btn" data-view="formulas" aria-controls="view-formulas" aria-pressed="false">Formula Sheets</button>
         <button type="button" class="nav-btn" data-view="calculators" aria-controls="view-calculators" aria-pressed="false">Interactive Problem Solvers</button>
       </nav>
     </div>
   </header>
 
-  <!-- FIX: tabindex="-1" so the skip-link actually moves keyboard focus to <main> -->
+  <!-- tabindex="-1" so the skip-link moves keyboard focus to <main> -->
   <main id="mainContent" class="container" tabindex="-1">
     <!-- Course Filter & Search Controls (populated from COURSES in data.js) -->
     <section class="controls-bar no-print" aria-label="Course filter and search">
@@ -71,8 +72,49 @@
       </p>
     </noscript>
 
+    <!-- VIEW 0: HOME / CREATOR PROFILE & SOCIALS -->
+    <section id="view-home" class="view-section active" aria-labelledby="homeHeading">
+      <div class="section-toolbar">
+        <div>
+          <span class="badge badge-blue">About the Creator</span>
+          <h2 id="homeHeading" style="margin-top: 8px;">Welcome to ENGR. JMD — Civil Engineering Review &amp; Lecture Hub</h2>
+          <p>Structured SI-based civil engineering tutorials, companion formula sheets, and step-by-step problem solvers for engineering students and board reviewees.</p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <article class="calc-card">
+          <div class="calc-header">
+            <span class="badge badge-yellow">Creator Background</span>
+            <h3>ENGR. JMD</h3>
+          </div>
+          <p style="margin-bottom: 12px;">
+            Civil engineer and educator sharing clear, problem-focused video lectures in <strong>Strength of Materials</strong>, <strong>Steel Design (NSCP / AISC)</strong>, and <strong>Hydraulics</strong>.
+          </p>
+          <p>
+            Every module pairs worked sample problems with printable formula sheets and interactive solvers so you can verify manual calculations step by step.
+          </p>
+        </article>
+
+        <article class="calc-card">
+          <div class="calc-header">
+            <span class="badge badge-blue">Connect &amp; Watch</span>
+            <h3>YouTube Channel &amp; Social Links</h3>
+          </div>
+          <p style="margin-bottom: 16px;">
+            Subscribe for new civil engineering lecture uploads, problem walkthroughs, and study resources:
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="https://www.youtube.com/@engrjmd" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration: none; display: inline-block;">YouTube Channel</a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="course-tab" style="text-decoration: none; display: inline-block;">Facebook Page</a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="course-tab" style="text-decoration: none; display: inline-block;">TikTok</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- VIEW 1: LECTURES & SEQUENTIAL MODULES -->
-    <section id="view-lectures" class="view-section active" aria-label="Lectures and Modules">
+    <section id="view-lectures" class="view-section" aria-label="Lectures and Modules">
       <div class="lecture-layout">
         <!-- Video Player Stage -->
         <div class="video-stage">
