@@ -2026,8 +2026,6 @@ const MODULES_DATA = [
       }
     ]
   }
-    ]
-  }
 ];
 
 const SOLVERS_DATA = [
