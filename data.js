@@ -2017,7 +2017,7 @@ const MODULES_DATA = [
       {
         name: "Static Equilibrium (2D Force & Moment)",
         equation: "$\\sum F_x = 0, \\quad \\sum F_y = 0, \\quad \\sum M_O = 0$",
-        note: "Forces in $\\text{kN}$ or $\\text{N}$ and moments in $\\text{kN\\cdot m}$ or $\\text{N\\cdot mm}$ must hold across interleaved problem types during active recall."
+        note: "Forces in $\\text{kN}$ or $\\text{N}$ and moments in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{mm}$ must hold across interleaved problem types during active recall."
       },
       {
         name: "Axial Normal Stress",
