@@ -22,9 +22,10 @@
     .skip-link:focus{left:0}
     .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
-    /* Hide the course filter / search bar when the Home view is active.
-       This rule works without JavaScript. */
-    body:has(#view-home.active) .controls-bar{display:none}
+    /* Hide the course filter / search bar when Home or Interactive Problem Solvers
+       is active. This rule works without JavaScript in supporting browsers. */
+    body:has(#view-home.active) .controls-bar,
+    body:has(#view-calculators.active) .controls-bar{display:none}
 
     /* Ensure the `hidden` attribute always wins over any author `display`
        declaration from styles.css (e.g. `.controls-bar{display:flex}`).
@@ -145,7 +146,7 @@
             Subscribe for new civil engineering lecture uploads, problem walkthroughs, and study resources:
           </p>
           <div class="profile-links">
-            <a href="https://www.youtube.com/@EngineerJMD" target="_blank" rel="noopener noreferrer" class="profile-link">YouTube Channel</a>
+            <a href="https://www.youtube.com/@EngineerJMD" target="_blank" rel="noopener noreferrer" class="profile-link btn-primary">YouTube Channel</a>
             <a href="https://www.facebook.com/johnmichael.dagohoy.RCE/" target="_blank" rel="noopener noreferrer" class="profile-link">Facebook Page</a>
             <a href="https://www.linkedin.com/in/john-michael-dagohoy" target="_blank" rel="noopener noreferrer" class="profile-link">LinkedIn</a>
           </div>
@@ -253,13 +254,19 @@
       // Keep aria-pressed in sync with the active view button
       var nav = document.querySelector('.main-nav');
       if (nav) {
+        var syncNavPressed = function (activeBtn) {
+          var buttons = nav.querySelectorAll('.nav-btn');
+          for (var i = 0; i < buttons.length; i++) {
+            var isPressed = activeBtn ? buttons[i] === activeBtn : buttons[i].classList.contains('active');
+            buttons[i].setAttribute('aria-pressed', isPressed ? 'true' : 'false');
+          }
+        };
+        syncNavPressed(nav.querySelector('.nav-btn.active'));
+
         nav.addEventListener('click', function (e) {
           var btn = e.target.closest ? e.target.closest('.nav-btn') : null;
           if (!btn) return;
-          var buttons = nav.querySelectorAll('.nav-btn');
-          for (var i = 0; i < buttons.length; i++) {
-            buttons[i].setAttribute('aria-pressed', buttons[i] === btn ? 'true' : 'false');
-          }
+          syncNavPressed(btn);
         });
       }
 
@@ -269,7 +276,8 @@
 
       // Primary JS mechanism (paired with the `:has()` CSS rule and the
       // `.controls-bar[hidden]` guard above) for hiding the filter bar while
-      // the Home view is active. Works in browsers that don't support :has().
+      // Home or Interactive Problem Solvers is active. Works in browsers that
+      // don't support :has().
       //
       // NOTE: relies on app.js toggling the `.active` class on `.view-section`
       // elements. If app.js instead uses the `hidden` attribute or inline
@@ -278,7 +286,7 @@
       var controlsBar = document.querySelector('.controls-bar');
       if (controlsBar) {
         var syncControlsBar = function () {
-          controlsBar.hidden = !!document.querySelector('#view-home.active');
+          controlsBar.hidden = !!document.querySelector('#view-home.active, #view-calculators.active');
         };
         syncControlsBar();
 
