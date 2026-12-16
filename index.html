@@ -21,6 +21,16 @@
     .skip-link{position:absolute;top:0;left:-9999px;z-index:9999;padding:10px 16px;background:#0a192f;color:#fff;font-weight:700;text-decoration:none;border-radius:0 0 8px 0}
     .skip-link:focus{left:0}
     .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+    /* FIX #1: hide the course filter / search bar when the Home view is active */
+    body:has(#view-home.active) .controls-bar{display:none}
+
+    /* FIX #2: independent fallback styling for Home profile cards
+       (so we don't depend on calc-card rules in styles.css) */
+    .profile-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+    .profile-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(10,25,47,.06)}
+    .profile-header{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+    .profile-header h3{margin:0;font-size:1.15rem}
   </style>
 </head>
 <body>
@@ -82,9 +92,10 @@
         </div>
       </div>
 
-      <div class="calc-grid">
-        <article class="calc-card">
-          <div class="calc-header">
+      <!-- FIX #2: renamed from calc-grid/calc-card/calc-header -->
+      <div class="profile-grid">
+        <article class="profile-card">
+          <div class="profile-header">
             <span class="badge badge-yellow">Creator Background</span>
             <h3>ENGR. JMD</h3>
           </div>
@@ -96,8 +107,8 @@
           </p>
         </article>
 
-        <article class="calc-card">
-          <div class="calc-header">
+        <article class="profile-card">
+          <div class="profile-header">
             <span class="badge badge-blue">Connect &amp; Watch</span>
             <h3>YouTube Channel &amp; Social Links</h3>
           </div>
@@ -105,6 +116,7 @@
             Subscribe for new civil engineering lecture uploads, problem walkthroughs, and study resources:
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <!-- FIX #3: replace these placeholder URLs with your real profile handles -->
             <a href="https://www.youtube.com/@engrjmd" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration: none; display: inline-block;">YouTube Channel</a>
             <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="course-tab" style="text-decoration: none; display: inline-block;">Facebook Page</a>
             <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="course-tab" style="text-decoration: none; display: inline-block;">TikTok</a>
@@ -217,6 +229,24 @@
       // Footer year
       var year = document.getElementById('year');
       if (year) year.textContent = new Date().getFullYear();
+
+      // FIX #1 (fallback for browsers without :has()):
+      // keep controls-bar hidden whenever the Home view is active.
+      var controlsBar = document.querySelector('.controls-bar');
+      if (controlsBar) {
+        var syncControlsBar = function () {
+          controlsBar.hidden = !!document.querySelector('#view-home.active');
+        };
+        syncControlsBar();
+
+        // Observe view sections for class changes (covers click nav, hash nav,
+        // and any programmatic view switching done by app.js).
+        var observer = new MutationObserver(syncControlsBar);
+        var sections = document.querySelectorAll('.view-section');
+        for (var j = 0; j < sections.length; j++) {
+          observer.observe(sections[j], { attributes: true, attributeFilter: ['class'] });
+        }
+      }
     })();
   </script>
 </body>
