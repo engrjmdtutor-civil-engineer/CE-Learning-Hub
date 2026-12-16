@@ -22,22 +22,28 @@
     .skip-link:focus{left:0}
     .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
-    /* Hide the course filter / search bar when the Home view is active */
+    /* Hide the course filter / search bar when the Home view is active.
+       This rule works without JavaScript. */
     body:has(#view-home.active) .controls-bar{display:none}
 
+    /* FIX #1: ensure the `hidden` attribute always wins over any author
+       `display` declaration from styles.css (e.g. `.controls-bar{display:flex}`).
+       Without this, the JS fallback for browsers lacking :has() silently fails. */
+    .controls-bar[hidden]{display:none!important}
+
     /* Fallback styling for Home profile cards (independent of calc-card rules).
-       FIX: min() guard prevents overflow on narrow viewports (<300px). */
+       min() guard prevents overflow on narrow viewports (<300px). */
     .profile-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
     .profile-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(10,25,47,.06)}
     .profile-card p{line-height:1.55}
     .profile-header{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
     .profile-header h3{margin:0;font-size:1.15rem}
 
-    /* FIX #5: avatar styling moved out of inline attributes */
-    .profile-avatar{width:112px;height:112px;object-fit:cover;border-radius:50%;border:3px solid #facc15;margin-bottom:12px;display:block}
+    /* Bigger circular avatar centered horizontally inside the card */
+    .profile-avatar{width:180px;height:180px;max-width:100%;object-fit:cover;border-radius:50%;border:3px solid #facc15;margin:0 auto 14px;display:block}
 
-    /* FIX #3 + #4: neutral link class (no longer piggybacking on .course-tab)
-       and shared styling so the markup stays DRY. */
+    /* Profile links: neutral class (not reusing .course-tab) and shared
+       styling so the markup stays DRY. */
     .profile-links{display:flex;flex-wrap:wrap;gap:10px}
     .profile-link{display:inline-block;padding:10px 16px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0a192f;font-weight:600;text-decoration:none;transition:background-color .15s,border-color .15s}
     .profile-link:hover{background:#e2e8f0;border-color:#94a3b8}
@@ -69,8 +75,11 @@
 
   <!-- tabindex="-1" so the skip-link moves keyboard focus to <main> -->
   <main id="mainContent" class="container" tabindex="-1">
-    <!-- Course Filter & Search Controls (populated from COURSES in data.js) -->
-    <section class="controls-bar no-print" aria-label="Course filter and search">
+    <!-- Course Filter & Search Controls (populated from COURSES in data.js).
+         FIX #2: `hidden` set in HTML so the initial state (Home active) matches
+         without waiting for JS — prevents a flash of the filter bar in browsers
+         without :has() support. JS toggles this attribute when the view changes. -->
+    <section class="controls-bar no-print" aria-label="Course filter and search" hidden>
       <div class="course-tabs" role="group" aria-label="Filter by course"></div>
       <div class="search-box" role="search">
         <label class="sr-only" for="searchInput">Search modules, topics, and formulas</label>
@@ -110,13 +119,12 @@
             <span class="badge badge-yellow">Creator Background</span>
             <h3>ENGR. JMD</h3>
           </div>
-          <!-- FIX #5: explicit width/height + loading/decoding prevents layout shift -->
           <img
             class="profile-avatar"
             src="assets/profile.jpg"
             alt="Portrait of Engr. JMD"
-            width="112"
-            height="112"
+            width="180"
+            height="180"
             loading="lazy"
             decoding="async"
           />
@@ -124,7 +132,6 @@
             Civil engineer and educator sharing clear, problem-focused video lectures in different CE Courses.
           </p>
           <p>
-            <!-- FIX #2: corrected "work on progress" → "work in progress" -->
             Every video pairs worked sample problems with printable formula sheets and interactive solvers so you can verify manual calculations step by step. This project is still a work in progress, so some functions aren't complete yet. With this project, I genuinely hope you learn better. Happy learning!
           </p>
         </article>
@@ -138,7 +145,6 @@
             Subscribe for new civil engineering lecture uploads, problem walkthroughs, and study resources:
           </p>
           <div class="profile-links">
-            <!-- FIX #1: LinkedIn URL was missing its scheme (resolved as a relative path). -->
             <a href="https://www.youtube.com/@EngineerJMD" target="_blank" rel="noopener noreferrer" class="profile-link btn-primary">YouTube Channel</a>
             <a href="https://www.facebook.com/johnmichael.dagohoy.RCE/" target="_blank" rel="noopener noreferrer" class="profile-link">Facebook Page</a>
             <a href="https://www.linkedin.com/in/john-michael-dagohoy" target="_blank" rel="noopener noreferrer" class="profile-link">LinkedIn</a>
@@ -252,9 +258,14 @@
       var year = document.getElementById('year');
       if (year) year.textContent = new Date().getFullYear();
 
-      // Fallback for browsers without :has() — keep controls-bar hidden
-      // whenever the Home view is active. Intentionally redundant with the
-      // CSS :has() rule above (defense in depth).
+      // FIX #3: primary JS mechanism (paired with the `:has()` CSS rule and the
+      // `.controls-bar[hidden]` guard above) for hiding the filter bar while
+      // the Home view is active. Works in browsers that don't support :has().
+      //
+      // NOTE: relies on app.js toggling the `.active` class on `.view-section`
+      // elements. If app.js instead uses the `hidden` attribute or inline
+      // `display` to switch views, the MutationObserver below won't fire —
+      // keep view switching consistent with the CSS contract.
       var controlsBar = document.querySelector('.controls-bar');
       if (controlsBar) {
         var syncControlsBar = function () {
@@ -262,10 +273,6 @@
         };
         syncControlsBar();
 
-        // Watches .view-section class changes (covers click nav, hash nav,
-        // and any programmatic view switching done by app.js).
-        // NOTE: relies on app.js toggling `.active` — not `hidden` or inline
-        // `display`. Keep view switching consistent with the CSS contract.
         var observer = new MutationObserver(syncControlsBar);
         var sections = document.querySelectorAll('.view-section');
         for (var j = 0; j < sections.length; j++) {
