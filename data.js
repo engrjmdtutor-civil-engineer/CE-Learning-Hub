@@ -2069,7 +2069,9 @@ const MODULES_DATA = [
         name: "Resultant of Parallel Forces",
         equation: "$R = \\sum F, \\qquad x_R = \\dfrac{\\sum M_O}{R}$",
         note: "$R$ in $\\text{N}$; $x_R$ = location of resultant from reference point $O$ in $\\text{mm}$ or $\\text{m}$; $\\sum M_O$ in $\\text{N}\\cdot\\text{mm}$ or $\\text{N}\\cdot\\text{m}$."
-      },
+      }
+    ]
+  },
   //==========================================
   // COURSE 6: REINFORCED CONCRETE DESIGN
   // ==========================================
@@ -2112,7 +2114,9 @@ const MODULES_DATA = [
         equation: "$R = \\sum F, \\qquad x_R = \\dfrac{\\sum M_O}{R}$",
         note: "$R$ in $\\text{N}$; $x_R$ = location of resultant from reference point $O$ in $\\text{mm}$ or $\\text{m}$; $\\sum M_O$ in $\\text{N}\\cdot\\text{mm}$ or $\\text{N}\\cdot\\text{m}$."
       }
-    ];
+    ]
+  }
+];
 const SOLVERS_DATA = [
   {
     id: "solver-beam-reactions",
