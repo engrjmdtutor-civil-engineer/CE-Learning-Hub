@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Internal Forces in Beams at Section G — ENGR. JMD</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Crect x='9' y='30' width='46' height='8' rx='2' fill='%23facc15'/%3E%3Cline x1='24' y1='12' x2='24' y2='52' stroke='%2338bdf8' stroke-width='3' stroke-dasharray='4 3'/%3E%3Cline x1='9' y1='30' x2='38' y2='14' stroke='%2360a5fa' stroke-width='3'/%3E%3Cline x1='38' y1='14' x2='38' y2='30' stroke='%2360a5fa' stroke-width='3'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <style>
+    :root {
+      --navy-dark: #0a192f;
+      --navy-mid: #0f2942;
+      --blue-accent: #1e56a0;
+      --blue-soft: #eff6ff;
+      --yellow-accent: #facc15;
+      --yellow-alt: #ffc107;
+      --bg-page: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #b91c1c;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+      --shadow-card: 0 4px 16px rgba(10, 25, 47, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scrollbar-gutter: stable; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible { outline: 3px solid var(--blue-accent); outline-offset: 2px; }
+
+    .site-header {
+      background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow-accent);
+      padding: 1.15rem 1.5rem;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+      border-color: var(--yellow-accent);
+    }
+
+    .back-btn:focus-visible { outline-color: var(--yellow-accent); }
+
+    .header-title-group h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .header-title-group p { margin: 0.2rem 0 0; font-size: 0.88rem; color: #cbd5e1; }
+
+    .main-container { max-width: 1120px; margin: 1.5rem auto; padding: 0 1rem 3rem; }
+
+    .solver-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.1rem, 2.5vw, 1.75rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .solver-header {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .solver-header h2 { margin: 0; font-size: clamp(1.15rem, 1.9vw, 1.38rem); color: var(--navy-dark); }
+
+    .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .convention-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #fef9c3;
+      color: var(--navy-dark);
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .upper-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem; align-items: start; }
+
+    @media (max-width: 820px) { .upper-grid { grid-template-columns: 1fr; } }
+
+    .diagram-panel {
+      margin: 0;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+    }
+
+    .diagram-panel svg { display: block; width: 100%; height: auto; max-height: 295px; }
+
+    .diagram-caption { margin-top: 0.6rem; font-size: 0.82rem; color: var(--text-muted); text-align: center; }
+
+    .controls-panel { display: flex; flex-direction: column; gap: 0.9rem; }
+
+    .inputs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+
+    @media (max-width: 520px) { .inputs-grid { grid-template-columns: 1fr; } }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+
+    .field input[type="number"] {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.96rem;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--surface);
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input[type="number"]:hover { border-color: #94a3b8; }
+
+    .field input[type="number"]:focus-visible {
+      border-color: var(--blue-accent);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.16);
+    }
+
+    .validation-box {
+      display: none;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .validation-box.is-visible { display: block; }
+
+    .helper-note {
+      background: var(--surface-subtle);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .results-panel {
+      margin-top: 1.5rem;
+      background: var(--surface-subtle);
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--blue-accent);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+    }
+
+    .results-panel h3 { margin: 0 0 0.75rem; font-size: 1.04rem; color: var(--navy-dark); }
+
+    .steps-list {
+      margin: 0 0 1.15rem;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .steps-list li { line-height: 1.65; }
+    .katex { font-size: 1.02em; }
+
+    .final-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+
+    @media (max-width: 680px) { .final-grid { grid-template-columns: 1fr; } }
+
+    .result-box {
+      min-width: 0;
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1rem;
+      border-bottom: 3px solid var(--yellow-alt);
+    }
+
+    .result-label {
+      display: block;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 0.25rem;
+      white-space: nowrap;
+    }
+
+    .result-value {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--yellow-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button type="button" id="backButton" class="back-btn" aria-label="Go back to previous page">
+          &larr; Back
+        </button>
+        <div class="header-title-group">
+          <h1>ENGR. JMD — Civil Engineering Lecture &amp; Formula Hub</h1>
+          <p>Statics Interactive Solver &bull; Internal Forces in Beams</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="solver-card" aria-labelledby="solverHeading">
+      <div class="solver-header">
+        <h2 id="solverHeading">Resultant Internal Loadings at Cross Section G of Pin-Connected Beam</h2>
+        <div class="meta-row">
+          <span class="source-tag">Lecture Example — Internal Forces in Beams</span>
+          <span class="convention-tag">Imperial / Customary Units (lb, ft, lb&middot;ft) &bull; +x right, +y up, +M (&#8634;)</span>
+        </div>
+      </div>
+
+      <div class="upper-grid">
+        <figure class="diagram-panel">
+          <svg
+            id="frameSvg"
+            viewBox="0 0 470 250"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Pin-connected beam AE with point load at A, inclined member AB, horizontal member BC, vertical member BD, section G, and triangular distributed load from D to E."
+          >
+            <line x1="18" y1="34" x2="48" y2="34" stroke="#1e56a0" stroke-width="2" />
+            <polygon points="48,34 42,30.5 42,37.5" fill="#1e56a0" />
+            <text x="52" y="38" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
+
+            <line x1="18" y1="34" x2="18" y2="8" stroke="#1e56a0" stroke-width="2" />
+            <polygon points="18,8 14.5,14 21.5,14" fill="#1e56a0" />
+            <text x="23" y="13" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
+
+            <!-- Wall Support at C -->
+            <rect x="378" y="64" width="9" height="44" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4" />
+            <line x1="387" y1="68" x2="394" y2="62" stroke="#475569" stroke-width="1.3" />
+            <line x1="387" y1="78" x2="394" y2="72" stroke="#475569" stroke-width="1.3" />
+            <line x1="387" y1="88" x2="394" y2="82" stroke="#475569" stroke-width="1.3" />
+            <line x1="387" y1="98" x2="394" y2="92" stroke="#475569" stroke-width="1.3" />
+
+            <!-- Link BC and Strut AB, BD -->
+            <line id="memberBC" x1="186" y1="84" x2="378" y2="84" stroke="#1e56a0" stroke-width="3.5" />
+            <line id="memberAB" x1="68" y1="142" x2="186" y2="84" stroke="#1e56a0" stroke-width="3.5" />
+            <line id="memberBD" x1="186" y1="84" x2="186" y2="142" stroke="#1e56a0" stroke-width="3" />
+
+            <!-- Beam AE -->
+            <rect x="68" y="142" width="306" height="11" fill="#b45309" stroke="#0f172a" stroke-width="1.4" />
+
+            <!-- Dynamic Triangular Load & Cut G -->
+            <g id="svgDynamicLayer"></g>
+
+            <!-- Joint Pins & Labels (B, C, D dynamically updated) -->
+            <circle cx="68" cy="147.5" r="3.8" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
+            <text x="68" y="167" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">A</text>
+
+            <circle id="svgPinB" cx="186" cy="84" r="4" fill="#0a192f" />
+            <text id="svgLabelB" x="186" y="76" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">B</text>
+
+            <circle id="svgPinC" cx="378" cy="84" r="3.8" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
+            <text id="svgLabelC" x="372" y="76" font-size="11" font-weight="700" fill="#0a192f" text-anchor="end">C</text>
+
+            <circle id="svgPinD" cx="186" cy="147.5" r="3.5" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
+            <text id="svgLabelD" x="195" y="166" font-size="11" font-weight="700" fill="#0a192f">D</text>
+
+            <circle cx="374" cy="147.5" r="3.8" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
+            <text x="374" y="167" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">E</text>
+
+            <!-- Load PA at A -->
+            <line x1="68" y1="102" x2="68" y2="135" stroke="#dc2626" stroke-width="2.2" />
+            <polygon points="68,141 64,133 72,133" fill="#dc2626" />
+            <text id="svgLoadPA" x="68" y="96" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">1500 lb</text>
+
+            <!-- Height Dimension hB -->
+            <line id="svgDimHBLine" x1="398" y1="84" x2="398" y2="142" stroke="#334155" stroke-width="1.2" />
+            <text id="svgDimHB" x="404" y="117" font-size="10.5" font-weight="700" fill="#334155">3 ft</text>
+
+            <!-- Bottom Dimensions -->
+            <line x1="68" y1="224" x2="374" y2="224" stroke="#334155" stroke-width="1.3" />
+            <text id="svgDimAG" x="97.5" y="239" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2 ft</text>
+            <text id="svgDimGD" x="156.5" y="239" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2 ft</text>
+            <text id="svgDimDE" x="280" y="239" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">6 ft</text>
+          </svg>
+          <figcaption class="diagram-caption">
+            Segment <em>AG</em> is sectioned at <em>G</em>; internal loadings ($N_G$, $V_G$, $M_G$) follow positive right-face conventions.
+          </figcaption>
+        </figure>
+
+        <div class="controls-panel">
+          <div class="inputs-grid">
+            <label class="field" for="inputPa">
+              Point Load at $A$, $P_A$ ($\text{lb}$)
+              <input type="number" id="inputPa" inputmode="decimal" step="50" min="0" value="1500" />
+            </label>
+            <label class="field" for="inputWe">
+              Peak Triangular Load at $E$, $w_E$ ($\text{lb/ft}$)
+              <input type="number" id="inputWe" inputmode="decimal" step="25" min="0" value="300" />
+            </label>
+            <label class="field" for="inputLag">
+              Distance $A$ to Section $G$ ($\text{ft}$)
+              <input type="number" id="inputLag" inputmode="decimal" step="0.5" min="0.1" value="2.0" />
+            </label>
+            <label class="field" for="inputLgd">
+              Distance $G$ to Pin $D$ ($\text{ft}$)
+              <input type="number" id="inputLgd" inputmode="decimal" step="0.5" min="0.1" value="2.0" />
+            </label>
+            <label class="field" for="inputLde">
+              Triangular Load Span $D$ to $E$ ($\text{ft}$)
+              <input type="number" id="inputLde" inputmode="decimal" step="0.5" min="0.1" value="6.0" />
+            </label>
+            <label class="field" for="inputHb">
+              Height of Joint $B$ Above Beam ($\text{ft}$)
+              <input type="number" id="inputHb" inputmode="decimal" step="0.5" min="0.1" value="3.0" />
+            </label>
+          </div>
+
+          <div id="validationBox" class="validation-box" role="alert"></div>
+
+          <div class="helper-note">
+            <strong>Sign Convention on Segment <em>AG</em>:</strong> $N_G$ positive right ($+x$), $V_G$ positive downward ($-y$ shear sign convention), and $M_G$ positive counterclockwise ($\circlearrowleft$).
+          </div>
+        </div>
+      </div>
+
+      <div id="resultsPanel" class="results-panel" aria-live="polite">
+        <h3>Step-by-Step Equilibrium &amp; Internal Section Analysis</h3>
+        <ol id="stepsList" class="steps-list"></ol>
+
+        <div class="final-grid">
+          <div class="result-box">
+            <span class="result-label">Normal Force ($N_G$)</span>
+            <strong id="outNg" class="result-value">&mdash;</strong>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Shear Force ($V_G$)</span>
+            <strong id="outVg" class="result-value">&mdash;</strong>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Bending Moment ($M_G$)</span>
+            <strong id="outMg" class="result-value">&mdash;</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const EPS = 1e-9;
+      const byId = (id) => document.getElementById(id);
+      const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
+      const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
+      const fmt4 = (v) => cleanZero(v).toFixed(4).replace(/\.?0+$/, "");
+
+      function renderMath(target) {
+        if (!target) return;
+        const run = () => {
+          if (typeof window.renderMathInElement === "function") {
+            window.renderMathInElement(target, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false }
+              ],
+              throwOnError: false
+            });
+          }
+        };
+        run();
+        requestAnimationFrame(run);
+      }
+
+      function setupBackButton() {
+        const btn = byId("backButton");
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          const sameOriginRef =
+            document.referrer &&
+            document.referrer.startsWith(window.location.origin);
+          if (window.history.length > 1 && sameOriginRef) {
+            window.history.back();
+            return;
+          }
+          const inSolversDir = window.location.pathname.includes("/solvers/");
+          window.location.href = inSolversDir
+            ? "../index.html#view-calculators"
+            : "index.html#view-calculators";
+        });
+      }
+
+      function updateDiagram({ Pa, we, lag, lgd, lde, hb }) {
+        const totalL = Math.max(lag + lgd + lde, 1);
+        const xStart = 68;
+        const xEnd = 374;
+        const wSpan = xEnd - xStart;
+
+        const xG = xStart + (lag / totalL) * wSpan;
+        const xD = xStart + ((lag + lgd) / totalL) * wSpan;
+        const xE = xEnd;
+        const yBeamTop = 142;
+        const yB = Math.max(50, yBeamTop - Math.min(82, Math.max(36, (hb / (lag + lgd)) * (xD - xStart) * 0.72)));
+
+        const mBC = byId("memberBC");
+        const mAB = byId("memberAB");
+        const mBD = byId("memberBD");
+        if (mBC) {
+          mBC.setAttribute("x1", String(xD));
+          mBC.setAttribute("y1", String(yB));
+          mBC.setAttribute("x2", "378");
+          mBC.setAttribute("y2", String(yB));
+        }
+        if (mAB) {
+          mAB.setAttribute("x1", String(xStart));
+          mAB.setAttribute("y1", String(yBeamTop));
+          mAB.setAttribute("x2", String(xD));
+          mAB.setAttribute("y2", String(yB));
+        }
+        if (mBD) {
+          mBD.setAttribute("x1", String(xD));
+          mBD.setAttribute("y1", String(yB));
+          mBD.setAttribute("x2", String(xD));
+          mBD.setAttribute("y2", String(yBeamTop));
+        }
+
+        // FIX: keep B / C / D pins and labels aligned with the dynamic member ends
+        const pinB = byId("svgPinB");
+        const lblB = byId("svgLabelB");
+        if (pinB) { pinB.setAttribute("cx", String(xD)); pinB.setAttribute("cy", String(yB)); }
+        if (lblB) { lblB.setAttribute("x", String(xD)); lblB.setAttribute("y", String(yB - 8)); }
+
+        const pinC = byId("svgPinC");
+        const lblC = byId("svgLabelC");
+        if (pinC) { pinC.setAttribute("cy", String(yB)); }
+        if (lblC) { lblC.setAttribute("y", String(yB - 8)); }
+
+        const pinD = byId("svgPinD");
+        const lblD = byId("svgLabelD");
+        if (pinD) { pinD.setAttribute("cx", String(xD)); }
+        if (lblD) { lblD.setAttribute("x", String(xD + 9)); }
+
+        // FIX: height dimension line must run from yB down to the beam top
+        const dimLine = byId("svgDimHBLine");
+        const dimLabel = byId("svgDimHB");
+        if (dimLine) { dimLine.setAttribute("y1", String(yB)); }
+        if (dimLabel) {
+          dimLabel.setAttribute("y", String((yB + yBeamTop) / 2));
+          dimLabel.textContent = `${fmt(hb, 2)} ft`;
+        }
+
+        const dyn = byId("svgDynamicLayer");
+        if (dyn) {
+          const triTopY = yBeamTop - 32;
+          const arrowCount = 5;
+          let arrowsMarkup = "";
+          for (let i = 1; i <= arrowCount; i += 1) {
+            const frac = i / (arrowCount + 1);
+            const ax = xD + frac * (xE - xD);
+            const topAtX = yBeamTop - frac * 32;
+            arrowsMarkup += `<line x1="${ax.toFixed(1)}" y1="${topAtX.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${(yBeamTop - 2).toFixed(1)}" stroke="#dc2626" stroke-width="1.4" />`;
+          }
+
+          dyn.innerHTML = `
+            <polygon points="${xD.toFixed(1)},${yBeamTop} ${xE.toFixed(1)},${triTopY.toFixed(1)} ${xE.toFixed(1)},${yBeamTop}" fill="rgba(220, 38, 38, 0.12)" stroke="#dc2626" stroke-width="1.6" />
+            ${arrowsMarkup}
+            <text x="${xE.toFixed(1)}" y="${(triTopY - 5).toFixed(1)}" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="end">${fmt(we, 0)} lb/ft</text>
+            <line x1="${xG.toFixed(1)}" y1="${(yBeamTop - 14).toFixed(1)}" x2="${xG.toFixed(1)}" y2="${(yBeamTop + 26).toFixed(1)}" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4 2" />
+            <text x="${xG.toFixed(1)}" y="${(yBeamTop - 18).toFixed(1)}" font-size="11" font-weight="700" fill="#0284c7" text-anchor="middle">G</text>
+          `;
+        }
+
+        byId("svgLoadPA").textContent = `${fmt(Pa, 0)} lb`;
+        byId("svgDimAG").setAttribute("x", String((xStart + xG) / 2));
+        byId("svgDimAG").textContent = `${fmt(lag, 2)} ft`;
+        byId("svgDimGD").setAttribute("x", String((xG + xD) / 2));
+        byId("svgDimGD").textContent = `${fmt(lgd, 2)} ft`;
+        byId("svgDimDE").setAttribute("x", String((xD + xE) / 2));
+        byId("svgDimDE").textContent = `${fmt(lde, 2)} ft`;
+      }
+
+      function solve() {
+        const Pa = Number.parseFloat(byId("inputPa").value);
+        const we = Number.parseFloat(byId("inputWe").value);
+        const lag = Number.parseFloat(byId("inputLag").value);
+        const lgd = Number.parseFloat(byId("inputLgd").value);
+        const lde = Number.parseFloat(byId("inputLde").value);
+        const hb = Number.parseFloat(byId("inputHb").value);
+
+        const validationBox = byId("validationBox");
+        const stepsList = byId("stepsList");
+        const resultsPanel = byId("resultsPanel");
+
+        let errMsg = "";
+        if (![Pa, we, lag, lgd, lde, hb].every(Number.isFinite)) {
+          errMsg = "Please enter valid numbers for all inputs.";
+        } else if (Pa < 0 || we < 0) {
+          errMsg = "Load magnitudes P_A and w_E must be 0 or greater.";
+        } else if (lag <= 0 || lgd <= 0 || lde <= 0 || hb <= 0) {
+          errMsg = "All segment lengths and height h_B must be greater than 0 ft.";
+        }
+
+        if (errMsg) {
+          validationBox.textContent = errMsg;
+          validationBox.classList.add("is-visible");
+          stepsList.innerHTML = "";
+          byId("outNg").textContent = "\u2014";
+          byId("outVg").textContent = "\u2014";
+          byId("outMg").textContent = "\u2014";
+          return;
+        }
+
+        validationBox.classList.remove("is-visible");
+
+        const xD = cleanZero(lag + lgd);
+        const xE = cleanZero(xD + lde);
+        const Wtri = cleanZero(0.5 * we * lde);
+        const distRfromE = cleanZero(lde / 3);
+        const hypAB = Math.hypot(xD, hb);
+
+        const Fbc = cleanZero((Pa * xE + Wtri * distRfromE) / hb);
+        const Fba = cleanZero(Fbc * (hypAB / xD));
+        const Fbd = cleanZero(Fbc * (hb / xD));
+
+        const Ng = cleanZero(-Fbc);
+        const Vg = cleanZero(Fbd - Pa);
+        const Mg = cleanZero(Vg * lag);
+
+        updateDiagram({ Pa, we, lag, lgd, lde, hb });
+
+        const step1 = String.raw`Resultant triangular load: $W_{\text{tri}} = \frac{1}{2}(${fmt(we, 1)}\,\text{lb/ft})(${fmt(lde, 2)}\,\text{ft}) = ${fmt(Wtri, 2)}\,\text{lb}\downarrow$, located at $\frac{1}{3}(${fmt(lde, 2)}\,\text{ft}) = ${fmt(distRfromE, 2)}\,\text{ft}$ to the left of $E$. Total span $x_E = ${fmt(xE, 2)}\,\text{ft}$, and member $AB$ length is $L_{AB} = \sqrt{${fmt4(xD)}^2 + ${fmt4(hb)}^2} = ${fmt4(hypAB)}\,\text{ft}$.`;
+
+        const step2 = String.raw`Overall equilibrium ($\circlearrowleft +\sum M_E = 0$): $P_A(${fmt(xE, 2)}\,\text{ft}) + W_{\text{tri}}(${fmt(distRfromE, 2)}\,\text{ft}) - F_{BC}(${fmt(hb, 2)}\,\text{ft}) = 0 \implies F_{BC} = ${fmt(Fbc, 2)}\,\text{lb}\rightarrow$.`;
+
+        const step3 = String.raw`Joint $B$ equilibrium (two-force members $BA$ and $BD$): $F_{BA} = F_{BC}\frac{L_{AB}}{x_D} = ${fmt(Fba, 2)}\,\text{lb}$ and vertical member force $F_{BD} = F_{BC}\frac{h_B}{x_D} = ${fmt(Fbd, 2)}\,\text{lb}\uparrow$.`;
+
+        const step4 = String.raw`Internal normal force on segment $AG$ ($+\rightarrow \sum F_x = 0$): $F_{BC} + N_G = 0 \implies N_G = ${fmt(Ng, 2)}\,\text{lb} = ${fmt(Ng / 1000, 3)}\,\text{kip}$.`;
+
+        const step5 = String.raw`Internal shear force on segment $AG$ ($+\uparrow \sum F_y = 0$): $-P_A + F_{BD} - V_G = 0 \implies V_G = ${fmt(Vg, 2)}\,\text{lb} = ${fmt(Vg / 1000, 3)}\,\text{kip}$.`;
+
+        const step6 = String.raw`Internal bending moment at $G$ ($\circlearrowleft +\sum M_G = 0$): $M_G - F_{BD}(${fmt(lag, 2)}\,\text{ft}) + P_A(${fmt(lag, 2)}\,\text{ft}) = 0 \implies M_G = ${fmt(Mg, 2)}\,\text{lb}\cdot\text{ft} = ${fmt(Mg / 1000, 3)}\,\text{kip}\cdot\text{ft}$.`;
+
+        stepsList.innerHTML = [step1, step2, step3, step4, step5, step6]
+          .map((latex) => `<li>${latex}</li>`)
+          .join("");
+
+        byId("outNg").textContent = `${fmt(Ng, 2)} lb`;
+        byId("outVg").textContent = `${fmt(Vg, 2)} lb`;
+        byId("outMg").textContent = `${fmt(Mg, 2)} lb\u00B7ft`;
+
+        renderMath(resultsPanel);
+      }
+
+      setupBackButton();
+
+      ["inputPa", "inputWe", "inputLag", "inputLgd", "inputLde", "inputHb"].forEach((id) => {
+        const el = byId(id);
+        el.addEventListener("input", solve);
+        el.addEventListener("change", solve);
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        solve();
+        renderMath(document.body);
+      });
+
+      solve();
+      renderMath(document.body);
+    })();
+  </script>
+</body>
+</html>
