@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light" />
   <meta
     name="description"
-    content="ENGR. JMD — Civil Engineering Lecture & Formula Hub: Internal Forces in Beams at Sections D and E interactive solver."
+    content="ENGR. JMD — Civil Engineering Lecture & Formula Hub: Internal Forces in Beams at Sections D and E (Problem 1-5) interactive solver."
   />
   <title>Internal Forces in Beams: Sections D &amp; E — ENGR. JMD</title>
 
@@ -840,7 +840,6 @@
         if (dyn) {
           const frag = document.createDocumentFragment();
 
-          // Interactive triangular load group on AB
           const loadWGroup = createSvgEl("g", {
             id: "svgLoadWGroup",
             class: "svg-interactive",
@@ -887,7 +886,6 @@
           bindSvgAction(loadWGroup, "loadW");
           frag.appendChild(loadWGroup);
 
-          // Interactive concentrated load P group on BC
           const loadPGroup = createSvgEl("g", {
             id: "svgLoadPGroup",
             class: "svg-interactive",
@@ -933,7 +931,6 @@
           bindSvgAction(loadPGroup, "loadP");
           frag.appendChild(loadPGroup);
 
-          // Interactive cut D
           const cutD = createSvgEl("g", {
             id: "svgCutDGroup",
             class: "svg-interactive",
@@ -973,7 +970,6 @@
           bindSvgAction(cutD, "cutD");
           frag.appendChild(cutD);
 
-          // Interactive cut E
           const cutE = createSvgEl("g", {
             id: "svgCutEGroup",
             class: "svg-interactive",
@@ -1035,7 +1031,6 @@
         syncInteractiveHighlights();
       }
 
-      // Magnitude + physical direction rendered in KaTeX
       function formatSignedMetricLatex(val, unitLatex, posSym, negSym, decimals = 2) {
         const c = cleanZero(val);
         if (Math.abs(c) < EPS) return String.raw`$${(0).toFixed(decimals)}\,${unitLatex}$`;
