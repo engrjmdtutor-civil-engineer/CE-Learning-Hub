@@ -414,7 +414,6 @@
       min-height: 1.6rem;
     }
 
-    /* FIX: scope KaTeX color to label (span) vs. value (strong) */
     .result-card > span .katex {
       color: #e2e8f0;
       font-size: 0.95em;
@@ -496,42 +495,17 @@
             <rect x="86" y="116" width="330" height="16" rx="2" fill="#0a192f" />
             <rect x="88" y="118" width="326" height="12" rx="1" fill="#cbd5e1" />
 
-            <polygon points="86,56 416,116 86,116" fill="rgba(250, 204, 21, 0.22)" stroke="#1e56a0" stroke-width="1.5" />
-
-            <line x1="86" y1="58" x2="86" y2="111" stroke="#dc2626" stroke-width="2" />
-            <polygon points="86,115 83,109 89,109" fill="#dc2626" />
-
-            <line x1="141" y1="68" x2="141" y2="111" stroke="#dc2626" stroke-width="1.7" />
-            <polygon points="141,115 138.3,109.5 143.7,109.5" fill="#dc2626" />
-
-            <line x1="196" y1="78" x2="196" y2="111" stroke="#dc2626" stroke-width="1.8" />
-            <polygon points="196,115 193.2,109.5 198.8,109.5" fill="#dc2626" />
-
-            <line x1="251" y1="88" x2="251" y2="111" stroke="#dc2626" stroke-width="1.6" />
-            <polygon points="251,115 248.5,110 253.5,110" fill="#dc2626" />
-
-            <line x1="306" y1="98" x2="306" y2="111" stroke="#dc2626" stroke-width="1.5" />
-            <polygon points="306,115 303.7,110.5 308.3,110.5" fill="#dc2626" />
-
-            <line x1="361" y1="108" x2="361" y2="112" stroke="#dc2626" stroke-width="1.4" />
-            <polygon points="361,115 359,111 363,111" fill="#dc2626" />
-
-            <rect x="44" y="30" width="96" height="19" rx="5" fill="#0a192f" />
-            <text id="svg-wa-label" x="92" y="43" font-size="10.5" font-weight="700" fill="#facc15" text-anchor="middle">w_A = 270 N/m</text>
-
-            <circle cx="196" cy="124" r="3.5" fill="#dc2626" />
-            <text x="203" y="146" font-size="11" font-weight="800" fill="#dc2626">C</text>
-            <text id="svg-wc-label" x="196" y="72" font-size="9.5" font-weight="700" fill="#1e56a0" text-anchor="middle">w_C = 180 N/m</text>
+            <!-- Dynamic Load Envelope, Arrows & Section Cut C -->
+            <g id="svg-dynamic-group"></g>
 
             <text x="422" y="128" font-size="11.5" font-weight="800" fill="#0a192f">B</text>
 
-            <line x1="86" y1="196" x2="196" y2="196" stroke="#0a192f" stroke-width="1.4" />
+            <!-- Dynamic Dimension Lines & Labels -->
+            <line x1="86" y1="196" x2="416" y2="196" stroke="#0a192f" stroke-width="1.4" />
             <line x1="86" y1="176" x2="86" y2="202" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
-            <line x1="196" y1="136" x2="196" y2="202" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
-            <text id="svg-a-label" x="141" y="191" font-size="10" font-weight="700" fill="#0a192f" text-anchor="middle">a = 3.0 m</text>
-
-            <line x1="196" y1="196" x2="416" y2="196" stroke="#0a192f" stroke-width="1.4" />
+            <line id="svg-dim-c-tick" x1="196" y1="136" x2="196" y2="202" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
             <line x1="416" y1="136" x2="416" y2="202" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
+            <text id="svg-a-label" x="141" y="191" font-size="10" font-weight="700" fill="#0a192f" text-anchor="middle">a = 3.0 m</text>
             <text id="svg-b-label" x="306" y="191" font-size="10" font-weight="700" fill="#0a192f" text-anchor="middle">b = 6.0 m</text>
 
             <text id="svg-total-label" x="251" y="226" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">
@@ -610,6 +584,7 @@
     (() => {
       "use strict";
 
+      const SVG_NS = "http://www.w3.org/2000/svg";
       const EPS = 1e-9;
       const byId = (id) => document.getElementById(id);
       const clean = (val) => (Math.abs(val) < EPS ? 0 : val);
@@ -618,6 +593,12 @@
         clean(val)
           .toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec })
           .replace(/,/g, "{,}");
+
+      function createSvg(tag, attrs = {}) {
+        const el = document.createElementNS(SVG_NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+        return el;
+      }
 
       function renderMath(el) {
         if (typeof window.renderMathInElement === "function" && el) {
@@ -629,6 +610,151 @@
             throwOnError: false
           });
         }
+      }
+
+      function updateDiagram({ wA, wC, a, b, L }) {
+        const xStart = 86;
+        const xEnd = 416;
+        const spanPx = xEnd - xStart;
+        const yBeamTop = 116;
+        const yBeamMid = 124;
+
+        const fracC = L > 0 ? Math.min(Math.max(a / L, 0.08), 0.92) : 0.33;
+        const xC = xStart + fracC * spanPx;
+
+        const maxLoadHeight = 62;
+        const minLoadHeight = 14;
+        const hA = wA > 0 ? Math.min(maxLoadHeight, Math.max(minLoadHeight, 24 + Math.log10(1 + wA / 50) * 24)) : 0;
+        const yTopA = yBeamTop - hA;
+        const hC = hA * (L > 0 ? b / L : 0);
+        const yTopC = yBeamTop - hC;
+
+        const dyn = byId("svg-dynamic-group");
+        if (dyn) {
+          const frag = document.createDocumentFragment();
+
+          if (hA > 0) {
+            frag.appendChild(
+              createSvg("polygon", {
+                points: `${xStart},${yTopA.toFixed(1)} ${xEnd},${yBeamTop} ${xStart},${yBeamTop}`,
+                fill: "rgba(250, 204, 21, 0.22)",
+                stroke: "#1e56a0",
+                "stroke-width": "1.5"
+              })
+            );
+
+            const arrowCount = 6;
+            for (let i = 0; i < arrowCount; i += 1) {
+              const t = i / (arrowCount - 0.5);
+              const ax = xStart + t * spanPx;
+              const ayTop = yTopA + t * (yBeamTop - yTopA);
+              const ayTip = yBeamTop - 1.5;
+              if (ayTip - ayTop >= 2) {
+                frag.appendChild(
+                  createSvg("line", {
+                    x1: ax.toFixed(1),
+                    y1: ayTop.toFixed(1),
+                    x2: ax.toFixed(1),
+                    y2: ayTip.toFixed(1),
+                    stroke: "#dc2626",
+                    "stroke-width": i === 0 ? "2" : "1.5"
+                  })
+                );
+                frag.appendChild(
+                  createSvg("polygon", {
+                    points: `${ax.toFixed(1)},${yBeamTop} ${(ax - 2.6).toFixed(1)},${(yBeamTop - 5).toFixed(1)} ${(ax + 2.6).toFixed(1)},${(yBeamTop - 5).toFixed(1)}`,
+                    fill: "#dc2626"
+                  })
+                );
+              }
+            }
+          }
+
+          const badgeY = Math.min(48, Math.max(12, yTopA - 22));
+          frag.appendChild(
+            createSvg("rect", {
+              x: "44",
+              y: String(badgeY),
+              width: "102",
+              height: "19",
+              rx: "5",
+              fill: "#0a192f"
+            })
+          );
+          const waText = createSvg("text", {
+            x: "95",
+            y: String(badgeY + 13),
+            "font-size": "10.5",
+            "font-weight": "700",
+            fill: "#facc15",
+            "text-anchor": "middle"
+          });
+          waText.textContent = `w_A = ${fmt(wA, 0)} N/m`;
+          frag.appendChild(waText);
+
+          frag.appendChild(
+            createSvg("line", {
+              x1: xC.toFixed(1),
+              y1: (Math.min(yTopC, yBeamTop) - 16).toFixed(1),
+              x2: xC.toFixed(1),
+              y2: "152",
+              stroke: "#dc2626",
+              "stroke-width": "1.6",
+              "stroke-dasharray": "4,2"
+            })
+          );
+
+          frag.appendChild(
+            createSvg("circle", {
+              cx: xC.toFixed(1),
+              cy: String(yBeamMid),
+              r: "3.5",
+              fill: "#dc2626"
+            })
+          );
+
+          const cLabel = createSvg("text", {
+            x: (xC + 7).toFixed(1),
+            y: "146",
+            "font-size": "11",
+            "font-weight": "800",
+            fill: "#dc2626"
+          });
+          cLabel.textContent = "C";
+          frag.appendChild(cLabel);
+
+          const wcLabel = createSvg("text", {
+            x: xC.toFixed(1),
+            y: (Math.min(yTopC, yBeamTop) - 20).toFixed(1),
+            "font-size": "9.5",
+            "font-weight": "700",
+            fill: "#1e56a0",
+            "text-anchor": "middle"
+          });
+          wcLabel.textContent = `w_C = ${fmt(wC, 1)} N/m`;
+          frag.appendChild(wcLabel);
+
+          dyn.replaceChildren(frag);
+        }
+
+        const tickC = byId("svg-dim-c-tick");
+        if (tickC) {
+          tickC.setAttribute("x1", xC.toFixed(1));
+          tickC.setAttribute("x2", xC.toFixed(1));
+        }
+
+        const aLabel = byId("svg-a-label");
+        const bLabel = byId("svg-b-label");
+        if (aLabel) {
+          aLabel.setAttribute("x", ((xStart + xC) / 2).toFixed(1));
+          aLabel.textContent = `a = ${fmt(a, 1)} m`;
+        }
+        if (bLabel) {
+          bLabel.setAttribute("x", ((xC + xEnd) / 2).toFixed(1));
+          bLabel.textContent = `b = ${fmt(b, 1)} m`;
+        }
+
+        byId("svg-total-label").textContent = `Total Length L = ${fmt(L, 1)} m`;
       }
 
       function solveBeamSectionC() {
@@ -670,19 +796,11 @@
         const FR = clean(0.5 * wC * b);
         const xBar = clean(b / 3);
 
-        // Segment CB equilibrium (standard internal force sign conventions):
-        // N_C (left/-x): N_C = 0
-        // V_C (up/+y): V_C = FR
-        // M_C (CCW/+): M_C = -FR * xBar   (sagging-positive; hogging = negative)
         const NC = 0;
         const VC = clean(FR);
         const MC = clean(-FR * xBar);
 
-        byId("svg-wa-label").textContent = `w_A = ${fmt(wA, 0)} N/m`;
-        byId("svg-wc-label").textContent = `w_C = ${fmt(wC, 1)} N/m`;
-        byId("svg-a-label").textContent = `a = ${fmt(a, 1)} m`;
-        byId("svg-b-label").textContent = `b = ${fmt(b, 1)} m`;
-        byId("svg-total-label").textContent = `Total Length L = ${fmt(L, 1)} m`;
+        updateDiagram({ wA, wC, a, b, L });
 
         summaryEl.innerHTML = String.raw`Total span $L = ${fmt(L, 2)}\,\text{m}$; Intensity at $C$: $w_C = ${fmt(wC, 2)}\,\text{N/m}$; Resultant on $CB$: $F_R = ${fmtComma(FR)}\,\text{N}$ acting $\bar{x} = ${fmt(xBar, 2)}\,\text{m}$ right of $C$.`;
         renderMath(summaryEl);
