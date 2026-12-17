@@ -46,15 +46,8 @@
       --shadow-card: 0 4px 16px rgba(10, 25, 47, 0.06);
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scrollbar-gutter: stable;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scrollbar-gutter: stable; }
 
     body {
       margin: 0;
@@ -66,15 +59,8 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    button,
-    input {
-      font: inherit;
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--blue-accent);
-      outline-offset: 2px;
-    }
+    button, input { font: inherit; }
+    :focus-visible { outline: 3px solid var(--blue-accent); outline-offset: 2px; }
 
     .site-header {
       background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
@@ -93,12 +79,7 @@
       gap: 1rem;
     }
 
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      min-width: 0;
-    }
+    .header-brand { display: flex; align-items: center; gap: 0.85rem; min-width: 0; }
 
     .brand-badge {
       display: inline-flex;
@@ -115,9 +96,7 @@
       flex-shrink: 0;
     }
 
-    .header-title-group {
-      min-width: 0;
-    }
+    .header-title-group { min-width: 0; }
 
     .header-title-group h1 {
       margin: 0;
@@ -135,12 +114,7 @@
       line-height: 1.35;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-shrink: 0;
-    }
+    .header-actions { display: flex; align-items: center; gap: 0.55rem; flex-shrink: 0; }
 
     .back-btn {
       display: inline-flex;
@@ -158,14 +132,8 @@
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .back-btn:hover {
-      background: var(--yellow-accent);
-      color: var(--navy-dark);
-    }
-
-    .back-btn:focus-visible {
-      outline-color: var(--yellow-accent);
-    }
+    .back-btn:hover { background: var(--yellow-accent); color: var(--navy-dark); }
+    .back-btn:focus-visible { outline-color: var(--yellow-accent); }
 
     .topic-pill {
       display: inline-flex;
@@ -180,11 +148,7 @@
       white-space: nowrap;
     }
 
-    .main-container {
-      max-width: 1140px;
-      margin: 1.5rem auto;
-      padding: 0 1rem 3rem;
-    }
+    .main-container { max-width: 1140px; margin: 1.5rem auto; padding: 0 1rem 3rem; }
 
     .solver-card {
       background: var(--surface);
@@ -235,18 +199,8 @@
       white-space: nowrap;
     }
 
-    .upper-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.35rem;
-      align-items: start;
-    }
-
-    @media (max-width: 840px) {
-      .upper-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    .upper-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem; align-items: start; }
+    @media (max-width: 840px) { .upper-grid { grid-template-columns: 1fr; } }
 
     .schematic-card {
       margin: 0;
@@ -266,32 +220,13 @@
       font-size: 0.82rem;
     }
 
-    .schematic-title {
-      font-weight: 700;
-      color: var(--navy-dark);
-    }
+    .schematic-title { font-weight: 700; color: var(--navy-dark); }
+    .schematic-hint { color: var(--text-muted); font-size: 0.78rem; }
 
-    .schematic-hint {
-      color: var(--text-muted);
-      font-size: 0.78rem;
-    }
+    .schematic-card svg { display: block; width: 100%; height: auto; max-height: 255px; }
 
-    .schematic-card svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 255px;
-    }
-
-    .svg-interactive {
-      cursor: pointer;
-      transition: opacity 0.15s ease;
-    }
-
-    .svg-interactive:hover,
-    .svg-interactive:focus-visible {
-      opacity: 0.82;
-    }
+    .svg-interactive { cursor: pointer; transition: opacity 0.15s ease; }
+    .svg-interactive:hover, .svg-interactive:focus-visible { opacity: 0.82; }
 
     .callout-strip {
       margin-top: 0.65rem;
@@ -312,11 +247,7 @@
       line-height: 1.45;
     }
 
-    .controls-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
+    .controls-panel { display: flex; flex-direction: column; gap: 0.85rem; }
 
     .section-kicker {
       margin: 0;
@@ -327,11 +258,7 @@
       color: var(--text-muted);
     }
 
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     .preset-btn {
       padding: 0.36rem 0.72rem;
@@ -345,28 +272,11 @@
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .preset-btn:hover {
-      border-color: var(--navy-dark);
-      background: #f1f5f9;
-    }
+    .preset-btn:hover { border-color: var(--navy-dark); background: #f1f5f9; }
+    .preset-btn.is-active { background: var(--navy-dark); color: var(--yellow-accent); border-color: var(--navy-dark); }
 
-    .preset-btn.is-active {
-      background: var(--navy-dark);
-      color: var(--yellow-accent);
-      border-color: var(--navy-dark);
-    }
-
-    .inputs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.8rem;
-    }
-
-    @media (max-width: 560px) {
-      .inputs-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    .inputs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+    @media (max-width: 560px) { .inputs-grid { grid-template-columns: 1fr; } }
 
     .field {
       display: flex;
@@ -377,15 +287,9 @@
       color: var(--navy-dark);
     }
 
-    .field-label-text {
-      line-height: 1.35;
-    }
+    .field-label-text { line-height: 1.35; }
 
-    .input-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
+    .input-box { position: relative; display: flex; align-items: center; }
 
     .input-box input[type="number"] {
       width: 100%;
@@ -400,9 +304,7 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .input-box input[type="number"]:hover {
-      border-color: #94a3b8;
-    }
+    .input-box input[type="number"]:hover { border-color: #94a3b8; }
 
     .input-box input[type="number"]:focus-visible {
       border-color: var(--blue-accent);
@@ -429,9 +331,7 @@
       font-weight: 600;
     }
 
-    .validation-box.is-visible {
-      display: block;
-    }
+    .validation-box.is-visible { display: block; }
 
     .summary-callout {
       background: #fffbeb;
@@ -453,11 +353,7 @@
       padding: 1.15rem 1.25rem;
     }
 
-    .results-panel h3 {
-      margin: 0 0 0.85rem;
-      font-size: 1.05rem;
-      color: var(--navy-dark);
-    }
+    .results-panel h3 { margin: 0 0 0.85rem; font-size: 1.05rem; color: var(--navy-dark); }
 
     .steps-list {
       margin: 0 0 1.25rem;
@@ -498,19 +394,10 @@
       vertical-align: middle;
     }
 
-    .step-badge--blue {
-      background: var(--blue-soft);
-      color: var(--blue-accent);
-    }
+    .step-badge--blue { background: var(--blue-soft); color: var(--blue-accent); }
+    .step-badge--yellow { background: var(--yellow-soft); color: var(--navy-dark); }
 
-    .step-badge--yellow {
-      background: var(--yellow-soft);
-      color: var(--navy-dark);
-    }
-
-    .katex {
-      font-size: 1em;
-    }
+    .katex { font-size: 1em; }
 
     .section-group-title {
       margin: 0.9rem 0 0.5rem;
@@ -528,15 +415,8 @@
       margin-bottom: 0.75rem;
     }
 
-    .final-grid:last-child {
-      margin-bottom: 0;
-    }
-
-    @media (max-width: 680px) {
-      .final-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    .final-grid:last-child { margin-bottom: 0; }
+    @media (max-width: 680px) { .final-grid { grid-template-columns: 1fr; } }
 
     .result-box {
       min-width: 0;
@@ -563,9 +443,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
       }
@@ -614,7 +492,6 @@
             role="img"
             aria-label="Hinged beam ABC with pin at A, hinge at B, fixed wall at C, triangular load from A to B, concentrated load P on BC, and cross sections D and E."
           >
-            <!-- Axes -->
             <line x1="18" y1="32" x2="48" y2="32" stroke="#1e56a0" stroke-width="2" />
             <polygon points="48,32 42,28.5 42,35.5" fill="#1e56a0" />
             <text x="52" y="36" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
@@ -623,14 +500,7 @@
             <polygon points="18,8 14.5,14 21.5,14" fill="#1e56a0" />
             <text x="23" y="13" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
 
-            <!-- Fixed Support at C -->
-            <g
-              id="svgFixedC"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-label="Fixed support at right end C"
-            >
+            <g id="svgFixedC" class="svg-interactive" tabindex="0" role="button" aria-label="Fixed support at right end C">
               <rect x="422" y="106" width="9" height="30" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4" />
               <line x1="431" y1="110" x2="437" y2="105" stroke="#475569" stroke-width="1.3" />
               <line x1="431" y1="118" x2="437" y2="113" stroke="#475569" stroke-width="1.3" />
@@ -639,38 +509,21 @@
               <text x="426" y="156" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">C</text>
             </g>
 
-            <!-- Beam ABC -->
             <rect x="64" y="116" width="358" height="11" fill="#38bdf8" fill-opacity="0.42" stroke="#0f172a" stroke-width="1.5" />
 
-            <!-- Pin Support at A -->
-            <g
-              id="svgPinA"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-label="Pin support at left end A"
-            >
+            <g id="svgPinA" class="svg-interactive" tabindex="0" role="button" aria-label="Pin support at left end A">
               <circle cx="70" cy="130.5" r="4" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
               <rect x="58" y="134.5" width="24" height="5" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2" />
               <text x="58" y="154" font-size="11" font-weight="700" fill="#0a192f">A</text>
             </g>
 
-            <!-- Hinge B -->
-            <g
-              id="svgHingeB"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-label="Internal hinge at B where bending moment is zero"
-            >
+            <g id="svgHingeB" class="svg-interactive" tabindex="0" role="button" aria-label="Internal hinge at B where bending moment is zero">
               <circle id="svgHingeCircle" cx="276" cy="121.5" r="3.6" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
               <text id="svgHingeLabel" x="283" y="143" font-size="11" font-weight="700" fill="#0a192f">B</text>
             </g>
 
-            <!-- Dynamic Layer -->
             <g id="svgDynamicLayer"></g>
 
-            <!-- Dimension Line -->
             <line x1="64" y1="186" x2="422" y2="186" stroke="#334155" stroke-width="1.3" />
             <line id="svgTickA" x1="64" y1="181" x2="64" y2="191" stroke="#334155" stroke-width="1.2" />
             <line id="svgTickD" x1="170" y1="181" x2="170" y2="191" stroke="#334155" stroke-width="1.2" />
@@ -803,16 +656,9 @@
     </section>
   </main>
 
-  <script
-    defer
-    src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
-    crossorigin="anonymous"
-  ></script>
-  <script
-    defer
-    src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
-    crossorigin="anonymous"
-  ></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
   <script>
     (() => {
       "use strict";
@@ -868,10 +714,7 @@
         btn.addEventListener("click", () => {
           const sameOriginRef =
             document.referrer && document.referrer.startsWith(window.location.origin);
-          if (window.history.length > 1 && sameOriginRef) {
-            window.history.back();
-            return;
-          }
+          if (window.history.length > 1 && sameOriginRef) { window.history.back(); return; }
           const inSolversDir = window.location.pathname.includes("/solvers/");
           window.location.href = inSolversDir
             ? "../index.html#view-calculators"
@@ -888,18 +731,9 @@
 
       function setupInteractiveSchematic() {
         const items = [
-          {
-            id: "svgPinA",
-            msg: "Pin A: supports vertical reaction $A_y$ (no horizontal load on AB, so $A_x = 0$)."
-          },
-          {
-            id: "svgHingeB",
-            msg: "Hinge B: internal pin separating span AB from span BC; transmits force ($B_y$) with $M_B = 0$."
-          },
-          {
-            id: "svgFixedC",
-            msg: "Fixed support C: restrains translation and rotation at the right end of span BC."
-          }
+          { id: "svgPinA", msg: "Pin A: supports vertical reaction $A_y$ (no horizontal load on AB, so $A_x = 0$)." },
+          { id: "svgHingeB", msg: "Hinge B: internal pin separating span AB from span BC; transmits force ($B_y$) with $M_B = 0$." },
+          { id: "svgFixedC", msg: "Fixed support C: restrains translation and rotation at the right end of span BC." }
         ];
 
         items.forEach(({ id, msg }) => {
@@ -908,10 +742,7 @@
           const activate = () => setCalloutText(msg);
           el.addEventListener("click", activate);
           el.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter" || ev.key === " ") {
-              ev.preventDefault();
-              activate();
-            }
+            if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activate(); }
           });
         });
       }
@@ -1032,10 +863,7 @@
             setCalloutText("Section D: cut along span AB; evaluated using left free-body segment AD.");
           cutD.addEventListener("click", activateD);
           cutD.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter" || ev.key === " ") {
-              ev.preventDefault();
-              activateD();
-            }
+            if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activateD(); }
           });
           frag.appendChild(cutD);
 
@@ -1069,10 +897,7 @@
             setCalloutText("Section E: cut just right of point load P; evaluated from hinge B to E.");
           cutE.addEventListener("click", activateE);
           cutE.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter" || ev.key === " ") {
-              ev.preventDefault();
-              activateE();
-            }
+            if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activateE(); }
           });
           frag.appendChild(cutE);
 
@@ -1096,11 +921,13 @@
         byId("svgDimEC").textContent = `${fmt(lec, 1)} ft`;
       }
 
-      function formatSignedMetric(val, unit, posDir, negDir) {
+      // FIX: show magnitude + physical direction (not signed value + arrow)
+      function formatSignedMetric(val, unit, posDir, negDir, decimals = 2) {
         const c = cleanZero(val);
-        if (Math.abs(c) < EPS) return `0.00 ${unit}`;
+        if (Math.abs(c) < EPS) return `${(0).toFixed(decimals)} ${unit}`;
+        const mag = Math.abs(c);
         const arrow = c > 0 ? ` ${posDir}` : ` ${negDir}`;
-        return `${fmt(c, 2)} ${unit}${arrow}`;
+        return `${mag.toFixed(decimals)} ${unit}${arrow}`;
       }
 
       function solve() {
@@ -1194,11 +1021,11 @@
         stepsList.replaceChildren(frag);
 
         byId("outNd").textContent = formatSignedMetric(Nd, "kip", "\u2192", "\u2190");
-        byId("outVd").textContent = `${fmt3(Vd)} kip`;
+        byId("outVd").textContent = formatSignedMetric(Vd, "kip", "\u2193", "\u2191", 3);
         byId("outMd").textContent = formatSignedMetric(Md, "kip\u00B7ft", "\u21BA", "\u21BB");
 
         byId("outNe").textContent = formatSignedMetric(Ne, "kip", "\u2192", "\u2190");
-        byId("outVe").textContent = formatSignedMetric(Ve, "kip", "\u2193", "\u2191");
+        byId("outVe").textContent = formatSignedMetric(Ve, "kip", "\u2193", "\u2191", 3);
         byId("outMe").textContent = formatSignedMetric(Me, "kip\u00B7ft", "\u21BA", "\u21BB");
 
         renderMath(resultsPanel);
