@@ -36,6 +36,9 @@
        Without this, the JS fallback for browsers lacking :has() silently fails. */
     .controls-bar[hidden]{display:none!important}
 
+    /* Align top hero card width cleanly with the two-column profile grid below */
+    #view-home .home-hero{width:100%;max-width:100%;box-sizing:border-box}
+
     /* Fallback styling for Home profile cards (independent of calc-card rules).
        min() guard prevents overflow on narrow viewports (<300px). */
     .profile-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
@@ -118,9 +121,9 @@
 
     <!-- VIEW 0: HOME / CREATOR PROFILE & SOCIALS -->
     <section id="view-home" class="view-section active" aria-labelledby="homeHeading">
-      <div class="home-hero">
+      <div class="home-hero" style="width: 100%; max-width: 100%; box-sizing: border-box;">
         <span class="home-eyebrow">About the Creator</span>
-        <h2 id="homeHeading">Welcome to ENGR. JMD — Civil Engineering Review &amp; Lecture Hub</h2>
+        <h2 id="homeHeading">Welcome to ENGR. JMD — Civil Engineering Lecture &amp; Formula Hub</h2>
         <p class="home-lead">Structured civil engineering course video lectures, companion formula sheets, and step-by-step problem solvers for engineering students and board reviewees.</p>
       </div>
 
@@ -250,7 +253,7 @@
 
   <footer class="site-footer no-print">
     <div class="container">
-      <p>&copy; <span id="year">2025</span> ENGR. JMD — Civil Engineering Review Hub. For educational use.</p>
+      <p>&copy; <span id="year">2026</span> ENGR. JMD — Civil Engineering Lecture &amp; Formula Hub. For educational use.</p>
     </div>
   </footer>
 
