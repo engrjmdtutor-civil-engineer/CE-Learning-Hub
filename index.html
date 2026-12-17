@@ -20,8 +20,12 @@
     .skip-link:focus{left:0}
     .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
-    body:has(#view-home.active) .controls-bar,
-    body:has(#view-calculators.active) .controls-bar{display:none}
+    /* Controls bar is only hidden on the Home view. On the Problem Solvers view
+       the search box stays available (it filters solvers) while the global
+       course tabs are hidden because the section provides its own subject tabs. */
+    body:has(#view-home.active) .controls-bar{display:none}
+    body:has(#view-calculators.active) .controls-bar .course-tabs{display:none}
+    .controls-bar--solvers .course-tabs{display:none}
     .controls-bar[hidden]{display:none!important}
 
     .home-hero{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #facc15;border-radius:12px;padding:24px;margin:20px 0 22px;box-shadow:0 4px 16px rgba(10,25,47,.05)}
@@ -88,7 +92,7 @@
     <section class="controls-bar no-print" aria-label="Course filter and search" hidden>
       <div class="course-tabs" role="group" aria-label="Filter by course"></div>
       <div class="search-box" role="search">
-        <label class="sr-only" for="searchInput">Search modules, topics, and formulas</label>
+        <label class="sr-only" for="searchInput">Search modules, topics, formulas, and problem solvers</label>
         <input
           type="search"
           id="searchInput"
@@ -137,7 +141,7 @@
               I am a civil engineer and educator sharing clear, problem-focused video lectures across various CE courses.
             </p>
             <p>
-              For some courses I am not primarily teaching, I will also add them here to assist students who are interested on studying those.
+              For some courses I am not primarily teaching, I will also add them here to assist students who are interested in studying those.
             </p>
             <p>
               Every video pairs worked sample problems with printable formula sheets and interactive solvers so you can verify your manual calculations step by step. This hub is an ongoing project with new features and modules still being added—I genuinely hope it helps you master the fundamentals and learn better. Happy learning!
@@ -154,9 +158,9 @@
             Subscribe for new civil engineering lecture uploads, problem walkthroughs, and study resources:
           </p>
           <div class="profile-links">
-            <a href="https://www.youtube.com/@EngineerJMD" target="_blank" rel="noopener noreferrer" class="profile-link social-youtube">YouTube Channel</a>
-            <a href="https://www.facebook.com/johnmichael.dagohoy.RCE/" target="_blank" rel="noopener noreferrer" class="profile-link social-facebook">Facebook Page</a>
-            <a href="https://www.linkedin.com/in/john-michael-dagohoy" target="_blank" rel="noopener noreferrer" class="profile-link social-linkedin">LinkedIn</a>
+            <a href="https://www.youtube.com/@EngineerJMD" target="_blank" rel="noopener noreferrer" class="profile-link social-youtube">YouTube Channel<span class="sr-only"> (opens in a new tab)</span></a>
+            <a href="https://www.facebook.com/johnmichael.dagohoy.RCE/" target="_blank" rel="noopener noreferrer" class="profile-link social-facebook">Facebook Page<span class="sr-only"> (opens in a new tab)</span></a>
+            <a href="https://www.linkedin.com/in/john-michael-dagohoy" target="_blank" rel="noopener noreferrer" class="profile-link social-linkedin">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
 
           <div class="home-guide-box">
@@ -233,7 +237,7 @@
       <div class="section-toolbar no-print">
         <div>
           <h2 id="calculatorsHeading">Interactive Problem Solvers</h2>
-          <p>Select a subject or course first, then open its interactive HTML problem solver.</p>
+          <p>Pick a subject below to filter the list, and use the search box above to narrow results by keyword. Then open a solver to check your manual calculations.</p>
         </div>
       </div>
       <!-- Step 1: Subject / Course Selector -->
@@ -259,38 +263,55 @@
   <!-- Small progressive enhancements that don't depend on app.js internals -->
   <script>
     (function () {
+      /* Keep nav aria-pressed in sync with the real .active class, so a failed or
+         rejected view switch can never leave the pressed state out of step. */
       var nav = document.querySelector('.main-nav');
       if (nav) {
-        var syncNavPressed = function (activeBtn) {
+        var syncNavPressed = function () {
           var buttons = nav.querySelectorAll('.nav-btn');
           for (var i = 0; i < buttons.length; i++) {
-            var isPressed = activeBtn ? buttons[i] === activeBtn : buttons[i].classList.contains('active');
-            buttons[i].setAttribute('aria-pressed', isPressed ? 'true' : 'false');
+            buttons[i].setAttribute(
+              'aria-pressed',
+              buttons[i].classList.contains('active') ? 'true' : 'false'
+            );
           }
         };
-        syncNavPressed(nav.querySelector('.nav-btn.active'));
 
-        nav.addEventListener('click', function (e) {
-          var btn = e.target.closest ? e.target.closest('.nav-btn') : null;
-          if (!btn) return;
-          syncNavPressed(btn);
-        });
+        syncNavPressed();
+
+        if (window.MutationObserver) {
+          var navObserver = new MutationObserver(syncNavPressed);
+          var navButtons = nav.querySelectorAll('.nav-btn');
+          for (var b = 0; b < navButtons.length; b++) {
+            navObserver.observe(navButtons[b], { attributes: true, attributeFilter: ['class'] });
+          }
+        }
       }
 
       var year = document.getElementById('year');
-      if (year) year.textContent = new Date().getFullYear();
+      if (year) year.textContent = String(new Date().getFullYear());
 
+      /* The controls bar is hidden only on Home. On the Problem Solvers view it
+         stays visible so the search field (which also filters solvers) can be
+         used and cleared; only the global course tabs are hidden there because
+         the section supplies its own subject tabs. */
       var controlsBar = document.querySelector('.controls-bar');
       if (controlsBar) {
         var syncControlsBar = function () {
-          controlsBar.hidden = !!document.querySelector('#view-home.active, #view-calculators.active');
+          var isHome = !!document.querySelector('#view-home.active');
+          var isSolvers = !!document.querySelector('#view-calculators.active');
+          controlsBar.hidden = isHome;
+          controlsBar.classList.toggle('controls-bar--solvers', isSolvers);
         };
+
         syncControlsBar();
 
-        var observer = new MutationObserver(syncControlsBar);
-        var sections = document.querySelectorAll('.view-section');
-        for (var j = 0; j < sections.length; j++) {
-          observer.observe(sections[j], { attributes: true, attributeFilter: ['class'] });
+        if (window.MutationObserver) {
+          var observer = new MutationObserver(syncControlsBar);
+          var sections = document.querySelectorAll('.view-section');
+          for (var j = 0; j < sections.length; j++) {
+            observer.observe(sections[j], { attributes: true, attributeFilter: ['class'] });
+          }
         }
       }
     })();
