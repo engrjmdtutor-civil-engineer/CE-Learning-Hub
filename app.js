@@ -1,7 +1,17 @@
 document.addEventListener("DOMContentLoaded", () => {
   let selectedCourse = "all";
   let searchQuery = "";
-  let activeView = "lectures";
+
+  // Derive the initial active view from the DOM, falling back to "lectures".
+  let activeView = (() => {
+    const activeNav = document.querySelector(".nav-btn.active");
+    if (activeNav && activeNav.dataset.view) return activeNav.dataset.view;
+    const activeSection = document.querySelector(".view-section.active");
+    if (activeSection && activeSection.id.startsWith("view-")) {
+      return activeSection.id.slice(5);
+    }
+    return "lectures";
+  })();
 
   // Safe references
   const courseLabels =
@@ -50,9 +60,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const getModuleFormulas = (moduleObj) =>
     Array.isArray(moduleObj?.formulas) ? moduleObj.formulas : [];
 
+  const getSolvers = () =>
+    Array.isArray(typeof SOLVERS_DATA !== "undefined" ? SOLVERS_DATA : null)
+      ? SOLVERS_DATA
+      : [];
+
   function getSafeSolverUrl(value) {
     const raw = String(value || "").trim();
-    if (!raw) return "#";
+    if (!raw || raw.startsWith("#")) return "#";
 
     try {
       const url = new URL(raw, window.location.href);
@@ -111,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 1. Top View Switcher (Lectures / Formula Sheets / Calculators)
+  // 1. Top View Switcher
   navButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetView = btn.dataset.view;
@@ -121,17 +136,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
       activeView = targetView;
 
-      navButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+      navButtons.forEach((b) => {
+        const isCurrent = b === btn;
+        b.classList.toggle("active", isCurrent);
+        b.setAttribute("aria-pressed", String(isCurrent));
+      });
 
       viewSections.forEach((section) => {
         section.classList.toggle("active", section === targetSection);
       });
 
-      // Lazy + cached render for Formula Sheets only when opened
       if (targetView === "formulas") {
         ensureFormulaSheets(getFilteredModules());
       } else if (targetView === "calculators") {
+        renderSolverSubjectTabs();
+        renderSolverCards();
+        renderMath(targetSection);
+      } else if (targetView === "home") {
         renderMath(targetSection);
       }
     });
@@ -196,7 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function loadLesson(moduleObj) {
     if (!moduleObj) {
       activeModuleId = null;
-      if (youtubePlayer) youtubePlayer.removeAttribute("src");
+      if (youtubePlayer) youtubePlayer.src = "about:blank";
       if (activeCourseBadge) activeCourseBadge.textContent = "Course";
       if (activeModuleNum) activeModuleNum.textContent = "Module --";
       if (activeLessonTitle) activeLessonTitle.textContent = "No Module Selected";
@@ -218,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
           moduleObj.youtubeId
         )}?rel=0`;
       } else {
-        youtubePlayer.removeAttribute("src");
+        youtubePlayer.src = "about:blank";
       }
     }
 
@@ -245,7 +266,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderMath(activeLessonFormulas);
   }
 
-  // Lightweight active state update without rebuilding list or formula sheets
   function setActiveModuleItem(targetItem) {
     if (!moduleListEl || !targetItem) return;
     moduleListEl.querySelectorAll(".module-item").forEach((el) => {
@@ -301,7 +321,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const chosen = modules.find((m) => String(m.id) === item.dataset.id);
         if (!chosen) return;
 
-        // Lightweight selection: only update active class + load active lesson
         setActiveModuleItem(item);
         loadLesson(chosen);
       });
@@ -359,7 +378,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const filtered = getFilteredModules();
     renderModuleList(filtered);
 
-    // Invalidate cache; only render DOM/KaTeX now if Formula Sheets is active
     formulaCacheKey = null;
     formulaMathRendered = false;
     if (activeView === "formulas") {
@@ -367,7 +385,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Print Formula Sheet Button
   if (printFormulasBtn) {
     printFormulasBtn.addEventListener("click", () => {
       ensureFormulaSheets(getFilteredModules());
@@ -375,9 +392,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 7. Calculator 1: Axial Stress & Elongation
+  // 7. Optional Calculator 1: Axial Stress & Elongation
   const axialCalcForm = document.getElementById("axialCalcForm");
-
   if (axialCalcForm && axialResult) {
     axialCalcForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -410,21 +426,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
       axialResult.innerHTML = `
         <strong>Self-Check Results:</strong><br/>
-        &bull; Normal Stress ($\\sigma = P / A$): <strong>${sigma_MPa.toFixed(
-          2
-        )} MPa</strong><br/>
-        &bull; Axial Elongation ($\\delta = PL / AE$): <strong>${delta_mm.toFixed(
-          3
-        )} mm</strong>
+        &bull; Normal Stress ($\\sigma = P / A$): <strong>${sigma_MPa.toFixed(2)} MPa</strong><br/>
+        &bull; Axial Elongation ($\\delta = PL / AE$): <strong>${delta_mm.toFixed(3)} mm</strong>
       `;
       axialResult.classList.add("visible");
       renderMath(axialResult);
     });
   }
 
-  // 8. Calculator 2: Steel Tension Net Area & LRFD Yielding
+  // 8. Optional Calculator 2: Steel Tension Net Area & LRFD Yielding
   const steelCalcForm = document.getElementById("steelCalcForm");
-
   if (steelCalcForm && steelResult) {
     steelCalcForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -453,10 +464,9 @@ document.addEventListener("DOMContentLoaded", () => {
         steelResult.classList.add("visible");
         return;
       }
-      const n = nNum;
 
       const dh = db + 2;
-      const An = Ag - n * (dh * t);
+      const An = Ag - nNum * (dh * t);
       if (An <= 0) {
         steelResult.innerHTML =
           "<strong>Error:</strong> The calculated net area must be greater than zero. Check the gross area, hole count, bolt diameter, and plate thickness.";
@@ -467,15 +477,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       steelResult.innerHTML = `
         <strong>Self-Check Results:</strong><br/>
-        &bull; Effective Hole Diameter ($d_h = d_b + 2\\text{ mm}$): <strong>${dh.toFixed(
-          1
-        )} mm</strong><br/>
-        &bull; Net Cross-Sectional Area ($A_n$): <strong>${An.toFixed(
-          1
-        )} mm&sup2;</strong><br/>
-        &bull; LRFD Gross Yielding Capacity ($\\phi P_n = 0.90 F_y A_g$): <strong>${phiPn_kN.toFixed(
-          2
-        )} kN</strong>
+        &bull; Effective Hole Diameter ($d_h = d_b + 2\\text{ mm}$): <strong>${dh.toFixed(1)} mm</strong><br/>
+        &bull; Net Cross-Sectional Area ($A_n$): <strong>${An.toFixed(1)} mm&sup2;</strong><br/>
+        &bull; LRFD Gross Yielding Capacity ($\\phi P_n = 0.90 F_y A_g$): <strong>${phiPn_kN.toFixed(2)} kN</strong>
       `;
       steelResult.classList.add("visible");
       renderMath(steelResult);
@@ -485,11 +489,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // 9. Problem Solvers: Subject Picker -> Open Solver HTML
   const solverSubjectTabsEl = document.getElementById("solverSubjectTabs");
   const solverCardsContainerEl = document.getElementById("solverCardsContainer");
-  const solversList = Array.isArray(
-    typeof SOLVERS_DATA !== "undefined" ? SOLVERS_DATA : null
-  )
-    ? SOLVERS_DATA
-    : [];
   let selectedSolverCourse = "all";
 
   function renderSolverSubjectTabs() {
@@ -539,14 +538,14 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderSolverCards() {
     if (!solverCardsContainerEl) return;
 
-    const matching = solversList.filter(
+    const solvers = getSolvers();
+    const matching = solvers.filter(
       (solver) =>
         selectedSolverCourse === "all" || solver.course === selectedSolverCourse
     );
 
     if (matching.length === 0) {
-      solverCardsContainerEl.innerHTML =
-        `<p style="color:#475569;">No problem solvers added for this subject yet.</p>`;
+      solverCardsContainerEl.innerHTML = `<p style="color:#475569;">No problem solvers added for this subject yet.</p>`;
       return;
     }
 
@@ -557,10 +556,13 @@ document.addEventListener("DOMContentLoaded", () => {
           : "";
         const courseText =
           courseLabels[solver.course] || solver.course || "General";
+        const badgeClass =
+          solver.course === "steel" ? "badge-yellow" : "badge-blue";
+
         return `
           <article class="calc-card">
             <div class="calc-header">
-              <span class="badge badge-blue">${esc(courseText)}</span>
+              <span class="badge ${badgeClass}">${esc(courseText)}</span>
               <h3>${esc(solver.title || "Problem Solver")}</h3>
               <p class="formula-ref">${esc(solver.summary || "")}</p>
             </div>
@@ -573,7 +575,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
-  // Initial Load: render active view only (Lectures)
+  // Initial Load
   renderCourseTabs();
   const initialFiltered = getFilteredModules();
   if (initialFiltered.length > 0) {
