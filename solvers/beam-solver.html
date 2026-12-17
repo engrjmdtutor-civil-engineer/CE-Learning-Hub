@@ -741,9 +741,13 @@
         });
         stepsList.replaceChildren(...items);
 
-        byId("out-Ax").textContent = `$${Math.abs(Ax).toFixed(2)}\,\mathrm{kN}\;${Ax >= 0 ? "\\rightarrow" : "\\leftarrow"}$`;
-        byId("out-Ay").textContent = `$${Math.abs(Ay).toFixed(2)}\,\mathrm{kN}\;${Ay >= 0 ? "\\uparrow" : "\\downarrow"}$`;
-        byId("out-By").textContent = `$${Math.abs(By).toFixed(2)}\,\mathrm{kN}\;${By >= 0 ? "\\uparrow" : "\\downarrow"}$`;
+        const axArrow = Ax >= 0 ? "\\rightarrow" : "\\leftarrow";
+        const ayArrow = Ay >= 0 ? "\\uparrow" : "\\downarrow";
+        const byArrow = By >= 0 ? "\\uparrow" : "\\downarrow";
+
+        byId("out-Ax").textContent = String.raw`$${Math.abs(Ax).toFixed(2)}\,\mathrm{kN}\;${axArrow}$`;
+        byId("out-Ay").textContent = String.raw`$${Math.abs(Ay).toFixed(2)}\,\mathrm{kN}\;${ayArrow}$`;
+        byId("out-By").textContent = String.raw`$${Math.abs(By).toFixed(2)}\,\mathrm{kN}\;${byArrow}$`;
 
         renderMath(resultsPanel);
         updateDiagram(a, L, thetaDeg);
