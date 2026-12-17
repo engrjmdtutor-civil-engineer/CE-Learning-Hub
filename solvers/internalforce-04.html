@@ -27,6 +27,7 @@
       --navy-mid: #0f2942;
       --blue-accent: #1e56a0;
       --blue-soft: #eff6ff;
+      --sky-accent: #0284c7;
       --yellow-accent: #facc15;
       --yellow-alt: #ffc107;
       --yellow-soft: #fef9c3;
@@ -100,10 +101,10 @@
 
     .header-title-group h1 {
       margin: 0;
-      font-size: clamp(1.12rem, 2.1vw, 1.45rem);
+      font-size: clamp(1.1rem, 2.05vw, 1.42rem);
       font-weight: 800;
       letter-spacing: -0.015em;
-      line-height: 1.2;
+      line-height: 1.25;
       color: #ffffff;
     }
 
@@ -165,14 +166,15 @@
       justify-content: space-between;
       gap: 0.75rem;
       border-bottom: 1px solid var(--border-soft);
-      padding-bottom: 0.9rem;
+      padding-bottom: 0.95rem;
       margin-bottom: 1.35rem;
     }
 
     .solver-header h2 {
       margin: 0;
-      font-size: clamp(1.12rem, 1.9vw, 1.34rem);
+      font-size: clamp(1.12rem, 1.85vw, 1.32rem);
       color: var(--navy-dark);
+      line-height: 1.3;
     }
 
     .source-tag {
@@ -182,7 +184,7 @@
       font-weight: 700;
       background: var(--blue-soft);
       color: var(--blue-accent);
-      padding: 0.24rem 0.72rem;
+      padding: 0.25rem 0.75rem;
       border-radius: 999px;
       margin-top: 0.45rem;
     }
@@ -194,7 +196,7 @@
       font-weight: 600;
       background: var(--yellow-soft);
       color: var(--navy-dark);
-      padding: 0.28rem 0.78rem;
+      padding: 0.3rem 0.8rem;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -216,7 +218,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.4rem;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.65rem;
       font-size: 0.82rem;
     }
 
@@ -225,19 +227,21 @@
 
     .schematic-card svg { display: block; width: 100%; height: auto; max-height: 255px; }
 
-    .svg-interactive { cursor: pointer; transition: opacity 0.15s ease; }
-    .svg-interactive:hover, .svg-interactive:focus-visible { opacity: 0.82; }
+    .svg-interactive { cursor: pointer; transition: opacity 0.15s ease, filter 0.15s ease; }
+    .svg-interactive:hover, .svg-interactive:focus-visible { opacity: 0.86; }
+    .svg-interactive.is-selected { filter: drop-shadow(0 0 4px rgba(30, 86, 160, 0.55)); }
 
     .callout-strip {
       margin-top: 0.65rem;
-      padding: 0.55rem 0.75rem;
+      padding: 0.6rem 0.8rem;
       border-radius: var(--radius-sm);
       background: var(--blue-soft);
       border: 1px solid #bfdbfe;
       color: var(--navy-dark);
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       font-weight: 600;
       line-height: 1.55;
+      min-height: 2.7rem;
     }
 
     .diagram-caption {
@@ -262,7 +266,7 @@
     .preset-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     .preset-btn {
-      padding: 0.36rem 0.72rem;
+      padding: 0.36rem 0.74rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -295,7 +299,7 @@
 
     .input-box input[type="number"] {
       width: 100%;
-      padding: 0.52rem 3.8rem 0.52rem 0.68rem;
+      padding: 0.52rem 3.9rem 0.52rem 0.68rem;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       font-size: 0.94rem;
@@ -333,6 +337,7 @@
       color: var(--error-text);
       font-size: 0.86rem;
       font-weight: 600;
+      line-height: 1.5;
     }
 
     .validation-box.is-visible { display: block; }
@@ -465,7 +470,7 @@
         <span class="brand-badge">ENGR. JMD</span>
         <div class="header-title-group">
           <h1>Internal Forces in Beams: Sections $D$ &amp; $E$ ($\text{Prob. } 1\text{–}5$)</h1>
-          <p>$\text{Civil Engineering Lecture \& Formula Hub} \bullet \text{Interactive Problem Solver}$</p>
+          <p>$\text{Civil Engineering Lecture \& Formula Hub} \bullet \text{Interactive Solver}$</p>
         </div>
       </div>
       <div class="header-actions">
@@ -490,15 +495,15 @@
       <div class="upper-grid">
         <figure class="schematic-card">
           <div class="schematic-head">
-            <span class="schematic-title">$\text{Interactive Schematic}$</span>
-            <span class="schematic-hint">$\text{Click or focus a joint, cut, or support}$</span>
+            <span class="schematic-title">$\text{Interactive Beam Schematic}$</span>
+            <span class="schematic-hint">$\text{Select a support, hinge, load, or section}$</span>
           </div>
           <svg
             id="beamSvg"
             viewBox="0 0 490 225"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
-            aria-label="Hinged beam ABC with pin at A, hinge at B, fixed wall at C, triangular load from A to B, concentrated load P on BC, and cross sections D and E."
+            aria-label="Interactive diagram of beam ABC with pin A, hinge B, fixed support C, triangular load wB on AB, point load P on BC, and cross sections D and E."
           >
             <line x1="18" y1="32" x2="48" y2="32" stroke="#1e56a0" stroke-width="2" />
             <polygon points="48,32 42,28.5 42,35.5" fill="#1e56a0" />
@@ -526,7 +531,7 @@
             </g>
 
             <g id="svgHingeB" class="svg-interactive" tabindex="0" role="button" aria-label="Internal hinge at B where bending moment is zero">
-              <circle id="svgHingeCircle" cx="276" cy="121.5" r="3.6" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
+              <circle id="svgHingeCircle" cx="276" cy="121.5" r="4.2" fill="#ffffff" stroke="#0a192f" stroke-width="1.6" />
               <text id="svgHingeLabel" x="283" y="143" font-size="11" font-weight="700" fill="#0a192f">B</text>
             </g>
 
@@ -539,21 +544,19 @@
             <line id="svgTickE" x1="349" y1="181" x2="349" y2="191" stroke="#334155" stroke-width="1.2" />
             <line id="svgTickC" x1="422" y1="181" x2="422" y2="191" stroke="#334155" stroke-width="1.2" />
 
-            <text id="svgDimAD" x="117" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">6 ft</text>
-            <text id="svgDimDB" x="223" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">6 ft</text>
-            <text id="svgDimBE" x="312.5" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">4 ft</text>
-            <text id="svgDimEC" x="385.5" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">4 ft</text>
+            <text id="svgDimAD" x="117" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">6.0 ft</text>
+            <text id="svgDimDB" x="223" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">6.0 ft</text>
+            <text id="svgDimBE" x="312.5" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">4.0 ft</text>
+            <text id="svgDimEC" x="385.5" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">4.0 ft</text>
           </svg>
-          <div id="schematicCallout" class="callout-strip" aria-live="polite">
-            $\text{Beam } ABC: \text{hinge } B \implies M_B = 0, \text{ section } D \in AB, \text{ section } E \text{ just right of } P.$
-          </div>
+          <div id="schematicCallout" class="callout-strip" aria-live="polite"></div>
           <figcaption class="diagram-caption">
-            $\text{Right cut sign convention: } N\;\rightarrow,\; V\;\downarrow,\; M\;\circlearrowleft.$
+            $\text{Right cut convention: } N\;\rightarrow,\; V\;\downarrow,\; M\;\circlearrowleft.$
           </figcaption>
         </figure>
 
         <div class="controls-panel">
-          <p class="section-kicker">$\text{Loads \&amp; Frame Geometry}$</p>
+          <p class="section-kicker">$\text{Loads \&amp; Geometry Inputs}$</p>
 
           <div class="preset-row" role="group" aria-label="Quick Input Presets">
             <button type="button" class="preset-btn is-active" data-preset="default">
@@ -620,7 +623,7 @@
           <div id="validationBox" class="validation-box" role="alert"></div>
 
           <div class="summary-callout">
-            $\text{Hinge } B \implies M_B = 0 \text{ (segment } AB \text{ is statically determinate)}; \text{ section } E \text{ lies just right of } P.$
+            $\text{Internal hinge } B \implies M_B = 0 \text{ (segment } AB \text{ is statically determinate)}; \text{ section } E \text{ is taken just right of } P.$
           </div>
         </div>
       </div>
@@ -686,6 +689,9 @@
       const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
       const fmt3 = (v) => cleanZero(v).toFixed(3);
 
+      let activeFeature = "overview";
+      let latestState = null;
+
       function parseNum(id) {
         const el = byId(id);
         if (!el) return Number.NaN;
@@ -722,7 +728,10 @@
         btn.addEventListener("click", () => {
           const sameOriginRef =
             document.referrer && document.referrer.startsWith(window.location.origin);
-          if (window.history.length > 1 && sameOriginRef) { window.history.back(); return; }
+          if (window.history.length > 1 && sameOriginRef) {
+            window.history.back();
+            return;
+          }
           const inSolversDir = window.location.pathname.includes("/solvers/");
           window.location.href = inSolversDir
             ? "../index.html#view-calculators"
@@ -730,29 +739,83 @@
         });
       }
 
-      function setCalloutText(latexStr) {
-        const box = byId("schematicCallout");
-        if (!box) return;
-        box.textContent = latexStr;
-        renderMath(box);
+      function buildFeatureCallout(featureKey, state) {
+        if (!state || !state.valid) {
+          return String.raw`$\text{Enter valid positive span lengths and non-negative loads to inspect diagram details.}$`;
+        }
+
+        const {
+          wMax, P, lad, ldb, lbe, lec, lab,
+          Wab, Ay, By, wD, Wad, Nd, Vd, Md, Ne, Ve, Me
+        } = state;
+
+        switch (featureKey) {
+          case "pinA":
+            return String.raw`$\text{Pin } A: A_x = 0\,\text{kip},\; A_y = ${fmt(Ay, 2)}\,\text{kip}\uparrow.$`;
+          case "hingeB":
+            return String.raw`$\text{Hinge } B: M_B = 0\,\text{kip}\cdot\text{ft},\; B_y = ${fmt(By, 2)}\,\text{kip}\downarrow \text{ (transmitted between } AB \text{ and } BC\text{)}.$`;
+          case "fixedC":
+            return String.raw`$\text{Fixed Support } C \text{ at } ${fmt(lab + lbe + lec, 1)}\,\text{ft}: \text{restrains translation and rotation on } BC.$`;
+          case "loadW":
+            return String.raw`$\text{Triangular UDL on } AB \text{ (length } ${fmt(lab, 2)}\,\text{ft}\text{)}: w_B = ${fmt(wMax, 2)}\,\text{kip/ft},\; W_{AB} = ${fmt(Wab, 2)}\,\text{kip}\downarrow.$`;
+          case "loadP":
+            return String.raw`$\text{Point Load } P = ${fmt(P, 2)}\,\text{kip}\downarrow \text{ at } ${fmt(lbe, 1)}\,\text{ft} \text{ right of } B.$`;
+          case "cutD":
+            return String.raw`$\text{Section } D \text{ (} x_D = ${fmt(lad, 1)}\,\text{ft}, w_D = ${fmt3(wD)}\,\text{kip/ft}, W_{AD} = ${fmt3(Wad)}\,\text{kip}\text{)}: N_D = ${fmt(Nd, 2)}\,\text{kip},\; V_D = ${fmt3(Vd)}\,\text{kip},\; M_D = ${fmt(Md, 2)}\,\text{kip}\cdot\text{ft}.$`;
+          case "cutE":
+            return String.raw`$\text{Section } E \text{ (just right of } P\text{)}: N_E = ${fmt(Ne, 2)}\,\text{kip},\; V_E = ${fmt(Ve, 2)}\,\text{kip},\; M_E = ${fmt(Me, 2)}\,\text{kip}\cdot\text{ft}.$`;
+          default:
+            return String.raw`$\text{Beam } ABC: M_B = 0,\; \text{section } D \in AB,\; \text{section } E \text{ just right of } P.$`;
+        }
       }
 
-      function setupInteractiveSchematic() {
-        const items = [
-          { id: "svgPinA", msg: "$\text{Pin } A: A_y \text{ reaction}; A_x = 0\,\text{kip}.$" },
-          { id: "svgHingeB", msg: "$\text{Hinge } B: \text{transmits } B_y \text{ between } AB \text{ and } BC; M_B = 0\,\text{kip}\cdot\text{ft}.$" },
-          { id: "svgFixedC", msg: "$\text{Fixed Support } C: \text{restrains force and moment at } C.$" }
+      function syncInteractiveHighlights() {
+        const map = [
+          { id: "svgPinA", key: "pinA" },
+          { id: "svgHingeB", key: "hingeB" },
+          { id: "svgFixedC", key: "fixedC" },
+          { id: "svgLoadWGroup", key: "loadW" },
+          { id: "svgLoadPGroup", key: "loadP" },
+          { id: "svgCutDGroup", key: "cutD" },
+          { id: "svgCutEGroup", key: "cutE" }
         ];
 
-        items.forEach(({ id, msg }) => {
+        map.forEach(({ id, key }) => {
           const el = byId(id);
           if (!el) return;
-          const activate = () => setCalloutText(msg);
-          el.addEventListener("click", activate);
-          el.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activate(); }
-          });
+          const selected = activeFeature === key;
+          el.classList.toggle("is-selected", selected);
+          el.setAttribute("aria-pressed", selected ? "true" : "false");
         });
+
+        const callout = byId("schematicCallout");
+        if (callout) {
+          callout.textContent = buildFeatureCallout(activeFeature, latestState);
+          renderMath(callout);
+        }
+      }
+
+      function selectFeature(key) {
+        activeFeature = activeFeature === key ? "overview" : key;
+        syncInteractiveHighlights();
+      }
+
+      function bindSvgAction(el, key) {
+        if (!el) return;
+        const trigger = () => selectFeature(key);
+        el.addEventListener("click", trigger);
+        el.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            trigger();
+          }
+        });
+      }
+
+      function setupStaticSchematicInteractions() {
+        bindSvgAction(byId("svgPinA"), "pinA");
+        bindSvgAction(byId("svgHingeB"), "hingeB");
+        bindSvgAction(byId("svgFixedC"), "fixedC");
       }
 
       function updateDiagram({ wMax, P, lad, ldb, lbe, lec }) {
@@ -777,10 +840,18 @@
         if (dyn) {
           const frag = document.createDocumentFragment();
 
-          frag.appendChild(
+          // Interactive triangular load group on AB
+          const loadWGroup = createSvgEl("g", {
+            id: "svgLoadWGroup",
+            class: "svg-interactive",
+            tabindex: "0",
+            role: "button",
+            "aria-label": "Triangular distributed load on span AB"
+          });
+          loadWGroup.appendChild(
             createSvgEl("polygon", {
               points: `${xA},${yBeamTop} ${xB.toFixed(1)},${(yBeamTop - triH).toFixed(1)} ${xB.toFixed(1)},${yBeamTop}`,
-              fill: "rgba(148, 163, 184, 0.24)",
+              fill: "rgba(30, 86, 160, 0.14)",
               stroke: "#0f172a",
               "stroke-width": "1.5"
             })
@@ -791,7 +862,7 @@
             const frac = i / (arrowCount + 1);
             const ax = xA + frac * (xB - xA);
             const topY = yBeamTop - frac * triH;
-            frag.appendChild(
+            loadWGroup.appendChild(
               createSvgEl("line", {
                 x1: ax.toFixed(1),
                 y1: topY.toFixed(1),
@@ -812,9 +883,28 @@
             "text-anchor": "middle"
           });
           wText.textContent = `${fmt(wMax, 2)} kip/ft`;
-          frag.appendChild(wText);
+          loadWGroup.appendChild(wText);
+          bindSvgAction(loadWGroup, "loadW");
+          frag.appendChild(loadWGroup);
 
-          frag.appendChild(
+          // Interactive concentrated load P group on BC
+          const loadPGroup = createSvgEl("g", {
+            id: "svgLoadPGroup",
+            class: "svg-interactive",
+            tabindex: "0",
+            role: "button",
+            "aria-label": "Concentrated downward load P on span BC"
+          });
+          loadPGroup.appendChild(
+            createSvgEl("rect", {
+              x: (xE - 24).toFixed(1),
+              y: (yBeamTop - 62).toFixed(1),
+              width: "48",
+              height: "62",
+              fill: "transparent"
+            })
+          );
+          loadPGroup.appendChild(
             createSvgEl("line", {
               x1: xE.toFixed(1),
               y1: (yBeamTop - 42).toFixed(1),
@@ -824,7 +914,7 @@
               "stroke-width": "2.2"
             })
           );
-          frag.appendChild(
+          loadPGroup.appendChild(
             createSvgEl("polygon", {
               points: `${xE.toFixed(1)},${yBeamTop} ${(xE - 4.5).toFixed(1)},${(yBeamTop - 9).toFixed(1)} ${(xE + 4.5).toFixed(1)},${(yBeamTop - 9).toFixed(1)}`,
               fill: "#dc2626"
@@ -839,14 +929,27 @@
             "text-anchor": "middle"
           });
           pText.textContent = `${fmt(P, 2)} kip`;
-          frag.appendChild(pText);
+          loadPGroup.appendChild(pText);
+          bindSvgAction(loadPGroup, "loadP");
+          frag.appendChild(loadPGroup);
 
+          // Interactive cut D
           const cutD = createSvgEl("g", {
+            id: "svgCutDGroup",
             class: "svg-interactive",
             tabindex: "0",
             role: "button",
             "aria-label": "Cross section D along span AB"
           });
+          cutD.appendChild(
+            createSvgEl("rect", {
+              x: (xD - 10).toFixed(1),
+              y: (yBeamTop - 12).toFixed(1),
+              width: "24",
+              height: "184",
+              fill: "transparent"
+            })
+          );
           cutD.appendChild(
             createSvgEl("line", {
               x1: xD.toFixed(1),
@@ -854,7 +957,7 @@
               x2: xD.toFixed(1),
               y2: "172",
               stroke: "#0284c7",
-              "stroke-width": "1.6",
+              "stroke-width": "1.7",
               "stroke-dasharray": "4 2"
             })
           );
@@ -867,28 +970,34 @@
           });
           lblD.textContent = "D";
           cutD.appendChild(lblD);
-          const activateD = () =>
-            setCalloutText("$\text{Section } D \in AB: \text{evaluated from left free-body segment } AD.$");
-          cutD.addEventListener("click", activateD);
-          cutD.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activateD(); }
-          });
+          bindSvgAction(cutD, "cutD");
           frag.appendChild(cutD);
 
+          // Interactive cut E
           const cutE = createSvgEl("g", {
+            id: "svgCutEGroup",
             class: "svg-interactive",
             tabindex: "0",
             role: "button",
             "aria-label": "Cross section E just to the right of concentrated load P"
           });
           cutE.appendChild(
+            createSvgEl("rect", {
+              x: (xE - 10).toFixed(1),
+              y: "126",
+              width: "24",
+              height: "46",
+              fill: "transparent"
+            })
+          );
+          cutE.appendChild(
             createSvgEl("line", {
               x1: xE.toFixed(1),
-              y1: (yBeamTop - 10).toFixed(1),
+              y1: "127",
               x2: xE.toFixed(1),
               y2: "172",
               stroke: "#0284c7",
-              "stroke-width": "1.6",
+              "stroke-width": "1.7",
               "stroke-dasharray": "4 2"
             })
           );
@@ -901,12 +1010,7 @@
           });
           lblE.textContent = "E";
           cutE.appendChild(lblE);
-          const activateE = () =>
-            setCalloutText("$\text{Section } E \text{ (just right of } P\text{)}: \text{evaluated from hinge } B \text{ to } E.$");
-          cutE.addEventListener("click", activateE);
-          cutE.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activateE(); }
-          });
+          bindSvgAction(cutE, "cutE");
           frag.appendChild(cutE);
 
           dyn.replaceChildren(frag);
@@ -927,6 +1031,8 @@
         byId("svgDimBE").textContent = `${fmt(lbe, 1)} ft`;
         byId("svgDimEC").setAttribute("x", ((xE + xC) / 2).toFixed(1));
         byId("svgDimEC").textContent = `${fmt(lec, 1)} ft`;
+
+        syncInteractiveHighlights();
       }
 
       // Magnitude + physical direction rendered in KaTeX
@@ -960,6 +1066,7 @@
         }
 
         if (errLatex) {
+          latestState = { valid: false };
           validationBox.textContent = errLatex;
           validationBox.classList.add("is-visible");
           renderMath(validationBox);
@@ -967,6 +1074,7 @@
           ["outNd", "outVd", "outMd", "outNe", "outVe", "outMe"].forEach((id) => {
             byId(id).textContent = "—";
           });
+          syncInteractiveHighlights();
           return;
         }
 
@@ -990,7 +1098,15 @@
         const Ve = cleanZero(-By - P);
         const Me = cleanZero(-By * lbe);
 
-        updateDiagram({ wMax, P, lad, ldb, lbe, lec });
+        latestState = {
+          valid: true,
+          wMax, P, lad, ldb, lbe, lec, lab,
+          Wab, distWabFromB, Ay, Bx, By,
+          wD, Wad, distWadFromD, Nd, Vd, Md,
+          Ne, Ve, Me
+        };
+
+        updateDiagram(latestState);
 
         const steps = [
           {
@@ -1063,7 +1179,7 @@
       }
 
       setupBackButton();
-      setupInteractiveSchematic();
+      setupStaticSchematicInteractions();
       setupPresets();
 
       INPUT_IDS.forEach((id) => {
@@ -1077,14 +1193,15 @@
         el.addEventListener("change", handleChange);
       });
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => {
-          solve();
-          renderMath(document.body);
-        });
-      } else {
+      const boot = () => {
         solve();
         renderMath(document.body);
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
       }
 
       window.addEventListener("load", () => renderMath(document.body));
