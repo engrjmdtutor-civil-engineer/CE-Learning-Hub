@@ -2058,7 +2058,7 @@ const SOLVERS_DATA = [
     course: "statics",
     title: "Analysis of Frame Sample Problem 1",
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
-    url: "frame1.html",
+    url: "solvers/frame1.html",
     openInNewTab: false
   }
 ];
