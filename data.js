@@ -2035,7 +2035,7 @@ const MODULES_DATA = [
   {
     id: "tos-01",
     course: "theory",
-    moduleNumber: "tos-01",
+    moduleNumber: "Module 01",
     title: "ANALYSIS OF STATICALLY DETERMINATE BEAMS PART 1",
     youtubeId: "SS8cUZIRZiA",
     description: "Covers determining support reactions of statically determinate beams with pin and roller supports under vertical and inclined concentrated loads using equilibrium equations and force components. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
@@ -2056,7 +2056,7 @@ const MODULES_DATA = [
   {
     id: "tos-02",
     course: "theory",
-    moduleNumber: "tos-02",
+    moduleNumber: "Module 02",
     title: "ANALYSIS OF STATICALLY DETERMINATE BEAMS PART 2",
     youtubeId: "oeAxB3dJztA",
     description: "Demonstrates solving support reactions for beams subjected to inclined point loads, concentrated couples, and uniformly distributed loads, including fixed-support cantilever beams. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
@@ -2077,7 +2077,7 @@ const MODULES_DATA = [
   {
     id: "tos-03",
     course: "theory",
-    moduleNumber: "tos-03",
+    moduleNumber: "Module 03",
     title: "CALCULATION OF REACTIONS USING INTEGRAL CALCULUS?",
     youtubeId: "R-k9q28U1_4",
     description: "Explains finding beam reactions under parabolic area loads using both geometric area-centroid formulas and integral calculus with differential vertical strips. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
@@ -2098,7 +2098,7 @@ const MODULES_DATA = [
   {
     id: "tos-04",
     course: "theory",
-    moduleNumber: "tos-04",
+    moduleNumber: "Module 04",
     title: "Beam Deflection: Double Integration Method Part 1",
     youtubeId: "GLWdrgCyCh4",
     description: "Derives the differential equation of the elastic curve from bending mechanics and small-angle curvature assumptions, and reviews advantages and limitations of the double integration method. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
@@ -2119,7 +2119,7 @@ const MODULES_DATA = [
   {
     id: "tos-05",
     course: "theory",
-    moduleNumber: "tos-05",
+    moduleNumber: "Module 05",
     title: "Beam Deflection: Double Integration Method Part 2",
     youtubeId: "lMLQe-Uq5Cw",
     description: "Applies the double integration method to a beam with a concentrated load to compute flexural rigidity, integration constants, the elastic curve equation, and the slope at the left support. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
@@ -2140,7 +2140,7 @@ const MODULES_DATA = [
   {
     id: "tos-06",
     course: "theory",
-    moduleNumber: "tos-06",
+    moduleNumber: "Module 06",
     title: "Beam Deflection: Double Integration Method Part 3",
     youtubeId: "CMzLeOVbUC4",
     description: "Continues the double integration beam example to solve for slope at the right support, midspan deflection, location of maximum deflection where slope is zero, and peak deflection magnitude. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
@@ -2161,7 +2161,7 @@ const MODULES_DATA = [
   {
     id: "tos-07",
     course: "theory",
-    moduleNumber: "tos-07",
+    moduleNumber: "Module 07",
     title: "Area Moment Method Example 1 Part 1",
     youtubeId: "PTb_5s7EZL4",
     description: "Introduces the area-moment method on a beam with overhangs by sketching the elastic curve, constructing moment diagrams by parts, using parabolic curve equations, and finding tangential deviation and support slopes. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
@@ -2182,7 +2182,7 @@ const MODULES_DATA = [
   {
     id: "tos-08",
     course: "theory",
-    moduleNumber: "tos-08",
+    moduleNumber: "Module 08",
     title: "Area Moment Method Example 1 Part 2",
     youtubeId: "EIRgjxy2Ltk",
     description: "Demonstrates how to compute beam deflections at specific points using the first and second area-moment theorems by evaluating tangential deviations and applying ratio-and-proportion geometry to the elastic curve. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
@@ -2203,7 +2203,7 @@ const MODULES_DATA = [
   {
     id: "tos-09",
     course: "theory",
-    moduleNumber: "tos-09",
+    moduleNumber: "Module 09",
     title: "Area Moment Method Example 1 Part 3",
     youtubeId: "heYPGF4yiO0",
     description: "Continues the overhanging beam deflection analysis using the area-moment method to locate where the beam slope equals zero and determine the maximum deflection magnitude and position. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
@@ -2224,7 +2224,7 @@ const MODULES_DATA = [
   {
     id: "tos-10",
     course: "theory",
-    moduleNumber: "tos-10",
+    moduleNumber: "Module 10",
     title: "Area Moment Method Example 2 (Non Prismatic Beam)",
     youtubeId: "RMslEJbQzmE",
     description: "Solves for support reactions, slope, and deflection of a non-prismatic beam with stepped moment of inertia using moment diagrams by parts and the area-moment method. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
@@ -2245,7 +2245,7 @@ const MODULES_DATA = [
   {
     id: "tos-11",
     course: "theory",
-    moduleNumber: "tos-11",
+    moduleNumber: "Module 11",
     title: "AREA MOMENT METHOD EXAMPLE 2 (NON PRISMATIC BEAM)",
     youtubeId: "6EeMtl1khIY",
     description: "Walks through non-prismatic beam deflection analysis using moment diagrams by parts and area-moment relationships across regions with varying flexural rigidity. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
@@ -2266,7 +2266,7 @@ const MODULES_DATA = [
   {
     id: "tos-12",
     course: "theory",
-    moduleNumber: "tos-12",
+    moduleNumber: "Module 12",
     title: "CONJUGATE BEAM METHOD EXAMPLE 1",
     youtubeId: "6Y3Mnp74Nzk",
     description: "Explains the conjugate beam method for determining slopes and deflections of a beam under combined point and uniformly distributed loads by analyzing shear and bending moment on the $M/EI$-loaded conjugate beam. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
@@ -2287,7 +2287,7 @@ const MODULES_DATA = [
   {
     id: "tos-13",
     course: "theory",
-    moduleNumber: "tos-13",
+    moduleNumber: "Module 13",
     title: "CONJUGATE BEAM METHOD EXAMPLE 3 - NON PRISMATIC BEAM",
     youtubeId: "rw0v9JVNnYQ",
     description: "Applies the conjugate beam method to a non-prismatic beam with varying moment of inertia to solve for support reactions, midspan slope, and midspan deflection. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
@@ -2308,7 +2308,7 @@ const MODULES_DATA = [
   {
     id: "tos-14",
     course: "theory",
-    moduleNumber: "tos-14",
+    moduleNumber: "Module 14",
     title: "VIRTUAL WORK METHOD EXAMPLE 3 (NON-PRISMATIC BEAMS)",
     youtubeId: "94VtkEfw0as",
     description: "Demonstrates the unit-load virtual work method for finding deflection at a specified cross section of a non-prismatic beam by segmenting regions with load and stiffness changes and integrating $M m / (EI)$. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
