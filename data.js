@@ -2808,5 +2808,13 @@ const SOLVERS_DATA = [
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/internalforce-01.html",
     openInNewTab: false
+  },
+  {
+    id: "internalforce-02",
+    course: "statics",
+    title: "Internal Resultant Forces in a Boom of a Suspended Crane",
+    summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
+    url: "solvers/internalforce-02.html",
+    openInNewTab: false
   }
 ];
