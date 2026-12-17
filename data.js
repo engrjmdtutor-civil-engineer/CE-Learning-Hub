@@ -2037,4 +2037,12 @@ const SOLVERS_DATA = [
     url: "solvers/beam-solver.html",
     openInNewTab: false
   }
+  {
+    id: "ssb-udl",
+    course: "statics",
+    title: "Simply Supported Beam with Uniformly Distributed Load",
+    summary: "Interactive SI solver for reactions, force components, and step-by-step equilibrium.",
+    url: "solvers/SSB-UDL.html",
+    openInNewTab: false
+  }
 ];
