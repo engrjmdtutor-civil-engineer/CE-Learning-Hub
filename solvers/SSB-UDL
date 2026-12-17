@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta
+    name="description"
+    content="Interactive Statics of Rigid Bodies problem solver for a simply supported beam with a full-span or partial uniformly distributed load (UDL) in SI units."
+  />
+  <title>Statics of Rigid Bodies — Interactive Solver</title>
+
+  <!-- Custom Simply Supported Beam Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2a'/%3E%3Cline x1='10' y1='14' x2='54' y2='14' stroke='%23ef4444' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='16' y1='14' x2='16' y2='25' stroke='%23ef4444' stroke-width='2.5'/%3E%3Cline x1='26.6' y1='14' x2='26.6' y2='25' stroke='%23ef4444' stroke-width='2.5'/%3E%3Cline x1='37.3' y1='14' x2='37.3' y2='25' stroke='%23ef4444' stroke-width='2.5'/%3E%3Cline x1='48' y1='14' x2='48' y2='25' stroke='%23ef4444' stroke-width='2.5'/%3E%3Cpolygon points='16,29 12.5,23 19.5,23' fill='%23ef4444'/%3E%3Cpolygon points='26.6,29 23.1,23 30.1,23' fill='%23ef4444'/%3E%3Cpolygon points='37.3,29 33.8,23 40.8,23' fill='%23ef4444'/%3E%3Cpolygon points='48,29 44.5,23 51.5,23' fill='%23ef4444'/%3E%3Crect x='8' y='30' width='48' height='7' rx='2' fill='%23ffc107'/%3E%3Cpolygon points='14,37 7,49 21,49' fill='%23ffffff'/%3E%3Cpolygon points='50,37 43,46 57,46' fill='%23ffffff'/%3E%3Ccircle cx='46.5' cy='49.5' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='53.5' cy='49.5' r='2.5' fill='%23ffffff'/%3E%3Cline x1='5' y1='53' x2='59' y2='53' stroke='%2393c5fd' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+
+  <style>
+    :root {
+      --navy: #0f2336;
+      --navy-deep: #0d1b2a;
+      --blue: #1e56a0;
+      --blue-soft: #eff6ff;
+      --accent: #ffc107;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --error: #b91c1c;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+      --shadow-card: 0 2px 8px rgba(13, 27, 42, 0.06);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    header {
+      background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%);
+      color: #ffffff;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      margin: 0.3rem 0 0;
+      font-size: 0.9rem;
+      color: #dbeafe;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .solver-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .solver-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .solver-header h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+    }
+
+    .source-tag {
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-size: 0.82rem;
+      background: var(--blue-soft);
+      color: var(--blue);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .diagram-box {
+      margin: 0;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 480px) {
+      .input-group {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    input[type="number"] {
+      margin-top: 0.3rem;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="number"]:hover {
+      border-color: #9ca3af;
+    }
+
+    input[type="number"]:focus-visible {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.15);
+    }
+
+    .results-panel {
+      margin-top: 1.35rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--blue);
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+    }
+
+    .results-panel h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .step-list {
+      margin: 0 0 0.95rem;
+      padding-left: 1.25rem;
+      font-size: 0.9rem;
+      color: #374151;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 640px) {
+      .final-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .final-box {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .final-box span {
+      display: block;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .final-box strong {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .error-msg {
+      color: var(--error);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.75rem;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: none;
+      margin-top: 0.75rem;
+    }
+
+    .error-msg.is-visible {
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Statics of Rigid Bodies — Interactive Solver</h1>
+    <p>By ENGR. JMD</p>
+  </header>
+
+  <main>
+    <section class="solver-card" id="solver-udl" aria-labelledby="solver-udl-title">
+      <div class="solver-header">
+        <h2 id="solver-udl-title">Simply Supported Beam Support Reactions (UDL)</h2>
+        <span class="source-tag">Source: Lecture Example — Uniformly Distributed Loads</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Dynamic Inline SVG Free-Body Diagram -->
+        <figure class="diagram-box">
+          <svg
+            id="udl-svg"
+            viewBox="0 0 420 225"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Simply supported beam AB with a pin at A, a roller at B, and a uniformly distributed load w."
+          >
+            <!-- Coordinate Axes -->
+            <line x1="20" y1="45" x2="58" y2="45" stroke="#1e56a0" stroke-width="2" />
+            <polygon points="58,45 51,41 51,49" fill="#1e56a0" />
+            <text x="62" y="49" font-size="11" fill="#1e56a0" font-weight="bold">+x</text>
+
+            <line x1="20" y1="45" x2="20" y2="12" stroke="#1e56a0" stroke-width="2" />
+            <polygon points="20,12 16,19 24,19" fill="#1e56a0" />
+            <text x="25" y="18" font-size="11" fill="#1e56a0" font-weight="bold">+y</text>
+
+            <!-- Dynamic UDL & Resultant Layer -->
+            <g id="svg-udl-layer"></g>
+
+            <!-- Beam Body -->
+            <rect x="65" y="120" width="290" height="14" fill="#cbd5e1" stroke="#0f2336" stroke-width="2" />
+
+            <!-- Pin Support A (Left) -->
+            <polygon points="65,134 53,156 77,156" fill="#0f2336" />
+            <line x1="45" y1="156" x2="85" y2="156" stroke="#0f2336" stroke-width="2" />
+            <text x="46" y="173" font-size="12" font-weight="bold" fill="#0f2336">Pin A</text>
+
+            <!-- Roller Support B (Right) -->
+            <polygon points="355,134 343,153 367,153" fill="#0f2336" />
+            <circle cx="350" cy="157" r="4" fill="#0f2336" />
+            <circle cx="360" cy="157" r="4" fill="#0f2336" />
+            <line x1="335" y1="161" x2="375" y2="161" stroke="#0f2336" stroke-width="2" />
+            <text x="330" y="177" font-size="12" font-weight="bold" fill="#0f2336">Roller B</text>
+
+            <!-- Dynamic Dimension Layer (a, b, x̄) -->
+            <g id="svg-dim-layer"></g>
+
+            <!-- Total Span Dimension Line 'L' -->
+            <line x1="65" y1="210" x2="355" y2="210" stroke="#0f2336" stroke-width="1.5" />
+            <line x1="65" y1="204" x2="65" y2="216" stroke="#0f2336" stroke-width="1.5" />
+            <line x1="355" y1="204" x2="355" y2="216" stroke="#0f2336" stroke-width="1.5" />
+            <text id="svg-label-L" x="210" y="205" font-size="12" font-weight="bold" fill="#0f2336" text-anchor="middle">Span L = 6.00 m</text>
+          </svg>
+          <figcaption class="caption">
+            Sign convention: +x right, +y up, +M counterclockwise (↺).<br />
+            Beam depth and self-weight are neglected (line model); load is applied along the beam surface.
+          </figcaption>
+        </figure>
+
+        <!-- Live Input Controls -->
+        <div>
+          <div class="input-group">
+            <label class="field" for="udl-w">
+              Uniform Load Intensity w (kN/m)
+              <input type="number" id="udl-w" inputmode="decimal" value="12" step="0.5" min="0" />
+            </label>
+            <label class="field" for="udl-L">
+              Total Beam Span L (m)
+              <input type="number" id="udl-L" inputmode="decimal" value="6.0" step="0.1" min="0.1" />
+            </label>
+            <label class="field" for="udl-a">
+              Load Start Distance a from A (m)
+              <input type="number" id="udl-a" inputmode="decimal" value="0.0" step="0.1" min="0" />
+            </label>
+            <label class="field" for="udl-b">
+              Loaded Length b (m)
+              <input type="number" id="udl-b" inputmode="decimal" value="6.0" step="0.1" min="0.1" />
+            </label>
+          </div>
+          <p class="error-msg" id="udl-error" role="alert"></p>
+        </div>
+      </div>
+
+      <!-- Lower Results Panel -->
+      <div class="results-panel" aria-live="polite">
+        <h3>Step-by-Step Equilibrium Calculation</h3>
+        <ul class="step-list" id="udl-steps"></ul>
+
+        <div class="final-grid">
+          <div class="final-box">
+            <span>Horizontal Reaction (A<sub>x</sub>)</span>
+            <strong id="out-Ax">0.00 kN</strong>
+          </div>
+          <div class="final-box">
+            <span>Vertical Reaction at A (A<sub>y</sub>)</span>
+            <strong id="out-Ay">0.00 kN</strong>
+          </div>
+          <div class="final-box">
+            <span>Vertical Reaction at B (B<sub>y</sub>)</span>
+            <strong id="out-By">0.00 kN</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const EPS = 1e-9;
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const BEAM_X_START = 65;
+      const BEAM_X_END = 355;
+      const BEAM_PX_SPAN = BEAM_X_END - BEAM_X_START;
+      const BEAM_TOP_Y = 120;
+
+      const byId = (id) => document.getElementById(id);
+      const cleanZero = (value) => (Math.abs(value) < EPS ? 0 : value);
+      const fmt = (value, decimals = 2) => cleanZero(value).toFixed(decimals);
+
+      const arrowY = (value) => {
+        if (Math.abs(value) < EPS) return "";
+        return value > 0 ? " \u2191" : " \u2193";
+      };
+
+      function svgEl(tag, attrs = {}, textContent = null) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [key, val] of Object.entries(attrs)) {
+          node.setAttribute(key, String(val));
+        }
+        if (textContent !== null) {
+          node.textContent = textContent;
+        }
+        return node;
+      }
+
+      function renderDiagram({ w, L, a, b, WR, xBar, isValid }) {
+        const udlLayer = byId("svg-udl-layer");
+        const dimLayer = byId("svg-dim-layer");
+        const labelL = byId("svg-label-L");
+
+        udlLayer.replaceChildren();
+        dimLayer.replaceChildren();
+
+        if (!isValid) {
+          labelL.textContent = "Span L (m)";
+          return;
+        }
+
+        labelL.textContent = `Span L = ${fmt(L)} m`;
+
+        const xStart = BEAM_X_START + (a / L) * BEAM_PX_SPAN;
+        const xEnd = BEAM_X_START + ((a + b) / L) * BEAM_PX_SPAN;
+        const xCentroid = BEAM_X_START + (xBar / L) * BEAM_PX_SPAN;
+        const pxWidth = xEnd - xStart;
+
+        const topY = 74;
+        const arrowTipY = BEAM_TOP_Y - 1;
+
+        if (w > 0) {
+          // Light shaded load region
+          udlLayer.appendChild(
+            svgEl("rect", {
+              x: xStart,
+              y: topY,
+              width: pxWidth,
+              height: arrowTipY - topY,
+              fill: "rgba(220, 38, 38, 0.08)"
+            })
+          );
+
+          // Connecting top bar of the UDL
+          udlLayer.appendChild(
+            svgEl("line", {
+              x1: xStart,
+              y1: topY,
+              x2: xEnd,
+              y2: topY,
+              stroke: "#dc2626",
+              "stroke-width": 2.5
+            })
+          );
+
+          // Evenly spaced downward arrows
+          const arrowCount = Math.max(3, Math.min(11, Math.round(pxWidth / 28) + 1));
+          for (let i = 0; i < arrowCount; i++) {
+            const x = xStart + (i / (arrowCount - 1)) * pxWidth;
+            udlLayer.appendChild(
+              svgEl("line", {
+                x1: x,
+                y1: topY,
+                x2: x,
+                y2: arrowTipY - 5,
+                stroke: "#dc2626",
+                "stroke-width": 2
+              })
+            );
+            udlLayer.appendChild(
+              svgEl("polygon", {
+                points: `${x},${arrowTipY} ${x - 4},${arrowTipY - 7} ${x + 4},${arrowTipY - 7}`,
+                fill: "#dc2626"
+              })
+            );
+          }
+
+          // Dashed equivalent resultant point load WR at centroid
+          udlLayer.appendChild(
+            svgEl("line", {
+              x1: xCentroid,
+              y1: 36,
+              x2: xCentroid,
+              y2: arrowTipY - 7,
+              stroke: "#0f2336",
+              "stroke-width": 2.5,
+              "stroke-dasharray": "5,3"
+            })
+          );
+          udlLayer.appendChild(
+            svgEl("polygon", {
+              points: `${xCentroid},${arrowTipY} ${xCentroid - 5},${arrowTipY - 9} ${xCentroid + 5},${arrowTipY - 9}`,
+              fill: "#0f2336"
+            })
+          );
+
+          // Labels for w and WR
+          udlLayer.appendChild(
+            svgEl(
+              "text",
+              {
+                x: xCentroid,
+                y: 28,
+                "font-size": 12,
+                "font-weight": "bold",
+                fill: "#0f2336",
+                "text-anchor": "middle"
+              },
+              `W_R = ${fmt(WR)} kN`
+            )
+          );
+          udlLayer.appendChild(
+            svgEl(
+              "text",
+              {
+                x: xCentroid,
+                y: 66,
+                "font-size": 12,
+                "font-weight": "bold",
+                fill: "#dc2626",
+                "text-anchor": "middle"
+              },
+              `w = ${fmt(w)} kN/m`
+            )
+          );
+        } else {
+          udlLayer.appendChild(
+            svgEl(
+              "text",
+              {
+                x: (BEAM_X_START + BEAM_X_END) / 2,
+                y: 95,
+                "font-size": 12,
+                "font-weight": "600",
+                fill: "#6b7280",
+                "text-anchor": "middle"
+              },
+              "No applied load (w = 0.00 kN/m)"
+            )
+          );
+        }
+
+        // Dimension line for 'a' (when partial load starts after A)
+        const dimY = 190;
+        if (a > EPS) {
+          dimLayer.appendChild(
+            svgEl("line", {
+              x1: BEAM_X_START,
+              y1: dimY,
+              x2: xStart,
+              y2: dimY,
+              stroke: "#374151",
+              "stroke-width": 1.3
+            })
+          );
+          dimLayer.appendChild(
+            svgEl("line", {
+              x1: xStart,
+              y1: 136,
+              x2: xStart,
+              y2: dimY + 5,
+              stroke: "#374151",
+              "stroke-width": 1,
+              "stroke-dasharray": "3,2"
+            })
+          );
+          dimLayer.appendChild(
+            svgEl(
+              "text",
+              {
+                x: (BEAM_X_START + xStart) / 2,
+                y: dimY - 4,
+                "font-size": 10.5,
+                "font-weight": "bold",
+                fill: "#374151",
+                "text-anchor": "middle"
+              },
+              `a = ${fmt(a)} m`
+            )
+          );
+        }
+
+        // Dimension line for 'b' (loaded length)
+        dimLayer.appendChild(
+          svgEl("line", {
+            x1: xStart,
+            y1: dimY,
+            x2: xEnd,
+            y2: dimY,
+            stroke: "#dc2626",
+            "stroke-width": 1.5
+          })
+        );
+        dimLayer.appendChild(
+          svgEl("line", {
+            x1: xEnd,
+            y1: 136,
+            x2: xEnd,
+            y2: dimY + 5,
+            stroke: "#dc2626",
+            "stroke-width": 1,
+            "stroke-dasharray": "3,2"
+          })
+        );
+        dimLayer.appendChild(
+          svgEl(
+            "text",
+            {
+              x: (xStart + xEnd) / 2,
+              y: dimY - 4,
+              "font-size": 10.5,
+              "font-weight": "bold",
+              fill: "#dc2626",
+              "text-anchor": "middle"
+            },
+            `b = ${fmt(b)} m (x̄ = ${fmt(xBar)} m)`
+          )
+        );
+      }
+
+      function solveUDL() {
+        const w = Number.parseFloat(byId("udl-w").value);
+        const L = Number.parseFloat(byId("udl-L").value);
+        const a = Number.parseFloat(byId("udl-a").value);
+        const b = Number.parseFloat(byId("udl-b").value);
+
+        const errorBox = byId("udl-error");
+        const stepsEl = byId("udl-steps");
+
+        let errorMessage = "";
+        if (![w, L, a, b].every(Number.isFinite)) {
+          errorMessage = "Please enter valid numeric values for w, L, a, and b.";
+        } else if (w < 0) {
+          errorMessage = "Uniform load intensity w must be ≥ 0 kN/m.";
+        } else if (L <= 0) {
+          errorMessage = "Total beam span L must be > 0 m.";
+        } else if (a < 0) {
+          errorMessage = "Load start distance a must be ≥ 0 m.";
+        } else if (b <= 0) {
+          errorMessage = "Loaded length b must be > 0 m.";
+        } else if (a + b > L + EPS) {
+          errorMessage = `Invalid load placement: a + b (${fmt(a + b)} m) cannot exceed total span L (${fmt(L)} m).`;
+        }
+
+        if (errorMessage) {
+          errorBox.textContent = errorMessage;
+          errorBox.classList.add("is-visible");
+          stepsEl.replaceChildren();
+          byId("out-Ax").textContent = "\u2014";
+          byId("out-Ay").textContent = "\u2014";
+          byId("out-By").textContent = "\u2014";
+          renderDiagram({ w, L, a, b, WR: 0, xBar: 0, isValid: false });
+          return;
+        }
+
+        errorBox.classList.remove("is-visible");
+
+        // Equivalent resultant load & centroid location from Pin A
+        const WR = cleanZero(w * b);
+        const xBar = cleanZero(a + b / 2);
+
+        // Equilibrium equations
+        const Ax = 0;
+        const By = cleanZero((WR * xBar) / L);
+        const Ay = cleanZero(WR - By);
+        const check = cleanZero(Ay + By - WR);
+
+        renderDiagram({ w, L, a, b, WR, xBar, isValid: true });
+
+        const steps = [
+          `Equivalent resultant load: <strong>W<sub>R</sub></strong> = w · b = ${fmt(w)} × ${fmt(b)} = <strong>${fmt(WR)} kN</strong> (acting downward) at centroid <strong>x̄</strong> = a + b/2 = ${fmt(a)} + ${fmt(b)}/2 = <strong>${fmt(xBar)} m</strong> from A.`,
+          `ΣF<sub>x</sub> = 0 (→ +): <strong>A<sub>x</sub> = 0.00 kN</strong> (no horizontal applied loads).`,
+          `ΣM<sub>A</sub> = 0 (↺ +): B<sub>y</sub>·L − W<sub>R</sub>·x̄ = 0  ⟹  B<sub>y</sub> = (${fmt(WR)} × ${fmt(xBar)}) / ${fmt(L)} = <strong>${fmt(By)} kN</strong>${arrowY(By)}.`,
+          `ΣF<sub>y</sub> = 0 (↑ +): A<sub>y</sub> + B<sub>y</sub> − W<sub>R</sub> = 0  ⟹  A<sub>y</sub> = ${fmt(WR)} − ${fmt(By)} = <strong>${fmt(Ay)} kN</strong>${arrowY(Ay)}.`,
+          `Check — ΣF<sub>y</sub> = ${fmt(Ay)} + ${fmt(By)} − ${fmt(WR)} = <strong>${fmt(check)} kN ≈ 0 ✓</strong>`
+        ];
+
+        stepsEl.innerHTML = steps.map((step) => `<li>${step}</li>`).join("");
+
+        byId("out-Ax").textContent = `${fmt(Ax)} kN`;
+        byId("out-Ay").textContent = `${fmt(Ay)} kN${arrowY(Ay)}`;
+        byId("out-By").textContent = `${fmt(By)} kN${arrowY(By)}`;
+      }
+
+      ["udl-w", "udl-L", "udl-a", "udl-b"].forEach((id) => {
+        const input = byId(id);
+        input.addEventListener("input", solveUDL);
+        input.addEventListener("change", solveUDL);
+      });
+
+      solveUDL();
+    })();
+  </script>
+</body>
+</html>
