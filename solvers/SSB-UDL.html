@@ -105,6 +105,36 @@
       letter-spacing: 0.02em;
     }
 
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .back-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent);
+      color: var(--navy-deep);
+      border-color: var(--accent);
+    }
+
     .header-pill {
       font-size: 0.76rem;
       font-weight: 700;
@@ -459,7 +489,10 @@
         <h1>Statics of Rigid Bodies — Interactive Solver</h1>
         <p>By ENGR. JMD</p>
       </div>
-      <span class="header-pill">SI Units • Full-Span UDL</span>
+      <div class="header-actions">
+        <button type="button" id="goBackBtn" class="back-btn" aria-label="Go back to previous page">&larr; Back</button>
+        <span class="header-pill">SI Units • Full-Span UDL</span>
+      </div>
     </div>
   </header>
 
@@ -635,8 +668,6 @@
 
         const body = document.createElement("span");
         body.className = "step-body";
-        // FIX: innerHTML is more reliable than textContent when the
-        // browser and auto-render walk the text node
         body.innerHTML = latexContent;
 
         li.append(badge, body);
@@ -651,7 +682,7 @@
         udlLayer.replaceChildren();
         dimLayer.replaceChildren();
 
-        if (!isValid) {
+        if (!isValid || !Number.isFinite(w) || !Number.isFinite(L) || L <= 0) {
           labelL.textContent = "Span L (m)";
           return;
         }
@@ -904,13 +935,11 @@
           ),
           buildStepItem(
             "Step 3",
-            // FIX: use \Rightarrow (base KaTeX command) instead of \implies
-            String.raw`$\sum M_{\text{left}} = 0 \; (\circlearrowleft +): \quad B_y L - W_R \bar{x} = 0 \Rightarrow B_y = \frac{${wrStr} \times ${xBarStr}}{${lStr}} = ${byStr}\,\text{kN}${arrowLatexY(By)}.$`
+            String.raw`$\sum M_{\text{left}} = 0 \; (\circlearrowleft +): \quad B_y L - W_R \bar{x} = 0 \Rightarrow B_y = \frac{${wrStr} \times ${xBarStr}}{${lStr}} = ${byStr}\,\text{kN}${arrowLatexY(By)}.`
           ),
           buildStepItem(
             "Step 4",
-            // FIX: use \Rightarrow instead of \implies
-            String.raw`$\sum F_y = 0 \; (\uparrow +): \quad A_y + B_y - W_R = 0 \Rightarrow A_y = ${wrStr} - ${byStr} = ${ayStr}\,\text{kN}${arrowLatexY(Ay)}.$`
+            String.raw`$\sum F_y = 0 \; (\uparrow +): \quad A_y + B_y - W_R = 0 \Rightarrow A_y = ${wrStr} - ${byStr} = ${ayStr}\,\text{kN}${arrowLatexY(Ay)}.`
           ),
           buildStepItem(
             "Check",
@@ -920,9 +949,6 @@
 
         stepsEl.replaceChildren(...stepItems);
         renderMath(stepsEl);
-
-        // Safety re-render: catches any text node that auto-render missed
-        // (e.g. if KaTeX finished loading after the first pass).
         requestAnimationFrame(() => renderMath(stepsEl));
 
         byId("out-Ax").textContent = `${fmt(Ax)} kN`;
@@ -930,7 +956,43 @@
         byId("out-By").textContent = `${byStr} kN${arrowTextY(By)}`;
       }
 
+      function getFallbackHomeUrl() {
+        const currentUrl = new URL(window.location.href);
+        const segments = currentUrl.pathname.split("/").filter(Boolean);
+        const isNested = segments.length >= 2;
+        currentUrl.pathname = isNested
+          ? `${segments.slice(0, -2).join("/")}/index.html`.replace(/^\/?/, "/")
+          : "/index.html";
+        currentUrl.hash = "view-calculators";
+        return currentUrl.href;
+      }
+
+      function hasSafeReferrer() {
+        if (!document.referrer) return false;
+        try {
+          const refUrl = new URL(document.referrer);
+          return refUrl.origin === window.location.origin;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function initBackButton() {
+        const backBtn = byId("goBackBtn");
+        if (!backBtn) return;
+
+        backBtn.addEventListener("click", () => {
+          if (hasSafeReferrer() && window.history.length > 1) {
+            window.history.back();
+          } else {
+            window.location.href = getFallbackHomeUrl();
+          }
+        });
+      }
+
       function init() {
+        initBackButton();
+
         ["udl-w", "udl-L"].forEach((id) => {
           const input = byId(id);
           input.addEventListener("input", solveUDL);
