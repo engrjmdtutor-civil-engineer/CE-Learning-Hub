@@ -650,7 +650,8 @@
         if (!btn) return;
         btn.addEventListener("click", () => {
           const sameOriginRef =
-            document.referrer && document.referrer.startsWith(window.location.origin);
+            document.referrer &&
+            document.referrer.startsWith(window.location.origin);
           if (window.history.length > 1 && sameOriginRef) {
             window.history.back();
             return;
@@ -889,7 +890,7 @@
         updateDiagram({ Pa, we, lag, lgd, lde, hb });
 
         const stepStrings = [
-          String.raw`Resultant triangular load (peak at $D$, zero at $E$): $W_{\text{tri}} = \frac{1}{2}(${fmt(we, 1)}\,\text{lb/ft})(${fmt(lde, 2)}\,\text{ft}) = ${fmt(Wtri, 2)}\,\text{lb}\downarrow$, located $\frac{1}{3}(${fmt(lde, 2)}\,\text{ft}) = ${fmt(distRfromD, 2)}\,\text{ft}$ to the right of $D$ (i.e., ${fmt(distRfromE, 2)}\,\text{ft}$ to the left of $E$). Total span $x_E = ${fmt(xE, 2)}\,\text{ft}$, member $AB$ length $L_{AB} = \sqrt{${fmt4(xD)}^2 + ${fmt4(hb)}^2} = ${fmt4(hypAB)}\,\text{ft}$.`,
+          String.raw`Resultant triangular load (peak at $D$, zero at $E$): $W_{\text{tri}} = \frac{1}{2}(${fmt(we, 1)}\,\text{lb/ft})(${fmt(lde, 2)}\,\text{ft}) = ${fmt(Wtri, 2)}\,\text{lb}\downarrow$, located $\frac{1}{3}(${fmt(lde, 2)}\,\text{ft}) = ${fmt(distRfromD, 2)}\,\text{ft}$ to the right of $D$ (i.e., $${fmt(distRfromE, 2)}\,\text{ft}$$ to the left of $E$). Total span $x_E = ${fmt(xE, 2)}\,\text{ft}$, member $AB$ length $L_{AB} = \sqrt{${fmt4(xD)}^2 + ${fmt4(hb)}^2} = ${fmt4(hypAB)}\,\text{ft}$.`,
           String.raw`Overall equilibrium ($\circlearrowleft +\sum M_E = 0$): $P_A(${fmt(xE, 2)}\,\text{ft}) + W_{\text{tri}}(${fmt(distRfromE, 2)}\,\text{ft}) - F_{BC}(${fmt(hb, 2)}\,\text{ft}) = 0 \implies F_{BC} = ${fmt(Fbc, 2)}\,\text{lb}\rightarrow$.`,
           String.raw`Joint $B$ equilibrium (two-force members $BA$ and $BD$): $F_{BA} = F_{BC}\frac{L_{AB}}{x_D} = ${fmt(Fba, 2)}\,\text{lb}$ and vertical member force $F_{BD} = F_{BC}\frac{h_B}{x_D} = ${fmt(Fbd, 2)}\,\text{lb}\uparrow$.`,
           String.raw`Internal normal force on segment $AG$ ($+\rightarrow \sum F_x = 0$): $F_{BC} + N_G = 0 \implies N_G = ${fmt(Ng, 2)}\,\text{lb} = ${fmt(Ng / 1000, 3)}\,\text{kip}$.`,
