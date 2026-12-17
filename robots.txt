@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://engrjmdtutor-civil-engineer.github.io/engr-jmd-hub/sitemap.xml
