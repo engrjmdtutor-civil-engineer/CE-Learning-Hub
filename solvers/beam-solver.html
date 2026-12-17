@@ -286,7 +286,7 @@
         <h1>Statics of Rigid Bodies — Interactive Solver</h1>
         <p>ENGR. JMD &bull; SI Units (kN, m, mm, deg)</p>
       </div>
-      <button type="button" id="goBackBtn" class="back-btn">&larr; Back</button>
+      <button type="button" id="goBackBtn" class="back-btn" aria-label="Go back to previous page">&larr; Back</button>
     </div>
   </header>
 
@@ -529,25 +529,31 @@
         updateDiagram(a, L, thetaDeg);
       }
 
+      function getFallbackHomeUrl() {
+        const currentUrl = new URL(window.location.href);
+        const segments = currentUrl.pathname.split("/").filter(Boolean);
+        const isNested = segments.length >= 2;
+        currentUrl.pathname = isNested
+          ? `${segments.slice(0, -2).join("/")}/index.html`.replace(/^\/?/, "/")
+          : "/index.html";
+        return currentUrl.href;
+      }
+
       function initBackButton() {
         const backBtn = byId("goBackBtn");
         if (!backBtn) return;
 
         backBtn.addEventListener("click", () => {
-          if (window.history.length > 1) {
+          const sameOriginReferrer =
+            document.referrer &&
+            new URL(document.referrer).origin === window.location.origin;
+
+          if (sameOriginReferrer && window.history.length > 1) {
             window.history.back();
           } else {
-            const fallbackUrl = new URL(
-              thisSolverInSubfolder() ? "../index.html" : "index.html",
-              window.location.href
-            );
-            window.location.href = fallbackUrl.href;
+            window.location.href = getFallbackHomeUrl();
           }
         });
-      }
-
-      function thisSolverInSubfolder() {
-        return /\/[^/]+\/[^/]+\.html$/i.test(window.location.pathname);
       }
 
       function init() {
