@@ -99,6 +99,35 @@
       gap: 0.75rem 1.25rem;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 0.32rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+      border-color: var(--yellow-accent);
+    }
+
     .brand-group {
       display: flex;
       align-items: center;
@@ -478,7 +507,12 @@
           <p class="header-meta">Civil Engineering Lecture &amp; Formula Hub &bull; Sample Problem 6.5 Solver</p>
         </div>
       </div>
-      <span class="course-pill">Statics</span>
+      <div class="header-actions">
+        <button type="button" id="backBtn" class="back-btn" aria-label="Go back to previous page">
+          &larr; Back
+        </button>
+        <span class="course-pill">Statics</span>
+      </div>
     </div>
   </header>
 
@@ -631,10 +665,7 @@
             </div>
           </div>
 
-          <p class="helper-summary" id="frame-summary">
-            Roller $F = 1{,}800.00\,\text{N}\;\uparrow$; Support $E_y = 600.00\,\text{N}\;\uparrow$; Member $BCD$: $C_y = 3{,}600.00\,\text{N}\;\uparrow$, $B_y = 1{,}200.00\,\text{N}\;\downarrow$; Member $ABE$: $B_y = 1{,}200.00\,\text{N}\;\uparrow$, $A_y = 1{,}800.00\,\text{N}\;\downarrow$.
-          </p>
-
+          <p class="helper-summary" id="frame-summary"></p>
           <p class="error-banner" id="error-msg" role="alert"></p>
         </div>
       </div>
@@ -647,15 +678,15 @@
         <div class="results-grid">
           <div class="result-card">
             <span>Pin $B$ Force on $ABE$ ($B_x, B_y$)</span>
-            <strong id="res-B">$0.00,\; 1{,}200.00\,\text{N}\;\uparrow$</strong>
+            <strong id="res-B">$0.00\,\text{N},\; 1{,}200.00\,\text{N}\;\uparrow$</strong>
           </div>
           <div class="result-card">
             <span>Pin $C$ Force on $BCD$ ($C_x, C_y$)</span>
-            <strong id="res-C">$0.00,\; 3{,}600.00\,\text{N}\;\uparrow$</strong>
+            <strong id="res-C">$0.00\,\text{N},\; 3{,}600.00\,\text{N}\;\uparrow$</strong>
           </div>
           <div class="result-card">
             <span>Pin $A$ Force on $ABE$ ($A_x, A_y$)</span>
-            <strong id="res-A">$0.00,\; 1{,}800.00\,\text{N}\;\downarrow$</strong>
+            <strong id="res-A">$0.00\,\text{N},\; 1{,}800.00\,\text{N}\;\downarrow$</strong>
           </div>
           <div class="result-card">
             <span>Support $E_y$ &amp; Roller $F$</span>
@@ -675,6 +706,7 @@
       "use strict";
 
       const EPS = 1e-9;
+      const INPUT_IDS = ["input-P", "input-h1", "input-h2", "input-xP", "input-xBC", "input-L"];
       const byId = (id) => document.getElementById(id);
       const clean = (val) => (Math.abs(val) < EPS ? 0 : val);
       const fmt = (val, dec = 2) => clean(val).toFixed(dec);
@@ -698,17 +730,32 @@
         }
       }
 
-      function formatArrow(val, posSym, negSym) {
-        if (Math.abs(val) < EPS) return "";
-        return val > 0 ? posSym : negSym;
-      }
-
-      // Magnitude + arrow string, e.g. "1{,}800.00\,\text{N}\;\downarrow"
       function forceText(val, posSym, negSym) {
         if (Math.abs(val) < EPS) return String.raw`0.00\,\text{N}`;
         const mag = fmtComma(Math.abs(val));
         const arrow = val > 0 ? posSym : negSym;
         return String.raw`${mag}\,\text{N}\;${arrow}`;
+      }
+
+      function buildStepItem(badgeText, latexContent, isAlt = false) {
+        const li = document.createElement("li");
+        const badge = document.createElement("span");
+        badge.className = isAlt ? "step-badge step-badge--alt" : "step-badge";
+        badge.textContent = badgeText;
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = latexContent;
+
+        li.append(badge, textSpan);
+        return li;
+      }
+
+      function handleBackNavigation() {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = "../index.html#view-calculators";
+        }
       }
 
       function solveFrame65() {
@@ -738,8 +785,6 @@
         } else if (xP > L + EPS) {
           err = "Load offset x_P from A cannot exceed total span L.";
         } else {
-          // Geometry consistency: C must lie on member ACF (straight from A to F).
-          // A=(0,h1+h2), F=(L,0), C=(xBC,h2) => xBC must equal L*h1/(h1+h2).
           const xBC_expected = (L * h1) / (h1 + h2);
           if (Math.abs(xBC - xBC_expected) > 0.005) {
             err = `Geometry inconsistent: pin C must lie on member ACF, so x_BC = L·h1/(h1+h2) = ${xBC_expected.toFixed(3)} m.`;
@@ -760,46 +805,24 @@
 
         errorEl.classList.remove("is-visible");
 
-        // ---------- Overall frame (pin E at (0,0), roller F at (L,0)) ----------
-        // sum M_E = 0 (CCW+): -P*xP + F*L = 0 => F = P*xP/L
+        // Overall frame (pin E at (0,0), roller F at (L,0))
         const F = clean((P * xP) / L);
-        // sum Fy = 0 (up+): Ey + F - P = 0 => Ey = P - F
         const Ey = clean(P - F);
-        const Ex = 0;
 
-        // ---------- Member BCD (pins B and C; load P at xP on BCD) ----------
-        // Coordinates relative to B: B=(0,0), C=(xBC,0), P=(xP,0) at same height.
-        // sum M_B = 0 (CCW+): Cy*xBC - P*xP = 0 => Cy = P*xP/xBC
+        // Member BCD (pins B and C; load P at xP on BCD)
         const Cy = clean((P * xP) / xBC);
-        // sum M_C = 0 (CCW+): -By_BCD*xBC - P*(xP-xBC) = 0
-        //   => By_BCD = -P*(xP-xBC)/xBC  (negative => DOWN on BCD)
         const By_BCD = clean(-(P * (xP - xBC)) / xBC);
-        // Pin B force on member ABE is equal & opposite: By_ABE = -By_BCD = +1200 (UP)
         const By_ABE = clean(-By_BCD);
 
-        // ---------- Member ABE (vertical, pins A, B, E; Bx=0 from sum M_A with Ex=0) ----------
-        // sum M_A = 0 (CCW+): Ex*(h1+h2) + Bx_ABE*(h1) = 0, Ex=0 => Bx_ABE = 0
-        const Bx = 0;
-        // sum Fx = 0 on ABE: Ex + Bx_ABE + Ax_ABE = 0 => Ax_ABE = 0
-        const Ax = 0;
-        // sum Fy = 0 (up+) on ABE: Ey + By_ABE + Ay_ABE = 0
-        //   => Ay_ABE = -(By_ABE + Ey)  (negative => DOWN on ABE)
+        // Member ABE & checks
         const Ay_ABE = clean(-(By_ABE + Ey));
-        // Force at pin A on member ACF (opposite of force on ABE): Ay_ACF = -Ay_ABE
         const Ay_ACF = clean(-Ay_ABE);
-
-        // Member BCD: sum Fx = 0 => Bx_BCD + Cx_BCD = 0 => Cx = 0
-        const Cx = 0;
-
-        // Check: sum M_C on ACF = 0
-        // A relative to C: (-xBC, h1); F relative to C: (L-xBC, -h2)
-        // F*(L-xBC) - Ay_ACF*xBC = 1800*2.4 - 1800*2.4 = 0
         const checkMC = clean(F * (L - xBC) - Ay_ACF * xBC);
 
-        // ---------- Dynamic SVG ----------
+        // Dynamic SVG
         const xA_px = 122;
         const xF_px = 338;
-        const scale = (xF_px - xA_px) / L; // px per meter
+        const scale = (xF_px - xA_px) / L;
         const xP_px = xA_px + xP * scale;
         const xBC_px = xA_px + xBC * scale;
 
@@ -822,48 +845,65 @@
         byId("svg-h2-label").textContent = `${fmt(h2, 1)} m`;
         byId("svg-lef-label").textContent = `Span E to F = ${fmt(L, 1)} m`;
 
-        // ---------- Summary ----------
-        summaryEl.innerHTML = String.raw`Roller $F = ${forceText(F, "\\uparrow", "\\downarrow")}$; Support $E_y = ${forceText(Ey, "\\uparrow", "\\downarrow")}$; Member $BCD$: $C_y = ${forceText(Cy, "\\uparrow", "\\downarrow")}$, $B_y = ${forceText(By_BCD, "\\uparrow", "\\downarrow")}$; Member $ABE$: $B_y = ${forceText(By_ABE, "\\uparrow", "\\downarrow")}$, $A_y = ${forceText(Ay_ABE, "\\uparrow", "\\downarrow")}$.`;
+        summaryEl.textContent = String.raw`Roller $F = ${forceText(F, "\\uparrow", "\\downarrow")}$; Support $E_y = ${forceText(Ey, "\\uparrow", "\\downarrow")}$; Member $BCD$: $C_y = ${forceText(Cy, "\\uparrow", "\\downarrow")}$, $B_y = ${forceText(By_BCD, "\\uparrow", "\\downarrow")}$; Member $ABE$: $B_y = ${forceText(By_ABE, "\\uparrow", "\\downarrow")}$, $A_y = ${forceText(Ay_ABE, "\\uparrow", "\\downarrow")}$.`;
         renderMath(summaryEl);
 
-        // ---------- Steps ----------
-        const steps = [
-          String.raw`<span class="step-badge">Overall Frame</span> $\sum M_E = 0 \; (\circlearrowleft +)$: $-${fmt(P, 0)}(${fmt(xP, 2)}) + F(${fmt(L, 2)}) = 0 \implies \mathbf{F = ${forceText(F, "\\uparrow", "\\downarrow")}}$; $\sum F_y = 0 \implies \mathbf{E_y = ${forceText(Ey, "\\uparrow", "\\downarrow")}}$; $\sum F_x = 0 \implies E_x = 0$ (roller $F$ has no horizontal component).`,
-
-          String.raw`<span class="step-badge">Member BCD</span> $\sum M_B = 0 \; (\circlearrowleft +)$: $-${fmt(P, 0)}(${fmt(xP, 2)}) + C_y(${fmt(xBC, 2)}) = 0 \implies \mathbf{C_y = ${forceText(Cy, "\\uparrow", "\\downarrow")}}$ (up on $BCD$); $\sum M_C = 0$: $-B_{y,BCD}(${fmt(xBC, 2)}) - ${fmt(P, 0)}(${fmt(xP - xBC, 2)}) = 0 \implies B_{y,BCD} = \mathbf{${forceText(By_BCD, "\\uparrow", "\\downarrow")}}$ (down on $BCD$, so $B_{y,ABE} = ${forceText(By_ABE, "\\uparrow", "\\downarrow")}$ up on $ABE$).`,
-
-          String.raw`<span class="step-badge step-badge--alt">Member ABE</span> With $E_x = 0$, $\sum M_A = 0$: $B_x(${fmt(h1, 2)}) = 0 \implies \mathbf{B_x = 0.00\,\text{N}}$; $\sum F_x = 0 \implies \mathbf{A_x = 0.00\,\text{N}}$ and $\mathbf{C_x = 0.00\,\text{N}}$; $\sum F_y = 0 \; (\uparrow +)$: $A_{y,ABE} + ${fmtComma(By_ABE)} + ${fmtComma(Ey)} = 0 \implies A_{y,ABE} = \mathbf{${forceText(Ay_ABE, "\\uparrow", "\\downarrow")}}$ (force at pin $A$ on $ABE$).`,
-
-          String.raw`<span class="step-badge step-badge--alt">Check — ACF</span> $\sum M_C = F(${fmt(L - xBC, 2)}) - A_{y,ACF}(${fmt(xBC, 2)}) = ${fmtComma(F)}(${fmt(L - xBC, 2)}) - ${fmtComma(Ay_ACF)}(${fmt(xBC, 2)}) = \mathbf{${fmtComma(checkMC)}\,\text{N}\cdot\text{m} \approx 0\,\checkmark}$.`
+        const stepItems = [
+          buildStepItem(
+            "Overall Frame",
+            String.raw`$\sum M_E = 0 \; (\circlearrowleft +)$: $-${fmt(P, 0)}(${fmt(xP, 2)}) + F(${fmt(L, 2)}) = 0 \implies F = ${forceText(F, "\\uparrow", "\\downarrow")}$; $\sum F_y = 0 \implies E_y = ${forceText(Ey, "\\uparrow", "\\downarrow")}$; $\sum F_x = 0 \implies E_x = 0$ (roller $F$ has no horizontal component).`,
+            false
+          ),
+          buildStepItem(
+            "Member BCD",
+            String.raw`$\sum M_B = 0 \; (\circlearrowleft +)$: $-${fmt(P, 0)}(${fmt(xP, 2)}) + C_y(${fmt(xBC, 2)}) = 0 \implies C_y = ${forceText(Cy, "\\uparrow", "\\downarrow")}$ (up on $BCD$); $\sum M_C = 0$: $-B_{y,BCD}(${fmt(xBC, 2)}) - ${fmt(P, 0)}(${fmt(xP - xBC, 2)}) = 0 \implies B_{y,BCD} = ${forceText(By_BCD, "\\uparrow", "\\downarrow")}$ (down on $BCD$, so $B_{y,ABE} = ${forceText(By_ABE, "\\uparrow", "\\downarrow")}$ up on $ABE$).`,
+            false
+          ),
+          buildStepItem(
+            "Member ABE",
+            String.raw`With $E_x = 0$, $\sum M_A = 0$: $B_x(${fmt(h1, 2)}) = 0 \implies B_x = 0.00\,\text{N}$; $\sum F_x = 0 \implies A_x = 0.00\,\text{N}$ and $C_x = 0.00\,\text{N}$; $\sum F_y = 0 \; (\uparrow +)$: $A_{y,ABE} + ${fmtComma(By_ABE)} + ${fmtComma(Ey)} = 0 \implies A_{y,ABE} = ${forceText(Ay_ABE, "\\uparrow", "\\downarrow")}$ (force at pin $A$ on $ABE$).`,
+            true
+          ),
+          buildStepItem(
+            "Check — ACF",
+            String.raw`$\sum M_C = F(${fmt(L - xBC, 2)}) - A_{y,ACF}(${fmt(xBC, 2)}) = ${fmtComma(F)}(${fmt(L - xBC, 2)}) - ${fmtComma(Ay_ACF)}(${fmt(xBC, 2)}) = ${fmtComma(checkMC)}\,\text{N}\cdot\text{m} \approx 0\,\checkmark$.`,
+            true
+          )
         ];
 
-        stepsEl.innerHTML = steps.map((item) => `<li>${item}</li>`).join("");
+        stepsEl.replaceChildren(...stepItems);
         renderMath(stepsEl);
 
-        // ---------- Result cards ----------
-        resB.innerHTML = String.raw`$B_x = 0.00\,\text{N},\; B_y = ${forceText(By_ABE, "\\uparrow", "\\downarrow")}$`;
-        resC.innerHTML = String.raw`$C_x = 0.00\,\text{N},\; C_y = ${forceText(Cy, "\\uparrow", "\\downarrow")}$`;
-        resA.innerHTML = String.raw`$A_x = 0.00\,\text{N},\; A_y = ${forceText(Ay_ABE, "\\uparrow", "\\downarrow")}$`;
-        resEF.innerHTML = String.raw`$E_y = ${forceText(Ey, "\\uparrow", "\\downarrow")},\; F = ${forceText(F, "\\uparrow", "\\downarrow")}$`;
+        resB.textContent = String.raw`$B_x = 0.00\,\text{N},\; B_y = ${forceText(By_ABE, "\\uparrow", "\\downarrow")}$`;
+        resC.textContent = String.raw`$C_x = 0.00\,\text{N},\; C_y = ${forceText(Cy, "\\uparrow", "\\downarrow")}$`;
+        resA.textContent = String.raw`$A_x = 0.00\,\text{N},\; A_y = ${forceText(Ay_ABE, "\\uparrow", "\\downarrow")}$`;
+        resEF.textContent = String.raw`$E_y = ${forceText(Ey, "\\uparrow", "\\downarrow")},\; F = ${forceText(F, "\\uparrow", "\\downarrow")}$`;
 
         [resB, resC, resA, resEF].forEach((node) => renderMath(node.parentElement));
       }
 
       function init() {
-        // Auto-update xBC when h1, h2, or L change so geometry stays consistent
+        const backBtn = byId("backBtn");
+        if (backBtn) {
+          backBtn.addEventListener("click", handleBackNavigation);
+        }
+
         ["input-h1", "input-h2", "input-L"].forEach((id) => {
-          byId(id).addEventListener("input", () => {
-            const h1 = parseFloat(byId("input-h1").value);
-            const h2 = parseFloat(byId("input-h2").value);
-            const L = parseFloat(byId("input-L").value);
+          const el = byId(id);
+          if (!el) return;
+          el.addEventListener("input", () => {
+            const h1 = Number.parseFloat(byId("input-h1").value);
+            const h2 = Number.parseFloat(byId("input-h2").value);
+            const L = Number.parseFloat(byId("input-L").value);
             if (Number.isFinite(h1) && Number.isFinite(h2) && Number.isFinite(L) && (h1 + h2) > 0) {
               byId("input-xBC").value = ((L * h1) / (h1 + h2)).toFixed(3);
             }
           });
         });
 
-        ["input-P", "input-h1", "input-h2", "input-xP", "input-xBC", "input-L"].forEach((id) => {
+        INPUT_IDS.forEach((id) => {
           const el = byId(id);
+          if (!el) return;
           el.addEventListener("input", solveFrame65);
           el.addEventListener("change", solveFrame65);
         });
@@ -877,6 +917,7 @@
       } else {
         init();
       }
+      window.addEventListener("load", () => renderMath(document.body));
     })();
   </script>
 </body>
