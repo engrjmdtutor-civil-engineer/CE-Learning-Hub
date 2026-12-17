@@ -2824,5 +2824,13 @@ const SOLVERS_DATA = [
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/internalforce-03.html",
     openInNewTab: false
+  },
+  {
+    id: "internalforce-04",
+    course: "statics",
+    title: "Internal Resultant Forces in a Beam with Internal Hinge",
+    summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
+    url: "solvers/internalforce-04.html",
+    openInNewTab: false
   }
 ];
