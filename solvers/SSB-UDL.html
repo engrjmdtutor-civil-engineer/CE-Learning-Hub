@@ -47,15 +47,9 @@
       --shadow-box: 0 4px 12px rgba(13, 27, 42, 0.12);
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
-    html {
-      scrollbar-gutter: stable;
-    }
+    html { scrollbar-gutter: stable; }
 
     body {
       margin: 0;
@@ -160,9 +154,7 @@
     }
 
     @media (max-width: 780px) {
-      .grid-2 {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
     }
 
     .diagram-box {
@@ -246,9 +238,7 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    input[type="number"]:hover {
-      border-color: #9ca3af;
-    }
+    input[type="number"]:hover { border-color: #9ca3af; }
 
     input[type="number"]:focus-visible {
       outline: none;
@@ -308,12 +298,10 @@
       border-radius: var(--radius-sm);
       padding: 0.7rem 0.95rem;
       overflow-x: auto;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    .step-list li strong {
-      color: var(--navy);
-    }
+    .step-list li strong { color: var(--navy); }
 
     .step-label {
       display: inline-block;
@@ -336,9 +324,7 @@
     }
 
     @media (max-width: 640px) {
-      .final-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      .final-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     .final-box {
@@ -366,15 +352,12 @@
       letter-spacing: -0.01em;
     }
 
-    /* Keep KaTeX inside dark boxes legible */
     .final-box span .katex {
       color: #e2e8f0;
       font-size: 0.95em;
     }
 
-    .katex {
-      font-size: 1.02em;
-    }
+    .katex { font-size: 1.02em; }
 
     .error-msg {
       color: var(--error);
@@ -388,14 +371,10 @@
       margin-top: 0.85rem;
     }
 
-    .error-msg.is-visible {
-      display: block;
-    }
+    .error-msg.is-visible { display: block; }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
       }
@@ -457,7 +436,7 @@
             <line x1="335" y1="165" x2="375" y2="165" stroke="#0f2336" stroke-width="2" stroke-linecap="round" />
             <text x="355" y="181" font-size="11.5" font-weight="700" fill="#0f2336" text-anchor="middle">Roller B</text>
 
-            <!-- Centroid Dimension Line 'x̄ = L/2' -->
+            <!-- Centroid Dimension Line 'x̄ = L/2' (dynamic) -->
             <g id="svg-dim-layer"></g>
 
             <!-- Total Span Dimension Line 'L' -->
@@ -543,7 +522,7 @@
 
       const arrowY = (value) => {
         if (Math.abs(value) < EPS) return "";
-        return value > 0 ? " \u2191" : " \u2193";
+        return value > 0 ? " \\uparrow" : " \\downarrow";
       };
 
       function renderMath(targetEl) {
@@ -591,7 +570,6 @@
         const arrowTipY = BEAM_TOP_Y - 1;
 
         if (w > 0) {
-          // Light shaded load region
           udlLayer.appendChild(
             svgEl("rect", {
               x: xStart,
@@ -602,7 +580,6 @@
             })
           );
 
-          // Connecting top bar of the UDL
           udlLayer.appendChild(
             svgEl("line", {
               x1: xStart,
@@ -614,7 +591,6 @@
             })
           );
 
-          // Evenly spaced downward arrows across the full span
           const arrowCount = 11;
           for (let i = 0; i < arrowCount; i++) {
             const x = xStart + (i / (arrowCount - 1)) * BEAM_PX_SPAN;
@@ -636,7 +612,6 @@
             );
           }
 
-          // Dashed equivalent resultant point load W_R at midspan
           udlLayer.appendChild(
             svgEl("line", {
               x1: xMid,
@@ -655,7 +630,6 @@
             })
           );
 
-          // Pill badge for W_R (above dashed line)
           udlLayer.appendChild(
             svgEl("rect", {
               x: xMid - 58,
@@ -681,7 +655,6 @@
             )
           );
 
-          // Pill badge for w (cleanly masks the dashed line behind it)
           udlLayer.appendChild(
             svgEl("rect", {
               x: xMid - 56,
@@ -708,6 +681,44 @@
               `w = ${fmt(w)} kN/m`
             )
           );
+
+          // Centroid dimension line x̄ = L/2 (only when a load exists)
+          const dimY = 190;
+          dimLayer.appendChild(
+            svgEl("line", {
+              x1: xStart,
+              y1: dimY,
+              x2: xMid,
+              y2: dimY,
+              stroke: "#dc2626",
+              "stroke-width": 1.4
+            })
+          );
+          dimLayer.appendChild(
+            svgEl("line", {
+              x1: xMid,
+              y1: 138,
+              x2: xMid,
+              y2: dimY + 5,
+              stroke: "#dc2626",
+              "stroke-width": 1,
+              "stroke-dasharray": "3,2"
+            })
+          );
+          dimLayer.appendChild(
+            svgEl(
+              "text",
+              {
+                x: (xStart + xMid) / 2,
+                y: dimY - 4,
+                "font-size": 10.5,
+                "font-weight": "700",
+                fill: "#dc2626",
+                "text-anchor": "middle"
+              },
+              `x\u0304 = L/2 = ${fmt(xBar)} m`
+            )
+          );
         } else {
           udlLayer.appendChild(
             svgEl(
@@ -724,44 +735,6 @@
             )
           );
         }
-
-        // Centroid dimension line from A to midspan (x̄ = L/2)
-        const dimY = 190;
-        dimLayer.appendChild(
-          svgEl("line", {
-            x1: xStart,
-            y1: dimY,
-            x2: xMid,
-            y2: dimY,
-            stroke: "#dc2626",
-            "stroke-width": 1.4
-          })
-        );
-        dimLayer.appendChild(
-          svgEl("line", {
-            x1: xMid,
-            y1: 138,
-            x2: xMid,
-            y2: dimY + 5,
-            stroke: "#dc2626",
-            "stroke-width": 1,
-            "stroke-dasharray": "3,2"
-          })
-        );
-        dimLayer.appendChild(
-          svgEl(
-            "text",
-            {
-              x: (xStart + xMid) / 2,
-              y: dimY - 4,
-              "font-size": 10.5,
-              "font-weight": "700",
-              fill: "#dc2626",
-              "text-anchor": "middle"
-            },
-            `x\u0304 = L/2 = ${fmt(xBar)} m`
-          )
-        );
       }
 
       function solveUDL() {
@@ -793,11 +766,9 @@
 
         errorBox.classList.remove("is-visible");
 
-        // Equivalent resultant load & centroid at midspan
         const WR = cleanZero(w * L);
         const xBar = cleanZero(L / 2);
 
-        // Equilibrium equations
         const Ax = 0;
         const By = cleanZero((WR * xBar) / L);
         const Ay = cleanZero(WR - By);
@@ -805,20 +776,29 @@
 
         renderDiagram({ w, L, WR, xBar, isValid: true });
 
+        const wStr = fmt(w);
+        const lStr = fmt(L);
+        const wrStr = fmt(WR);
+        const xBarStr = fmt(xBar);
+        const byStr = fmt(By);
+        const ayStr = fmt(Ay);
+        const checkStr = fmt(check);
+
         const steps = [
-          `<span class="step-label">Step 1</span> Equivalent resultant load: $W_R = w \\cdot L = ${fmt(w)} \\times ${fmt(L)} = \\mathbf{${fmt(WR)}\\text{ kN}}$ acting downward at midspan $\\bar{x} = \\dfrac{L}{2} = \\dfrac{${fmt(L)}}{2} = \\mathbf{${fmt(xBar)}\\text{ m}}$ from $A$.`,
-          `<span class="step-label">Step 2</span> $\\sum F_x = 0 \\; (\\rightarrow +): \\quad \\mathbf{A_x = 0.00\\text{ kN}}$ (no horizontal applied loads).`,
-          `<span class="step-label">Step 3</span> $\\sum M_A = 0 \\; (\\circlearrowleft +): \\quad B_y L - W_R \\bar{x} = 0 \\implies B_y = \\dfrac{${fmt(WR)} \\times ${fmt(xBar)}}{${fmt(L)}} = \\mathbf{${fmt(By)}\\text{ kN}}${arrowY(By)}.`,
-          `<span class="step-label">Step 4</span> $\\sum F_y = 0 \\; (\\uparrow +): \\quad A_y + B_y - W_R = 0 \\implies A_y = ${fmt(WR)} - ${fmt(By)} = \\mathbf{${fmt(Ay)}\\text{ kN}}${arrowY(Ay)}.`,
-          `<span class="step-label">Check</span> $\\sum F_y = ${fmt(Ay)} + ${fmt(By)} - ${fmt(WR)} = \\mathbf{${fmt(check)}\\text{ kN}} \\approx 0 \\; \\checkmark$`
+          String.raw`<span class="step-label">Step 1</span> Equivalent resultant load: $W_R = w \cdot L = ${wStr} \times ${lStr} = \mathbf{${wrStr}\,\text{kN}}$ acting downward at midspan $\bar{x} = \dfrac{L}{2} = \dfrac{${lStr}}{2} = \mathbf{${xBarStr}\,\text{m}}$ from $A$.`,
+          String.raw`<span class="step-label">Step 2</span> $\sum F_x = 0 \; (\rightarrow +): \quad \mathbf{A_x = 0.00\,\text{kN}}$ (no horizontal applied loads).`,
+          String.raw`<span class="step-label">Step 3</span> $\sum M_A = 0 \; (\circlearrowleft +): \quad B_y L - W_R \bar{x} = 0 \implies B_y = \dfrac{${wrStr} \times ${xBarStr}}{${lStr}} = \mathbf{${byStr}\,\text{kN}}${arrowY(By)}.`,
+          String.raw`<span class="step-label">Step 4</span> $\sum F_y = 0 \; (\uparrow +): \quad A_y + B_y - W_R = 0 \implies A_y = ${wrStr} - ${byStr} = \mathbf{${ayStr}\,\text{kN}}${arrowY(Ay)}.`,
+          String.raw`<span class="step-label">Check</span> $\sum F_y = ${ayStr} + ${byStr} - ${wrStr} = \mathbf{${checkStr}\,\text{kN}} \approx 0 \; \checkmark$`
         ];
 
         stepsEl.innerHTML = steps.map((step) => `<li>${step}</li>`).join("");
         renderMath(stepsEl);
 
+        const displayArrow = (val) => (Math.abs(val) < EPS ? "" : val > 0 ? " ↑" : " ↓");
         byId("out-Ax").textContent = `${fmt(Ax)} kN`;
-        byId("out-Ay").textContent = `${fmt(Ay)} kN${arrowY(Ay)}`;
-        byId("out-By").textContent = `${fmt(By)} kN${arrowY(By)}`;
+        byId("out-Ay").textContent = `${ayStr} kN${displayArrow(Ay)}`;
+        byId("out-By").textContent = `${byStr} kN${displayArrow(By)}`;
       }
 
       function init() {
