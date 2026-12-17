@@ -168,7 +168,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
-      margin-top: 0.5rem;
+      margin-top: 0.55rem;
     }
 
     .source-tag {
@@ -178,7 +178,7 @@
       font-weight: 700;
       background: var(--blue-soft);
       color: var(--blue-accent);
-      padding: 0.22rem 0.7rem;
+      padding: 0.24rem 0.72rem;
       border-radius: 999px;
     }
 
@@ -189,7 +189,7 @@
       font-weight: 600;
       background: #fef9c3;
       color: var(--navy-dark);
-      padding: 0.22rem 0.7rem;
+      padding: 0.24rem 0.72rem;
       border-radius: 999px;
     }
 
@@ -211,7 +211,7 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 0.85rem;
+      padding: 0.9rem;
     }
 
     .diagram-panel svg {
@@ -222,25 +222,26 @@
     }
 
     .diagram-caption {
-      margin-top: 0.6rem;
-      font-size: 0.82rem;
+      margin-top: 0.65rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       text-align: center;
+      line-height: 1.5;
     }
 
     .controls-panel {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.95rem;
     }
 
     .inputs-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.85rem;
+      gap: 0.9rem;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
       .inputs-grid {
         grid-template-columns: 1fr;
       }
@@ -249,15 +250,22 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
+      gap: 0.35rem;
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--navy-dark);
     }
 
+    .field-text {
+      display: block;
+      line-height: 1.4;
+      white-space: normal;
+      word-break: normal;
+    }
+
     .field input[type="number"] {
       width: 100%;
-      padding: 0.55rem 0.7rem;
+      padding: 0.56rem 0.72rem;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       font-size: 0.96rem;
@@ -296,9 +304,10 @@
       background: var(--surface-subtle);
       border: 1px solid #e2e8f0;
       border-radius: var(--radius-sm);
-      padding: 0.65rem 0.85rem;
-      font-size: 0.84rem;
+      padding: 0.7rem 0.88rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
+      line-height: 1.6;
     }
 
     .results-panel {
@@ -307,7 +316,7 @@
       border: 1px solid #e2e8f0;
       border-left: 4px solid var(--blue-accent);
       border-radius: var(--radius-md);
-      padding: 1.1rem 1.25rem;
+      padding: 1.15rem 1.25rem;
     }
 
     .results-panel h3 {
@@ -320,7 +329,7 @@
       margin: 0 0 1.15rem;
       padding-left: 1.25rem;
       display: grid;
-      gap: 0.5rem;
+      gap: 0.55rem;
       font-size: 0.94rem;
       color: var(--text-main);
       font-variant-numeric: tabular-nums;
@@ -332,7 +341,7 @@
     }
 
     .katex {
-      font-size: 1.02em;
+      font-size: 1em;
     }
 
     .final-grid {
@@ -361,7 +370,6 @@
       font-size: 0.82rem;
       color: #cbd5e1;
       margin-bottom: 0.25rem;
-      white-space: nowrap;
     }
 
     .result-value {
@@ -403,7 +411,7 @@
         <h2 id="solverHeading">Resultant Internal Loadings at Cross Section G of Pin-Connected Beam</h2>
         <div class="meta-row">
           <span class="source-tag">Lecture Example — Internal Forces in Beams</span>
-          <span class="convention-tag">Imperial / Customary Units ($\text{lb}, \text{ft}, \text{lb}\cdot\text{ft}$) &bull; $+x$ right, $+y$ up, $+M$ ($\circlearrowleft$)</span>
+          <span class="convention-tag">Imperial / Customary Units (lb, ft, lb&middot;ft) &bull; +x right, +y up, +M (&#8634;)</span>
         </div>
       </div>
 
@@ -482,32 +490,32 @@
         <div class="controls-panel">
           <div class="inputs-grid">
             <label class="field" for="inputPa">
-              <span>Point Load at $A$, $P_A$ ($\text{lb}$)</span>
+              <span class="field-text">Point Load at $A$, $P_A$ (lb)</span>
               <input type="number" id="inputPa" inputmode="decimal" step="50" min="0" value="1500" />
             </label>
 
             <label class="field" for="inputWe">
-              <span>Peak Triangular Load at $E$, $w_E$ ($\text{lb/ft}$)</span>
+              <span class="field-text">Peak Triangular Load at $E$, $w_E$ (lb/ft)</span>
               <input type="number" id="inputWe" inputmode="decimal" step="25" min="0" value="300" />
             </label>
 
             <label class="field" for="inputLag">
-              <span>Distance $A$ to Section $G$ ($\text{ft}$)</span>
+              <span class="field-text">Distance from $A$ to Section $G$ (ft)</span>
               <input type="number" id="inputLag" inputmode="decimal" step="0.5" min="0.1" value="2.0" />
             </label>
 
             <label class="field" for="inputLgd">
-              <span>Distance $G$ to Pin $D$ ($\text{ft}$)</span>
+              <span class="field-text">Distance from $G$ to Pin $D$ (ft)</span>
               <input type="number" id="inputLgd" inputmode="decimal" step="0.5" min="0.1" value="2.0" />
             </label>
 
             <label class="field" for="inputLde">
-              <span>Triangular Load Span $D$ to $E$ ($\text{ft}$)</span>
+              <span class="field-text">Triangular Load Span $D$ to $E$ (ft)</span>
               <input type="number" id="inputLde" inputmode="decimal" step="0.5" min="0.1" value="6.0" />
             </label>
 
             <label class="field" for="inputHb">
-              <span>Height of Joint $B$ Above Beam ($\text{ft}$)</span>
+              <span class="field-text">Height of Joint $B$ Above Beam (ft)</span>
               <input type="number" id="inputHb" inputmode="decimal" step="0.5" min="0.1" value="3.0" />
             </label>
           </div>
