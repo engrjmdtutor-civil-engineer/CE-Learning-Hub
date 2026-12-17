@@ -10,14 +10,12 @@
   />
   <title>Analysis of Frames (Link DE &amp; Pin C) — ENGR. JMD</title>
 
-  <!-- Custom Civil Engineering SVG Favicon (No Default Globe) -->
   <link
     rel="icon"
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11.5' fill='none' stroke='%23facc15' stroke-width='2.5'/%3E%3Cline x1='22' y1='12' x2='22' y2='48' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='22' y1='28' x2='50' y2='28' stroke='%23facc15' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='22' y1='48' x2='34' y2='48' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='34' y1='48' x2='50' y2='28' stroke='%2360a5fa' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='28' r='3.5' fill='%23facc15'/%3E%3Ccircle cx='50' cy='28' r='3.5' fill='%23facc15'/%3E%3C/svg%3E"
   />
 
-  <!-- KaTeX Stylesheet -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link
     rel="stylesheet"
@@ -44,11 +42,12 @@
       --error-bg: #fef2f2;
       --error-border: #fecaca;
       --error-text: #b91c1c;
+      --radius-xl: 18px;
       --radius-lg: 14px;
       --radius-md: 10px;
       --radius-sm: 8px;
-      --shadow-card: 0 10px 28px rgba(10, 25, 47, 0.06), 0 2px 6px rgba(10, 25, 47, 0.04);
-      --shadow-metric: 0 4px 12px rgba(10, 25, 47, 0.14);
+      --shadow-card: 0 12px 30px rgba(10, 25, 47, 0.06), 0 2px 6px rgba(10, 25, 47, 0.04);
+      --shadow-metric: 0 6px 16px rgba(10, 25, 47, 0.14);
     }
 
     *,
@@ -65,7 +64,9 @@
       margin: 0;
       min-height: 100dvh;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
+      background:
+        radial-gradient(circle at top right, rgba(30, 86, 160, 0.05), transparent 42%),
+        var(--bg-page);
       color: var(--text-main);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
@@ -84,9 +85,9 @@
     .site-header {
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
       color: var(--surface);
-      padding: 1.25rem 1.5rem;
+      padding: 1.3rem 1.5rem;
       border-bottom: 4px solid var(--yellow-accent);
-      box-shadow: 0 4px 14px rgba(10, 25, 47, 0.16);
+      box-shadow: 0 4px 16px rgba(10, 25, 47, 0.16);
     }
 
     .header-inner {
@@ -102,15 +103,15 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.9rem;
     }
 
     .brand-pill {
       background-color: var(--yellow-accent);
       color: var(--navy-dark);
       font-weight: 800;
-      font-size: 0.92rem;
-      padding: 0.35rem 0.7rem;
+      font-size: 0.9rem;
+      padding: 0.36rem 0.75rem;
       border-radius: var(--radius-sm);
       letter-spacing: 0.04em;
       white-space: nowrap;
@@ -125,7 +126,7 @@
     }
 
     .header-meta {
-      margin: 0.2rem 0 0;
+      margin: 0.22rem 0 0;
       font-size: 0.86rem;
       color: #dbeafe;
       font-weight: 500;
@@ -137,24 +138,25 @@
       background: rgba(255, 255, 255, 0.1);
       color: var(--yellow-accent);
       border: 1px solid rgba(250, 204, 21, 0.35);
-      padding: 0.28rem 0.75rem;
+      padding: 0.28rem 0.8rem;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.02em;
+      white-space: nowrap;
     }
 
     .page-main {
       max-width: 1120px;
-      margin: 1.75rem auto 3rem;
+      margin: 1.85rem auto 3.25rem;
       padding: 0 1rem;
     }
 
     .solver-card {
       background: var(--surface);
       border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.2rem, 2.8vw, 2rem);
+      border-radius: var(--radius-xl);
+      padding: clamp(1.25rem, 2.8vw, 2rem);
       box-shadow: var(--shadow-card);
     }
 
@@ -164,24 +166,24 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 0.75rem 1rem;
-      padding-bottom: 1rem;
+      padding-bottom: 1.1rem;
       margin-bottom: 1.5rem;
       border-bottom: 1px solid var(--border-light);
     }
 
     .solver-header h2 {
       margin: 0;
-      font-size: clamp(1.15rem, 2vw, 1.38rem);
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
       font-weight: 800;
       color: var(--navy-dark);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
 
     .source-tag {
       display: inline-flex;
       align-items: center;
-      margin-top: 0.4rem;
-      padding: 0.24rem 0.7rem;
+      margin-top: 0.45rem;
+      padding: 0.24rem 0.72rem;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
@@ -191,22 +193,23 @@
     }
 
     .convention-note {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+      font-weight: 600;
       color: var(--text-body);
       background: var(--surface-subtle);
       border: 1px solid var(--border-light);
-      padding: 0.45rem 0.75rem;
+      padding: 0.48rem 0.8rem;
       border-radius: var(--radius-sm);
     }
 
     .upper-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
       gap: 1.5rem;
       align-items: stretch;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .upper-grid {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -214,14 +217,14 @@
 
     .diagram-panel {
       margin: 0;
-      background: var(--surface-subtle);
+      background: linear-gradient(180deg, #fbfdff 0%, var(--surface-subtle) 100%);
       border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 1rem;
+      border-radius: var(--radius-lg);
+      padding: 1.1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.75rem;
     }
 
     .diagram-panel svg {
@@ -229,35 +232,75 @@
       width: 100%;
       max-width: 480px;
       height: auto;
-      margin: 0 auto;
+      margin: auto;
     }
 
     .diagram-caption {
       font-size: 0.82rem;
       color: var(--text-muted);
       text-align: center;
-      padding-top: 0.6rem;
+      padding-top: 0.7rem;
       border-top: 1px dashed var(--border-input);
     }
 
     .inputs-panel {
       background: var(--surface-subtle);
       border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 1.2rem;
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 1rem;
     }
 
+    .panel-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
     .panel-label {
-      margin: 0 0 0.75rem;
+      margin: 0;
       font-size: 0.8rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .preset-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--navy-dark);
+      border: 1px solid var(--border-input);
+      border-radius: 999px;
+      padding: 0.22rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue-accent);
+      color: var(--blue-accent);
+    }
+
+    .preset-btn.is-active {
+      background: var(--navy-dark);
+      border-color: var(--navy-dark);
+      color: var(--yellow-accent);
     }
 
     .input-grid {
@@ -275,7 +318,7 @@
     .field {
       display: flex;
       flex-direction: column;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--navy-dark);
     }
@@ -284,18 +327,18 @@
       position: relative;
       display: flex;
       align-items: center;
-      margin-top: 0.3rem;
+      margin-top: 0.32rem;
     }
 
     .input-box input[type="number"] {
       width: 100%;
-      padding: 0.56rem 3.3rem 0.56rem 0.75rem;
+      padding: 0.58rem 3.35rem 0.58rem 0.78rem;
       border: 1.5px solid var(--border-input);
       border-radius: var(--radius-sm);
       background: var(--surface);
       color: var(--text-main);
       font-size: 0.96rem;
-      font-weight: 600;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
@@ -307,12 +350,12 @@
     .input-box input[type="number"]:focus {
       outline: none;
       border-color: var(--blue-accent);
-      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.16);
+      box-shadow: 0 0 0 3.5px rgba(30, 86, 160, 0.15);
     }
 
     .unit-tag {
       position: absolute;
-      right: 0.65rem;
+      right: 0.7rem;
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-muted);
@@ -325,14 +368,16 @@
       color: var(--text-body);
       background: var(--surface);
       border: 1px solid var(--border-light);
+      border-left: 3.5px solid var(--yellow-warm);
       border-radius: var(--radius-sm);
-      padding: 0.65rem 0.8rem;
+      padding: 0.68rem 0.85rem;
+      line-height: 1.6;
     }
 
     .error-banner {
       display: none;
       margin: 0;
-      padding: 0.65rem 0.85rem;
+      padding: 0.68rem 0.85rem;
       border-radius: var(--radius-sm);
       background: var(--error-bg);
       border: 1px solid var(--error-border);
@@ -350,15 +395,16 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border-light);
       border-left: 5px solid var(--blue-accent);
-      border-radius: var(--radius-md);
-      padding: 1.25rem 1.35rem;
+      border-radius: var(--radius-lg);
+      padding: 1.3rem 1.4rem;
     }
 
     .results-panel h3 {
-      margin: 0 0 0.85rem;
+      margin: 0 0 0.9rem;
       font-size: 1.05rem;
       font-weight: 800;
       color: var(--navy-dark);
+      letter-spacing: -0.01em;
     }
 
     .steps-list {
@@ -366,14 +412,14 @@
       padding: 0;
       list-style: none;
       display: grid;
-      gap: 0.6rem;
+      gap: 0.65rem;
     }
 
     .steps-list li {
       background: var(--surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-sm);
-      padding: 0.68rem 0.9rem;
+      padding: 0.72rem 0.95rem;
       font-size: 0.92rem;
       color: var(--text-body);
       overflow-x: auto;
@@ -382,8 +428,8 @@
 
     .step-badge {
       display: inline-block;
-      margin-right: 0.45rem;
-      padding: 0.12rem 0.52rem;
+      margin-right: 0.5rem;
+      padding: 0.14rem 0.55rem;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 800;
@@ -416,7 +462,7 @@
       color: var(--surface);
       border-radius: var(--radius-md);
       border-bottom: 3px solid var(--yellow-warm);
-      padding: 0.9rem 1.05rem;
+      padding: 0.95rem 1.1rem;
       box-shadow: var(--shadow-metric);
       display: flex;
       flex-direction: column;
@@ -430,19 +476,21 @@
     }
 
     .result-card > strong {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--yellow-accent);
       font-variant-numeric: tabular-nums;
-      min-height: 1.6rem;
+      min-height: 1.65rem;
     }
 
     .result-card > span .katex {
       color: #e2e8f0;
     }
+
     .result-card > strong .katex {
       color: var(--yellow-accent);
     }
+
     .result-card .katex {
       font-size: 0.95em;
     }
@@ -489,7 +537,6 @@
       </div>
 
       <div class="upper-grid">
-        <!-- Frame Schematic Diagram -->
         <figure class="diagram-panel">
           <svg
             id="frame-diagram-svg"
@@ -508,17 +555,17 @@
             <text x="22" y="18" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
 
             <!-- Top Pin Support A -->
-            <rect x="130" y="12" width="36" height="10" rx="2" fill="#d6c7b2" stroke="#64748b" stroke-width="1" />
+            <rect x="130" y="12" width="36" height="10" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
             <circle cx="148" cy="28" r="5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
             <text x="158" y="25" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
 
             <!-- Left Roller Support B -->
-            <rect x="44" y="80" width="10" height="34" rx="2" fill="#d6c7b2" stroke="#64748b" stroke-width="1" />
+            <rect x="44" y="80" width="10" height="34" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
             <circle cx="62" cy="97" r="7" fill="#cbd5e1" stroke="#0a192f" stroke-width="2" />
             <circle cx="62" cy="97" r="2.5" fill="#0a192f" />
             <text x="58" y="83" font-size="11" font-weight="800" fill="#0a192f">B</text>
 
-            <!-- Member ACE: Vertical stem A(148,28) -> C(148,132) -> bottom corner (148,184) -> E(228,184) -->
+            <!-- Member ACE -->
             <polyline
               points="148,28 148,184 228,184"
               fill="none"
@@ -540,11 +587,11 @@
             <line x1="62" y1="97" x2="116" y2="132" stroke="#0a192f" stroke-width="6.5" stroke-linecap="round" />
             <line x1="62" y1="97" x2="116" y2="132" stroke="#bae6fd" stroke-width="3" stroke-linecap="round" />
 
-            <!-- Horizontal Member BCD: C(148,132) -> D(348,132) -->
+            <!-- Horizontal Member BCD -->
             <line x1="116" y1="132" x2="348" y2="132" stroke="#0a192f" stroke-width="7" stroke-linecap="round" />
             <line x1="116" y1="132" x2="348" y2="132" stroke="#93c5fd" stroke-width="3.5" stroke-linecap="round" />
 
-            <!-- Inclined Link DE: E(228,184) -> D(348,132) -->
+            <!-- Inclined Link DE -->
             <line x1="228" y1="184" x2="348" y2="132" stroke="#1e56a0" stroke-width="5.5" stroke-linecap="round" />
             <line x1="228" y1="184" x2="348" y2="132" stroke="#dbeafe" stroke-width="2" stroke-linecap="round" />
 
@@ -558,7 +605,7 @@
             <circle cx="228" cy="184" r="4.5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
             <text x="228" y="200" font-size="11" font-weight="800" fill="#0a192f" text-anchor="middle">E</text>
 
-            <!-- Applied Load P at x_P between C and D -->
+            <!-- Applied Load P -->
             <line x1="228" y1="66" x2="228" y2="122" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
             <polygon points="228,128 222,117 234,117" fill="#dc2626" />
             <rect x="190" y="45" width="76" height="19" rx="5" fill="#0a192f" />
@@ -589,14 +636,21 @@
             <text id="svg-xED-label" x="288" y="233" font-size="10" font-weight="700" fill="#0a192f" text-anchor="middle">150 mm</text>
           </svg>
           <figcaption class="diagram-caption">
-            First find roller reaction $B$ from overall equilibrium ($\sum M_A = 0$), then isolate member $BCD$ with link $DE$ assumed in tension ($F_{DE}$). Negative $F_{DE}$ indicates compression.
+            First find roller reaction $B_x$ from overall equilibrium ($\sum M_A = 0$), then isolate member $BCD$ with link $DE$ assumed in tension ($F_{DE}$). Negative $F_{DE}$ indicates compression.
           </figcaption>
         </figure>
 
-        <!-- Live Numeric Inputs -->
         <div class="inputs-panel">
           <div>
-            <p class="panel-label">Loads &amp; Frame Geometry</p>
+            <div class="panel-top">
+              <p class="panel-label">Loads &amp; Frame Geometry</p>
+              <div class="preset-row" role="group" aria-label="Sample presets">
+                <button type="button" class="preset-btn is-active" data-p="480" data-yab="160" data-ybc="60" data-yce="80" data-xce="100" data-xed="150">Default (480 N)</button>
+                <button type="button" class="preset-btn" data-p="750" data-yab="160" data-ybc="60" data-yce="80" data-xce="100" data-xed="150">750 N Load</button>
+                <button type="button" class="preset-btn" data-p="0" data-yab="160" data-ybc="60" data-yce="80" data-xce="100" data-xed="150">Zero Load</button>
+              </div>
+            </div>
+
             <div class="input-grid">
               <label class="field" for="input-P">
                 <span>Applied Load ($P$)</span>
@@ -648,15 +702,11 @@
             </div>
           </div>
 
-          <p class="helper-summary" id="frame-summary">
-            Link $DE$ inclination: $\alpha = \arctan(80/150) = 28.07^\circ$; Horizontal arm $CD = 250\,\text{mm}$.
-          </p>
-
+          <p class="helper-summary" id="frame-summary"></p>
           <p class="error-banner" id="error-msg" role="alert"></p>
         </div>
       </div>
 
-      <!-- Step-by-Step Calculation & Final Result Cards -->
       <div class="results-panel" aria-live="polite">
         <h3>Step-by-Step Equilibrium Solution</h3>
         <ol class="steps-list" id="steps-list"></ol>
@@ -664,22 +714,21 @@
         <div class="results-grid">
           <div class="result-card">
             <span>Force in Link $DE$ ($F_{DE}$)</span>
-            <strong id="res-FDE">$561.00\,\text{N (C)}$</strong>
+            <strong id="res-FDE">561.00 N (C)</strong>
           </div>
           <div class="result-card">
             <span>Horizontal Pin Force ($C_x$)</span>
-            <strong id="res-Cx">$795.00\,\text{N}\;\leftarrow$</strong>
+            <strong id="res-Cx">795.00 N ←</strong>
           </div>
           <div class="result-card">
             <span>Vertical Pin Force ($C_y$)</span>
-            <strong id="res-Cy">$216.00\,\text{N}\;\uparrow$</strong>
+            <strong id="res-Cy">216.00 N ↑</strong>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- KaTeX Scripts -->
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
@@ -688,11 +737,11 @@
       "use strict";
 
       const EPS = 1e-9;
+      const INPUT_IDS = ["input-P", "input-yAB", "input-yBC", "input-yCE", "input-xCE", "input-xED"];
       const byId = (id) => document.getElementById(id);
       const clean = (val) => (Math.abs(val) < EPS ? 0 : val);
       const fmt = (val, dec = 2) => clean(val).toFixed(dec);
 
-      // Math-safe thousands separator (uses {,} so KaTeX doesn't add a thin space)
       const fmtComma = (val, dec = 2) =>
         clean(val)
           .toLocaleString("en-US", {
@@ -700,6 +749,12 @@
             maximumFractionDigits: dec
           })
           .replace(/,/g, "{,}");
+
+      const fmtPlainComma = (val, dec = 2) =>
+        clean(val).toLocaleString("en-US", {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
 
       function renderMath(el) {
         if (typeof window.renderMathInElement === "function" && el) {
@@ -722,6 +777,41 @@
         return String.raw`${mag}\,\text{N}\;${arrow}`;
       }
 
+      function formatPlainSignedArrow(val, posChar, negChar) {
+        if (Math.abs(val) < EPS) {
+          return "0.00 N";
+        }
+        const mag = fmtPlainComma(Math.abs(val));
+        const arrow = val > 0 ? posChar : negChar;
+        return `${mag} N ${arrow}`;
+      }
+
+      function buildStepItem(badgeText, latexContent, isAlt = false) {
+        const li = document.createElement("li");
+        const badge = document.createElement("span");
+        badge.className = isAlt ? "step-badge step-badge--alt" : "step-badge";
+        badge.textContent = badgeText;
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = latexContent;
+
+        li.append(badge, textSpan);
+        return li;
+      }
+
+      function syncPresetButtons(values) {
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          const matches =
+            Math.abs(values.P - Number.parseFloat(btn.dataset.p)) < EPS &&
+            Math.abs(values.yAB - Number.parseFloat(btn.dataset.yab)) < EPS &&
+            Math.abs(values.yBC - Number.parseFloat(btn.dataset.ybc)) < EPS &&
+            Math.abs(values.yCE - Number.parseFloat(btn.dataset.yce)) < EPS &&
+            Math.abs(values.xCE - Number.parseFloat(btn.dataset.xce)) < EPS &&
+            Math.abs(values.xED - Number.parseFloat(btn.dataset.xed)) < EPS;
+          btn.classList.toggle("is-active", matches);
+        });
+      }
+
       function solveFrame() {
         const P = Number.parseFloat(byId("input-P").value);
         const yAB = Number.parseFloat(byId("input-yAB").value);
@@ -737,6 +827,8 @@
         const resFDE = byId("res-FDE");
         const resCx = byId("res-Cx");
         const resCy = byId("res-Cy");
+
+        syncPresetButtons({ P, yAB, yBC, yCE, xCE, xED });
 
         let err = "";
         if (
@@ -773,42 +865,25 @@
         const sinA = Math.sin(alphaRad);
         const cosA = Math.cos(alphaRad);
 
-        // ---------- Step 1: Overall equilibrium of the frame ----------
-        // sum M_A = 0 (CCW +):
-        //   Roller B (below A, rightward +x): M = +Bx * yAB  (CCW)
-        //   Load P (down, at xCE right of A): M = -P * xCE   (CW)
-        //   Bx * yAB - P * xCE = 0  =>  Bx = P * xCE / yAB
+        // Overall equilibrium about A: Bx * yAB - P * xCE = 0
         const Bx = clean((P * xCE) / yAB);
         const Ax = clean(-Bx);
 
-        // ---------- Step 2: Link DE geometry ----------
-        // Tension-positive FDE at D acts in direction from D toward E = (-cosA, -sinA)
-        // (E is left and below D because E is the far end of the horizontal extension
-        //  of member ACE and D is the right end of bar BCD.)
-
-        // ---------- Step 3: Equilibrium of member BCD ----------
-        // sum M_C = 0 (CCW +):
-        //   -Bx * yBC                     (B above C, rightward => CW)
-        //   -P * xCE                      (P at xCE right of C, down => CW)
-        //   -xCD * sinA * FDE             (FDE_y = -FDE*sinA at xCD right of C)
-        // => FDE = -(Bx*yBC + P*xCE) / (xCD*sinA)
+        // Moment equilibrium about C on member BCD:
+        // -Bx * yBC - P * xCE - xCD * sin(alpha) * FDE = 0
         const FDE = clean(-(Bx * yBC + P * xCE) / (xCD * sinA));
 
-        // Physical force components at D (link on BCD), +x right / +y up
+        // Physical force components at D from link DE (+x right, +y up)
         const fdeX = clean(-FDE * cosA);
         const fdeY = clean(-FDE * sinA);
 
-        // sum F_x on BCD: Cx + Bx + fdeX = 0  =>  Cx = -Bx - fdeX
+        // Equilibrium of member BCD
         const Cx = clean(-Bx - fdeX);
-
-        // sum F_y on BCD: Cy - P + fdeY = 0  =>  Cy = P - fdeY
         const Cy = clean(P - fdeY);
 
         const FDE_mag = Math.abs(FDE);
-        const stateLabel =
-          FDE_mag < EPS ? "Zero" : FDE > 0 ? "T" : "C";
+        const stateLabel = FDE_mag < EPS ? "Zero" : FDE > 0 ? "T" : "C";
 
-        // Update SVG labels
         byId("svg-p-label").textContent = `P = ${fmt(P, 0)} N`;
         byId("svg-yAB-label").textContent = `${fmt(yAB, 0)}`;
         byId("svg-yBC-label").textContent = `${fmt(yBC, 0)}`;
@@ -817,41 +892,65 @@
         byId("svg-xED-label").textContent = `${fmt(xED, 0)} mm`;
         byId("svg-alpha-label").textContent = `α = ${fmt(alphaDeg, 2)}°`;
 
-        summaryEl.innerHTML = String.raw`Link $DE$ angle: $\alpha = \arctan(${fmt(yCE, 0)}/${fmt(xED, 0)}) = ${fmt(alphaDeg, 2)}^\circ$; Horizontal span $CD = ${fmt(xCD, 0)}\,\text{mm}$; Roller reaction $B_x = ${fmtComma(Math.abs(Bx))}\,\text{N}\;${Math.abs(Bx) < EPS ? "" : Bx > 0 ? "\\rightarrow" : "\\leftarrow"}$ (and $A_x = ${fmtComma(Math.abs(Ax))}\,\text{N}\;${Math.abs(Ax) < EPS ? "" : Ax > 0 ? "\\rightarrow" : "\\leftarrow"}$).`;
+        summaryEl.textContent = String.raw`Link $DE$ angle: $\alpha = \arctan(${fmt(yCE, 0)}/${fmt(xED, 0)}) = ${fmt(alphaDeg, 2)}^\circ$; Horizontal span $CD = ${fmt(xCD, 0)}\,\text{mm}$; Roller reaction $B_x = ${fmtComma(Math.abs(Bx))}\,\text{N}\;${Math.abs(Bx) < EPS ? "" : Bx > 0 ? "\\rightarrow" : "\\leftarrow"}$ (and $A_x = ${fmtComma(Math.abs(Ax))}\,\text{N}\;${Math.abs(Ax) < EPS ? "" : Ax > 0 ? "\\rightarrow" : "\\leftarrow"}$).`;
         renderMath(summaryEl);
 
-        const steps = [
-          String.raw`<span class="step-badge">Step 1 — Frame</span> $\sum M_A = 0 \; (\circlearrowleft +)$ on the entire frame: $\quad B_x(${fmt(yAB, 0)}) - ${fmt(P, 0)}(${fmt(xCE, 0)}) = 0 \implies \mathbf{B_x = ${fmtComma(Math.abs(Bx))}\,\text{N}\;${Math.abs(Bx) < EPS ? "" : Bx > 0 ? "\\rightarrow" : "\\leftarrow"}}$ (and $A_x = ${fmtComma(Math.abs(Ax))}\,\text{N}\;${Math.abs(Ax) < EPS ? "" : Ax > 0 ? "\\rightarrow" : "\\leftarrow"}$).`,
-
-          String.raw`<span class="step-badge">Step 2 — Angle</span> Link $DE$ slope angle: $\quad \alpha = \arctan\!\left(\dfrac{${fmt(yCE, 0)}}{${fmt(xED, 0)}}\right) = \mathbf{${fmt(alphaDeg, 2)}^\circ}$ with arm $CD = ${fmt(xCE, 0)} + ${fmt(xED, 0)} = \mathbf{${fmt(xCD, 0)}\,\text{mm}}$.`,
-
-          String.raw`<span class="step-badge step-badge--alt">Step 3 — Link DE</span> $\sum M_C = 0 \; (\circlearrowleft +)$ on member $BCD$: $\quad -(${fmtComma(Bx)})(${fmt(yBC, 0)}) - (${fmt(P, 0)})(${fmt(xCE, 0)}) - (${fmt(xCD, 0)}\sin ${fmt(alphaDeg, 2)}^\circ)\,F_{DE} = 0 \implies F_{DE} = \mathbf{${fmtComma(FDE_mag)}\,\text{N}\;(\text{${stateLabel}})}$.`,
-
-          String.raw`<span class="step-badge step-badge--alt">Step 4 — Pin C</span> Force at $D$ from link (physical): $F_{DE,x} = -F_{DE}\cos\alpha = ${fmtComma(fdeX)}\,\text{N}$, $F_{DE,y} = -F_{DE}\sin\alpha = ${fmtComma(fdeY)}\,\text{N}$. Then $\sum F_x = 0 \; (\rightarrow +)$ on $BCD$: $\quad C_x + (${fmtComma(Bx)}) + (${fmtComma(fdeX)}) = 0 \implies \mathbf{C_x = ${formatSignedArrow(Cx, "\\rightarrow", "\\leftarrow")}}$.`,
-
-          String.raw`<span class="step-badge step-badge--alt">Step 5 — Pin C</span> $\sum F_y = 0 \; (\uparrow +)$ on $BCD$: $\quad C_y - ${fmt(P, 0)} + (${fmtComma(fdeY)}) = 0 \implies \mathbf{C_y = ${formatSignedArrow(Cy, "\\uparrow", "\\downarrow")}}$.`
+        const stepItems = [
+          buildStepItem(
+            "Step 1 — Frame",
+            String.raw`$\sum M_A = 0 \; (\circlearrowleft +)$ on the entire frame: $\quad B_x(${fmt(yAB, 0)}) - ${fmt(P, 0)}(${fmt(xCE, 0)}) = 0 \implies \mathbf{B_x = ${fmtComma(Math.abs(Bx))}\,\text{N}\;${Math.abs(Bx) < EPS ? "" : Bx > 0 ? "\\rightarrow" : "\\leftarrow"}}$ (and $A_x = ${fmtComma(Math.abs(Ax))}\,\text{N}\;${Math.abs(Ax) < EPS ? "" : Ax > 0 ? "\\rightarrow" : "\\leftarrow"}$).`,
+            false
+          ),
+          buildStepItem(
+            "Step 2 — Angle",
+            String.raw`Link $DE$ slope angle: $\quad \alpha = \arctan\!\left(\dfrac{${fmt(yCE, 0)}}{${fmt(xED, 0)}}\right) = \mathbf{${fmt(alphaDeg, 2)}^\circ}$ with arm $CD = ${fmt(xCE, 0)} + ${fmt(xED, 0)} = \mathbf{${fmt(xCD, 0)}\,\text{mm}}$.`,
+            false
+          ),
+          buildStepItem(
+            "Step 3 — Link DE",
+            String.raw`$\sum M_C = 0 \; (\circlearrowleft +)$ on member $BCD$: $\quad -(${fmtComma(Bx)})(${fmt(yBC, 0)}) - (${fmt(P, 0)})(${fmt(xCE, 0)}) - (${fmt(xCD, 0)}\sin ${fmt(alphaDeg, 2)}^\circ)\,F_{DE} = 0 \implies F_{DE} = \mathbf{${fmtComma(FDE_mag)}\,\text{N}\;(\text{${stateLabel}})}$.`,
+            true
+          ),
+          buildStepItem(
+            "Step 4 — Pin C",
+            String.raw`Force at $D$ from link (physical): $F_{DE,x} = -F_{DE}\cos\alpha = ${fmtComma(fdeX)}\,\text{N}$, $F_{DE,y} = -F_{DE}\sin\alpha = ${fmtComma(fdeY)}\,\text{N}$. Then $\sum F_x = 0 \; (\rightarrow +)$ on $BCD$: $\quad C_x + (${fmtComma(Bx)}) + (${fmtComma(fdeX)}) = 0 \implies \mathbf{C_x = ${formatSignedArrow(Cx, "\\rightarrow", "\\leftarrow")}}$.`,
+            true
+          ),
+          buildStepItem(
+            "Step 5 — Pin C",
+            String.raw`$\sum F_y = 0 \; (\uparrow +)$ on $BCD$: $\quad C_y - ${fmt(P, 0)} + (${fmtComma(fdeY)}) = 0 \implies \mathbf{C_y = ${formatSignedArrow(Cy, "\\uparrow", "\\downarrow")}}$.`,
+            true
+          )
         ];
 
-        stepsEl.innerHTML = steps.map((item) => `<li>${item}</li>`).join("");
+        stepsEl.replaceChildren(...stepItems);
         renderMath(stepsEl);
 
-        resFDE.innerHTML =
+        resFDE.textContent =
           FDE_mag < EPS
-            ? String.raw`$0.00\,\text{N}$`
-            : String.raw`$${fmtComma(FDE_mag)}\,\text{N}\;(\text{${stateLabel}})$`;
-        resCx.innerHTML = `$${formatSignedArrow(Cx, "\\rightarrow", "\\leftarrow")}$`;
-        resCy.innerHTML = `$${formatSignedArrow(Cy, "\\uparrow", "\\downarrow")}$`;
-
-        renderMath(resFDE.parentElement);
-        renderMath(resCx.parentElement);
-        renderMath(resCy.parentElement);
+            ? "0.00 N"
+            : `${fmtPlainComma(FDE_mag)} N (${stateLabel})`;
+        resCx.textContent = formatPlainSignedArrow(Cx, "→", "←");
+        resCy.textContent = formatPlainSignedArrow(Cy, "↑", "↓");
       }
 
       function init() {
-        ["input-P", "input-yAB", "input-yBC", "input-yCE", "input-xCE", "input-xED"].forEach((id) => {
+        INPUT_IDS.forEach((id) => {
           const el = byId(id);
           el.addEventListener("input", solveFrame);
           el.addEventListener("change", solveFrame);
+        });
+
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            byId("input-P").value = btn.dataset.p;
+            byId("input-yAB").value = btn.dataset.yab;
+            byId("input-yBC").value = btn.dataset.ybc;
+            byId("input-yCE").value = btn.dataset.yce;
+            byId("input-xCE").value = btn.dataset.xce;
+            byId("input-xED").value = btn.dataset.xed;
+            solveFrame();
+          });
         });
 
         solveFrame();
@@ -863,6 +962,7 @@
       } else {
         init();
       }
+      window.addEventListener("load", () => renderMath(document.body));
     })();
   </script>
 </body>
