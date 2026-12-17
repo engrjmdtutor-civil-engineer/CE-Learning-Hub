@@ -50,37 +50,21 @@
       --shadow-metric: 0 6px 16px rgba(10, 25, 47, 0.14);
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scrollbar-gutter: stable;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scrollbar-gutter: stable; }
 
     body {
       margin: 0;
       min-height: 100dvh;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background:
-        radial-gradient(circle at top right, rgba(30, 86, 160, 0.05), transparent 42%),
-        var(--bg-page);
+      background: radial-gradient(circle at top right, rgba(30, 86, 160, 0.05), transparent 42%), var(--bg-page);
       color: var(--text-main);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
-    button,
-    input {
-      font: inherit;
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--blue-accent);
-      outline-offset: 2px;
-    }
+    button, input { font: inherit; }
+    :focus-visible { outline: 3px solid var(--blue-accent); outline-offset: 2px; }
 
     .site-header {
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
@@ -100,40 +84,7 @@
       gap: 0.75rem 1.25rem;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .back-btn {
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 999px;
-      padding: 0.32rem 0.85rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .back-btn:hover {
-      background: var(--yellow-accent);
-      color: var(--navy-dark);
-      border-color: var(--yellow-accent);
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
+    .brand-group { display: flex; align-items: center; gap: 0.9rem; }
 
     .brand-pill {
       background-color: var(--yellow-accent);
@@ -175,11 +126,7 @@
       white-space: nowrap;
     }
 
-    .page-main {
-      max-width: 1120px;
-      margin: 1.85rem auto 3.25rem;
-      padding: 0 1rem;
-    }
+    .page-main { max-width: 1120px; margin: 1.85rem auto 3.25rem; padding: 0 1rem; }
 
     .solver-card {
       background: var(--surface);
@@ -239,9 +186,7 @@
     }
 
     @media (max-width: 880px) {
-      .upper-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      .upper-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     .diagram-panel {
@@ -256,13 +201,7 @@
       gap: 0.75rem;
     }
 
-    .diagram-panel svg {
-      display: block;
-      width: 100%;
-      max-width: 480px;
-      height: auto;
-      margin: auto;
-    }
+    .diagram-panel svg { display: block; width: 100%; max-width: 480px; height: auto; margin: auto; }
 
     .diagram-caption {
       font-size: 0.82rem;
@@ -301,11 +240,7 @@
       color: var(--text-muted);
     }
 
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 
     .preset-btn {
       appearance: none;
@@ -320,17 +255,8 @@
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .preset-btn:hover {
-      background: var(--blue-soft);
-      border-color: var(--blue-accent);
-      color: var(--blue-accent);
-    }
-
-    .preset-btn.is-active {
-      background: var(--navy-dark);
-      border-color: var(--navy-dark);
-      color: var(--yellow-accent);
-    }
+    .preset-btn:hover { background: var(--blue-soft); border-color: var(--blue-accent); color: var(--blue-accent); }
+    .preset-btn.is-active { background: var(--navy-dark); border-color: var(--navy-dark); color: var(--yellow-accent); }
 
     .input-grid {
       display: grid;
@@ -339,9 +265,7 @@
     }
 
     @media (max-width: 520px) {
-      .input-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      .input-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     .field {
@@ -352,12 +276,7 @@
       color: var(--navy-dark);
     }
 
-    .input-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-      margin-top: 0.32rem;
-    }
+    .input-box { position: relative; display: flex; align-items: center; margin-top: 0.32rem; }
 
     .input-box input[type="number"] {
       width: 100%;
@@ -372,9 +291,7 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .input-box input[type="number"]:hover {
-      border-color: #94a3b8;
-    }
+    .input-box input[type="number"]:hover { border-color: #94a3b8; }
 
     .input-box input[type="number"]:focus {
       outline: none;
@@ -415,9 +332,7 @@
       font-weight: 700;
     }
 
-    .error-banner.is-visible {
-      display: block;
-    }
+    .error-banner.is-visible { display: block; }
 
     .results-panel {
       margin-top: 1.5rem;
@@ -469,10 +384,7 @@
       vertical-align: middle;
     }
 
-    .step-badge--alt {
-      background: rgba(250, 204, 21, 0.25);
-      color: var(--navy-dark);
-    }
+    .step-badge--alt { background: rgba(250, 204, 21, 0.25); color: var(--navy-dark); }
 
     .results-grid {
       display: grid;
@@ -480,17 +392,8 @@
       gap: 0.85rem;
     }
 
-    @media (max-width: 860px) {
-      .results-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 480px) {
-      .results-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
+    @media (max-width: 860px) { .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .results-grid { grid-template-columns: minmax(0, 1fr); } }
 
     .result-card {
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
@@ -504,11 +407,7 @@
       gap: 0.25rem;
     }
 
-    .result-card > span {
-      font-size: 0.8rem;
-      color: #e2e8f0;
-      font-weight: 600;
-    }
+    .result-card > span { font-size: 0.8rem; color: #e2e8f0; font-weight: 600; }
 
     .result-card > strong {
       font-size: 1.08rem;
@@ -518,26 +417,13 @@
       min-height: 1.55rem;
     }
 
-    .result-card > span .katex {
-      color: #e2e8f0;
-    }
-
-    .result-card > strong .katex {
-      color: var(--yellow-accent);
-    }
-
-    .result-card .katex {
-      font-size: 0.94em;
-    }
-
-    .katex {
-      font-size: 1.02em;
-    }
+    .result-card > span .katex { color: #e2e8f0; }
+    .result-card > strong .katex { color: var(--yellow-accent); }
+    .result-card .katex { font-size: 0.94em; }
+    .katex { font-size: 1.02em; }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         scroll-behavior: auto !important;
@@ -555,12 +441,7 @@
           <p class="header-meta">Civil Engineering Lecture &amp; Formula Hub &bull; Sample Problem 6.6 Solver</p>
         </div>
       </div>
-      <div class="header-actions">
-        <button type="button" id="backBtn" class="back-btn" aria-label="Go back to previous page">
-          &larr; Back
-        </button>
-        <span class="course-pill">Statics</span>
-      </div>
+      <span class="course-pill">Statics</span>
     </div>
   </header>
 
@@ -583,9 +464,8 @@
             viewBox="0 0 460 275"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
-            aria-label="Frame with left vertical member pinned at E, right vertical member pinned at F, horizontal force P at top-left pin A, and two inclined links AB and CD. Support F must carry both horizontal and vertical reactions for the frame to be statically determinate."
+            aria-label="Frame with left vertical member pinned at E, right vertical member pinned at F, horizontal force P at top-left pin A, and two inclined links AB and CD."
           >
-            <!-- Coordinate Axes (+x, +y) -->
             <line x1="16" y1="44" x2="48" y2="44" stroke="#1e56a0" stroke-width="2" stroke-linecap="round" />
             <polygon points="52,44 44,40 44,48" fill="#1e56a0" />
             <text x="56" y="48" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
@@ -594,33 +474,26 @@
             <polygon points="16,10 12,18 20,18" fill="#1e56a0" />
             <text x="22" y="18" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
 
-            <!-- Pin Support at E (Bottom Left) -->
             <polygon points="122,202 110,222 134,222" fill="#0a192f" />
             <rect x="104" y="222" width="36" height="6" rx="1" fill="#e2e8f0" stroke="#64748b" stroke-width="1" />
             <text x="108" y="218" font-size="11" font-weight="800" fill="#0a192f">E</text>
 
-            <!-- Pin Support at F (Bottom Right) -->
             <polygon points="316,204 304,218 328,218" fill="#0a192f" />
             <rect x="298" y="218" width="36" height="6" rx="1" fill="#e2e8f0" stroke="#64748b" stroke-width="1" />
             <text x="332" y="212" font-size="11" font-weight="800" fill="#0a192f">F</text>
 
-            <!-- Left Vertical Member A-C-E -->
             <line x1="124" y1="38" x2="124" y2="204" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
             <line x1="124" y1="38" x2="124" y2="204" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round" />
 
-            <!-- Right Vertical Member B-D-F -->
             <line x1="316" y1="86" x2="316" y2="204" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
             <line x1="316" y1="86" x2="316" y2="204" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round" />
 
-            <!-- Link AB -->
             <line x1="124" y1="38" x2="316" y2="86" stroke="#1e56a0" stroke-width="6" stroke-linecap="round" />
             <line x1="124" y1="38" x2="316" y2="86" stroke="#dbeafe" stroke-width="2.2" stroke-linecap="round" />
 
-            <!-- Link CD -->
             <line x1="124" y1="156" x2="316" y2="124" stroke="#1e56a0" stroke-width="6" stroke-linecap="round" />
             <line x1="124" y1="156" x2="316" y2="124" stroke="#dbeafe" stroke-width="2.2" stroke-linecap="round" />
 
-            <!-- Pins A, B, C, D -->
             <circle cx="124" cy="38" r="4.5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
             <text x="132" y="34" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
 
@@ -633,13 +506,11 @@
             <circle cx="316" cy="124" r="4.5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
             <text x="325" y="128" font-size="11" font-weight="800" fill="#0a192f">D</text>
 
-            <!-- Horizontal Load P at Pin A -->
             <line x1="56" y1="38" x2="112" y2="38" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
             <polygon points="118,38 107,32 107,44" fill="#dc2626" />
             <rect x="44" y="12" width="84" height="19" rx="5" fill="#0a192f" />
             <text id="svg-p-label" x="86" y="25" font-size="10.5" font-weight="700" fill="#facc15" text-anchor="middle">P = 600 lb</text>
 
-            <!-- Right Side Vertical Spacings -->
             <line x1="354" y1="38" x2="354" y2="86" stroke="#475569" stroke-width="1.2" />
             <text id="svg-d1-label" x="358" y="66" font-size="9.5" font-weight="700" fill="#334155">2.5 ft</text>
 
@@ -652,7 +523,6 @@
             <line x1="354" y1="156" x2="354" y2="204" stroke="#475569" stroke-width="1.2" />
             <text id="svg-d4-label" x="358" y="184" font-size="9.5" font-weight="700" fill="#334155">2.5 ft</text>
 
-            <!-- Bottom Span Dimension L -->
             <line x1="124" y1="248" x2="316" y2="248" stroke="#0a192f" stroke-width="1.4" />
             <line x1="124" y1="230" x2="124" y2="254" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
             <line x1="316" y1="230" x2="316" y2="254" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
@@ -661,7 +531,7 @@
             </text>
           </svg>
           <figcaption class="diagram-caption">
-            First get $F_y$ and $E_y$ from the entire frame, then solve link forces $F_{AB}$ and $F_{CD}$ from the left vertical member ($ACE$), and finally find $E_x$ and $F_x$. Support $F$ must react in both $x$ and $y$ (pin-type) for the frame to be statically determinate.
+            First get $F_y$ and $E_y$ from the entire frame, then solve link forces $F_{AB}$ and $F_{CD}$ from the left vertical member ($ACE$), and finally find $E_x$ and $F_x$.
           </figcaption>
         </figure>
 
@@ -773,17 +643,11 @@
 
       const fmtComma = (val, dec = 2) =>
         clean(val)
-          .toLocaleString("en-US", {
-            minimumFractionDigits: dec,
-            maximumFractionDigits: dec
-          })
+          .toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec })
           .replace(/,/g, "{,}");
 
       const fmtPlainComma = (val, dec = 2) =>
-        clean(val).toLocaleString("en-US", {
-          minimumFractionDigits: dec,
-          maximumFractionDigits: dec
-        });
+        clean(val).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
       function renderMath(el) {
         if (typeof window.renderMathInElement === "function" && el) {
@@ -831,14 +695,6 @@
             Math.abs(values.d4 - Number.parseFloat(btn.dataset.d4)) < EPS;
           btn.classList.toggle("is-active", matches);
         });
-      }
-
-      function handleBackNavigation() {
-        if (window.history.length > 1) {
-          window.history.back();
-        } else {
-          window.location.href = "../index.html#view-calculators";
-        }
       }
 
       function solveFrame66() {
@@ -946,22 +802,24 @@
         const stepItems = [
           buildStepItem(
             "Step 1 — Frame",
-            String.raw`$\sum M_E = 0 \; (\circlearrowleft +)$: $-${fmt(P, 0)}(${fmt(yA, 2)}) + F_y(${fmt(L, 2)}) = 0 \implies F_y = ${formatSigned(Fy, "\\uparrow", "\\downarrow")}$, and $\sum F_y = 0 \implies E_y = ${formatSigned(Ey, "\\uparrow", "\\downarrow")}$.`,
+            String.raw`$\sum M_E = 0 \; (\circlearrowleft +)$: $-${fmt(P, 0)}(${fmt(yA, 2)}) + F_y(${fmt(L, 2)}) = 0 \implies \mathbf{F_y = ${formatSigned(Fy, "\\uparrow", "\\downarrow")}}$, and $\sum F_y = 0 \implies \mathbf{E_y = ${formatSigned(Ey, "\\uparrow", "\\downarrow")}}$.`,
             false
           ),
           buildStepItem(
             "Step 2 — Links",
-            String.raw`Using member $ACE$ ($\sum F_y = 0$ and $\sum M_E = 0$ with $L_{AB} = ${fmt(lenAB, 2)}\,\text{ft}$, $L_{CD} = ${fmt(lenCD, 2)}\,\text{ft}$): $F_{AB} = ${fmtComma(Math.abs(FAB_signed))}\,\text{lb}\;(\text{${stateAB}})$ and $F_{CD} = ${fmtComma(Math.abs(FCD_signed))}\,\text{lb}\;(\text{${stateCD}})$.`,
+            String.raw`Using member $ACE$ ($\sum F_y = 0$ and $\sum M_E = 0$ with $L_{AB} = ${fmt(lenAB, 2)}\,\text{ft}$, $L_{CD} = ${fmt(lenCD, 2)}\,\text{ft}$): $\mathbf{F_{AB} = ${fmtComma(Math.abs(FAB_signed))}\,\text{lb}\;(\text{${stateAB}})}$ and $\mathbf{F_{CD} = ${fmtComma(Math.abs(FCD_signed))}\,\text{lb}\;(\text{${stateCD}})}$.`,
             false
           ),
+          // FIX: added literal `$` before ${fmt(P,0)} so the trailing `$` has a matching opener
           buildStepItem(
             "Step 3 — $E_x$",
-            String.raw`$\sum F_x = 0 \; (\rightarrow +)$ on member $ACE$: ${fmt(P, 0)} + (${fmtComma(FAB_signed * cosAB)}) + (${fmtComma(FCD_signed * cosCD)}) + E_x = 0 \implies E_x = ${formatSigned(Ex, "\\rightarrow", "\\leftarrow")}$.`,
+            String.raw`$\sum F_x = 0 \; (\rightarrow +)$ on member $ACE$: $${fmt(P, 0)} + (${fmtComma(FAB_signed * cosAB)}) + (${fmtComma(FCD_signed * cosCD)}) + E_x = 0 \implies \mathbf{E_x = ${formatSigned(Ex, "\\rightarrow", "\\leftarrow")}}$.`,
             true
           ),
+          // FIX: added literal `$` before ${fmt(P,0)} so the trailing `$` has a matching opener
           buildStepItem(
             "Step 4 — $F_x$",
-            String.raw`$\sum F_x = 0 \; (\rightarrow +)$ on entire frame: ${fmt(P, 0)} + (${fmtComma(Ex)}) + F_x = 0 \implies F_x = ${formatSigned(Fx, "\\rightarrow", "\\leftarrow")}$.`,
+            String.raw`$\sum F_x = 0 \; (\rightarrow +)$ on entire frame: $${fmt(P, 0)} + (${fmtComma(Ex)}) + F_x = 0 \implies \mathbf{F_x = ${formatSigned(Fx, "\\rightarrow", "\\leftarrow")}}$.`,
             true
           )
         ];
@@ -982,14 +840,8 @@
       }
 
       function init() {
-        const backBtn = byId("backBtn");
-        if (backBtn) {
-          backBtn.addEventListener("click", handleBackNavigation);
-        }
-
         INPUT_IDS.forEach((id) => {
           const el = byId(id);
-          if (!el) return;
           el.addEventListener("input", solveFrame66);
           el.addEventListener("change", solveFrame66);
         });
