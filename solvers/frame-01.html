@@ -437,8 +437,13 @@
       min-height: 1.6rem;
     }
 
+    .result-card > span .katex {
+      color: #e2e8f0;
+    }
+    .result-card > strong .katex {
+      color: var(--yellow-accent);
+    }
     .result-card .katex {
-      color: var(--surface);
       font-size: 0.95em;
     }
 
@@ -663,7 +668,7 @@
           </div>
           <div class="result-card">
             <span>Horizontal Pin Force ($C_x$)</span>
-            <strong id="res-Cx">$195.00\,\text{N}\;\leftarrow$</strong>
+            <strong id="res-Cx">$795.00\,\text{N}\;\leftarrow$</strong>
           </div>
           <div class="result-card">
             <span>Vertical Pin Force ($C_y$)</span>
@@ -686,11 +691,15 @@
       const byId = (id) => document.getElementById(id);
       const clean = (val) => (Math.abs(val) < EPS ? 0 : val);
       const fmt = (val, dec = 2) => clean(val).toFixed(dec);
+
+      // Math-safe thousands separator (uses {,} so KaTeX doesn't add a thin space)
       const fmtComma = (val, dec = 2) =>
-        clean(val).toLocaleString("en-US", {
-          minimumFractionDigits: dec,
-          maximumFractionDigits: dec
-        });
+        clean(val)
+          .toLocaleString("en-US", {
+            minimumFractionDigits: dec,
+            maximumFractionDigits: dec
+          })
+          .replace(/,/g, "{,}");
 
       function renderMath(el) {
         if (typeof window.renderMathInElement === "function" && el) {
@@ -749,6 +758,7 @@
           errorEl.textContent = err;
           errorEl.classList.add("is-visible");
           stepsEl.replaceChildren();
+          summaryEl.textContent = "Enter valid parameters to compute equilibrium results.";
           resFDE.textContent = "—";
           resCx.textContent = "—";
           resCy.textContent = "—";
@@ -763,28 +773,40 @@
         const sinA = Math.sin(alphaRad);
         const cosA = Math.cos(alphaRad);
 
-        // 1. Entire frame: sum M_A = 0 (CCW +)
-        // Roller B pushes right (+x) at yAB below A => moment about A is -B * yAB (CW)
-        // Load P acts down (-y) at xCE right of A => moment about A is -P * xCE (CW)
-        // If B is assumed right: -B * yAB - P * xCE = 0 => B = -(P * xCE) / yAB (negative => left)
-        const B = clean(-(P * xCE) / yAB);
-        const Ax = clean(-B);
+        // ---------- Step 1: Overall equilibrium of the frame ----------
+        // sum M_A = 0 (CCW +):
+        //   Roller B (below A, rightward +x): M = +Bx * yAB  (CCW)
+        //   Load P (down, at xCE right of A): M = -P * xCE   (CW)
+        //   Bx * yAB - P * xCE = 0  =>  Bx = P * xCE / yAB
+        const Bx = clean((P * xCE) / yAB);
+        const Ax = clean(-Bx);
 
-        // 2. Member BCD: assume link DE in tension (at D, force F_DE acts down and right at angle alpha below +x)
-        // sum M_C = 0 (CCW +): -(F_DE * sin(alpha)) * xCD - P * xCE - B_right * yBC = 0
-        // Note: B_right = B (signed + right)
-        const FDE_signed = clean((-P * xCE - B * yBC) / (xCD * sinA));
-        const FDE_mag = Math.abs(FDE_signed);
+        // ---------- Step 2: Link DE geometry ----------
+        // Tension-positive FDE at D acts in direction from D toward E = (-cosA, -sinA)
+        // (E is left and below D because E is the far end of the horizontal extension
+        //  of member ACE and D is the right end of bar BCD.)
+
+        // ---------- Step 3: Equilibrium of member BCD ----------
+        // sum M_C = 0 (CCW +):
+        //   -Bx * yBC                     (B above C, rightward => CW)
+        //   -P * xCE                      (P at xCE right of C, down => CW)
+        //   -xCD * sinA * FDE             (FDE_y = -FDE*sinA at xCD right of C)
+        // => FDE = -(Bx*yBC + P*xCE) / (xCD*sinA)
+        const FDE = clean(-(Bx * yBC + P * xCE) / (xCD * sinA));
+
+        // Physical force components at D (link on BCD), +x right / +y up
+        const fdeX = clean(-FDE * cosA);
+        const fdeY = clean(-FDE * sinA);
+
+        // sum F_x on BCD: Cx + Bx + fdeX = 0  =>  Cx = -Bx - fdeX
+        const Cx = clean(-Bx - fdeX);
+
+        // sum F_y on BCD: Cy - P + fdeY = 0  =>  Cy = P - fdeY
+        const Cy = clean(P - fdeY);
+
+        const FDE_mag = Math.abs(FDE);
         const stateLabel =
-          Math.abs(FDE_signed) < EPS ? "Zero" : FDE_signed > 0 ? "T" : "C";
-
-        // sum F_x = 0 (+ right) on BCD (with C_x assumed + right):
-        // C_x + B + F_DE_signed * cos(alpha) = 0 => C_x = -B - F_DE_signed * cos(alpha)
-        const Cx = clean(-B - FDE_signed * cosA);
-
-        // sum F_y = 0 (+ up) on BCD (with C_y assumed + up):
-        // C_y - P - F_DE_signed * sin(alpha) = 0 => C_y = P + F_DE_signed * sin(alpha)
-        const Cy = clean(P + FDE_signed * sinA);
+          FDE_mag < EPS ? "Zero" : FDE > 0 ? "T" : "C";
 
         // Update SVG labels
         byId("svg-p-label").textContent = `P = ${fmt(P, 0)} N`;
@@ -795,27 +817,26 @@
         byId("svg-xED-label").textContent = `${fmt(xED, 0)} mm`;
         byId("svg-alpha-label").textContent = `α = ${fmt(alphaDeg, 2)}°`;
 
-        summaryEl.innerHTML = String.raw`Link $DE$ angle: $\alpha = \arctan(${fmt(yCE, 0)}/${fmt(xED, 0)}) = ${fmt(alphaDeg, 2)}^\circ$; Horizontal span $CD = ${fmt(xCD, 0)}\,\text{mm}$; Roller reaction $B = ${fmtComma(Math.abs(B))}\,\text{N}\;${Math.abs(B) < EPS ? "" : B > 0 ? "\\rightarrow" : "\\leftarrow"}$.`;
+        summaryEl.innerHTML = String.raw`Link $DE$ angle: $\alpha = \arctan(${fmt(yCE, 0)}/${fmt(xED, 0)}) = ${fmt(alphaDeg, 2)}^\circ$; Horizontal span $CD = ${fmt(xCD, 0)}\,\text{mm}$; Roller reaction $B_x = ${fmtComma(Math.abs(Bx))}\,\text{N}\;${Math.abs(Bx) < EPS ? "" : Bx > 0 ? "\\rightarrow" : "\\leftarrow"}$ (and $A_x = ${fmtComma(Math.abs(Ax))}\,\text{N}\;${Math.abs(Ax) < EPS ? "" : Ax > 0 ? "\\rightarrow" : "\\leftarrow"}$).`;
         renderMath(summaryEl);
 
-        const bMom = clean(B * yBC);
-        const pMom = clean(P * xCE);
-        const fdeCos = clean(FDE_signed * cosA);
-        const fdeSin = clean(FDE_signed * sinA);
-
         const steps = [
-          String.raw`<span class="step-badge">Step 1 — Frame</span> $\sum M_A = 0 \; (\circlearrowleft +)$ on the entire frame: $\quad -B(${fmt(yAB, 0)}) - ${fmt(P, 0)}(${fmt(xCE, 0)}) = 0 \implies B = \mathbf{${fmtComma(Math.abs(B))}\,\text{N}\;${Math.abs(B) < EPS ? "" : B > 0 ? "\\rightarrow" : "\\leftarrow"}}$ (and $A_x = ${fmtComma(Math.abs(Ax))}\,\text{N}\;${Math.abs(Ax) < EPS ? "" : Ax > 0 ? "\\rightarrow" : "\\leftarrow"}$).`,
+          String.raw`<span class="step-badge">Step 1 — Frame</span> $\sum M_A = 0 \; (\circlearrowleft +)$ on the entire frame: $\quad B_x(${fmt(yAB, 0)}) - ${fmt(P, 0)}(${fmt(xCE, 0)}) = 0 \implies \mathbf{B_x = ${fmtComma(Math.abs(Bx))}\,\text{N}\;${Math.abs(Bx) < EPS ? "" : Bx > 0 ? "\\rightarrow" : "\\leftarrow"}}$ (and $A_x = ${fmtComma(Math.abs(Ax))}\,\text{N}\;${Math.abs(Ax) < EPS ? "" : Ax > 0 ? "\\rightarrow" : "\\leftarrow"}$).`,
+
           String.raw`<span class="step-badge">Step 2 — Angle</span> Link $DE$ slope angle: $\quad \alpha = \arctan\!\left(\dfrac{${fmt(yCE, 0)}}{${fmt(xED, 0)}}\right) = \mathbf{${fmt(alphaDeg, 2)}^\circ}$ with arm $CD = ${fmt(xCE, 0)} + ${fmt(xED, 0)} = \mathbf{${fmt(xCD, 0)}\,\text{mm}}$.`,
-          String.raw`<span class="step-badge step-badge--alt">Step 3 — Link DE</span> $\sum M_C = 0 \; (\circlearrowleft +)$ on member $BCD$: $\quad -(F_{DE}\sin\alpha)(${fmt(xCD, 0)}) - (${fmtComma(bMom, 0)}) - (${fmtComma(pMom, 0)}) = 0 \implies F_{DE} = \mathbf{${fmtComma(FDE_mag)}\,\text{N}\;(\text{${stateLabel}})}$.`,
-          String.raw`<span class="step-badge step-badge--alt">Step 4 — Pin C</span> $\sum F_x = 0 \; (\rightarrow +)$ on member $BCD$: $\quad C_x + (${fmtComma(B)}) + (${fmtComma(fdeCos)}) = 0 \implies \mathbf{C_x = ${formatSignedArrow(Cx, "\\rightarrow", "\\leftarrow")}}$.`,
-          String.raw`<span class="step-badge step-badge--alt">Step 5 — Pin C</span> $\sum F_y = 0 \; (\uparrow +)$ on member $BCD$: $\quad C_y - ${fmt(P, 0)} - (${fmtComma(fdeSin)}) = 0 \implies \mathbf{C_y = ${formatSignedArrow(Cy, "\\uparrow", "\\downarrow")}}$.`
+
+          String.raw`<span class="step-badge step-badge--alt">Step 3 — Link DE</span> $\sum M_C = 0 \; (\circlearrowleft +)$ on member $BCD$: $\quad -(${fmtComma(Bx)})(${fmt(yBC, 0)}) - (${fmt(P, 0)})(${fmt(xCE, 0)}) - (${fmt(xCD, 0)}\sin ${fmt(alphaDeg, 2)}^\circ)\,F_{DE} = 0 \implies F_{DE} = \mathbf{${fmtComma(FDE_mag)}\,\text{N}\;(\text{${stateLabel}})}$.`,
+
+          String.raw`<span class="step-badge step-badge--alt">Step 4 — Pin C</span> Force at $D$ from link (physical): $F_{DE,x} = -F_{DE}\cos\alpha = ${fmtComma(fdeX)}\,\text{N}$, $F_{DE,y} = -F_{DE}\sin\alpha = ${fmtComma(fdeY)}\,\text{N}$. Then $\sum F_x = 0 \; (\rightarrow +)$ on $BCD$: $\quad C_x + (${fmtComma(Bx)}) + (${fmtComma(fdeX)}) = 0 \implies \mathbf{C_x = ${formatSignedArrow(Cx, "\\rightarrow", "\\leftarrow")}}$.`,
+
+          String.raw`<span class="step-badge step-badge--alt">Step 5 — Pin C</span> $\sum F_y = 0 \; (\uparrow +)$ on $BCD$: $\quad C_y - ${fmt(P, 0)} + (${fmtComma(fdeY)}) = 0 \implies \mathbf{C_y = ${formatSignedArrow(Cy, "\\uparrow", "\\downarrow")}}$.`
         ];
 
         stepsEl.innerHTML = steps.map((item) => `<li>${item}</li>`).join("");
         renderMath(stepsEl);
 
         resFDE.innerHTML =
-          Math.abs(FDE_signed) < EPS
+          FDE_mag < EPS
             ? String.raw`$0.00\,\text{N}$`
             : String.raw`$${fmtComma(FDE_mag)}\,\text{N}\;(\text{${stateLabel}})$`;
         resCx.innerHTML = `$${formatSignedArrow(Cx, "\\rightarrow", "\\leftarrow")}$`;
@@ -842,8 +863,6 @@
       } else {
         init();
       }
-
-      window.addEventListener("load", () => renderMath(document.body));
     })();
   </script>
 </body>
