@@ -592,6 +592,12 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSolverSubjectTabs();
   renderSolverCards();
 
+  // FIX: populate formula sheets when the page loads with the Formulas view
+  // already active (derived from the DOM at the top of this file).
+  if (activeView === "formulas") {
+    ensureFormulaSheets(initialFiltered);
+  }
+
   // Typeset static HTML math on startup
   renderMath(document.body);
   window.addEventListener("load", () => {
