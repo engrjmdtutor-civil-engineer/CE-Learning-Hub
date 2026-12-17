@@ -13,17 +13,21 @@
   <!-- Perf: warm up the CDN before the KaTeX stylesheet request -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
-  <link rel="stylesheet" href="styles.css" />
-
-  <!-- Accessibility + fallback utilities that must survive a styles.css failure -->
+  <!-- FIX: Accessibility + fallback utilities are placed BEFORE styles.css so
+       that, when styles.css loads successfully, its rules win on specificity
+       ties (later source order). Previously the fallback came AFTER styles.css
+       and was overriding design tokens — avatar width/height (breaking the
+       responsive 148px rule on mobile), card padding, grid gap, link display,
+       border widths, etc. The fallback still applies whenever styles.css fails
+       to load, because nothing else competes with it then. -->
   <style>
     .skip-link{position:absolute;top:0;left:-9999px;z-index:9999;padding:10px 16px;background:#0a192f;color:#fff;font-weight:700;text-decoration:none;border-radius:0 0 8px 0}
     .skip-link:focus{left:0}
     .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
     /* Hide the course filter / search bar when Home or Interactive Problem Solvers
-       is active. This rule works without JavaScript in supporting browsers. */
+       is active. This rule works without JavaScript in supporting browsers.
+       Specificity (1,2,0) beats `.controls-bar { display: flex }` from styles.css. */
     body:has(#view-home.active) .controls-bar,
     body:has(#view-calculators.active) .controls-bar{display:none}
 
@@ -48,9 +52,17 @@
     .profile-links{display:flex;flex-wrap:wrap;gap:10px}
     .profile-link{display:inline-block;padding:10px 16px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0a192f;font-weight:600;text-decoration:none;transition:background-color .15s,border-color .15s}
     .profile-link:hover{background:#e2e8f0;border-color:#94a3b8}
+    /* NOTE: `.profile-link.btn-primary` rules below are currently UNUSED — the
+       HTML uses `.social-youtube` / `.social-facebook` / `.social-linkedin`
+       instead, and styles.css colors those via `[href*=...]`. Kept for the
+       fallback scenario in case styles.css fails and you want a generic
+       "primary" link style. Safe to delete if you don't plan to use it. */
     .profile-link.btn-primary{border-color:transparent;background:#0a192f;color:#fff}
     .profile-link.btn-primary:hover{background:#11294a}
   </style>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Skip to main content</a>
