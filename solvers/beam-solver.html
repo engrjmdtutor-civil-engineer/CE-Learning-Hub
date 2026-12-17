@@ -203,6 +203,10 @@
       margin-top: 0.45rem;
     }
 
+    .step-list .katex {
+      white-space: nowrap;
+    }
+
     .final-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -210,6 +214,7 @@
     }
 
     .final-box {
+      min-width: 0;
       background: var(--navy);
       color: #ffffff;
       padding: 0.65rem 0.85rem;
@@ -218,11 +223,13 @@
 
     .final-box span {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: #cbd5e1;
     }
 
     .final-box strong {
+      display: block;
+      margin-top: 0.15rem;
       font-size: 1.1rem;
       color: var(--accent);
       font-variant-numeric: tabular-nums;
@@ -338,15 +345,15 @@
 
         <div class="final-grid">
           <div class="final-box">
-            <span>Horizontal Reaction ($A_x$)</span>
+            <span>Horizontal Reaction (A<sub>x</sub>)</span>
             <strong id="out-Ax">0.00 kN</strong>
           </div>
           <div class="final-box">
-            <span>Vertical Reaction at A ($A_y$)</span>
+            <span>Vertical Reaction at A (A<sub>y</sub>)</span>
             <strong id="out-Ay">0.00 kN</strong>
           </div>
           <div class="final-box">
-            <span>Vertical Reaction at B ($B_y$)</span>
+            <span>Vertical Reaction at B (B<sub>y</sub>)</span>
             <strong id="out-By">0.00 kN</strong>
           </div>
         </div>
