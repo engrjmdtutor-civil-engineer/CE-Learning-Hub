@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta
+    name="description"
+    content="ENGR. JMD — Civil Engineering Lecture & Formula Hub: Analysis of Frames (Sample Problem 6.5) interactive solver for frame support reactions and member force components."
+  />
+  <title>Analysis of Frames (Sample Problem 6.5) — ENGR. JMD</title>
+
+  <!-- Custom Civil Engineering SVG Favicon (No Default Globe) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11.5' fill='none' stroke='%23facc15' stroke-width='2.5'/%3E%3Cline x1='20' y1='14' x2='20' y2='50' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='20' y1='14' x2='50' y2='50' stroke='%2360a5fa' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='16' y1='32' x2='44' y2='32' stroke='%23facc15' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='14' r='3' fill='%23facc15'/%3E%3Ccircle cx='35' cy='32' r='3' fill='%23facc15'/%3E%3C/svg%3E"
+  />
+
+  <!-- KaTeX Stylesheet -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+
+  <style>
+    :root {
+      --navy-dark: #0a192f;
+      --navy-mid: #0f2942;
+      --blue-accent: #1e56a0;
+      --blue-soft: #eff6ff;
+      --yellow-accent: #facc15;
+      --yellow-warm: #ffc107;
+      --bg-page: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-input: #cbd5e1;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --error-text: #b91c1c;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-card: 0 10px 28px rgba(10, 25, 47, 0.06), 0 2px 6px rgba(10, 25, 47, 0.04);
+      --shadow-metric: 0 4px 12px rgba(10, 25, 47, 0.14);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--blue-accent);
+      outline-offset: 2px;
+    }
+
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: var(--surface);
+      padding: 1.25rem 1.5rem;
+      border-bottom: 4px solid var(--yellow-accent);
+      box-shadow: 0 4px 14px rgba(10, 25, 47, 0.16);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-pill {
+      background-color: var(--yellow-accent);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .site-header h1 {
+      margin: 0;
+      font-size: clamp(1.12rem, 2.2vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .header-meta {
+      margin: 0.2rem 0 0;
+      font-size: 0.86rem;
+      color: #dbeafe;
+      font-weight: 500;
+    }
+
+    .course-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--yellow-accent);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .page-main {
+      max-width: 1120px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .solver-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.2rem, 2.8vw, 2rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .solver-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .solver-header h2 {
+      margin: 0;
+      font-size: clamp(1.15rem, 2vw, 1.38rem);
+      font-weight: 800;
+      color: var(--navy-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 0.4rem;
+      padding: 0.24rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+      border: 1px solid rgba(30, 86, 160, 0.18);
+    }
+
+    .convention-note {
+      font-size: 0.84rem;
+      color: var(--text-body);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-light);
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .upper-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .upper-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .diagram-panel {
+      margin: 0;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .diagram-panel svg {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--border-input);
+    }
+
+    .inputs-panel {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .panel-label {
+      margin: 0 0 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 520px) {
+      .input-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-top: 0.3rem;
+    }
+
+    .input-box input[type="number"] {
+      width: 100%;
+      padding: 0.56rem 3.1rem 0.56rem 0.75rem;
+      border: 1.5px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-box input[type="number"]:hover {
+      border-color: #94a3b8;
+    }
+
+    .input-box input[type="number"]:focus {
+      outline: none;
+      border-color: var(--blue-accent);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.16);
+    }
+
+    .unit-tag {
+      position: absolute;
+      right: 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .helper-summary {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-body);
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.8rem;
+    }
+
+    .error-banner {
+      display: none;
+      margin: 0;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .error-banner.is-visible {
+      display: block;
+    }
+
+    .results-panel {
+      margin-top: 1.5rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-light);
+      border-left: 5px solid var(--blue-accent);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+    }
+
+    .results-panel h3 {
+      margin: 0 0 0.85rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .steps-list {
+      margin: 0 0 1.25rem;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .steps-list li {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.68rem 0.9rem;
+      font-size: 0.92rem;
+      color: var(--text-body);
+      overflow-x: auto;
+      line-height: 1.65;
+    }
+
+    .step-badge {
+      display: inline-block;
+      margin-right: 0.45rem;
+      padding: 0.12rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+      vertical-align: middle;
+    }
+
+    .step-badge--alt {
+      background: rgba(250, 204, 21, 0.25);
+      color: var(--navy-dark);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 860px) {
+      .results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .results-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .result-card {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: var(--surface);
+      border-radius: var(--radius-md);
+      border-bottom: 3px solid var(--yellow-warm);
+      padding: 0.85rem 1rem;
+      box-shadow: var(--shadow-metric);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .result-card > span {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .result-card > strong {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--yellow-accent);
+      font-variant-numeric: tabular-nums;
+      min-height: 1.55rem;
+    }
+
+    .result-card > span .katex {
+      color: #e2e8f0;
+    }
+    .result-card > strong .katex {
+      color: var(--yellow-accent);
+    }
+    .result-card .katex {
+      font-size: 0.94em;
+    }
+
+    .katex {
+      font-size: 1.02em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-pill">ENGR. JMD</span>
+        <div>
+          <h1>Analysis of Frames: Member &amp; Support Force Components</h1>
+          <p class="header-meta">Civil Engineering Lecture &amp; Formula Hub &bull; Sample Problem 6.5 Solver</p>
+        </div>
+      </div>
+      <span class="course-pill">Statics</span>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="solver-card" aria-labelledby="solver-heading">
+      <div class="solver-header">
+        <div>
+          <h2 id="solver-heading">Frame Equilibrium &amp; Individual Member Analysis</h2>
+          <span class="source-tag">Lecture Example — Analysis of Frames</span>
+        </div>
+        <div class="convention-note">
+          SI Units ($\text{N}, \text{m}$) &bull; $+x \rightarrow$, $+y \uparrow$, $+M \circlearrowleft$
+        </div>
+      </div>
+
+      <div class="upper-grid">
+        <!-- Frame Schematic Diagram -->
+        <figure class="diagram-panel">
+          <svg
+            id="frame-diagram-svg"
+            viewBox="0 0 460 275"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Frame with vertical member ABE pinned at E, inclined member ACF on a roller at F, horizontal member BCD pinned at B and C, and downward load P."
+          >
+            <!-- Coordinate Axes (+x, +y) -->
+            <line x1="16" y1="44" x2="48" y2="44" stroke="#1e56a0" stroke-width="2" stroke-linecap="round" />
+            <polygon points="52,44 44,40 44,48" fill="#1e56a0" />
+            <text x="56" y="48" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
+
+            <line x1="16" y1="44" x2="16" y2="14" stroke="#1e56a0" stroke-width="2" stroke-linecap="round" />
+            <polygon points="16,10 12,18 20,18" fill="#1e56a0" />
+            <text x="22" y="18" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
+
+            <!-- Pin Support at E (Bottom Left) -->
+            <polygon points="122,202 110,222 134,222" fill="#0a192f" />
+            <rect x="104" y="222" width="36" height="6" rx="1" fill="#d6c7b2" />
+            <text x="108" y="218" font-size="11" font-weight="800" fill="#0a192f">E</text>
+
+            <!-- Roller Support at F (Bottom Right) -->
+            <polygon points="338,202 326,216 350,216" fill="#0a192f" />
+            <circle cx="332" cy="219" r="3" fill="#0a192f" />
+            <circle cx="344" cy="219" r="3" fill="#0a192f" />
+            <rect x="320" y="222" width="36" height="6" rx="1" fill="#d6c7b2" />
+            <text x="348" y="214" font-size="11" font-weight="800" fill="#0a192f">F</text>
+
+            <!-- Vertical Member ABE: A(122,42) -> B(122,122) -> E(122,202) -->
+            <line x1="122" y1="42" x2="122" y2="202" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
+            <line x1="122" y1="42" x2="122" y2="202" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round" />
+
+            <!-- Inclined Member ACF: A(122,42) -> C(230,122) -> F(338,202) -->
+            <line x1="122" y1="42" x2="338" y2="202" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
+            <line x1="122" y1="42" x2="338" y2="202" stroke="#93c5fd" stroke-width="3.5" stroke-linecap="round" />
+
+            <!-- Horizontal Member BCD: B(122,122) -> D(284,122) -->
+            <line id="svg-bcd-dark" x1="122" y1="122" x2="284" y2="122" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
+            <line id="svg-bcd-light" x1="122" y1="122" x2="284" y2="122" stroke="#dbeafe" stroke-width="3.5" stroke-linecap="round" />
+
+            <!-- Joints A, B, C, D -->
+            <circle cx="122" cy="42" r="4.5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+            <text x="110" y="38" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
+
+            <circle cx="122" cy="122" r="4.5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+            <text x="131" y="136" font-size="11" font-weight="800" fill="#0a192f">B</text>
+
+            <circle id="svg-c-pin" cx="230" cy="122" r="4.5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+            <text id="svg-c-label" x="234" y="112" font-size="11" font-weight="800" fill="#0a192f">C</text>
+
+            <circle id="svg-d-pin" cx="284" cy="122" r="3.5" fill="#facc15" stroke="#0a192f" stroke-width="1.8" />
+            <text id="svg-d-label" x="292" y="126" font-size="11" font-weight="800" fill="#0a192f">D</text>
+
+            <!-- Applied Load P -->
+            <line id="svg-p-arrow" x1="284" y1="54" x2="284" y2="112" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
+            <polygon id="svg-p-head" points="284,118 278,107 290,107" fill="#dc2626" />
+            <rect id="svg-p-rect" x="243" y="32" width="82" height="19" rx="5" fill="#0a192f" />
+            <text id="svg-p-label" x="284" y="45" font-size="10.5" font-weight="700" fill="#facc15" text-anchor="middle">P = 2400 N</text>
+
+            <!-- Left Vertical Dimensions: h1 (A to B) and h2 (B to E) -->
+            <line x1="82" y1="42" x2="82" y2="122" stroke="#475569" stroke-width="1.2" />
+            <text id="svg-h1-label" x="78" y="86" font-size="9.5" font-weight="700" fill="#334155" text-anchor="end">2.7 m</text>
+
+            <line x1="82" y1="122" x2="82" y2="202" stroke="#475569" stroke-width="1.2" />
+            <text id="svg-h2-label" x="78" y="166" font-size="9.5" font-weight="700" fill="#334155" text-anchor="end">2.7 m</text>
+
+            <!-- Bottom Span Dimension L_EF -->
+            <line x1="122" y1="248" x2="338" y2="248" stroke="#0a192f" stroke-width="1.4" />
+            <line x1="122" y1="228" x2="122" y2="254" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
+            <line x1="338" y1="228" x2="338" y2="254" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
+            <text id="svg-lef-label" x="230" y="243" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">
+              Span E to F = 4.8 m
+            </text>
+          </svg>
+          <figcaption class="diagram-caption">
+            Solve overall frame equilibrium ($\sum M_E = 0$, $\sum F_y = 0$, $\sum F_x = 0$) first, then couple member $BCD$ and member $ABE$ to find pin forces at $B$, $C$, and $A$. For the frame to be geometrically consistent, pin $C$ must lie on member $ACF$, which enforces $x_{BC} = L\,h_1/(h_1+h_2)$.
+          </figcaption>
+        </figure>
+
+        <!-- Live Numeric Inputs -->
+        <div class="inputs-panel">
+          <div>
+            <p class="panel-label">Loads &amp; Frame Dimensions</p>
+            <div class="input-grid">
+              <label class="field" for="input-P">
+                <span>Applied Load ($P$)</span>
+                <span class="input-box">
+                  <input type="number" id="input-P" value="2400" min="0" step="50" inputmode="decimal" />
+                  <span class="unit-tag">N</span>
+                </span>
+              </label>
+
+              <label class="field" for="input-h1">
+                <span>Height $A$ to $B$ ($h_1$)</span>
+                <span class="input-box">
+                  <input type="number" id="input-h1" value="2.7" min="0.1" step="0.1" inputmode="decimal" />
+                  <span class="unit-tag">m</span>
+                </span>
+              </label>
+
+              <label class="field" for="input-h2">
+                <span>Height $B$ to $E$ ($h_2$)</span>
+                <span class="input-box">
+                  <input type="number" id="input-h2" value="2.7" min="0.1" step="0.1" inputmode="decimal" />
+                  <span class="unit-tag">m</span>
+                </span>
+              </label>
+
+              <label class="field" for="input-xP">
+                <span>Load $P$ Offset from $A$ ($x_P$)</span>
+                <span class="input-box">
+                  <input type="number" id="input-xP" value="3.6" min="0" step="0.1" inputmode="decimal" />
+                  <span class="unit-tag">m</span>
+                </span>
+              </label>
+
+              <label class="field" for="input-xBC">
+                <span>Horizontal $B$ to $C$ ($x_{BC}$)</span>
+                <span class="input-box">
+                  <input type="number" id="input-xBC" value="2.4" min="0.1" step="0.1" inputmode="decimal" />
+                  <span class="unit-tag">m</span>
+                </span>
+              </label>
+
+              <label class="field" for="input-L">
+                <span>Total Span $E$ to $F$ ($L$)</span>
+                <span class="input-box">
+                  <input type="number" id="input-L" value="4.8" min="0.2" step="0.1" inputmode="decimal" />
+                  <span class="unit-tag">m</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <p class="helper-summary" id="frame-summary">
+            Roller $F = 1{,}800.00\,\text{N}\;\uparrow$; Support $E_y = 600.00\,\text{N}\;\uparrow$; Member $BCD$: $C_y = 3{,}600.00\,\text{N}\;\uparrow$, $B_y = 1{,}200.00\,\text{N}\;\downarrow$; Member $ABE$: $B_y = 1{,}200.00\,\text{N}\;\uparrow$, $A_y = 1{,}800.00\,\text{N}\;\downarrow$.
+          </p>
+
+          <p class="error-banner" id="error-msg" role="alert"></p>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Calculation & Final Result Cards -->
+      <div class="results-panel" aria-live="polite">
+        <h3>Step-by-Step Equilibrium Solution</h3>
+        <ol class="steps-list" id="steps-list"></ol>
+
+        <div class="results-grid">
+          <div class="result-card">
+            <span>Pin $B$ Force on $ABE$ ($B_x, B_y$)</span>
+            <strong id="res-B">$0.00,\; 1{,}200.00\,\text{N}\;\uparrow$</strong>
+          </div>
+          <div class="result-card">
+            <span>Pin $C$ Force on $BCD$ ($C_x, C_y$)</span>
+            <strong id="res-C">$0.00,\; 3{,}600.00\,\text{N}\;\uparrow$</strong>
+          </div>
+          <div class="result-card">
+            <span>Pin $A$ Force on $ABE$ ($A_x, A_y$)</span>
+            <strong id="res-A">$0.00,\; 1{,}800.00\,\text{N}\;\downarrow$</strong>
+          </div>
+          <div class="result-card">
+            <span>Support $E_y$ &amp; Roller $F$</span>
+            <strong id="res-EF">$600.00\,\text{N}\;\uparrow,\; 1{,}800.00\,\text{N}\;\uparrow$</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- KaTeX Scripts -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const EPS = 1e-9;
+      const byId = (id) => document.getElementById(id);
+      const clean = (val) => (Math.abs(val) < EPS ? 0 : val);
+      const fmt = (val, dec = 2) => clean(val).toFixed(dec);
+      const fmtComma = (val, dec = 2) =>
+        clean(val)
+          .toLocaleString("en-US", {
+            minimumFractionDigits: dec,
+            maximumFractionDigits: dec
+          })
+          .replace(/,/g, "{,}");
+
+      function renderMath(el) {
+        if (typeof window.renderMathInElement === "function" && el) {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      function formatArrow(val, posSym, negSym) {
+        if (Math.abs(val) < EPS) return "";
+        return val > 0 ? posSym : negSym;
+      }
+
+      // Magnitude + arrow string, e.g. "1{,}800.00\,\text{N}\;\downarrow"
+      function forceText(val, posSym, negSym) {
+        if (Math.abs(val) < EPS) return String.raw`0.00\,\text{N}`;
+        const mag = fmtComma(Math.abs(val));
+        const arrow = val > 0 ? posSym : negSym;
+        return String.raw`${mag}\,\text{N}\;${arrow}`;
+      }
+
+      function solveFrame65() {
+        const P = Number.parseFloat(byId("input-P").value);
+        const h1 = Number.parseFloat(byId("input-h1").value);
+        const h2 = Number.parseFloat(byId("input-h2").value);
+        const xP = Number.parseFloat(byId("input-xP").value);
+        const xBC = Number.parseFloat(byId("input-xBC").value);
+        const L = Number.parseFloat(byId("input-L").value);
+
+        const errorEl = byId("error-msg");
+        const stepsEl = byId("steps-list");
+        const summaryEl = byId("frame-summary");
+
+        const resB = byId("res-B");
+        const resC = byId("res-C");
+        const resA = byId("res-A");
+        const resEF = byId("res-EF");
+
+        let err = "";
+        if (![P, h1, h2, xP, xBC, L].every(Number.isFinite)) {
+          err = "Enter valid finite numeric values for all loads and dimensions.";
+        } else if (P < 0 || xP < 0) {
+          err = "Load P and offset x_P must be 0 or greater.";
+        } else if (h1 <= 0 || h2 <= 0 || xBC <= 0 || L <= 0) {
+          err = "Heights h1, h2, horizontal distance x_BC, and total span L must be greater than 0 m.";
+        } else if (xP > L + EPS) {
+          err = "Load offset x_P from A cannot exceed total span L.";
+        } else {
+          // Geometry consistency: C must lie on member ACF (straight from A to F).
+          // A=(0,h1+h2), F=(L,0), C=(xBC,h2) => xBC must equal L*h1/(h1+h2).
+          const xBC_expected = (L * h1) / (h1 + h2);
+          if (Math.abs(xBC - xBC_expected) > 0.005) {
+            err = `Geometry inconsistent: pin C must lie on member ACF, so x_BC = L·h1/(h1+h2) = ${xBC_expected.toFixed(3)} m.`;
+          }
+        }
+
+        if (err) {
+          errorEl.textContent = err;
+          errorEl.classList.add("is-visible");
+          stepsEl.replaceChildren();
+          summaryEl.textContent = "Enter valid parameters to compute equilibrium results.";
+          resB.textContent = "—";
+          resC.textContent = "—";
+          resA.textContent = "—";
+          resEF.textContent = "—";
+          return;
+        }
+
+        errorEl.classList.remove("is-visible");
+
+        // ---------- Overall frame (pin E at (0,0), roller F at (L,0)) ----------
+        // sum M_E = 0 (CCW+): -P*xP + F*L = 0 => F = P*xP/L
+        const F = clean((P * xP) / L);
+        // sum Fy = 0 (up+): Ey + F - P = 0 => Ey = P - F
+        const Ey = clean(P - F);
+        const Ex = 0;
+
+        // ---------- Member BCD (pins B and C; load P at xP on BCD) ----------
+        // Coordinates relative to B: B=(0,0), C=(xBC,0), P=(xP,0) at same height.
+        // sum M_B = 0 (CCW+): Cy*xBC - P*xP = 0 => Cy = P*xP/xBC
+        const Cy = clean((P * xP) / xBC);
+        // sum M_C = 0 (CCW+): -By_BCD*xBC - P*(xP-xBC) = 0
+        //   => By_BCD = -P*(xP-xBC)/xBC  (negative => DOWN on BCD)
+        const By_BCD = clean(-(P * (xP - xBC)) / xBC);
+        // Pin B force on member ABE is equal & opposite: By_ABE = -By_BCD = +1200 (UP)
+        const By_ABE = clean(-By_BCD);
+
+        // ---------- Member ABE (vertical, pins A, B, E; Bx=0 from sum M_A with Ex=0) ----------
+        // sum M_A = 0 (CCW+): Ex*(h1+h2) + Bx_ABE*(h1) = 0, Ex=0 => Bx_ABE = 0
+        const Bx = 0;
+        // sum Fx = 0 on ABE: Ex + Bx_ABE + Ax_ABE = 0 => Ax_ABE = 0
+        const Ax = 0;
+        // sum Fy = 0 (up+) on ABE: Ey + By_ABE + Ay_ABE = 0
+        //   => Ay_ABE = -(By_ABE + Ey)  (negative => DOWN on ABE)
+        const Ay_ABE = clean(-(By_ABE + Ey));
+        // Force at pin A on member ACF (opposite of force on ABE): Ay_ACF = -Ay_ABE
+        const Ay_ACF = clean(-Ay_ABE);
+
+        // Member BCD: sum Fx = 0 => Bx_BCD + Cx_BCD = 0 => Cx = 0
+        const Cx = 0;
+
+        // Check: sum M_C on ACF = 0
+        // A relative to C: (-xBC, h1); F relative to C: (L-xBC, -h2)
+        // F*(L-xBC) - Ay_ACF*xBC = 1800*2.4 - 1800*2.4 = 0
+        const checkMC = clean(F * (L - xBC) - Ay_ACF * xBC);
+
+        // ---------- Dynamic SVG ----------
+        const xA_px = 122;
+        const xF_px = 338;
+        const scale = (xF_px - xA_px) / L; // px per meter
+        const xP_px = xA_px + xP * scale;
+        const xBC_px = xA_px + xBC * scale;
+
+        byId("svg-p-arrow").setAttribute("x1", xP_px);
+        byId("svg-p-arrow").setAttribute("x2", xP_px);
+        byId("svg-p-head").setAttribute("points", `${xP_px},118 ${xP_px - 6},107 ${xP_px + 6},107`);
+        byId("svg-p-rect").setAttribute("x", xP_px - 41);
+        byId("svg-p-label").setAttribute("x", xP_px);
+        byId("svg-p-label").textContent = `P = ${fmt(P, 0)} N`;
+
+        byId("svg-d-pin").setAttribute("cx", xP_px);
+        byId("svg-d-label").setAttribute("x", xP_px + 8);
+        byId("svg-bcd-dark").setAttribute("x2", xP_px);
+        byId("svg-bcd-light").setAttribute("x2", xP_px);
+
+        byId("svg-c-pin").setAttribute("cx", xBC_px);
+        byId("svg-c-label").setAttribute("x", xBC_px + 4);
+
+        byId("svg-h1-label").textContent = `${fmt(h1, 1)} m`;
+        byId("svg-h2-label").textContent = `${fmt(h2, 1)} m`;
+        byId("svg-lef-label").textContent = `Span E to F = ${fmt(L, 1)} m`;
+
+        // ---------- Summary ----------
+        summaryEl.innerHTML = String.raw`Roller $F = ${forceText(F, "\\uparrow", "\\downarrow")}$; Support $E_y = ${forceText(Ey, "\\uparrow", "\\downarrow")}$; Member $BCD$: $C_y = ${forceText(Cy, "\\uparrow", "\\downarrow")}$, $B_y = ${forceText(By_BCD, "\\uparrow", "\\downarrow")}$; Member $ABE$: $B_y = ${forceText(By_ABE, "\\uparrow", "\\downarrow")}$, $A_y = ${forceText(Ay_ABE, "\\uparrow", "\\downarrow")}$.`;
+        renderMath(summaryEl);
+
+        // ---------- Steps ----------
+        const steps = [
+          String.raw`<span class="step-badge">Overall Frame</span> $\sum M_E = 0 \; (\circlearrowleft +)$: $-${fmt(P, 0)}(${fmt(xP, 2)}) + F(${fmt(L, 2)}) = 0 \implies \mathbf{F = ${forceText(F, "\\uparrow", "\\downarrow")}}$; $\sum F_y = 0 \implies \mathbf{E_y = ${forceText(Ey, "\\uparrow", "\\downarrow")}}$; $\sum F_x = 0 \implies E_x = 0$ (roller $F$ has no horizontal component).`,
+
+          String.raw`<span class="step-badge">Member BCD</span> $\sum M_B = 0 \; (\circlearrowleft +)$: $-${fmt(P, 0)}(${fmt(xP, 2)}) + C_y(${fmt(xBC, 2)}) = 0 \implies \mathbf{C_y = ${forceText(Cy, "\\uparrow", "\\downarrow")}}$ (up on $BCD$); $\sum M_C = 0$: $-B_{y,BCD}(${fmt(xBC, 2)}) - ${fmt(P, 0)}(${fmt(xP - xBC, 2)}) = 0 \implies B_{y,BCD} = \mathbf{${forceText(By_BCD, "\\uparrow", "\\downarrow")}}$ (down on $BCD$, so $B_{y,ABE} = ${forceText(By_ABE, "\\uparrow", "\\downarrow")}$ up on $ABE$).`,
+
+          String.raw`<span class="step-badge step-badge--alt">Member ABE</span> With $E_x = 0$, $\sum M_A = 0$: $B_x(${fmt(h1, 2)}) = 0 \implies \mathbf{B_x = 0.00\,\text{N}}$; $\sum F_x = 0 \implies \mathbf{A_x = 0.00\,\text{N}}$ and $\mathbf{C_x = 0.00\,\text{N}}$; $\sum F_y = 0 \; (\uparrow +)$: $A_{y,ABE} + ${fmtComma(By_ABE)} + ${fmtComma(Ey)} = 0 \implies A_{y,ABE} = \mathbf{${forceText(Ay_ABE, "\\uparrow", "\\downarrow")}}$ (force at pin $A$ on $ABE$).`,
+
+          String.raw`<span class="step-badge step-badge--alt">Check — ACF</span> $\sum M_C = F(${fmt(L - xBC, 2)}) - A_{y,ACF}(${fmt(xBC, 2)}) = ${fmtComma(F)}(${fmt(L - xBC, 2)}) - ${fmtComma(Ay_ACF)}(${fmt(xBC, 2)}) = \mathbf{${fmtComma(checkMC)}\,\text{N}\cdot\text{m} \approx 0\,\checkmark}$.`
+        ];
+
+        stepsEl.innerHTML = steps.map((item) => `<li>${item}</li>`).join("");
+        renderMath(stepsEl);
+
+        // ---------- Result cards ----------
+        resB.innerHTML = String.raw`$B_x = 0.00\,\text{N},\; B_y = ${forceText(By_ABE, "\\uparrow", "\\downarrow")}$`;
+        resC.innerHTML = String.raw`$C_x = 0.00\,\text{N},\; C_y = ${forceText(Cy, "\\uparrow", "\\downarrow")}$`;
+        resA.innerHTML = String.raw`$A_x = 0.00\,\text{N},\; A_y = ${forceText(Ay_ABE, "\\uparrow", "\\downarrow")}$`;
+        resEF.innerHTML = String.raw`$E_y = ${forceText(Ey, "\\uparrow", "\\downarrow")},\; F = ${forceText(F, "\\uparrow", "\\downarrow")}$`;
+
+        [resB, resC, resA, resEF].forEach((node) => renderMath(node.parentElement));
+      }
+
+      function init() {
+        // Auto-update xBC when h1, h2, or L change so geometry stays consistent
+        ["input-h1", "input-h2", "input-L"].forEach((id) => {
+          byId(id).addEventListener("input", () => {
+            const h1 = parseFloat(byId("input-h1").value);
+            const h2 = parseFloat(byId("input-h2").value);
+            const L = parseFloat(byId("input-L").value);
+            if (Number.isFinite(h1) && Number.isFinite(h2) && Number.isFinite(L) && (h1 + h2) > 0) {
+              byId("input-xBC").value = ((L * h1) / (h1 + h2)).toFixed(3);
+            }
+          });
+        });
+
+        ["input-P", "input-h1", "input-h2", "input-xP", "input-xBC", "input-L"].forEach((id) => {
+          const el = byId(id);
+          el.addEventListener("input", solveFrame65);
+          el.addEventListener("change", solveFrame65);
+        });
+
+        solveFrame65();
+        renderMath(document.body);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
