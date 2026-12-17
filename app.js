@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const viewSections = document.querySelectorAll(".view-section");
   const courseTabsContainer = document.querySelector(".course-tabs");
   const searchInput = document.getElementById("searchInput");
+  const solverSearchInputEl = document.getElementById("solverSearchInput");
 
   const moduleListEl = document.getElementById("moduleList");
   const moduleCountEl = document.getElementById("moduleCount");
@@ -41,6 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const activeLessonFormulas = document.getElementById("activeLessonFormulas");
 
   const formulaSheetsContainer = document.getElementById("formulaSheetsContainer");
+  const formulaEmptyEl = document.getElementById("formulaEmpty");
   const printFormulasBtn = document.getElementById("printFormulasBtn");
 
   const axialResult = document.getElementById("axialResult");
@@ -340,11 +342,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (filtered.length === 0) {
-      formulaSheetsContainer.innerHTML = `<p>No formula sheets match your current filter.</p>`;
+      formulaSheetsContainer.innerHTML = "";
+      if (formulaEmptyEl) formulaEmptyEl.hidden = false;
       formulaCacheKey = currentKey;
       formulaMathRendered = true;
       return;
     }
+
+    if (formulaEmptyEl) formulaEmptyEl.hidden = true;
 
     formulaSheetsContainer.innerHTML = filtered
       .map(
@@ -493,7 +498,26 @@ document.addEventListener("DOMContentLoaded", () => {
   // 9. Problem Solvers: Subject Picker -> Open Solver HTML
   const solverSubjectTabsEl = document.getElementById("solverSubjectTabs");
   const solverCardsContainerEl = document.getElementById("solverCardsContainer");
+  const calculatorEmptyEl = document.getElementById("calculatorEmpty");
   let selectedSolverCourse = "all";
+  let solverSearchQuery = "";
+
+  // Solver search box (debounced, same pattern as the main searchInput)
+  let solverSearchTimer = null;
+  if (solverSearchInputEl) {
+    solverSearchInputEl.addEventListener("input", () => {
+      clearTimeout(solverSearchTimer);
+      solverSearchTimer = setTimeout(() => {
+        const next = solverSearchInputEl.value.trim().toLowerCase();
+        if (next === solverSearchQuery) return;
+        solverSearchQuery = next;
+        renderSolverCards();
+      }, 150);
+    });
+  }
+  window.addEventListener("pagehide", () => {
+    clearTimeout(solverSearchTimer);
+  });
 
   function renderSolverSubjectTabs() {
     if (!solverSubjectTabsEl) return;
@@ -543,15 +567,29 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!solverCardsContainerEl) return;
 
     const solvers = getSolvers();
-    const matching = solvers.filter(
-      (solver) =>
-        selectedSolverCourse === "all" || solver.course === selectedSolverCourse
-    );
+    const matching = solvers.filter((solver) => {
+      const matchesCourse =
+        selectedSolverCourse === "all" || solver.course === selectedSolverCourse;
+      if (!matchesCourse) return false;
+      if (!solverSearchQuery) return true;
+
+      const q = solverSearchQuery;
+      const courseName = courseLabels[solver.course] || "";
+      return (
+        (solver.title || "").toLowerCase().includes(q) ||
+        (solver.summary || "").toLowerCase().includes(q) ||
+        (solver.course || "").toLowerCase().includes(q) ||
+        courseName.toLowerCase().includes(q)
+      );
+    });
 
     if (matching.length === 0) {
-      solverCardsContainerEl.innerHTML = `<p style="color:#475569;">No problem solvers added for this subject yet.</p>`;
+      solverCardsContainerEl.innerHTML = "";
+      if (calculatorEmptyEl) calculatorEmptyEl.hidden = false;
       return;
     }
+
+    if (calculatorEmptyEl) calculatorEmptyEl.hidden = true;
 
     solverCardsContainerEl.innerHTML = matching
       .map((solver) => {
@@ -577,6 +615,8 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
       })
       .join("");
+
+    renderMath(solverCardsContainerEl);
   }
 
   // Initial Load
