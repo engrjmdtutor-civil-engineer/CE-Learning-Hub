@@ -3,7 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
   <title>Statics of Rigid Bodies — Interactive Problem Solver</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2942'/%3E%3Cline x1='32' y1='8' x2='32' y2='24' stroke='%23ef4444' stroke-width='4' stroke-linecap='round'/%3E%3Cpolygon points='32,29 25,20 39,20' fill='%23ef4444'/%3E%3Crect x='8' y='30' width='48' height='7' rx='2' fill='%23f4b400'/%3E%3Cpolygon points='14,37 7,49 21,49' fill='%23ffffff'/%3E%3Cpolygon points='50,37 43,46 57,46' fill='%23ffffff'/%3E%3Ccircle cx='46.5' cy='49.5' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='53.5' cy='49.5' r='2.5' fill='%23ffffff'/%3E%3Cline x1='5' y1='53' x2='59' y2='53' stroke='%2393c5fd' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+
   <style>
     :root {
       --navy: #0f2942;
@@ -28,6 +43,11 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--blue);
+      outline-offset: 2px;
     }
 
     header {
@@ -171,11 +191,16 @@
       margin: 0 0 0.85rem;
       padding-left: 1.2rem;
       font-size: 0.9rem;
+      font-weight: 400;
       color: #374151;
     }
 
+    .step-list li {
+      font-weight: 400;
+    }
+
     .step-list li + li {
-      margin-top: 0.35rem;
+      margin-top: 0.45rem;
     }
 
     .final-grid {
@@ -210,6 +235,15 @@
       display: none;
       margin-top: 0.5rem;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -222,7 +256,7 @@
   <main>
     <section class="solver-card" id="solver-1">
       <div class="solver-header">
-        <h2>Simply Supported Beam Support Reactions</h2>
+        <h2>Simply Supported Beam with Concentrated Load Support Reactions</h2>
         <span class="source-tag">Source: Lecture Example Beam Equilibrium</span>
       </div>
 
@@ -270,30 +304,30 @@
             <line x1="355" y1="194" x2="355" y2="206" stroke="#0f2942" stroke-width="1.5" />
             <text x="195" y="196" font-size="12" font-weight="bold" fill="#0f2942">Span L (m)</text>
           </svg>
-          <div class="caption">Sign Convention: +x right, +y up, +M counterclockwise (↺).</div>
+          <div class="caption">Sign Convention: $+x$ right, $+y$ up, $+M$ counterclockwise ($\circlearrowleft$).</div>
         </div>
 
         <div>
           <div class="input-group">
             <label>
-              Load Magnitude P (kN)
+              Load Magnitude $P$ (kN)
               <input type="number" id="beam-P" value="20" step="0.1" min="0" />
             </label>
             <label>
-              Angle θ from Horizontal (deg)
+              Angle $\theta$ from Horizontal (deg)
               <input type="number" id="beam-theta" value="60" step="0.5" min="0" max="90" />
             </label>
             <label>
-              Load Distance a from A (m)
+              Load Distance $a$ from A (m)
               <input type="number" id="beam-a" value="2.5" step="0.1" min="0" />
             </label>
             <label>
-              Total Beam Span L (m)
+              Total Beam Span $L$ (m)
               <input type="number" id="beam-L" value="6.0" step="0.1" min="0.1" />
             </label>
           </div>
           <div class="error-msg" id="beam-error" role="alert">
-            Error: P must be ≥ 0, 0° ≤ θ ≤ 90°, L must be &gt; 0, and 0 ≤ a ≤ L.
+            Error: $P \ge 0$, $0^\circ \le \theta \le 90^\circ$, $L > 0$, and $0 \le a \le L$.
           </div>
         </div>
       </div>
@@ -304,21 +338,24 @@
 
         <div class="final-grid">
           <div class="final-box">
-            <span>Horizontal Reaction (Ax)</span>
-            <id="out-Ax">0.00 kN</>
+            <span>Horizontal Reaction ($A_x$)</span>
+            <strong id="out-Ax">0.00 kN</strong>
           </div>
           <div class="final-box">
-            <span>Vertical Reaction at A (Ay)</span>
-            <id="out-Ay">0.00 kN</>
+            <span>Vertical Reaction at A ($A_y$)</span>
+            <strong id="out-Ay">0.00 kN</strong>
           </div>
           <div class="final-box">
-            <span>Vertical Reaction at B (By)</span>
-            <id="out-By">0.00 kN</>
+            <span>Vertical Reaction at B ($B_y$)</span>
+            <strong id="out-By">0.00 kN</strong>
           </div>
         </div>
       </div>
     </section>
   </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <script>
     (() => {
@@ -330,6 +367,18 @@
       const LOAD_LEN = 80;
 
       const byId = (id) => document.getElementById(id);
+
+      function renderMath(targetEl) {
+        if (typeof window.renderMathInElement === "function" && targetEl) {
+          window.renderMathInElement(targetEl, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
 
       function updateDiagram(a, L, thetaDeg) {
         const Lsafe = Number.isFinite(L) && L > 0 ? L : 1;
@@ -371,18 +420,18 @@
       }
 
       function solveBeam() {
-        const P = parseFloat(byId("beam-P").value);
-        const thetaDeg = parseFloat(byId("beam-theta").value);
-        const a = parseFloat(byId("beam-a").value);
-        const L = parseFloat(byId("beam-L").value);
+        const P = Number.parseFloat(byId("beam-P").value);
+        const thetaDeg = Number.parseFloat(byId("beam-theta").value);
+        const a = Number.parseFloat(byId("beam-a").value);
+        const L = Number.parseFloat(byId("beam-L").value);
         const errorBox = byId("beam-error");
         const stepsList = byId("beam-steps");
 
         if (
-          Number.isNaN(P) ||
-          Number.isNaN(thetaDeg) ||
-          Number.isNaN(a) ||
-          Number.isNaN(L) ||
+          !Number.isFinite(P) ||
+          !Number.isFinite(thetaDeg) ||
+          !Number.isFinite(a) ||
+          !Number.isFinite(L) ||
           P < 0 ||
           thetaDeg < 0 ||
           thetaDeg > 90 ||
@@ -391,7 +440,7 @@
           a > L
         ) {
           errorBox.style.display = "block";
-          stepsList.innerHTML = "";
+          stepsList.replaceChildren();
           byId("out-Ax").textContent = "—";
           byId("out-Ay").textContent = "—";
           byId("out-By").textContent = "—";
@@ -409,13 +458,32 @@
         const By = momentPyAboutA / L;
         const Ay = Py - By;
 
-        stepsList.innerHTML = `
-          <li><strong>Angle Conversion:</strong> θ = ${thetaDeg.toFixed(2)}° × (π / 180) = ${thetaRad.toFixed(4)} rad</li>
-          <li><strong>Force Components:</strong> P<sub>x</sub> = ${P.toFixed(2)} cos(${thetaDeg}°) = <strong>${Px.toFixed(3)} kN (←)</strong>; &nbsp; P<sub>y</sub> = ${P.toFixed(2)} sin(${thetaDeg}°) = <strong>${Py.toFixed(3)} kN (↓)</strong></li>
-          <li><strong>Horizontal Equilibrium (ΣF<sub>x</sub> = 0):</strong> A<sub>x</sub> − ${Px.toFixed(3)} = 0 ⇒ A<sub>x</sub> = <strong>${Ax.toFixed(3)} kN (→)</strong></li>
-          <li><strong>Moment About Pin A (ΣM<sub>A</sub> = 0, ↺+):</strong> B<sub>y</sub>(${L.toFixed(2)} m) − (${Py.toFixed(3)} kN)(${a.toFixed(2)} m) = 0 ⇒ B<sub>y</sub> = ${momentPyAboutA.toFixed(3)} / ${L.toFixed(2)} = <strong>${By.toFixed(3)} kN (↑)</strong></li>
-          <li><strong>Vertical Equilibrium (ΣF<sub>y</sub> = 0):</strong> A<sub>y</sub> + ${By.toFixed(3)} − ${Py.toFixed(3)} = 0 ⇒ A<sub>y</sub> = <strong>${Ay.toFixed(3)} kN (↑)</strong></li>
-        `;
+        const pStr = P.toFixed(2);
+        const thStr = thetaDeg.toFixed(2);
+        const radStr = thetaRad.toFixed(4);
+        const pxStr = Px.toFixed(3);
+        const pyStr = Py.toFixed(3);
+        const aStr = a.toFixed(2);
+        const lStr = L.toFixed(2);
+        const mStr = momentPyAboutA.toFixed(3);
+        const byStr = By.toFixed(3);
+        const ayStr = Ay.toFixed(3);
+
+        const stepTexts = [
+          String.raw`Angle conversion: $\theta = ${thStr}^\circ \times \dfrac{\pi}{180} = ${radStr}\,\text{rad}$`,
+          String.raw`Force components: $P_x = ${pStr}\cos(${thStr}^\circ) = ${pxStr}\,\text{kN} \leftarrow$ and $P_y = ${pStr}\sin(${thStr}^\circ) = ${pyStr}\,\text{kN} \downarrow$`,
+          String.raw`Horizontal equilibrium ($\sum F_x = 0, \rightarrow +$): $A_x - ${pxStr} = 0 \implies A_x = ${pxStr}\,\text{kN} \rightarrow$`,
+          String.raw`Moment about Pin A ($\sum M_A = 0, \circlearrowleft +$): $B_y(${lStr}\,\text{m}) - (${pyStr}\,\text{kN})(${aStr}\,\text{m}) = 0 \implies B_y = \dfrac{${mStr}}{${lStr}} = ${byStr}\,\text{kN} \uparrow$`,
+          String.raw`Vertical equilibrium ($\sum F_y = 0, \uparrow +$): $A_y + ${byStr} - ${pyStr} = 0 \implies A_y = ${ayStr}\,\text{kN} \uparrow$`
+        ];
+
+        const items = stepTexts.map((tex) => {
+          const li = document.createElement("li");
+          li.textContent = tex;
+          return li;
+        });
+        stepsList.replaceChildren(...items);
+        renderMath(stepsList);
 
         byId("out-Ax").textContent = `${Math.abs(Ax).toFixed(2)} kN ${Ax >= 0 ? "(→)" : "(←)"}`;
         byId("out-Ay").textContent = `${Math.abs(Ay).toFixed(2)} kN ${Ay >= 0 ? "(↑)" : "(↓)"}`;
@@ -424,11 +492,23 @@
         updateDiagram(a, L, thetaDeg);
       }
 
-      ["beam-P", "beam-theta", "beam-a", "beam-L"].forEach((id) => {
-        byId(id).addEventListener("input", solveBeam);
-      });
+      function init() {
+        ["beam-P", "beam-theta", "beam-a", "beam-L"].forEach((id) => {
+          const el = byId(id);
+          el.addEventListener("input", solveBeam);
+          el.addEventListener("change", solveBeam);
+        });
 
-      solveBeam();
+        solveBeam();
+        renderMath(document.body);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+      window.addEventListener("load", () => renderMath(document.body));
     })();
   </script>
 </body>
