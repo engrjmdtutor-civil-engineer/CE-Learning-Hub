@@ -2052,5 +2052,13 @@ const SOLVERS_DATA = [
     summary: "Interactive SI solver for reactions, force components, and step-by-step equilibrium.",
     url: "solvers/udl-point.html",
     openInNewTab: false
+  },
+  {
+    id: "frame1",
+    course: "statics",
+    title: "Analysis of Frame Sample Problem 1",
+    summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
+    url: "frame1.html",
+    openInNewTab: false
   }
 ];
