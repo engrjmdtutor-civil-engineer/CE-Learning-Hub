@@ -249,26 +249,66 @@
       background: linear-gradient(180deg, #fbfdff 0%, var(--surface-subtle) 100%);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 1.1rem;
+      padding: 1.05rem 1.1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.7rem;
+    }
+
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .diagram-hint {
+      font-weight: 600;
+      color: var(--blue-accent);
     }
 
     .diagram-panel svg {
       display: block;
       width: 100%;
-      max-width: 480px;
+      max-width: 490px;
       height: auto;
       margin: auto;
+      user-select: none;
+    }
+
+    .interactive-part {
+      cursor: pointer;
+      transition: filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .interactive-part:hover,
+    .interactive-part:focus-visible {
+      filter: drop-shadow(0 0 5px rgba(30, 86, 160, 0.45));
+      outline: none;
+    }
+
+    .diagram-readout {
+      min-height: 2.35rem;
+      background: var(--blue-soft);
+      border: 1px solid rgba(30, 86, 160, 0.22);
+      color: var(--navy-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.48rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
     }
 
     .diagram-caption {
       font-size: 0.82rem;
       color: var(--text-muted);
       text-align: center;
-      padding-top: 0.7rem;
+      padding-top: 0.65rem;
       border-top: 1px dashed var(--border-input);
     }
 
@@ -578,12 +618,17 @@
 
       <div class="upper-grid">
         <figure class="diagram-panel">
+          <div class="diagram-toolbar">
+            <span>Interactive Schematic (Scales with Geometry)</span>
+            <span class="diagram-hint">Click or focus any joint, member, or load</span>
+          </div>
+
           <svg
             id="frame-diagram-svg"
-            viewBox="0 0 460 270"
+            viewBox="0 0 460 272"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
-            aria-label="Frame with member ACE pinned at A, roller at B, pin at C connecting member BCD, inclined link DE, and downward load P on bar BCD."
+            aria-label="Interactive frame diagram with pin A, roller B, pin C, member ACE, horizontal member BCD, inclined link DE, and downward load P."
           >
             <!-- Coordinate Axes (+x, +y) -->
             <line x1="16" y1="44" x2="48" y2="44" stroke="#1e56a0" stroke-width="2" stroke-linecap="round" />
@@ -595,86 +640,109 @@
             <text x="22" y="18" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
 
             <!-- Top Pin Support A -->
-            <rect x="130" y="12" width="36" height="10" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
-            <circle cx="148" cy="28" r="5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
-            <text x="158" y="25" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
+            <g id="part-pinA" class="interactive-part" tabindex="0" role="button" aria-label="Pin support A">
+              <rect id="svg-supportA-wall" x="126" y="12" width="44" height="10" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
+              <circle id="svg-pinA" cx="148" cy="28" r="5.5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+              <text id="svg-labelA" x="159" y="25" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
+            </g>
 
             <!-- Left Roller Support B -->
-            <rect x="44" y="80" width="10" height="34" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
-            <circle cx="62" cy="97" r="7" fill="#cbd5e1" stroke="#0a192f" stroke-width="2" />
-            <circle cx="62" cy="97" r="2.5" fill="#0a192f" />
-            <text x="58" y="83" font-size="11" font-weight="800" fill="#0a192f">B</text>
+            <g id="part-rollerB" class="interactive-part" tabindex="0" role="button" aria-label="Roller support B">
+              <rect x="38" y="78" width="10" height="38" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
+              <circle id="svg-rollerB" cx="56" cy="97" r="7" fill="#cbd5e1" stroke="#0a192f" stroke-width="2" />
+              <circle id="svg-rollerB-dot" cx="56" cy="97" r="2.5" fill="#0a192f" />
+              <text id="svg-labelB" x="56" y="83" font-size="11" font-weight="800" fill="#0a192f" text-anchor="middle">B</text>
+            </g>
 
             <!-- Member ACE -->
-            <polyline
-              points="148,28 148,184 228,184"
-              fill="none"
-              stroke="#0a192f"
-              stroke-width="7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <polyline
-              points="148,28 148,184 228,184"
-              fill="none"
-              stroke="#bae6fd"
-              stroke-width="3.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+            <g id="part-memberACE" class="interactive-part" tabindex="0" role="button" aria-label="Member ACE">
+              <polyline
+                id="svg-ace-outer"
+                points="148,28 148,184 228,184"
+                fill="none"
+                stroke="#0a192f"
+                stroke-width="7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <polyline
+                id="svg-ace-inner"
+                points="148,28 148,184 228,184"
+                fill="none"
+                stroke="#bae6fd"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </g>
 
-            <!-- Link B-C extension into pin C -->
-            <line x1="62" y1="97" x2="116" y2="132" stroke="#0a192f" stroke-width="6.5" stroke-linecap="round" />
-            <line x1="62" y1="97" x2="116" y2="132" stroke="#bae6fd" stroke-width="3" stroke-linecap="round" />
-
-            <!-- Horizontal Member BCD -->
-            <line x1="116" y1="132" x2="348" y2="132" stroke="#0a192f" stroke-width="7" stroke-linecap="round" />
-            <line x1="116" y1="132" x2="348" y2="132" stroke="#93c5fd" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Horizontal Member BCD (and roller link) -->
+            <g id="part-memberBCD" class="interactive-part" tabindex="0" role="button" aria-label="Member BCD">
+              <line id="svg-linkBC-outer" x1="56" y1="97" x2="148" y2="132" stroke="#0a192f" stroke-width="6" stroke-linecap="round" />
+              <line id="svg-linkBC-inner" x1="56" y1="97" x2="148" y2="132" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round" />
+              <line id="svg-bcd-outer" x1="148" y1="132" x2="348" y2="132" stroke="#0a192f" stroke-width="7" stroke-linecap="round" />
+              <line id="svg-bcd-inner" x1="148" y1="132" x2="348" y2="132" stroke="#93c5fd" stroke-width="3.5" stroke-linecap="round" />
+            </g>
 
             <!-- Inclined Link DE -->
-            <line x1="228" y1="184" x2="348" y2="132" stroke="#1e56a0" stroke-width="5.5" stroke-linecap="round" />
-            <line x1="228" y1="184" x2="348" y2="132" stroke="#dbeafe" stroke-width="2" stroke-linecap="round" />
+            <g id="part-linkDE" class="interactive-part" tabindex="0" role="button" aria-label="Two-force link DE">
+              <line id="svg-de-outer" x1="228" y1="184" x2="348" y2="132" stroke="#1e56a0" stroke-width="6" stroke-linecap="round" />
+              <line id="svg-de-inner" x1="228" y1="184" x2="348" y2="132" stroke="#dbeafe" stroke-width="2.2" stroke-linecap="round" />
+            </g>
 
             <!-- Pins C, D, E -->
-            <circle cx="148" cy="132" r="4.5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
-            <text x="156" y="125" font-size="11" font-weight="800" fill="#0a192f">C</text>
+            <g id="part-pinC" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint C">
+              <circle id="svg-pinC" cx="148" cy="132" r="5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+              <text id="svg-labelC" x="157" y="125" font-size="11" font-weight="800" fill="#0a192f">C</text>
+            </g>
 
-            <circle cx="348" cy="132" r="4.5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
-            <text x="355" y="125" font-size="11" font-weight="800" fill="#0a192f">D</text>
+            <g id="part-pinD" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint D">
+              <circle id="svg-pinD" cx="348" cy="132" r="5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+              <text id="svg-labelD" x="356" y="125" font-size="11" font-weight="800" fill="#0a192f">D</text>
+            </g>
 
-            <circle cx="228" cy="184" r="4.5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
-            <text x="228" y="200" font-size="11" font-weight="800" fill="#0a192f" text-anchor="middle">E</text>
+            <g id="part-pinE" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint E">
+              <circle id="svg-pinE" cx="228" cy="184" r="5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+              <text id="svg-labelE" x="228" y="200" font-size="11" font-weight="800" fill="#0a192f" text-anchor="middle">E</text>
+            </g>
 
             <!-- Applied Load P -->
-            <line x1="228" y1="66" x2="228" y2="122" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
-            <polygon points="228,128 222,117 234,117" fill="#dc2626" />
-            <rect x="190" y="45" width="76" height="19" rx="5" fill="#0a192f" />
-            <text id="svg-p-label" x="228" y="58" font-size="10.5" font-weight="700" fill="#facc15" text-anchor="middle">P = 480 N</text>
+            <g id="part-loadP" class="interactive-part" tabindex="0" role="button" aria-label="Applied downward load P">
+              <line id="svg-p-line" x1="228" y1="68" x2="228" y2="122" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
+              <polygon id="svg-p-head" points="228,128 222,117 234,117" fill="#dc2626" />
+              <rect id="svg-p-box" x="188" y="46" width="80" height="19" rx="5" fill="#0a192f" />
+              <text id="svg-p-label" x="228" y="59" font-size="10.5" font-weight="700" fill="#facc15" text-anchor="middle">P = 480 N</text>
+            </g>
 
             <!-- Vertical Dimension Lines on Left -->
-            <line x1="88" y1="28" x2="88" y2="97" stroke="#475569" stroke-width="1.2" />
-            <text id="svg-yAB-label" x="84" y="66" font-size="9.5" font-weight="700" fill="#334155" text-anchor="end">160</text>
+            <line x1="88" y1="28" x2="88" y2="184" stroke="#475569" stroke-width="1.2" />
+            <line x1="84" y1="28" x2="92" y2="28" stroke="#475569" stroke-width="1.2" />
+            <line id="svg-dim-tickB" x1="84" y1="97" x2="92" y2="97" stroke="#475569" stroke-width="1.2" />
+            <line id="svg-dim-tickC" x1="84" y1="132" x2="92" y2="132" stroke="#475569" stroke-width="1.2" />
+            <line id="svg-dim-tickE" x1="84" y1="184" x2="92" y2="184" stroke="#475569" stroke-width="1.2" />
 
-            <line x1="88" y1="97" x2="88" y2="132" stroke="#475569" stroke-width="1.2" />
-            <text id="svg-yBC-label" x="84" y="118" font-size="9.5" font-weight="700" fill="#334155" text-anchor="end">60</text>
-
-            <line x1="88" y1="132" x2="88" y2="184" stroke="#475569" stroke-width="1.2" />
-            <text id="svg-yCE-label" x="84" y="162" font-size="9.5" font-weight="700" fill="#334155" text-anchor="end">80</text>
+            <text id="svg-yAB-label" x="81" y="66" font-size="9.5" font-weight="700" fill="#334155" text-anchor="end">160</text>
+            <text id="svg-yBC-label" x="81" y="118" font-size="9.5" font-weight="700" fill="#334155" text-anchor="end">60</text>
+            <text id="svg-yCE-label" x="81" y="162" font-size="9.5" font-weight="700" fill="#334155" text-anchor="end">80</text>
 
             <!-- Angle alpha indicator near D -->
-            <line x1="285" y1="132" x2="348" y2="132" stroke="#1e56a0" stroke-width="1" stroke-dasharray="3,2" />
-            <text id="svg-alpha-label" x="312" y="162" font-size="10" font-weight="700" fill="#1e56a0">α = 28.07°</text>
+            <line id="svg-alpha-base" x1="288" y1="132" x2="348" y2="132" stroke="#1e56a0" stroke-width="1" stroke-dasharray="3,2" />
+            <text id="svg-alpha-label" x="314" y="164" font-size="10" font-weight="700" fill="#1e56a0" text-anchor="middle">α = 28.07°</text>
 
             <!-- Horizontal Dimensions at Bottom -->
-            <line x1="148" y1="238" x2="228" y2="238" stroke="#0a192f" stroke-width="1.4" />
-            <line x1="148" y1="188" x2="148" y2="244" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
-            <line x1="228" y1="204" x2="228" y2="244" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
-            <text id="svg-xCE-label" x="188" y="233" font-size="10" font-weight="700" fill="#0a192f" text-anchor="middle">100 mm</text>
+            <line id="svg-hdim-line" x1="148" y1="242" x2="348" y2="242" stroke="#0a192f" stroke-width="1.4" />
+            <line id="svg-hdim-left" x1="148" y1="188" x2="148" y2="248" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
+            <line id="svg-hdim-mid" x1="228" y1="205" x2="228" y2="248" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
+            <line id="svg-hdim-right" x1="348" y1="138" x2="348" y2="248" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
 
-            <line x1="228" y1="238" x2="348" y2="238" stroke="#0a192f" stroke-width="1.4" />
-            <line x1="348" y1="138" x2="348" y2="244" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
-            <text id="svg-xED-label" x="288" y="233" font-size="10" font-weight="700" fill="#0a192f" text-anchor="middle">150 mm</text>
+            <text id="svg-xCE-label" x="188" y="236" font-size="10" font-weight="700" fill="#0a192f" text-anchor="middle">100 mm</text>
+            <text id="svg-xED-label" x="288" y="236" font-size="10" font-weight="700" fill="#0a192f" text-anchor="middle">150 mm</text>
           </svg>
+
+          <div id="diagram-readout" class="diagram-readout" role="status" aria-live="polite">
+            Select any joint, member, or load on the diagram to inspect its role in the equilibrium equations.
+          </div>
+
           <figcaption class="diagram-caption">
             First find roller reaction $B_x$ from overall equilibrium ($\sum M_A = 0$), then isolate member $BCD$ with link $DE$ assumed in tension ($F_{DE}$). Negative $F_{DE}$ indicates compression.
           </figcaption>
@@ -796,8 +864,12 @@
           maximumFractionDigits: dec
         });
 
+      let latestReadoutLatex = "";
+      let partDescriptions = {};
+
       function renderMath(el) {
-        if (typeof window.renderMathInElement === "function" && el) {
+        if (!el) return;
+        if (typeof window.renderMathInElement === "function") {
           window.renderMathInElement(el, {
             delimiters: [
               { left: "$$", right: "$$", display: true },
@@ -806,6 +878,14 @@
             throwOnError: false
           });
         }
+      }
+
+      function setDiagramReadout(latexStr) {
+        latestReadoutLatex = latexStr;
+        const readout = byId("diagram-readout");
+        if (!readout) return;
+        readout.textContent = latexStr;
+        renderMath(readout);
       }
 
       function formatSignedArrow(val, posSymbol, negSymbol) {
@@ -858,6 +938,207 @@
           window.history.back();
         } else {
           window.location.href = "../index.html#view-calculators";
+        }
+      }
+
+      function updateInteractiveGeometry({ P, yAB, yBC, yCE, xCE, xED, Bx, FDE, stateLabel, Cx, Cy, alphaDeg }) {
+        // Map physical dimensions into clean SVG coordinates
+        const xStem = 152;
+        const maxRightX = 368;
+        const totalHoriz = Math.max(xCE + xED, 20);
+        const horizScale = (maxRightX - xStem) / totalHoriz;
+
+        const xE = xStem + xCE * horizScale;
+        const xD = Math.min(392, xE + xED * horizScale);
+
+        const yA = 28;
+        const maxBottomY = 192;
+        const totalVert = Math.max(yAB + yBC + yCE, 20);
+        const vertScale = (maxBottomY - yA) / totalVert;
+
+        const yB = yA + yAB * vertScale;
+        const yC = yB + yBC * vertScale;
+        const yE = Math.min(204, yC + yCE * vertScale);
+        const yD = yC;
+
+        const xRoller = 56;
+
+        // Pin A & support
+        byId("svg-supportA-wall").setAttribute("x", String(xStem - 22));
+        byId("svg-supportA-wall").setAttribute("y", String(yA - 16));
+        byId("svg-pinA").setAttribute("cx", String(xStem));
+        byId("svg-pinA").setAttribute("cy", String(yA));
+        byId("svg-labelA").setAttribute("x", String(xStem + 10));
+        byId("svg-labelA").setAttribute("y", String(yA - 3));
+
+        // Roller B
+        byId("svg-rollerB").setAttribute("cx", String(xRoller));
+        byId("svg-rollerB").setAttribute("cy", String(yB));
+        byId("svg-rollerB-dot").setAttribute("cx", String(xRoller));
+        byId("svg-rollerB-dot").setAttribute("cy", String(yB));
+        byId("svg-labelB").setAttribute("x", String(xRoller));
+        byId("svg-labelB").setAttribute("y", String(yB - 13));
+
+        // Member ACE
+        const acePts = `${xStem},${yA} ${xStem},${yE} ${xE},${yE}`;
+        byId("svg-ace-outer").setAttribute("points", acePts);
+        byId("svg-ace-inner").setAttribute("points", acePts);
+
+        // Link B-C & Member BCD
+        byId("svg-linkBC-outer").setAttribute("x1", String(xRoller));
+        byId("svg-linkBC-outer").setAttribute("y1", String(yB));
+        byId("svg-linkBC-outer").setAttribute("x2", String(xStem));
+        byId("svg-linkBC-outer").setAttribute("y2", String(yC));
+
+        byId("svg-linkBC-inner").setAttribute("x1", String(xRoller));
+        byId("svg-linkBC-inner").setAttribute("y1", String(yB));
+        byId("svg-linkBC-inner").setAttribute("x2", String(xStem));
+        byId("svg-linkBC-inner").setAttribute("y2", String(yC));
+
+        byId("svg-bcd-outer").setAttribute("x1", String(xStem));
+        byId("svg-bcd-outer").setAttribute("y1", String(yC));
+        byId("svg-bcd-outer").setAttribute("x2", String(xD));
+        byId("svg-bcd-outer").setAttribute("y2", String(yD));
+
+        byId("svg-bcd-inner").setAttribute("x1", String(xStem));
+        byId("svg-bcd-inner").setAttribute("y1", String(yC));
+        byId("svg-bcd-inner").setAttribute("x2", String(xD));
+        byId("svg-bcd-inner").setAttribute("y2", String(yD));
+
+        // Link DE
+        byId("svg-de-outer").setAttribute("x1", String(xE));
+        byId("svg-de-outer").setAttribute("y1", String(yE));
+        byId("svg-de-outer").setAttribute("x2", String(xD));
+        byId("svg-de-outer").setAttribute("y2", String(yD));
+
+        byId("svg-de-inner").setAttribute("x1", String(xE));
+        byId("svg-de-inner").setAttribute("y1", String(yE));
+        byId("svg-de-inner").setAttribute("x2", String(xD));
+        byId("svg-de-inner").setAttribute("y2", String(yD));
+
+        // Pins C, D, E
+        byId("svg-pinC").setAttribute("cx", String(xStem));
+        byId("svg-pinC").setAttribute("cy", String(yC));
+        byId("svg-labelC").setAttribute("x", String(xStem + 9));
+        byId("svg-labelC").setAttribute("y", String(yC - 7));
+
+        byId("svg-pinD").setAttribute("cx", String(xD));
+        byId("svg-pinD").setAttribute("cy", String(yD));
+        byId("svg-labelD").setAttribute("x", String(xD + 8));
+        byId("svg-labelD").setAttribute("y", String(yD - 7));
+
+        byId("svg-pinE").setAttribute("cx", String(xE));
+        byId("svg-pinE").setAttribute("cy", String(yE));
+        byId("svg-labelE").setAttribute("x", String(xE));
+        byId("svg-labelE").setAttribute("y", String(yE + 15));
+
+        // Load P at xE
+        const pTopY = Math.max(46, yC - 62);
+        const pTipY = yC - 5;
+        byId("svg-p-line").setAttribute("x1", String(xE));
+        byId("svg-p-line").setAttribute("y1", String(pTopY + 18));
+        byId("svg-p-line").setAttribute("x2", String(xE));
+        byId("svg-p-line").setAttribute("y2", String(pTipY - 6));
+
+        byId("svg-p-head").setAttribute(
+          "points",
+          `${xE},${pTipY} ${xE - 6},${pTipY - 10} ${xE + 6},${pTipY - 10}`
+        );
+        byId("svg-p-box").setAttribute("x", String(xE - 40));
+        byId("svg-p-box").setAttribute("y", String(pTopY - 2));
+        byId("svg-p-label").setAttribute("x", String(xE));
+        byId("svg-p-label").setAttribute("y", String(pTopY + 11));
+        byId("svg-p-label").textContent = `P = ${fmt(P, 0)} N`;
+
+        // Left vertical dimensions
+        const dimLeftX = 92;
+        byId("svg-dim-tickB").setAttribute("y1", String(yB));
+        byId("svg-dim-tickB").setAttribute("y2", String(yB));
+        byId("svg-dim-tickC").setAttribute("y1", String(yC));
+        byId("svg-dim-tickC").setAttribute("y2", String(yC));
+        byId("svg-dim-tickE").setAttribute("y1", String(yE));
+        byId("svg-dim-tickE").setAttribute("y2", String(yE));
+        byId("svg-hdim-left").parentNode.querySelector('line[x1="88"]').setAttribute("y2", String(yE));
+
+        byId("svg-yAB-label").setAttribute("x", String(dimLeftX - 7));
+        byId("svg-yAB-label").setAttribute("y", String((yA + yB) / 2 + 3));
+        byId("svg-yAB-label").textContent = `${fmt(yAB, 0)}`;
+
+        byId("svg-yBC-label").setAttribute("x", String(dimLeftX - 7));
+        byId("svg-yBC-label").setAttribute("y", String((yB + yC) / 2 + 3));
+        byId("svg-yBC-label").textContent = `${fmt(yBC, 0)}`;
+
+        byId("svg-yCE-label").setAttribute("x", String(dimLeftX - 7));
+        byId("svg-yCE-label").setAttribute("y", String((yC + yE) / 2 + 3));
+        byId("svg-yCE-label").textContent = `${fmt(yCE, 0)}`;
+
+        // Angle alpha near D
+        const baseStartX = Math.max(xE + 12, xD - 58);
+        byId("svg-alpha-base").setAttribute("x1", String(baseStartX));
+        byId("svg-alpha-base").setAttribute("y1", String(yD));
+        byId("svg-alpha-base").setAttribute("x2", String(xD));
+        byId("svg-alpha-base").setAttribute("y2", String(yD));
+        byId("svg-alpha-label").setAttribute("x", String((baseStartX + xD) / 2));
+        byId("svg-alpha-label").setAttribute("y", String(Math.min(224, yE + 14)));
+        byId("svg-alpha-label").textContent = `α = ${fmt(alphaDeg, 2)}°`;
+
+        // Bottom horizontal dimensions
+        const hDimY = 244;
+        byId("svg-hdim-line").setAttribute("x1", String(xStem));
+        byId("svg-hdim-line").setAttribute("x2", String(xD));
+        byId("svg-hdim-line").setAttribute("y1", String(hDimY));
+        byId("svg-hdim-line").setAttribute("y2", String(hDimY));
+
+        byId("svg-hdim-left").setAttribute("x1", String(xStem));
+        byId("svg-hdim-left").setAttribute("x2", String(xStem));
+        byId("svg-hdim-left").setAttribute("y1", String(yE + 4));
+        byId("svg-hdim-left").setAttribute("y2", String(hDimY + 6));
+
+        byId("svg-hdim-mid").setAttribute("x1", String(xE));
+        byId("svg-hdim-mid").setAttribute("x2", String(xE));
+        byId("svg-hdim-mid").setAttribute("y1", String(yE + 18));
+        byId("svg-hdim-mid").setAttribute("y2", String(hDimY + 6));
+
+        byId("svg-hdim-right").setAttribute("x1", String(xD));
+        byId("svg-hdim-right").setAttribute("x2", String(xD));
+        byId("svg-hdim-right").setAttribute("y1", String(yD + 5));
+        byId("svg-hdim-right").setAttribute("y2", String(hDimY + 6));
+
+        byId("svg-xCE-label").setAttribute("x", String((xStem + xE) / 2));
+        byId("svg-xCE-label").setAttribute("y", String(hDimY - 5));
+        byId("svg-xCE-label").textContent = `${fmt(xCE, 0)} mm`;
+
+        byId("svg-xED-label").setAttribute("x", String((xE + xD) / 2));
+        byId("svg-xED-label").setAttribute("y", String(hDimY - 5));
+        byId("svg-xED-label").textContent = `${fmt(xED, 0)} mm`;
+
+        const fdeDesc =
+          Math.abs(FDE) < EPS
+            ? String.raw`0.00\,\text{N}`
+            : String.raw`${fmtComma(Math.abs(FDE))}\,\text{N}\;(\text{${stateLabel}})`;
+
+        partDescriptions = {
+          "part-pinA": String.raw`$\textbf{Pin A:}$ Moment center for overall frame equilibrium ($\sum M_A = 0$) to solve for roller reaction $B_x$.`,
+          "part-rollerB": String.raw`$\textbf{Roller B:}$ Provides horizontal reaction $B_x = ${fmtComma(Math.abs(Bx))}\,\text{N}\;${Math.abs(Bx) < EPS ? "" : Bx > 0 ? "\\rightarrow" : "\\leftarrow"}$.`,
+          "part-memberACE": String.raw`$\textbf{Member ACE:}$ Vertical column/corner bracket connected to pin $A$, pin $C$, and link $DE$ at $E$.`,
+          "part-memberBCD": String.raw`$\textbf{Member BCD:}$ Isolated in Steps 3–5 with $\sum M_C = 0$, $\sum F_x = 0$, and $\sum F_y = 0$.`,
+          "part-linkDE": String.raw`$\textbf{Link DE:}$ Two-force inclined link at $\alpha = ${fmt(alphaDeg, 2)}^\circ$; force $F_{DE} = ${fdeDesc}$.`,
+          "part-pinC": String.raw`$\textbf{Pin C:}$ Reaction components $C_x = ${formatSignedArrow(Cx, "\\rightarrow", "\\leftarrow")}$ and $C_y = ${formatSignedArrow(Cy, "\\uparrow", "\\downarrow")}$.`,
+          "part-pinD": String.raw`$\textbf{Pin D:}$ Connects member $BCD$ to two-force link $DE$.`,
+          "part-pinE": String.raw`$\textbf{Pin E:}$ Connects member $ACE$ to two-force link $DE$ at horizontal offset $x_{CE} = ${fmt(xCE, 0)}\,\text{mm}$.`,
+          "part-loadP": String.raw`$\textbf{Applied Load } P\textbf{:}$ Downward force of $${fmt(P, 0)}\,\text{N}$$ acting at horizontal offset $x_{CE} = ${fmt(xCE, 0)}\,\text{mm}$ from the vertical stem.`.replace(
+            `$${fmt(P, 0)}\\,\\text{N}$$`,
+            `$${fmt(P, 0)}\\,\\text{N}$`
+          )
+        };
+
+        if (latestReadoutLatex) {
+          const activeId = Object.keys(partDescriptions).find(
+            (id) => byId(id)?.dataset.selected === "true"
+          );
+          if (activeId) {
+            setDiagramReadout(partDescriptions[activeId]);
+          }
         }
       }
 
@@ -944,41 +1225,51 @@
         const FDE_mag = Math.abs(FDE);
         const stateLabel = FDE_mag < EPS ? "Zero" : FDE > 0 ? "T" : "C";
 
-        byId("svg-p-label").textContent = `P = ${fmt(P, 0)} N`;
-        byId("svg-yAB-label").textContent = `${fmt(yAB, 0)}`;
-        byId("svg-yBC-label").textContent = `${fmt(yBC, 0)}`;
-        byId("svg-yCE-label").textContent = `${fmt(yCE, 0)}`;
-        byId("svg-xCE-label").textContent = `${fmt(xCE, 0)} mm`;
-        byId("svg-xED-label").textContent = `${fmt(xED, 0)} mm`;
-        byId("svg-alpha-label").textContent = `α = ${fmt(alphaDeg, 2)}°`;
+        updateInteractiveGeometry({
+          P,
+          yAB,
+          yBC,
+          yCE,
+          xCE,
+          xED,
+          Bx,
+          FDE,
+          stateLabel,
+          Cx,
+          Cy,
+          alphaDeg
+        });
 
-        summaryEl.textContent = String.raw`Link $DE$ angle: $\alpha = \arctan(${fmt(yCE, 0)}/${fmt(xED, 0)}) = ${fmt(alphaDeg, 2)}^\circ$; Horizontal span $CD = ${fmt(xCD, 0)}\,\text{mm}$; Roller reaction $B_x = ${fmtComma(Math.abs(Bx))}\,\text{N}\;${Math.abs(Bx) < EPS ? "" : Bx > 0 ? "\\rightarrow" : "\\leftarrow"}$ (and $A_x = ${fmtComma(Math.abs(Ax))}\,\text{N}\;${Math.abs(Ax) < EPS ? "" : Ax > 0 ? "\\rightarrow" : "\\leftarrow"}$).`;
+        const bxArrow = Math.abs(Bx) < EPS ? "" : Bx > 0 ? "\\rightarrow" : "\\leftarrow";
+        const axArrow = Math.abs(Ax) < EPS ? "" : Ax > 0 ? "\\rightarrow" : "\\leftarrow";
+
+        summaryEl.textContent = String.raw`Link $DE$ angle: $\alpha = \arctan(${fmt(yCE, 0)}/${fmt(xED, 0)}) = ${fmt(alphaDeg, 2)}^\circ$ $\cdot$ Span $CD = ${fmt(xCD, 0)}\,\text{mm}$ $\cdot$ $B_x = ${fmtComma(Math.abs(Bx))}\,\text{N}\;${bxArrow}$ $\cdot$ $A_x = ${fmtComma(Math.abs(Ax))}\,\text{N}\;${axArrow}$`;
         renderMath(summaryEl);
 
         const stepItems = [
           buildStepItem(
             "Step 1 — Frame",
-            String.raw`$\sum M_A = 0 \; (\circlearrowleft +)$ on the entire frame: $\quad B_x(${fmt(yAB, 0)}) - ${fmt(P, 0)}(${fmt(xCE, 0)}) = 0 \implies B_x = ${fmtComma(Math.abs(Bx))}\,\text{N}\;${Math.abs(Bx) < EPS ? "" : Bx > 0 ? "\\rightarrow" : "\\leftarrow"}$ (and $A_x = ${fmtComma(Math.abs(Ax))}\,\text{N}\;${Math.abs(Ax) < EPS ? "" : Ax > 0 ? "\\rightarrow" : "\\leftarrow"}$).`,
+            String.raw`$\sum M_A = 0\;(\circlearrowleft +)$ on the entire frame: $\quad B_x(${fmt(yAB, 0)}) - ${fmt(P, 0)}(${fmt(xCE, 0)}) = 0 \implies B_x = ${fmtComma(Math.abs(Bx))}\,\text{N}\;${bxArrow}$ and $A_x = ${fmtComma(Math.abs(Ax))}\,\text{N}\;${axArrow}$.`,
             false
           ),
           buildStepItem(
             "Step 2 — Angle",
-            String.raw`Link $DE$ slope angle: $\quad \alpha = \arctan\!\left(\dfrac{${fmt(yCE, 0)}}{${fmt(xED, 0)}}\right) = ${fmt(alphaDeg, 2)}^\circ$ with arm $CD = ${fmt(xCE, 0)} + ${fmt(xED, 0)} = ${fmt(xCD, 0)}\,\text{mm}$.`,
+            String.raw`Link $DE$ slope angle: $\quad \alpha = \arctan\!\left(\dfrac{${fmt(yCE, 0)}}{${fmt(xED, 0)}}\right) = ${fmt(alphaDeg, 2)}^\circ$, with moment arm $CD = ${fmt(xCE, 0)} + ${fmt(xED, 0)} = ${fmt(xCD, 0)}\,\text{mm}$.`,
             false
           ),
           buildStepItem(
             "Step 3 — Link DE",
-            String.raw`$\sum M_C = 0 \; (\circlearrowleft +)$ on member $BCD$: $\quad -(${fmtComma(Bx)})(${fmt(yBC, 0)}) - (${fmt(P, 0)})(${fmt(xCE, 0)}) - (${fmt(xCD, 0)}\sin ${fmt(alphaDeg, 2)}^\circ)\,F_{DE} = 0 \implies F_{DE} = ${fmtComma(FDE_mag)}\,\text{N}\;(\text{${stateLabel}})$.`,
+            String.raw`$\sum M_C = 0\;(\circlearrowleft +)$ on member $BCD$: $\quad -(${fmtComma(Bx)})(${fmt(yBC, 0)}) - (${fmt(P, 0)})(${fmt(xCE, 0)}) - (${fmt(xCD, 0)}\sin ${fmt(alphaDeg, 2)}^\circ)\,F_{DE} = 0 \implies F_{DE} = ${fmtComma(FDE_mag)}\,\text{N}\;(\text{${stateLabel}})$.`,
             true
           ),
           buildStepItem(
             "Step 4 — Pin C",
-            String.raw`Force at $D$ from link (physical): $F_{DE,x} = -F_{DE}\cos\alpha = ${fmtComma(fdeX)}\,\text{N}$, $F_{DE,y} = -F_{DE}\sin\alpha = ${fmtComma(fdeY)}\,\text{N}$. Then $\sum F_x = 0 \; (\rightarrow +)$ on $BCD$: $\quad C_x + (${fmtComma(Bx)}) + (${fmtComma(fdeX)}) = 0 \implies C_x = ${formatSignedArrow(Cx, "\\rightarrow", "\\leftarrow")}$.`,
+            String.raw`Link $DE$ components at $D$: $F_{DE,x} = -F_{DE}\cos\alpha = ${fmtComma(fdeX)}\,\text{N}$, $F_{DE,y} = -F_{DE}\sin\alpha = ${fmtComma(fdeY)}\,\text{N}$. Then $\sum F_x = 0\;(\rightarrow +)$ on $BCD$: $\quad C_x + (${fmtComma(Bx)}) + (${fmtComma(fdeX)}) = 0 \implies C_x = ${formatSignedArrow(Cx, "\\rightarrow", "\\leftarrow")}$.`,
             true
           ),
           buildStepItem(
             "Step 5 — Pin C",
-            String.raw`$\sum F_y = 0 \; (\uparrow +)$ on $BCD$: $\quad C_y - ${fmt(P, 0)} + (${fmtComma(fdeY)}) = 0 \implies C_y = ${formatSignedArrow(Cy, "\\uparrow", "\\downarrow")}$.`,
+            String.raw`$\sum F_y = 0\;(\uparrow +)$ on $BCD$: $\quad C_y - ${fmt(P, 0)} + (${fmtComma(fdeY)}) = 0 \implies C_y = ${formatSignedArrow(Cy, "\\uparrow", "\\downarrow")}$.`,
             true
           )
         ];
@@ -992,6 +1283,30 @@
             : `${fmtPlainComma(FDE_mag)} N (${stateLabel})`;
         resCx.textContent = formatPlainSignedArrow(Cx, "→", "←");
         resCy.textContent = formatPlainSignedArrow(Cy, "↑", "↓");
+      }
+
+      function setupDiagramInteractions() {
+        document.querySelectorAll(".interactive-part").forEach((el) => {
+          const activate = () => {
+            document.querySelectorAll(".interactive-part").forEach((item) => {
+              delete item.dataset.selected;
+            });
+            el.dataset.selected = "true";
+            if (partDescriptions[el.id]) {
+              setDiagramReadout(partDescriptions[el.id]);
+            }
+          };
+
+          el.addEventListener("click", activate);
+          el.addEventListener("mouseenter", activate);
+          el.addEventListener("focus", activate);
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              activate();
+            }
+          });
+        });
       }
 
       function init() {
@@ -1019,6 +1334,7 @@
           });
         });
 
+        setupDiagramInteractions();
         solveFrame();
         renderMath(document.body);
       }
