@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="ENGR. JMD — Civil Engineering lecture videos, printable formula sheets, and interactive problem solvers for Strength of Materials, Steel Design, and Hydraulics." />
+  <meta name="description" content="ENGR. JMD — Civil Engineering lecture videos, printable formula sheets, and interactive problem solvers across civil engineering courses." />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#0a192f" />
   <title>ENGR. JMD — Civil Engineering Lecture &amp; Formula Hub</title>
@@ -13,48 +13,48 @@
   <!-- Perf: warm up the CDN before the KaTeX stylesheet request -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
-  <!-- FIX: Accessibility + fallback utilities are placed BEFORE styles.css so
-       that, when styles.css loads successfully, its rules win on specificity
-       ties (later source order). Previously the fallback came AFTER styles.css
-       and was overriding design tokens — avatar width/height (breaking the
-       responsive 148px rule on mobile), card padding, grid gap, link display,
-       border widths, etc. The fallback still applies whenever styles.css fails
-       to load, because nothing else competes with it then. -->
+  <!-- Fallback & accessibility utilities placed before styles.css so styles.css
+       wins when loaded while a clean baseline still applies if CSS fails. -->
   <style>
     .skip-link{position:absolute;top:0;left:-9999px;z-index:9999;padding:10px 16px;background:#0a192f;color:#fff;font-weight:700;text-decoration:none;border-radius:0 0 8px 0}
     .skip-link:focus{left:0}
     .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
-    /* Hide the course filter / search bar when Home or Interactive Problem Solvers
-       is active. This rule works without JavaScript in supporting browsers.
-       Specificity (1,2,0) beats `.controls-bar { display: flex }` from styles.css. */
     body:has(#view-home.active) .controls-bar,
     body:has(#view-calculators.active) .controls-bar{display:none}
-
-    /* Ensure the `hidden` attribute always wins over any author `display`
-       declaration from styles.css (e.g. `.controls-bar{display:flex}`).
-       Without this, the JS fallback for browsers lacking :has() silently fails. */
     .controls-bar[hidden]{display:none!important}
 
-    /* Align top hero card width cleanly with the two-column profile grid below */
-    #view-home .home-hero{width:100%;max-width:100%;box-sizing:border-box}
+    .home-hero{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #facc15;border-radius:12px;padding:24px;margin:20px 0 22px;box-shadow:0 4px 16px rgba(10,25,47,.05)}
+    .home-eyebrow,.home-tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+    .home-eyebrow,.home-tag--navy{background:#eff6ff;color:#0a192f;border:1px solid #bfdbfe}
+    .home-tag--yellow{background:#fef9c3;color:#0a192f;border:1px solid #fde047}
+    .home-hero h2{margin:10px 0 6px;color:#0a192f;font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.25;letter-spacing:-0.015em}
+    .home-lead{color:#475569;font-size:.98rem;max-width:72ch}
 
-    /* Fallback styling for Home profile cards (independent of calc-card rules).
-       min() guard prevents overflow on narrow viewports (<300px). */
-    .profile-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
-    .profile-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(10,25,47,.06)}
-    .profile-card p{line-height:1.55}
-    .profile-header{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
-    .profile-header h3{margin:0;font-size:1.15rem}
+    .profile-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));align-items:stretch}
+    .profile-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:22px;box-shadow:0 4px 16px rgba(10,25,47,.05)}
+    .profile-header{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:14px}
+    .profile-header h3{margin:0;font-size:1.15rem;color:#0a192f;letter-spacing:-0.01em}
+    .profile-avatar{width:168px;height:168px;max-width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 20%;border-radius:50%;border:3px solid #facc15;box-shadow:0 6px 18px rgba(10,25,47,.12);margin:4px auto 16px;display:block}
+    .profile-bio p{line-height:1.65;color:#334155;margin-bottom:10px;font-size:.95rem}
+    .profile-bio p:last-child{margin-bottom:0}
+    .profile-intro{color:#475569;font-size:.95rem;margin-bottom:14px;line-height:1.6}
 
-    /* Bigger circular avatar centered horizontally inside the card */
-    .profile-avatar{width:180px;height:180px;max-width:100%;object-fit:cover;object-position:center 20%;border-radius:50%;border:3px solid #facc15;margin:0 auto 14px;display:block}
-
-    /* Profile links: neutral class (not reusing .course-tab) and shared
-       styling so the markup stays DRY. */
     .profile-links{display:flex;flex-wrap:wrap;gap:10px}
-    .profile-link{display:inline-block;padding:10px 16px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0a192f;font-weight:600;text-decoration:none;transition:background-color .15s,border-color .15s}
-    .profile-link:hover{background:#e2e8f0;border-color:#94a3b8}
+    .profile-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:8px;font-weight:700;font-size:.92rem;text-decoration:none;color:#fff;border:1px solid transparent;transition:transform .15s ease,background-color .15s ease,box-shadow .15s ease}
+    .profile-link:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(10,25,47,.12)}
+    .profile-link.social-youtube{background:#cc0000}
+    .profile-link.social-youtube:hover{background:#a80000}
+    .profile-link.social-facebook{background:#1466d6}
+    .profile-link.social-facebook:hover{background:#0f4fa8}
+    .profile-link.social-linkedin{background:#0a66c2}
+    .profile-link.social-linkedin:hover{background:#004182}
+
+    .home-guide-box{margin-top:20px;background:#f8fafc;border-left:4px solid #0a192f;border-radius:8px;padding:14px 16px}
+    .home-guide-box h3{font-size:.95rem;font-weight:700;color:#0a192f;margin-bottom:8px}
+    .home-guide-list{list-style:disc;padding-left:18px;margin-bottom:0}
+    .home-guide-list li{font-size:.92rem;line-height:1.58;color:#334155;margin-bottom:6px}
+    .home-guide-list li:last-child{margin-bottom:0}
   </style>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
@@ -84,10 +84,7 @@
 
   <!-- tabindex="-1" so the skip-link moves keyboard focus to <main> -->
   <main id="mainContent" class="container" tabindex="-1">
-    <!-- Course Filter & Search Controls (populated from COURSES in data.js).
-         `hidden` set in HTML so the initial state (Home active) matches without
-         waiting for JS — prevents a flash of the filter bar in browsers without
-         :has() support. JS toggles this attribute when the view changes. -->
+    <!-- Course Filter & Search Controls (populated from COURSES in data.js) -->
     <section class="controls-bar no-print" aria-label="Course filter and search" hidden>
       <div class="course-tabs" role="group" aria-label="Filter by course"></div>
       <div class="search-box" role="search">
@@ -114,7 +111,7 @@
 
     <!-- VIEW 0: HOME / CREATOR PROFILE & SOCIALS -->
     <section id="view-home" class="view-section active" aria-labelledby="homeHeading">
-      <div class="home-hero" style="width: 100%; max-width: 100%; box-sizing: border-box;">
+      <div class="home-hero">
         <span class="home-eyebrow">About the Creator</span>
         <h2 id="homeHeading">Welcome to ENGR. JMD — Civil Engineering Lecture &amp; Formula Hub</h2>
         <p class="home-lead">Structured civil engineering course video lectures, companion formula sheets, and step-by-step problem solvers for engineering students and board reviewees.</p>
@@ -130,15 +127,16 @@
             class="profile-avatar"
             src="assets/profile.jpg"
             alt="Portrait of Engr. JMD"
-            width="180"
-            height="180"
+            width="168"
+            height="168"
             loading="eager"
             decoding="async"
           />
           <div class="profile-bio">
             <p>
               I am a civil engineer and educator sharing clear, problem-focused video lectures across various CE courses.
-            </p><p>
+            </p>
+            <p>
               For some courses I am not primarily teaching, I will also add them here to assist students who are interested on studying those.
             </p>
             <p>
@@ -161,7 +159,7 @@
             <a href="https://www.linkedin.com/in/john-michael-dagohoy" target="_blank" rel="noopener noreferrer" class="profile-link social-linkedin">LinkedIn</a>
           </div>
 
-          <div class="lesson-formulas-box home-guide-box">
+          <div class="home-guide-box">
             <h3>Quick Hub Guide</h3>
             <ul class="home-guide-list">
               <li><strong>Lectures &amp; Modules:</strong> Watch video lessons sequentially and review key equations per topic.</li>
@@ -261,7 +259,6 @@
   <!-- Small progressive enhancements that don't depend on app.js internals -->
   <script>
     (function () {
-      // Keep aria-pressed in sync with the active view button
       var nav = document.querySelector('.main-nav');
       if (nav) {
         var syncNavPressed = function (activeBtn) {
@@ -280,19 +277,9 @@
         });
       }
 
-      // Footer year
       var year = document.getElementById('year');
       if (year) year.textContent = new Date().getFullYear();
 
-      // Primary JS mechanism (paired with the `:has()` CSS rule and the
-      // `.controls-bar[hidden]` guard above) for hiding the filter bar while
-      // Home or Interactive Problem Solvers is active. Works in browsers that
-      // don't support :has().
-      //
-      // NOTE: relies on app.js toggling the `.active` class on `.view-section`
-      // elements. If app.js instead uses the `hidden` attribute or inline
-      // `display` to switch views, the MutationObserver below won't fire —
-      // keep view switching consistent with the CSS contract.
       var controlsBar = document.querySelector('.controls-bar');
       if (controlsBar) {
         var syncControlsBar = function () {
