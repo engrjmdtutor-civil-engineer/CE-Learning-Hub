@@ -100,6 +100,35 @@
       gap: 0.75rem 1.25rem;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 0.32rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+      border-color: var(--yellow-accent);
+    }
+
     .brand-group {
       display: flex;
       align-items: center;
@@ -526,7 +555,12 @@
           <p class="header-meta">Civil Engineering Lecture &amp; Formula Hub &bull; Sample Problem 6.6 Solver</p>
         </div>
       </div>
-      <span class="course-pill">Statics</span>
+      <div class="header-actions">
+        <button type="button" id="backBtn" class="back-btn" aria-label="Go back to previous page">
+          &larr; Back
+        </button>
+        <span class="course-pill">Statics</span>
+      </div>
     </div>
   </header>
 
@@ -799,6 +833,14 @@
         });
       }
 
+      function handleBackNavigation() {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = "../index.html#view-calculators";
+        }
+      }
+
       function solveFrame66() {
         const P = Number.parseFloat(byId("input-P").value);
         const L = Number.parseFloat(byId("input-span").value);
@@ -904,22 +946,22 @@
         const stepItems = [
           buildStepItem(
             "Step 1 — Frame",
-            String.raw`$\sum M_E = 0 \; (\circlearrowleft +)$: $-${fmt(P, 0)}(${fmt(yA, 2)}) + F_y(${fmt(L, 2)}) = 0 \implies \mathbf{F_y = ${formatSigned(Fy, "\\uparrow", "\\downarrow")}}$, and $\sum F_y = 0 \implies \mathbf{E_y = ${formatSigned(Ey, "\\uparrow", "\\downarrow")}}$.`,
+            String.raw`$\sum M_E = 0 \; (\circlearrowleft +)$: $-${fmt(P, 0)}(${fmt(yA, 2)}) + F_y(${fmt(L, 2)}) = 0 \implies F_y = ${formatSigned(Fy, "\\uparrow", "\\downarrow")}$, and $\sum F_y = 0 \implies E_y = ${formatSigned(Ey, "\\uparrow", "\\downarrow")}$.`,
             false
           ),
           buildStepItem(
             "Step 2 — Links",
-            String.raw`Using member $ACE$ ($\sum F_y = 0$ and $\sum M_E = 0$ with $L_{AB} = ${fmt(lenAB, 2)}\,\text{ft}$, $L_{CD} = ${fmt(lenCD, 2)}\,\text{ft}$): $\mathbf{F_{AB} = ${fmtComma(Math.abs(FAB_signed))}\,\text{lb}\;(\text{${stateAB}})}$ and $\mathbf{F_{CD} = ${fmtComma(Math.abs(FCD_signed))}\,\text{lb}\;(\text{${stateCD}})}$.`,
+            String.raw`Using member $ACE$ ($\sum F_y = 0$ and $\sum M_E = 0$ with $L_{AB} = ${fmt(lenAB, 2)}\,\text{ft}$, $L_{CD} = ${fmt(lenCD, 2)}\,\text{ft}$): $F_{AB} = ${fmtComma(Math.abs(FAB_signed))}\,\text{lb}\;(\text{${stateAB}})$ and $F_{CD} = ${fmtComma(Math.abs(FCD_signed))}\,\text{lb}\;(\text{${stateCD}})$.`,
             false
           ),
           buildStepItem(
             "Step 3 — $E_x$",
-            String.raw`$\sum F_x = 0 \; (\rightarrow +)$ on member $ACE$: ${fmt(P, 0)} + (${fmtComma(FAB_signed * cosAB)}) + (${fmtComma(FCD_signed * cosCD)}) + E_x = 0 \implies \mathbf{E_x = ${formatSigned(Ex, "\\rightarrow", "\\leftarrow")}}$.`,
+            String.raw`$\sum F_x = 0 \; (\rightarrow +)$ on member $ACE$: ${fmt(P, 0)} + (${fmtComma(FAB_signed * cosAB)}) + (${fmtComma(FCD_signed * cosCD)}) + E_x = 0 \implies E_x = ${formatSigned(Ex, "\\rightarrow", "\\leftarrow")}$.`,
             true
           ),
           buildStepItem(
             "Step 4 — $F_x$",
-            String.raw`$\sum F_x = 0 \; (\rightarrow +)$ on entire frame: ${fmt(P, 0)} + (${fmtComma(Ex)}) + F_x = 0 \implies \mathbf{F_x = ${formatSigned(Fx, "\\rightarrow", "\\leftarrow")}}$.`,
+            String.raw`$\sum F_x = 0 \; (\rightarrow +)$ on entire frame: ${fmt(P, 0)} + (${fmtComma(Ex)}) + F_x = 0 \implies F_x = ${formatSigned(Fx, "\\rightarrow", "\\leftarrow")}$.`,
             true
           )
         ];
@@ -940,8 +982,14 @@
       }
 
       function init() {
+        const backBtn = byId("backBtn");
+        if (backBtn) {
+          backBtn.addEventListener("click", handleBackNavigation);
+        }
+
         INPUT_IDS.forEach((id) => {
           const el = byId(id);
+          if (!el) return;
           el.addEventListener("input", solveFrame66);
           el.addEventListener("change", solveFrame66);
         });
