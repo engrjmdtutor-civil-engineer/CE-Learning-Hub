@@ -413,6 +413,7 @@
       list-style: none;
       display: grid;
       gap: 0.65rem;
+      font-weight: 400;
     }
 
     .steps-list li {
@@ -421,9 +422,14 @@
       border-radius: var(--radius-sm);
       padding: 0.72rem 0.95rem;
       font-size: 0.92rem;
+      font-weight: 400;
       color: var(--text-body);
       overflow-x: auto;
       line-height: 1.65;
+    }
+
+    .step-text {
+      font-weight: 400;
     }
 
     .step-badge {
@@ -432,7 +438,7 @@
       padding: 0.14rem 0.55rem;
       border-radius: 999px;
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       background: var(--blue-soft);
@@ -714,15 +720,15 @@
         <div class="results-grid">
           <div class="result-card">
             <span>Force in Link $DE$ ($F_{DE}$)</span>
-            <id="res-FDE">561.00 N (C)</>
+            <strong id="res-FDE">561.00 N (C)</strong>
           </div>
           <div class="result-card">
             <span>Horizontal Pin Force ($C_x$)</span>
-            <id="res-Cx">795.00 N ←</>
+            <strong id="res-Cx">795.00 N ←</strong>
           </div>
           <div class="result-card">
             <span>Vertical Pin Force ($C_y$)</span>
-            <id="res-Cy">216.00 N ↑</>
+            <strong id="res-Cy">216.00 N ↑</strong>
           </div>
         </div>
       </div>
@@ -793,6 +799,7 @@
         badge.textContent = badgeText;
 
         const textSpan = document.createElement("span");
+        textSpan.className = "step-text";
         textSpan.textContent = latexContent;
 
         li.append(badge, textSpan);
@@ -898,27 +905,27 @@
         const stepItems = [
           buildStepItem(
             "Step 1 — Frame",
-            String.raw`$\sum M_A = 0 \; (\circlearrowleft +)$ on the entire frame: $\quad B_x(${fmt(yAB, 0)}) - ${fmt(P, 0)}(${fmt(xCE, 0)}) = 0 \implies \mathbf{B_x = ${fmtComma(Math.abs(Bx))}\,\text{N}\;${Math.abs(Bx) < EPS ? "" : Bx > 0 ? "\\rightarrow" : "\\leftarrow"}}$ (and $A_x = ${fmtComma(Math.abs(Ax))}\,\text{N}\;${Math.abs(Ax) < EPS ? "" : Ax > 0 ? "\\rightarrow" : "\\leftarrow"}$).`,
+            String.raw`$\sum M_A = 0 \; (\circlearrowleft +)$ on the entire frame: $\quad B_x(${fmt(yAB, 0)}) - ${fmt(P, 0)}(${fmt(xCE, 0)}) = 0 \implies B_x = ${fmtComma(Math.abs(Bx))}\,\text{N}\;${Math.abs(Bx) < EPS ? "" : Bx > 0 ? "\\rightarrow" : "\\leftarrow"}$ (and $A_x = ${fmtComma(Math.abs(Ax))}\,\text{N}\;${Math.abs(Ax) < EPS ? "" : Ax > 0 ? "\\rightarrow" : "\\leftarrow"}$).`,
             false
           ),
           buildStepItem(
             "Step 2 — Angle",
-            String.raw`Link $DE$ slope angle: $\quad \alpha = \arctan\!\left(\dfrac{${fmt(yCE, 0)}}{${fmt(xED, 0)}}\right) = \mathbf{${fmt(alphaDeg, 2)}^\circ}$ with arm $CD = ${fmt(xCE, 0)} + ${fmt(xED, 0)} = \mathbf{${fmt(xCD, 0)}\,\text{mm}}$.`,
+            String.raw`Link $DE$ slope angle: $\quad \alpha = \arctan\!\left(\dfrac{${fmt(yCE, 0)}}{${fmt(xED, 0)}}\right) = ${fmt(alphaDeg, 2)}^\circ$ with arm $CD = ${fmt(xCE, 0)} + ${fmt(xED, 0)} = ${fmt(xCD, 0)}\,\text{mm}$.`,
             false
           ),
           buildStepItem(
             "Step 3 — Link DE",
-            String.raw`$\sum M_C = 0 \; (\circlearrowleft +)$ on member $BCD$: $\quad -(${fmtComma(Bx)})(${fmt(yBC, 0)}) - (${fmt(P, 0)})(${fmt(xCE, 0)}) - (${fmt(xCD, 0)}\sin ${fmt(alphaDeg, 2)}^\circ)\,F_{DE} = 0 \implies F_{DE} = \mathbf{${fmtComma(FDE_mag)}\,\text{N}\;(\text{${stateLabel}})}$.`,
+            String.raw`$\sum M_C = 0 \; (\circlearrowleft +)$ on member $BCD$: $\quad -(${fmtComma(Bx)})(${fmt(yBC, 0)}) - (${fmt(P, 0)})(${fmt(xCE, 0)}) - (${fmt(xCD, 0)}\sin ${fmt(alphaDeg, 2)}^\circ)\,F_{DE} = 0 \implies F_{DE} = ${fmtComma(FDE_mag)}\,\text{N}\;(\text{${stateLabel}})$.`,
             true
           ),
           buildStepItem(
             "Step 4 — Pin C",
-            String.raw`Force at $D$ from link (physical): $F_{DE,x} = -F_{DE}\cos\alpha = ${fmtComma(fdeX)}\,\text{N}$, $F_{DE,y} = -F_{DE}\sin\alpha = ${fmtComma(fdeY)}\,\text{N}$. Then $\sum F_x = 0 \; (\rightarrow +)$ on $BCD$: $\quad C_x + (${fmtComma(Bx)}) + (${fmtComma(fdeX)}) = 0 \implies \mathbf{C_x = ${formatSignedArrow(Cx, "\\rightarrow", "\\leftarrow")}}$.`,
+            String.raw`Force at $D$ from link (physical): $F_{DE,x} = -F_{DE}\cos\alpha = ${fmtComma(fdeX)}\,\text{N}$, $F_{DE,y} = -F_{DE}\sin\alpha = ${fmtComma(fdeY)}\,\text{N}$. Then $\sum F_x = 0 \; (\rightarrow +)$ on $BCD$: $\quad C_x + (${fmtComma(Bx)}) + (${fmtComma(fdeX)}) = 0 \implies C_x = ${formatSignedArrow(Cx, "\\rightarrow", "\\leftarrow")}$.`,
             true
           ),
           buildStepItem(
             "Step 5 — Pin C",
-            String.raw`$\sum F_y = 0 \; (\uparrow +)$ on $BCD$: $\quad C_y - ${fmt(P, 0)} + (${fmtComma(fdeY)}) = 0 \implies \mathbf{C_y = ${formatSignedArrow(Cy, "\\uparrow", "\\downarrow")}}$.`,
+            String.raw`$\sum F_y = 0 \; (\uparrow +)$ on $BCD$: $\quad C_y - ${fmt(P, 0)} + (${fmtComma(fdeY)}) = 0 \implies C_y = ${formatSignedArrow(Cy, "\\uparrow", "\\downarrow")}$.`,
             true
           )
         ];
