@@ -2816,5 +2816,13 @@ const SOLVERS_DATA = [
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/internalforce-02.html",
     openInNewTab: false
+  },
+  {
+    id: "internalforce-03",
+    course: "statics",
+    title: "Internal Resultant Forces in the Cross Section of Beam in a Frame",
+    summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
+    url: "solvers/internalforce-03.html",
+    openInNewTab: false
   }
 ];
