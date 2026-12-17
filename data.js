@@ -2044,5 +2044,13 @@ const SOLVERS_DATA = [
     summary: "Interactive SI solver for reactions, force components, and step-by-step equilibrium.",
     url: "solvers/SSB-UDL.html",
     openInNewTab: false
+  },
+  {
+    id: "udl-point",
+    course: "statics",
+    title: "Simply Supported Beam with UDL and Point Load",
+    summary: "Interactive SI solver for reactions, force components, and step-by-step equilibrium.",
+    url: "solvers/udl-point.html",
+    openInNewTab: false
   }
 ];
