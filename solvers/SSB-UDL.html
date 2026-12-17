@@ -589,8 +589,8 @@
     </section>
   </main>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <script>
     (() => {
@@ -617,8 +617,9 @@
         return value > 0 ? " ↑" : " ↓";
       };
 
-      function renderMath(targetEl) {
-        if (typeof window.renderMathInElement === "function" && targetEl) {
+      function renderMath(targetEl, attempt = 0) {
+        if (!targetEl) return;
+        if (typeof window.renderMathInElement === "function") {
           window.renderMathInElement(targetEl, {
             delimiters: [
               { left: "$$", right: "$$", display: true },
@@ -626,6 +627,8 @@
             ],
             throwOnError: false
           });
+        } else if (attempt < 20) {
+          window.setTimeout(() => renderMath(targetEl, attempt + 1), 100);
         }
       }
 
