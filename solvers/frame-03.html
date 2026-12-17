@@ -99,6 +99,35 @@
       gap: 0.75rem 1.25rem;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+      border-color: var(--yellow-accent);
+    }
+
     .brand-group {
       display: flex;
       align-items: center;
@@ -129,35 +158,6 @@
       font-size: 0.86rem;
       color: #dbeafe;
       font-weight: 500;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .back-btn {
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 999px;
-      padding: 0.3rem 0.85rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .back-btn:hover {
-      background: var(--yellow-accent);
-      color: var(--navy-dark);
-      border-color: var(--yellow-accent);
     }
 
     .course-pill {
@@ -253,12 +253,52 @@
       gap: 0.65rem;
     }
 
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .diagram-hint {
+      font-weight: 600;
+      color: var(--blue-accent);
+    }
+
     .diagram-panel svg {
       display: block;
       width: 100%;
       max-width: 480px;
       height: auto;
       margin: 0 auto;
+      user-select: none;
+    }
+
+    .interactive-part {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .interactive-part:hover,
+    .interactive-part:focus-visible {
+      filter: drop-shadow(0 0 5px rgba(30, 86, 160, 0.45));
+      outline: none;
+    }
+
+    .diagram-readout {
+      min-height: 2.3rem;
+      background: var(--blue-soft);
+      border: 1px solid rgba(30, 86, 160, 0.22);
+      color: var(--navy-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
     }
 
     .diagram-caption {
@@ -396,6 +436,7 @@
       border: 1px solid var(--border-light);
       border-radius: var(--radius-sm);
       padding: 0.65rem 0.8rem;
+      line-height: 1.6;
     }
 
     .error-banner {
@@ -566,12 +607,17 @@
       <div class="upper-grid">
         <!-- Frame Schematic Diagram -->
         <figure class="diagram-panel">
+          <div class="diagram-toolbar">
+            <span>Interactive Schematic (Scales with Geometry)</span>
+            <span class="diagram-hint">Click or focus any joint, member, or load</span>
+          </div>
+
           <svg
             id="frame-diagram-svg"
             viewBox="0 0 460 275"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
-            aria-label="Frame with left vertical member pinned at E, right vertical member on a roller at F, horizontal force P at top-left pin A, and two inclined links AB and CD."
+            aria-label="Interactive frame with left vertical member pinned at E, right vertical member on a roller at F, horizontal force P at top-left pin A, and two inclined links AB and CD."
           >
             <!-- Coordinate Axes (+x, +y) -->
             <line x1="16" y1="44" x2="48" y2="44" stroke="#1e56a0" stroke-width="2" stroke-linecap="round" />
@@ -583,75 +629,102 @@
             <text x="22" y="18" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
 
             <!-- Pin Support at E (Bottom Left) -->
-            <polygon points="124,204 112,224 136,224" fill="#0a192f" />
-            <rect x="106" y="224" width="36" height="6" rx="1" fill="#d6c7b2" />
-            <text x="108" y="219" font-size="11" font-weight="800" fill="#0a192f">E</text>
+            <g id="part-supportE" class="interactive-part" tabindex="0" role="button" aria-label="Pin support at E">
+              <polygon id="svg-e-tri" points="124,204 112,224 136,224" fill="#0a192f" />
+              <rect id="svg-e-base" x="106" y="224" width="36" height="6" rx="1" fill="#d6c7b2" />
+              <text id="svg-e-label" x="108" y="219" font-size="11" font-weight="800" fill="#0a192f">E</text>
+            </g>
 
             <!-- Roller Support at F (Bottom Right) -->
-            <polygon points="316,204 304,218 328,218" fill="#0a192f" />
-            <circle cx="310" cy="221" r="3" fill="#0a192f" />
-            <circle cx="322" cy="221" r="3" fill="#0a192f" />
-            <rect x="298" y="224" width="36" height="6" rx="1" fill="#d6c7b2" />
-            <text x="326" y="215" font-size="11" font-weight="800" fill="#0a192f">F</text>
+            <g id="part-supportF" class="interactive-part" tabindex="0" role="button" aria-label="Roller support at F">
+              <polygon id="svg-f-tri" points="316,204 304,218 328,218" fill="#0a192f" />
+              <circle id="svg-f-r1" cx="310" cy="221" r="3" fill="#0a192f" />
+              <circle id="svg-f-r2" cx="322" cy="221" r="3" fill="#0a192f" />
+              <rect id="svg-f-base" x="298" y="224" width="36" height="6" rx="1" fill="#d6c7b2" />
+              <text id="svg-f-label" x="326" y="215" font-size="11" font-weight="800" fill="#0a192f">F</text>
+            </g>
 
-            <!-- Left Vertical Member A-C-E: A(124,38) -> C(124,156) -> E(124,204) -->
-            <line x1="124" y1="38" x2="124" y2="204" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
-            <line x1="124" y1="38" x2="124" y2="204" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Left Vertical Member A-C-E -->
+            <g id="part-memberACE" class="interactive-part" tabindex="0" role="button" aria-label="Left vertical member ACE">
+              <line id="svg-ace-dark" x1="124" y1="38" x2="124" y2="204" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
+              <line id="svg-ace-light" x1="124" y1="38" x2="124" y2="204" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round" />
+            </g>
 
-            <!-- Right Vertical Member B-D-F: B(316,86) -> D(316,124) -> F(316,204) -->
-            <line x1="316" y1="86" x2="316" y2="204" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
-            <line x1="316" y1="86" x2="316" y2="204" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Right Vertical Member B-D-F -->
+            <g id="part-memberBDF" class="interactive-part" tabindex="0" role="button" aria-label="Right vertical member BDF">
+              <line id="svg-bdf-dark" x1="316" y1="86" x2="316" y2="204" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
+              <line id="svg-bdf-light" x1="316" y1="86" x2="316" y2="204" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round" />
+            </g>
 
-            <!-- Link AB: A(124,38) -> B(316,86) -->
-            <line x1="124" y1="38" x2="316" y2="86" stroke="#1e56a0" stroke-width="6" stroke-linecap="round" />
-            <line x1="124" y1="38" x2="316" y2="86" stroke="#dbeafe" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Link AB -->
+            <g id="part-linkAB" class="interactive-part" tabindex="0" role="button" aria-label="Two-force link AB">
+              <line id="svg-ab-dark" x1="124" y1="38" x2="316" y2="86" stroke="#1e56a0" stroke-width="6" stroke-linecap="round" />
+              <line id="svg-ab-light" x1="124" y1="38" x2="316" y2="86" stroke="#dbeafe" stroke-width="2.2" stroke-linecap="round" />
+            </g>
 
-            <!-- Link CD: C(124,156) -> D(316,124) -->
-            <line x1="124" y1="156" x2="316" y2="124" stroke="#1e56a0" stroke-width="6" stroke-linecap="round" />
-            <line x1="124" y1="156" x2="316" y2="124" stroke="#dbeafe" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Link CD -->
+            <g id="part-linkCD" class="interactive-part" tabindex="0" role="button" aria-label="Two-force link CD">
+              <line id="svg-cd-dark" x1="124" y1="156" x2="316" y2="124" stroke="#1e56a0" stroke-width="6" stroke-linecap="round" />
+              <line id="svg-cd-light" x1="124" y1="156" x2="316" y2="124" stroke="#dbeafe" stroke-width="2.2" stroke-linecap="round" />
+            </g>
 
             <!-- Pins A, B, C, D -->
-            <circle cx="124" cy="38" r="4.5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
-            <text x="132" y="34" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
+            <g id="part-pinA" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint A">
+              <circle id="svg-a-pin" cx="124" cy="38" r="4.8" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+              <text id="svg-a-label" x="132" y="34" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
+            </g>
 
-            <circle cx="316" cy="86" r="4.5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
-            <text x="325" y="88" font-size="11" font-weight="800" fill="#0a192f">B</text>
+            <g id="part-pinB" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint B">
+              <circle id="svg-b-pin" cx="316" cy="86" r="4.8" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+              <text id="svg-b-label" x="325" y="88" font-size="11" font-weight="800" fill="#0a192f">B</text>
+            </g>
 
-            <circle cx="124" cy="156" r="4.5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
-            <text x="108" y="160" font-size="11" font-weight="800" fill="#0a192f">C</text>
+            <g id="part-pinC" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint C">
+              <circle id="svg-c-pin" cx="124" cy="156" r="4.8" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+              <text id="svg-c-label" x="108" y="160" font-size="11" font-weight="800" fill="#0a192f">C</text>
+            </g>
 
-            <circle cx="316" cy="124" r="4.5" fill="#facc15" stroke="#0a192f" stroke-width="2" />
-            <text x="325" y="128" font-size="11" font-weight="800" fill="#0a192f">D</text>
+            <g id="part-pinD" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint D">
+              <circle id="svg-d-pin" cx="316" cy="124" r="4.8" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+              <text id="svg-d-label" x="325" y="128" font-size="11" font-weight="800" fill="#0a192f">D</text>
+            </g>
 
             <!-- Horizontal Load P at Pin A -->
-            <line x1="56" y1="38" x2="112" y2="38" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
-            <polygon points="118,38 107,32 107,44" fill="#dc2626" />
-            <rect x="44" y="12" width="84" height="19" rx="5" fill="#0a192f" />
-            <text id="svg-p-label" x="86" y="25" font-size="10.5" font-weight="700" fill="#facc15" text-anchor="middle">P = 600 lb</text>
+            <g id="part-loadP" class="interactive-part" tabindex="0" role="button" aria-label="Horizontal load P at pin A">
+              <line id="svg-p-line" x1="56" y1="38" x2="112" y2="38" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
+              <polygon id="svg-p-head" points="118,38 107,32 107,44" fill="#dc2626" />
+              <rect id="svg-p-rect" x="44" y="12" width="84" height="19" rx="5" fill="#0a192f" />
+              <text id="svg-p-label" x="86" y="25" font-size="10.5" font-weight="700" fill="#facc15" text-anchor="middle">P = 600 lb</text>
+            </g>
 
             <!-- Right Side Vertical Spacings -->
-            <line x1="354" y1="38" x2="354" y2="86" stroke="#475569" stroke-width="1.2" />
-            <text id="svg-d1-label" x="358" y="66" font-size="9.5" font-weight="700" fill="#334155">2.5 ft</text>
+            <line id="svg-vdim-line" x1="354" y1="38" x2="354" y2="204" stroke="#475569" stroke-width="1.2" />
+            <line id="svg-vdim-tA" x1="350" y1="38" x2="358" y2="38" stroke="#475569" stroke-width="1.2" />
+            <line id="svg-vdim-tB" x1="350" y1="86" x2="358" y2="86" stroke="#475569" stroke-width="1.2" />
+            <line id="svg-vdim-tD" x1="350" y1="124" x2="358" y2="124" stroke="#475569" stroke-width="1.2" />
+            <line id="svg-vdim-tC" x1="350" y1="156" x2="358" y2="156" stroke="#475569" stroke-width="1.2" />
+            <line id="svg-vdim-tE" x1="350" y1="204" x2="358" y2="204" stroke="#475569" stroke-width="1.2" />
 
-            <line x1="354" y1="86" x2="354" y2="124" stroke="#475569" stroke-width="1.2" />
-            <text id="svg-d2-label" x="358" y="109" font-size="9.5" font-weight="700" fill="#334155">2.5 ft</text>
-
-            <line x1="354" y1="124" x2="354" y2="156" stroke="#475569" stroke-width="1.2" />
-            <text id="svg-d3-label" x="358" y="144" font-size="9.5" font-weight="700" fill="#334155">2.5 ft</text>
-
-            <line x1="354" y1="156" x2="354" y2="204" stroke="#475569" stroke-width="1.2" />
-            <text id="svg-d4-label" x="358" y="184" font-size="9.5" font-weight="700" fill="#334155">2.5 ft</text>
+            <text id="svg-d1-label" x="360" y="66" font-size="9.5" font-weight="700" fill="#334155">2.5 ft</text>
+            <text id="svg-d2-label" x="360" y="109" font-size="9.5" font-weight="700" fill="#334155">2.5 ft</text>
+            <text id="svg-d3-label" x="360" y="144" font-size="9.5" font-weight="700" fill="#334155">2.5 ft</text>
+            <text id="svg-d4-label" x="360" y="184" font-size="9.5" font-weight="700" fill="#334155">2.5 ft</text>
 
             <!-- Bottom Span Dimension L -->
-            <line x1="124" y1="248" x2="316" y2="248" stroke="#0a192f" stroke-width="1.4" />
-            <line x1="124" y1="230" x2="124" y2="254" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
-            <line x1="316" y1="230" x2="316" y2="254" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
+            <line id="svg-hdim-line" x1="124" y1="248" x2="316" y2="248" stroke="#0a192f" stroke-width="1.4" />
+            <line id="svg-hdim-left" x1="124" y1="230" x2="124" y2="254" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
+            <line id="svg-hdim-right" x1="316" y1="230" x2="316" y2="254" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
             <text id="svg-span-label" x="220" y="243" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">
               Span E to F = 6.0 ft
             </text>
           </svg>
+
+          <div id="diagram-readout" class="diagram-readout" role="status" aria-live="polite">
+            Select any joint, support, member, or load on the diagram to inspect its equilibrium role.
+          </div>
+
           <figcaption class="diagram-caption">
-            First get $F_y$ and $E_y$ from the entire frame, then solve link forces $F_{AB}$ and $F_{CD}$ from the left vertical member ($ACE$), and finally find $E_x$ and $F_x$.
+            First find $F_y$ and $E_y$ from overall frame equilibrium, then solve link forces $F_{AB}$ and $F_{CD}$ from member $ACE$, and finally find horizontal reactions $E_x$ and $F_x$.
           </figcaption>
         </figure>
 
@@ -719,7 +792,7 @@
           </div>
 
           <p class="helper-summary" id="frame-summary">
-            Total height $h = 10.00\,\text{ft}$; $y_C = 2.50\,\text{ft}$ above $E$; $y_B = 7.50\,\text{ft}$ above $E$; $y_D = 5.00\,\text{ft}$ above $E$.
+            Total height $y_A = 10.00\,\text{ft}$; $y_B = 7.50\,\text{ft}$, $y_D = 5.00\,\text{ft}$, $y_C = 2.50\,\text{ft}$ above pin $E$.
           </p>
 
           <p class="error-banner" id="error-msg" role="alert"></p>
@@ -767,21 +840,39 @@
       const clean = (val) => (Math.abs(val) < EPS ? 0 : val);
       const fmt = (val, dec = 2) => clean(val).toFixed(dec);
       const fmtComma = (val, dec = 2) =>
-        clean(val).toLocaleString("en-US", {
-          minimumFractionDigits: dec,
-          maximumFractionDigits: dec
-        });
+        clean(val)
+          .toLocaleString("en-US", {
+            minimumFractionDigits: dec,
+            maximumFractionDigits: dec
+          })
+          .replace(/,/g, "{,}");
+
+      let latestReadoutLatex = "";
+      let partDescriptions = {};
 
       function renderMath(el) {
-        if (typeof window.renderMathInElement === "function" && el) {
-          window.renderMathInElement(el, {
-            delimiters: [
-              { left: "$$", right: "$$", display: true },
-              { left: "$", right: "$", display: false }
-            ],
-            throwOnError: false
-          });
-        }
+        if (!el) return;
+        const run = () => {
+          if (typeof window.renderMathInElement === "function") {
+            window.renderMathInElement(el, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false }
+              ],
+              throwOnError: false
+            });
+          }
+        };
+        run();
+        requestAnimationFrame(run);
+      }
+
+      function setDiagramReadout(latexStr) {
+        latestReadoutLatex = latexStr;
+        const readout = byId("diagram-readout");
+        if (!readout) return;
+        readout.textContent = latexStr;
+        renderMath(readout);
       }
 
       function formatSigned(val, posSym, negSym) {
@@ -820,6 +911,214 @@
           window.history.back();
         } else {
           window.location.href = "../index.html#view-calculators";
+        }
+      }
+
+      function updateDiagramGeometry({
+        P,
+        L,
+        d1,
+        d2,
+        d3,
+        d4,
+        yA,
+        yB,
+        yD,
+        yC,
+        FAB_signed,
+        stateAB,
+        FCD_signed,
+        stateCD,
+        Ey,
+        Fy,
+        Ex,
+        Fx
+      }) {
+        const xLeft = 124;
+        const maxRight = 326;
+        const xRight = Math.min(maxRight, Math.max(196, 124 + (L / 6) * 192));
+
+        const yTop = 38;
+        const yBot = 204;
+        const totalH = Math.max(yA, 0.4);
+
+        const yA_px = yTop;
+        const yB_px = yTop + ((yA - yB) / totalH) * (yBot - yTop);
+        const yD_px = yTop + ((yA - yD) / totalH) * (yBot - yTop);
+        const yC_px = yTop + ((yA - yC) / totalH) * (yBot - yTop);
+        const yE_px = yBot;
+
+        // Supports E and F
+        byId("svg-e-tri").setAttribute("points", `${xLeft},${yE_px} ${xLeft - 12},${yE_px + 20} ${xLeft + 12},${yE_px + 20}`);
+        byId("svg-e-base").setAttribute("x", String(xLeft - 18));
+        byId("svg-e-base").setAttribute("y", String(yE_px + 20));
+        byId("svg-e-label").setAttribute("x", String(xLeft - 16));
+        byId("svg-e-label").setAttribute("y", String(yE_px + 15));
+
+        byId("svg-f-tri").setAttribute("points", `${xRight},${yE_px} ${xRight - 12},${yE_px + 14} ${xRight + 12},${yE_px + 14}`);
+        byId("svg-f-r1").setAttribute("cx", String(xRight - 6));
+        byId("svg-f-r1").setAttribute("cy", String(yE_px + 17));
+        byId("svg-f-r2").setAttribute("cx", String(xRight + 6));
+        byId("svg-f-r2").setAttribute("cy", String(yE_px + 17));
+        byId("svg-f-base").setAttribute("x", String(xRight - 18));
+        byId("svg-f-base").setAttribute("y", String(yE_px + 20));
+        byId("svg-f-label").setAttribute("x", String(xRight + 10));
+        byId("svg-f-label").setAttribute("y", String(yE_px + 11));
+
+        // Vertical members ACE & BDF
+        byId("svg-ace-dark").setAttribute("x1", String(xLeft));
+        byId("svg-ace-dark").setAttribute("x2", String(xLeft));
+        byId("svg-ace-dark").setAttribute("y1", String(yA_px));
+        byId("svg-ace-dark").setAttribute("y2", String(yE_px));
+        byId("svg-ace-light").setAttribute("x1", String(xLeft));
+        byId("svg-ace-light").setAttribute("x2", String(xLeft));
+        byId("svg-ace-light").setAttribute("y1", String(yA_px));
+        byId("svg-ace-light").setAttribute("y2", String(yE_px));
+
+        byId("svg-bdf-dark").setAttribute("x1", String(xRight));
+        byId("svg-bdf-dark").setAttribute("x2", String(xRight));
+        byId("svg-bdf-dark").setAttribute("y1", String(yB_px));
+        byId("svg-bdf-dark").setAttribute("y2", String(yE_px));
+        byId("svg-bdf-light").setAttribute("x1", String(xRight));
+        byId("svg-bdf-light").setAttribute("x2", String(xRight));
+        byId("svg-bdf-light").setAttribute("y1", String(yB_px));
+        byId("svg-bdf-light").setAttribute("y2", String(yE_px));
+
+        // Links AB & CD
+        byId("svg-ab-dark").setAttribute("x1", String(xLeft));
+        byId("svg-ab-dark").setAttribute("y1", String(yA_px));
+        byId("svg-ab-dark").setAttribute("x2", String(xRight));
+        byId("svg-ab-dark").setAttribute("y2", String(yB_px));
+        byId("svg-ab-light").setAttribute("x1", String(xLeft));
+        byId("svg-ab-light").setAttribute("y1", String(yA_px));
+        byId("svg-ab-light").setAttribute("x2", String(xRight));
+        byId("svg-ab-light").setAttribute("y2", String(yB_px));
+
+        byId("svg-cd-dark").setAttribute("x1", String(xLeft));
+        byId("svg-cd-dark").setAttribute("y1", String(yC_px));
+        byId("svg-cd-dark").setAttribute("x2", String(xRight));
+        byId("svg-cd-dark").setAttribute("y2", String(yD_px));
+        byId("svg-cd-light").setAttribute("x1", String(xLeft));
+        byId("svg-cd-light").setAttribute("y1", String(yC_px));
+        byId("svg-cd-light").setAttribute("x2", String(xRight));
+        byId("svg-cd-light").setAttribute("y2", String(yD_px));
+
+        // Pins A, B, C, D
+        byId("svg-a-pin").setAttribute("cx", String(xLeft));
+        byId("svg-a-pin").setAttribute("cy", String(yA_px));
+        byId("svg-a-label").setAttribute("x", String(xLeft + 8));
+        byId("svg-a-label").setAttribute("y", String(yA_px - 4));
+
+        byId("svg-b-pin").setAttribute("cx", String(xRight));
+        byId("svg-b-pin").setAttribute("cy", String(yB_px));
+        byId("svg-b-label").setAttribute("x", String(xRight + 9));
+        byId("svg-b-label").setAttribute("y", String(yB_px + 3));
+
+        byId("svg-c-pin").setAttribute("cx", String(xLeft));
+        byId("svg-c-pin").setAttribute("cy", String(yC_px));
+        byId("svg-c-label").setAttribute("x", String(xLeft - 16));
+        byId("svg-c-label").setAttribute("y", String(yC_px + 4));
+
+        byId("svg-d-pin").setAttribute("cx", String(xRight));
+        byId("svg-d-pin").setAttribute("cy", String(yD_px));
+        byId("svg-d-label").setAttribute("x", String(xRight + 9));
+        byId("svg-d-label").setAttribute("y", String(yD_px + 4));
+
+        // Horizontal load P at pin A
+        byId("svg-p-line").setAttribute("x1", String(xLeft - 68));
+        byId("svg-p-line").setAttribute("x2", String(xLeft - 12));
+        byId("svg-p-line").setAttribute("y1", String(yA_px));
+        byId("svg-p-line").setAttribute("y2", String(yA_px));
+        byId("svg-p-head").setAttribute(
+          "points",
+          `${xLeft - 6},${yA_px} ${xLeft - 17},${yA_px - 6} ${xLeft - 17},${yA_px + 6}`
+        );
+        byId("svg-p-rect").setAttribute("x", String(xLeft - 80));
+        byId("svg-p-rect").setAttribute("y", String(yA_px - 26));
+        byId("svg-p-label").setAttribute("x", String(xLeft - 38));
+        byId("svg-p-label").setAttribute("y", String(yA_px - 13));
+        byId("svg-p-label").textContent = `P = ${fmt(P, 0)} lb`;
+
+        // Right vertical spacing dimension lines
+        const vDimX = Math.min(410, xRight + 38);
+        byId("svg-vdim-line").setAttribute("x1", String(vDimX));
+        byId("svg-vdim-line").setAttribute("x2", String(vDimX));
+        byId("svg-vdim-line").setAttribute("y1", String(yA_px));
+        byId("svg-vdim-line").setAttribute("y2", String(yE_px));
+
+        [
+          ["svg-vdim-tA", yA_px],
+          ["svg-vdim-tB", yB_px],
+          ["svg-vdim-tD", yD_px],
+          ["svg-vdim-tC", yC_px],
+          ["svg-vdim-tE", yE_px]
+        ].forEach(([id, yVal]) => {
+          byId(id).setAttribute("x1", String(vDimX - 4));
+          byId(id).setAttribute("x2", String(vDimX + 4));
+          byId(id).setAttribute("y1", String(yVal));
+          byId(id).setAttribute("y2", String(yVal));
+        });
+
+        byId("svg-d1-label").setAttribute("x", String(vDimX + 6));
+        byId("svg-d1-label").setAttribute("y", String((yA_px + yB_px) / 2 + 3));
+        byId("svg-d1-label").textContent = `${fmt(d1, 1)} ft`;
+
+        byId("svg-d2-label").setAttribute("x", String(vDimX + 6));
+        byId("svg-d2-label").setAttribute("y", String((yB_px + yD_px) / 2 + 3));
+        byId("svg-d2-label").textContent = `${fmt(d2, 1)} ft`;
+
+        byId("svg-d3-label").setAttribute("x", String(vDimX + 6));
+        byId("svg-d3-label").setAttribute("y", String((yD_px + yC_px) / 2 + 3));
+        byId("svg-d3-label").textContent = `${fmt(d3, 1)} ft`;
+
+        byId("svg-d4-label").setAttribute("x", String(vDimX + 6));
+        byId("svg-d4-label").setAttribute("y", String((yC_px + yE_px) / 2 + 3));
+        byId("svg-d4-label").textContent = `${fmt(d4, 1)} ft`;
+
+        // Bottom span dimension
+        const midX = (xLeft + xRight) / 2;
+        byId("svg-hdim-line").setAttribute("x1", String(xLeft));
+        byId("svg-hdim-line").setAttribute("x2", String(xRight));
+        byId("svg-hdim-left").setAttribute("x1", String(xLeft));
+        byId("svg-hdim-left").setAttribute("x2", String(xLeft));
+        byId("svg-hdim-right").setAttribute("x1", String(xRight));
+        byId("svg-hdim-right").setAttribute("x2", String(xRight));
+        byId("svg-span-label").setAttribute("x", String(midX));
+        byId("svg-span-label").textContent = `Span E to F = ${fmt(L, 1)} ft`;
+
+        const fabStr =
+          Math.abs(FAB_signed) < EPS
+            ? String.raw`0.00\,\text{lb}`
+            : String.raw`${fmtComma(Math.abs(FAB_signed))}\,\text{lb}\;(\text{${stateAB}})`;
+        const fcdStr =
+          Math.abs(FCD_signed) < EPS
+            ? String.raw`0.00\,\text{lb}`
+            : String.raw`${fmtComma(Math.abs(FCD_signed))}\,\text{lb}\;(\text{${stateCD}})`;
+
+        partDescriptions = {
+          "part-supportE": String.raw`$\textbf{Pin E:}$ Vertical reaction $E_y = ${formatSigned(Ey, "\\uparrow", "\\downarrow")}$ and horizontal reaction $E_x = ${formatSigned(Ex, "\\rightarrow", "\\leftarrow")}$.`,
+          "part-supportF": String.raw`$\textbf{Roller F:}$ Vertical reaction $F_y = ${formatSigned(Fy, "\\uparrow", "\\downarrow")}$ and horizontal reaction $F_x = ${formatSigned(Fx, "\\rightarrow", "\\leftarrow")}$.`,
+          "part-memberACE": String.raw`$\textbf{Member ACE:}$ Left vertical member analyzed with $\sum F_y = 0$, $\sum M_E = 0$, and $\sum F_x = 0$.`,
+          "part-memberBDF": String.raw`$\textbf{Member BDF:}$ Right vertical member connected to links $AB$ and $CD$ and resting on roller $F$.`,
+          "part-linkAB": String.raw`$\textbf{Link AB:}$ Two-force inclined link; force $F_{AB} = ${fabStr}$.`,
+          "part-linkCD": String.raw`$\textbf{Link CD:}$ Two-force inclined link; force $F_{CD} = ${fcdStr}$.`,
+          "part-pinA": String.raw`$\textbf{Pin A:}$ Top-left joint at elevation $y_A = ${fmt(yA, 2)}\,\text{ft}$ where load $P$ and link $AB$ act.`,
+          "part-pinB": String.raw`$\textbf{Pin B:}$ Connects link $AB$ to member $BDF$ at elevation $y_B = ${fmt(yB, 2)}\,\text{ft}$.`,
+          "part-pinC": String.raw`$\textbf{Pin C:}$ Connects link $CD$ to member $ACE$ at elevation $y_C = ${fmt(yC, 2)}\,\text{ft}$.`,
+          "part-pinD": String.raw`$\textbf{Pin D:}$ Connects link $CD$ to member $BDF$ at elevation $y_D = ${fmt(yD, 2)}\,\text{ft}$.`,
+          "part-loadP": String.raw`$\textbf{Applied Load } P\textbf{:}$ Rightward horizontal force of $${fmt(P, 0)}\,\text{lb}$$ applied at pin $A$.`.replace(
+            `$${fmt(P, 0)}\\,\\text{lb}$$`,
+            `$${fmt(P, 0)}\\,\\text{lb}$`
+          )
+        };
+
+        if (latestReadoutLatex) {
+          const activeId = Object.keys(partDescriptions).find(
+            (id) => byId(id)?.dataset.selected === "true"
+          );
+          if (activeId) {
+            setDiagramReadout(partDescriptions[activeId]);
+          }
         }
       }
 
@@ -914,20 +1213,34 @@
         const Ex = clean(-(P + FAB_signed * cosAB + FCD_signed * cosCD));
         const Fx = clean(-P - Ex);
 
-        byId("svg-p-label").textContent = `P = ${fmt(P, 0)} lb`;
-        byId("svg-d1-label").textContent = `${fmt(d1, 1)} ft`;
-        byId("svg-d2-label").textContent = `${fmt(d2, 1)} ft`;
-        byId("svg-d3-label").textContent = `${fmt(d3, 1)} ft`;
-        byId("svg-d4-label").textContent = `${fmt(d4, 1)} ft`;
-        byId("svg-span-label").textContent = `Span E to F = ${fmt(L, 1)} ft`;
+        updateDiagramGeometry({
+          P,
+          L,
+          d1,
+          d2,
+          d3,
+          d4,
+          yA,
+          yB,
+          yD,
+          yC,
+          FAB_signed,
+          stateAB,
+          FCD_signed,
+          stateCD,
+          Ey,
+          Fy,
+          Ex,
+          Fx
+        });
 
-        summaryEl.textContent = String.raw`Total height $y_A = ${fmt(yA, 2)}\,\text{ft}$; $y_B = ${fmt(yB, 2)}\,\text{ft}$, $y_D = ${fmt(yD, 2)}\,\text{ft}$, $y_C = ${fmt(yC, 2)}\,\text{ft}$ above pin $E$.`;
+        summaryEl.textContent = String.raw`Total height $y_A = ${fmt(yA, 2)}\,\text{ft}$ $\cdot$ $y_B = ${fmt(yB, 2)}\,\text{ft}$, $y_D = ${fmt(yD, 2)}\,\text{ft}$, $y_C = ${fmt(yC, 2)}\,\text{ft}$ above pin $E$.`;
         renderMath(summaryEl);
 
         const stepItems = [
           buildStepItem(
             "Step 1 — Frame",
-            String.raw`$\sum M_E = 0 \; (\circlearrowleft +)$: $-${fmt(P, 0)}(${fmt(yA, 2)}) + F_y(${fmt(L, 2)}) = 0 \implies F_y = ${formatSigned(Fy, "\\uparrow", "\\downarrow")}$, and $\sum F_y = 0 \implies E_y = ${formatSigned(Ey, "\\uparrow", "\\downarrow")}$.`,
+            String.raw`$\sum M_E = 0\;(\circlearrowleft +)$: $-${fmt(P, 0)}(${fmt(yA, 2)}) + F_y(${fmt(L, 2)}) = 0 \implies F_y = ${formatSigned(Fy, "\\uparrow", "\\downarrow")}$, and $\sum F_y = 0 \implies E_y = ${formatSigned(Ey, "\\uparrow", "\\downarrow")}$.`,
             false
           ),
           buildStepItem(
@@ -937,12 +1250,18 @@
           ),
           buildStepItem(
             "Step 3 — $E_x$",
-            String.raw`$\sum F_x = 0 \; (\rightarrow +)$ on member $ACE$: $${fmt(P, 0)} + (${fmtComma(FAB_signed * cosAB)}) + (${fmtComma(FCD_signed * cosCD)}) + E_x = 0 \implies E_x = ${formatSigned(Ex, "\\rightarrow", "\\leftarrow")}$.`,
+            String.raw`$\sum F_x = 0\;(\rightarrow +)$ on member $ACE$: $${fmt(P, 0)} + (${fmtComma(FAB_signed * cosAB)}) + (${fmtComma(FCD_signed * cosCD)}) + E_x = 0 \implies E_x = ${formatSigned(Ex, "\\rightarrow", "\\leftarrow")}$.`.replace(
+              `$${fmt(P, 0)}`,
+              `$${fmt(P, 0)}`
+            ),
             true
           ),
           buildStepItem(
             "Step 4 — $F_x$",
-            String.raw`$\sum F_x = 0 \; (\rightarrow +)$ on entire frame: $${fmt(P, 0)} + (${fmtComma(Ex)}) + F_x = 0 \implies F_x = ${formatSigned(Fx, "\\rightarrow", "\\leftarrow")}$.`,
+            String.raw`$\sum F_x = 0\;(\rightarrow +)$ on entire frame: $${fmt(P, 0)} + (${fmtComma(Ex)}) + F_x = 0 \implies F_x = ${formatSigned(Fx, "\\rightarrow", "\\leftarrow")}$.`.replace(
+              `$${fmt(P, 0)}`,
+              `$${fmt(P, 0)}`
+            ),
             true
           )
         ];
@@ -962,6 +1281,30 @@
         resExFx.innerHTML = `$E_x = ${formatSigned(Ex, "\\rightarrow", "\\leftarrow")},\; F_x = ${formatSigned(Fx, "\\rightarrow", "\\leftarrow")}$`;
 
         [resFAB, resFCD, resEyFy, resExFx].forEach((node) => renderMath(node.parentElement));
+      }
+
+      function setupDiagramInteractions() {
+        document.querySelectorAll(".interactive-part").forEach((el) => {
+          const activate = () => {
+            document.querySelectorAll(".interactive-part").forEach((item) => {
+              delete item.dataset.selected;
+            });
+            el.dataset.selected = "true";
+            if (partDescriptions[el.id]) {
+              setDiagramReadout(partDescriptions[el.id]);
+            }
+          };
+
+          el.addEventListener("click", activate);
+          el.addEventListener("mouseenter", activate);
+          el.addEventListener("focus", activate);
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              activate();
+            }
+          });
+        });
       }
 
       function init() {
@@ -989,6 +1332,7 @@
           });
         });
 
+        setupDiagramInteractions();
         solveFrame66();
         renderMath(document.body);
       }
