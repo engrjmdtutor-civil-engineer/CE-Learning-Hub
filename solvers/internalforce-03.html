@@ -367,10 +367,10 @@
     }
 
     .steps-list {
-      margin: 0 0 1.15rem;
+      margin: 0 0 1.2rem;
       padding-left: 1.35rem;
       display: grid;
-      gap: 0.55rem;
+      gap: 0.65rem;
       font-size: 0.94rem;
       color: var(--text-main);
       font-variant-numeric: tabular-nums;
@@ -380,7 +380,7 @@
     }
 
     .steps-list li {
-      line-height: 1.65;
+      line-height: 1.7;
       overflow: visible;
       overflow-wrap: anywhere;
       position: static;
@@ -872,68 +872,4 @@
 
         validationBox.classList.remove("is-visible");
 
-        const xD = cleanZero(lag + lgd);
-        const xE = cleanZero(xD + lde);
-        const Wtri = cleanZero(0.5 * we * lde);
-        const distRfromE = cleanZero((2 * lde) / 3);
-        const distRfromD = cleanZero(lde / 3);
-        const hypAB = Math.hypot(xD, hb);
-
-        const Fbc = cleanZero((Pa * xE + Wtri * distRfromE) / hb);
-        const Fba = cleanZero(Fbc * (hypAB / xD));
-        const Fbd = cleanZero(Fbc * (hb / xD));
-
-        const Ng = cleanZero(-Fbc);
-        const Vg = cleanZero(Fbd - Pa);
-        const Mg = cleanZero(Vg * lag);
-
-        updateDiagram({ Pa, we, lag, lgd, lde, hb });
-
-        const stepStrings = [
-          String.raw`Resultant triangular load (peak at $D$, zero at $E$): $W_{\text{tri}} = \frac{1}{2}(${fmt(we, 1)}\,\text{lb/ft})(${fmt(lde, 2)}\,\text{ft}) = ${fmt(Wtri, 2)}\,\text{lb}\downarrow$, located $\frac{1}{3}(${fmt(lde, 2)}\,\text{ft}) = ${fmt(distRfromD, 2)}\,\text{ft}$ to the right of $D$ (i.e., $${fmt(distRfromE, 2)}\,\text{ft}$$ to the left of $E$). Total span $x_E = ${fmt(xE, 2)}\,\text{ft}$, member $AB$ length $L_{AB} = \sqrt{${fmt4(xD)}^2 + ${fmt4(hb)}^2} = ${fmt4(hypAB)}\,\text{ft}$.`,
-          String.raw`Overall equilibrium ($\circlearrowleft +\sum M_E = 0$): $P_A(${fmt(xE, 2)}\,\text{ft}) + W_{\text{tri}}(${fmt(distRfromE, 2)}\,\text{ft}) - F_{BC}(${fmt(hb, 2)}\,\text{ft}) = 0 \implies F_{BC} = ${fmt(Fbc, 2)}\,\text{lb}\rightarrow$.`,
-          String.raw`Joint $B$ equilibrium (two-force members $BA$ and $BD$): $F_{BA} = F_{BC}\frac{L_{AB}}{x_D} = ${fmt(Fba, 2)}\,\text{lb}$ and vertical member force $F_{BD} = F_{BC}\frac{h_B}{x_D} = ${fmt(Fbd, 2)}\,\text{lb}\uparrow$.`,
-          String.raw`Internal normal force on segment $AG$ ($+\rightarrow \sum F_x = 0$): $F_{BC} + N_G = 0 \implies N_G = ${fmt(Ng, 2)}\,\text{lb} = ${fmt(Ng / 1000, 3)}\,\text{kip}$.`,
-          String.raw`Internal shear force on segment $AG$ ($+\uparrow \sum F_y = 0$): $-P_A + F_{BD} - V_G = 0 \implies V_G = ${fmt(Vg, 2)}\,\text{lb} = ${fmt(Vg / 1000, 3)}\,\text{kip}$.`,
-          String.raw`Internal bending moment at $G$ ($\circlearrowleft +\sum M_G = 0$): $M_G - F_{BD}(${fmt(lag, 2)}\,\text{ft}) + P_A(${fmt(lag, 2)}\,\text{ft}) = 0 \implies M_G = ${fmt(Mg, 2)}\,\text{lb}\cdot\text{ft} = ${fmt(Mg / 1000, 3)}\,\text{kip}\cdot\text{ft}$.`
-        ];
-
-        const stepItems = stepStrings.map((latex) => {
-          const li = document.createElement("li");
-          li.textContent = latex;
-          return li;
-        });
-
-        stepsList.replaceChildren(...stepItems);
-
-        byId("outNg").textContent = `${fmt(Ng, 2)} lb`;
-        byId("outVg").textContent = `${fmt(Vg, 2)} lb`;
-        byId("outMg").textContent = `${fmt(Mg, 2)} lb\u00B7ft`;
-
-        renderMath(resultsPanel);
-      }
-
-      setupBackButton();
-
-      INPUT_IDS.forEach((id) => {
-        const el = byId(id);
-        if (!el) return;
-        el.addEventListener("input", solve);
-        el.addEventListener("change", solve);
-      });
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => {
-          solve();
-          renderMath(document.body);
-        });
-      } else {
-        solve();
-        renderMath(document.body);
-      }
-
-      window.addEventListener("load", () => renderMath(document.body));
-    })();
-  </script>
-</body>
-</html>
+        const xD = cleanZero
