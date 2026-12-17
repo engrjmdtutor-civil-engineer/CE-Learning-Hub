@@ -2,7 +2,9 @@ const COURSES = {
   strength: "Strength of Materials",
   steel: "Steel Design",
   hydraulics: "Hydraulics",
-  statics:"Statics of Rigid Bodies"
+  statics:"Statics of Rigid Bodies",
+  theory:"Theory of Structures",
+  concrete:"Reinforced Concrete Design"
 };
 
 const MODULES_DATA = [
@@ -2025,9 +2027,92 @@ const MODULES_DATA = [
         note: "Normal stress $\\sigma$ in $\\text{MPa}$ ($\\text{N/mm}^2$), axial load $P$ in $\\text{N}$, and cross-sectional area $A$ in $\\text{mm}^2$."
       }
     ]
-  }
-];
-
+  },
+  //==========================================
+  // COURSE 5: THEORY OF STRUCTURES
+  // ==========================================
+  {
+    id: "tos-01",
+    course: "theory",
+    moduleNumber: "Chapter 1",
+    title: "Review of Force Mechanics — Part 1",
+    youtubeId: "_AGMTnr8BwI",
+    description:
+      "Reviews the fundamental principles of force mechanics required for strength of materials, including vector resolution, resultant of concurrent coplanar forces, moment of a force about a point, free-body diagrams, and the equations of static equilibrium for rigid bodies.",
+    formulas: [
+      {
+        name: "Resultant of Concurrent Coplanar Forces",
+        equation: "$R = \\sqrt{\\left(\\sum F_x\\right)^2 + \\left(\\sum F_y\\right)^2}$",
+        note: "$R$ in $\\text{N}$; $\\sum F_x$ and $\\sum F_y$ are algebraic sums of force components in $\\text{N}$."
+      },
+      {
+        name: "Direction of Resultant",
+        equation: "$\\theta = \\tan^{-1}\\left(\\dfrac{|\\sum F_y|}{|\\sum F_x|}\\right)$",
+        note: "$\\theta$ in degrees; quadrant is determined from the signs of $\\sum F_x$ and $\\sum F_y$."
+      },
+      {
+        name: "Force Components",
+        equation: "$F_x = F \\cos\\theta, \\qquad F_y = F \\sin\\theta$",
+        note: "$F$ in $\\text{N}$; $\\theta$ = angle of force from the horizontal in degrees."
+      },
+      {
+        name: "Moment of a Force about a Point",
+        equation: "$M_O = F d$",
+        note: "$M_O$ in $\\text{N}\\cdot\\text{mm}$ or $\\text{N}\\cdot\\text{m}$; $F$ in $\\text{N}$; $d$ = perpendicular distance from point $O$ to the line of action in $\\text{mm}$ or $\\text{m}$."
+      },
+      {
+        name: "Equations of Static Equilibrium",
+        equation: "$\\sum F_x = 0, \\qquad \\sum F_y = 0, \\qquad \\sum M = 0$",
+        note: "Applicable to a rigid body in static equilibrium under coplanar forces; moments may be summed about any convenient point."
+      },
+      {
+        name: "Resultant of Parallel Forces",
+        equation: "$R = \\sum F, \\qquad x_R = \\dfrac{\\sum M_O}{R}$",
+        note: "$R$ in $\\text{N}$; $x_R$ = location of resultant from reference point $O$ in $\\text{mm}$ or $\\text{m}$; $\\sum M_O$ in $\\text{N}\\cdot\\text{mm}$ or $\\text{N}\\cdot\\text{m}$."
+      },
+  //==========================================
+  // COURSE 6: REINFORCED CONCRETE DESIGN
+  // ==========================================
+  {
+    id: "rcd-01",
+    course: "concrete",
+    moduleNumber: "Chapter 1",
+    title: "Review of Force Mechanics — Part 1",
+    youtubeId: "_AGMTnr8BwI",
+    description:
+      "Reviews the fundamental principles of force mechanics required for strength of materials, including vector resolution, resultant of concurrent coplanar forces, moment of a force about a point, free-body diagrams, and the equations of static equilibrium for rigid bodies.",
+    formulas: [
+      {
+        name: "Resultant of Concurrent Coplanar Forces",
+        equation: "$R = \\sqrt{\\left(\\sum F_x\\right)^2 + \\left(\\sum F_y\\right)^2}$",
+        note: "$R$ in $\\text{N}$; $\\sum F_x$ and $\\sum F_y$ are algebraic sums of force components in $\\text{N}$."
+      },
+      {
+        name: "Direction of Resultant",
+        equation: "$\\theta = \\tan^{-1}\\left(\\dfrac{|\\sum F_y|}{|\\sum F_x|}\\right)$",
+        note: "$\\theta$ in degrees; quadrant is determined from the signs of $\\sum F_x$ and $\\sum F_y$."
+      },
+      {
+        name: "Force Components",
+        equation: "$F_x = F \\cos\\theta, \\qquad F_y = F \\sin\\theta$",
+        note: "$F$ in $\\text{N}$; $\\theta$ = angle of force from the horizontal in degrees."
+      },
+      {
+        name: "Moment of a Force about a Point",
+        equation: "$M_O = F d$",
+        note: "$M_O$ in $\\text{N}\\cdot\\text{mm}$ or $\\text{N}\\cdot\\text{m}$; $F$ in $\\text{N}$; $d$ = perpendicular distance from point $O$ to the line of action in $\\text{mm}$ or $\\text{m}$."
+      },
+      {
+        name: "Equations of Static Equilibrium",
+        equation: "$\\sum F_x = 0, \\qquad \\sum F_y = 0, \\qquad \\sum M = 0$",
+        note: "Applicable to a rigid body in static equilibrium under coplanar forces; moments may be summed about any convenient point."
+      },
+      {
+        name: "Resultant of Parallel Forces",
+        equation: "$R = \\sum F, \\qquad x_R = \\dfrac{\\sum M_O}{R}$",
+        note: "$R$ in $\\text{N}$; $x_R$ = location of resultant from reference point $O$ in $\\text{mm}$ or $\\text{m}$; $\\sum M_O$ in $\\text{N}\\cdot\\text{mm}$ or $\\text{N}\\cdot\\text{m}$."
+      }
+    ];
 const SOLVERS_DATA = [
   {
     id: "solver-beam-reactions",
