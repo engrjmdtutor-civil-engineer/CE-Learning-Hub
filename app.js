@@ -200,8 +200,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 3. Keyword Search (debounced)
+  let searchTimer = null;
   if (searchInput) {
-    let searchTimer = null;
     searchInput.addEventListener("input", () => {
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
@@ -212,6 +212,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 150);
     });
   }
+  window.addEventListener("pagehide", () => {
+    clearTimeout(searchTimer);
+  });
 
   // 4. Render Active Video & Details
   function loadLesson(moduleObj) {
@@ -388,6 +391,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (printFormulasBtn) {
     printFormulasBtn.addEventListener("click", () => {
       ensureFormulaSheets(getFilteredModules());
+      renderMath(formulaSheetsContainer);
       window.print();
     });
   }
