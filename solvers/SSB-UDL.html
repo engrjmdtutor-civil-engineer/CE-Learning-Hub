@@ -785,10 +785,10 @@
         const checkStr = fmt(check);
 
         const steps = [
-          String.raw`<span class="step-label">Step 1</span> Equivalent resultant load: $W_R = w \cdot L = ${wStr} \times ${lStr} = \mathbf{${wrStr}\,\text{kN}}$ acting downward at midspan $\bar{x} = \dfrac{L}{2} = \dfrac{${lStr}}{2} = \mathbf{${xBarStr}\,\text{m}}$ from $A$.`,
+          String.raw`<span class="step-label">Step 1</span> Equivalent resultant load: $W_R = w \cdot L = ${wStr} \times ${lStr} = \mathbf{${wrStr}\,\text{kN}}$ acting downward at midspan $\bar{x} = \frac{L}{2} = \frac{${lStr}}{2} = \mathbf{${xBarStr}\,\text{m}}$ from $A$.`,
           String.raw`<span class="step-label">Step 2</span> $\sum F_x = 0 \; (\rightarrow +): \quad \mathbf{A_x = 0.00\,\text{kN}}$ (no horizontal applied loads).`,
-          String.raw`<span class="step-label">Step 3</span> $\sum M_A = 0 \; (\circlearrowleft +): \quad B_y L - W_R \bar{x} = 0 \implies B_y = \dfrac{${wrStr} \times ${xBarStr}}{${lStr}} = \mathbf{${byStr}\,\text{kN}}${arrowY(By)}.`,
-          String.raw`<span class="step-label">Step 4</span> $\sum F_y = 0 \; (\uparrow +): \quad A_y + B_y - W_R = 0 \implies A_y = ${wrStr} - ${byStr} = \mathbf{${ayStr}\,\text{kN}}${arrowY(Ay)}.`,
+          String.raw`<span class="step-label">Step 3</span> $\sum M_A = 0 \; (\circlearrowleft +): \quad B_y L - W_R \bar{x} = 0 \implies B_y = \frac{${wrStr} \times ${xBarStr}}{${lStr}} = \mathbf{${byStr}\,\text{kN}}${arrowY(By)}$.`,
+          String.raw`<span class="step-label">Step 4</span> $\sum F_y = 0 \; (\uparrow +): \quad A_y + B_y - W_R = 0 \implies A_y = ${wrStr} - ${byStr} = \mathbf{${ayStr}\,\text{kN}}${arrowY(Ay)}$.`,
           String.raw`<span class="step-label">Check</span> $\sum F_y = ${ayStr} + ${byStr} - ${wrStr} = \mathbf{${checkStr}\,\text{kN}} \approx 0 \; \checkmark$`
         ];
 
