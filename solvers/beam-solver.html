@@ -3,45 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light" />
-  <meta
-    name="description"
-    content="Interactive Statics of Rigid Bodies problem solver for a simply supported beam with an inclined point load in SI units."
-  />
   <title>Statics of Rigid Bodies — Interactive Problem Solver</title>
-
-  <!-- Custom Simply Supported Beam Tab Icon (Favicon) -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2942'/%3E%3Cline x1='32' y1='8' x2='32' y2='24' stroke='%23ef4444' stroke-width='4' stroke-linecap='round'/%3E%3Cpolygon points='32,29 25,20 39,20' fill='%23ef4444'/%3E%3Crect x='8' y='30' width='48' height='7' rx='2' fill='%23f4b400'/%3E%3Cpolygon points='14,37 7,49 21,49' fill='%23ffffff'/%3E%3Cpolygon points='50,37 43,46 57,46' fill='%23ffffff'/%3E%3Ccircle cx='46.5' cy='49.5' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='53.5' cy='49.5' r='2.5' fill='%23ffffff'/%3E%3Cline x1='5' y1='53' x2='59' y2='53' stroke='%2393c5fd' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
-  />
-
   <style>
     :root {
       --navy: #0f2942;
-      --navy-deep: #0a1c2e;
       --blue: #1e56a0;
-      --blue-soft: #eff6ff;
       --accent: #f4b400;
-      --accent-soft: #fef9c3;
       --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-subtle: #f8fafc;
+      --card: #ffffff;
       --text: #1f2937;
-      --text-strong: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --error: #b91c1c;
-      --error-bg: #fef2f2;
-      --error-border: #fecaca;
-      --radius-xl: 16px;
-      --radius-lg: 12px;
-      --radius-md: 10px;
-      --radius-sm: 8px;
-      --shadow-card: 0 10px 28px rgba(15, 41, 66, 0.06), 0 2px 6px rgba(15, 41, 66, 0.04);
-      --shadow-box: 0 4px 12px rgba(15, 41, 66, 0.14);
+      --muted: #6b7280;
+      --border: #d1d5db;
     }
 
     *,
@@ -50,131 +22,93 @@
       box-sizing: border-box;
     }
 
-    html {
-      scrollbar-gutter: stable;
-    }
-
     body {
       margin: 0;
-      min-height: 100dvh;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at top right, rgba(30, 86, 160, 0.045), transparent 38%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    :focus-visible {
-      outline: 2.5px solid var(--blue);
-      outline-offset: 2px;
+      line-height: 1.5;
     }
 
     header {
-      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      background: var(--navy);
       color: #ffffff;
-      padding: 1.35rem 1.5rem;
+      padding: 1.25rem 1.5rem;
       border-bottom: 4px solid var(--accent);
-      box-shadow: 0 4px 16px rgba(15, 41, 66, 0.16);
-    }
-
-    .header-inner {
-      max-width: 1050px;
-      margin: 0 auto;
     }
 
     header h1 {
       margin: 0;
-      font-size: clamp(1.22rem, 2.2vw, 1.5rem);
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      line-height: 1.25;
+      font-size: 1.4rem;
     }
 
     header p {
-      margin: 0.3rem 0 0;
-      font-size: 0.88rem;
-      font-weight: 500;
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
       color: #dbeafe;
     }
 
     main {
       max-width: 1050px;
-      margin: 1.75rem auto 3rem;
-      padding: 0 1rem;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
       display: grid;
       gap: 1.5rem;
     }
 
     .solver-card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: clamp(1.2rem, 2.8vw, 1.9rem);
-      box-shadow: var(--shadow-card);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
 
     .solver-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
-      margin-bottom: 1.4rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
     }
 
     .solver-header h2 {
       margin: 0;
       color: var(--navy);
-      font-size: clamp(1.15rem, 1.9vw, 1.35rem);
-      font-weight: 800;
-      letter-spacing: -0.01em;
+      font-size: 1.2rem;
     }
 
     .source-tag {
-      display: inline-flex;
-      align-items: center;
-      margin-top: 0.45rem;
-      font-size: 0.78rem;
-      background: var(--blue-soft);
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      background: #eff6ff;
       color: var(--blue);
-      border: 1px solid rgba(30, 86, 160, 0.16);
-      padding: 0.24rem 0.72rem;
-      border-radius: 999px;
-      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 600;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.4rem;
-      align-items: stretch;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 768px) {
       .grid-2 {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: 1fr;
       }
     }
 
     .diagram-box {
-      margin: 0;
-      background: linear-gradient(180deg, #fafcff 0%, #f4f7fb 100%);
+      background: #f9fafb;
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 0.9rem;
+      border-radius: 8px;
+      padding: 0.75rem;
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
     }
 
     .diagram-box svg {
-      display: block;
-      margin: 0 auto;
       max-width: 100%;
       height: auto;
     }
@@ -182,329 +116,203 @@
     .caption {
       font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 0.65rem;
-      padding-top: 0.6rem;
-      border-top: 1px dashed var(--border-strong);
-    }
-
-    .inputs-panel {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .inputs-title {
-      margin: 0 0 0.85rem;
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
+      margin-top: 0.4rem;
     }
 
     .input-group {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: 520px) {
       .input-group {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: 1fr;
       }
     }
 
-    .field {
+    label {
       display: flex;
       flex-direction: column;
       font-size: 0.85rem;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--navy);
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      margin-top: 0.32rem;
     }
 
     input[type="number"] {
-      width: 100%;
-      padding: 0.58rem 3.4rem 0.58rem 0.72rem;
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      font-size: 0.96rem;
-      font-weight: 600;
-      font-family: inherit;
-      color: var(--text-strong);
-      background: var(--surface);
+      margin-top: 0.25rem;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
       font-variant-numeric: tabular-nums;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    input[type="number"]:hover {
-      border-color: #94a3b8;
     }
 
     input[type="number"]:focus-visible {
-      outline: none;
+      outline: 2px solid var(--blue);
       border-color: var(--blue);
-      box-shadow: 0 0 0 3.5px rgba(30, 86, 160, 0.15);
-    }
-
-    .unit-badge {
-      position: absolute;
-      right: 0.65rem;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
-      pointer-events: none;
     }
 
     .results-panel {
-      margin-top: 1.45rem;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--blue);
-      padding: 1.15rem 1.3rem;
-      border-radius: var(--radius-lg);
+      margin-top: 1.25rem;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      padding: 1rem;
+      border-radius: 6px;
     }
 
     .results-panel h3 {
-      margin: 0 0 0.75rem;
-      font-size: 1.02rem;
-      font-weight: 800;
+      margin: 0 0 0.6rem;
+      font-size: 1rem;
       color: var(--navy);
-      letter-spacing: -0.01em;
     }
 
     .step-list {
-      margin: 0 0 1.1rem;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 0.55rem;
-      font-size: 0.91rem;
-      color: #334155;
+      margin: 0 0 0.85rem;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #374151;
     }
 
-    .step-list li {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.6rem 0.85rem;
-      overflow-x: auto;
-    }
-
-    .step-list li strong {
-      color: var(--navy);
+    .step-list li + li {
+      margin-top: 0.35rem;
     }
 
     .final-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.85rem;
-    }
-
-    @media (max-width: 640px) {
-      .final-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
     }
 
     .final-box {
-      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      background: var(--navy);
       color: #ffffff;
-      padding: 0.85rem 1rem;
-      border-radius: var(--radius-md);
-      border-bottom: 3px solid var(--accent);
-      box-shadow: var(--shadow-box);
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 6px;
     }
 
     .final-box span {
-      font-size: 0.8rem;
+      display: block;
+      font-size: 0.78rem;
       color: #cbd5e1;
-      font-weight: 500;
     }
 
     .final-box strong {
-      font-size: 1.15rem;
-      font-weight: 800;
+      font-size: 1.1rem;
       color: var(--accent);
       font-variant-numeric: tabular-nums;
     }
 
     .error-msg {
-      color: var(--error);
-      background: var(--error-bg);
-      border: 1px solid var(--error-border);
-      border-radius: var(--radius-sm);
-      padding: 0.6rem 0.8rem;
+      color: #b91c1c;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       display: none;
-      margin-top: 0.85rem;
-    }
-
-    .error-msg.is-visible {
-      display: block;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
+      margin-top: 0.5rem;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="header-inner">
-      <h1>Statics of Rigid Bodies — Interactive Solver</h1>
-      <p>By Engineer JM D.</p>
-    </div>
+    <h1>Statics of Rigid Bodies — Interactive Solver</h1>
+    <p>ENGR. JMD &bull; SI Units (kN, m, mm, deg)</p>
   </header>
 
   <main>
-    <!-- =========================================================
-         SIMPLY SUPPORTED BEAM WITH INCLINED POINT LOAD
-         ========================================================= -->
-    <section class="solver-card" id="solver-1" aria-labelledby="solver-1-title">
+    <section class="solver-card" id="solver-1">
       <div class="solver-header">
-        <div>
-          <h2 id="solver-1-title">Simply Supported Beam Support Reactions</h2>
-          <span class="source-tag">Source: Lecture Example — Simply Supported Beams</span>
-        </div>
+        <h2>Simply Supported Beam Support Reactions</h2>
+        <span class="source-tag">Source: Lecture Example Beam Equilibrium</span>
       </div>
 
       <div class="grid-2">
-        <!-- Inline SVG Free-Body / Variable Diagram (dynamic) -->
-        <figure class="diagram-box">
-          <svg
-            viewBox="0 0 420 215"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Simply supported beam AB with a pin at A, a roller at B, and an inclined load P applied at distance a from A, making angle theta with the horizontal."
-          >
+        <div class="diagram-box">
+          <svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg" aria-label="Simply supported beam diagram">
             <!-- Coordinate Axes -->
-            <line x1="20" y1="45" x2="60" y2="45" stroke="#1e56a0" stroke-width="2" stroke-linecap="round" />
+            <line x1="20" y1="45" x2="60" y2="45" stroke="#1e56a0" stroke-width="2" />
             <polygon points="60,45 53,41 53,49" fill="#1e56a0" />
-            <text x="64" y="49" font-size="11" fill="#1e56a0" font-weight="700">+x</text>
+            <text x="64" y="49" font-size="11" fill="#1e56a0" font-weight="bold">+x</text>
 
-            <line x1="20" y1="45" x2="20" y2="12" stroke="#1e56a0" stroke-width="2" stroke-linecap="round" />
+            <line x1="20" y1="45" x2="20" y2="12" stroke="#1e56a0" stroke-width="2" />
             <polygon points="20,12 16,19 24,19" fill="#1e56a0" />
-            <text x="25" y="18" font-size="11" fill="#1e56a0" font-weight="700">+y</text>
+            <text x="25" y="18" font-size="11" fill="#1e56a0" font-weight="bold">+y</text>
 
-            <!-- Beam Body (top surface = load line of action) -->
-            <rect x="65" y="112" width="290" height="14" rx="2" fill="#cbd5e1" stroke="#0f2942" stroke-width="2" />
+            <!-- Beam Body -->
+            <rect x="65" y="110" width="290" height="14" fill="#cbd5e1" stroke="#0f2942" stroke-width="2" />
 
             <!-- Pin Support A (Left) -->
-            <polygon points="65,126 53,150 77,150" fill="#0f2942" />
-            <line x1="45" y1="150" x2="85" y2="150" stroke="#0f2942" stroke-width="2" stroke-linecap="round" />
-            <text x="46" y="168" font-size="12" font-weight="700" fill="#0f2942">Pin A</text>
+            <polygon points="65,124 53,146 77,146" fill="#0f2942" />
+            <text x="58" y="164" font-size="12" font-weight="bold" fill="#0f2942">Pin A</text>
 
             <!-- Roller Support B (Right) -->
-            <polygon points="355,126 343,147 367,147" fill="#0f2942" />
-            <circle cx="350" cy="151" r="4" fill="#0f2942" />
-            <circle cx="360" cy="151" r="4" fill="#0f2942" />
-            <line x1="335" y1="155" x2="375" y2="155" stroke="#0f2942" stroke-width="2" stroke-linecap="round" />
-            <text x="330" y="172" font-size="12" font-weight="700" fill="#0f2942">Roller B</text>
+            <polygon points="355,124 343,141 367,141" fill="#0f2942" />
+            <circle cx="349" cy="145" r="4" fill="#0f2942" />
+            <circle cx="361" cy="145" r="4" fill="#0f2942" />
+            <text x="336" y="164" font-size="12" font-weight="bold" fill="#0f2942">Roller B</text>
 
-            <!-- Inclined load P (dynamic) -->
-            <line id="load-line" x1="235" y1="42.7" x2="195" y2="112" stroke="#dc2626" stroke-width="3" />
-            <polygon id="load-arrow" points="195,112 197.6,98.5 205.4,103" fill="#dc2626" />
-            <circle id="load-dot" cx="195" cy="112" r="3" fill="#dc2626" />
-            <text id="load-label" x="240" y="40" font-size="13" font-weight="700" fill="#dc2626">P (kN)</text>
+            <!-- Inclined Force P acting down-left at angle theta from horizontal -->
+            <line id="load-line" x1="235" y1="42.7" x2="195" y2="110" stroke="#dc2626" stroke-width="3" />
+            <polygon id="load-arrow" points="195,110 205,104 198,98" fill="#dc2626" />
+            <line x1="155" y1="110" x2="245" y2="110" stroke="#6b7280" stroke-dasharray="4,3" />
+            <text id="load-label" x="235" y="36" font-size="13" font-weight="bold" fill="#dc2626">P (kN)</text>
+            <text id="angle-label" x="220" y="98" font-size="12" font-weight="bold" fill="#dc2626">θ°</text>
 
-            <!-- Horizontal reference + angle theta arc (dynamic) -->
-            <line id="h-ref" x1="195" y1="112" x2="250" y2="112" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4" />
-            <path id="angle-arc" d="M 241 112 A 46 46 0 0 0 218 72.2" fill="none" stroke="#dc2626" stroke-width="1.5" />
-            <text id="angle-label" x="220" y="104" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">θ</text>
-
-            <!-- Dimension line 'a' (dynamic) -->
-            <line id="dim-a-line" x1="65" y1="184" x2="195" y2="184" stroke="#334155" stroke-width="1.5" />
-            <line id="dim-a-ext" x1="195" y1="130" x2="195" y2="190" stroke="#334155" stroke-width="1.5" />
-            <text id="dim-a-label" x="130" y="179" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">a (m)</text>
+            <!-- Dimension line 'a' -->
+            <line id="dim-a-line" x1="65" y1="182" x2="195" y2="182" stroke="#374151" stroke-width="1.5" />
+            <line x1="65" y1="176" x2="65" y2="188" stroke="#374151" stroke-width="1.5" />
+            <line id="dim-a-ext" x1="195" y1="176" x2="195" y2="188" stroke="#374151" stroke-width="1.5" />
+            <text id="dim-a-label" x="122" y="177" font-size="12" font-weight="bold" fill="#374151">a (m)</text>
 
             <!-- Dimension line 'L' -->
-            <line x1="65" y1="202" x2="355" y2="202" stroke="#0f2942" stroke-width="1.5" />
-            <line x1="65" y1="160" x2="65" y2="208" stroke="#0f2942" stroke-width="1.5" />
-            <line x1="355" y1="160" x2="355" y2="208" stroke="#0f2942" stroke-width="1.5" />
-            <text x="210" y="198" font-size="12" font-weight="700" fill="#0f2942" text-anchor="middle">Span L (m)</text>
+            <line x1="65" y1="200" x2="355" y2="200" stroke="#0f2942" stroke-width="1.5" />
+            <line x1="65" y1="194" x2="65" y2="206" stroke="#0f2942" stroke-width="1.5" />
+            <line x1="355" y1="194" x2="355" y2="206" stroke="#0f2942" stroke-width="1.5" />
+            <text x="195" y="196" font-size="12" font-weight="bold" fill="#0f2942">Span L (m)</text>
           </svg>
-          <figcaption class="caption">
-            Sign convention: +x right, +y up, +M counterclockwise (↺).<br />
-            Beam depth is neglected (line model); the diagram updates as inputs change.
-          </figcaption>
-        </figure>
+          <div class="caption">Sign Convention: +x right, +y up, +M counterclockwise (↺).</div>
+        </div>
 
-        <!-- Dynamic Inputs -->
-        <div class="inputs-panel">
-          <p class="inputs-title">Input Parameters</p>
+        <div>
           <div class="input-group">
-            <label class="field" for="beam-P">
-              <span>Load Magnitude P</span>
-              <span class="input-wrap">
-                <input type="number" id="beam-P" inputmode="decimal" value="20" step="0.1" min="0" />
-                <span class="unit-badge">kN</span>
-              </span>
+            <label>
+              Load Magnitude P (kN)
+              <input type="number" id="beam-P" value="20" step="0.1" min="0" />
             </label>
-            <label class="field" for="beam-theta">
-              <span>Angle θ from Horizontal</span>
-              <span class="input-wrap">
-                <input type="number" id="beam-theta" inputmode="decimal" value="60" step="0.5" min="0" max="90" />
-                <span class="unit-badge">deg</span>
-              </span>
+            <label>
+              Angle θ from Horizontal (deg)
+              <input type="number" id="beam-theta" value="60" step="0.5" min="0" max="90" />
             </label>
-            <label class="field" for="beam-a">
-              <span>Load Distance a from A</span>
-              <span class="input-wrap">
-                <input type="number" id="beam-a" inputmode="decimal" value="2.5" step="0.1" min="0" />
-                <span class="unit-badge">m</span>
-              </span>
+            <label>
+              Load Distance a from A (m)
+              <input type="number" id="beam-a" value="2.5" step="0.1" min="0" />
             </label>
-            <label class="field" for="beam-L">
-              <span>Total Beam Span L</span>
-              <span class="input-wrap">
-                <input type="number" id="beam-L" inputmode="decimal" value="6.0" step="0.1" min="0.1" />
-                <span class="unit-badge">m</span>
-              </span>
+            <label>
+              Total Beam Span L (m)
+              <input type="number" id="beam-L" value="6.0" step="0.1" min="0.1" />
             </label>
           </div>
-          <p class="error-msg" id="beam-error" role="alert">
-            Please check your inputs: P must be ≥ 0, 0° ≤ θ ≤ 90°, L must be &gt; 0, and 0 ≤ a ≤ L.
-          </p>
+          <div class="error-msg" id="beam-error" role="alert">
+            Error: P must be ≥ 0, 0° ≤ θ ≤ 90°, L must be &gt; 0, and 0 ≤ a ≤ L.
+          </div>
         </div>
       </div>
 
-      <!-- Intermediate & Final Outputs -->
       <div class="results-panel" aria-live="polite">
         <h3>Step-by-Step Equilibrium Calculation</h3>
         <ul class="step-list" id="beam-steps"></ul>
 
         <div class="final-grid">
           <div class="final-box">
-            <span>Horizontal Reaction (A<sub>x</sub>)</span>
+            <span>Horizontal Reaction (Ax)</span>
             <strong id="out-Ax">0.00 kN</strong>
           </div>
           <div class="final-box">
-            <span>Vertical Reaction at A (A<sub>y</sub>)</span>
+            <span>Vertical Reaction at A (Ay)</span>
             <strong id="out-Ay">0.00 kN</strong>
           </div>
           <div class="final-box">
-            <span>Vertical Reaction at B (B<sub>y</sub>)</span>
+            <span>Vertical Reaction at B (By)</span>
             <strong id="out-By">0.00 kN</strong>
           </div>
         </div>
@@ -516,59 +324,30 @@
     (() => {
       "use strict";
 
-      const EPS = 1e-9;
-      const byId = (id) => document.getElementById(id);
-      const cleanZero = (value) => (Math.abs(value) < EPS ? 0 : value);
-      const fmt = (value, decimals = 2) => cleanZero(value).toFixed(decimals);
-      const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
-
-      const arrowX = (value) => {
-        if (Math.abs(value) < EPS) return "";
-        return value > 0 ? "  \u2192" : "  \u2190";
-      };
-
-      const arrowY = (value) => {
-        if (Math.abs(value) < EPS) return "";
-        return value > 0 ? "  \u2191" : "  \u2193";
-      };
-
-      // --- SVG diagram geometry (fixed frame) ---
       const BEAM_X0 = 65;
       const BEAM_SPAN = 290;
-      const BEAM_Y = 112;
+      const BEAM_Y = 110;
       const LOAD_LEN = 80;
-      const ARC_R = 46;
 
-      const svg = {
-        loadLine:  byId("load-line"),
-        loadArrow: byId("load-arrow"),
-        loadDot:   byId("load-dot"),
-        loadLabel: byId("load-label"),
-        hRef:      byId("h-ref"),
-        arc:       byId("angle-arc"),
-        angleLbl:  byId("angle-label"),
-        dimALine:  byId("dim-a-line"),
-        dimAExt:   byId("dim-a-ext"),
-        dimALbl:   byId("dim-a-label")
-      };
+      const byId = (id) => document.getElementById(id);
 
       function updateDiagram(a, L, thetaDeg) {
-        const Lsafe = (Number.isFinite(L) && L > 0) ? L : 1;
-        const aSafe = clamp(Number.isFinite(a) ? a : 0, 0, Lsafe);
-        const th = clamp(Number.isFinite(thetaDeg) ? thetaDeg : 60, 0, 90);
+        const Lsafe = Number.isFinite(L) && L > 0 ? L : 1;
+        const aSafe = Math.min(Math.max(Number.isFinite(a) ? a : 0, 0), Lsafe);
+        const th = Math.min(Math.max(Number.isFinite(thetaDeg) ? thetaDeg : 60, 0), 90);
 
-        const ratio = aSafe / Lsafe;
-        const px = BEAM_X0 + BEAM_SPAN * ratio;
+        const px = BEAM_X0 + BEAM_SPAN * (aSafe / Lsafe);
         const rad = (th * Math.PI) / 180;
         const cos = Math.cos(rad);
         const sin = Math.sin(rad);
 
         const sx = px + LOAD_LEN * cos;
         const sy = BEAM_Y - LOAD_LEN * sin;
-        svg.loadLine.setAttribute("x1", sx.toFixed(1));
-        svg.loadLine.setAttribute("y1", sy.toFixed(1));
-        svg.loadLine.setAttribute("x2", px.toFixed(1));
-        svg.loadLine.setAttribute("y2", BEAM_Y.toFixed(1));
+
+        byId("load-line").setAttribute("x1", sx.toFixed(1));
+        byId("load-line").setAttribute("y1", sy.toFixed(1));
+        byId("load-line").setAttribute("x2", px.toFixed(1));
+        byId("load-line").setAttribute("y2", BEAM_Y.toFixed(1));
 
         const bcx = px + 12 * cos;
         const bcy = BEAM_Y - 12 * sin;
@@ -576,120 +355,77 @@
         const c1y = bcy + 4 * cos;
         const c2x = bcx - 4 * sin;
         const c2y = bcy - 4 * cos;
-        svg.loadArrow.setAttribute(
+        byId("load-arrow").setAttribute(
           "points",
-          `${px.toFixed(1)},${BEAM_Y.toFixed(1)} ` +
-          `${c1x.toFixed(1)},${c1y.toFixed(1)} ` +
-          `${c2x.toFixed(1)},${c2y.toFixed(1)}`
+          `${px.toFixed(1)},${BEAM_Y.toFixed(1)} ${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)}`
         );
 
-        svg.loadDot.setAttribute("cx", px.toFixed(1));
-        svg.loadDot.setAttribute("cy", BEAM_Y.toFixed(1));
+        byId("load-label").setAttribute("x", (sx + 5).toFixed(1));
+        byId("load-label").setAttribute("y", (sy - 3).toFixed(1));
+        byId("angle-label").textContent = `${th.toFixed(0)}°`;
 
-        svg.loadLabel.setAttribute("x", (sx + 5).toFixed(1));
-        svg.loadLabel.setAttribute("y", (sy - 3).toFixed(1));
-
-        const hRefEnd = Math.min(px + 58, 412);
-        svg.hRef.setAttribute("x1", px.toFixed(1));
-        svg.hRef.setAttribute("y1", BEAM_Y.toFixed(1));
-        svg.hRef.setAttribute("x2", hRefEnd.toFixed(1));
-        svg.hRef.setAttribute("y2", BEAM_Y.toFixed(1));
-
-        const showArc = th > 1;
-        if (showArc) {
-          const ex = px + ARC_R * cos;
-          const ey = BEAM_Y - ARC_R * sin;
-          svg.arc.setAttribute(
-            "d",
-            `M ${(px + ARC_R).toFixed(1)} ${BEAM_Y.toFixed(1)} ` +
-            `A ${ARC_R} ${ARC_R} 0 0 0 ${ex.toFixed(1)} ${ey.toFixed(1)}`
-          );
-          const mid = rad / 2;
-          const lx = px + 0.65 * ARC_R * Math.cos(mid);
-          const ly = BEAM_Y - 0.65 * ARC_R * Math.sin(mid);
-          svg.angleLbl.setAttribute("x", lx.toFixed(1));
-          svg.angleLbl.setAttribute("y", ly.toFixed(1));
-          svg.arc.style.display = "";
-          svg.angleLbl.style.display = "";
-        } else {
-          svg.arc.style.display = "none";
-          svg.angleLbl.style.display = "none";
-        }
-
-        svg.dimALine.setAttribute("x1", BEAM_X0);
-        svg.dimALine.setAttribute("y1", "184");
-        svg.dimALine.setAttribute("x2", px.toFixed(1));
-        svg.dimALine.setAttribute("y2", "184");
-        svg.dimAExt.setAttribute("x1", px.toFixed(1));
-        svg.dimAExt.setAttribute("y1", "130");
-        svg.dimAExt.setAttribute("x2", px.toFixed(1));
-        svg.dimAExt.setAttribute("y2", "190");
-        svg.dimALbl.setAttribute("x", ((BEAM_X0 + px) / 2).toFixed(1));
+        byId("dim-a-line").setAttribute("x2", px.toFixed(1));
+        byId("dim-a-ext").setAttribute("x1", px.toFixed(1));
+        byId("dim-a-ext").setAttribute("x2", px.toFixed(1));
+        byId("dim-a-label").setAttribute("x", ((BEAM_X0 + px) / 2 - 14).toFixed(1));
       }
 
       function solveBeam() {
-        const P        = Number.parseFloat(byId("beam-P").value);
-        const thetaDeg = Number.parseFloat(byId("beam-theta").value);
-        const a        = Number.parseFloat(byId("beam-a").value);
-        const L        = Number.parseFloat(byId("beam-L").value);
-
+        const P = parseFloat(byId("beam-P").value);
+        const thetaDeg = parseFloat(byId("beam-theta").value);
+        const a = parseFloat(byId("beam-a").value);
+        const L = parseFloat(byId("beam-L").value);
         const errorBox = byId("beam-error");
-        const stepsEl  = byId("beam-steps");
+        const stepsList = byId("beam-steps");
 
-        const isInvalid =
-          !Number.isFinite(P) ||
-          !Number.isFinite(thetaDeg) ||
-          !Number.isFinite(a) ||
-          !Number.isFinite(L) ||
+        if (
+          Number.isNaN(P) ||
+          Number.isNaN(thetaDeg) ||
+          Number.isNaN(a) ||
+          Number.isNaN(L) ||
           P < 0 ||
+          thetaDeg < 0 ||
+          thetaDeg > 90 ||
           L <= 0 ||
           a < 0 ||
-          a > L ||
-          thetaDeg < 0 ||
-          thetaDeg > 90;
-
-        if (isInvalid) {
-          errorBox.classList.add("is-visible");
-          stepsEl.replaceChildren();
-          byId("out-Ax").textContent = "\u2014";
-          byId("out-Ay").textContent = "\u2014";
-          byId("out-By").textContent = "\u2014";
-          updateDiagram(a, L, thetaDeg);
+          a > L
+        ) {
+          errorBox.style.display = "block";
+          stepsList.innerHTML = "";
+          byId("out-Ax").textContent = "—";
+          byId("out-Ay").textContent = "—";
+          byId("out-By").textContent = "—";
           return;
         }
 
-        errorBox.classList.remove("is-visible");
+        errorBox.style.display = "none";
 
-        const thetaRad = (thetaDeg * Math.PI) / 180;
-        const Px = cleanZero(P * Math.cos(thetaRad));
-        const Py = cleanZero(P * Math.sin(thetaRad));
+        const thetaRad = thetaDeg * (Math.PI / 180);
+        const Px = P * Math.cos(thetaRad);
+        const Py = P * Math.sin(thetaRad);
 
-        const Ax = cleanZero(Px);
-        const By = cleanZero((Py * a) / L);
-        const Ay = cleanZero(Py - By);
-        const check = cleanZero(Ay + By - Py);
+        const Ax = Px;
+        const momentPyAboutA = Py * a;
+        const By = momentPyAboutA / L;
+        const Ay = Py - By;
 
-        const steps = [
-          `Resolve the inclined load: <strong>P<sub>x</sub></strong> = P cos θ = ${fmt(P)} cos ${fmt(thetaDeg, 1)}° = <strong>${fmt(Px)} kN</strong> (acting left, −x) and <strong>P<sub>y</sub></strong> = P sin θ = ${fmt(P)} sin ${fmt(thetaDeg, 1)}° = <strong>${fmt(Py)} kN</strong> (acting down, −y).`,
-          `ΣF<sub>x</sub> = 0 (→ +): A<sub>x</sub> − P<sub>x</sub> = 0  ⟹  A<sub>x</sub> = <strong>${fmt(Ax)} kN</strong> (to the right).`,
-          `ΣM<sub>A</sub> = 0 (↺ +): B<sub>y</sub>·L − P<sub>y</sub>·a = 0  ⟹  B<sub>y</sub> = (${fmt(Py)} × ${fmt(a)}) / ${fmt(L)} = <strong>${fmt(By)} kN</strong> (upward).`,
-          `ΣF<sub>y</sub> = 0 (↑ +): A<sub>y</sub> + B<sub>y</sub> − P<sub>y</sub> = 0  ⟹  A<sub>y</sub> = ${fmt(Py)} − ${fmt(By)} = <strong>${fmt(Ay)} kN</strong> (upward).`,
-          `Check — ΣF<sub>y</sub> = ${fmt(Ay)} + ${fmt(By)} − ${fmt(Py)} = ${fmt(check)} kN ≈ 0 ✓`
-        ];
+        stepsList.innerHTML = `
+          <li><strong>Angle Conversion:</strong> θ = ${thetaDeg.toFixed(2)}° × (π / 180) = ${thetaRad.toFixed(4)} rad</li>
+          <li><strong>Force Components:</strong> P<sub>x</sub> = ${P.toFixed(2)} cos(${thetaDeg}°) = <strong>${Px.toFixed(3)} kN (←)</strong>; &nbsp; P<sub>y</sub> = ${P.toFixed(2)} sin(${thetaDeg}°) = <strong>${Py.toFixed(3)} kN (↓)</strong></li>
+          <li><strong>Horizontal Equilibrium (ΣF<sub>x</sub> = 0):</strong> A<sub>x</sub> − ${Px.toFixed(3)} = 0 ⇒ A<sub>x</sub> = <strong>${Ax.toFixed(3)} kN (→)</strong></li>
+          <li><strong>Moment About Pin A (ΣM<sub>A</sub> = 0, ↺+):</strong> B<sub>y</sub>(${L.toFixed(2)} m) − (${Py.toFixed(3)} kN)(${a.toFixed(2)} m) = 0 ⇒ B<sub>y</sub> = ${momentPyAboutA.toFixed(3)} / ${L.toFixed(2)} = <strong>${By.toFixed(3)} kN (↑)</strong></li>
+          <li><strong>Vertical Equilibrium (ΣF<sub>y</sub> = 0):</strong> A<sub>y</sub> + ${By.toFixed(3)} − ${Py.toFixed(3)} = 0 ⇒ A<sub>y</sub> = <strong>${Ay.toFixed(3)} kN (↑)</strong></li>
+        `;
 
-        stepsEl.innerHTML = steps.map((step) => `<li>${step}</li>`).join("");
-
-        byId("out-Ax").textContent = `${fmt(Ax)} kN${arrowX(Ax)}`;
-        byId("out-Ay").textContent = `${fmt(Ay)} kN${arrowY(Ay)}`;
-        byId("out-By").textContent = `${fmt(By)} kN${arrowY(By)}`;
+        byId("out-Ax").textContent = `${Math.abs(Ax).toFixed(2)} kN ${Ax >= 0 ? "(→)" : "(←)"}`;
+        byId("out-Ay").textContent = `${Math.abs(Ay).toFixed(2)} kN ${Ay >= 0 ? "(↑)" : "(↓)"}`;
+        byId("out-By").textContent = `${Math.abs(By).toFixed(2)} kN ${By >= 0 ? "(↑)" : "(↓)"}`;
 
         updateDiagram(a, L, thetaDeg);
       }
 
       ["beam-P", "beam-theta", "beam-a", "beam-L"].forEach((id) => {
-        const input = byId(id);
-        input.addEventListener("input", solveBeam);
-        input.addEventListener("change", solveBeam);
+        byId(id).addEventListener("input", solveBeam);
       });
 
       solveBeam();
