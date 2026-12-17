@@ -136,7 +136,7 @@
     }
 
     .header-pill {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--navy-deep);
       background: var(--accent);
@@ -144,6 +144,11 @@
       border-radius: 999px;
       letter-spacing: 0.02em;
       white-space: nowrap;
+    }
+
+    .header-pill .katex {
+      color: var(--navy-deep);
+      font-size: 0.96em;
     }
 
     main {
@@ -183,7 +188,7 @@
       display: inline-flex;
       align-items: center;
       margin-top: 0.5rem;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       background: var(--blue-soft);
       color: var(--blue);
       border: 1px solid rgba(30, 86, 160, 0.18);
@@ -225,12 +230,12 @@
     }
 
     .caption {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
       margin-top: 0.85rem;
       padding-top: 0.75rem;
       border-top: 1px dashed var(--border);
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
     .controls-panel {
@@ -246,6 +251,7 @@
 
     .controls-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
@@ -278,6 +284,11 @@
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .preset-btn .katex {
+      color: inherit;
+      font-size: 0.96em;
     }
 
     .preset-btn:hover {
@@ -346,15 +357,21 @@
       pointer-events: none;
     }
 
+    .unit-suffix .katex {
+      color: var(--muted);
+      font-size: 0.96em;
+    }
+
     .info-note {
       margin: 0;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: #374151;
       background: var(--card);
       border: 1px solid var(--border-soft);
       border-left: 3.5px solid var(--accent);
       border-radius: var(--radius-sm);
       padding: 0.7rem 0.85rem;
+      line-height: 1.6;
     }
 
     .error-msg {
@@ -458,15 +475,21 @@
     }
 
     .final-box strong {
-      font-size: 1.22rem;
+      font-size: 1.18rem;
       color: var(--accent);
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.01em;
+      min-height: 1.6rem;
     }
 
     .final-box span .katex {
       color: #e2e8f0;
       font-size: 0.96em;
+    }
+
+    .final-box strong .katex {
+      color: var(--accent);
+      font-size: 0.98em;
     }
 
     .katex {
@@ -491,7 +514,7 @@
       </div>
       <div class="header-actions">
         <button type="button" id="goBackBtn" class="back-btn" aria-label="Go back to previous page">&larr; Back</button>
-        <span class="header-pill">SI Units • Full-Span UDL</span>
+        <span class="header-pill">$\text{SI Units} \bullet \text{Full-Span UDL}$</span>
       </div>
     </div>
   </header>
@@ -500,8 +523,8 @@
     <section class="solver-card" id="solver-udl" aria-labelledby="solver-udl-title">
       <div class="solver-header">
         <div>
-          <h2 id="solver-udl-title">Simply Supported Beam Support Reactions (Full-Span UDL)</h2>
-          <span class="source-tag">Lecture Example — Uniformly Distributed Loads</span>
+          <h2 id="solver-udl-title">Simply Supported Beam Support Reactions ($\text{Full-Span UDL}$)</h2>
+          <span class="source-tag">$\text{Lecture Example} - \text{Uniformly Distributed Loads}$</span>
         </div>
       </div>
 
@@ -544,36 +567,36 @@
             <text id="svg-label-L" x="210" y="210" font-size="12" font-weight="700" fill="#0f2336" text-anchor="middle">Span L = 6.00 m</text>
           </svg>
           <figcaption class="caption">
-            Sign convention: $+x$ right, $+y$ up, $+M$ counterclockwise ($\circlearrowleft$).<br />
-            Beam depth and self-weight are neglected; uniform load acts across the entire span $L$.
+            $\text{Sign convention: } +x\;\rightarrow,\; +y\;\uparrow,\; +M\;\circlearrowleft$.<br />
+            $\text{Beam depth and self-weight are neglected; uniform load } w \text{ acts across full span } L$.
           </figcaption>
         </figure>
 
         <div class="controls-panel">
           <div>
             <div class="controls-top">
-              <p class="controls-title">Input Parameters</p>
+              <p class="controls-title">$\text{Input Parameters}$</p>
               <div class="preset-row" role="group" aria-label="Sample presets">
-                <button type="button" class="preset-btn is-active" data-w="10" data-l="6.0">10 kN/m, 6 m</button>
-                <button type="button" class="preset-btn" data-w="15" data-l="8.0">15 kN/m, 8 m</button>
-                <button type="button" class="preset-btn" data-w="0" data-l="6.0">Zero Load</button>
+                <button type="button" class="preset-btn is-active" data-w="10" data-l="6.0">$10\,\text{kN/m},\; 6\,\text{m}$</button>
+                <button type="button" class="preset-btn" data-w="15" data-l="8.0">$15\,\text{kN/m},\; 8\,\text{m}$</button>
+                <button type="button" class="preset-btn" data-w="0" data-l="6.0">$w = 0\,\text{kN/m}$</button>
               </div>
             </div>
 
             <div class="input-group">
               <label class="field" for="udl-w">
-                <span>Uniform Load Intensity ($w$)</span>
+                <span>$\text{Uniform Load Intensity } (w)$</span>
                 <div class="input-wrap">
                   <input type="number" id="udl-w" inputmode="decimal" value="10" step="0.5" min="0" />
-                  <span class="unit-suffix">kN/m</span>
+                  <span class="unit-suffix">$\text{kN/m}$</span>
                 </div>
               </label>
 
               <label class="field" for="udl-L">
-                <span>Total Beam Span ($L$)</span>
+                <span>$\text{Total Beam Span } (L)$</span>
                 <div class="input-wrap">
                   <input type="number" id="udl-L" inputmode="decimal" value="6.0" step="0.1" min="0.1" />
-                  <span class="unit-suffix">m</span>
+                  <span class="unit-suffix">$\text{m}$</span>
                 </div>
               </label>
             </div>
@@ -582,27 +605,27 @@
           <p class="error-msg" id="udl-error" role="alert"></p>
 
           <p class="info-note">
-            Because the UDL spans the full beam, the equivalent load $W_R = wL$ acts at midspan ($\bar{x} = \frac{L}{2}$), yielding equal vertical reactions ($A_y = B_y = \frac{wL}{2}$).
+            $\text{For a full-span UDL, } W_R = wL \text{ acts at midspan } \bar{x} = \frac{L}{2}, \text{ giving } A_y = B_y = \frac{wL}{2}$.
           </p>
         </div>
       </div>
 
       <div class="results-panel" aria-live="polite">
-        <h3>Step-by-Step Equilibrium Calculation</h3>
+        <h3>$\text{Step-by-Step Equilibrium Calculation}$</h3>
         <ul class="step-list" id="udl-steps"></ul>
 
         <div class="final-grid">
           <div class="final-box">
-            <span>Horizontal Reaction ($A_x$)</span>
-            <strong id="out-Ax">0.00 kN</strong>
+            <span>$\text{Horizontal Reaction } (A_x)$</span>
+            <strong id="out-Ax">$0.00\,\text{kN}$</strong>
           </div>
           <div class="final-box">
-            <span>Left Vertical Reaction ($A_y$)</span>
-            <strong id="out-Ay">0.00 kN</strong>
+            <span>$\text{Left Vertical Reaction } (A_y)$</span>
+            <strong id="out-Ay">$0.00\,\text{kN}$</strong>
           </div>
           <div class="final-box">
-            <span>Right Vertical Reaction ($B_y$)</span>
-            <strong id="out-By">0.00 kN</strong>
+            <span>$\text{Right Vertical Reaction } (B_y)$</span>
+            <strong id="out-By">$0.00\,\text{kN}$</strong>
           </div>
         </div>
       </div>
@@ -632,21 +655,21 @@
         return value > 0 ? " \\uparrow" : " \\downarrow";
       };
 
-      const arrowTextY = (value) => {
-        if (Math.abs(value) < EPS) return "";
-        return value > 0 ? " ↑" : " ↓";
-      };
-
       function renderMath(targetEl) {
-        if (typeof window.renderMathInElement === "function" && targetEl) {
-          window.renderMathInElement(targetEl, {
-            delimiters: [
-              { left: "$$", right: "$$", display: true },
-              { left: "$", right: "$", display: false }
-            ],
-            throwOnError: false
-          });
-        }
+        if (!targetEl) return;
+        const run = () => {
+          if (typeof window.renderMathInElement === "function") {
+            window.renderMathInElement(targetEl, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false }
+              ],
+              throwOnError: false
+            });
+          }
+        };
+        run();
+        requestAnimationFrame(run);
       }
 
       function svgEl(tag, attrs = {}, textContent = null) {
@@ -668,7 +691,7 @@
 
         const body = document.createElement("span");
         body.className = "step-body";
-        body.innerHTML = latexContent;
+        body.textContent = latexContent;
 
         li.append(badge, body);
         return li;
@@ -881,25 +904,29 @@
 
         const errorBox = byId("udl-error");
         const stepsEl = byId("udl-steps");
+        const outAx = byId("out-Ax");
+        const outAy = byId("out-Ay");
+        const outBy = byId("out-By");
 
         syncPresetHighlight(w, L);
 
-        let errorMessage = "";
+        let errorLatex = "";
         if (!Number.isFinite(w) || !Number.isFinite(L)) {
-          errorMessage = "Please enter valid numeric values for w and L.";
+          errorLatex = String.raw`$\text{Please enter valid numeric values for } w \text{ and } L.$`;
         } else if (w < 0) {
-          errorMessage = "Uniform load intensity w must be \u2265 0 kN/m.";
+          errorLatex = String.raw`$\text{Uniform load intensity } w \text{ must be } \ge 0\,\text{kN/m}.$`;
         } else if (L <= 0) {
-          errorMessage = "Total beam span L must be > 0 m.";
+          errorLatex = String.raw`$\text{Total beam span } L \text{ must be } > 0\,\text{m}.$`;
         }
 
-        if (errorMessage) {
-          errorBox.textContent = errorMessage;
+        if (errorLatex) {
+          errorBox.textContent = errorLatex;
           errorBox.classList.add("is-visible");
+          renderMath(errorBox);
           stepsEl.replaceChildren();
-          byId("out-Ax").textContent = "—";
-          byId("out-Ay").textContent = "—";
-          byId("out-By").textContent = "—";
+          outAx.textContent = "—";
+          outAy.textContent = "—";
+          outBy.textContent = "—";
           renderDiagram({ w, L, WR: 0, xBar: 0, isValid: false });
           return;
         }
@@ -927,19 +954,19 @@
         const stepItems = [
           buildStepItem(
             "Step 1",
-            String.raw`Equivalent resultant load: $W_R = w \cdot L = ${wStr} \times ${lStr} = ${wrStr}\,\text{kN}$ acting downward at midspan $\bar{x} = \frac{L}{2} = \frac{${lStr}}{2} = ${xBarStr}\,\text{m}$ from the left support.`
+            String.raw`$W_R = wL = ${wStr} \times ${lStr} = ${wrStr}\,\text{kN}, \quad \bar{x} = \frac{L}{2} = \frac{${lStr}}{2} = ${xBarStr}\,\text{m}$`
           ),
           buildStepItem(
             "Step 2",
-            String.raw`$\sum F_x = 0 \; (\rightarrow +): \quad A_x = 0.00\,\text{kN}$ (no horizontal applied loads).`
+            String.raw`$\sum F_x = 0 \; (\rightarrow +): \quad A_x = 0.00\,\text{kN}$`
           ),
           buildStepItem(
             "Step 3",
-            String.raw`$\sum M_{\text{left}} = 0 \; (\circlearrowleft +): \quad B_y L - W_R \bar{x} = 0 \Rightarrow B_y = \frac{${wrStr} \times ${xBarStr}}{${lStr}} = ${byStr}\,\text{kN}${arrowLatexY(By)}.`
+            String.raw`$\sum M_{\text{left}} = 0 \; (\circlearrowleft +): \quad B_y L - W_R \bar{x} = 0 \implies B_y = \frac{${wrStr} \times ${xBarStr}}{${lStr}} = ${byStr}\,\text{kN}${arrowLatexY(By)}$`
           ),
           buildStepItem(
             "Step 4",
-            String.raw`$\sum F_y = 0 \; (\uparrow +): \quad A_y + B_y - W_R = 0 \Rightarrow A_y = ${wrStr} - ${byStr} = ${ayStr}\,\text{kN}${arrowLatexY(Ay)}.`
+            String.raw`$\sum F_y = 0 \; (\uparrow +): \quad A_y + B_y - W_R = 0 \implies A_y = ${wrStr} - ${byStr} = ${ayStr}\,\text{kN}${arrowLatexY(Ay)}$`
           ),
           buildStepItem(
             "Check",
@@ -949,11 +976,12 @@
 
         stepsEl.replaceChildren(...stepItems);
         renderMath(stepsEl);
-        requestAnimationFrame(() => renderMath(stepsEl));
 
-        byId("out-Ax").textContent = `${fmt(Ax)} kN`;
-        byId("out-Ay").textContent = `${ayStr} kN${arrowTextY(Ay)}`;
-        byId("out-By").textContent = `${byStr} kN${arrowTextY(By)}`;
+        outAx.textContent = String.raw`$${fmt(Ax)}\,\text{kN}$`;
+        outAy.textContent = String.raw`$${ayStr}\,\text{kN}${arrowLatexY(Ay)}$`;
+        outBy.textContent = String.raw`$${byStr}\,\text{kN}${arrowLatexY(By)}$`;
+
+        [outAx, outAy, outBy].forEach((node) => renderMath(node.parentElement));
       }
 
       function getFallbackHomeUrl() {
