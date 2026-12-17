@@ -57,6 +57,16 @@
       border-bottom: 4px solid var(--accent);
     }
 
+    .header-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+
     header h1 {
       margin: 0;
       font-size: 1.4rem;
@@ -66,6 +76,28 @@
       margin: 0.25rem 0 0;
       font-size: 0.9rem;
       color: #dbeafe;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent);
+      color: var(--navy);
+      border-color: var(--accent);
     }
 
     main {
@@ -203,10 +235,6 @@
       margin-top: 0.45rem;
     }
 
-    .step-list .katex {
-      white-space: nowrap;
-    }
-
     .final-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -214,7 +242,6 @@
     }
 
     .final-box {
-      min-width: 0;
       background: var(--navy);
       color: #ffffff;
       padding: 0.65rem 0.85rem;
@@ -223,13 +250,11 @@
 
     .final-box span {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #cbd5e1;
     }
 
     .final-box strong {
-      display: block;
-      margin-top: 0.15rem;
       font-size: 1.1rem;
       color: var(--accent);
       font-variant-numeric: tabular-nums;
@@ -256,8 +281,13 @@
 <body>
 
   <header>
-    <h1>Statics of Rigid Bodies — Interactive Solver</h1>
-    <p>ENGR. JMD &bull; SI Units (kN, m, mm, deg)</p>
+    <div class="header-inner">
+      <div>
+        <h1>Statics of Rigid Bodies — Interactive Solver</h1>
+        <p>ENGR. JMD &bull; SI Units (kN, m, mm, deg)</p>
+      </div>
+      <button type="button" id="goBackBtn" class="back-btn">&larr; Back</button>
+    </div>
   </header>
 
   <main>
@@ -302,7 +332,7 @@
             <!-- Dimension line 'a' -->
             <line id="dim-a-line" x1="65" y1="182" x2="195" y2="182" stroke="#374151" stroke-width="1.5" />
             <line x1="65" y1="176" x2="65" y2="188" stroke="#374151" stroke-width="1.5" />
-            <line id="dim-a-ext" x1="195" y1="176" x2="195" y2="188" stroke="#374151" stroke-width="1.5" />
+            <line x1="195" y1="176" x2="195" y2="188" stroke="#374151" stroke-width="1.5" />
             <text id="dim-a-label" x="122" y="177" font-size="12" font-weight="bold" fill="#374151">a (m)</text>
 
             <!-- Dimension line 'L' -->
@@ -345,15 +375,15 @@
 
         <div class="final-grid">
           <div class="final-box">
-            <span>Horizontal Reaction (A<sub>x</sub>)</span>
+            <span>Horizontal Reaction ($A_x$)</span>
             <strong id="out-Ax">0.00 kN</strong>
           </div>
           <div class="final-box">
-            <span>Vertical Reaction at A (A<sub>y</sub>)</span>
+            <span>Vertical Reaction at A ($A_y$)</span>
             <strong id="out-Ay">0.00 kN</strong>
           </div>
           <div class="final-box">
-            <span>Vertical Reaction at B (B<sub>y</sub>)</span>
+            <span>Vertical Reaction at B ($B_y$)</span>
             <strong id="out-By">0.00 kN</strong>
           </div>
         </div>
@@ -499,7 +529,30 @@
         updateDiagram(a, L, thetaDeg);
       }
 
+      function initBackButton() {
+        const backBtn = byId("goBackBtn");
+        if (!backBtn) return;
+
+        backBtn.addEventListener("click", () => {
+          if (window.history.length > 1) {
+            window.history.back();
+          } else {
+            const fallbackUrl = new URL(
+              thisSolverInSubfolder() ? "../index.html" : "index.html",
+              window.location.href
+            );
+            window.location.href = fallbackUrl.href;
+          }
+        });
+      }
+
+      function thisSolverInSubfolder() {
+        return /\/[^/]+\/[^/]+\.html$/i.test(window.location.pathname);
+      }
+
       function init() {
+        initBackButton();
+
         ["beam-P", "beam-theta", "beam-a", "beam-L"].forEach((id) => {
           const el = byId(id);
           el.addEventListener("input", solveBeam);
