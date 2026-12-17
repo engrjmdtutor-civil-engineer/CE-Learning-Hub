@@ -91,11 +91,21 @@
       gap: 1rem;
     }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
+    .header-title-group {
       min-width: 0;
+    }
+
+    .header-title-group h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .header-title-group p {
+      margin: 0.2rem 0 0;
+      font-size: 0.88rem;
+      color: #cbd5e1;
     }
 
     .back-btn {
@@ -122,19 +132,6 @@
 
     .back-btn:focus-visible {
       outline-color: var(--yellow-accent);
-    }
-
-    .header-title-group h1 {
-      margin: 0;
-      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-
-    .header-title-group p {
-      margin: 0.2rem 0 0;
-      font-size: 0.88rem;
-      color: #cbd5e1;
     }
 
     .main-container {
@@ -327,17 +324,24 @@
 
     .steps-list {
       margin: 0 0 1.15rem;
-      padding-left: 1.25rem;
+      padding-left: 1.35rem;
       display: grid;
       gap: 0.55rem;
       font-size: 0.94rem;
       color: var(--text-main);
       font-variant-numeric: tabular-nums;
+      position: static;
+      transform: none;
+      user-select: text;
     }
 
     .steps-list li {
       line-height: 1.65;
-      overflow-x: auto;
+      overflow: visible;
+      overflow-wrap: anywhere;
+      position: static;
+      transform: none;
+      user-select: text;
     }
 
     .katex {
@@ -393,15 +397,13 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <div class="header-left">
-        <button type="button" id="backButton" class="back-btn" aria-label="Go back to previous page">
-          &larr; Back
-        </button>
-        <div class="header-title-group">
-          <h1>ENGR. JMD — Civil Engineering Lecture &amp; Formula Hub</h1>
-          <p>Statics Interactive Solver &bull; Internal Forces in Beams</p>
-        </div>
+      <div class="header-title-group">
+        <h1>ENGR. JMD — Civil Engineering Lecture &amp; Formula Hub</h1>
+        <p>Statics Interactive Solver &bull; Internal Forces in Beams</p>
       </div>
+      <button type="button" id="backButton" class="back-btn" aria-label="Go back to previous page">
+        &larr; Back
+      </button>
     </div>
   </header>
 
