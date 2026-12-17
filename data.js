@@ -2031,175 +2031,293 @@ const MODULES_DATA = [
   //==========================================
   // COURSE 5: THEORY OF STRUCTURES
   // ==========================================
+  ,
   {
     id: "tos-01",
     course: "theory",
-    moduleNumber: "Module 01",
-    title: "Analysis of Statically Determinate Beams Part 1",
+    moduleNumber: "tos-01",
+    title: "ANALYSIS OF STATICALLY DETERMINATE BEAMS PART 1",
     youtubeId: "SS8cUZIRZiA",
-    description: "Demonstrates how to determine support reactions on a simply supported beam under concentrated loads, including vertical and inclined point loads, by identifying hinge and roller reactions, resolving forces into horizontal and vertical components, and applying the three equations of static equilibrium along with resultant magnitude and angle checks.",
+    description: "Covers determining support reactions of statically determinate beams with pin and roller supports under vertical and inclined concentrated loads using equilibrium equations and force components. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
     credits: "Video credit: ReIgnite Review Center via YouTube. Shared for educational reference.",
     formulas: [
       {
-        name: "Static Equilibrium Equations (2D)",
-        equation: "$\\sum F_x = 0, \\quad \\sum F_y = 0, \\quad \\sum M_O = 0$",
-        note: "Forces in $\\text{kN}$ or $\\text{N}$, moments in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$, and moment arms in $\\text{m}$ or $\\text{mm}$."
+        name: "Static Equilibrium Equations (2D Planar)",
+        equation: "$\\sum F_x = 0, \\qquad \\sum F_y = 0, \\qquad \\sum M_z = 0$",
+        note: "Forces $F_x$ and $F_y$ in $\\text{kN}$ or $\\text{N}$, and moment $M_z$ in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{mm}$."
       },
       {
-        name: "Force Components",
-        equation: "$F_x = F \\cos\\theta, \\quad F_y = F \\sin\\theta$",
-        note: "Components $F_x$ and $F_y$ and force magnitude $F$ in $\\text{kN}$ or $\\text{N}$, with angle $\\theta$ in degrees ($^\\circ$)."
-      },
-      {
-        name: "Resultant Reaction & Direction",
-        equation: "$R_A = \\sqrt{R_{Ax}^2 + R_{Ay}^2}, \\quad \\theta = \\tan^{-1}\\left(\\dfrac{|R_{Ay}|}{|R_{Ax}|}\\right)$",
-        note: "Resultant reaction $R_A$ and components $R_{Ax}, R_{Ay}$ in $\\text{kN}$ or $\\text{N}$, with inclination angle $\\theta$ in degrees ($^\\circ$)."
+        name: "Resultant Support Reaction & Inclination",
+        equation: "$R_A = \\sqrt{R_{Ax}^2 + R_{Ay}^2}, \\qquad \\theta = \\tan^{-1}\\!\\left(\\dfrac{R_{Ay}}{R_{Ax}}\\right)$",
+        note: "Resultant reaction $R_A$ and components $R_{Ax}, R_{Ay}$ in $\\text{kN}$ or $\\text{N}$, with angle $\\theta$ in degrees or $\\text{rad}$."
       }
     ]
   },
   {
     id: "tos-02",
     course: "theory",
-    moduleNumber: "Module 02",
-    title: "Analysis of Statically Determinate Beams Part 2",
+    moduleNumber: "tos-02",
+    title: "ANALYSIS OF STATICALLY DETERMINATE BEAMS PART 2",
     youtubeId: "oeAxB3dJztA",
-    description: "Covers support reaction calculations for statically determinate beams subjected to combined concentrated loads, inclined loads, concentrated moments, and uniformly distributed loads on both simply supported and cantilever beams using equivalent load resultants and static equilibrium equations.",
+    description: "Demonstrates solving support reactions for beams subjected to inclined point loads, concentrated couples, and uniformly distributed loads, including fixed-support cantilever beams. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
     credits: "Video credit: ReIgnite Review Center via YouTube. Shared for educational reference.",
     formulas: [
       {
         name: "Uniformly Distributed Load Resultant",
-        equation: "$W_R = w L, \\quad \\bar{x} = \\dfrac{L}{2}$",
-        note: "Equivalent resultant force $W_R$ in $\\text{kN}$ or $\\text{N}$, distributed load intensity $w$ in $\\text{kN}/\\text{m}$ or $\\text{N}/\\text{m}$, and load length $L$ and centroid distance $\\bar{x}$ in $\\text{m}$."
+        equation: "$W = w L, \\qquad \\bar{x} = \\dfrac{L}{2}$",
+        note: "Resultant force $W$ in $\\text{kN}$ or $\\text{N}$, uniform load intensity $w$ in $\\text{kN}/\\text{m}$ or $\\text{N}/\\text{mm}$, and span/load length $L$ and centroid $\\bar{x}$ in $\\text{m}$ or $\\text{mm}$."
       },
       {
-        name: "Static Equilibrium Equations (2D)",
-        equation: "$\\sum F_x = 0, \\quad \\sum F_y = 0, \\quad \\sum M_O = 0$",
-        note: "Forces in $\\text{kN}$ or $\\text{N}$, concentrated and reaction moments in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{m}$, and lengths in $\\text{m}$."
-      },
-      {
-        name: "Resultant Reaction Magnitude & Angle",
-        equation: "$R_A = \\sqrt{R_{Ax}^2 + R_{Ay}^2}, \\quad \\theta = \\tan^{-1}\\left(\\dfrac{|R_{Ay}|}{|R_{Ax}|}\\right)$",
-        note: "Resultant $R_A$ and components $R_{Ax}, R_{Ay}$ in $\\text{kN}$ or $\\text{N}$, with angle $\\theta$ in degrees ($^\\circ$)."
+        name: "Fixed-Support Moment Equilibrium",
+        equation: "$\\sum M_A = M_A + w L \\left(\\dfrac{L}{2}\\right) + P L = 0$",
+        note: "Fixed moment $M_A$ and load moments in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{mm}$, load $P$ in $\\text{kN}$ or $\\text{N}$, and length $L$ in $\\text{m}$ or $\\text{mm}$."
       }
     ]
   },
   {
     id: "tos-03",
     course: "theory",
-    moduleNumber: "Module 03",
-    title: "Calculation of Reactions Using Integral Calculus",
+    moduleNumber: "tos-03",
+    title: "CALCULATION OF REACTIONS USING INTEGRAL CALCULUS?",
     youtubeId: "R-k9q28U1_4",
-    description: "Solves for support reactions on an overhanging beam carrying a second-degree parabolic distributed load using both the geometric area-centroid method and differential strip integration ($w \\, dx$) to compute total load resultant, moment equilibrium, and vertical reactions.",
+    description: "Explains finding beam reactions under parabolic area loads using both geometric area-centroid formulas and integral calculus with differential vertical strips. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
     credits: "Video credit: ReIgnite Review Center via YouTube. Shared for educational reference.",
     formulas: [
       {
-        name: "Parabolic Area & Centroid (Degree $n$)",
-        equation: "$A = \\dfrac{b h}{n + 1}, \\quad \\bar{x} = \\dfrac{b}{n + 2}$",
-        note: "Load area resultant $A$ in $\\text{kN}$ or $\\text{N}$, base $b$ and centroidal distance $\\bar{x}$ in $\\text{m}$, peak intensity $h$ in $\\text{kN}/\\text{m}$ or $\\text{N}/\\text{m}$, and curve degree $n$."
+        name: "nth-Degree Area & Centroid Formula",
+        equation: "$A = \\dfrac{b h}{n + 1}, \\qquad \\bar{x} = \\dfrac{b}{n + 2}$",
+        note: "Area $A$ in $\\text{kN}$ or $\\text{N}$, curve degree $n$, base $b$ and centroid $\\bar{x}$ in $\\text{m}$ or $\\text{mm}$, and peak intensity $h$ in $\\text{kN}/\\text{m}$."
       },
       {
-        name: "Second-Degree Load Intensity",
-        equation: "$w(x) = h \\left(\\dfrac{x}{b}\\right)^2$",
-        note: "Distributed load intensity $w(x)$ and peak intensity $h$ in $\\text{kN}/\\text{m}$ or $\\text{N}/\\text{m}$, with position $x$ and span/base $b$ in $\\text{m}$."
-      },
-      {
-        name: "Integral Moment & Vertical Equilibrium",
-        equation: "$\\sum M_B = 0, \\quad \\sum F_y = 0, \\quad dP = w(x) \\, dx$",
-        note: "Differential load $dP$ in $\\text{kN}$ or $\\text{N}$, moment arm in $\\text{m}$, and moments in $\\text{kN}\\cdot\\text{m}$."
+        name: "Calculus Resultant & Moment Arm Integral",
+        equation: "$W_R = \\int_0^b w(x) \\, dx, \\qquad M_R = \\int_0^b d(x) \\, w(x) \\, dx$",
+        note: "Resultant load $W_R$ in $\\text{kN}$, moment $M_R$ in $\\text{kN}\\cdot\\text{m}$, distributed load $w(x)$ in $\\text{kN}/\\text{m}$, and coordinates $x, d(x)$ in $\\text{m}$."
       }
     ]
   },
   {
     id: "tos-04",
     course: "theory",
-    moduleNumber: "Module 04",
+    moduleNumber: "tos-04",
     title: "Beam Deflection: Double Integration Method Part 1",
     youtubeId: "GLWdrgCyCh4",
-    description: "Derives the differential equation of the elastic curve for beams from flexural stress, strain, curvature, and small-angle approximations, explains slope and deflection integration constants, and outlines the advantages and limitations of the double integration method.",
+    description: "Derives the differential equation of the elastic curve from bending mechanics and small-angle curvature assumptions, and reviews advantages and limitations of the double integration method. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
     credits: "Video credit: ReIgnite Review Center via YouTube. Shared for educational reference.",
     formulas: [
       {
-        name: "Curvature & Flexural Rigidity Relation",
-        equation: "$\\dfrac{1}{\\rho} = \\dfrac{M}{E I}$",
-        note: "Radius of curvature $\\rho$ in $\\text{mm}$ or $\\text{m}$, bending moment $M$ in $\\text{N}\\cdot\\text{mm}$ or $\\text{kN}\\cdot\\text{m}$, modulus of elasticity $E$ in $\\text{MPa}$ ($\\text{N}/\\text{mm}^2$), and moment of inertia $I$ in $\\text{mm}^4$."
+        name: "Curvature & Flexural Differential Equation",
+        equation: "$\\dfrac{1}{\\rho} = \\dfrac{M}{E I}, \\qquad E I \\dfrac{d^2 y}{dx^2} = M(x)$",
+        note: "Radius of curvature $\\rho$ and deflection $y$ in $\\text{mm}$ or $\\text{m}$, moment $M(x)$ in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{mm}$, modulus $E$ in $\\text{MPa}$, and moment of inertia $I$ in $\\text{mm}^4$."
       },
       {
-        name: "Differential Equation of the Elastic Curve",
-        equation: "$E I \\dfrac{d^2 y}{dx^2} = E I y'' = M(x)$",
-        note: "Flexural rigidity $E I$ in $\\text{N}\\cdot\\text{mm}^2$, deflection $y$ and coordinate $x$ in $\\text{mm}$ or $\\text{m}$, and bending moment $M(x)$ in $\\text{N}\\cdot\\text{mm}$ or $\\text{kN}\\cdot\\text{m}$."
-      },
-      {
-        name: "Slope & Deflection Integrated Forms",
-        equation: "$E I y' = \\int M(x) \\, dx + C_1, \\quad E I y = \\iint M(x) \\, dx \\, dx + C_1 x + C_2$",
-        note: "Slope $y'$ in $\\text{rad}$, deflection $y$ in $\\text{mm}$ or $\\text{m}$, and integration constants $C_1$ and $C_2$ evaluated from support boundary conditions."
+        name: "Integrated Slope and Deflection Equations",
+        equation: "$E I \\dfrac{dy}{dx} = \\int M(x) \\, dx + C_1, \\qquad E I y = \\iint M(x) \\, dx \\, dx + C_1 x + C_2$",
+        note: "Slope $\\dfrac{dy}{dx}$ in $\\text{rad}$, deflection $y$ in $\\text{mm}$ or $\\text{m}$, and integration constants $C_1, C_2$ evaluated from boundary conditions."
       }
     ]
   },
   {
     id: "tos-05",
     course: "theory",
-    moduleNumber: "Module 05",
+    moduleNumber: "tos-05",
     title: "Beam Deflection: Double Integration Method Part 2",
     youtubeId: "lMLQe-Uq5Cw",
-    description: "Applies the double integration method to a simply supported beam carrying a concentrated load using discontinuity/singularity-style bracket terms, evaluates flexural rigidity $E I$ in SI units, solves boundary conditions for constants $C_1$ and $C_2$, and determines the elastic curve equation and slope at the left support.",
+    description: "Applies the double integration method to a beam with a concentrated load to compute flexural rigidity, integration constants, the elastic curve equation, and the slope at the left support. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
     credits: "Video credit: ReIgnite Review Center via YouTube. Shared for educational reference.",
     formulas: [
       {
-        name: "Rectangular Moment of Inertia & Flexural Rigidity",
-        equation: "$I = \\dfrac{b h^3}{12}, \\quad E I$",
-        note: "Moment of inertia $I$ in $\\text{mm}^4$, width $b$ and depth $h$ in $\\text{mm}$, modulus $E$ in $\\text{MPa}$ ($\\text{N}/\\text{mm}^2$), and flexural rigidity $E I$ in $\\text{N}\\cdot\\text{mm}^2$."
+        name: "Rectangular Section Moment of Inertia & Flexural Rigidity",
+        equation: "$I = \\dfrac{b h^3}{12}, \\qquad \\text{Flexural Rigidity} = E I$",
+        note: "Width $b$, height $h$, and moment of inertia $I$ in $\\text{mm}$ and $\\text{mm}^4$, modulus $E$ in $\\text{MPa}$ ($\\text{N}/\\text{mm}^2$), and $E I$ in $\\text{N}\\cdot\\text{mm}^2$."
       },
       {
-        name: "Slope & Deflection Equations",
-        equation: "$E I y' = \\int M(x) \\, dx + C_1, \\quad E I y = \\iint M(x) \\, dx \\, dx + C_1 x + C_2$",
-        note: "Slope $y'$ in $\\text{rad}$ (or degrees $^{ \\circ }$), deflection $y$ in $\\text{mm}$ or $\\text{m}$, coordinate $x$ in $\\text{m}$, and moment $M(x)$ in $\\text{kN}\\cdot\\text{m}$."
+        name: "Beam Slope Relation",
+        equation: "$\\theta = \\dfrac{dy}{dx} \\approx \\tan\\theta$",
+        note: "Slope $\\theta$ in $\\text{rad}$ (convertible to degrees via $\\dfrac{180^\\circ}{\\pi}$)."
       }
     ]
   },
   {
     id: "tos-06",
     course: "theory",
-    moduleNumber: "Module 06",
+    moduleNumber: "tos-06",
     title: "Beam Deflection: Double Integration Method Part 3",
     youtubeId: "CMzLeOVbUC4",
-    description: "Continues the double integration beam deflection problem to solve for the slope at the right support, midspan deflection, the location of maximum deflection where slope equals zero ($y' = 0$), and the maximum beam deflection in millimeters.",
+    description: "Continues the double integration beam example to solve for slope at the right support, midspan deflection, location of maximum deflection where slope is zero, and peak deflection magnitude. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
     credits: "Video credit: ReIgnite Review Center via YouTube. Shared for educational reference.",
     formulas: [
       {
-        name: "Maximum Deflection Slope Condition",
-        equation: "$y' = \\dfrac{dy}{dx} = 0$",
-        note: "Zero slope condition at the extreme deflection point along span coordinate $x$ in $\\text{m}$."
+        name: "Condition for Maximum Deflection Location",
+        equation: "$\\dfrac{dy}{dx} = 0 \\implies y = y_{\\max}$",
+        note: "Maximum deflection $y_{\\max}$ and deflection $y$ in $\\text{mm}$ or $\\text{m}$, occurring at position $x$ in $\\text{m}$ or $\\text{mm}$ where slope $\\dfrac{dy}{dx}$ ($\\text{rad}$) is zero."
       },
       {
-        name: "Slope & Deflection Equations",
-        equation: "$E I y' = \\int M(x) \\, dx + C_1, \\quad E I y = \\iint M(x) \\, dx \\, dx + C_1 x + C_2$",
-        note: "Slope $y'$ in $\\text{rad}$, deflection $y$ in $\\text{mm}$ or $\\text{m}$, flexural rigidity $E I$ in $\\text{N}\\cdot\\text{mm}^2$, and moment $M(x)$ in $\\text{kN}\\cdot\\text{m}$."
+        name: "Deflection & Slope via Double Integration",
+        equation: "$E I y = \\iint M(x) \\, dx \\, dx + C_1 x + C_2, \\qquad E I y' = \\int M(x) \\, dx + C_1$",
+        note: "Deflection $y$ in $\\text{mm}$, slope $y'$ in $\\text{rad}$, moment $M(x)$ in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{mm}$, and $E I$ in $\\text{N}\\cdot\\text{mm}^2$."
       }
     ]
   },
   {
     id: "tos-07",
     course: "theory",
-    moduleNumber: "Module 07",
+    moduleNumber: "tos-07",
     title: "Area Moment Method Example 1 Part 1",
     youtubeId: "PTb_5s7EZL4",
-    description: "Demonstrates the moment-area method using moment diagrams by parts and calculus integration of parabolic moment segments to find tangential deviation $t_{B/A}$ and beam slopes $\\theta_A$ and $\\theta_B$ on a beam with concentrated and uniformly distributed loads.",
+    description: "Introduces the area-moment method on a beam with overhangs by sketching the elastic curve, constructing moment diagrams by parts, using parabolic curve equations, and finding tangential deviation and support slopes. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
     credits: "Video credit: ReIgnite Review Center via YouTube. Shared for educational reference.",
     formulas: [
       {
-        name: "Second Moment-Area Theorem (Tangential Deviation)",
-        equation: "$t_{B/A} = \\dfrac{1}{E I} \\int_A^B x \\, M(x) \\, dx$",
-        note: "Tangential deviation $t_{B/A}$ from tangent at $A$ to point $B$ in $\\text{mm}$ or $\\text{m}$, moment arm $x$ in $\\text{m}$, moment $M(x)$ in $\\text{kN}\\cdot\\text{m}$, and flexural rigidity $E I$ in $\\text{N}\\cdot\\text{mm}^2$."
+        name: "Tangential Deviation (Second Area-Moment Theorem)",
+        equation: "$t_{BA} = \\int_A^B \\dfrac{M \\bar{x}}{E I} \\, dx = -\\dfrac{\\sum (A_i \\bar{x}_i)}{E I}$",
+        note: "Tangential deviation $t_{BA}$ in $\\text{mm}$ or $\\text{m}$, moment diagram area $A_i$, centroidal distance $\\bar{x}_i$ to point $B$ in $\\text{m}$ or $\\text{mm}$, $E$ in $\\text{MPa}$, and $I$ in $\\text{mm}^4$."
       },
       {
-        name: "First Moment-Area Theorem (Change in Slope)",
-        equation: "$\\theta_{B/A} = \\theta_B - \\theta_A = \\dfrac{1}{E I} \\int_A^B M(x) \\, dx$",
-        note: "Angles $\\theta_A, \\theta_B$, and $\\theta_{B/A}$ in radians ($\\text{rad}$), moment $M(x)$ in $\\text{kN}\\cdot\\text{m}$, and flexural rigidity $E I$ in $\\text{N}\\cdot\\text{mm}^2$."
+        name: "First Area-Moment Theorem (Slope Change)",
+        equation: "$\\theta_B = \\theta_A + \\int_A^B \\dfrac{M}{E I} \\, dx$",
+        note: "Slopes $\\theta_A, \\theta_B$ in $\\text{rad}$, bending moment $M$ in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{mm}$, $E$ in $\\text{MPa}$, and $I$ in $\\text{mm}^4$."
+      }
+    ]
+  },
+  {
+    id: "tos-08",
+    course: "theory",
+    moduleNumber: "tos-08",
+    title: "Area Moment Method Example 1 Part 2",
+    youtubeId: "EIRgjxy2Ltk",
+    description: "Demonstrates how to compute beam deflections at specific points using the first and second area-moment theorems by evaluating tangential deviations and applying ratio-and-proportion geometry to the elastic curve. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
+    credits: "Video credit: ReIgnite Review Center via YouTube. Shared for educational reference.",
+    formulas: [
+      {
+        name: "First Area-Moment Theorem (Change in Slope)",
+        equation: "$\\theta_{BA} = \\theta_B - \\theta_A = \\int_A^B \\dfrac{M}{E I} \\, dx = \\dfrac{\\text{Area}_{AB}}{E I}$",
+        note: "$\\theta_{BA}$ in $\\text{rad}$, moment $M$ in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{mm}$, modulus of elasticity $E$ in $\\text{MPa}$ or $\\text{kPa}$, moment of inertia $I$ in $\\text{mm}^4$ or $\\text{m}^4$, and $x$ in $\\text{m}$ or $\\text{mm}$."
       },
       {
-        name: "Support Slope from Tangential Deviation",
-        equation: "$\\theta_A = \\dfrac{t_{B/A}}{L}$",
-        note: "Slope $\\theta_A$ in $\\text{rad}$, tangential deviation $t_{B/A}$ in $\\text{mm}$ or $\\text{m}$, and span length $L$ in $\\text{m}$."
+        name: "Second Area-Moment Theorem (Tangential Deviation)",
+        equation: "$t_{BA} = \\int_A^B \\dfrac{M \\bar{x}}{E I} \\, dx = \\dfrac{\\sum (A_i \\bar{x}_i)}{E I}$",
+        note: "$t_{BA}$ in $\\text{mm}$ or $\\text{m}$, moment diagram area $A_i$, centroidal distance $\\bar{x}_i$ from point $B$ to the centroid of each segment in $\\text{m}$ or $\\text{mm}$, $E$ in $\\text{MPa}$, and $I$ in $\\text{mm}^4$."
+      }
+    ]
+  },
+  {
+    id: "tos-09",
+    course: "theory",
+    moduleNumber: "tos-09",
+    title: "Area Moment Method Example 1 Part 3",
+    youtubeId: "heYPGF4yiO0",
+    description: "Continues the overhanging beam deflection analysis using the area-moment method to locate where the beam slope equals zero and determine the maximum deflection magnitude and position. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
+    credits: "Video credit: ReIgnite Review Center via YouTube. Shared for educational reference.",
+    formulas: [
+      {
+        name: "Maximum Deflection Slope Condition",
+        equation: "$\\theta_M = \\theta_A + \\dfrac{\\text{Area}_{AM}}{E I} = 0$",
+        note: "Maximum deflection occurs where the slope $\\theta_M$ vanishes ($\\text{rad}$); $\\theta_A$ in $\\text{rad}$, $\\text{Area}_{AM}$ in $\\text{kN}\\cdot\\text{m}^2$, $E$ in $\\text{MPa}$, and $I$ in $\\text{mm}^4$."
+      },
+      {
+        name: "Parabolic Spandrel Area and Centroid",
+        equation: "$A_{\\text{spandrel}} = \\dfrac{b h}{n + 1}, \\qquad \\bar{x}_{\\text{base}} = \\dfrac{b}{n + 2}$",
+        note: "For a curve of degree $n$ ($n = 2$ for a quadratic parabola), base $b$ and height $h$ in consistent units ($\\text{m}$ or $\\text{mm}$, and $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{mm}$)."
+      }
+    ]
+  },
+  {
+    id: "tos-10",
+    course: "theory",
+    moduleNumber: "tos-10",
+    title: "Area Moment Method Example 2 (Non Prismatic Beam)",
+    youtubeId: "RMslEJbQzmE",
+    description: "Solves for support reactions, slope, and deflection of a non-prismatic beam with stepped moment of inertia using moment diagrams by parts and the area-moment method. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
+    credits: "Video credit: ReIgnite Review Center via YouTube. Shared for educational reference.",
+    formulas: [
+      {
+        name: "Non-Prismatic Tangential Deviation",
+        equation: "$t_{BA} = \\sum \\left(\\dfrac{A_i \\bar{x}_i}{E I_i}\\right)$",
+        note: "$t_{BA}$ in $\\text{mm}$ or $\\text{m}$, segment moment-diagram area $A_i$, centroidal moment arm $\\bar{x}_i$ in $\\text{m}$ or $\\text{mm}$, $E$ in $\\text{MPa}$, and segment moment of inertia $I_i$ in $\\text{mm}^4$."
+      },
+      {
+        name: "Small-Angle Slope Relation",
+        equation: "$\\theta_A \\approx \\dfrac{t_{BA}}{L_{AB}}$",
+        note: "$\\theta_A$ in $\\text{rad}$, tangential deviation $t_{BA}$ and span length $L_{AB}$ in consistent length units ($\\text{m}$ or $\\text{mm}$)."
+      }
+    ]
+  },
+  {
+    id: "tos-11",
+    course: "theory",
+    moduleNumber: "tos-11",
+    title: "AREA MOMENT METHOD EXAMPLE 2 (NON PRISMATIC BEAM)",
+    youtubeId: "6EeMtl1khIY",
+    description: "Walks through non-prismatic beam deflection analysis using moment diagrams by parts and area-moment relationships across regions with varying flexural rigidity. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
+    credits: "Video credit: ReIgnite Review Center via YouTube. Shared for educational reference.",
+    formulas: [
+      {
+        name: "Moment Diagram by Parts (Concentrated & Uniform Load)",
+        equation: "$M_{\\text{point}} = P x, \\qquad M_{\\text{UDL}} = \\dfrac{w x^2}{2}$",
+        note: "Moments $M$ in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{mm}$, concentrated load $P$ in $\\text{kN}$ or $\\text{N}$, uniform load $w$ in $\\text{kN}/\\text{m}$, and distance $x$ in $\\text{m}$ or $\\text{mm}$."
+      },
+      {
+        name: "Deflection via Tangential Deviation & Geometry",
+        equation: "$y_C = x_C \\theta_A - t_{CA}$",
+        note: "Deflection $y_C$ and tangential deviation $t_{CA}$ in $\\text{mm}$ or $\\text{m}$, distance $x_C$ in $\\text{m}$ or $\\text{mm}$, and slope $\\theta_A$ in $\\text{rad}$."
+      }
+    ]
+  },
+  {
+    id: "tos-12",
+    course: "theory",
+    moduleNumber: "tos-12",
+    title: "CONJUGATE BEAM METHOD EXAMPLE 1",
+    youtubeId: "6Y3Mnp74Nzk",
+    description: "Explains the conjugate beam method for determining slopes and deflections of a beam under combined point and uniformly distributed loads by analyzing shear and bending moment on the $M/EI$-loaded conjugate beam. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
+    credits: "Video credit: ReIgnite Review Center via YouTube. Shared for educational reference.",
+    formulas: [
+      {
+        name: "Conjugate Beam Slope Theorem",
+        equation: "$\\theta_{\\text{real}} = V_{\\text{conjugate}}$",
+        note: "Real beam slope $\\theta_{\\text{real}}$ in $\\text{rad}$ equals the shear force $V_{\\text{conjugate}}$ on the conjugate beam loaded with $\\dfrac{M}{E I}$."
+      },
+      {
+        name: "Conjugate Beam Deflection Theorem",
+        equation: "$\\Delta_{\\text{real}} = M_{\\text{conjugate}}$",
+        note: "Real beam deflection $\\Delta_{\\text{real}}$ in $\\text{mm}$ or $\\text{m}$ equals the bending moment $M_{\\text{conjugate}}$ on the conjugate beam loaded with $\\dfrac{M}{E I}$."
+      }
+    ]
+  },
+  {
+    id: "tos-13",
+    course: "theory",
+    moduleNumber: "tos-13",
+    title: "CONJUGATE BEAM METHOD EXAMPLE 3 - NON PRISMATIC BEAM",
+    youtubeId: "rw0v9JVNnYQ",
+    description: "Applies the conjugate beam method to a non-prismatic beam with varying moment of inertia to solve for support reactions, midspan slope, and midspan deflection. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
+    credits: "Video credit: ReIgnite Review Center via YouTube. Shared for educational reference.",
+    formulas: [
+      {
+        name: "Curvature Load Intensity on Conjugate Beam",
+        equation: "$w_{\\text{conj}}(x) = \\dfrac{M(x)}{E I(x)}$",
+        note: "Distributed load intensity $w_{\\text{conj}}$ in $\\text{kN}/(\\text{m}\\cdot\\text{kN}\\cdot\\text{m}^2)$ or $\\text{rad}/\\text{m}$, real bending moment $M(x)$ in $\\text{kN}\\cdot\\text{m}$, and flexural rigidity $E I(x)$ in $\\text{kN}\\cdot\\text{m}^2$ or $\\text{N}\\cdot\\text{mm}^2$."
+      },
+      {
+        name: "Conjugate Beam Equilibrium (Slope & Deflection)",
+        equation: "$\\theta = V_{\\text{conj}}, \\qquad y = M_{\\text{conj}}$",
+        note: "Slope $\\theta$ in $\\text{rad}$ and deflection $y$ in $\\text{mm}$ or $\\text{m}$ obtained directly from internal shear and moment in the conjugate beam."
+      }
+    ]
+  },
+  {
+    id: "tos-14",
+    course: "theory",
+    moduleNumber: "tos-14",
+    title: "VIRTUAL WORK METHOD EXAMPLE 3 (NON-PRISMATIC BEAMS)",
+    youtubeId: "94VtkEfw0as",
+    description: "Demonstrates the unit-load virtual work method for finding deflection at a specified cross section of a non-prismatic beam by segmenting regions with load and stiffness changes and integrating $M m / (EI)$. Created by ReIgnite Review Center; credits to ReIgnite Review Center for this lecture tutorial.",
+    credits: "Video credit: ReIgnite Review Center via YouTube. Shared for educational reference.",
+    formulas: [
+      {
+        name: "Virtual Work Deflection Integral (Flexure)",
+        equation: "$1 \\cdot \\Delta = \\sum \\int_0^L \\dfrac{M(x) \\, m(x)}{E I(x)} \\, dx$",
+        note: "Deflection $\\Delta$ in $\\text{mm}$ or $\\text{m}$, real bending moment $M(x)$ in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{mm}$, virtual moment due to unit load $m(x)$, $E$ in $\\text{MPa}$, and $I(x)$ in $\\text{mm}^4$ or $\\text{m}^4$."
       }
     ]
   },
