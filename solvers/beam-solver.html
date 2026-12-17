@@ -4,12 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <title>Statics of Rigid Bodies — Interactive Problem Solver</title>
+  <meta
+    name="description"
+    content="ENGR. JMD — Civil Engineering Lecture & Formula Hub: Simply Supported Beam with Concentrated Load Support Reactions interactive solver."
+  />
+  <title>Simply Supported Beam Support Reactions — ENGR. JMD</title>
 
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2942'/%3E%3Cline x1='32' y1='8' x2='32' y2='24' stroke='%23ef4444' stroke-width='4' stroke-linecap='round'/%3E%3Cpolygon points='32,29 25,20 39,20' fill='%23ef4444'/%3E%3Crect x='8' y='30' width='48' height='7' rx='2' fill='%23f4b400'/%3E%3Cpolygon points='14,37 7,49 21,49' fill='%23ffffff'/%3E%3Cpolygon points='50,37 43,46 57,46' fill='%23ffffff'/%3E%3Ccircle cx='46.5' cy='49.5' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='53.5' cy='49.5' r='2.5' fill='%23ffffff'/%3E%3Cline x1='5' y1='53' x2='59' y2='53' stroke='%2393c5fd' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Cline x1='32' y1='8' x2='32' y2='24' stroke='%23ef4444' stroke-width='4' stroke-linecap='round'/%3E%3Cpolygon points='32,29 25,20 39,20' fill='%23ef4444'/%3E%3Crect x='8' y='30' width='48' height='7' rx='2' fill='%23facc15'/%3E%3Cpolygon points='14,37 7,49 21,49' fill='%23ffffff'/%3E%3Cpolygon points='50,37 43,46 57,46' fill='%23ffffff'/%3E%3Ccircle cx='46.5' cy='49.5' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='53.5' cy='49.5' r='2.5' fill='%23ffffff'/%3E%3Cline x1='5' y1='53' x2='59' y2='53' stroke='%2393c5fd' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
   />
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -21,14 +25,27 @@
 
   <style>
     :root {
-      --navy: #0f2942;
-      --blue: #1e56a0;
-      --accent: #f4b400;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #d1d5db;
+      --navy-dark: #0a192f;
+      --navy-mid: #0f2942;
+      --blue-accent: #1e56a0;
+      --blue-soft: #eff6ff;
+      --yellow-accent: #facc15;
+      --yellow-alt: #ffc107;
+      --yellow-soft: #fef9c3;
+      --bg-page: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #b91c1c;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+      --shadow-card: 0 4px 16px rgba(10, 25, 47, 0.06);
     }
 
     *,
@@ -37,71 +54,136 @@
       box-sizing: border-box;
     }
 
+    html {
+      scrollbar-gutter: stable;
+    }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input {
+      font: inherit;
     }
 
     :focus-visible {
-      outline: 2.5px solid var(--blue);
+      outline: 3px solid var(--blue-accent);
       outline-offset: 2px;
     }
 
-    header {
-      background: var(--navy);
+    .site-header {
+      background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
       color: #ffffff;
-      padding: 1.25rem 1.5rem;
-      border-bottom: 4px solid var(--accent);
+      border-bottom: 4px solid var(--yellow-accent);
+      padding: 0.95rem 1.5rem;
     }
 
     .header-inner {
-      max-width: 1050px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem 1.25rem;
+      gap: 1rem;
     }
 
-    header h1 {
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+      padding: 0.45rem 0.72rem;
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-title-group {
+      min-width: 0;
+    }
+
+    .header-title-group h1 {
       margin: 0;
-      font-size: 1.4rem;
+      font-size: clamp(1.1rem, 2.05vw, 1.42rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: #ffffff;
     }
 
-    header p {
-      margin: 0.25rem 0 0;
-      font-size: 0.9rem;
-      color: #dbeafe;
+    .header-title-group p {
+      margin: 0.22rem 0 0;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
     }
 
     .back-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.5rem 0.9rem;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--yellow-accent);
+      border: 1.5px solid var(--yellow-accent);
+      font-size: 0.86rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .back-btn:hover {
-      background: var(--accent);
-      color: var(--navy);
-      border-color: var(--accent);
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
     }
 
-    main {
-      max-width: 1050px;
+    .back-btn:focus-visible {
+      outline-color: var(--yellow-accent);
+    }
+
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .main-container {
+      max-width: 1140px;
       margin: 1.5rem auto;
       padding: 0 1rem 3rem;
       display: grid;
@@ -109,473 +191,108 @@
     }
 
     .solver-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem 1.5rem;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.1rem, 2.5vw, 1.75rem);
+      box-shadow: var(--shadow-card);
     }
 
     .solver-header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.75rem;
-      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 0.95rem;
+      margin-bottom: 1.35rem;
     }
 
     .solver-header h2 {
       margin: 0;
-      color: var(--navy);
-      font-size: 1.2rem;
+      font-size: clamp(1.12rem, 1.85vw, 1.32rem);
+      color: var(--navy-dark);
+      line-height: 1.3;
     }
 
     .source-tag {
-      display: inline-block;
-      margin-top: 0.35rem;
-      font-size: 0.82rem;
-      background: #eff6ff;
-      color: var(--blue);
-      padding: 0.2rem 0.6rem;
-      border-radius: 4px;
-      font-weight: 600;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-      align-items: start;
-    }
-
-    @media (max-width: 768px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .diagram-box {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem;
-      text-align: center;
-    }
-
-    .diagram-box svg {
-      max-width: 100%;
-      height: auto;
-    }
-
-    .caption {
+      display: inline-flex;
+      align-items: center;
       font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 0.4rem;
-    }
-
-    .input-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-    }
-
-    @media (max-width: 520px) {
-      .input-group {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    label {
-      display: flex;
-      flex-direction: column;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--navy);
-    }
-
-    input[type="number"] {
-      margin-top: 0.25rem;
-      padding: 0.45rem 0.6rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.95rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    input[type="number"]:focus-visible {
-      outline: 2px solid var(--blue);
-      border-color: var(--blue);
-    }
-
-    .results-panel {
-      margin-top: 1.25rem;
-      background: #f8fafc;
-      border-left: 4px solid var(--blue);
-      padding: 1rem;
-      border-radius: 6px;
-    }
-
-    .results-panel h3 {
-      margin: 0 0 0.6rem;
-      font-size: 1rem;
-      color: var(--navy);
-    }
-
-    .step-list {
-      margin: 0 0 0.85rem;
-      padding-left: 1.2rem;
-      font-size: 0.9rem;
-      font-weight: 400;
-      color: #374151;
-    }
-
-    .step-list li {
-      font-weight: 400;
-    }
-
-    .step-list li + li {
+      font-weight: 700;
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
       margin-top: 0.45rem;
     }
 
-    .final-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .final-box {
-      background: var(--navy);
-      color: #ffffff;
-      padding: 0.65rem 0.85rem;
-      border-radius: 6px;
-    }
-
-    .final-box span {
-      display: block;
-      font-size: 0.78rem;
-      color: #cbd5e1;
-    }
-
-    .final-box strong {
-      font-size: 1.1rem;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .error-msg {
-      color: #b91c1c;
+    .convention-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
       font-weight: 600;
-      font-size: 0.9rem;
-      display: none;
-      margin-top: 0.5rem;
+      background: var(--yellow-soft);
+      color: var(--navy-dark);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+    .upper-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .upper-grid {
+        grid-template-columns: 1fr;
       }
     }
-  </style>
-</head>
-<body>
 
-  <header>
-    <div class="header-inner">
-      <div>
-        <h1>Statics of Rigid Bodies — Interactive Solver</h1>
-        <p>ENGR. JMD &bull; SI Units (kN, m, mm, deg)</p>
-      </div>
-      <button type="button" id="goBackBtn" class="back-btn" aria-label="Go back to previous page">&larr; Back</button>
-    </div>
-  </header>
+    .schematic-card {
+      margin: 0;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      text-align: center;
+    }
 
-  <main>
-    <section class="solver-card" id="solver-1">
-      <div class="solver-header">
-        <h2>Simply Supported Beam with Concentrated Load Support Reactions</h2>
-        <span class="source-tag">Source: Lecture Example Beam Equilibrium</span>
-      </div>
+    .schematic-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 240px;
+    }
 
-      <div class="grid-2">
-        <div class="diagram-box">
-          <svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg" aria-label="Simply supported beam diagram">
-            <!-- Coordinate Axes -->
-            <line x1="20" y1="45" x2="60" y2="45" stroke="#1e56a0" stroke-width="2" />
-            <polygon points="60,45 53,41 53,49" fill="#1e56a0" />
-            <text x="64" y="49" font-size="11" fill="#1e56a0" font-weight="bold">+x</text>
+    .diagram-caption {
+      margin-top: 0.55rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.55;
+    }
 
-            <line x1="20" y1="45" x2="20" y2="12" stroke="#1e56a0" stroke-width="2" />
-            <polygon points="20,12 16,19 24,19" fill="#1e56a0" />
-            <text x="25" y="18" font-size="11" fill="#1e56a0" font-weight="bold">+y</text>
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
 
-            <!-- Beam Body -->
-            <rect x="65" y="110" width="290" height="14" fill="#cbd5e1" stroke="#0f2942" stroke-width="2" />
+    .section-kicker {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
 
-            <!-- Pin Support A (Left) -->
-            <polygon points="65,124 53,146 77,146" fill="#0f2942" />
-            <text x="58" y="164" font-size="12" font-weight="bold" fill="#0f2942">Pin A</text>
-
-            <!-- Roller Support B (Right) -->
-            <polygon points="355,124 343,141 367,141" fill="#0f2942" />
-            <circle cx="349" cy="145" r="4" fill="#0f2942" />
-            <circle cx="361" cy="145" r="4" fill="#0f2942" />
-            <text x="336" y="164" font-size="12" font-weight="bold" fill="#0f2942">Roller B</text>
-
-            <!-- Inclined Force P acting down-left at angle theta from horizontal -->
-            <line id="load-line" x1="235" y1="42.7" x2="195" y2="110" stroke="#dc2626" stroke-width="3" />
-            <polygon id="load-arrow" points="195,110 205,104 198,98" fill="#dc2626" />
-            <line x1="155" y1="110" x2="245" y2="110" stroke="#6b7280" stroke-dasharray="4,3" />
-            <text id="load-label" x="235" y="36" font-size="13" font-weight="bold" fill="#dc2626">P (kN)</text>
-            <text id="angle-label" x="220" y="98" font-size="12" font-weight="bold" fill="#dc2626">θ°</text>
-
-            <!-- Dimension line 'a' -->
-            <line id="dim-a-line" x1="65" y1="182" x2="195" y2="182" stroke="#374151" stroke-width="1.5" />
-            <line x1="65" y1="176" x2="65" y2="188" stroke="#374151" stroke-width="1.5" />
-            <line x1="195" y1="176" x2="195" y2="188" stroke="#374151" stroke-width="1.5" />
-            <text id="dim-a-label" x="122" y="177" font-size="12" font-weight="bold" fill="#374151">a (m)</text>
-
-            <!-- Dimension line 'L' -->
-            <line x1="65" y1="200" x2="355" y2="200" stroke="#0f2942" stroke-width="1.5" />
-            <line x1="65" y1="194" x2="65" y2="206" stroke="#0f2942" stroke-width="1.5" />
-            <line x1="355" y1="194" x2="355" y2="206" stroke="#0f2942" stroke-width="1.5" />
-            <text x="195" y="196" font-size="12" font-weight="bold" fill="#0f2942">Span L (m)</text>
-          </svg>
-          <div class="caption">Sign Convention: $+x$ right, $+y$ up, $+M$ counterclockwise ($\circlearrowleft$).</div>
-        </div>
-
-        <div>
-          <div class="input-group">
-            <label>
-              Load Magnitude $P$ (kN)
-              <input type="number" id="beam-P" value="20" step="0.1" min="0" />
-            </label>
-            <label>
-              Angle $\theta$ from Horizontal (deg)
-              <input type="number" id="beam-theta" value="60" step="0.5" min="0" max="90" />
-            </label>
-            <label>
-              Load Distance $a$ from A (m)
-              <input type="number" id="beam-a" value="2.5" step="0.1" min="0" />
-            </label>
-            <label>
-              Total Beam Span $L$ (m)
-              <input type="number" id="beam-L" value="6.0" step="0.1" min="0.1" />
-            </label>
-          </div>
-          <div class="error-msg" id="beam-error" role="alert">
-            Error: $P \ge 0$, $0^\circ \le \theta \le 90^\circ$, $L > 0$, and $0 \le a \le L$.
-          </div>
-        </div>
-      </div>
-
-      <div class="results-panel" aria-live="polite">
-        <h3>Step-by-Step Equilibrium Calculation</h3>
-        <ul class="step-list" id="beam-steps"></ul>
-
-        <div class="final-grid">
-          <div class="final-box">
-            <span>Horizontal Reaction (A<sub>x</sub>)</span>
-            <strong id="out-Ax">0.00 kN</strong>
-          </div>
-          <div class="final-box">
-            <span>Vertical Reaction at A (A<sub>y</sub>)</span>
-            <strong id="out-Ay">0.00 kN</strong>
-          </div>
-          <div class="final-box">
-            <span>Vertical Reaction at B (B<sub>y</sub>)</span>
-            <strong id="out-By">0.00 kN</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-
-  <script>
-    (() => {
-      "use strict";
-
-      const BEAM_X0 = 65;
-      const BEAM_SPAN = 290;
-      const BEAM_Y = 110;
-      const LOAD_LEN = 80;
-
-      const byId = (id) => document.getElementById(id);
-
-      function renderMath(targetEl) {
-        if (typeof window.renderMathInElement === "function" && targetEl) {
-          window.renderMathInElement(targetEl, {
-            delimiters: [
-              { left: "$$", right: "$$", display: true },
-              { left: "$", right: "$", display: false }
-            ],
-            throwOnError: false
-          });
-        }
-      }
-
-      function updateDiagram(a, L, thetaDeg) {
-        const Lsafe = Number.isFinite(L) && L > 0 ? L : 1;
-        const aSafe = Math.min(Math.max(Number.isFinite(a) ? a : 0, 0), Lsafe);
-        const th = Math.min(Math.max(Number.isFinite(thetaDeg) ? thetaDeg : 60, 0), 90);
-
-        const px = BEAM_X0 + BEAM_SPAN * (aSafe / Lsafe);
-        const rad = (th * Math.PI) / 180;
-        const cos = Math.cos(rad);
-        const sin = Math.sin(rad);
-
-        const sx = px + LOAD_LEN * cos;
-        const sy = BEAM_Y - LOAD_LEN * sin;
-
-        byId("load-line").setAttribute("x1", sx.toFixed(1));
-        byId("load-line").setAttribute("y1", sy.toFixed(1));
-        byId("load-line").setAttribute("x2", px.toFixed(1));
-        byId("load-line").setAttribute("y2", BEAM_Y.toFixed(1));
-
-        const bcx = px + 12 * cos;
-        const bcy = BEAM_Y - 12 * sin;
-        const c1x = bcx + 4 * sin;
-        const c1y = bcy + 4 * cos;
-        const c2x = bcx - 4 * sin;
-        const c2y = bcy - 4 * cos;
-        byId("load-arrow").setAttribute(
-          "points",
-          `${px.toFixed(1)},${BEAM_Y.toFixed(1)} ${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)}`
-        );
-
-        byId("load-label").setAttribute("x", (sx + 5).toFixed(1));
-        byId("load-label").setAttribute("y", (sy - 3).toFixed(1));
-        byId("angle-label").textContent = `${th.toFixed(0)}°`;
-
-        byId("dim-a-line").setAttribute("x2", px.toFixed(1));
-        byId("dim-a-ext").setAttribute("x1", px.toFixed(1));
-        byId("dim-a-ext").setAttribute("x2", px.toFixed(1));
-        byId("dim-a-label").setAttribute("x", ((BEAM_X0 + px) / 2 - 14).toFixed(1));
-      }
-
-      function solveBeam() {
-        const P = Number.parseFloat(byId("beam-P").value);
-        const thetaDeg = Number.parseFloat(byId("beam-theta").value);
-        const a = Number.parseFloat(byId("beam-a").value);
-        const L = Number.parseFloat(byId("beam-L").value);
-        const errorBox = byId("beam-error");
-        const stepsList = byId("beam-steps");
-
-        if (
-          !Number.isFinite(P) ||
-          !Number.isFinite(thetaDeg) ||
-          !Number.isFinite(a) ||
-          !Number.isFinite(L) ||
-          P < 0 ||
-          thetaDeg < 0 ||
-          thetaDeg > 90 ||
-          L <= 0 ||
-          a < 0 ||
-          a > L
-        ) {
-          errorBox.style.display = "block";
-          stepsList.replaceChildren();
-          byId("out-Ax").textContent = "—";
-          byId("out-Ay").textContent = "—";
-          byId("out-By").textContent = "—";
-          return;
-        }
-
-        errorBox.style.display = "none";
-
-        const thetaRad = thetaDeg * (Math.PI / 180);
-        const Px = P * Math.cos(thetaRad);
-        const Py = P * Math.sin(thetaRad);
-
-        const Ax = Px;
-        const momentPyAboutA = Py * a;
-        const By = momentPyAboutA / L;
-        const Ay = Py - By;
-
-        const pStr = P.toFixed(2);
-        const thStr = thetaDeg.toFixed(2);
-        const radStr = thetaRad.toFixed(4);
-        const pxStr = Px.toFixed(3);
-        const pyStr = Py.toFixed(3);
-        const aStr = a.toFixed(2);
-        const lStr = L.toFixed(2);
-        const mStr = momentPyAboutA.toFixed(3);
-        const byStr = By.toFixed(3);
-        const ayStr = Ay.toFixed(3);
-
-        const stepTexts = [
-          String.raw`Angle conversion: $\theta = ${thStr}^\circ \times \dfrac{\pi}{180} = ${radStr}\,\text{rad}$`,
-          String.raw`Force components: $P_x = ${pStr}\cos(${thStr}^\circ) = ${pxStr}\,\text{kN} \leftarrow$ and $P_y = ${pStr}\sin(${thStr}^\circ) = ${pyStr}\,\text{kN} \downarrow$`,
-          String.raw`Horizontal equilibrium ($\sum F_x = 0, \rightarrow +$): $A_x - ${pxStr} = 0 \implies A_x = ${pxStr}\,\text{kN} \rightarrow$`,
-          String.raw`Moment about Pin A ($\sum M_A = 0, \circlearrowleft +$): $B_y(${lStr}\,\text{m}) - (${pyStr}\,\text{kN})(${aStr}\,\text{m}) = 0 \implies B_y = \dfrac{${mStr}}{${lStr}} = ${byStr}\,\text{kN} \uparrow$`,
-          String.raw`Vertical equilibrium ($\sum F_y = 0, \uparrow +$): $A_y + ${byStr} - ${pyStr} = 0 \implies A_y = ${ayStr}\,\text{kN} \uparrow$`
-        ];
-
-        const items = stepTexts.map((tex) => {
-          const li = document.createElement("li");
-          li.textContent = tex;
-          return li;
-        });
-        stepsList.replaceChildren(...items);
-        renderMath(stepsList);
-
-        byId("out-Ax").textContent = `${Math.abs(Ax).toFixed(2)} kN ${Ax >= 0 ? "(→)" : "(←)"}`;
-        byId("out-Ay").textContent = `${Math.abs(Ay).toFixed(2)} kN ${Ay >= 0 ? "(↑)" : "(↓)"}`;
-        byId("out-By").textContent = `${Math.abs(By).toFixed(2)} kN ${By >= 0 ? "(↑)" : "(↓)"}`;
-
-        updateDiagram(a, L, thetaDeg);
-      }
-
-      function getFallbackHomeUrl() {
-        const currentUrl = new URL(window.location.href);
-        const segments = currentUrl.pathname.split("/").filter(Boolean);
-        const isNested = segments.length >= 2;
-        currentUrl.pathname = isNested
-          ? `${segments.slice(0, -2).join("/")}/index.html`.replace(/^\/?/, "/")
-          : "/index.html";
-        return currentUrl.href;
-      }
-
-      function initBackButton() {
-        const backBtn = byId("goBackBtn");
-        if (!backBtn) return;
-
-        backBtn.addEventListener("click", () => {
-          const sameOriginReferrer =
-            document.referrer &&
-            new URL(document.referrer).origin === window.location.origin;
-
-          if (sameOriginReferrer && window.history.length > 1) {
-            window.history.back();
-          } else {
-            window.location.href = getFallbackHomeUrl();
-          }
-        });
-      }
-
-      function init() {
-        initBackButton();
-
-        ["beam-P", "beam-theta", "beam-a", "beam-L"].forEach((id) => {
-          const el = byId(id);
-          el.addEventListener("input", solveBeam);
-          el.addEventListener("change", solveBeam);
-        });
-
-        solveBeam();
-        renderMath(document.body);
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-      } else {
-        init();
-      }
-      window.addEventListener("load", () => renderMath(document.body));
-    })();
-  </script>
-</body>
-</html>
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
