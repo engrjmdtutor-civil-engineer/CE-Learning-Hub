@@ -471,7 +471,7 @@
         <figure class="diagram-panel">
           <svg
             id="frameSvg"
-            viewBox="0 0 480 256"
+            viewBox="0 0 470 250"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
             aria-label="Pin-connected beam AE with point load at A, inclined member AB, horizontal member BC, vertical member BD, section G, and triangular distributed load peaking at D and tapering to zero at E."
@@ -525,18 +525,18 @@
             <text id="svgLoadPA" x="68" y="96" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">1500 lb</text>
 
             <!-- Height Dimension hB -->
-            <line id="svgDimHBLine" x1="402" y1="84" x2="402" y2="142" stroke="#334155" stroke-width="1.2" />
-            <text id="svgDimHB" x="408" y="117" font-size="10.5" font-weight="700" fill="#334155">3 ft</text>
+            <line id="svgDimHBLine" x1="398" y1="84" x2="398" y2="142" stroke="#334155" stroke-width="1.2" />
+            <text id="svgDimHB" x="404" y="117" font-size="10.5" font-weight="700" fill="#334155">3 ft</text>
 
             <!-- Bottom Dimensions -->
-            <line id="svgDimBase" x1="68" y1="224" x2="374" y2="224" stroke="#334155" stroke-width="1.3" />
-            <line id="svgDimTickA" x1="68" y1="219" x2="68" y2="229" stroke="#334155" stroke-width="1.2" />
+            <line x1="68" y1="224" x2="374" y2="224" stroke="#334155" stroke-width="1.3" />
+            <line x1="68" y1="219" x2="68" y2="229" stroke="#334155" stroke-width="1.2" />
             <line id="svgDimTickG" x1="129.2" y1="219" x2="129.2" y2="229" stroke="#334155" stroke-width="1.2" />
             <line id="svgDimTickD" x1="190.4" y1="219" x2="190.4" y2="229" stroke="#334155" stroke-width="1.2" />
-            <line id="svgDimTickE" x1="374" y1="219" x2="374" y2="229" stroke="#334155" stroke-width="1.2" />
-            <text id="svgDimAG" x="98.6" y="241" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2 ft</text>
-            <text id="svgDimGD" x="159.8" y="241" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2 ft</text>
-            <text id="svgDimDE" x="282.2" y="241" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">6 ft</text>
+            <line x1="374" y1="219" x2="374" y2="229" stroke="#334155" stroke-width="1.2" />
+            <text id="svgDimAG" x="98.6" y="240" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2.00 ft</text>
+            <text id="svgDimGD" x="159.8" y="240" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2.00 ft</text>
+            <text id="svgDimDE" x="282.2" y="240" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">6.00 ft</text>
           </svg>
           <figcaption class="diagram-caption">
             Segment <em>AG</em> is sectioned at <em>G</em>; internal loadings ($N_G$, $V_G$, $M_G$) follow positive right-face conventions.
@@ -622,13 +622,6 @@
       const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
       const fmt4 = (v) => cleanZero(v).toFixed(4).replace(/\.?0+$/, "");
 
-      function parseNum(id) {
-        const el = byId(id);
-        if (!el) return Number.NaN;
-        const raw = el.value.trim();
-        return raw === "" ? Number.NaN : Number.parseFloat(raw);
-      }
-
       function createSvgEl(tag, attrs = {}) {
         const el = document.createElementNS(SVG_NS, tag);
         Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
@@ -670,7 +663,7 @@
       }
 
       function updateDiagram({ Pa, we, lag, lgd, lde, hb }) {
-        const totalL = Math.max(lag + lgd + lde, 0.3);
+        const totalL = Math.max(lag + lgd + lde, 0.1);
         const xStart = 68;
         const xEnd = 374;
         const wSpan = xEnd - xStart;
@@ -679,13 +672,13 @@
         const xD = xStart + ((lag + lgd) / totalL) * wSpan;
         const xE = xEnd;
         const yBeamTop = 142;
+        const yBeamMid = 147.5;
 
-        const baseAD = Math.max(lag + lgd, 0.2);
+        const spanAD = Math.max(lag + lgd, 0.1);
         const yB = Math.max(
-          48,
-          yBeamTop - Math.min(82, Math.max(36, (hb / baseAD) * (xD - xStart) * 0.72))
+          54,
+          yBeamTop - Math.min(78, Math.max(36, (hb / spanAD) * (xD - xStart) * 0.72))
         );
-        const labelBY = Math.max(16, yB - 8);
 
         const mBC = byId("memberBC");
         const mAB = byId("memberAB");
@@ -718,7 +711,7 @@
         }
         if (lblB) {
           lblB.setAttribute("x", xD.toFixed(1));
-          lblB.setAttribute("y", labelBY.toFixed(1));
+          lblB.setAttribute("y", (yB - 8).toFixed(1));
         }
 
         const pinC = byId("svgPinC");
@@ -727,62 +720,69 @@
           pinC.setAttribute("cy", yB.toFixed(1));
         }
         if (lblC) {
-          lblC.setAttribute("y", labelBY.toFixed(1));
+          lblC.setAttribute("y", (yB - 8).toFixed(1));
         }
 
         const pinD = byId("svgPinD");
         const lblD = byId("svgLabelD");
         if (pinD) {
           pinD.setAttribute("cx", xD.toFixed(1));
+          pinD.setAttribute("cy", String(yBeamMid));
         }
         if (lblD) {
-          lblD.setAttribute("x", (xD + 9).toFixed(1));
+          lblD.setAttribute("x", (xD + 8).toFixed(1));
+          lblD.setAttribute("y", "166");
         }
 
         const dimLine = byId("svgDimHBLine");
         const dimLabel = byId("svgDimHB");
         if (dimLine) {
           dimLine.setAttribute("y1", yB.toFixed(1));
+          dimLine.setAttribute("y2", String(yBeamTop));
         }
         if (dimLabel) {
-          dimLabel.setAttribute("y", ((yB + yBeamTop) / 2).toFixed(1));
+          dimLabel.setAttribute("y", ((yB + yBeamTop) / 2 + 4).toFixed(1));
           dimLabel.textContent = `${fmt(hb, 2)} ft`;
         }
 
         const dyn = byId("svgDynamicLayer");
         if (dyn) {
-          const triTopY = yBeamTop - 32;
+          const triHeight = we > 0 ? 32 : 0;
+          const triTopY = yBeamTop - triHeight;
           const arrowCount = 5;
           const frag = document.createDocumentFragment();
 
-          frag.appendChild(
-            createSvgEl("polygon", {
-              points: `${xD.toFixed(1)},${yBeamTop} ${xD.toFixed(1)},${triTopY.toFixed(1)} ${xE.toFixed(1)},${yBeamTop}`,
-              fill: "rgba(220, 38, 38, 0.12)",
-              stroke: "#dc2626",
-              "stroke-width": "1.6"
-            })
-          );
-
-          for (let i = 1; i <= arrowCount; i += 1) {
-            const frac = i / (arrowCount + 1);
-            const ax = xD + frac * (xE - xD);
-            const topAtX = yBeamTop - (1 - frac) * 32;
+          if (triHeight > 0 && xE > xD) {
             frag.appendChild(
-              createSvgEl("line", {
-                x1: ax.toFixed(1),
-                y1: topAtX.toFixed(1),
-                x2: ax.toFixed(1),
-                y2: (yBeamTop - 2).toFixed(1),
+              createSvgEl("polygon", {
+                points: `${xD.toFixed(1)},${yBeamTop} ${xD.toFixed(1)},${triTopY.toFixed(1)} ${xE.toFixed(1)},${yBeamTop}`,
+                fill: "rgba(220, 38, 38, 0.12)",
                 stroke: "#dc2626",
-                "stroke-width": "1.4"
+                "stroke-width": "1.6"
               })
             );
+
+            for (let i = 1; i <= arrowCount; i += 1) {
+              const frac = i / (arrowCount + 1);
+              const ax = xD + frac * (xE - xD);
+              const topAtX = yBeamTop - (1 - frac) * triHeight;
+              if (yBeamTop - 2 > topAtX) {
+                frag.appendChild(
+                  createSvgEl("line", {
+                    x1: ax.toFixed(1),
+                    y1: topAtX.toFixed(1),
+                    x2: ax.toFixed(1),
+                    y2: (yBeamTop - 2).toFixed(1),
+                    stroke: "#dc2626",
+                    "stroke-width": "1.4"
+                  })
+                );
+              }
+            }
           }
 
-          const wdLabelX = Math.min(xD + 4, 395);
           const wdText = createSvgEl("text", {
-            x: wdLabelX.toFixed(1),
+            x: Math.min(xD + 4, xE - 4).toFixed(1),
             y: (triTopY - 5).toFixed(1),
             "font-size": "10.5",
             "font-weight": "700",
@@ -797,7 +797,7 @@
               x1: xG.toFixed(1),
               y1: (yBeamTop - 14).toFixed(1),
               x2: xG.toFixed(1),
-              y2: (yBeamTop + 26).toFixed(1),
+              y2: "172",
               stroke: "#0284c7",
               "stroke-width": "1.8",
               "stroke-dasharray": "4 2"
@@ -839,15 +839,16 @@
       }
 
       function solve() {
-        const Pa = parseNum("inputPa");
-        const we = parseNum("inputWe");
-        const lag = parseNum("inputLag");
-        const lgd = parseNum("inputLgd");
-        const lde = parseNum("inputLde");
-        const hb = parseNum("inputHb");
+        const Pa = Number.parseFloat(byId("inputPa").value);
+        const we = Number.parseFloat(byId("inputWe").value);
+        const lag = Number.parseFloat(byId("inputLag").value);
+        const lgd = Number.parseFloat(byId("inputLgd").value);
+        const lde = Number.parseFloat(byId("inputLde").value);
+        const hb = Number.parseFloat(byId("inputHb").value);
 
         const validationBox = byId("validationBox");
         const stepsList = byId("stepsList");
+        const resultsPanel = byId("resultsPanel");
 
         let errMsg = "";
         if (![Pa, we, lag, lgd, lde, hb].every(Number.isFinite)) {
@@ -855,4 +856,83 @@
         } else if (Pa < 0 || we < 0) {
           errMsg = "Load magnitudes P_A and w_D must be 0 or greater.";
         } else if (lag <= 0 || lgd <= 0 || lde <= 0 || hb <= 0) {
-          errMsg = "All segment lengths and height h_
+          errMsg = "All segment lengths and height h_B must be greater than 0 ft.";
+        }
+
+        if (errMsg) {
+          validationBox.textContent = errMsg;
+          validationBox.classList.add("is-visible");
+          stepsList.replaceChildren();
+          byId("outNg").textContent = "\u2014";
+          byId("outVg").textContent = "\u2014";
+          byId("outMg").textContent = "\u2014";
+          return;
+        }
+
+        validationBox.classList.remove("is-visible");
+
+        const xD = cleanZero(lag + lgd);
+        const xE = cleanZero(xD + lde);
+        const Wtri = cleanZero(0.5 * we * lde);
+        const distRfromE = cleanZero((2 * lde) / 3);
+        const distRfromD = cleanZero(lde / 3);
+        const hypAB = Math.hypot(xD, hb);
+
+        const Fbc = cleanZero((Pa * xE + Wtri * distRfromE) / hb);
+        const Fba = cleanZero(Fbc * (hypAB / xD));
+        const Fbd = cleanZero(Fbc * (hb / xD));
+
+        const Ng = cleanZero(-Fbc);
+        const Vg = cleanZero(Fbd - Pa);
+        const Mg = cleanZero(Vg * lag);
+
+        updateDiagram({ Pa, we, lag, lgd, lde, hb });
+
+        const stepStrings = [
+          String.raw`Resultant triangular load (peak at $D$, zero at $E$): $W_{\text{tri}} = \frac{1}{2}(${fmt(we, 1)}\,\text{lb/ft})(${fmt(lde, 2)}\,\text{ft}) = ${fmt(Wtri, 2)}\,\text{lb}\downarrow$, located $\frac{1}{3}(${fmt(lde, 2)}\,\text{ft}) = ${fmt(distRfromD, 2)}\,\text{ft}$ to the right of $D$ (i.e., ${fmt(distRfromE, 2)}\,\text{ft}$ to the left of $E$). Total span $x_E = ${fmt(xE, 2)}\,\text{ft}$, member $AB$ length $L_{AB} = \sqrt{${fmt4(xD)}^2 + ${fmt4(hb)}^2} = ${fmt4(hypAB)}\,\text{ft}$.`,
+          String.raw`Overall equilibrium ($\circlearrowleft +\sum M_E = 0$): $P_A(${fmt(xE, 2)}\,\text{ft}) + W_{\text{tri}}(${fmt(distRfromE, 2)}\,\text{ft}) - F_{BC}(${fmt(hb, 2)}\,\text{ft}) = 0 \implies F_{BC} = ${fmt(Fbc, 2)}\,\text{lb}\rightarrow$.`,
+          String.raw`Joint $B$ equilibrium (two-force members $BA$ and $BD$): $F_{BA} = F_{BC}\frac{L_{AB}}{x_D} = ${fmt(Fba, 2)}\,\text{lb}$ and vertical member force $F_{BD} = F_{BC}\frac{h_B}{x_D} = ${fmt(Fbd, 2)}\,\text{lb}\uparrow$.`,
+          String.raw`Internal normal force on segment $AG$ ($+\rightarrow \sum F_x = 0$): $F_{BC} + N_G = 0 \implies N_G = ${fmt(Ng, 2)}\,\text{lb} = ${fmt(Ng / 1000, 3)}\,\text{kip}$.`,
+          String.raw`Internal shear force on segment $AG$ ($+\uparrow \sum F_y = 0$): $-P_A + F_{BD} - V_G = 0 \implies V_G = ${fmt(Vg, 2)}\,\text{lb} = ${fmt(Vg / 1000, 3)}\,\text{kip}$.`,
+          String.raw`Internal bending moment at $G$ ($\circlearrowleft +\sum M_G = 0$): $M_G - F_{BD}(${fmt(lag, 2)}\,\text{ft}) + P_A(${fmt(lag, 2)}\,\text{ft}) = 0 \implies M_G = ${fmt(Mg, 2)}\,\text{lb}\cdot\text{ft} = ${fmt(Mg / 1000, 3)}\,\text{kip}\cdot\text{ft}$.`
+        ];
+
+        const stepItems = stepStrings.map((latex) => {
+          const li = document.createElement("li");
+          li.textContent = latex;
+          return li;
+        });
+
+        stepsList.replaceChildren(...stepItems);
+
+        byId("outNg").textContent = `${fmt(Ng, 2)} lb`;
+        byId("outVg").textContent = `${fmt(Vg, 2)} lb`;
+        byId("outMg").textContent = `${fmt(Mg, 2)} lb\u00B7ft`;
+
+        renderMath(resultsPanel);
+      }
+
+      setupBackButton();
+
+      INPUT_IDS.forEach((id) => {
+        const el = byId(id);
+        if (!el) return;
+        el.addEventListener("input", solve);
+        el.addEventListener("change", solve);
+      });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => {
+          solve();
+          renderMath(document.body);
+        });
+      } else {
+        solve();
+        renderMath(document.body);
+      }
+
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>
