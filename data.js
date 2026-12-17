@@ -2036,7 +2036,7 @@ const SOLVERS_DATA = [
     summary: "Interactive SI solver for reactions, force components, and step-by-step equilibrium.",
     url: "solvers/beam-solver.html",
     openInNewTab: false
-  }
+  },
   {
     id: "ssb-udl",
     course: "statics",
