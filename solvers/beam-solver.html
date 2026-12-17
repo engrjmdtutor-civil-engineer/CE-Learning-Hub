@@ -464,7 +464,7 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="header-brand">
-        <span class="brand-badge">ENGR. JMD</span>
+        <span class="brand-badge">$\text{ENGR. JMD}$</span>
         <div class="header-title-group">
           <h1>Simply Supported Beam Loaded with Concentrated Force</h1>
           <p>$\text{Civil Engineering Lecture \&amp; Formula Hub} \bullet \text{Interactive Solver} \bullet \text{SI } (\text{kN, m, deg})$</p>
@@ -472,7 +472,7 @@
       </div>
       <div class="header-actions">
         <button type="button" id="goBackBtn" class="back-btn" aria-label="Go back to previous page">
-          &larr; Back
+          $\leftarrow \text{Back}$
         </button>
         <span class="topic-pill">$\text{Statics}$</span>
       </div>
@@ -697,9 +697,10 @@
           errorBox.style.display = "block";
           renderMath(errorBox);
           stepsList.replaceChildren();
-          byId("out-Ax").textContent = "—";
-          byId("out-Ay").textContent = "—";
-          byId("out-By").textContent = "—";
+          byId("out-Ax").textContent = "$—$";
+          byId("out-Ay").textContent = "$—$";
+          byId("out-By").textContent = "$—$";
+          renderMath(resultsPanel);
           return;
         }
 
@@ -726,11 +727,11 @@
         const ayStr = Ay.toFixed(3);
 
         const stepTexts = [
-          String.raw`Angle conversion: $\theta = ${thStr}^\circ \times \dfrac{\pi}{180} = ${radStr}\,\text{rad}$`,
-          String.raw`Force components: $P_x = ${pStr}\cos(${thStr}^\circ) = ${pxStr}\,\text{kN} \leftarrow$ and $P_y = ${pStr}\sin(${thStr}^\circ) = ${pyStr}\,\text{kN} \downarrow$`,
-          String.raw`Horizontal equilibrium ($\sum F_x = 0, \rightarrow +$): $A_x - ${pxStr} = 0 \implies A_x = ${pxStr}\,\text{kN} \rightarrow$`,
-          String.raw`Moment about Pin A ($\sum M_A = 0, \circlearrowleft +$): $B_y(${lStr}\,\text{m}) - (${pyStr}\,\text{kN})(${aStr}\,\text{m}) = 0 \implies B_y = \dfrac{${mStr}}{${lStr}} = ${byStr}\,\text{kN} \uparrow$`,
-          String.raw`Vertical equilibrium ($\sum F_y = 0, \uparrow +$): $A_y + ${byStr} - ${pyStr} = 0 \implies A_y = ${ayStr}\,\text{kN} \uparrow$`
+          String.raw`$\text{Angle conversion: } \theta = ${thStr}^\circ \times \dfrac{\pi}{180} = ${radStr}\,\text{rad}$`,
+          String.raw`$\text{Force components: } P_x = ${pStr}\cos(${thStr}^\circ) = ${pxStr}\,\text{kN} \leftarrow \text{ and } P_y = ${pStr}\sin(${thStr}^\circ) = ${pyStr}\,\text{kN} \downarrow$`,
+          String.raw`$\text{Horizontal equilibrium } (\sum F_x = 0,\; \rightarrow +)\text{: } A_x - ${pxStr} = 0 \implies A_x = ${pxStr}\,\text{kN} \rightarrow$`,
+          String.raw`$\text{Moment about Pin } A \text{ } (\sum M_A = 0,\; \circlearrowleft +)\text{: } B_y(${lStr}\,\text{m}) - (${pyStr}\,\text{kN})(${aStr}\,\text{m}) = 0 \implies B_y = \dfrac{${mStr}}{${lStr}} = ${byStr}\,\text{kN} \uparrow$`,
+          String.raw`$\text{Vertical equilibrium } (\sum F_y = 0,\; \uparrow +)\text{: } A_y + ${byStr} - ${pyStr} = 0 \implies A_y = ${ayStr}\,\text{kN} \uparrow$`
         ];
 
         const items = stepTexts.map((tex) => {
