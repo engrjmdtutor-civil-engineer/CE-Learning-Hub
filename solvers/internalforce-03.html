@@ -547,4 +547,394 @@
           <div class="inputs-grid">
             <label class="field" for="inputPa">
               <span class="field-text">Point Load at $A$, $P_A$ ($\text{lb}$)</span>
-              <input type="number" id="inputPa" inputmode="decimal"
+              <input type="number" id="inputPa" inputmode="decimal" step="50" min="0" value="1500" />
+            </label>
+
+            <label class="field" for="inputWe">
+              <span class="field-text">Peak Triangular Load at $D$, $w_D$ ($\text{lb/ft}$)</span>
+              <input type="number" id="inputWe" inputmode="decimal" step="25" min="0" value="300" />
+            </label>
+
+            <label class="field" for="inputLag">
+              <span class="field-text">Distance from $A$ to Section $G$ ($\text{ft}$)</span>
+              <input type="number" id="inputLag" inputmode="decimal" step="0.5" min="0.1" value="2.0" />
+            </label>
+
+            <label class="field" for="inputLgd">
+              <span class="field-text">Distance from $G$ to Pin $D$ ($\text{ft}$)</span>
+              <input type="number" id="inputLgd" inputmode="decimal" step="0.5" min="0.1" value="2.0" />
+            </label>
+
+            <label class="field" for="inputLde">
+              <span class="field-text">Triangular Load Span $D$ to $E$ ($\text{ft}$)</span>
+              <input type="number" id="inputLde" inputmode="decimal" step="0.5" min="0.1" value="6.0" />
+            </label>
+
+            <label class="field" for="inputHb">
+              <span class="field-text">Height of Joint $B$ Above Beam ($\text{ft}$)</span>
+              <input type="number" id="inputHb" inputmode="decimal" step="0.5" min="0.1" value="3.0" />
+            </label>
+          </div>
+
+          <div id="validationBox" class="validation-box" role="alert"></div>
+
+          <div class="helper-note">
+            $N_G \rightarrow$ ($+x$), $V_G \downarrow$ ($-y$ shear sign convention), and $M_G \circlearrowleft$ on segment $AG$.
+          </div>
+        </div>
+      </div>
+
+      <div id="resultsPanel" class="results-panel" aria-live="polite">
+        <h3>Step-by-Step Equilibrium &amp; Internal Section Analysis</h3>
+        <ol id="stepsList" class="steps-list"></ol>
+
+        <div class="final-grid">
+          <div class="result-box">
+            <span class="result-label">Normal Force ($N_G$)</span>
+            <strong id="outNg" class="result-value">&mdash;</strong>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Shear Force ($V_G$)</span>
+            <strong id="outVg" class="result-value">&mdash;</strong>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Bending Moment ($M_G$)</span>
+            <strong id="outMg" class="result-value">&mdash;</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const EPS = 1e-9;
+      const INPUT_IDS = ["inputPa", "inputWe", "inputLag", "inputLgd", "inputLde", "inputHb"];
+
+      const byId = (id) => document.getElementById(id);
+      const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
+      const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
+      const fmt4 = (v) => cleanZero(v).toFixed(4).replace(/\.?0+$/, "");
+
+      function createSvgEl(tag, attrs = {}) {
+        const el = document.createElementNS(SVG_NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+        return el;
+      }
+
+      function renderMath(target) {
+        if (!target) return;
+        const run = () => {
+          if (typeof window.renderMathInElement === "function") {
+            window.renderMathInElement(target, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false }
+              ],
+              throwOnError: false
+            });
+          }
+        };
+        run();
+        requestAnimationFrame(run);
+      }
+
+      function setupBackButton() {
+        const btn = byId("backButton");
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          const sameOriginRef =
+            document.referrer &&
+            document.referrer.startsWith(window.location.origin);
+          if (window.history.length > 1 && sameOriginRef) {
+            window.history.back();
+            return;
+          }
+          const inSolversDir = window.location.pathname.includes("/solvers/");
+          window.location.href = inSolversDir
+            ? "../index.html#view-calculators"
+            : "index.html#view-calculators";
+        });
+      }
+
+      function updateDiagram({ Pa, we, lag, lgd, lde, hb }) {
+        const totalL = Math.max(lag + lgd + lde, 0.1);
+        const xStart = 68;
+        const xEnd = 374;
+        const wSpan = xEnd - xStart;
+
+        const xG = xStart + (lag / totalL) * wSpan;
+        const xD = xStart + ((lag + lgd) / totalL) * wSpan;
+        const xE = xEnd;
+        const yBeamTop = 142;
+        const yBeamMid = 147.5;
+
+        const spanAD = Math.max(lag + lgd, 0.1);
+        const yB = Math.max(
+          54,
+          yBeamTop - Math.min(78, Math.max(36, (hb / spanAD) * (xD - xStart) * 0.72))
+        );
+
+        const mBC = byId("memberBC");
+        const mAB = byId("memberAB");
+        const mBD = byId("memberBD");
+
+        if (mBC) {
+          mBC.setAttribute("x1", xD.toFixed(1));
+          mBC.setAttribute("y1", yB.toFixed(1));
+          mBC.setAttribute("x2", "378");
+          mBC.setAttribute("y2", yB.toFixed(1));
+        }
+        if (mAB) {
+          mAB.setAttribute("x1", String(xStart));
+          mAB.setAttribute("y1", String(yBeamTop));
+          mAB.setAttribute("x2", xD.toFixed(1));
+          mAB.setAttribute("y2", yB.toFixed(1));
+        }
+        if (mBD) {
+          mBD.setAttribute("x1", xD.toFixed(1));
+          mBD.setAttribute("y1", yB.toFixed(1));
+          mBD.setAttribute("x2", xD.toFixed(1));
+          mBD.setAttribute("y2", String(yBeamTop));
+        }
+
+        const pinB = byId("svgPinB");
+        const lblB = byId("svgLabelB");
+        if (pinB) {
+          pinB.setAttribute("cx", xD.toFixed(1));
+          pinB.setAttribute("cy", yB.toFixed(1));
+        }
+        if (lblB) {
+          lblB.setAttribute("x", xD.toFixed(1));
+          lblB.setAttribute("y", (yB - 8).toFixed(1));
+        }
+
+        const pinC = byId("svgPinC");
+        const lblC = byId("svgLabelC");
+        if (pinC) {
+          pinC.setAttribute("cy", yB.toFixed(1));
+        }
+        if (lblC) {
+          lblC.setAttribute("y", (yB - 8).toFixed(1));
+        }
+
+        const pinD = byId("svgPinD");
+        const lblD = byId("svgLabelD");
+        if (pinD) {
+          pinD.setAttribute("cx", xD.toFixed(1));
+          pinD.setAttribute("cy", String(yBeamMid));
+        }
+        if (lblD) {
+          lblD.setAttribute("x", (xD + 8).toFixed(1));
+          lblD.setAttribute("y", "166");
+        }
+
+        const dimLine = byId("svgDimHBLine");
+        const dimLabel = byId("svgDimHB");
+        if (dimLine) {
+          dimLine.setAttribute("y1", yB.toFixed(1));
+          dimLine.setAttribute("y2", String(yBeamTop));
+        }
+        if (dimLabel) {
+          dimLabel.setAttribute("y", ((yB + yBeamTop) / 2 + 4).toFixed(1));
+          dimLabel.textContent = `${fmt(hb, 2)} ft`;
+        }
+
+        const dyn = byId("svgDynamicLayer");
+        if (dyn) {
+          const triHeight = we > 0 ? 32 : 0;
+          const triTopY = yBeamTop - triHeight;
+          const arrowCount = 5;
+          const frag = document.createDocumentFragment();
+
+          if (triHeight > 0 && xE > xD) {
+            frag.appendChild(
+              createSvgEl("polygon", {
+                points: `${xD.toFixed(1)},${yBeamTop} ${xD.toFixed(1)},${triTopY.toFixed(1)} ${xE.toFixed(1)},${yBeamTop}`,
+                fill: "rgba(220, 38, 38, 0.12)",
+                stroke: "#dc2626",
+                "stroke-width": "1.6"
+              })
+            );
+
+            for (let i = 1; i <= arrowCount; i += 1) {
+              const frac = i / (arrowCount + 1);
+              const ax = xD + frac * (xE - xD);
+              const topAtX = yBeamTop - (1 - frac) * triHeight;
+              if (yBeamTop - 2 > topAtX) {
+                frag.appendChild(
+                  createSvgEl("line", {
+                    x1: ax.toFixed(1),
+                    y1: topAtX.toFixed(1),
+                    x2: ax.toFixed(1),
+                    y2: (yBeamTop - 2).toFixed(1),
+                    stroke: "#dc2626",
+                    "stroke-width": "1.4"
+                  })
+                );
+              }
+            }
+          }
+
+          const wdText = createSvgEl("text", {
+            x: Math.min(xD + 4, xE - 4).toFixed(1),
+            y: (triTopY - 5).toFixed(1),
+            "font-size": "10.5",
+            "font-weight": "700",
+            fill: "#dc2626",
+            "text-anchor": "start"
+          });
+          wdText.textContent = `${fmt(we, 0)} lb/ft`;
+          frag.appendChild(wdText);
+
+          frag.appendChild(
+            createSvgEl("line", {
+              x1: xG.toFixed(1),
+              y1: (yBeamTop - 14).toFixed(1),
+              x2: xG.toFixed(1),
+              y2: "172",
+              stroke: "#0284c7",
+              "stroke-width": "1.8",
+              "stroke-dasharray": "4 2"
+            })
+          );
+
+          const gText = createSvgEl("text", {
+            x: xG.toFixed(1),
+            y: (yBeamTop - 18).toFixed(1),
+            "font-size": "11",
+            "font-weight": "700",
+            fill: "#0284c7",
+            "text-anchor": "middle"
+          });
+          gText.textContent = "G";
+          frag.appendChild(gText);
+
+          dyn.replaceChildren(frag);
+        }
+
+        const tickG = byId("svgDimTickG");
+        const tickD = byId("svgDimTickD");
+        if (tickG) {
+          tickG.setAttribute("x1", xG.toFixed(1));
+          tickG.setAttribute("x2", xG.toFixed(1));
+        }
+        if (tickD) {
+          tickD.setAttribute("x1", xD.toFixed(1));
+          tickD.setAttribute("x2", xD.toFixed(1));
+        }
+
+        byId("svgLoadPA").textContent = `${fmt(Pa, 0)} lb`;
+        byId("svgDimAG").setAttribute("x", ((xStart + xG) / 2).toFixed(1));
+        byId("svgDimAG").textContent = `${fmt(lag, 2)} ft`;
+        byId("svgDimGD").setAttribute("x", ((xG + xD) / 2).toFixed(1));
+        byId("svgDimGD").textContent = `${fmt(lgd, 2)} ft`;
+        byId("svgDimDE").setAttribute("x", ((xD + xE) / 2).toFixed(1));
+        byId("svgDimDE").textContent = `${fmt(lde, 2)} ft`;
+      }
+
+      function solve() {
+        const Pa = Number.parseFloat(byId("inputPa").value);
+        const we = Number.parseFloat(byId("inputWe").value);
+        const lag = Number.parseFloat(byId("inputLag").value);
+        const lgd = Number.parseFloat(byId("inputLgd").value);
+        const lde = Number.parseFloat(byId("inputLde").value);
+        const hb = Number.parseFloat(byId("inputHb").value);
+
+        const validationBox = byId("validationBox");
+        const stepsList = byId("stepsList");
+        const resultsPanel = byId("resultsPanel");
+
+        let errMsg = "";
+        if (![Pa, we, lag, lgd, lde, hb].every(Number.isFinite)) {
+          errMsg = "$\\text{Please enter valid numeric values for all inputs.}$";
+        } else if (Pa < 0 || we < 0) {
+          errMsg = "$\\text{Load magnitudes } P_A \\text{ and } w_D \\text{ must be } 0 \\text{ or greater.}$";
+        } else if (lag <= 0 || lgd <= 0 || lde <= 0 || hb <= 0) {
+          errMsg = "$\\text{All segment lengths and height } h_B \\text{ must be greater than } 0\\,\\text{ft}.$";
+        }
+
+        if (errMsg) {
+          validationBox.textContent = errMsg;
+          validationBox.classList.add("is-visible");
+          renderMath(validationBox);
+          stepsList.replaceChildren();
+          byId("outNg").textContent = "—";
+          byId("outVg").textContent = "—";
+          byId("outMg").textContent = "—";
+          return;
+        }
+
+        validationBox.classList.remove("is-visible");
+
+        const xD = cleanZero(lag + lgd);
+        const xE = cleanZero(xD + lde);
+        const Wtri = cleanZero(0.5 * we * lde);
+        const distRfromE = cleanZero((2 * lde) / 3);
+        const distRfromD = cleanZero(lde / 3);
+        const hypAB = Math.hypot(xD, hb);
+
+        const Fbc = cleanZero((Pa * xE + Wtri * distRfromE) / hb);
+        const Fba = cleanZero(Fbc * (hypAB / xD));
+        const Fbd = cleanZero(Fbc * (hb / xD));
+
+        const Ng = cleanZero(-Fbc);
+        const Vg = cleanZero(Fbd - Pa);
+        const Mg = cleanZero(Vg * lag);
+
+        updateDiagram({ Pa, we, lag, lgd, lde, hb });
+
+        const stepStrings = [
+          String.raw`$W_{\text{tri}} = \frac{1}{2}(${fmt(we, 1)}\,\text{lb/ft})(${fmt(lde, 2)}\,\text{ft}) = ${fmt(Wtri, 2)}\,\text{lb}\downarrow, \quad \bar{x}_D = \frac{1}{3}(${fmt(lde, 2)}\,\text{ft}) = ${fmt(distRfromD, 2)}\,\text{ft}, \quad \bar{x}_E = ${fmt(distRfromE, 2)}\,\text{ft}, \quad x_E = ${fmt(xE, 2)}\,\text{ft}, \quad L_{AB} = \sqrt{${fmt4(xD)}^2 + ${fmt4(hb)}^2} = ${fmt4(hypAB)}\,\text{ft}$`,
+          String.raw`$\circlearrowleft +\sum M_E = 0: \quad P_A(${fmt(xE, 2)}\,\text{ft}) + W_{\text{tri}}(${fmt(distRfromE, 2)}\,\text{ft}) - F_{BC}(${fmt(hb, 2)}\,\text{ft}) = 0 \implies F_{BC} = ${fmt(Fbc, 2)}\,\text{lb}\rightarrow$`,
+          String.raw`$\text{Joint } B: \quad F_{BA} = F_{BC}\frac{L_{AB}}{x_D} = ${fmt(Fba, 2)}\,\text{lb}, \quad F_{BD} = F_{BC}\frac{h_B}{x_D} = ${fmt(Fbd, 2)}\,\text{lb}\uparrow$`,
+          String.raw`$+\rightarrow \sum F_x = 0 \text{ (segment } AG\text{)}: \quad F_{BC} + N_G = 0 \implies N_G = ${fmt(Ng, 2)}\,\text{lb} = ${fmt(Ng / 1000, 3)}\,\text{kip}$`,
+          String.raw`$+\uparrow \sum F_y = 0 \text{ (segment } AG\text{)}: \quad -P_A + F_{BD} - V_G = 0 \implies V_G = ${fmt(Vg, 2)}\,\text{lb} = ${fmt(Vg / 1000, 3)}\,\text{kip}$`,
+          String.raw`$\circlearrowleft +\sum M_G = 0 \text{ (segment } AG\text{)}: \quad M_G - F_{BD}(${fmt(lag, 2)}\,\text{ft}) + P_A(${fmt(lag, 2)}\,\text{ft}) = 0 \implies M_G = ${fmt(Mg, 2)}\,\text{lb}\cdot\text{ft} = ${fmt(Mg / 1000, 3)}\,\text{kip}\cdot\text{ft}$`
+        ];
+
+        const stepItems = stepStrings.map((latex) => {
+          const li = document.createElement("li");
+          li.textContent = latex;
+          return li;
+        });
+
+        stepsList.replaceChildren(...stepItems);
+
+        byId("outNg").textContent = `${fmt(Ng, 2)} lb`;
+        byId("outVg").textContent = `${fmt(Vg, 2)} lb`;
+        byId("outMg").textContent = `${fmt(Mg, 2)} lb\u00B7ft`;
+
+        renderMath(resultsPanel);
+      }
+
+      setupBackButton();
+
+      INPUT_IDS.forEach((id) => {
+        const el = byId(id);
+        if (!el) return;
+        el.addEventListener("input", solve);
+        el.addEventListener("change", solve);
+      });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => {
+          solve();
+          renderMath(document.body);
+        });
+      } else {
+        solve();
+        renderMath(document.body);
+      }
+
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>
