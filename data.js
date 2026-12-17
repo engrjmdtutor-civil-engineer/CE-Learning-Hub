@@ -2804,7 +2804,7 @@ const SOLVERS_DATA = [
   {
     id: "internalforce-01",
     course: "statics",
-    title: "Internal Resultant Forces in a Cantilever Beam with Uniformly Varying Load",
+    title: "Internal Resultant Forces in a Cantilever Beam with UVL",
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/internalforce-01.html",
     openInNewTab: false
