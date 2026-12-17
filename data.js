@@ -2068,5 +2068,13 @@ const SOLVERS_DATA = [
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/frame-02.html",
     openInNewTab: false
+  },
+  {
+    id: "frame-03",
+    course: "statics",
+    title: "Analysis of Frame Sample Problem 3",
+    summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
+    url: "solvers/frame-03.html",
+    openInNewTab: false
   }
 ];
