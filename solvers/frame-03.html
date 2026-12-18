@@ -8,7 +8,7 @@
     name="description"
     content="ENGR. JMD — Civil Engineering Lecture & Formula Hub: Analysis of Frames (Sample Problem 6.6) interactive solver for support reactions and vertical member forces."
   />
-  <title>Analysis of Frames (Sample Problem 6.6) — ENGR. JMD</title>
+  <title>Analysis of Frames Problem 3 — ENGR. JMD</title>F
 
   <!-- Custom Civil Engineering SVG Favicon (No Default Globe) -->
   <link
@@ -851,20 +851,14 @@
       let partDescriptions = {};
 
       function renderMath(el) {
-        if (!el) return;
-        const run = () => {
-          if (typeof window.renderMathInElement === "function") {
-            window.renderMathInElement(el, {
-              delimiters: [
-                { left: "$$", right: "$$", display: true },
-                { left: "$", right: "$", display: false }
-              ],
-              throwOnError: false
-            });
-          }
-        };
-        run();
-        requestAnimationFrame(run);
+        if (!el || typeof window.renderMathInElement !== "function") return;
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
       }
 
       function setDiagramReadout(latexStr) {
@@ -948,7 +942,6 @@
         const yC_px = yTop + ((yA - yC) / totalH) * (yBot - yTop);
         const yE_px = yBot;
 
-        // Supports E and F
         byId("svg-e-tri").setAttribute("points", `${xLeft},${yE_px} ${xLeft - 12},${yE_px + 20} ${xLeft + 12},${yE_px + 20}`);
         byId("svg-e-base").setAttribute("x", String(xLeft - 18));
         byId("svg-e-base").setAttribute("y", String(yE_px + 20));
@@ -965,7 +958,6 @@
         byId("svg-f-label").setAttribute("x", String(xRight + 10));
         byId("svg-f-label").setAttribute("y", String(yE_px + 11));
 
-        // Vertical members ACE & BDF
         byId("svg-ace-dark").setAttribute("x1", String(xLeft));
         byId("svg-ace-dark").setAttribute("x2", String(xLeft));
         byId("svg-ace-dark").setAttribute("y1", String(yA_px));
@@ -984,7 +976,6 @@
         byId("svg-bdf-light").setAttribute("y1", String(yB_px));
         byId("svg-bdf-light").setAttribute("y2", String(yE_px));
 
-        // Links AB & CD
         byId("svg-ab-dark").setAttribute("x1", String(xLeft));
         byId("svg-ab-dark").setAttribute("y1", String(yA_px));
         byId("svg-ab-dark").setAttribute("x2", String(xRight));
@@ -1003,7 +994,6 @@
         byId("svg-cd-light").setAttribute("x2", String(xRight));
         byId("svg-cd-light").setAttribute("y2", String(yD_px));
 
-        // Pins A, B, C, D
         byId("svg-a-pin").setAttribute("cx", String(xLeft));
         byId("svg-a-pin").setAttribute("cy", String(yA_px));
         byId("svg-a-label").setAttribute("x", String(xLeft + 8));
@@ -1024,7 +1014,6 @@
         byId("svg-d-label").setAttribute("x", String(xRight + 9));
         byId("svg-d-label").setAttribute("y", String(yD_px + 4));
 
-        // Horizontal load P at pin A
         byId("svg-p-line").setAttribute("x1", String(xLeft - 68));
         byId("svg-p-line").setAttribute("x2", String(xLeft - 12));
         byId("svg-p-line").setAttribute("y1", String(yA_px));
@@ -1039,7 +1028,6 @@
         byId("svg-p-label").setAttribute("y", String(yA_px - 13));
         byId("svg-p-label").textContent = `P = ${fmt(P, 0)} lb`;
 
-        // Right vertical spacing dimension lines
         const vDimX = Math.min(410, xRight + 38);
         byId("svg-vdim-line").setAttribute("x1", String(vDimX));
         byId("svg-vdim-line").setAttribute("x2", String(vDimX));
@@ -1075,7 +1063,6 @@
         byId("svg-d4-label").setAttribute("y", String((yC_px + yE_px) / 2 + 3));
         byId("svg-d4-label").textContent = `${fmt(d4, 1)} ft`;
 
-        // Bottom span dimension
         const midX = (xLeft + xRight) / 2;
         byId("svg-hdim-line").setAttribute("x1", String(xLeft));
         byId("svg-hdim-line").setAttribute("x2", String(xRight));
@@ -1106,10 +1093,7 @@
           "part-pinB": String.raw`$\textbf{Pin B:}$ Connects link $AB$ to member $BDF$ at elevation $y_B = ${fmt(yB, 2)}\,\text{ft}$.`,
           "part-pinC": String.raw`$\textbf{Pin C:}$ Connects link $CD$ to member $ACE$ at elevation $y_C = ${fmt(yC, 2)}\,\text{ft}$.`,
           "part-pinD": String.raw`$\textbf{Pin D:}$ Connects link $CD$ to member $BDF$ at elevation $y_D = ${fmt(yD, 2)}\,\text{ft}$.`,
-          "part-loadP": String.raw`$\textbf{Applied Load } P\textbf{:}$ Rightward horizontal force of $${fmt(P, 0)}\,\text{lb}$$ applied at pin $A$.`.replace(
-            `$${fmt(P, 0)}\\,\\text{lb}$$`,
-            `$${fmt(P, 0)}\\,\\text{lb}$`
-          )
+          "part-loadP": String.raw`$\textbf{Applied Load } P\textbf{:}$ Rightward horizontal force of $${fmt(P, 0)}\,\text{lb}$$ applied at pin $A$.`
         };
 
         if (latestReadoutLatex) {
@@ -1250,18 +1234,12 @@
           ),
           buildStepItem(
             "Step 3 — $E_x$",
-            String.raw`$\sum F_x = 0\;(\rightarrow +)$ on member $ACE$: $${fmt(P, 0)} + (${fmtComma(FAB_signed * cosAB)}) + (${fmtComma(FCD_signed * cosCD)}) + E_x = 0 \implies E_x = ${formatSigned(Ex, "\\rightarrow", "\\leftarrow")}$.`.replace(
-              `$${fmt(P, 0)}`,
-              `$${fmt(P, 0)}`
-            ),
+            String.raw`$\sum F_x = 0\;(\rightarrow +)$ on member $ACE$: $${fmt(P, 0)} + (${fmtComma(FAB_signed * cosAB)}) + (${fmtComma(FCD_signed * cosCD)}) + E_x = 0 \implies E_x = ${formatSigned(Ex, "\\rightarrow", "\\leftarrow")}$.`,
             true
           ),
           buildStepItem(
             "Step 4 — $F_x$",
-            String.raw`$\sum F_x = 0\;(\rightarrow +)$ on entire frame: $${fmt(P, 0)} + (${fmtComma(Ex)}) + F_x = 0 \implies F_x = ${formatSigned(Fx, "\\rightarrow", "\\leftarrow")}$.`.replace(
-              `$${fmt(P, 0)}`,
-              `$${fmt(P, 0)}`
-            ),
+            String.raw`$\sum F_x = 0\;(\rightarrow +)$ on entire frame: $${fmt(P, 0)} + (${fmtComma(Ex)}) + F_x = 0 \implies F_x = ${formatSigned(Fx, "\\rightarrow", "\\leftarrow")}$.`,
             true
           )
         ];
@@ -1269,16 +1247,16 @@
         stepsEl.replaceChildren(...stepItems);
         renderMath(stepsEl);
 
-        resFAB.innerHTML =
+        resFAB.textContent =
           Math.abs(FAB_signed) < EPS
             ? String.raw`$0.00\,\text{lb}$`
             : String.raw`$${fmtComma(Math.abs(FAB_signed))}\,\text{lb}\;(\text{${stateAB}})$`;
-        resFCD.innerHTML =
+        resFCD.textContent =
           Math.abs(FCD_signed) < EPS
             ? String.raw`$0.00\,\text{lb}$`
             : String.raw`$${fmtComma(Math.abs(FCD_signed))}\,\text{lb}\;(\text{${stateCD}})$`;
-        resEyFy.innerHTML = `$E_y = ${formatSigned(Ey, "\\uparrow", "\\downarrow")},\; F_y = ${formatSigned(Fy, "\\uparrow", "\\downarrow")}$`;
-        resExFx.innerHTML = `$E_x = ${formatSigned(Ex, "\\rightarrow", "\\leftarrow")},\; F_x = ${formatSigned(Fx, "\\rightarrow", "\\leftarrow")}$`;
+        resEyFy.textContent = `$E_y = ${formatSigned(Ey, "\\uparrow", "\\downarrow")},\; F_y = ${formatSigned(Fy, "\\uparrow", "\\downarrow")}$`;
+        resExFx.textContent = `$E_x = ${formatSigned(Ex, "\\rightarrow", "\\leftarrow")},\; F_x = ${formatSigned(Fx, "\\rightarrow", "\\leftarrow")}$`;
 
         [resFAB, resFCD, resEyFy, resExFx].forEach((node) => renderMath(node.parentElement));
       }
