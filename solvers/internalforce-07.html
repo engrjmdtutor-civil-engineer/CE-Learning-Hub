@@ -879,14 +879,6 @@
               </span>
             </label>
 
-            <label class="field" for="inputDlink">
-              <span class="field-label-text">Moment Arm $d_{BC}$ about $A$</span>
-              <span class="input-box">
-                <input type="number" id="inputDlink" inputmode="decimal" step="5" min="5" value="50" />
-                <span class="unit-tag">mm</span>
-              </span>
-            </label>
-
             <label class="field" for="inputDarm">
               <span class="field-label-text">Moment Arm $d_P$ about $A$</span>
               <span class="input-box">
@@ -950,12 +942,13 @@
 
       const SVG_NS = "http://www.w3.org/2000/svg";
       const EPS = 1e-9;
-      const INPUT_IDS = ["inputP", "inputTheta", "inputDlink", "inputDarm", "inputLseg"];
+      const FIXED_D_LINK = 50;
+      const INPUT_IDS = ["inputP", "inputTheta", "inputDarm", "inputLseg"];
 
       const PRESETS = {
-        default: { P: 120, theta: 30, dLink: 50, dArm: 500, Lseg: 300 },
-        heavy:   { P: 180, theta: 30, dLink: 50, dArm: 500, Lseg: 300 },
-        zero:    { P: 0,   theta: 30, dLink: 50, dArm: 500, Lseg: 300 }
+        default: { P: 120, theta: 30, dArm: 500, Lseg: 300 },
+        heavy:   { P: 180, theta: 30, dArm: 500, Lseg: 300 },
+        zero:    { P: 0,   theta: 30, dArm: 500, Lseg: 300 }
       };
 
       const byId = (id) => document.getElementById(id);
@@ -1865,7 +1858,7 @@
       function solve() {
         const P = parseNum("inputP");
         const thetaDeg = parseNum("inputTheta");
-        const dLink = parseNum("inputDlink");
+        const dLink = FIXED_D_LINK;
         const dArm = parseNum("inputDarm");
         const Lseg = parseNum("inputLseg");
 
@@ -1874,14 +1867,14 @@
         const resultsPanel = byId("resultsPanel");
 
         let errMsg = "";
-        if (![P, thetaDeg, dLink, dArm, Lseg].every(Number.isFinite)) {
+        if (![P, thetaDeg, dArm, Lseg].every(Number.isFinite)) {
           errMsg = "Please enter valid numeric values in all fields.";
         } else if (P < 0) {
           errMsg = "Handle force P must be 0 N or greater.";
         } else if (thetaDeg < 0 || thetaDeg > 80) {
           errMsg = "Arm inclination theta must be between 0 deg and 80 deg.";
-        } else if (dLink <= 0 || dArm <= 0 || Lseg <= 0) {
-          errMsg = "Moment arms and segment length L_D must be greater than 0 mm.";
+        } else if (dArm <= 0 || Lseg <= 0) {
+          errMsg = "Moment arm d_P and segment length L_D must be greater than 0 mm.";
         }
 
         if (errMsg) {
@@ -1982,7 +1975,6 @@
 
             byId("inputP").value = String(data.P);
             byId("inputTheta").value = String(data.theta);
-            byId("inputDlink").value = String(data.dLink);
             byId("inputDarm").value = String(data.dArm);
             byId("inputLseg").value = String(data.Lseg);
 
