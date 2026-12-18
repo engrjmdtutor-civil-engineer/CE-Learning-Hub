@@ -690,8 +690,13 @@
         return value > 0 ? " \\uparrow" : " \\downarrow";
       };
 
+      const rafHandles = new WeakMap();
+
       function renderMath(targetEl) {
         if (!targetEl) return;
+        const prev = rafHandles.get(targetEl);
+        if (prev) cancelAnimationFrame(prev);
+
         const run = () => {
           if (typeof window.renderMathInElement === "function") {
             window.renderMathInElement(targetEl, {
@@ -704,7 +709,11 @@
           }
         };
         run();
-        requestAnimationFrame(run);
+        const handle = requestAnimationFrame(() => {
+          rafHandles.delete(targetEl);
+          run();
+        });
+        rafHandles.set(targetEl, handle);
       }
 
       function svgEl(tag, attrs = {}, textContent = null) {
@@ -888,20 +897,20 @@
               "stroke-dasharray": "3,2"
             })
           );
-          dimLayer.appendChild(
-            svgEl(
-              "text",
-              {
-                x: (xStart + xMid) / 2,
-                y: dimY - 4,
-                "font-size": 10.5,
-                "font-weight": "700",
-                fill: "#dc2626",
-                "text-anchor": "middle"
-              },
-              `x\u0304 = L/2 = ${fmt(xBar)} m`
-            )
+          const xBarText = svgEl(
+            "text",
+            {
+              x: (xStart + xMid) / 2,
+              y: dimY - 4,
+              "font-size": 10.5,
+              "font-weight": "700",
+              fill: "#dc2626",
+              "text-anchor": "middle"
+            }
           );
+          const xSym = svgEl("tspan", { "text-decoration": "overline" }, "x");
+          xBarText.append(xSym, ` = L/2 = ${fmt(xBar)} m`);
+          dimLayer.appendChild(xBarText);
         } else {
           udlLayer.appendChild(
             svgEl(
