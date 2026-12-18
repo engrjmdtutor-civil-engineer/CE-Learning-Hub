@@ -715,7 +715,7 @@
             </g>
 
             <!-- Vertical Dimension Lines on Left -->
-            <line x1="88" y1="28" x2="88" y2="184" stroke="#475569" stroke-width="1.2" />
+            <line id="svg-vdim-line" x1="88" y1="28" x2="88" y2="184" stroke="#475569" stroke-width="1.2" />
             <line x1="84" y1="28" x2="92" y2="28" stroke="#475569" stroke-width="1.2" />
             <line id="svg-dim-tickB" x1="84" y1="97" x2="92" y2="97" stroke="#475569" stroke-width="1.2" />
             <line id="svg-dim-tickC" x1="84" y1="132" x2="92" y2="132" stroke="#475569" stroke-width="1.2" />
@@ -942,7 +942,6 @@
       }
 
       function updateInteractiveGeometry({ P, yAB, yBC, yCE, xCE, xED, Bx, FDE, stateLabel, Cx, Cy, alphaDeg }) {
-        // Map physical dimensions into clean SVG coordinates
         const xStem = 152;
         const maxRightX = 368;
         const totalHoriz = Math.max(xCE + xED, 20);
@@ -963,7 +962,6 @@
 
         const xRoller = 56;
 
-        // Pin A & support
         byId("svg-supportA-wall").setAttribute("x", String(xStem - 22));
         byId("svg-supportA-wall").setAttribute("y", String(yA - 16));
         byId("svg-pinA").setAttribute("cx", String(xStem));
@@ -971,7 +969,6 @@
         byId("svg-labelA").setAttribute("x", String(xStem + 10));
         byId("svg-labelA").setAttribute("y", String(yA - 3));
 
-        // Roller B
         byId("svg-rollerB").setAttribute("cx", String(xRoller));
         byId("svg-rollerB").setAttribute("cy", String(yB));
         byId("svg-rollerB-dot").setAttribute("cx", String(xRoller));
@@ -979,12 +976,10 @@
         byId("svg-labelB").setAttribute("x", String(xRoller));
         byId("svg-labelB").setAttribute("y", String(yB - 13));
 
-        // Member ACE
         const acePts = `${xStem},${yA} ${xStem},${yE} ${xE},${yE}`;
         byId("svg-ace-outer").setAttribute("points", acePts);
         byId("svg-ace-inner").setAttribute("points", acePts);
 
-        // Link B-C & Member BCD
         byId("svg-linkBC-outer").setAttribute("x1", String(xRoller));
         byId("svg-linkBC-outer").setAttribute("y1", String(yB));
         byId("svg-linkBC-outer").setAttribute("x2", String(xStem));
@@ -1005,7 +1000,6 @@
         byId("svg-bcd-inner").setAttribute("x2", String(xD));
         byId("svg-bcd-inner").setAttribute("y2", String(yD));
 
-        // Link DE
         byId("svg-de-outer").setAttribute("x1", String(xE));
         byId("svg-de-outer").setAttribute("y1", String(yE));
         byId("svg-de-outer").setAttribute("x2", String(xD));
@@ -1016,7 +1010,6 @@
         byId("svg-de-inner").setAttribute("x2", String(xD));
         byId("svg-de-inner").setAttribute("y2", String(yD));
 
-        // Pins C, D, E
         byId("svg-pinC").setAttribute("cx", String(xStem));
         byId("svg-pinC").setAttribute("cy", String(yC));
         byId("svg-labelC").setAttribute("x", String(xStem + 9));
@@ -1032,7 +1025,6 @@
         byId("svg-labelE").setAttribute("x", String(xE));
         byId("svg-labelE").setAttribute("y", String(yE + 15));
 
-        // Load P at xE
         const pTopY = Math.max(46, yC - 62);
         const pTipY = yC - 5;
         byId("svg-p-line").setAttribute("x1", String(xE));
@@ -1050,15 +1042,14 @@
         byId("svg-p-label").setAttribute("y", String(pTopY + 11));
         byId("svg-p-label").textContent = `P = ${fmt(P, 0)} N`;
 
-        // Left vertical dimensions
         const dimLeftX = 92;
+        byId("svg-vdim-line").setAttribute("y2", String(yE));
         byId("svg-dim-tickB").setAttribute("y1", String(yB));
         byId("svg-dim-tickB").setAttribute("y2", String(yB));
         byId("svg-dim-tickC").setAttribute("y1", String(yC));
         byId("svg-dim-tickC").setAttribute("y2", String(yC));
         byId("svg-dim-tickE").setAttribute("y1", String(yE));
         byId("svg-dim-tickE").setAttribute("y2", String(yE));
-        byId("svg-hdim-left").parentNode.querySelector('line[x1="88"]').setAttribute("y2", String(yE));
 
         byId("svg-yAB-label").setAttribute("x", String(dimLeftX - 7));
         byId("svg-yAB-label").setAttribute("y", String((yA + yB) / 2 + 3));
@@ -1072,7 +1063,6 @@
         byId("svg-yCE-label").setAttribute("y", String((yC + yE) / 2 + 3));
         byId("svg-yCE-label").textContent = `${fmt(yCE, 0)}`;
 
-        // Angle alpha near D
         const baseStartX = Math.max(xE + 12, xD - 58);
         byId("svg-alpha-base").setAttribute("x1", String(baseStartX));
         byId("svg-alpha-base").setAttribute("y1", String(yD));
@@ -1082,7 +1072,6 @@
         byId("svg-alpha-label").setAttribute("y", String(Math.min(224, yE + 14)));
         byId("svg-alpha-label").textContent = `α = ${fmt(alphaDeg, 2)}°`;
 
-        // Bottom horizontal dimensions
         const hDimY = 244;
         byId("svg-hdim-line").setAttribute("x1", String(xStem));
         byId("svg-hdim-line").setAttribute("x2", String(xD));
@@ -1126,10 +1115,7 @@
           "part-pinC": String.raw`$\textbf{Pin C:}$ Reaction components $C_x = ${formatSignedArrow(Cx, "\\rightarrow", "\\leftarrow")}$ and $C_y = ${formatSignedArrow(Cy, "\\uparrow", "\\downarrow")}$.`,
           "part-pinD": String.raw`$\textbf{Pin D:}$ Connects member $BCD$ to two-force link $DE$.`,
           "part-pinE": String.raw`$\textbf{Pin E:}$ Connects member $ACE$ to two-force link $DE$ at horizontal offset $x_{CE} = ${fmt(xCE, 0)}\,\text{mm}$.`,
-          "part-loadP": String.raw`$\textbf{Applied Load } P\textbf{:}$ Downward force of $${fmt(P, 0)}\,\text{N}$$ acting at horizontal offset $x_{CE} = ${fmt(xCE, 0)}\,\text{mm}$ from the vertical stem.`.replace(
-            `$${fmt(P, 0)}\\,\\text{N}$$`,
-            `$${fmt(P, 0)}\\,\\text{N}$`
-          )
+          "part-loadP": String.raw`$\textbf{Applied Load } P\textbf{:}$ Downward force of $${fmt(P, 0)}\,\text{N}$$ acting at horizontal offset $x_{CE} = ${fmt(xCE, 0)}\,\text{mm}$ from the vertical stem.`
         };
 
         if (latestReadoutLatex) {
@@ -1206,19 +1192,14 @@
           return;
         }
 
-        // Overall equilibrium about A: Bx * yAB - P * xCE = 0
         const Bx = clean((P * xCE) / yAB);
         const Ax = clean(-Bx);
 
-        // Moment equilibrium about C on member BCD:
-        // -Bx * yBC - P * xCE - xCD * sin(alpha) * FDE = 0
         const FDE = clean(-(Bx * yBC + P * xCE) / denom);
 
-        // Physical force components at D from link DE (+x right, +y up)
         const fdeX = clean(-FDE * cosA);
         const fdeY = clean(-FDE * sinA);
 
-        // Equilibrium of member BCD
         const Cx = clean(-Bx - fdeX);
         const Cy = clean(P - fdeY);
 
