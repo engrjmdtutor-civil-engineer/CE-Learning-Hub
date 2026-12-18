@@ -8,7 +8,7 @@
     name="description"
     content="ENGR. JMD — Civil Engineering Lecture & Formula Hub: Internal Forces in Beams at Section D (Prob. 1-15) interactive solver."
   />
-  <title>Internal Forces in Beams: Section D (Prob. 1–15) — ENGR. JMD</title>
+  <title>Internal Forces in Beams: Section D — ENGR. JMD</title>
 
   <link
     rel="icon"
@@ -34,11 +34,11 @@
       --surface: #ffffff;
       --surface-subtle: #f8fafc;
       --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: #cbd5e1;
-      --border-soft: #e2e8f0;
+      --text-muted: #334155;
+      --border: #94a3b8;
+      --border-soft: #cbd5e1;
       --error-bg: #fef2f2;
-      --error-border: #fca5a5;
+      --error-border: #f87171;
       --error-text: #991b1b;
       --radius-lg: 12px;
       --radius-md: 8px;
@@ -137,7 +137,7 @@
       gap: 0.35rem;
       padding: 0.42rem 0.85rem;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(10, 25, 47, 0.55);
       color: var(--yellow-accent);
       border: 1.5px solid var(--yellow-accent);
       font-size: 0.86rem;
@@ -155,8 +155,8 @@
       align-items: center;
       padding: 0.42rem 0.85rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.38);
       color: #ffffff;
       font-size: 0.84rem;
       font-weight: 700;
@@ -171,7 +171,7 @@
 
     .solver-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
       padding: clamp(1.1rem, 2.5vw, 1.75rem);
       box-shadow: var(--shadow-card);
@@ -201,7 +201,7 @@
       font-weight: 700;
       background: var(--blue-soft);
       color: #163f78;
-      border: 1px solid #bfdbfe;
+      border: 1px solid #93c5fd;
       padding: 0.24rem 0.72rem;
       border-radius: 999px;
       margin-top: 0.45rem;
@@ -214,7 +214,7 @@
       font-weight: 700;
       background: var(--yellow-soft);
       color: var(--navy-dark);
-      border: 1px solid #eab308;
+      border: 1px solid #ca8a04;
       padding: 0.28rem 0.78rem;
       border-radius: 999px;
       white-space: nowrap;
@@ -232,7 +232,7 @@
     .schematic-card {
       margin: 0;
       background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
       padding: 0.9rem;
     }
@@ -248,7 +248,7 @@
     }
 
     .schematic-title { font-weight: 700; color: var(--navy-dark); }
-    .schematic-hint { color: var(--text-muted); font-size: 0.78rem; }
+    .schematic-hint { color: var(--text-muted); font-size: 0.78rem; font-weight: 600; }
 
     .schematic-card svg {
       display: block;
@@ -265,11 +265,11 @@
     .svg-interactive:hover,
     .svg-interactive:focus-visible {
       opacity: 0.92;
-      filter: drop-shadow(0 0 4px rgba(30, 86, 160, 0.35));
+      filter: drop-shadow(0 0 4px rgba(30, 86, 160, 0.45));
       outline: none;
     }
     .svg-interactive[data-selected="true"] {
-      filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.9));
+      filter: drop-shadow(0 0 5px rgba(202, 138, 4, 0.95));
     }
 
     .callout-strip {
@@ -277,8 +277,8 @@
       padding: 0.58rem 0.78rem;
       border-radius: var(--radius-sm);
       background: var(--blue-soft);
-      border: 1px solid #bfdbfe;
-      color: var(--navy-dark);
+      border: 1px solid #93c5fd;
+      color: #163f78;
       font-size: 0.83rem;
       font-weight: 600;
       line-height: 1.5;
@@ -325,7 +325,7 @@
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .preset-btn:hover { border-color: var(--navy-dark); background: #f1f5f9; }
+    .preset-btn:hover { border-color: var(--navy-dark); background: #e2e8f0; }
     .preset-btn.is-active {
       background: var(--navy-dark);
       color: var(--yellow-accent);
@@ -356,7 +356,7 @@
     .input-box input[type="number"] {
       width: 100%;
       padding: 0.52rem 3.1rem 0.52rem 0.68rem;
-      border: 1.5px solid #94a3b8;
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       font-size: 0.94rem;
       font-weight: 600;
@@ -395,8 +395,8 @@
     .validation-box.is-visible { display: block; }
 
     .summary-callout {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
+      background: #fefce8;
+      border: 1px solid #ca8a04;
       border-left: 4px solid var(--yellow-alt);
       border-radius: var(--radius-sm);
       padding: 0.68rem 0.85rem;
@@ -458,8 +458,8 @@
       margin-right: 0.45rem;
       vertical-align: middle;
     }
-    .step-badge--blue { background: var(--blue-soft); color: #163f78; border: 1px solid #bfdbfe; }
-    .step-badge--yellow { background: var(--yellow-soft); color: var(--navy-dark); border: 1px solid #eab308; }
+    .step-badge--blue { background: var(--blue-soft); color: #163f78; border: 1px solid #93c5fd; }
+    .step-badge--yellow { background: var(--yellow-soft); color: var(--navy-dark); border: 1px solid #ca8a04; }
 
     .katex { font-size: 1em; }
 
@@ -555,7 +555,7 @@
             <text x="23" y="13" font-size="11" font-weight="700" fill="#163f78">+y</text>
 
             <!-- Ground at A -->
-            <line x1="150" y1="184" x2="245" y2="184" stroke="#475569" stroke-width="1.6" />
+            <line x1="150" y1="184" x2="245" y2="184" stroke="#334155" stroke-width="1.6" />
             <rect x="190" y="176" width="14" height="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2" />
             <text x="211" y="179" font-size="11" font-weight="700" fill="#0a192f">A</text>
 
@@ -600,7 +600,7 @@
               aria-label="Suspended bucket at C"
             >
               <line x1="376" y1="60" x2="376" y2="108" stroke="#0f172a" stroke-width="1.6" />
-              <path d="M362 118 Q376 102 390 118" fill="none" stroke="#b45309" stroke-width="1.8" />
+              <path d="M362 118 Q376 102 390 118" fill="none" stroke="#92400e" stroke-width="1.8" />
               <polygon points="362,118 390,118 386,148 366,148" fill="#eab308" stroke="#0f172a" stroke-width="1.4" />
               <line x1="364" y1="128" x2="388" y2="128" stroke="#0f172a" stroke-width="1.2" />
               <line x1="365" y1="138" x2="387" y2="138" stroke="#0f172a" stroke-width="1.2" />
@@ -929,7 +929,7 @@
               y1: "46",
               x2: xD.toFixed(1),
               y2: "76",
-              stroke: "#0284c7",
+              stroke: "#163f78",
               "stroke-width": "2",
               "stroke-dasharray": "4 2"
             })
@@ -939,7 +939,7 @@
             y: "89",
             "font-size": "11.5",
             "font-weight": "700",
-            fill: "#0369a1",
+            fill: "#163f78",
             "text-anchor": "middle"
           });
           dLbl.textContent = "D";
