@@ -288,6 +288,10 @@
       outline: none;
     }
 
+    .interactive-part[data-selected="true"] {
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.9));
+    }
+
     .diagram-readout {
       min-height: 2.3rem;
       background: var(--blue-soft);
@@ -619,6 +623,32 @@
             role="img"
             aria-label="Interactive frame with left vertical member pinned at E, right vertical member on a roller at F, horizontal force P at top-left pin A, and two inclined links AB and CD."
           >
+            <defs>
+              <pattern id="datumHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.3" />
+              </pattern>
+              <linearGradient id="columnSteelGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e0f2fe" />
+                <stop offset="50%" stop-color="#93c5fd" />
+                <stop offset="100%" stop-color="#3b82f6" />
+              </linearGradient>
+              <linearGradient id="linkSteelGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#eff6ff" />
+                <stop offset="55%" stop-color="#60a5fa" />
+                <stop offset="100%" stop-color="#1e3a8a" />
+              </linearGradient>
+              <radialGradient id="pinGoldGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="65%" stop-color="#facc15" />
+                <stop offset="100%" stop-color="#ca8a04" />
+              </radialGradient>
+              <radialGradient id="rollerGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="65%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#475569" />
+              </radialGradient>
+            </defs>
+
             <!-- Coordinate Axes (+x, +y) -->
             <line x1="16" y1="44" x2="48" y2="44" stroke="#1e56a0" stroke-width="2" stroke-linecap="round" />
             <polygon points="52,44 44,40 44,48" fill="#1e56a0" />
@@ -628,64 +658,73 @@
             <polygon points="16,10 12,18 20,18" fill="#1e56a0" />
             <text x="22" y="18" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
 
-            <!-- Pin Support at E (Bottom Left) -->
+            <!-- Pin Support at E (Bottom Left, Anchored Datum) -->
             <g id="part-supportE" class="interactive-part" tabindex="0" role="button" aria-label="Pin support at E">
+              <ellipse id="svg-e-shadow" cx="124" cy="231" rx="22" ry="3.5" fill="#0f172a" opacity="0.18" />
               <polygon id="svg-e-tri" points="124,204 112,224 136,224" fill="#0a192f" />
-              <rect id="svg-e-base" x="106" y="224" width="36" height="6" rx="1" fill="#d6c7b2" />
+              <circle cx="124" cy="208" r="2.6" fill="#facc15" />
+              <rect id="svg-e-base" x="106" y="224" width="36" height="6" rx="1" fill="#cbd5e1" stroke="#334155" stroke-width="1.1" />
+              <rect id="svg-e-hatch" x="102" y="230" width="44" height="6" rx="1" fill="url(#datumHatch)" opacity="0.85" />
               <text id="svg-e-label" x="108" y="219" font-size="11" font-weight="800" fill="#0a192f">E</text>
             </g>
 
-            <!-- Roller Support at F (Bottom Right) -->
+            <!-- Roller Support at F (Bottom Right, Anchored Datum) -->
             <g id="part-supportF" class="interactive-part" tabindex="0" role="button" aria-label="Roller support at F">
+              <ellipse id="svg-f-shadow" cx="316" cy="231" rx="22" ry="3.5" fill="#0f172a" opacity="0.18" />
               <polygon id="svg-f-tri" points="316,204 304,218 328,218" fill="#0a192f" />
-              <circle id="svg-f-r1" cx="310" cy="221" r="3" fill="#0a192f" />
-              <circle id="svg-f-r2" cx="322" cy="221" r="3" fill="#0a192f" />
-              <rect id="svg-f-base" x="298" y="224" width="36" height="6" rx="1" fill="#d6c7b2" />
+              <circle id="svg-f-r1" cx="310" cy="221" r="3" fill="url(#rollerGrad)" stroke="#0a192f" stroke-width="1" />
+              <circle id="svg-f-r2" cx="322" cy="221" r="3" fill="url(#rollerGrad)" stroke="#0a192f" stroke-width="1" />
+              <rect id="svg-f-base" x="298" y="224" width="36" height="6" rx="1" fill="#cbd5e1" stroke="#334155" stroke-width="1.1" />
+              <rect id="svg-f-hatch" x="294" y="230" width="44" height="6" rx="1" fill="url(#datumHatch)" opacity="0.85" />
               <text id="svg-f-label" x="326" y="215" font-size="11" font-weight="800" fill="#0a192f">F</text>
             </g>
 
             <!-- Left Vertical Member A-C-E -->
             <g id="part-memberACE" class="interactive-part" tabindex="0" role="button" aria-label="Left vertical member ACE">
+              <line id="svg-ace-shadow" x1="126" y1="40" x2="126" y2="206" stroke="#0f172a" stroke-opacity="0.14" stroke-width="8" stroke-linecap="round" />
               <line id="svg-ace-dark" x1="124" y1="38" x2="124" y2="204" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
-              <line id="svg-ace-light" x1="124" y1="38" x2="124" y2="204" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round" />
+              <line id="svg-ace-light" x1="124" y1="38" x2="124" y2="204" stroke="url(#columnSteelGrad)" stroke-width="3.6" stroke-linecap="round" />
             </g>
 
             <!-- Right Vertical Member B-D-F -->
             <g id="part-memberBDF" class="interactive-part" tabindex="0" role="button" aria-label="Right vertical member BDF">
+              <line id="svg-bdf-shadow" x1="318" y1="88" x2="318" y2="206" stroke="#0f172a" stroke-opacity="0.14" stroke-width="8" stroke-linecap="round" />
               <line id="svg-bdf-dark" x1="316" y1="86" x2="316" y2="204" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
-              <line id="svg-bdf-light" x1="316" y1="86" x2="316" y2="204" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round" />
+              <line id="svg-bdf-light" x1="316" y1="86" x2="316" y2="204" stroke="url(#columnSteelGrad)" stroke-width="3.6" stroke-linecap="round" />
             </g>
 
             <!-- Link AB -->
             <g id="part-linkAB" class="interactive-part" tabindex="0" role="button" aria-label="Two-force link AB">
-              <line id="svg-ab-dark" x1="124" y1="38" x2="316" y2="86" stroke="#1e56a0" stroke-width="6" stroke-linecap="round" />
-              <line id="svg-ab-light" x1="124" y1="38" x2="316" y2="86" stroke="#dbeafe" stroke-width="2.2" stroke-linecap="round" />
+              <line id="svg-ab-shadow" x1="126" y1="40" x2="318" y2="88" stroke="#0f172a" stroke-opacity="0.14" stroke-width="6.5" stroke-linecap="round" />
+              <line id="svg-ab-dark" x1="124" y1="38" x2="316" y2="86" stroke="#0f2942" stroke-width="6.2" stroke-linecap="round" />
+              <line id="svg-ab-light" x1="124" y1="38" x2="316" y2="86" stroke="url(#linkSteelGrad)" stroke-width="2.5" stroke-linecap="round" />
             </g>
 
             <!-- Link CD -->
             <g id="part-linkCD" class="interactive-part" tabindex="0" role="button" aria-label="Two-force link CD">
-              <line id="svg-cd-dark" x1="124" y1="156" x2="316" y2="124" stroke="#1e56a0" stroke-width="6" stroke-linecap="round" />
-              <line id="svg-cd-light" x1="124" y1="156" x2="316" y2="124" stroke="#dbeafe" stroke-width="2.2" stroke-linecap="round" />
+              <line id="svg-cd-shadow" x1="126" y1="158" x2="318" y2="126" stroke="#0f172a" stroke-opacity="0.14" stroke-width="6.5" stroke-linecap="round" />
+              <line id="svg-cd-dark" x1="124" y1="156" x2="316" y2="124" stroke="#0f2942" stroke-width="6.2" stroke-linecap="round" />
+              <line id="svg-cd-light" x1="124" y1="156" x2="316" y2="124" stroke="url(#linkSteelGrad)" stroke-width="2.5" stroke-linecap="round" />
             </g>
 
             <!-- Pins A, B, C, D -->
             <g id="part-pinA" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint A">
-              <circle id="svg-a-pin" cx="124" cy="38" r="4.8" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+              <circle id="svg-a-pin" cx="124" cy="38" r="4.8" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
               <text id="svg-a-label" x="132" y="34" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
             </g>
 
             <g id="part-pinB" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint B">
-              <circle id="svg-b-pin" cx="316" cy="86" r="4.8" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+              <circle id="svg-b-pin" cx="316" cy="86" r="4.8" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
               <text id="svg-b-label" x="325" y="88" font-size="11" font-weight="800" fill="#0a192f">B</text>
             </g>
 
             <g id="part-pinC" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint C">
-              <circle id="svg-c-pin" cx="124" cy="156" r="4.8" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+              <circle id="svg-c-pin" cx="124" cy="156" r="4.8" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
               <text id="svg-c-label" x="108" y="160" font-size="11" font-weight="800" fill="#0a192f">C</text>
             </g>
 
             <g id="part-pinD" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint D">
-              <circle id="svg-d-pin" cx="316" cy="124" r="4.8" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+              <circle id="svg-d-pin" cx="316" cy="124" r="4.8" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
               <text id="svg-d-label" x="325" y="128" font-size="11" font-weight="800" fill="#0a192f">D</text>
             </g>
 
@@ -712,8 +751,8 @@
 
             <!-- Bottom Span Dimension L -->
             <line id="svg-hdim-line" x1="124" y1="248" x2="316" y2="248" stroke="#0a192f" stroke-width="1.4" />
-            <line id="svg-hdim-left" x1="124" y1="230" x2="124" y2="254" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
-            <line id="svg-hdim-right" x1="316" y1="230" x2="316" y2="254" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
+            <line id="svg-hdim-left" x1="124" y1="234" x2="124" y2="254" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
+            <line id="svg-hdim-right" x1="316" y1="234" x2="316" y2="254" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
             <text id="svg-span-label" x="220" y="243" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">
               Span E to F = 6.0 ft
             </text>
@@ -942,12 +981,18 @@
         const yC_px = yTop + ((yA - yC) / totalH) * (yBot - yTop);
         const yE_px = yBot;
 
+        byId("svg-e-shadow").setAttribute("cx", String(xLeft));
+        byId("svg-e-shadow").setAttribute("cy", String(yE_px + 27));
         byId("svg-e-tri").setAttribute("points", `${xLeft},${yE_px} ${xLeft - 12},${yE_px + 20} ${xLeft + 12},${yE_px + 20}`);
         byId("svg-e-base").setAttribute("x", String(xLeft - 18));
         byId("svg-e-base").setAttribute("y", String(yE_px + 20));
+        byId("svg-e-hatch").setAttribute("x", String(xLeft - 22));
+        byId("svg-e-hatch").setAttribute("y", String(yE_px + 26));
         byId("svg-e-label").setAttribute("x", String(xLeft - 16));
         byId("svg-e-label").setAttribute("y", String(yE_px + 15));
 
+        byId("svg-f-shadow").setAttribute("cx", String(xRight));
+        byId("svg-f-shadow").setAttribute("cy", String(yE_px + 27));
         byId("svg-f-tri").setAttribute("points", `${xRight},${yE_px} ${xRight - 12},${yE_px + 14} ${xRight + 12},${yE_px + 14}`);
         byId("svg-f-r1").setAttribute("cx", String(xRight - 6));
         byId("svg-f-r1").setAttribute("cy", String(yE_px + 17));
@@ -955,9 +1000,15 @@
         byId("svg-f-r2").setAttribute("cy", String(yE_px + 17));
         byId("svg-f-base").setAttribute("x", String(xRight - 18));
         byId("svg-f-base").setAttribute("y", String(yE_px + 20));
+        byId("svg-f-hatch").setAttribute("x", String(xRight - 22));
+        byId("svg-f-hatch").setAttribute("y", String(yE_px + 26));
         byId("svg-f-label").setAttribute("x", String(xRight + 10));
         byId("svg-f-label").setAttribute("y", String(yE_px + 11));
 
+        byId("svg-ace-shadow").setAttribute("x1", String(xLeft + 2));
+        byId("svg-ace-shadow").setAttribute("x2", String(xLeft + 2));
+        byId("svg-ace-shadow").setAttribute("y1", String(yA_px + 2));
+        byId("svg-ace-shadow").setAttribute("y2", String(yE_px + 2));
         byId("svg-ace-dark").setAttribute("x1", String(xLeft));
         byId("svg-ace-dark").setAttribute("x2", String(xLeft));
         byId("svg-ace-dark").setAttribute("y1", String(yA_px));
@@ -967,6 +1018,10 @@
         byId("svg-ace-light").setAttribute("y1", String(yA_px));
         byId("svg-ace-light").setAttribute("y2", String(yE_px));
 
+        byId("svg-bdf-shadow").setAttribute("x1", String(xRight + 2));
+        byId("svg-bdf-shadow").setAttribute("x2", String(xRight + 2));
+        byId("svg-bdf-shadow").setAttribute("y1", String(yB_px + 2));
+        byId("svg-bdf-shadow").setAttribute("y2", String(yE_px + 2));
         byId("svg-bdf-dark").setAttribute("x1", String(xRight));
         byId("svg-bdf-dark").setAttribute("x2", String(xRight));
         byId("svg-bdf-dark").setAttribute("y1", String(yB_px));
@@ -976,6 +1031,10 @@
         byId("svg-bdf-light").setAttribute("y1", String(yB_px));
         byId("svg-bdf-light").setAttribute("y2", String(yE_px));
 
+        byId("svg-ab-shadow").setAttribute("x1", String(xLeft + 2));
+        byId("svg-ab-shadow").setAttribute("y1", String(yA_px + 2));
+        byId("svg-ab-shadow").setAttribute("x2", String(xRight + 2));
+        byId("svg-ab-shadow").setAttribute("y2", String(yB_px + 2));
         byId("svg-ab-dark").setAttribute("x1", String(xLeft));
         byId("svg-ab-dark").setAttribute("y1", String(yA_px));
         byId("svg-ab-dark").setAttribute("x2", String(xRight));
@@ -985,6 +1044,10 @@
         byId("svg-ab-light").setAttribute("x2", String(xRight));
         byId("svg-ab-light").setAttribute("y2", String(yB_px));
 
+        byId("svg-cd-shadow").setAttribute("x1", String(xLeft + 2));
+        byId("svg-cd-shadow").setAttribute("y1", String(yC_px + 2));
+        byId("svg-cd-shadow").setAttribute("x2", String(xRight + 2));
+        byId("svg-cd-shadow").setAttribute("y2", String(yD_px + 2));
         byId("svg-cd-dark").setAttribute("x1", String(xLeft));
         byId("svg-cd-dark").setAttribute("y1", String(yC_px));
         byId("svg-cd-dark").setAttribute("x2", String(xRight));
