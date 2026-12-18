@@ -227,7 +227,35 @@
       gap: 0.65rem;
     }
 
-    .diagram-panel svg { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
+    .diagram-panel svg { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; user-select: none; }
+
+    .interactive-part {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .interactive-part:hover,
+    .interactive-part:focus-visible {
+      filter: drop-shadow(0 0 5px rgba(30, 86, 160, 0.45));
+      outline: none;
+    }
+
+    .interactive-part[data-selected="true"] {
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.9));
+    }
+
+    .diagram-readout {
+      min-height: 2.3rem;
+      background: var(--blue-soft);
+      border: 1px solid rgba(30, 86, 160, 0.22);
+      color: var(--navy-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+    }
 
     .diagram-caption {
       font-size: 0.82rem;
@@ -475,6 +503,21 @@
             role="img"
             aria-label="Cantilever beam fixed at left support A with triangular distributed load peaking at w_A at A, tapering to zero at free end B, and cut section C."
           >
+            <defs>
+              <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.4" />
+              </pattern>
+              <linearGradient id="beamSteelGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f1f5f9" />
+                <stop offset="50%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#94a3b8" />
+              </linearGradient>
+              <linearGradient id="loadEnvelopeGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="rgba(250, 204, 21, 0.34)" />
+                <stop offset="100%" stop-color="rgba(250, 204, 21, 0.06)" />
+              </linearGradient>
+            </defs>
+
             <line x1="16" y1="42" x2="46" y2="42" stroke="#1e56a0" stroke-width="2" stroke-linecap="round" />
             <polygon points="50,42 42,38 42,46" fill="#1e56a0" />
             <text x="54" y="46" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
@@ -483,14 +526,14 @@
             <polygon points="16,10 12,18 20,18" fill="#1e56a0" />
             <text x="22" y="18" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
 
-            <rect x="74" y="76" width="12" height="96" rx="2" fill="#94a3b8" />
-            <line x1="74" y1="84" x2="64" y2="94" stroke="#475569" stroke-width="1.5" />
-            <line x1="74" y1="100" x2="64" y2="110" stroke="#475569" stroke-width="1.5" />
-            <line x1="74" y1="116" x2="64" y2="126" stroke="#475569" stroke-width="1.5" />
-            <line x1="74" y1="132" x2="64" y2="142" stroke="#475569" stroke-width="1.5" />
-            <line x1="74" y1="148" x2="64" y2="158" stroke="#475569" stroke-width="1.5" />
-            <line x1="74" y1="164" x2="64" y2="174" stroke="#475569" stroke-width="1.5" />
-            <text x="56" y="128" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
+            <!-- Fixed Support A (Anchored Datum) -->
+            <g id="part-supportA" class="interactive-part" tabindex="0" role="button" aria-label="Fixed support A">
+              <ellipse cx="77" cy="176" rx="18" ry="3.2" fill="#0f172a" opacity="0.16" />
+              <rect x="74" y="76" width="12" height="96" rx="2" fill="#0a192f" />
+              <rect x="76" y="78" width="8" height="92" rx="1" fill="#94a3b8" />
+              <rect x="62" y="76" width="12" height="96" rx="1" fill="url(#wallHatch)" opacity="0.88" />
+              <text x="53" y="128" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
+            </g>
 
             <!-- Dynamic Beam Body, Load Envelope, Arrows, Cut C & Labels -->
             <g id="svg-dynamic-group"></g>
@@ -507,6 +550,11 @@
               Total Length L = 9.0 m
             </text>
           </svg>
+
+          <div id="diagram-readout" class="diagram-readout" role="status" aria-live="polite">
+            Click or focus fixed support A, the beam, the load envelope, or section C to inspect its role.
+          </div>
+
           <figcaption class="diagram-caption">
             Isolate segment $CB$ of length $b$: find $w_C = w_A \cdot (b/L)$ by proportion, replace the triangular load on $CB$ with resultant $F_R = \frac{1}{2}w_C b$ at $\frac{1}{3}b$ from $C$, and apply equilibrium at $C$.
           </figcaption>
@@ -590,6 +638,9 @@
           .toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec })
           .replace(/,/g, "{,}");
 
+      let latestReadoutLatex = "";
+      let partDescriptions = {};
+
       function createSvg(tag, attrs = {}) {
         const el = document.createElementNS(SVG_NS, tag);
         Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
@@ -608,7 +659,15 @@
         }
       }
 
-      function updateDiagram({ wA, wC, a, b, L }) {
+      function setDiagramReadout(latexStr) {
+        latestReadoutLatex = latexStr;
+        const readout = byId("diagram-readout");
+        if (!readout) return;
+        readout.textContent = latexStr;
+        renderMath(readout);
+      }
+
+      function updateDiagram({ wA, wC, a, b, L, FR, xBar, NC, VC, MC }) {
         const xStart = 86;
         const minBeamWidth = 120;
         const maxBeamWidth = 338;
@@ -634,7 +693,28 @@
         if (dyn) {
           const frag = document.createDocumentFragment();
 
+          // Ground shadow under beam
           frag.appendChild(
+            createSvg("rect", {
+              x: String(xStart + 2),
+              y: String(yBeamTop + 16),
+              width: beamWidth.toFixed(1),
+              height: "3.5",
+              rx: "1.5",
+              fill: "#0f172a",
+              opacity: "0.14"
+            })
+          );
+
+          // Interactive Beam Span AB
+          const beamGroup = createSvg("g", {
+            id: "part-beamAB",
+            class: "interactive-part",
+            tabindex: "0",
+            role: "button",
+            "aria-label": "Cantilever beam AB"
+          });
+          beamGroup.appendChild(
             createSvg("rect", {
               x: String(xStart),
               y: String(yBeamTop),
@@ -644,22 +724,32 @@
               fill: "#0a192f"
             })
           );
-          frag.appendChild(
+          beamGroup.appendChild(
             createSvg("rect", {
               x: String(xStart + 2),
               y: String(yBeamTop + 2),
               width: Math.max(4, beamWidth - 4).toFixed(1),
               height: "12",
               rx: "1",
-              fill: "#cbd5e1"
+              fill: "url(#beamSteelGrad)"
             })
           );
+          frag.appendChild(beamGroup);
+
+          // Interactive Distributed Load Envelope
+          const loadGroup = createSvg("g", {
+            id: "part-loadEnvelope",
+            class: "interactive-part",
+            tabindex: "0",
+            role: "button",
+            "aria-label": "Triangular distributed load"
+          });
 
           if (hA > 0) {
-            frag.appendChild(
+            loadGroup.appendChild(
               createSvg("polygon", {
                 points: `${xStart},${yTopA.toFixed(1)} ${xEnd.toFixed(1)},${yBeamTop} ${xStart},${yBeamTop}`,
-                fill: "rgba(250, 204, 21, 0.22)",
+                fill: "url(#loadEnvelopeGrad)",
                 stroke: "#1e56a0",
                 "stroke-width": "1.5"
               })
@@ -672,7 +762,7 @@
               const ayTop = yTopA + t * (yBeamTop - yTopA);
               const ayTip = yBeamTop - 1.5;
               if (ayTip - ayTop >= 2) {
-                frag.appendChild(
+                loadGroup.appendChild(
                   createSvg("line", {
                     x1: ax.toFixed(1),
                     y1: ayTop.toFixed(1),
@@ -682,7 +772,7 @@
                     "stroke-width": i === 0 ? "2" : "1.5"
                   })
                 );
-                frag.appendChild(
+                loadGroup.appendChild(
                   createSvg("polygon", {
                     points: `${ax.toFixed(1)},${yBeamTop} ${(ax - 2.6).toFixed(1)},${(yBeamTop - 5).toFixed(1)} ${(ax + 2.6).toFixed(1)},${(yBeamTop - 5).toFixed(1)}`,
                     fill: "#dc2626"
@@ -693,7 +783,7 @@
           }
 
           const badgeY = Math.min(48, Math.max(12, yTopA - 22));
-          frag.appendChild(
+          loadGroup.appendChild(
             createSvg("rect", {
               x: "44",
               y: String(badgeY),
@@ -712,9 +802,18 @@
             "text-anchor": "middle"
           });
           waText.textContent = `w_A = ${fmt(wA, 0)} N/m`;
-          frag.appendChild(waText);
+          loadGroup.appendChild(waText);
+          frag.appendChild(loadGroup);
 
-          frag.appendChild(
+          // Interactive Section Cut C
+          const cutGroup = createSvg("g", {
+            id: "part-sectionC",
+            class: "interactive-part",
+            tabindex: "0",
+            role: "button",
+            "aria-label": "Section cut C"
+          });
+          cutGroup.appendChild(
             createSvg("line", {
               x1: xC.toFixed(1),
               y1: (Math.min(yTopC, yBeamTop) - 16).toFixed(1),
@@ -725,8 +824,7 @@
               "stroke-dasharray": "4,2"
             })
           );
-
-          frag.appendChild(
+          cutGroup.appendChild(
             createSvg("circle", {
               cx: xC.toFixed(1),
               cy: String(yBeamMid),
@@ -734,7 +832,6 @@
               fill: "#dc2626"
             })
           );
-
           const cLabel = createSvg("text", {
             x: (xC + 7).toFixed(1),
             y: "146",
@@ -743,7 +840,8 @@
             fill: "#dc2626"
           });
           cLabel.textContent = "C";
-          frag.appendChild(cLabel);
+          cutGroup.appendChild(cLabel);
+          frag.appendChild(cutGroup);
 
           const wcLabel = createSvg("text", {
             x: xC.toFixed(1),
@@ -756,6 +854,24 @@
           wcLabel.textContent = `w_C = ${fmt(wC, 1)} N/m`;
           frag.appendChild(wcLabel);
 
+          // Interactive Free End B
+          const endGroup = createSvg("g", {
+            id: "part-endB",
+            class: "interactive-part",
+            tabindex: "0",
+            role: "button",
+            "aria-label": "Free end B"
+          });
+          endGroup.appendChild(
+            createSvg("rect", {
+              x: (xEnd - 2).toFixed(1),
+              y: String(yBeamTop - 1),
+              width: "4",
+              height: "18",
+              rx: "1",
+              fill: "#0a192f"
+            })
+          );
           const bLabel = createSvg("text", {
             x: (xEnd + 6).toFixed(1),
             y: "128",
@@ -764,15 +880,14 @@
             fill: "#0a192f"
           });
           bLabel.textContent = "B";
-          frag.appendChild(bLabel);
+          endGroup.appendChild(bLabel);
+          frag.appendChild(endGroup);
 
           dyn.replaceChildren(frag);
         }
 
         const dimBase = byId("svg-dim-base");
-        if (dimBase) {
-          dimBase.setAttribute("x2", xEnd.toFixed(1));
-        }
+        if (dimBase) dimBase.setAttribute("x2", xEnd.toFixed(1));
 
         const tickC = byId("svg-dim-c-tick");
         if (tickC) {
@@ -802,6 +917,52 @@
           totalLabel.setAttribute("x", ((xStart + xEnd) / 2).toFixed(1));
           totalLabel.textContent = `Total Length L = ${fmt(L, 1)} m`;
         }
+
+        partDescriptions = {
+          "part-supportA": String.raw`$\textbf{Fixed Support A:}$ Anchored datum at $x = 0$; resists axial, shear, and moment reactions.`,
+          "part-beamAB": String.raw`$\textbf{Beam AB:}$ Total span $L = ${fmt(L, 2)}\,\text{m}$ with cut section $C$ at $a = ${fmt(a, 2)}\,\text{m}$.`,
+          "part-loadEnvelope": String.raw`$\textbf{Distributed Load:}$ Peak $w_A = ${fmt(wA, 1)}\,\text{N/m}$, intensity $w_C = ${fmt(wC, 1)}\,\text{N/m}$, resultant $F_R = ${fmtComma(FR)}\,\text{N}$ at $\bar{x} = ${fmt(xBar, 2)}\,\text{m}$.`,
+          "part-sectionC": String.raw`$\textbf{Section C:}$ $N_C = ${fmtComma(NC)}\,\text{N}$, $V_C = ${fmtComma(VC)}\,\text{N}\;\uparrow$, $M_C = ${fmtComma(MC)}\,\text{N}\cdot\text{m}$.`,
+          "part-endB": String.raw`$\textbf{Free End B:}$ Zero load intensity and zero internal force at distance $b = ${fmt(b, 2)}\,\text{m}$ from $C$.`
+        };
+
+        setupDiagramInteractions();
+
+        if (latestReadoutLatex) {
+          const activeId = Object.keys(partDescriptions).find(
+            (id) => byId(id)?.dataset.selected === "true"
+          );
+          if (activeId) {
+            setDiagramReadout(partDescriptions[activeId]);
+          }
+        }
+      }
+
+      function setupDiagramInteractions() {
+        document.querySelectorAll(".interactive-part").forEach((el) => {
+          if (el.dataset.bound === "true") return;
+          el.dataset.bound = "true";
+
+          const activate = () => {
+            document.querySelectorAll(".interactive-part").forEach((item) => {
+              delete item.dataset.selected;
+            });
+            el.dataset.selected = "true";
+            if (partDescriptions[el.id]) {
+              setDiagramReadout(partDescriptions[el.id]);
+            }
+          };
+
+          el.addEventListener("click", activate);
+          el.addEventListener("mouseenter", activate);
+          el.addEventListener("focus", activate);
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              activate();
+            }
+          });
+        });
       }
 
       function solveBeamSectionC() {
@@ -847,7 +1008,7 @@
         const VC = clean(FR);
         const MC = clean(-FR * xBar);
 
-        updateDiagram({ wA, wC, a, b, L });
+        updateDiagram({ wA, wC, a, b, L, FR, xBar, NC, VC, MC });
 
         summaryEl.innerHTML = String.raw`Total span $L = ${fmt(L, 2)}\,\text{m}$; Intensity at $C$: $w_C = ${fmt(wC, 2)}\,\text{N/m}$; Resultant on $CB$: $F_R = ${fmtComma(FR)}\,\text{N}$ acting $\bar{x} = ${fmt(xBar, 2)}\,\text{m}$ right of $C$.`;
         renderMath(summaryEl);
