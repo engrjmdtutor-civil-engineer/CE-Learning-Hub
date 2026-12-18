@@ -814,7 +814,10 @@
               <text class="svg-label-halo" x="71" y="238" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">C</text>
             </g>
 
-            <!-- Pin A -->
+            <!-- Dynamic Machined Clevis Bracket Connecting Pin B to Pin A -->
+            <g id="svgLinkAB" filter="url(#castShadow)"></g>
+
+            <!-- Pin A (Support & Pivot Cap) -->
             <g
               id="svgPinA"
               class="svg-interactive"
@@ -825,8 +828,8 @@
               filter="url(#castShadow)"
             >
               <title>Pin A — support reactions (click to inspect)</title>
-              <path d="M88 145 L118 160 L147 148 L132 172 L103 172 Z" fill="url(#frameGreen)" stroke="#0f172a" stroke-width="1.5" />
-              <circle cx="118" cy="161" r="7.8" fill="#facc15" stroke="#0f172a" stroke-width="1.7" />
+              <circle cx="118" cy="161" r="11" fill="url(#collarSteel)" stroke="#0f172a" stroke-width="1.5" />
+              <circle cx="118" cy="161" r="7.8" fill="#facc15" stroke="#0f172a" stroke-width="1.6" />
               <circle cx="115.8" cy="158.8" r="2.3" fill="#fef9c3" fill-opacity="0.82" />
               <circle cx="118" cy="161" r="2.6" fill="#0f172a" />
               <text class="svg-label-halo" x="131" y="181" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">A</text>
@@ -1121,6 +1124,116 @@
         drawHead(x2, y2, x1, y1);
       }
 
+      function drawConnectionAB(xB, yB, xA, yA) {
+        const layer = byId("svgLinkAB");
+        if (!layer) return;
+
+        const dx = xA - xB;
+        const dy = yA - yB;
+        const len = Math.hypot(dx, dy);
+        if (len < 1e-3) return;
+
+        const ux = dx / len;
+        const uy = dy / len;
+        const nx = -uy;
+        const ny = ux;
+
+        // Tapered clevis lug radii around B (smaller) and A (larger pivot boss)
+        const rB = 8.5;
+        const rA = 11.5;
+
+        const pB1x = xB + nx * rB;
+        const pB1y = yB + ny * rB;
+        const pB2x = xB - nx * rB;
+        const pB2y = yB - ny * rB;
+
+        const pA1x = xA + nx * rA;
+        const pA1y = yA + ny * rA;
+        const pA2x = xA - nx * rA;
+        const pA2y = yA - ny * rA;
+
+        const dOuter = [
+          `M ${pB1x.toFixed(1)} ${pB1y.toFixed(1)}`,
+          `L ${pA1x.toFixed(1)} ${pA1y.toFixed(1)}`,
+          `A ${rA} ${rA} 0 0 1 ${pA2x.toFixed(1)} ${pA2y.toFixed(1)}`,
+          `L ${pB2x.toFixed(1)} ${pB2y.toFixed(1)}`,
+          `A ${rB} ${rB} 0 0 1 ${pB1x.toFixed(1)} ${pB1y.toFixed(1)}`,
+          "Z"
+        ].join(" ");
+
+        const frag = document.createDocumentFragment();
+
+        // Dark cast bevel under-edge for depth
+        frag.appendChild(
+          createSvgEl("path", {
+            d: dOuter,
+            fill: "url(#frameBevelSide)",
+            transform: "translate(1.5, 2)"
+          })
+        );
+
+        // Main machined lug body connecting B and A
+        frag.appendChild(
+          createSvgEl("path", {
+            d: dOuter,
+            fill: "url(#frameGreen)",
+            stroke: "#0f172a",
+            "stroke-width": "1.6",
+            "stroke-linejoin": "round"
+          })
+        );
+
+        // Subtle recessed stiffener web along the centerline between B and A
+        frag.appendChild(
+          createSvgEl("line", {
+            x1: xB.toFixed(1),
+            y1: yB.toFixed(1),
+            x2: xA.toFixed(1),
+            y2: yA.toFixed(1),
+            stroke: "#1f352e",
+            "stroke-width": "5.2",
+            "stroke-linecap": "round",
+            "stroke-opacity": "0.55"
+          })
+        );
+
+        // Upper metallic rim highlight
+        frag.appendChild(
+          createSvgEl("line", {
+            x1: (xB + nx * 4.5).toFixed(1),
+            y1: (yB + ny * 4.5).toFixed(1),
+            x2: (xA + nx * 6.0).toFixed(1),
+            y2: (yA + ny * 6.0).toFixed(1),
+            stroke: "#ecfdf5",
+            "stroke-width": "1.3",
+            "stroke-linecap": "round",
+            "stroke-opacity": "0.58"
+          })
+        );
+
+        // Pivot pin B collar & center rivet on top of the A-B lug
+        frag.appendChild(
+          createSvgEl("circle", {
+            cx: xB.toFixed(1),
+            cy: yB.toFixed(1),
+            r: "5.2",
+            fill: "#e2e8f0",
+            stroke: "#0f172a",
+            "stroke-width": "1.5"
+          })
+        );
+        frag.appendChild(
+          createSvgEl("circle", {
+            cx: xB.toFixed(1),
+            cy: yB.toFixed(1),
+            r: "2.0",
+            fill: "#334155"
+          })
+        );
+
+        layer.replaceChildren(frag);
+      }
+
       function updateDiagram(state) {
         latestState = state;
         const { P, thetaDeg, dLink, dArm, Lseg } = state;
@@ -1134,6 +1247,14 @@
         if (linkEl) linkEl.setAttribute("transform", `translate(${linkShiftX.toFixed(1)} 0)`);
         if (angleBEl) angleBEl.setAttribute("transform", `translate(${linkShiftX.toFixed(1)} 0)`);
 
+        const xA = 118;
+        const yA = 161;
+        const xB = 94.5 + linkShiftX;
+        const yB = 146;
+
+        // Keep the machined A-B lug dynamically locked to both pin centers
+        drawConnectionAB(xB, yB, xA, yA);
+
         const rad = (thetaDeg * Math.PI) / 180;
         const cosT = Math.cos(rad);
         const sinT = Math.sin(rad);
@@ -1146,8 +1267,6 @@
         const nx = -sinT;
         const ny = -cosT;
 
-        const xA = 118;
-        const yA = 161;
         const pt = (s, n) => ({
           x: xA + s * ux + n * nx,
           y: yA + s * uy + n * ny
