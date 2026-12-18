@@ -833,11 +833,13 @@
             </g>
 
             <!-- Angle Callout at B (60 deg from vertical) -->
-            <line x1="94.5" y1="146" x2="94.5" y2="62" stroke="#0f172a" stroke-width="1.15" stroke-dasharray="4,3" />
-            <line x1="94.5" y1="146" x2="140" y2="90" stroke="#0f172a" stroke-width="1.15" />
-            <path d="M94.5 92 A54 54 0 0 1 122 104" fill="none" stroke="#0f172a" stroke-width="1.25" />
-            <polygon points="122,104 114,103 118,97" fill="#0f172a" />
-            <text class="svg-label-halo" x="70" y="84" font-size="13" font-weight="700" fill="#0f172a">60°</text>
+            <g id="svgAngleB">
+              <line x1="94.5" y1="146" x2="94.5" y2="62" stroke="#0f172a" stroke-width="1.15" stroke-dasharray="4,3" />
+              <line x1="94.5" y1="146" x2="140" y2="90" stroke="#0f172a" stroke-width="1.15" />
+              <path d="M94.5 92 A54 54 0 0 1 122 104" fill="none" stroke="#0f172a" stroke-width="1.25" />
+              <polygon points="122,104 114,103 118,97" fill="#0f172a" />
+              <text class="svg-label-halo" x="70" y="84" font-size="13" font-weight="700" fill="#0f172a">60°</text>
+            </g>
 
             <!-- Stepped Offset Handle Arm, E, D, Grip, Hand & Orthogonal Dimensions -->
             <g id="svgDynamicLayer"></g>
@@ -1032,15 +1034,15 @@
           case "svgFrame":
             return String.raw`Punch frame: supports pins $A$ and $C$ and resists the punching reaction.`;
           case "svgLinkBC":
-            return String.raw`Short link $BC$: two-force compressive member, $F_{BC} = ${fmt(s.Fbc, 2)}\,\text{N}$.`;
+            return String.raw`Short link $BC$: two-force compressive member, $F_{BC} = ${fmt(s.Fbc, 2)}\,\text{N}$ ($d_{BC} = ${fmt(s.dLink, 0)}\,\text{mm}$ from pin $A$).`;
           case "svgPinA":
             return String.raw`Pin $A$: $A_x = ${fmt(s.Ax, 2)}\,\text{N}\leftarrow$, $A_y = ${fmt(s.Ay, 2)}\,\text{N}\uparrow$, $F_A = ${fmt(s.Fa, 2)}\,\text{N}$.`;
           case "svgCutE":
             return String.raw`Section $E$: located $50\,\text{mm}$ from pin $A$ along the handle arm.`;
           case "svgCutD":
-            return String.raw`Section $D$: $N_D = ${fmt(s.Nd, 2)}\,\text{N}$, $V_D = ${fmt(s.Vd, 2)}\,\text{N}$, $M_D = ${fmt(s.Md, 2)}\,\text{N}\cdot\text{m}$.`;
+            return String.raw`Section $D$: $N_D = ${fmt(s.Nd, 2)}\,\text{N}$, $V_D = ${fmt(s.Vd, 2)}\,\text{N}$, $M_D = ${fmt(s.Md, 2)}\,\text{N}\cdot\text{m}$ ($L_D = ${fmt(s.Lseg, 0)}\,\text{mm}$).`;
           case "svgLoadP":
-            return String.raw`Applied handle force: $P = ${fmt(s.P, 2)}\,\text{N}$ acting perpendicular to the grip.`;
+            return String.raw`Applied handle force: $P = ${fmt(s.P, 2)}\,\text{N}$ at $d_P = ${fmt(s.dArm, 0)}\,\text{mm}$ from pin $A$.`;
           default:
             return "";
         }
@@ -1121,9 +1123,16 @@
 
       function updateDiagram(state) {
         latestState = state;
-        const { P, thetaDeg, Lseg } = state;
+        const { P, thetaDeg, dLink, dArm, Lseg } = state;
         const dyn = byId("svgDynamicLayer");
         if (!dyn) return;
+
+        // Shift link BC & its angle callout horizontally with d_BC (default 50 mm -> shift 0)
+        const linkShiftX = clamp((50 - dLink) * 0.45, -36, 14);
+        const linkEl = byId("svgLinkBC");
+        const angleBEl = byId("svgAngleB");
+        if (linkEl) linkEl.setAttribute("transform", `translate(${linkShiftX.toFixed(1)} 0)`);
+        if (angleBEl) angleBEl.setAttribute("transform", `translate(${linkShiftX.toFixed(1)} 0)`);
 
         const rad = (thetaDeg * Math.PI) / 180;
         const cosT = Math.cos(rad);
@@ -1144,16 +1153,21 @@
           y: yA + s * uy + n * ny
         });
 
-        // Stepped offset handle geometry in orthogonal (s, n) coordinates
-        const drop = -92;
-        const sBendTop = 114;
-        const sDrop = 148;
-        const sLowerStart = 182;
-        const sGripStart = 308;
-        const sGripEnd = 378;
-        const sMidGrip = (sGripStart + sGripEnd) / 2;
+        // Scale arm geometry dynamically with d_P (default 500 mm) and L_D (default 300 mm)
+        const armScale = clamp(dArm / 500, 0.55, 1.32);
+        const sMidGrip = 343 * armScale;
+        const gripLen = 70;
+        const sGripStart = Math.max(120, sMidGrip - gripLen / 2);
+        const sGripEnd = sGripStart + gripLen;
 
-        const pE = pt(62, 0);
+        // Position drop section D based on L_D / d_P ratio (default 300/500 = 0.6 -> sDrop ≈ 148)
+        const ratio = clamp((dArm - Lseg) / dArm, 0.18, 0.78);
+        const sDrop = clamp(sMidGrip * ratio * (148 / (343 * 0.4)), 68, sGripStart - 44);
+        const sBendTop = Math.max(46, sDrop - 34);
+        const sLowerStart = Math.min(sGripStart - 10, sDrop + 34);
+
+        const drop = -92;
+        const pE = pt(Math.min(62, sBendTop * 0.72), 0);
         const pTopEnd = pt(sBendTop, 0);
         const cTop1 = pt(sDrop - 12, 0);
         const cTop2 = pt(sDrop, -12);
@@ -1165,7 +1179,7 @@
         const pGripStart = pt(sGripStart, drop);
         const pGripEnd = pt(sGripEnd, drop);
 
-        const dArm = [
+        const dArmPath = [
           `M ${xA.toFixed(1)} ${yA.toFixed(1)}`,
           `L ${pTopEnd.x.toFixed(1)} ${pTopEnd.y.toFixed(1)}`,
           `C ${cTop1.x.toFixed(1)} ${cTop1.y.toFixed(1)}, ${cTop2.x.toFixed(1)} ${cTop2.y.toFixed(1)}, ${pDropStart.x.toFixed(1)} ${pDropStart.y.toFixed(1)}`,
@@ -1179,7 +1193,7 @@
         // Grounded shadow beneath the handle
         frag.appendChild(
           createSvgEl("path", {
-            d: dArm,
+            d: dArmPath,
             fill: "none",
             stroke: "#0f172a",
             "stroke-opacity": "0.14",
@@ -1193,7 +1207,7 @@
         // Stepped handle arm casing + steel tube + specular highlight
         frag.appendChild(
           createSvgEl("path", {
-            d: dArm,
+            d: dArmPath,
             fill: "none",
             stroke: "#0f172a",
             "stroke-width": "16.5",
@@ -1203,7 +1217,7 @@
         );
         frag.appendChild(
           createSvgEl("path", {
-            d: dArm,
+            d: dArmPath,
             fill: "none",
             stroke: "url(#steelTube)",
             "stroke-width": "11.8",
@@ -1213,7 +1227,7 @@
         );
         frag.appendChild(
           createSvgEl("path", {
-            d: dArm,
+            d: dArmPath,
             fill: "none",
             stroke: "#ffffff",
             "stroke-opacity": "0.52",
@@ -1273,7 +1287,6 @@
         const gripGroup = createSvgEl("g", {
           transform: `translate(${pGripStart.x.toFixed(1)} ${pGripStart.y.toFixed(1)}) rotate(${(-thetaDeg).toFixed(1)})`
         });
-        const gripLen = sGripEnd - sGripStart;
         gripGroup.appendChild(
           createSvgEl("rect", {
             x: "0",
@@ -1472,25 +1485,25 @@
           "font-weight": "600"
         });
 
-        // Upper 100 mm (A -> drop centerline)
-        const d100a1 = pt(0, 6);
-        const d100a2 = pt(0, 56);
-        const d100b1 = pt(sDrop, 6);
-        const d100b2 = pt(sDrop, 56);
-        dims.appendChild(createSvgEl("line", { x1: d100a1.x.toFixed(1), y1: d100a1.y.toFixed(1), x2: d100a2.x.toFixed(1), y2: d100a2.y.toFixed(1) }));
-        dims.appendChild(createSvgEl("line", { x1: d100b1.x.toFixed(1), y1: d100b1.y.toFixed(1), x2: d100b2.x.toFixed(1), y2: d100b2.y.toFixed(1) }));
-        const d100m1 = pt(0, 48);
-        const d100m2 = pt(sDrop, 48);
-        addArrowLine(dims, d100m1.x, d100m1.y, d100m2.x, d100m2.y, "#475569", 5.5);
-        const t100Top = pt(sDrop * 0.45, 58);
-        const el100Top = createSvgEl("text", {
+        // Upper d_BC dimension (A -> link BC)
+        const dTopA1 = pt(0, 6);
+        const dTopA2 = pt(0, 56);
+        const dTopB1 = pt(sDrop, 6);
+        const dTopB2 = pt(sDrop, 56);
+        dims.appendChild(createSvgEl("line", { x1: dTopA1.x.toFixed(1), y1: dTopA1.y.toFixed(1), x2: dTopA2.x.toFixed(1), y2: dTopA2.y.toFixed(1) }));
+        dims.appendChild(createSvgEl("line", { x1: dTopB1.x.toFixed(1), y1: dTopB1.y.toFixed(1), x2: dTopB2.x.toFixed(1), y2: dTopB2.y.toFixed(1) }));
+        const dTopM1 = pt(0, 48);
+        const dTopM2 = pt(sDrop, 48);
+        addArrowLine(dims, dTopM1.x, dTopM1.y, dTopM2.x, dTopM2.y, "#475569", 5.5);
+        const tTop = pt(sDrop * 0.45, 58);
+        const elTop = createSvgEl("text", {
           class: "svg-label-halo",
-          x: clamp(t100Top.x - 16, 10, 540).toFixed(1),
-          y: clamp(t100Top.y, 16, 355).toFixed(1),
+          x: clamp(tTop.x - 16, 10, 540).toFixed(1),
+          y: clamp(tTop.y, 16, 355).toFixed(1),
           stroke: "none"
         });
-        el100Top.textContent = "100 mm";
-        dims.appendChild(el100Top);
+        elTop.textContent = `${fmt(Math.max(0, dArm - Lseg), 0)} mm`;
+        dims.appendChild(elTop);
 
         // Drop 50 mm (upper centerline -> D) & 100 mm (D -> lower centerline)
         const drTop = pt(sDrop, 0);
@@ -1526,7 +1539,7 @@
         el100Side.textContent = "100 mm";
         dims.appendChild(el100Side);
 
-        // Lower 200 mm (A -> drop centerline) & 300 mm (drop centerline -> grip load)
+        // Lower (d_P - L_D) & L_D dimension lines
         const nDimBot = -152;
         const bA1 = pt(0, -10);
         const bA2 = pt(0, nDimBot - 8);
@@ -1542,24 +1555,24 @@
         const lP = pt(sMidGrip, nDimBot);
         addArrowLine(dims, lA.x, lA.y, lD.x, lD.y, "#475569", 5.5);
         addArrowLine(dims, lD.x, lD.y, lP.x, lP.y, "#475569", 5.5);
-        const t200 = pt(sDrop * 0.5, nDimBot - 12);
-        const el200 = createSvgEl("text", {
+        const tLeft = pt(sDrop * 0.5, nDimBot - 12);
+        const elLeft = createSvgEl("text", {
           class: "svg-label-halo",
-          x: clamp(t200.x - 18, 12, 540).toFixed(1),
-          y: clamp(t200.y, 16, 355).toFixed(1),
+          x: clamp(tLeft.x - 18, 12, 540).toFixed(1),
+          y: clamp(tLeft.y, 16, 355).toFixed(1),
           stroke: "none"
         });
-        el200.textContent = "200 mm";
-        dims.appendChild(el200);
-        const t300 = pt((sDrop + sMidGrip) * 0.5, nDimBot - 12);
-        const el300 = createSvgEl("text", {
+        elLeft.textContent = `${fmt(Math.max(0, dArm - Lseg), 0)} mm`;
+        dims.appendChild(elLeft);
+        const tRight = pt((sDrop + sMidGrip) * 0.5, nDimBot - 12);
+        const elRight = createSvgEl("text", {
           class: "svg-label-halo",
-          x: clamp(t300.x - 18, 12, 540).toFixed(1),
-          y: clamp(t300.y, 16, 355).toFixed(1),
+          x: clamp(tRight.x - 18, 12, 540).toFixed(1),
+          y: clamp(tRight.y, 16, 355).toFixed(1),
           stroke: "none"
         });
-        el300.textContent = `${fmt(Lseg, 0)} mm`;
-        dims.appendChild(el300);
+        elRight.textContent = `${fmt(Lseg, 0)} mm`;
+        dims.appendChild(elRight);
 
         frag.appendChild(dims);
         dyn.replaceChildren(frag);
@@ -1621,7 +1634,7 @@
         const Vd = 0;
         const Md = cleanZero(P * (Lseg / 1000));
 
-        const state = { P, thetaDeg, Lseg, Fbc, Ax, Ay, Fa, Nd, Vd, Md };
+        const state = { P, thetaDeg, dLink, dArm, Lseg, Fbc, Ax, Ay, Fa, Nd, Vd, Md };
         updateDiagram(state);
 
         setCalloutText(
