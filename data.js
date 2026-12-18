@@ -2754,27 +2754,27 @@ const MODULES_DATA = [
 ];
 const SOLVERS_DATA = [
   {
-    id: "solver-beam-reactions",
+    id: "ssb-01",
     course: "statics",
     title: "Simply Supported Beam Support Reactions",
     summary: "Interactive SI solver for reactions, force components, and step-by-step equilibrium.",
-    url: "solvers/beam-solver.html",
+    url: "solvers/ssb-01.html",
     openInNewTab: false
   },
   {
-    id: "ssb-udl",
+    id: "ssb-02",
     course: "statics",
     title: "Simply Supported Beam with Uniformly Distributed Load",
     summary: "Interactive SI solver for reactions, force components, and step-by-step equilibrium.",
-    url: "solvers/SSB-UDL.html",
+    url: "solvers/ssb-02.html",
     openInNewTab: false
   },
   {
-    id: "udl-point",
+    id: "ssb-03",
     course: "statics",
     title: "Simply Supported Beam with UDL and Point Load",
     summary: "Interactive SI solver for reactions, force components, and step-by-step equilibrium.",
-    url: "solvers/udl-point.html",
+    url: "solvers/ssb-03.html",
     openInNewTab: false
   },
   {
