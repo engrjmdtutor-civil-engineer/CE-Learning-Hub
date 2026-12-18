@@ -225,11 +225,11 @@
     .schematic-title { font-weight: 700; color: var(--navy-dark); }
     .schematic-hint { color: var(--text-muted); font-size: 0.78rem; }
 
-    .schematic-card svg { display: block; width: 100%; height: auto; max-height: 255px; user-select: none; }
+    .schematic-card svg { display: block; width: 100%; height: auto; max-height: 255px; }
 
     .svg-interactive { cursor: pointer; transition: opacity 0.15s ease, filter 0.15s ease; }
-    .svg-interactive:hover, .svg-interactive:focus-visible { opacity: 0.9; outline: none; }
-    .svg-interactive.is-selected { filter: drop-shadow(0 0 5px rgba(30, 86, 160, 0.65)); }
+    .svg-interactive:hover, .svg-interactive:focus-visible { opacity: 0.86; }
+    .svg-interactive.is-selected { filter: drop-shadow(0 0 4px rgba(30, 86, 160, 0.55)); }
 
     .callout-strip {
       margin-top: 0.65rem;
@@ -505,25 +505,6 @@
             role="img"
             aria-label="Interactive diagram of beam ABC with pin A, hinge B, fixed support C, triangular load wB on AB, point load P on BC, and cross sections D and E."
           >
-            <defs>
-              <pattern id="wallHatchC" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.35" />
-              </pattern>
-              <pattern id="groundHatchA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.2" />
-              </pattern>
-              <linearGradient id="beamSteelGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#7dd3fc" />
-                <stop offset="50%" stop-color="#38bdf8" />
-                <stop offset="100%" stop-color="#0284c7" />
-              </linearGradient>
-              <radialGradient id="pinGoldGrad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#fef08a" />
-                <stop offset="65%" stop-color="#facc15" />
-                <stop offset="100%" stop-color="#ca8a04" />
-              </radialGradient>
-            </defs>
-
             <line x1="18" y1="32" x2="48" y2="32" stroke="#1e56a0" stroke-width="2" />
             <polygon points="48,32 42,28.5 42,35.5" fill="#1e56a0" />
             <text x="52" y="36" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
@@ -532,24 +513,25 @@
             <polygon points="18,8 14.5,14 21.5,14" fill="#1e56a0" />
             <text x="23" y="13" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
 
-            <g id="svgFixedC" class="svg-interactive" tabindex="0" role="button" aria-label="Fixed support at right end C">
+            <g id="svgFixedC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Fixed support at right end C">
               <rect x="422" y="106" width="9" height="30" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4" />
-              <rect x="431" y="106" width="8" height="30" fill="url(#wallHatchC)" opacity="0.9" />
+              <line x1="431" y1="110" x2="437" y2="105" stroke="#475569" stroke-width="1.3" />
+              <line x1="431" y1="118" x2="437" y2="113" stroke="#475569" stroke-width="1.3" />
+              <line x1="431" y1="126" x2="437" y2="121" stroke="#475569" stroke-width="1.3" />
+              <line x1="431" y1="134" x2="437" y2="129" stroke="#475569" stroke-width="1.3" />
               <text x="426" y="156" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">C</text>
             </g>
 
-            <rect x="66" y="129.5" width="358" height="3.2" rx="1.5" fill="#0f172a" opacity="0.14" />
-            <rect x="64" y="116" width="358" height="11" fill="url(#beamSteelGrad)" fill-opacity="0.72" stroke="#0f172a" stroke-width="1.5" />
+            <rect x="64" y="116" width="358" height="11" fill="#38bdf8" fill-opacity="0.42" stroke="#0f172a" stroke-width="1.5" />
 
-            <g id="svgPinA" class="svg-interactive" tabindex="0" role="button" aria-label="Pin support at left end A">
-              <circle cx="70" cy="130.5" r="4" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="1.5" />
+            <g id="svgPinA" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pin support at left end A">
+              <circle cx="70" cy="130.5" r="4" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
               <rect x="58" y="134.5" width="24" height="5" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2" />
-              <rect x="56" y="139.5" width="28" height="4.5" fill="url(#groundHatchA)" opacity="0.85" />
-              <text x="58" y="155" font-size="11" font-weight="700" fill="#0a192f">A</text>
+              <text x="58" y="154" font-size="11" font-weight="700" fill="#0a192f">A</text>
             </g>
 
-            <g id="svgHingeB" class="svg-interactive" tabindex="0" role="button" aria-label="Internal hinge at B where bending moment is zero">
-              <circle id="svgHingeCircle" cx="276" cy="121.5" r="4.4" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="1.6" />
+            <g id="svgHingeB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Internal hinge at B where bending moment is zero">
+              <circle id="svgHingeCircle" cx="276" cy="121.5" r="4.2" fill="#ffffff" stroke="#0a192f" stroke-width="1.6" />
               <text id="svgHingeLabel" x="283" y="143" font-size="11" font-weight="700" fill="#0a192f">B</text>
             </g>
 
@@ -638,7 +620,7 @@
             </label>
           </div>
 
-          <div id="validationBox" class="validation-box" role="alert"></div>
+          <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
 
           <div class="summary-callout">
             $\text{Internal hinge } B \implies M_B = 0 \text{ (segment } AB \text{ is statically determinate)}; \text{ section } E \text{ is taken just right of } P.$
@@ -709,6 +691,7 @@
 
       let activeFeature = "overview";
       let latestState = null;
+      let mathRetryTimer = 0;
 
       function parseNum(id) {
         const el = byId(id);
@@ -726,7 +709,7 @@
       function renderMath(target) {
         if (!target) return;
         const run = () => {
-          if (typeof window.renderMathInElement === "function") {
+          if (typeof window.renderMathInElement === "function" && typeof window.katex !== "undefined") {
             window.renderMathInElement(target, {
               delimiters: [
                 { left: "$$", right: "$$", display: true },
@@ -734,9 +717,21 @@
               ],
               throwOnError: false
             });
+            return true;
           }
+          return false;
         };
-        run();
+
+        if (!run() && !mathRetryTimer) {
+          let attempts = 0;
+          mathRetryTimer = window.setInterval(() => {
+            attempts += 1;
+            if (run() || attempts >= 30) {
+              window.clearInterval(mathRetryTimer);
+              mathRetryTimer = 0;
+            }
+          }, 100);
+        }
         requestAnimationFrame(run);
       }
 
@@ -863,12 +858,13 @@
             class: "svg-interactive",
             tabindex: "0",
             role: "button",
+            "aria-pressed": "false",
             "aria-label": "Triangular distributed load on span AB"
           });
           loadWGroup.appendChild(
             createSvgEl("polygon", {
               points: `${xA},${yBeamTop} ${xB.toFixed(1)},${(yBeamTop - triH).toFixed(1)} ${xB.toFixed(1)},${yBeamTop}`,
-              fill: "rgba(30, 86, 160, 0.16)",
+              fill: "rgba(30, 86, 160, 0.14)",
               stroke: "#0f172a",
               "stroke-width": "1.5"
             })
@@ -909,6 +905,7 @@
             class: "svg-interactive",
             tabindex: "0",
             role: "button",
+            "aria-pressed": "false",
             "aria-label": "Concentrated downward load P on span BC"
           });
           loadPGroup.appendChild(
@@ -954,6 +951,7 @@
             class: "svg-interactive",
             tabindex: "0",
             role: "button",
+            "aria-pressed": "false",
             "aria-label": "Cross section D along span AB"
           });
           cutD.appendChild(
@@ -993,6 +991,7 @@
             class: "svg-interactive",
             tabindex: "0",
             role: "button",
+            "aria-pressed": "false",
             "aria-label": "Cross section E just to the right of concentrated load P"
           });
           cutE.appendChild(
@@ -1030,21 +1029,21 @@
           dyn.replaceChildren(frag);
         }
 
-        byId("svgTickD").setAttribute("x1", xD.toFixed(1));
-        byId("svgTickD").setAttribute("x2", xD.toFixed(1));
-        byId("svgTickB").setAttribute("x1", xB.toFixed(1));
-        byId("svgTickB").setAttribute("x2", xB.toFixed(1));
-        byId("svgTickE").setAttribute("x1", xE.toFixed(1));
-        byId("svgTickE").setAttribute("x2", xE.toFixed(1));
+        const tickD = byId("svgTickD");
+        const tickB = byId("svgTickB");
+        const tickE = byId("svgTickE");
+        if (tickD) { tickD.setAttribute("x1", xD.toFixed(1)); tickD.setAttribute("x2", xD.toFixed(1)); }
+        if (tickB) { tickB.setAttribute("x1", xB.toFixed(1)); tickB.setAttribute("x2", xB.toFixed(1)); }
+        if (tickE) { tickE.setAttribute("x1", xE.toFixed(1)); tickE.setAttribute("x2", xE.toFixed(1)); }
 
-        byId("svgDimAD").setAttribute("x", ((xA + xD) / 2).toFixed(1));
-        byId("svgDimAD").textContent = `${fmt(lad, 1)} ft`;
-        byId("svgDimDB").setAttribute("x", ((xD + xB) / 2).toFixed(1));
-        byId("svgDimDB").textContent = `${fmt(ldb, 1)} ft`;
-        byId("svgDimBE").setAttribute("x", ((xB + xE) / 2).toFixed(1));
-        byId("svgDimBE").textContent = `${fmt(lbe, 1)} ft`;
-        byId("svgDimEC").setAttribute("x", ((xE + xC) / 2).toFixed(1));
-        byId("svgDimEC").textContent = `${fmt(lec, 1)} ft`;
+        const dimAD = byId("svgDimAD");
+        const dimDB = byId("svgDimDB");
+        const dimBE = byId("svgDimBE");
+        const dimEC = byId("svgDimEC");
+        if (dimAD) { dimAD.setAttribute("x", ((xA + xD) / 2).toFixed(1)); dimAD.textContent = `${fmt(lad, 1)} ft`; }
+        if (dimDB) { dimDB.setAttribute("x", ((xD + xB) / 2).toFixed(1)); dimDB.textContent = `${fmt(ldb, 1)} ft`; }
+        if (dimBE) { dimBE.setAttribute("x", ((xB + xE) / 2).toFixed(1)); dimBE.textContent = `${fmt(lbe, 1)} ft`; }
+        if (dimEC) { dimEC.setAttribute("x", ((xE + xC) / 2).toFixed(1)); dimEC.textContent = `${fmt(lec, 1)} ft`; }
 
         syncInteractiveHighlights();
       }
@@ -1055,6 +1054,21 @@
         const mag = Math.abs(c).toFixed(decimals);
         const sym = c > 0 ? posSym : negSym;
         return String.raw`$${mag}\,${unitLatex}\;${sym}$`;
+      }
+
+      function syncPresetButtons(values) {
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          const key = btn.getAttribute("data-preset");
+          const p = PRESETS[key];
+          const match = Boolean(p) &&
+            Math.abs(values.wMax - p.wMax) < EPS &&
+            Math.abs(values.P - p.P) < EPS &&
+            Math.abs(values.lad - p.lad) < EPS &&
+            Math.abs(values.ldb - p.ldb) < EPS &&
+            Math.abs(values.lbe - p.lbe) < EPS &&
+            Math.abs(values.lec - p.lec) < EPS;
+          btn.classList.toggle("is-active", match);
+        });
       }
 
       function solve() {
@@ -1080,19 +1094,23 @@
 
         if (errLatex) {
           latestState = { valid: false };
-          validationBox.textContent = errLatex;
-          validationBox.classList.add("is-visible");
-          renderMath(validationBox);
-          stepsList.replaceChildren();
+          if (validationBox) {
+            validationBox.textContent = errLatex;
+            validationBox.classList.add("is-visible");
+            renderMath(validationBox);
+          }
+          if (stepsList) stepsList.replaceChildren();
           ["outNd", "outVd", "outMd", "outNe", "outVe", "outMe"].forEach((id) => {
-            byId(id).textContent = "$—$";
+            const el = byId(id);
+            if (el) el.textContent = "$—$";
           });
           renderMath(resultsPanel);
           syncInteractiveHighlights();
           return;
         }
 
-        validationBox.classList.remove("is-visible");
+        if (validationBox) validationBox.classList.remove("is-visible");
+        syncPresetButtons({ wMax, P, lad, ldb, lbe, lec });
 
         const lab = cleanZero(lad + ldb);
         const Wab = cleanZero(0.5 * wMax * lab);
@@ -1111,6 +1129,15 @@
         const Ne = 0;
         const Ve = cleanZero(-By - P);
         const Me = cleanZero(-By * lbe);
+
+        if (![lab, Wab, Ay, By, wD, Wad, Vd, Md, Ve, Me].every(Number.isFinite)) {
+          if (validationBox) {
+            validationBox.textContent = String.raw`$\text{Computed values are out of range; check input magnitudes.}$`;
+            validationBox.classList.add("is-visible");
+            renderMath(validationBox);
+          }
+          return;
+        }
 
         latestState = {
           valid: true,
@@ -1145,27 +1172,34 @@
           }
         ];
 
-        const frag = document.createDocumentFragment();
-        steps.forEach((s) => {
-          const li = document.createElement("li");
-          li.className = "step-card";
-          const badge = document.createElement("span");
-          badge.className = `step-badge step-badge--${s.tone}`;
-          badge.textContent = s.badge;
-          const body = document.createElement("span");
-          body.textContent = s.latex;
-          li.append(badge, body);
-          frag.appendChild(li);
-        });
-        stepsList.replaceChildren(frag);
+        if (stepsList) {
+          const frag = document.createDocumentFragment();
+          steps.forEach((s) => {
+            const li = document.createElement("li");
+            li.className = "step-card";
+            const badge = document.createElement("span");
+            badge.className = `step-badge step-badge--${s.tone}`;
+            badge.textContent = s.badge;
+            const body = document.createElement("span");
+            body.textContent = s.latex;
+            li.append(badge, body);
+            frag.appendChild(li);
+          });
+          stepsList.replaceChildren(frag);
+        }
 
-        byId("outNd").textContent = formatSignedMetricLatex(Nd, String.raw`\text{kip}`, String.raw`\rightarrow`, String.raw`\leftarrow`);
-        byId("outVd").textContent = formatSignedMetricLatex(Vd, String.raw`\text{kip}`, String.raw`\downarrow`, String.raw`\uparrow`, 3);
-        byId("outMd").textContent = formatSignedMetricLatex(Md, String.raw`\text{kip}\cdot\text{ft}`, String.raw`\circlearrowleft`, String.raw`\circlearrowright`);
+        const setOut = (id, text) => {
+          const el = byId(id);
+          if (el) el.textContent = text;
+        };
 
-        byId("outNe").textContent = formatSignedMetricLatex(Ne, String.raw`\text{kip}`, String.raw`\rightarrow`, String.raw`\leftarrow`);
-        byId("outVe").textContent = formatSignedMetricLatex(Ve, String.raw`\text{kip}`, String.raw`\downarrow`, String.raw`\uparrow`, 3);
-        byId("outMe").textContent = formatSignedMetricLatex(Me, String.raw`\text{kip}\cdot\text{ft}`, String.raw`\circlearrowleft`, String.raw`\circlearrowright`);
+        setOut("outNd", formatSignedMetricLatex(Nd, String.raw`\text{kip}`, String.raw`\rightarrow`, String.raw`\leftarrow`));
+        setOut("outVd", formatSignedMetricLatex(Vd, String.raw`\text{kip}`, String.raw`\downarrow`, String.raw`\uparrow`, 3));
+        setOut("outMd", formatSignedMetricLatex(Md, String.raw`\text{kip}\cdot\text{ft}`, String.raw`\circlearrowleft`, String.raw`\circlearrowright`));
+
+        setOut("outNe", formatSignedMetricLatex(Ne, String.raw`\text{kip}`, String.raw`\rightarrow`, String.raw`\leftarrow`));
+        setOut("outVe", formatSignedMetricLatex(Ve, String.raw`\text{kip}`, String.raw`\downarrow`, String.raw`\uparrow`, 3));
+        setOut("outMe", formatSignedMetricLatex(Me, String.raw`\text{kip}\cdot\text{ft}`, String.raw`\circlearrowleft`, String.raw`\circlearrowright`));
 
         renderMath(resultsPanel);
       }
@@ -1199,12 +1233,8 @@
       INPUT_IDS.forEach((id) => {
         const el = byId(id);
         if (!el) return;
-        const handleChange = () => {
-          document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("is-active"));
-          solve();
-        };
-        el.addEventListener("input", handleChange);
-        el.addEventListener("change", handleChange);
+        el.addEventListener("input", solve);
+        el.addEventListener("change", solve);
       });
 
       const boot = () => {
