@@ -2838,7 +2838,7 @@ const SOLVERS_DATA = [
     course: "statics",
     title: "Internal Resultant Forces in a Frame",
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
-    url: "solvers/internalforce-04.html",
+    url: "solvers/internalforce-05.html",
     openInNewTab: false
   }
 ];
