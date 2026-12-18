@@ -8,7 +8,7 @@
     name="description"
     content="ENGR. JMD — Civil Engineering Lecture & Formula Hub: Internal Forces in Beams at Section C with Pulley & Cable (Prob. 1-6) interactive solver."
   />
-  <title>Internal Forces in Beams: Section C with Pulley (Prob. 1–6) — ENGR. JMD</title>
+  <title>Internal Forces in Beams: Section C with Pulley — ENGR. JMD</title>
 
   <link
     rel="icon"
@@ -253,23 +253,33 @@
       width: 100%;
       height: auto;
       max-height: 245px;
+      user-select: none;
     }
 
     .svg-interactive {
       cursor: pointer;
-      transition: opacity 0.15s ease;
+      transition: opacity 0.15s ease, filter 0.15s ease;
     }
-    .svg-interactive:hover, .svg-interactive:focus-visible { opacity: 0.82; }
+    .svg-interactive:hover,
+    .svg-interactive:focus-visible {
+      opacity: 0.92;
+      filter: drop-shadow(0 0 4px rgba(30, 86, 160, 0.35));
+      outline: none;
+    }
+    .svg-interactive[data-selected="true"] {
+      filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.85));
+    }
 
     .callout-strip {
       margin-top: 0.65rem;
-      padding: 0.55rem 0.75rem;
+      padding: 0.58rem 0.78rem;
       border-radius: var(--radius-sm);
       background: var(--blue-soft);
       border: 1px solid #bfdbfe;
       color: var(--navy-dark);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
+      line-height: 1.5;
     }
 
     .diagram-caption {
@@ -277,7 +287,7 @@
       font-size: 0.82rem;
       color: var(--text-muted);
       text-align: center;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .controls-panel {
@@ -428,7 +438,7 @@
       border-radius: var(--radius-sm);
       padding: 0.7rem 0.9rem;
       line-height: 1.65;
-      overflow: visible;
+      overflow-x: auto;
       overflow-wrap: anywhere;
       position: static;
       transform: none;
@@ -524,7 +534,7 @@
         <figure class="schematic-card">
           <div class="schematic-head">
             <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
-            <span class="schematic-hint">Click or focus any joint, anchor, or cut</span>
+            <span class="schematic-hint">Click or focus any joint, anchor, member, or cut</span>
           </div>
           <svg
             id="pulleySvg"
@@ -573,8 +583,16 @@
               <text id="svgAnchorB_text" x="417" y="54" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="end">B</text>
             </g>
 
-            <!-- Horizontal Beam -->
-            <rect x="78" y="128" width="346" height="12" fill="#38bdf8" fill-opacity="0.48" stroke="#0f172a" stroke-width="1.5" />
+            <!-- Horizontal Beam AC -->
+            <g
+              id="svgBeam"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-label="Horizontal beam member AC"
+            >
+              <rect x="78" y="128" width="346" height="12" fill="#38bdf8" fill-opacity="0.48" stroke="#0f172a" stroke-width="1.5" />
+            </g>
 
             <!-- Dynamic Pulley, Cable, Load P, and Cut C -->
             <g id="svgDynamicLayer"></g>
@@ -590,7 +608,7 @@
             <text id="svgDimL2" x="294" y="210" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">0.75 m</text>
             <text id="svgDimL3" x="380.5" y="210" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">0.75 m</text>
           </svg>
-          <div id="schematicCallout" class="callout-strip" aria-live="polite">
+          <div id="schematicCallout" class="callout-strip" role="status" aria-live="polite">
             Cable tension $T = \dfrac{P(L_1+L_2+L_3)}{h+r}$ from $\circlearrowleft +\sum M_A = 0$; cable exits pulley horizontally at height $h+r$ above the beam.
           </div>
           <figcaption class="diagram-caption">
@@ -602,13 +620,13 @@
           <p class="section-kicker">Loads &amp; Frame Geometry</p>
 
           <div class="preset-row" role="group" aria-label="Quick Input Presets">
-            <button type="button" class="preset-btn is-active" data-preset="default">
+            <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
               Default (P = 8 kN)
             </button>
-            <button type="button" class="preset-btn" data-preset="heavy">
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">
               Heavy Load (P = 12 kN)
             </button>
-            <button type="button" class="preset-btn" data-preset="zero">
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset="zero">
               Zero Load (P = 0 kN)
             </button>
           </div>
@@ -721,10 +739,13 @@
       const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
       const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
 
+      let selectedPartId = "";
+      let partMessages = {};
+
       function parseNum(id) {
         const el = byId(id);
         if (!el) return Number.NaN;
-        const raw = el.value.trim();
+        const raw = String(el.value ?? "").trim();
         return raw === "" ? Number.NaN : Number.parseFloat(raw);
       }
 
@@ -735,20 +756,14 @@
       }
 
       function renderMath(target) {
-        if (!target) return;
-        const run = () => {
-          if (typeof window.renderMathInElement === "function") {
-            window.renderMathInElement(target, {
-              delimiters: [
-                { left: "$$", right: "$$", display: true },
-                { left: "$", right: "$", display: false }
-              ],
-              throwOnError: false
-            });
-          }
-        };
-        run();
-        requestAnimationFrame(run);
+        if (!target || typeof window.renderMathInElement !== "function") return;
+        window.renderMathInElement(target, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
       }
 
       function setupBackButton() {
@@ -775,51 +790,77 @@
         renderMath(box);
       }
 
-      function setupInteractiveSchematic() {
-        const items = [
-          {
-            id: "svgWallA",
-            msg: "Pin support $A$: resists horizontal reaction $A_x = T$ (leftward) and vertical reaction $A_y = P$ (upward)."
-          },
-          {
-            id: "svgAnchorB",
-            msg: "Cable anchor $B$: holds horizontal cable at height $h + r$ above the beam."
+      function selectSchematicPart(id) {
+        selectedPartId = id;
+        document.querySelectorAll(".svg-interactive").forEach((node) => {
+          if (node.id === id) {
+            node.dataset.selected = "true";
+          } else {
+            delete node.dataset.selected;
           }
-        ];
+        });
+        if (partMessages[id]) {
+          setCalloutText(partMessages[id]);
+        }
+      }
 
-        items.forEach(({ id, msg }) => {
-          const el = byId(id);
-          if (!el) return;
-          const activate = () => setCalloutText(msg);
-          el.addEventListener("click", activate);
-          el.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter" || ev.key === " ") {
-              ev.preventDefault();
-              activate();
-            }
-          });
+      function bindInteractiveNode(el, id) {
+        if (!el) return;
+        el.id = id;
+        const activate = () => selectSchematicPart(id);
+        el.addEventListener("click", activate);
+        el.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            activate();
+          }
         });
       }
 
-      function updateDiagram({ P, h, r, L1, L2, L3 }) {
+      function setupInteractiveSchematic() {
+        ["svgWallA", "svgAnchorB", "svgBeam"].forEach((id) => {
+          bindInteractiveNode(byId(id), id);
+        });
+      }
+
+      function updateDiagram({ P, h, r, L1, L2, L3, T, Ax, Ay, Nc, Vc, Mc }) {
+        const totalL = cleanZero(L1 + L2 + L3);
+        const yCable = cleanZero(h + r);
+
+        partMessages = {
+          svgWallA: String.raw`$\textbf{Pin A:}$ Resists horizontal reaction $A_x = ${fmt(Ax, 2)}\,\text{kN}\leftarrow$ and vertical reaction $A_y = ${fmt(Ay, 2)}\,\text{kN}\uparrow$.`,
+          svgAnchorB: String.raw`$\textbf{Anchor B:}$ Holds the horizontal cable at height $h + r = ${fmt(yCable, 2)}\,\text{m}$ above the beam.`,
+          svgBeam: String.raw`$\textbf{Beam AC:}$ Right segment of length $L_3 = ${fmt(L3, 2)}\,\text{m}$ used for internal equilibrium at cut $C$.`,
+          svgPulleyCable: String.raw`$\textbf{Pulley \& Cable:}$ Frictionless tension $T = ${fmt(T, 2)}\,\text{kN}$ from $\circlearrowleft +\sum M_A = 0$.`,
+          svgLoadP: String.raw`$\textbf{Load P:}$ Downward suspended load $P = ${fmt(P, 2)}\,\text{kN}$ at distance $L = ${fmt(totalL, 2)}\,\text{m}$ from $A$.`,
+          svgCutC: String.raw`$\textbf{Section C:}$ $N_C = ${fmt(Nc, 2)}\,\text{kN}$, $V_C = ${fmt(Vc, 2)}\,\text{kN}$, $M_C = ${fmt(Mc, 2)}\,\text{kN}\cdot\text{m}$.`
+        };
+
         const xStart = 78;
         const xEnd = 424;
         const spanPx = xEnd - xStart;
-        const totalL = Math.max(L1 + L2 + L3, 0.3);
+        const spanL = Math.max(totalL, 0.3);
 
-        const xPulley = xStart + (L1 / totalL) * spanPx;
-        const xC = xStart + ((L1 + L2) / totalL) * spanPx;
+        const xPulley = xStart + (L1 / spanL) * spanPx;
+        const xC = xStart + ((L1 + L2) / spanL) * spanPx;
         const yBeam = 128;
-        const pulleyR = Math.min(22, Math.max(12, (r / (h + r)) * 46));
-        const yPulley = Math.max(66, yBeam - Math.min(64, Math.max(34, (h / totalL) * 185)));
+        const pulleyR = Math.min(22, Math.max(12, (r / Math.max(yCable, EPS)) * 46));
+        const yPulley = Math.max(66, yBeam - Math.min(64, Math.max(34, (h / spanL) * 185)));
         const yCableTop = yPulley - pulleyR;
 
         const dyn = byId("svgDynamicLayer");
         if (dyn) {
           const frag = document.createDocumentFragment();
 
-          // Mast from beam to pulley
-          frag.appendChild(
+          // Pulley + Cable interactive group
+          const pulleyGroup = createSvgEl("g", {
+            class: "svg-interactive",
+            tabindex: "0",
+            role: "button",
+            "aria-label": "Frictionless pulley and cable"
+          });
+
+          pulleyGroup.appendChild(
             createSvgEl("rect", {
               x: (xPulley - 4.5).toFixed(1),
               y: yPulley.toFixed(1),
@@ -832,8 +873,7 @@
             })
           );
 
-          // Cable segment from beam's left end up to pulley
-          frag.appendChild(
+          pulleyGroup.appendChild(
             createSvgEl("line", {
               x1: xStart.toFixed(1),
               y1: (yBeam + 6).toFixed(1),
@@ -844,8 +884,7 @@
             })
           );
 
-          // Horizontal cable from pulley to anchor B (at dynamic yCableTop)
-          frag.appendChild(
+          pulleyGroup.appendChild(
             createSvgEl("line", {
               x1: xPulley.toFixed(1),
               y1: yCableTop.toFixed(1),
@@ -856,8 +895,7 @@
             })
           );
 
-          // Pulley wheel
-          frag.appendChild(
+          pulleyGroup.appendChild(
             createSvgEl("circle", {
               cx: xPulley.toFixed(1),
               cy: yPulley.toFixed(1),
@@ -867,7 +905,7 @@
               "stroke-width": "2"
             })
           );
-          frag.appendChild(
+          pulleyGroup.appendChild(
             createSvgEl("circle", {
               cx: xPulley.toFixed(1),
               cy: yPulley.toFixed(1),
@@ -875,9 +913,17 @@
               fill: "#0a192f"
             })
           );
+          bindInteractiveNode(pulleyGroup, "svgPulleyCable");
+          frag.appendChild(pulleyGroup);
 
-          // Load P arrow
-          frag.appendChild(
+          // Load P interactive group
+          const loadGroup = createSvgEl("g", {
+            class: "svg-interactive",
+            tabindex: "0",
+            role: "button",
+            "aria-label": "Suspended load P at left end"
+          });
+          loadGroup.appendChild(
             createSvgEl("line", {
               x1: xStart.toFixed(1),
               y1: (yBeam + 12).toFixed(1),
@@ -887,13 +933,12 @@
               "stroke-width": "2.4"
             })
           );
-          frag.appendChild(
+          loadGroup.appendChild(
             createSvgEl("polygon", {
               points: `${xStart},${yBeam + 53} ${xStart - 5},${yBeam + 44} ${xStart + 5},${yBeam + 44}`,
               fill: "#dc2626"
             })
           );
-          // P label — moved right of the tick to avoid overlap with the dimension bar
           const pLbl = createSvgEl("text", {
             x: (xStart + 10).toFixed(1),
             y: (yBeam + 56).toFixed(1),
@@ -903,7 +948,9 @@
             "text-anchor": "start"
           });
           pLbl.textContent = `P = ${fmt(P, 1)} kN`;
-          frag.appendChild(pLbl);
+          loadGroup.appendChild(pLbl);
+          bindInteractiveNode(loadGroup, "svgLoadP");
+          frag.appendChild(loadGroup);
 
           // Height indicator h
           const hX = Math.min(396, xPulley + 42);
@@ -956,15 +1003,7 @@
           });
           cLbl.textContent = "C";
           cutC.appendChild(cLbl);
-          const activateC = () =>
-            setCalloutText("Section $C$: evaluated on right segment $AC$ using equilibrium of forces and moment about $C$.");
-          cutC.addEventListener("click", activateC);
-          cutC.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter" || ev.key === " ") {
-              ev.preventDefault();
-              activateC();
-            }
-          });
+          bindInteractiveNode(cutC, "svgCutC");
           frag.appendChild(cutC);
 
           dyn.replaceChildren(frag);
@@ -976,17 +1015,36 @@
         if (bCircle) bCircle.setAttribute("cy", yCableTop.toFixed(1));
         if (bText) bText.setAttribute("y", (yCableTop - 6).toFixed(1));
 
-        byId("svgTickD").setAttribute("x1", xPulley.toFixed(1));
-        byId("svgTickD").setAttribute("x2", xPulley.toFixed(1));
-        byId("svgTickC").setAttribute("x1", xC.toFixed(1));
-        byId("svgTickC").setAttribute("x2", xC.toFixed(1));
+        const tickD = byId("svgTickD");
+        const tickC = byId("svgTickC");
+        const dimL1 = byId("svgDimL1");
+        const dimL2 = byId("svgDimL2");
+        const dimL3 = byId("svgDimL3");
 
-        byId("svgDimL1").setAttribute("x", ((xStart + xPulley) / 2).toFixed(1));
-        byId("svgDimL1").textContent = `${fmt(L1, 2)} m`;
-        byId("svgDimL2").setAttribute("x", ((xPulley + xC) / 2).toFixed(1));
-        byId("svgDimL2").textContent = `${fmt(L2, 2)} m`;
-        byId("svgDimL3").setAttribute("x", ((xC + xEnd) / 2).toFixed(1));
-        byId("svgDimL3").textContent = `${fmt(L3, 2)} m`;
+        if (tickD) {
+          tickD.setAttribute("x1", xPulley.toFixed(1));
+          tickD.setAttribute("x2", xPulley.toFixed(1));
+        }
+        if (tickC) {
+          tickC.setAttribute("x1", xC.toFixed(1));
+          tickC.setAttribute("x2", xC.toFixed(1));
+        }
+        if (dimL1) {
+          dimL1.setAttribute("x", ((xStart + xPulley) / 2).toFixed(1));
+          dimL1.textContent = `${fmt(L1, 2)} m`;
+        }
+        if (dimL2) {
+          dimL2.setAttribute("x", ((xPulley + xC) / 2).toFixed(1));
+          dimL2.textContent = `${fmt(L2, 2)} m`;
+        }
+        if (dimL3) {
+          dimL3.setAttribute("x", ((xC + xEnd) / 2).toFixed(1));
+          dimL3.textContent = `${fmt(L3, 2)} m`;
+        }
+
+        if (selectedPartId && partMessages[selectedPartId]) {
+          selectSchematicPart(selectedPartId);
+        }
       }
 
       function solve() {
@@ -1000,6 +1058,9 @@
         const validationBox = byId("validationBox");
         const stepsList = byId("stepsList");
         const resultsPanel = byId("resultsPanel");
+        const outNc = byId("outNc");
+        const outVc = byId("outVc");
+        const outMc = byId("outMc");
 
         let errMsg = "";
         if (![P, h, r, L1, L2, L3].every(Number.isFinite)) {
@@ -1013,16 +1074,18 @@
         }
 
         if (errMsg) {
-          validationBox.textContent = errMsg;
-          validationBox.classList.add("is-visible");
-          stepsList.replaceChildren();
-          ["outNc", "outVc", "outMc"].forEach((id) => {
-            byId(id).textContent = "\u2014";
+          if (validationBox) {
+            validationBox.textContent = errMsg;
+            validationBox.classList.add("is-visible");
+          }
+          if (stepsList) stepsList.replaceChildren();
+          [outNc, outVc, outMc].forEach((node) => {
+            if (node) node.textContent = "\u2014";
           });
           return;
         }
 
-        validationBox.classList.remove("is-visible");
+        if (validationBox) validationBox.classList.remove("is-visible");
 
         const totalL = cleanZero(L1 + L2 + L3);
         const yCable = cleanZero(h + r);
@@ -1038,7 +1101,7 @@
         const Vc = cleanZero(-Ay);       // up-positive value; negative => downward shear
         const Mc = cleanZero(Ay * L3);   // CCW-positive value; positive => CW actual = sagging
 
-        updateDiagram({ P, h, r, L1, L2, L3 });
+        updateDiagram({ P, h, r, L1, L2, L3, T, Ax, Ay, Nc, Vc, Mc });
 
         const compressionMag = Math.abs(Nc);
         const shearMag = Math.abs(Vc);
@@ -1052,37 +1115,39 @@
           {
             badge: "STEP 2",
             tone: "yellow",
-            latex: String.raw`Normal force at Section $C$ on right segment $AC$: $+\rightarrow \sum F_x = 0 \implies -N_C - A_x = 0 \implies N_C = ${fmt(Nc, 2)}\,\text{kN}$. Since $N_C < 0$, the internal normal force is ${fmt(compressionMag, 2)} kN compression (cut face pushes $AC$ to the right $\rightarrow$).`
+            latex: String.raw`Normal force at Section $C$ on right segment $AC$: $+\rightarrow \sum F_x = 0 \implies -N_C - A_x = 0 \implies N_C = ${fmt(Nc, 2)}\,\text{kN}$ (${fmt(compressionMag, 2)}\,\text{kN}$ compression; cut face pushes $AC\rightarrow$).`
           },
           {
             badge: "STEP 3",
             tone: "blue",
-            latex: String.raw`Shear force at Section $C$: $+\uparrow \sum F_y = 0 \implies V_C + A_y = 0 \implies V_C = ${fmt(Vc, 2)}\,\text{kN}$. Since $V_C < 0$, the internal shear on $AC$ at $C$ is ${fmt(shearMag, 2)} kN downward ($\downarrow$).`
+            latex: String.raw`Shear force at Section $C$: $+\uparrow \sum F_y = 0 \implies V_C + A_y = 0 \implies V_C = ${fmt(Vc, 2)}\,\text{kN}$ (${fmt(shearMag, 2)}\,\text{kN}\downarrow$ on $AC$ at $C$).`
           },
           {
             badge: "STEP 4",
             tone: "yellow",
-            latex: String.raw`Bending moment at Section $C$: $\circlearrowleft +\sum M_C = 0 \implies A_y(L_3) - M_C = 0 \implies M_C = ${fmt(Ay, 2)}(${fmt(L3, 2)}) = ${fmt(Mc, 2)}\,\text{kN}\cdot\text{m}$ (sagging, i.e. CW on the cut face of $AC$).`
+            latex: String.raw`Bending moment at Section $C$: $\circlearrowleft +\sum M_C = 0 \implies A_y(L_3) - M_C = 0 \implies M_C = ${fmt(Ay, 2)}(${fmt(L3, 2)}) = ${fmt(Mc, 2)}\,\text{kN}\cdot\text{m}$ (sagging, CW on cut face of $AC$).`
           }
         ];
 
-        const frag = document.createDocumentFragment();
-        steps.forEach((s) => {
-          const li = document.createElement("li");
-          li.className = "step-card";
-          const badge = document.createElement("span");
-          badge.className = `step-badge step-badge--${s.tone}`;
-          badge.textContent = s.badge;
-          const body = document.createElement("span");
-          body.textContent = s.latex;
-          li.append(badge, body);
-          frag.appendChild(li);
-        });
-        stepsList.replaceChildren(frag);
+        if (stepsList) {
+          const frag = document.createDocumentFragment();
+          steps.forEach((s) => {
+            const li = document.createElement("li");
+            li.className = "step-card";
+            const badge = document.createElement("span");
+            badge.className = `step-badge step-badge--${s.tone}`;
+            badge.textContent = s.badge;
+            const body = document.createElement("span");
+            body.textContent = s.latex;
+            li.append(badge, body);
+            frag.appendChild(li);
+          });
+          stepsList.replaceChildren(frag);
+        }
 
-        byId("outNc").textContent = `${fmt(Nc, 2)} kN`;
-        byId("outVc").textContent = `${fmt(Vc, 2)} kN`;
-        byId("outMc").textContent = `${fmt(Mc, 2)} kN\u00B7m`;
+        if (outNc) outNc.textContent = `${fmt(Nc, 2)} kN`;
+        if (outVc) outVc.textContent = `${fmt(Vc, 2)} kN`;
+        if (outMc) outMc.textContent = `${fmt(Mc, 2)} kN\u00B7m`;
 
         renderMath(resultsPanel);
       }
@@ -1102,8 +1167,12 @@
             byId("inputL2").value = String(data.L2);
             byId("inputL3").value = String(data.L3);
 
-            buttons.forEach((b) => b.classList.remove("is-active"));
+            buttons.forEach((b) => {
+              b.classList.remove("is-active");
+              b.setAttribute("aria-pressed", "false");
+            });
             btn.classList.add("is-active");
+            btn.setAttribute("aria-pressed", "true");
             solve();
           });
         });
@@ -1117,7 +1186,10 @@
         const el = byId(id);
         if (!el) return;
         const handleChange = () => {
-          document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("is-active"));
+          document.querySelectorAll(".preset-btn").forEach((b) => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-pressed", "false");
+          });
           solve();
         };
         el.addEventListener("input", handleChange);
