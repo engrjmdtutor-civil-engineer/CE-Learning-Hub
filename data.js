@@ -2804,7 +2804,7 @@ const SOLVERS_DATA = [
   {
     id: "internalforce-01",
     course: "statics",
-    title: "Internal Resultant Forces in a Cantilever Beam with UVL",
+    title: "IF1: Internal Resultant Forces in a Cantilever Beam with UVL",
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/internalforce-01.html",
     openInNewTab: false
@@ -2812,7 +2812,7 @@ const SOLVERS_DATA = [
   {
     id: "internalforce-02",
     course: "statics",
-    title: "Internal Resultant Forces in a Boom of a Suspended Crane",
+    title: "IF2: Internal Resultant Forces in a Boom of a Suspended Crane",
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/internalforce-02.html",
     openInNewTab: false
@@ -2820,7 +2820,7 @@ const SOLVERS_DATA = [
   {
     id: "internalforce-03",
     course: "statics",
-    title: "Internal Resultant Forces in the Cross Section of Beam in a Frame",
+    title: "IF3: Internal Resultant Forces in the Cross Section of Beam in a Frame",
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/internalforce-03.html",
     openInNewTab: false
@@ -2828,7 +2828,7 @@ const SOLVERS_DATA = [
   {
     id: "internalforce-04",
     course: "statics",
-    title: "Internal Resultant Forces in a Beam with Internal Hinge",
+    title: "IF4: Internal Resultant Forces in a Beam with Internal Hinge",
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/internalforce-04.html",
     openInNewTab: false
@@ -2836,7 +2836,7 @@ const SOLVERS_DATA = [
   {
     id: "internalforce-05",
     course: "statics",
-    title: "Internal Resultant Forces in a Frame Problem 1",
+    title: "IF5: Internal Resultant Forces in a Frame Problem 1",
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/internalforce-05.html",
     openInNewTab: false
@@ -2844,7 +2844,7 @@ const SOLVERS_DATA = [
   {
     id: "internalforce-06",
     course: "statics",
-    title: "Internal Resultant Forces in a Frame Problem 2",
+    title: "IF6: Internal Resultant Forces in a Frame Problem 2",
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/internalforce-06.html",
     openInNewTab: false
@@ -2852,7 +2852,7 @@ const SOLVERS_DATA = [
   {
     id: "internalforce-07",
     course: "statics",
-    title: "Internal Resultant Forces in a Metal Stud Punch",
+    title: "IF7: Internal Resultant Forces in a Metal Stud Punch",
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/internalforce-07.html",
     openInNewTab: false
