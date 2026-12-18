@@ -683,6 +683,7 @@
       "use strict";
 
       const SVG_NS = "http://www.w3.org/2000/svg";
+      const PIN_C_X = 378;
       const EPS = 1e-9;
       const INPUT_IDS = ["inputPa", "inputWe", "inputLag", "inputLgd", "inputLde", "inputHb"];
 
@@ -708,17 +709,16 @@
       }
 
       function renderMath(target) {
-        if (!target) return;
+        if (!target || typeof window.renderMathInElement !== "function") return;
         const run = () => {
-          if (typeof window.renderMathInElement === "function") {
-            window.renderMathInElement(target, {
-              delimiters: [
-                { left: "$$", right: "$$", display: true },
-                { left: "$", right: "$", display: false }
-              ],
-              throwOnError: false
-            });
-          }
+          if (typeof window.renderMathInElement !== "function") return;
+          window.renderMathInElement(target, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
         };
         run();
         requestAnimationFrame(run);
@@ -839,8 +839,8 @@
         const xEnd = 374;
         const wSpan = xEnd - xStart;
 
-        const xG = xStart + (lag / totalL) * wSpan;
-        const xD = xStart + ((lag + lgd) / totalL) * wSpan;
+        const xG = Math.min(xEnd - 12, Math.max(xStart + 12, xStart + (lag / totalL) * wSpan));
+        const xD = Math.min(xEnd - 8, Math.max(xG + 8, xStart + ((lag + lgd) / totalL) * wSpan));
         const xE = xEnd;
         const yBeamTop = 142;
         const yBeamMid = 147.5;
@@ -858,7 +858,7 @@
         if (mBC) {
           mBC.setAttribute("x1", xD.toFixed(1));
           mBC.setAttribute("y1", yB.toFixed(1));
-          mBC.setAttribute("x2", "378");
+          mBC.setAttribute("x2", String(PIN_C_X));
           mBC.setAttribute("y2", yB.toFixed(1));
         }
         if (mAB) {
@@ -888,6 +888,7 @@
         const pinC = byId("svgPinC");
         const lblC = byId("svgLabelC");
         if (pinC) {
+          pinC.setAttribute("cx", String(PIN_C_X));
           pinC.setAttribute("cy", yB.toFixed(1));
         }
         if (lblC) {
@@ -1056,6 +1057,13 @@
         syncInteractiveHighlights();
       }
 
+      function clearOutputs(stepsList) {
+        if (stepsList) stepsList.replaceChildren();
+        if (byId("outNg")) byId("outNg").textContent = "—";
+        if (byId("outVg")) byId("outVg").textContent = "—";
+        if (byId("outMg")) byId("outMg").textContent = "—";
+      }
+
       function solve() {
         const Pa = parseInput("inputPa");
         const we = parseInput("inputWe");
@@ -1084,10 +1092,7 @@
             validationBox.classList.add("is-visible");
             renderMath(validationBox);
           }
-          if (stepsList) stepsList.replaceChildren();
-          if (byId("outNg")) byId("outNg").textContent = "—";
-          if (byId("outVg")) byId("outVg").textContent = "—";
-          if (byId("outMg")) byId("outMg").textContent = "—";
+          clearOutputs(stepsList);
           syncInteractiveHighlights();
           return;
         }
@@ -1107,7 +1112,7 @@
 
         const Ng = cleanZero(-Fbc);
         const Vg = cleanZero(Fbd - Pa);
-        const Mg = cleanZero(Vg * lag);
+        const Mg = cleanZero(-Vg * lag);
 
         if (![hypAB, Fbc, Fba, Fbd, Ng, Vg, Mg].every(Number.isFinite)) {
           latestState = { valid: false };
@@ -1116,6 +1121,7 @@
             validationBox.classList.add("is-visible");
             renderMath(validationBox);
           }
+          clearOutputs(stepsList);
           syncInteractiveHighlights();
           return;
         }
@@ -1135,7 +1141,7 @@
           String.raw`$\text{Joint } B: \quad F_{BA} = F_{BC}\frac{L_{AB}}{x_D} = ${fmt(Fba, 2)}\,\text{lb}, \quad F_{BD} = F_{BC}\frac{h_B}{x_D} = ${fmt(Fbd, 2)}\,\text{lb}\uparrow$`,
           String.raw`$+\rightarrow \sum F_x = 0 \text{ (segment } AG\text{)}: \quad F_{BC} + N_G = 0 \implies N_G = ${fmt(Ng, 2)}\,\text{lb} = ${fmt(Ng / 1000, 3)}\,\text{kip}$`,
           String.raw`$+\uparrow \sum F_y = 0 \text{ (segment } AG\text{)}: \quad -P_A + F_{BD} - V_G = 0 \implies V_G = ${fmt(Vg, 2)}\,\text{lb} = ${fmt(Vg / 1000, 3)}\,\text{kip}$`,
-          String.raw`$\circlearrowleft +\sum M_G = 0 \text{ (segment } AG\text{)}: \quad M_G - F_{BD}(${fmt(lag, 2)}\,\text{ft}) + P_A(${fmt(lag, 2)}\,\text{ft}) = 0 \implies M_G = ${fmt(Mg, 2)}\,\text{lb}\cdot\text{ft} = ${fmt(Mg / 1000, 3)}\,\text{kip}\cdot\text{ft}$`
+          String.raw`$\circlearrowleft +\sum M_G = 0 \text{ (segment } AG\text{)}: \quad M_G + F_{BD}(${fmt(lag, 2)}\,\text{ft}) - P_A(${fmt(lag, 2)}\,\text{ft}) = 0 \implies M_G = ${fmt(Mg, 2)}\,\text{lb}\cdot\text{ft} = ${fmt(Mg / 1000, 3)}\,\text{kip}\cdot\text{ft}$`
         ];
 
         const stepItems = stepStrings.map((latex) => {
