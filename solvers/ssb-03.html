@@ -37,13 +37,13 @@
       --surface: #ffffff;
       --surface-subtle: #f8fafc;
       --text-main: #0f172a;
-      --text-body: #334155;
-      --text-muted: #64748b;
-      --border-light: #e2e8f0;
-      --border-input: #cbd5e1;
+      --text-body: #1e293b;
+      --text-muted: #475569;
+      --border-light: #cbd5e1;
+      --border-input: #94a3b8;
       --error-bg: #fef2f2;
-      --error-border: #fecaca;
-      --error-text: #b91c1c;
+      --error-border: #f87171;
+      --error-text: #991b1b;
       --radius-lg: 14px;
       --radius-md: 10px;
       --radius-sm: 8px;
@@ -127,7 +127,7 @@
     .header-meta {
       margin: 0.2rem 0 0;
       font-size: 0.86rem;
-      color: #dbeafe;
+      color: #e2e8f0;
       font-weight: 500;
     }
 
@@ -145,8 +145,8 @@
       gap: 0.4rem;
       padding: 0.36rem 0.8rem;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.14);
       color: var(--surface);
       font-size: 0.8rem;
       font-weight: 700;
@@ -163,9 +163,9 @@
     .course-pill {
       display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: var(--yellow-accent);
-      border: 1px solid rgba(250, 204, 21, 0.35);
+      border: 1px solid rgba(250, 204, 21, 0.55);
       padding: 0.28rem 0.75rem;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -215,8 +215,8 @@
       font-size: 0.78rem;
       font-weight: 700;
       background: var(--blue-soft);
-      color: var(--blue-accent);
-      border: 1px solid rgba(30, 86, 160, 0.18);
+      color: #163f78;
+      border: 1px solid #bfdbfe;
     }
 
     .convention-note {
@@ -226,6 +226,7 @@
       border: 1px solid var(--border-light);
       padding: 0.45rem 0.75rem;
       border-radius: var(--radius-sm);
+      font-weight: 600;
     }
 
     .upper-grid {
@@ -330,13 +331,13 @@
     }
 
     .input-box input[type="number"]:hover {
-      border-color: #94a3b8;
+      border-color: var(--navy-dark);
     }
 
     .input-box input[type="number"]:focus {
       outline: none;
       border-color: var(--blue-accent);
-      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.16);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.18);
     }
 
     .unit-tag {
@@ -364,7 +365,7 @@
       padding: 0.65rem 0.85rem;
       border-radius: var(--radius-sm);
       background: var(--error-bg);
-      border: 1px solid var(--error-border);
+      border: 1.5px solid var(--error-border);
       color: var(--error-text);
       font-size: 0.86rem;
       font-weight: 700;
@@ -419,7 +420,8 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       background: var(--blue-soft);
-      color: var(--blue-accent);
+      color: #163f78;
+      border: 1px solid #bfdbfe;
       vertical-align: middle;
     }
 
@@ -523,11 +525,11 @@
             <!-- Coordinate Axes (+x, +y) -->
             <line x1="20" y1="52" x2="54" y2="52" stroke="#1e56a0" stroke-width="2.2" stroke-linecap="round" />
             <polygon points="58,52 50,48 50,56" fill="#1e56a0" />
-            <text x="62" y="56" font-size="11.5" font-weight="700" fill="#1e56a0">+x</text>
+            <text x="62" y="56" font-size="11.5" font-weight="700" fill="#163f78">+x</text>
 
             <line x1="20" y1="52" x2="20" y2="18" stroke="#1e56a0" stroke-width="2.2" stroke-linecap="round" />
             <polygon points="20,14 16,22 24,22" fill="#1e56a0" />
-            <text x="26" y="22" font-size="11.5" font-weight="700" fill="#1e56a0">+y</text>
+            <text x="26" y="22" font-size="11.5" font-weight="700" fill="#163f78">+y</text>
 
             <!-- Dynamic UDL, Point Load P, and Dimension Layer -->
             <g id="svg-dynamic-layer"></g>
@@ -753,7 +755,7 @@
               height: 19,
               rx: 5,
               fill: "#ffffff",
-              stroke: "#bfdbfe",
+              stroke: "#93c5fd",
               "stroke-width": 1.2
             })
           );
@@ -765,7 +767,7 @@
                 y: 66.5,
                 "font-size": 10.8,
                 "font-weight": "700",
-                fill: "#1e56a0",
+                fill: "#163f78",
                 "text-anchor": "middle"
               },
               `w = ${fmt(w)} kN/m (WR=${fmt(WR)} kN)`
@@ -782,14 +784,14 @@
               y1: pStartY,
               x2: xP,
               y2: tipY - 8,
-              stroke: "#dc2626",
+              stroke: "#b91c1c",
               "stroke-width": 2.8
             })
           );
           layer.appendChild(
             createSvg("polygon", {
               points: `${xP},${tipY} ${xP - 5},${tipY - 9} ${xP + 5},${tipY - 9}`,
-              fill: "#dc2626"
+              fill: "#b91c1c"
             })
           );
 
@@ -831,7 +833,7 @@
                 y: 98,
                 "font-size": 11.5,
                 "font-weight": "600",
-                fill: "#64748b",
+                fill: "#475569",
                 "text-anchor": "middle"
               },
               "No applied loads (w = 0, P = 0 kN)"
@@ -847,7 +849,7 @@
             y1: dimAY,
             x2: xP,
             y2: dimAY,
-            stroke: "#dc2626",
+            stroke: "#991b1b",
             "stroke-width": 1.5
           })
         );
@@ -857,7 +859,7 @@
             y1: dimAY - 5,
             x2: X_LEFT,
             y2: dimAY + 5,
-            stroke: "#dc2626",
+            stroke: "#991b1b",
             "stroke-width": 1.5
           })
         );
@@ -867,7 +869,7 @@
             y1: BEAM_TOP + 14,
             x2: xP,
             y2: dimAY + 5,
-            stroke: "#dc2626",
+            stroke: "#991b1b",
             "stroke-width": 1.2,
             "stroke-dasharray": "3,2"
           })
@@ -881,7 +883,7 @@
                 y: dimAY - 4,
                 "font-size": 10.5,
                 "font-weight": "700",
-                fill: "#dc2626",
+                fill: "#991b1b",
                 "text-anchor": "middle"
               },
               `a = ${fmt(a)} m`
