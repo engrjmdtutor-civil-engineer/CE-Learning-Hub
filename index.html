@@ -277,3 +277,69 @@
 
   <footer class="site-footer no-print">
     <div class="container">
+      <p>&copy; <span id="year">2026</span> ENGR. JMD — Civil Engineering Lecture &amp; Formula Hub. For educational use.</p>
+    </div>
+  </footer>
+
+  <!-- KaTeX must load before app.js renders any math -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+
+  <!-- Small progressive enhancements that don't depend on app.js internals -->
+  <script>
+    (function () {
+      /* Keep nav aria-pressed in sync with the real .active class, so a failed or
+         rejected view switch can never leave the pressed state out of step. */
+      var nav = document.querySelector('.main-nav');
+      if (nav) {
+        var syncNavPressed = function () {
+          var buttons = nav.querySelectorAll('.nav-btn');
+          for (var i = 0; i < buttons.length; i++) {
+            buttons[i].setAttribute(
+              'aria-pressed',
+              buttons[i].classList.contains('active') ? 'true' : 'false'
+            );
+          }
+        };
+
+        syncNavPressed();
+
+        if (window.MutationObserver) {
+          var navObserver = new MutationObserver(syncNavPressed);
+          var navButtons = nav.querySelectorAll('.nav-btn');
+          for (var b = 0; b < navButtons.length; b++) {
+            navObserver.observe(navButtons[b], { attributes: true, attributeFilter: ['class'] });
+          }
+        }
+      }
+
+      var year = document.getElementById('year');
+      if (year) year.textContent = new Date().getFullYear();
+
+      /* The global controls bar is hidden on Home (no filtering needed) and on
+         Problem Solvers (the section provides its own search box and subject
+         tabs). The JS toggle is the fallback for browsers without :has(). */
+      var controlsBar = document.querySelector('.controls-bar');
+      if (controlsBar) {
+        var syncControlsBar = function () {
+          var isHome = !!document.querySelector('#view-home.active');
+          var isSolvers = !!document.querySelector('#view-calculators.active');
+          controlsBar.hidden = isHome || isSolvers;
+        };
+
+        syncControlsBar();
+
+        if (window.MutationObserver) {
+          var observer = new MutationObserver(syncControlsBar);
+          var sections = document.querySelectorAll('.view-section');
+          for (var j = 0; j < sections.length; j++) {
+            observer.observe(sections[j], { attributes: true, attributeFilter: ['class'] });
+          }
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
