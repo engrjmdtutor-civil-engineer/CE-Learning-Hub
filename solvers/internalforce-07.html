@@ -793,7 +793,7 @@
               <rect x="85" y="202" width="18" height="44" rx="4" fill="#62897b" stroke="#0f172a" stroke-width="1.4" />
             </g>
 
-            <!-- Short Link BC -->
+            <!-- Short Link BC (dynamically articulated around fixed pin C on frame boss) -->
             <g
               id="svgLinkBC"
               class="svg-interactive"
@@ -804,14 +804,6 @@
               filter="url(#castShadow)"
             >
               <title>Short link BC — two-force member (click to inspect)</title>
-              <rect x="88" y="139" width="13" height="101" rx="5.5" fill="url(#frameGreen)" stroke="#0f172a" stroke-width="1.6" />
-              <line x1="91.5" y1="148" x2="91.5" y2="231" stroke="#ecfdf5" stroke-width="1.1" stroke-opacity="0.52" />
-              <circle cx="94.5" cy="146" r="5" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5" />
-              <circle cx="94.5" cy="146" r="1.9" fill="#334155" />
-              <circle cx="94.5" cy="234" r="5" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5" />
-              <circle cx="94.5" cy="234" r="1.9" fill="#334155" />
-              <text class="svg-label-halo" x="72" y="150" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">B</text>
-              <text class="svg-label-halo" x="71" y="238" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">C</text>
             </g>
 
             <!-- Dynamic Machined Clevis Bracket Connecting Pin B to Pin A -->
@@ -1124,6 +1116,174 @@
         drawHead(x2, y2, x1, y1);
       }
 
+      function drawShortLinkBC(xB, yB, xC, yC) {
+        const layer = byId("svgLinkBC");
+        if (!layer) return;
+
+        const dx = xB - xC;
+        const dy = yB - yC;
+        const len = Math.hypot(dx, dy);
+        if (len < 1e-3) return;
+
+        const ux = dx / len;
+        const uy = dy / len;
+        const nx = -uy;
+        const ny = ux;
+
+        // Articulated dog-bone link radii at fixed pin C and movable pin B
+        const rC = 8.2;
+        const rB = 7.4;
+
+        const pC1x = xC + nx * rC;
+        const pC1y = yC + ny * rC;
+        const pC2x = xC - nx * rC;
+        const pC2y = yC - ny * rC;
+
+        const pB1x = xB + nx * rB;
+        const pB1y = yB + ny * rB;
+        const pB2x = xB - nx * rB;
+        const pB2y = yB - ny * rB;
+
+        const dOuter = [
+          `M ${pC1x.toFixed(1)} ${pC1y.toFixed(1)}`,
+          `L ${pB1x.toFixed(1)} ${pB1y.toFixed(1)}`,
+          `A ${rB} ${rB} 0 0 1 ${pB2x.toFixed(1)} ${pB2y.toFixed(1)}`,
+          `L ${pC2x.toFixed(1)} ${pC2y.toFixed(1)}`,
+          `A ${rC} ${rC} 0 0 1 ${pC1x.toFixed(1)} ${pC1y.toFixed(1)}`,
+          "Z"
+        ].join(" ");
+
+        const frag = document.createDocumentFragment();
+        addSvgTitle(frag, "Short link BC — two-force member hinged at C (click to inspect)");
+
+        // Anchored clevis housing collar at fixed pin C on the frame boss
+        frag.appendChild(
+          createSvgEl("circle", {
+            cx: xC.toFixed(1),
+            cy: yC.toFixed(1),
+            r: "10.6",
+            fill: "url(#frameBevelSide)",
+            stroke: "#0f172a",
+            "stroke-width": "1.2"
+          })
+        );
+
+        // Dark cast bevel under-edge for depth along link BC
+        frag.appendChild(
+          createSvgEl("path", {
+            d: dOuter,
+            fill: "url(#frameBevelSide)",
+            transform: "translate(1.5, 2)"
+          })
+        );
+
+        // Main machined dog-bone body of link BC
+        frag.appendChild(
+          createSvgEl("path", {
+            d: dOuter,
+            fill: "url(#frameGreen)",
+            stroke: "#0f172a",
+            "stroke-width": "1.6",
+            "stroke-linejoin": "round"
+          })
+        );
+
+        // Recessed stiffener web groove along the link centerline
+        frag.appendChild(
+          createSvgEl("line", {
+            x1: (xC + ux * 11).toFixed(1),
+            y1: (yC + uy * 11).toFixed(1),
+            x2: (xB - ux * 10).toFixed(1),
+            y2: (yB - uy * 10).toFixed(1),
+            stroke: "#1f352e",
+            "stroke-width": "4.2",
+            "stroke-linecap": "round",
+            "stroke-opacity": "0.52"
+          })
+        );
+
+        // Specular metallic highlight edge
+        frag.appendChild(
+          createSvgEl("line", {
+            x1: (xC + ux * 8 + nx * 3.8).toFixed(1),
+            y1: (yC + uy * 8 + ny * 3.8).toFixed(1),
+            x2: (xB - ux * 8 + nx * 3.4).toFixed(1),
+            y2: (yB - uy * 8 + ny * 3.4).toFixed(1),
+            stroke: "#ecfdf5",
+            "stroke-width": "1.2",
+            "stroke-linecap": "round",
+            "stroke-opacity": "0.58"
+          })
+        );
+
+        // Fixed pivot pin C collar & center rivet
+        frag.appendChild(
+          createSvgEl("circle", {
+            cx: xC.toFixed(1),
+            cy: yC.toFixed(1),
+            r: "5.2",
+            fill: "url(#collarSteel)",
+            stroke: "#0f172a",
+            "stroke-width": "1.5"
+          })
+        );
+        frag.appendChild(
+          createSvgEl("circle", {
+            cx: xC.toFixed(1),
+            cy: yC.toFixed(1),
+            r: "2.0",
+            fill: "#334155"
+          })
+        );
+
+        // Upper pin B collar & center rivet
+        frag.appendChild(
+          createSvgEl("circle", {
+            cx: xB.toFixed(1),
+            cy: yB.toFixed(1),
+            r: "5.0",
+            fill: "#e2e8f0",
+            stroke: "#0f172a",
+            "stroke-width": "1.5"
+          })
+        );
+        frag.appendChild(
+          createSvgEl("circle", {
+            cx: xB.toFixed(1),
+            cy: yB.toFixed(1),
+            r: "1.9",
+            fill: "#334155"
+          })
+        );
+
+        // Clear labels B and C anchored to their respective pin positions
+        const lblB = createSvgEl("text", {
+          class: "svg-label-halo",
+          x: (xB - 22.5).toFixed(1),
+          y: (yB + 4).toFixed(1),
+          "font-size": "14",
+          "font-style": "italic",
+          "font-weight": "700",
+          fill: "#0f172a"
+        });
+        lblB.textContent = "B";
+        frag.appendChild(lblB);
+
+        const lblC = createSvgEl("text", {
+          class: "svg-label-halo",
+          x: (xC - 23.5).toFixed(1),
+          y: (yC + 4).toFixed(1),
+          "font-size": "14",
+          "font-style": "italic",
+          "font-weight": "700",
+          fill: "#0f172a"
+        });
+        lblC.textContent = "C";
+        frag.appendChild(lblC);
+
+        layer.replaceChildren(frag);
+      }
+
       function drawConnectionAB(xB, yB, xA, yA) {
         const layer = byId("svgLinkAB");
         if (!layer) return;
@@ -1240,17 +1400,20 @@
         const dyn = byId("svgDynamicLayer");
         if (!dyn) return;
 
-        // Shift link BC & its angle callout horizontally with d_BC (default 50 mm -> shift 0)
+        // Pin C stays anchored on the frame boss; pin B shifts horizontally with d_BC
         const linkShiftX = clamp((50 - dLink) * 0.45, -36, 14);
-        const linkEl = byId("svgLinkBC");
         const angleBEl = byId("svgAngleB");
-        if (linkEl) linkEl.setAttribute("transform", `translate(${linkShiftX.toFixed(1)} 0)`);
         if (angleBEl) angleBEl.setAttribute("transform", `translate(${linkShiftX.toFixed(1)} 0)`);
 
         const xA = 118;
         const yA = 161;
+        const xC = 94.5;
+        const yC = 234;
         const xB = 94.5 + linkShiftX;
         const yB = 146;
+
+        // Draw short link BC hinged cleanly around fixed pin C
+        drawShortLinkBC(xB, yB, xC, yC);
 
         // Keep the machined A-B lug dynamically locked to both pin centers
         drawConnectionAB(xB, yB, xA, yA);
