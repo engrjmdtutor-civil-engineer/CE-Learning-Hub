@@ -2836,9 +2836,17 @@ const SOLVERS_DATA = [
   {
     id: "internalforce-05",
     course: "statics",
-    title: "Internal Resultant Forces in a Frame",
+    title: "Internal Resultant Forces in a Frame Problem 1",
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/internalforce-05.html",
+    openInNewTab: false
+  },
+  {
+    id: "internalforce-06",
+    course: "statics",
+    title: "Internal Resultant Forces in a Frame Problem 2",
+    summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
+    url: "solvers/internalforce-06.html",
     openInNewTab: false
   }
 ];
