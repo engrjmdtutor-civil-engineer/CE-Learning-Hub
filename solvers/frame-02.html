@@ -890,7 +890,7 @@
       function updateDiagramGeometry({ P, h1, h2, xP, xBC, L, F, Ey, Cy, By_ABE, Ay_ABE }) {
         const xA_px = 122;
         const xF_px = 338;
-        const hScale = (xF_px - xA_px) / L;
+        const hScale = (xF_px - xA_px) / Math.max(L, 0.2);
         const xP_px = xA_px + xP * hScale;
         const xBC_px = xA_px + xBC * hScale;
         const xBcdEnd_px = Math.max(xP_px, xBC_px);
@@ -900,6 +900,15 @@
         const ratioH1 = h1 / Math.max(h1 + h2, 0.2);
         const clampedRatio = Math.min(0.84, Math.max(0.16, ratioH1));
         const yB_px = yA_px + clampedRatio * (yE_px - yA_px);
+
+        // Keep Roller Support F anchored to the dynamic end of member ACF
+        byId("svg-f-shadow").setAttribute("cx", String(xF_px));
+        byId("svg-f-tri").setAttribute("points", `${xF_px},${yE_px} ${xF_px - 12},${yE_px + 14} ${xF_px + 12},${yE_px + 14}`);
+        byId("svg-f-r1").setAttribute("cx", String(xF_px - 6));
+        byId("svg-f-r2").setAttribute("cx", String(xF_px + 6));
+        byId("svg-f-base").setAttribute("x", String(xF_px - 18));
+        byId("svg-f-hatch").setAttribute("x", String(xF_px - 22));
+        byId("svg-f-label").setAttribute("x", String(xF_px + 10));
 
         byId("svg-abe-shadow").setAttribute("y1", String(yA_px + 2));
         byId("svg-abe-shadow").setAttribute("y2", String(yE_px + 2));
@@ -975,6 +984,14 @@
         byId("svg-h1-label").textContent = `${fmt(h1, 1)} m`;
         byId("svg-h2-label").setAttribute("y", String(h2MidY));
         byId("svg-h2-label").textContent = `${fmt(h2, 1)} m`;
+
+        byId("svg-hdim-line").setAttribute("x1", String(xA_px));
+        byId("svg-hdim-line").setAttribute("x2", String(xF_px));
+        byId("svg-hdim-left").setAttribute("x1", String(xA_px));
+        byId("svg-hdim-left").setAttribute("x2", String(xA_px));
+        byId("svg-hdim-right").setAttribute("x1", String(xF_px));
+        byId("svg-hdim-right").setAttribute("x2", String(xF_px));
+        byId("svg-lef-label").setAttribute("x", String((xA_px + xF_px) / 2));
         byId("svg-lef-label").textContent = `Span E to F = ${fmt(L, 1)} m`;
 
         partDescriptions = {
