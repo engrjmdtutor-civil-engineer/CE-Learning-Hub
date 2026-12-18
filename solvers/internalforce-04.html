@@ -225,11 +225,11 @@
     .schematic-title { font-weight: 700; color: var(--navy-dark); }
     .schematic-hint { color: var(--text-muted); font-size: 0.78rem; }
 
-    .schematic-card svg { display: block; width: 100%; height: auto; max-height: 255px; }
+    .schematic-card svg { display: block; width: 100%; height: auto; max-height: 255px; user-select: none; }
 
     .svg-interactive { cursor: pointer; transition: opacity 0.15s ease, filter 0.15s ease; }
-    .svg-interactive:hover, .svg-interactive:focus-visible { opacity: 0.86; }
-    .svg-interactive.is-selected { filter: drop-shadow(0 0 4px rgba(30, 86, 160, 0.55)); }
+    .svg-interactive:hover, .svg-interactive:focus-visible { opacity: 0.9; outline: none; }
+    .svg-interactive.is-selected { filter: drop-shadow(0 0 5px rgba(30, 86, 160, 0.6)); }
 
     .callout-strip {
       margin-top: 0.65rem;
@@ -505,6 +505,33 @@
             role="img"
             aria-label="Interactive diagram of beam ABC with pin A, hinge B, fixed support C, triangular load wB on AB, point load P on BC, and cross sections D and E."
           >
+            <defs>
+              <pattern id="wallHatchABC" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.35" />
+              </pattern>
+              <linearGradient id="girderSteelGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7dd3fc" />
+                <stop offset="48%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0369a1" />
+              </linearGradient>
+              <linearGradient id="gussetSteelGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#cbd5e1" />
+                <stop offset="60%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+              <radialGradient id="pinCapGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="65%" stop-color="#e2e8f0" />
+                <stop offset="100%" stop-color="#94a3b8" />
+              </radialGradient>
+              <radialGradient id="hingeGoldGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="65%" stop-color="#facc15" />
+                <stop offset="100%" stop-color="#ca8a04" />
+              </radialGradient>
+            </defs>
+
+            <!-- Coordinate Axes -->
             <line x1="18" y1="32" x2="48" y2="32" stroke="#1e56a0" stroke-width="2" />
             <polygon points="48,32 42,28.5 42,35.5" fill="#1e56a0" />
             <text x="52" y="36" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
@@ -513,30 +540,39 @@
             <polygon points="18,8 14.5,14 21.5,14" fill="#1e56a0" />
             <text x="23" y="13" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
 
+            <!-- Fixed Support Abutment C -->
             <g id="svgFixedC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Fixed support at right end C">
-              <rect x="422" y="106" width="9" height="30" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4" />
-              <line x1="431" y1="110" x2="437" y2="105" stroke="#475569" stroke-width="1.3" />
-              <line x1="431" y1="118" x2="437" y2="113" stroke="#475569" stroke-width="1.3" />
-              <line x1="431" y1="126" x2="437" y2="121" stroke="#475569" stroke-width="1.3" />
-              <line x1="431" y1="134" x2="437" y2="129" stroke="#475569" stroke-width="1.3" />
-              <text x="426" y="156" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">C</text>
+              <rect x="421" y="96" width="11" height="50" rx="1" fill="url(#gussetSteelGrad)" stroke="#0f172a" stroke-width="1.4" />
+              <rect x="432" y="96" width="11" height="50" fill="url(#wallHatchABC)" stroke="#334155" stroke-width="1" />
+              <circle cx="426.5" cy="106" r="1.8" fill="#0f172a" />
+              <circle cx="426.5" cy="136" r="1.8" fill="#0f172a" />
+              <polygon points="415,112 421,115 421,128 415,131" fill="#475569" stroke="#0f172a" stroke-width="1.1" />
+              <text x="427" y="160" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">C</text>
             </g>
 
-            <rect x="64" y="116" width="358" height="11" fill="#38bdf8" fill-opacity="0.42" stroke="#0f172a" stroke-width="1.5" />
+            <!-- Soffit Shadow & Steel Girder ABC -->
+            <rect x="66" y="128" width="356" height="3.2" rx="1.5" fill="#0f172a" opacity="0.16" />
+            <rect x="64" y="116" width="358" height="11.5" fill="url(#girderSteelGrad)" stroke="#0f172a" stroke-width="1.5" />
 
+            <!-- Pin Support A with Gusset & Base Plate -->
             <g id="svgPinA" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pin support at left end A">
-              <circle cx="64" cy="130.5" r="4" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
-              <rect x="52" y="134.5" width="24" height="5" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2" />
-              <text x="52" y="154" font-size="11" font-weight="700" fill="#0a192f">A</text>
+              <polygon points="64,127.5 54,141 74,141" fill="url(#gussetSteelGrad)" stroke="#0f172a" stroke-width="1.3" />
+              <rect x="48" y="141" width="32" height="5.5" rx="1" fill="#64748b" stroke="#0f172a" stroke-width="1.2" />
+              <circle cx="64" cy="133.5" r="4.3" fill="url(#pinCapGrad)" stroke="#0a192f" stroke-width="1.5" />
+              <text x="46" y="159" font-size="11" font-weight="700" fill="#0a192f">A</text>
             </g>
 
+            <!-- Internal Hinge B -->
             <g id="svgHingeB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Internal hinge at B where bending moment is zero">
-              <circle id="svgHingeCircle" cx="276" cy="121.5" r="4.2" fill="#ffffff" stroke="#0a192f" stroke-width="1.6" />
-              <text id="svgHingeLabel" x="283" y="143" font-size="11" font-weight="700" fill="#0a192f">B</text>
+              <circle id="svgHingeCircle" cx="276" cy="121.8" r="5.2" fill="url(#hingeGoldGrad)" stroke="#0a192f" stroke-width="1.5" />
+              <circle id="svgHingeCore" cx="276" cy="121.8" r="1.8" fill="#0a192f" />
+              <text id="svgHingeLabel" x="284" y="143" font-size="11" font-weight="700" fill="#0a192f">B</text>
             </g>
 
+            <!-- Dynamic Loads & Cuts D, E -->
             <g id="svgDynamicLayer"></g>
 
+            <!-- Bottom Dimension Bar -->
             <line x1="64" y1="186" x2="422" y2="186" stroke="#334155" stroke-width="1.3" />
             <line id="svgTickA" x1="64" y1="181" x2="64" y2="191" stroke="#334155" stroke-width="1.2" />
             <line id="svgTickD" x1="170" y1="181" x2="170" y2="191" stroke="#334155" stroke-width="1.2" />
@@ -855,12 +891,15 @@
         const xB = xA + (lab / totalL) * spanPx;
         const xE = xA + ((lab + lbe) / totalL) * spanPx;
         const yBeamTop = 116;
-        const triH = 34;
+        const yBeamMid = 121.8;
+        const triH = wMax > 0 ? 34 : 0;
 
         const hingeCircle = byId("svgHingeCircle");
+        const hingeCore = byId("svgHingeCore");
         const hingeLabel = byId("svgHingeLabel");
         if (hingeCircle) hingeCircle.setAttribute("cx", xB.toFixed(1));
-        if (hingeLabel) hingeLabel.setAttribute("x", (xB + 7).toFixed(1));
+        if (hingeCore) hingeCore.setAttribute("cx", xB.toFixed(1));
+        if (hingeLabel) hingeLabel.setAttribute("x", (xB + 8).toFixed(1));
 
         const dyn = byId("svgDynamicLayer");
         if (dyn) {
@@ -874,35 +913,43 @@
             "aria-pressed": "false",
             "aria-label": "Triangular distributed load on span AB"
           });
-          loadWGroup.appendChild(
-            createSvgEl("polygon", {
-              points: `${xA},${yBeamTop} ${xB.toFixed(1)},${(yBeamTop - triH).toFixed(1)} ${xB.toFixed(1)},${yBeamTop}`,
-              fill: "rgba(30, 86, 160, 0.14)",
-              stroke: "#0f172a",
-              "stroke-width": "1.5"
-            })
-          );
-
-          const arrowCount = 6;
-          for (let i = 1; i <= arrowCount; i += 1) {
-            const frac = i / (arrowCount + 1);
-            const ax = xA + frac * (xB - xA);
-            const topY = yBeamTop - frac * triH;
+          if (triH > 0) {
             loadWGroup.appendChild(
-              createSvgEl("line", {
-                x1: ax.toFixed(1),
-                y1: topY.toFixed(1),
-                x2: ax.toFixed(1),
-                y2: (yBeamTop - 1.5).toFixed(1),
+              createSvgEl("polygon", {
+                points: `${xA},${yBeamTop} ${xB.toFixed(1)},${(yBeamTop - triH).toFixed(1)} ${xB.toFixed(1)},${yBeamTop}`,
+                fill: "rgba(30, 86, 160, 0.16)",
                 stroke: "#0f172a",
-                "stroke-width": "1.3"
+                "stroke-width": "1.5"
               })
             );
+
+            const arrowCount = 6;
+            for (let i = 1; i <= arrowCount; i += 1) {
+              const frac = i / (arrowCount + 1);
+              const ax = xA + frac * (xB - xA);
+              const topY = yBeamTop - frac * triH;
+              loadWGroup.appendChild(
+                createSvgEl("line", {
+                  x1: ax.toFixed(1),
+                  y1: topY.toFixed(1),
+                  x2: ax.toFixed(1),
+                  y2: (yBeamTop - 4.5).toFixed(1),
+                  stroke: "#0f172a",
+                  "stroke-width": "1.3"
+                })
+              );
+              loadWGroup.appendChild(
+                createSvgEl("polygon", {
+                  points: `${ax.toFixed(1)},${(yBeamTop - 0.5).toFixed(1)} ${(ax - 2.3).toFixed(1)},${(yBeamTop - 5.5).toFixed(1)} ${(ax + 2.3).toFixed(1)},${(yBeamTop - 5.5).toFixed(1)}`,
+                  fill: "#0f172a"
+                })
+              );
+            }
           }
 
           const wText = createSvgEl("text", {
-            x: xB.toFixed(1),
-            y: (yBeamTop - triH - 6).toFixed(1),
+            x: Math.min(Math.max(xB, xA + 44), xC - 36).toFixed(1),
+            y: (yBeamTop - Math.max(triH, 16) - 6).toFixed(1),
             "font-size": "10.5",
             "font-weight": "700",
             fill: "#0a192f",
@@ -935,9 +982,9 @@
               x1: xE.toFixed(1),
               y1: (yBeamTop - 42).toFixed(1),
               x2: xE.toFixed(1),
-              y2: (yBeamTop - 5).toFixed(1),
+              y2: (yBeamTop - 7).toFixed(1),
               stroke: "#dc2626",
-              "stroke-width": "2.2"
+              "stroke-width": "2.3"
             })
           );
           loadPGroup.appendChild(
@@ -981,14 +1028,22 @@
               x1: xD.toFixed(1),
               y1: (yBeamTop - 10).toFixed(1),
               x2: xD.toFixed(1),
-              y2: "172",
+              y2: "176",
               stroke: "#0284c7",
               "stroke-width": "1.7",
               "stroke-dasharray": "4 2"
             })
           );
+          cutD.appendChild(
+            createSvgEl("circle", {
+              cx: xD.toFixed(1),
+              cy: String(yBeamMid),
+              r: "2.1",
+              fill: "#0284c7"
+            })
+          );
           const lblD = createSvgEl("text", {
-            x: (xD + 8).toFixed(1),
+            x: (xD + 7).toFixed(1),
             y: "145",
             "font-size": "11",
             "font-weight": "700",
@@ -1012,23 +1067,31 @@
               x: (xE - 10).toFixed(1),
               y: "126",
               width: "24",
-              height: "46",
+              height: "50",
               fill: "transparent"
             })
           );
           cutE.appendChild(
             createSvgEl("line", {
               x1: xE.toFixed(1),
-              y1: "127",
+              y1: "128",
               x2: xE.toFixed(1),
-              y2: "172",
+              y2: "176",
               stroke: "#0284c7",
               "stroke-width": "1.7",
               "stroke-dasharray": "4 2"
             })
           );
+          cutE.appendChild(
+            createSvgEl("circle", {
+              cx: xE.toFixed(1),
+              cy: String(yBeamMid),
+              r: "2.1",
+              fill: "#0284c7"
+            })
+          );
           const lblE = createSvgEl("text", {
-            x: (xE + 8).toFixed(1),
+            x: (xE + 7).toFixed(1),
             y: "145",
             "font-size": "11",
             "font-weight": "700",
