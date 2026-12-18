@@ -62,8 +62,9 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.55;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     button,
@@ -107,9 +108,9 @@
       background: var(--yellow-accent);
       color: var(--navy-dark);
       font-weight: 900;
-      font-size: 0.85rem;
-      letter-spacing: 0.03em;
-      padding: 0.45rem 0.72rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      padding: 0.42rem 0.72rem;
       border-radius: var(--radius-md);
       white-space: nowrap;
       flex-shrink: 0;
@@ -121,17 +122,17 @@
 
     .header-title-group h1 {
       margin: 0;
-      font-size: clamp(1.12rem, 2.1vw, 1.45rem);
+      font-size: clamp(1.1rem, 2.05vw, 1.4rem);
       font-weight: 800;
-      letter-spacing: -0.015em;
-      line-height: 1.2;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
       color: #ffffff;
     }
 
     .header-title-group p {
-      margin: 0.22rem 0 0;
-      font-size: 0.84rem;
-      color: #e2e8f0;
+      margin: 0.2rem 0 0;
+      font-size: 0.83rem;
+      color: #cbd5e1;
       line-height: 1.35;
     }
 
@@ -146,12 +147,12 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.42rem 0.85rem;
+      padding: 0.4rem 0.85rem;
       border-radius: var(--radius-md);
       background: rgba(255, 255, 255, 0.08);
       color: var(--yellow-accent);
       border: 1.5px solid var(--yellow-accent);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -170,13 +171,14 @@
     .topic-pill {
       display: inline-flex;
       align-items: center;
-      padding: 0.42rem 0.85rem;
+      padding: 0.4rem 0.85rem;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #f8fafc;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
+      letter-spacing: 0.01em;
       white-space: nowrap;
     }
 
@@ -207,32 +209,33 @@
 
     .solver-header h2 {
       margin: 0;
-      font-size: clamp(1.12rem, 1.9vw, 1.34rem);
+      font-size: clamp(1.1rem, 1.85vw, 1.3rem);
+      letter-spacing: -0.015em;
       color: var(--navy-dark);
     }
 
     .source-tag {
       display: inline-flex;
       align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       background: var(--blue-soft);
       color: #163f78;
       border: 1px solid #bfdbfe;
-      padding: 0.24rem 0.72rem;
+      padding: 0.22rem 0.7rem;
       border-radius: 999px;
-      margin-top: 0.45rem;
+      margin-top: 0.42rem;
     }
 
     .convention-tag {
       display: inline-flex;
       align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       background: var(--yellow-soft);
       color: var(--navy-dark);
       border: 1px solid #eab308;
-      padding: 0.28rem 0.78rem;
+      padding: 0.26rem 0.76rem;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -263,9 +266,15 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.4rem;
+      gap: 0.5rem;
       margin-bottom: 0.6rem;
       font-size: 0.82rem;
+    }
+
+    .schematic-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
     }
 
     .schematic-title {
@@ -275,15 +284,46 @@
 
     .schematic-hint {
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
+    }
+
+    .reset-sel-btn {
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .reset-sel-btn:hover {
+      border-color: var(--navy-dark);
+      color: var(--navy-dark);
+      background: #f1f5f9;
+    }
+
+    .reset-sel-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
     }
 
     .schematic-card svg {
       display: block;
       width: 100%;
       height: auto;
-      max-height: 360px;
+      max-height: 365px;
       user-select: none;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .svg-label-halo {
+      paint-order: stroke fill;
+      stroke: #f8fafc;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
     }
 
     .svg-interactive {
@@ -293,18 +333,18 @@
 
     .svg-interactive:hover,
     .svg-interactive:focus-visible {
-      opacity: 0.94;
-      filter: drop-shadow(0 0 4px rgba(30, 86, 160, 0.55));
+      opacity: 0.95;
+      filter: drop-shadow(0 0 5px rgba(30, 86, 160, 0.6));
       outline: none;
     }
 
     .svg-interactive.is-active {
-      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.95));
+      filter: drop-shadow(0 0 7px rgba(250, 204, 21, 0.98));
     }
 
     .callout-strip {
       margin-top: 0.65rem;
-      padding: 0.6rem 0.8rem;
+      padding: 0.62rem 0.85rem;
       border-radius: var(--radius-sm);
       background: var(--blue-soft);
       border: 1px solid #bfdbfe;
@@ -316,10 +356,10 @@
 
     .diagram-caption {
       margin-top: 0.55rem;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       text-align: center;
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     .controls-panel {
@@ -330,7 +370,7 @@
 
     .section-kicker {
       margin: 0;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -344,12 +384,12 @@
     }
 
     .preset-btn {
-      padding: 0.36rem 0.72rem;
+      padding: 0.36rem 0.74rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--navy-dark);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -381,8 +421,8 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
-      font-size: 0.85rem;
+      gap: 0.28rem;
+      font-size: 0.83rem;
       font-weight: 600;
       color: var(--navy-dark);
     }
@@ -399,10 +439,10 @@
 
     .input-box input[type="number"] {
       width: 100%;
-      padding: 0.52rem 3.2rem 0.52rem 0.68rem;
+      padding: 0.5rem 3.2rem 0.5rem 0.68rem;
       border: 1.5px solid #94a3b8;
       border-radius: var(--radius-sm);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-weight: 600;
       color: var(--text-main);
       background: var(--surface);
@@ -422,7 +462,7 @@
     .unit-tag {
       position: absolute;
       right: 0.65rem;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--text-muted);
       pointer-events: none;
@@ -435,7 +475,7 @@
       background: var(--error-bg);
       border: 1.5px solid var(--error-border);
       color: var(--error-text);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
     }
 
@@ -448,10 +488,10 @@
       border: 1px solid #fde68a;
       border-left: 4px solid var(--yellow-alt);
       border-radius: var(--radius-sm);
-      padding: 0.68rem 0.85rem;
-      font-size: 0.84rem;
+      padding: 0.68rem 0.88rem;
+      font-size: 0.83rem;
       color: var(--navy-dark);
-      line-height: 1.6;
+      line-height: 1.58;
     }
 
     .results-panel {
@@ -465,7 +505,8 @@
 
     .results-panel h3 {
       margin: 0 0 0.85rem;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
+      letter-spacing: -0.01em;
       color: var(--navy-dark);
     }
 
@@ -475,7 +516,7 @@
       list-style: none;
       display: grid;
       gap: 0.6rem;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: var(--text-main);
       font-variant-numeric: tabular-nums;
       position: static;
@@ -487,8 +528,8 @@
       background: var(--surface);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-sm);
-      padding: 0.72rem 0.92rem;
-      line-height: 1.7;
+      padding: 0.72rem 0.95rem;
+      line-height: 1.68;
       overflow-x: auto;
       overflow-wrap: anywhere;
       position: static;
@@ -498,13 +539,13 @@
 
     .step-badge {
       display: inline-block;
-      font-size: 0.73rem;
+      font-size: 0.71rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 0.14rem 0.55rem;
+      padding: 0.14rem 0.52rem;
       border-radius: 999px;
-      margin-right: 0.5rem;
+      margin-right: 0.52rem;
       vertical-align: middle;
     }
 
@@ -541,21 +582,23 @@
       background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
       color: #ffffff;
       border-radius: var(--radius-sm);
-      padding: 0.82rem 1rem;
+      padding: 0.85rem 1rem;
       border-bottom: 3px solid var(--yellow-alt);
     }
 
     .result-label {
       display: block;
-      font-size: 0.82rem;
-      color: #e2e8f0;
-      margin-bottom: 0.25rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 0.22rem;
     }
 
     .result-value {
       display: block;
-      font-size: 1.12rem;
-      font-weight: 700;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
       color: var(--yellow-accent);
       font-variant-numeric: tabular-nums;
     }
@@ -602,8 +645,13 @@
       <div class="upper-grid">
         <figure class="schematic-card">
           <div class="schematic-head">
-            <span class="schematic-title">Interactive Schematic</span>
-            <span class="schematic-hint">Click or press Enter/Space on frame, BC, A, E, D, or P</span>
+            <div class="schematic-title-group">
+              <span class="schematic-title">Interactive Schematic</span>
+              <span class="schematic-hint">Click or press Enter/Space on frame, BC, A, E, D, or P</span>
+            </div>
+            <button type="button" id="resetSelectionBtn" class="reset-sel-btn" disabled>
+              Reset Highlight
+            </button>
           </div>
           <svg
             id="punchSvg"
@@ -675,10 +723,6 @@
                 <stop offset="70%" stop-color="#0f172a" stop-opacity="0.1" />
                 <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
               </radialGradient>
-              <pattern id="gripRibs" width="6" height="22" patternUnits="userSpaceOnUse">
-                <line x1="1.5" y1="1" x2="1.5" y2="21" stroke="#020617" stroke-width="1.35" stroke-opacity="0.72" />
-                <line x1="2.6" y1="1" x2="2.6" y2="21" stroke="#64748b" stroke-width="0.45" stroke-opacity="0.35" />
-              </pattern>
               <filter id="castShadow" x="-10%" y="-10%" width="125%" height="125%">
                 <feDropShadow dx="2" dy="3" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.22" />
               </filter>
@@ -703,6 +747,7 @@
               aria-label="Punch frame body"
               filter="url(#castShadow)"
             >
+              <title>Cast-iron punch frame (click to inspect)</title>
               <path
                 d="M74 342 L74 326 L65 322 L65 309 L78 304 L78 276 L67 269 L67 224 L86 212 L98 197 L98 175 L133 175 L133 194 L156 194 L156 214 L186 214 L203 238 L203 342 Z"
                 fill="url(#frameBevelSide)"
@@ -758,14 +803,15 @@
               aria-label="Short link BC"
               filter="url(#castShadow)"
             >
+              <title>Short link BC — two-force member (click to inspect)</title>
               <rect x="88" y="139" width="13" height="101" rx="5.5" fill="url(#frameGreen)" stroke="#0f172a" stroke-width="1.6" />
               <line x1="91.5" y1="148" x2="91.5" y2="231" stroke="#ecfdf5" stroke-width="1.1" stroke-opacity="0.52" />
               <circle cx="94.5" cy="146" r="5" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5" />
               <circle cx="94.5" cy="146" r="1.9" fill="#334155" />
               <circle cx="94.5" cy="234" r="5" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5" />
               <circle cx="94.5" cy="234" r="1.9" fill="#334155" />
-              <text x="73" y="150" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">B</text>
-              <text x="72" y="238" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">C</text>
+              <text class="svg-label-halo" x="72" y="150" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">B</text>
+              <text class="svg-label-halo" x="71" y="238" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">C</text>
             </g>
 
             <!-- Pin A -->
@@ -778,11 +824,12 @@
               aria-label="Pin support A"
               filter="url(#castShadow)"
             >
+              <title>Pin A — support reactions (click to inspect)</title>
               <path d="M88 145 L118 160 L147 148 L132 172 L103 172 Z" fill="url(#frameGreen)" stroke="#0f172a" stroke-width="1.5" />
               <circle cx="118" cy="161" r="7.8" fill="#facc15" stroke="#0f172a" stroke-width="1.7" />
               <circle cx="115.8" cy="158.8" r="2.3" fill="#fef9c3" fill-opacity="0.82" />
               <circle cx="118" cy="161" r="2.6" fill="#0f172a" />
-              <text x="131" y="180" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">A</text>
+              <text class="svg-label-halo" x="131" y="181" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">A</text>
             </g>
 
             <!-- Angle Callout at B (60 deg from vertical) -->
@@ -790,7 +837,7 @@
             <line x1="94.5" y1="146" x2="140" y2="90" stroke="#0f172a" stroke-width="1.15" />
             <path d="M94.5 92 A54 54 0 0 1 122 104" fill="none" stroke="#0f172a" stroke-width="1.25" />
             <polygon points="122,104 114,103 118,97" fill="#0f172a" />
-            <text x="72" y="84" font-size="13" font-weight="700" fill="#0f172a">60°</text>
+            <text class="svg-label-halo" x="70" y="84" font-size="13" font-weight="700" fill="#0f172a">60°</text>
 
             <!-- Stepped Offset Handle Arm, E, D, Grip, Hand & Orthogonal Dimensions -->
             <g id="svgDynamicLayer"></g>
@@ -917,10 +964,10 @@
       const byId = (id) => document.getElementById(id);
       const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
       const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
+      const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
       let activePartId = null;
       let latestState = null;
-      const rafQueue = new WeakMap();
 
       function parseNum(id) {
         const el = byId(id);
@@ -934,28 +981,21 @@
         return el;
       }
 
-      function renderMath(target) {
-        if (!target) return;
-        const prev = rafQueue.get(target);
-        if (prev) cancelAnimationFrame(prev);
+      function addSvgTitle(parent, text) {
+        const title = createSvgEl("title");
+        title.textContent = text;
+        parent.appendChild(title);
+      }
 
-        const run = () => {
-          if (typeof window.renderMathInElement === "function") {
-            window.renderMathInElement(target, {
-              delimiters: [
-                { left: "$$", right: "$$", display: true },
-                { left: "$", right: "$", display: false }
-              ],
-              throwOnError: false
-            });
-          }
-        };
-        run();
-        const handle = requestAnimationFrame(() => {
-          rafQueue.delete(target);
-          run();
+      function renderMath(target) {
+        if (!target || typeof window.renderMathInElement !== "function") return;
+        window.renderMathInElement(target, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
         });
-        rafQueue.set(target, handle);
       }
 
       function setupBackButton() {
@@ -980,6 +1020,10 @@
         if (!box) return;
         box.textContent = latexStr;
         renderMath(box);
+      }
+
+      function getDefaultSummary(s) {
+        return String.raw`Link $BC$ carries compressive force $F_{BC} = ${fmt(s.Fbc, 2)}\,\text{N}$ and pin $A$ carries resultant $F_A = ${fmt(s.Fa, 2)}\,\text{N}$.`;
       }
 
       function getPartMessage(id, s) {
@@ -1008,12 +1052,15 @@
           node.classList.toggle("is-active", isSelected);
           node.setAttribute("aria-pressed", String(isSelected));
         });
+        const resetBtn = byId("resetSelectionBtn");
+        if (resetBtn) resetBtn.disabled = activePartId === null;
       }
 
       function selectPart(id) {
-        activePartId = id;
+        activePartId = activePartId === id ? null : id;
         syncInteractiveSelection();
-        const msg = getPartMessage(id, latestState);
+        if (!latestState) return;
+        const msg = activePartId ? getPartMessage(activePartId, latestState) : getDefaultSummary(latestState);
         if (msg) setCalloutText(msg);
       }
 
@@ -1033,11 +1080,26 @@
         ["svgFrame", "svgLinkBC", "svgPinA"].forEach((id) => {
           attachInteractiveHandlers(byId(id));
         });
+        const resetBtn = byId("resetSelectionBtn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            activePartId = null;
+            syncInteractiveSelection();
+            if (latestState) setCalloutText(getDefaultSummary(latestState));
+          });
+        }
       }
 
-      function addArrowLine(parent, x1, y1, x2, y2, stroke = "#334155", headSize = 6) {
+      function addArrowLine(parent, x1, y1, x2, y2, stroke = "#475569", headSize = 5.5) {
         parent.appendChild(
-          createSvgEl("line", { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke, "stroke-width": "1.05" })
+          createSvgEl("line", {
+            x1: x1.toFixed(1),
+            y1: y1.toFixed(1),
+            x2: x2.toFixed(1),
+            y2: y2.toFixed(1),
+            stroke,
+            "stroke-width": "1.05"
+          })
         );
         const drawHead = (tx, ty, fx, fy) => {
           const a = Math.atan2(ty - fy, tx - fx);
@@ -1083,12 +1145,12 @@
         });
 
         // Stepped offset handle geometry in orthogonal (s, n) coordinates
-        const drop = -92;       // total perpendicular drop from upper to lower centerline
-        const sBendTop = 114;   // end of upper straight segment
-        const sDrop = 148;      // centerline of perpendicular drop section (D)
-        const sLowerStart = 182;// start of lower parallel straight segment
-        const sGripStart = 308; // collar / start of black grip
-        const sGripEnd = 378;   // end of black grip
+        const drop = -92;
+        const sBendTop = 114;
+        const sDrop = 148;
+        const sLowerStart = 182;
+        const sGripStart = 308;
+        const sGripEnd = 378;
         const sMidGrip = (sGripStart + sGripEnd) / 2;
 
         const pE = pt(62, 0);
@@ -1181,6 +1243,7 @@
             })
           );
           const thetaLbl = createSvgEl("text", {
+            class: "svg-label-halo",
             x: (xA + 52).toFixed(1),
             y: (yA - 6).toFixed(1),
             "font-size": "12.5",
@@ -1206,29 +1269,48 @@
           })
         );
 
-        // Rubber grip sleeve + ribs
-        frag.appendChild(
-          createSvgEl("line", {
-            x1: pGripStart.x.toFixed(1),
-            y1: pGripStart.y.toFixed(1),
-            x2: pGripEnd.x.toFixed(1),
-            y2: pGripEnd.y.toFixed(1),
-            stroke: "url(#gripRubber)",
-            "stroke-width": "21",
-            "stroke-linecap": "round"
+        // Rubber grip sleeve + angle-aligned grip ribs (no pattern distortion)
+        const gripGroup = createSvgEl("g", {
+          transform: `translate(${pGripStart.x.toFixed(1)} ${pGripStart.y.toFixed(1)}) rotate(${(-thetaDeg).toFixed(1)})`
+        });
+        const gripLen = sGripEnd - sGripStart;
+        gripGroup.appendChild(
+          createSvgEl("rect", {
+            x: "0",
+            y: "-10.5",
+            width: gripLen.toFixed(1),
+            height: "21",
+            rx: "9",
+            fill: "url(#gripRubber)",
+            stroke: "#0f172a",
+            "stroke-width": "1.2"
           })
         );
-        frag.appendChild(
-          createSvgEl("line", {
-            x1: pGripStart.x.toFixed(1),
-            y1: pGripStart.y.toFixed(1),
-            x2: pGripEnd.x.toFixed(1),
-            y2: pGripEnd.y.toFixed(1),
-            stroke: "url(#gripRibs)",
-            "stroke-width": "19",
-            "stroke-linecap": "round"
-          })
-        );
+        for (let rx = 10; rx < gripLen - 6; rx += 7) {
+          gripGroup.appendChild(
+            createSvgEl("line", {
+              x1: String(rx),
+              y1: "-8.5",
+              x2: String(rx),
+              y2: "8.5",
+              stroke: "#020617",
+              "stroke-width": "1.2",
+              "stroke-opacity": "0.7"
+            })
+          );
+          gripGroup.appendChild(
+            createSvgEl("line", {
+              x1: String(rx + 1.2),
+              y1: "-8.5",
+              x2: String(rx + 1.2),
+              y2: "8.5",
+              stroke: "#94a3b8",
+              "stroke-width": "0.5",
+              "stroke-opacity": "0.35"
+            })
+          );
+        }
+        frag.appendChild(gripGroup);
 
         // Hand gripping the handle (oriented in local frame)
         const hand = createSvgEl("g", {
@@ -1274,19 +1356,21 @@
           "aria-pressed": String(activePartId === "svgCutE"),
           "aria-label": "Section E along handle arm"
         });
+        addSvgTitle(cutE, "Section E — 50 mm from pin A (click to inspect)");
         cutE.appendChild(
           createSvgEl("circle", {
             cx: pE.x.toFixed(1),
             cy: pE.y.toFixed(1),
-            r: "4.2",
+            r: "4.5",
             fill: "#0f172a",
             stroke: "#ffffff",
-            "stroke-width": "1.2"
+            "stroke-width": "1.3"
           })
         );
         const eLbl = createSvgEl("text", {
+          class: "svg-label-halo",
           x: (pE.x - 14).toFixed(1),
-          y: (pE.y - 7).toFixed(1),
+          y: (pE.y - 8).toFixed(1),
           "font-size": "13.5",
           "font-style": "italic",
           "font-weight": "700",
@@ -1307,17 +1391,19 @@
           "aria-pressed": String(activePartId === "svgCutD"),
           "aria-label": "Cross section D along handle arm"
         });
+        addSvgTitle(cutD, "Cross section D — internal N_D, V_D, M_D (click to inspect)");
         cutD.appendChild(
           createSvgEl("circle", {
             cx: pD.x.toFixed(1),
             cy: pD.y.toFixed(1),
-            r: "5.5",
+            r: "5.8",
             fill: "#0284c7",
             stroke: "#ffffff",
-            "stroke-width": "1.5"
+            "stroke-width": "1.6"
           })
         );
         const dLbl = createSvgEl("text", {
+          class: "svg-label-halo",
           x: (pD.x - 20).toFixed(1),
           y: (pD.y + 6).toFixed(1),
           "font-size": "14",
@@ -1341,6 +1427,7 @@
           "aria-pressed": String(activePartId === "svgLoadP"),
           "aria-label": "Applied handle force P"
         });
+        addSvgTitle(loadG, `Applied handle force P = ${fmt(P, 2)} N (click to inspect)`);
         loadG.appendChild(
           createSvgEl("line", {
             x1: pTail.x.toFixed(1),
@@ -1364,8 +1451,9 @@
           })
         );
         const pLbl = createSvgEl("text", {
-          x: (pTail.x - 18).toFixed(1),
-          y: (pTail.y - 8).toFixed(1),
+          class: "svg-label-halo",
+          x: clamp(pTail.x - 18, 12, 540).toFixed(1),
+          y: clamp(pTail.y - 8, 18, 355).toFixed(1),
           "font-size": "13.5",
           "font-weight": "700",
           fill: "#991b1b"
@@ -1395,7 +1483,12 @@
         const d100m2 = pt(sDrop, 48);
         addArrowLine(dims, d100m1.x, d100m1.y, d100m2.x, d100m2.y, "#475569", 5.5);
         const t100Top = pt(sDrop * 0.45, 58);
-        const el100Top = createSvgEl("text", { x: (t100Top.x - 16).toFixed(1), y: t100Top.y.toFixed(1), stroke: "none" });
+        const el100Top = createSvgEl("text", {
+          class: "svg-label-halo",
+          x: clamp(t100Top.x - 16, 10, 540).toFixed(1),
+          y: clamp(t100Top.y, 16, 355).toFixed(1),
+          stroke: "none"
+        });
         el100Top.textContent = "100 mm";
         dims.appendChild(el100Top);
 
@@ -1415,11 +1508,21 @@
         addArrowLine(dims, dr50a.x, dr50a.y, dr50b.x, dr50b.y, "#475569", 5);
         addArrowLine(dims, dr50b.x, dr50b.y, dr100b.x, dr100b.y, "#475569", 5);
         const t50 = pt(sDrop + 48, -14);
-        const el50 = createSvgEl("text", { x: t50.x.toFixed(1), y: t50.y.toFixed(1), stroke: "none" });
+        const el50 = createSvgEl("text", {
+          class: "svg-label-halo",
+          x: clamp(t50.x, 10, 545).toFixed(1),
+          y: clamp(t50.y, 16, 355).toFixed(1),
+          stroke: "none"
+        });
         el50.textContent = "50 mm";
         dims.appendChild(el50);
         const t100Side = pt(sDrop + 48, -64);
-        const el100Side = createSvgEl("text", { x: t100Side.x.toFixed(1), y: t100Side.y.toFixed(1), stroke: "none" });
+        const el100Side = createSvgEl("text", {
+          class: "svg-label-halo",
+          x: clamp(t100Side.x, 10, 545).toFixed(1),
+          y: clamp(t100Side.y, 16, 355).toFixed(1),
+          stroke: "none"
+        });
         el100Side.textContent = "100 mm";
         dims.appendChild(el100Side);
 
@@ -1440,11 +1543,21 @@
         addArrowLine(dims, lA.x, lA.y, lD.x, lD.y, "#475569", 5.5);
         addArrowLine(dims, lD.x, lD.y, lP.x, lP.y, "#475569", 5.5);
         const t200 = pt(sDrop * 0.5, nDimBot - 12);
-        const el200 = createSvgEl("text", { x: (t200.x - 18).toFixed(1), y: t200.y.toFixed(1), stroke: "none" });
+        const el200 = createSvgEl("text", {
+          class: "svg-label-halo",
+          x: clamp(t200.x - 18, 12, 540).toFixed(1),
+          y: clamp(t200.y, 16, 355).toFixed(1),
+          stroke: "none"
+        });
         el200.textContent = "200 mm";
         dims.appendChild(el200);
         const t300 = pt((sDrop + sMidGrip) * 0.5, nDimBot - 12);
-        const el300 = createSvgEl("text", { x: (t300.x - 18).toFixed(1), y: t300.y.toFixed(1), stroke: "none" });
+        const el300 = createSvgEl("text", {
+          class: "svg-label-halo",
+          x: clamp(t300.x - 18, 12, 540).toFixed(1),
+          y: clamp(t300.y, 16, 355).toFixed(1),
+          stroke: "none"
+        });
         el300.textContent = `${fmt(Lseg, 0)} mm`;
         dims.appendChild(el300);
 
@@ -1511,14 +1624,9 @@
         const state = { P, thetaDeg, Lseg, Fbc, Ax, Ay, Fa, Nd, Vd, Md };
         updateDiagram(state);
 
-        if (activePartId) {
-          const msg = getPartMessage(activePartId, state);
-          if (msg) setCalloutText(msg);
-        } else {
-          setCalloutText(
-            String.raw`Link $BC$ carries compressive force $F_{BC} = ${fmt(Fbc, 2)}\,\text{N}$ and pin $A$ carries resultant $F_A = ${fmt(Fa, 2)}\,\text{N}$.`
-          );
-        }
+        setCalloutText(
+          activePartId ? getPartMessage(activePartId, state) : getDefaultSummary(state)
+        );
 
         const steps = [
           {
