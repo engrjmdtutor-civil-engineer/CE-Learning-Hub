@@ -519,9 +519,6 @@
       font-size: 0.92rem;
       color: var(--text-main);
       font-variant-numeric: tabular-nums;
-      position: static;
-      transform: none;
-      user-select: text;
     }
 
     .step-card {
@@ -532,9 +529,6 @@
       line-height: 1.68;
       overflow-x: auto;
       overflow-wrap: anywhere;
-      position: static;
-      transform: none;
-      user-select: text;
     }
 
     .step-badge {
@@ -1433,7 +1427,6 @@
         const sMidGrip = 343 * armScale;
         const gripLen = 70;
         const sGripStart = Math.max(120, sMidGrip - gripLen / 2);
-        const sGripEnd = sGripStart + gripLen;
 
         // Position drop section D based on L_D / d_P ratio (default 300/500 = 0.6 -> sDrop ≈ 148)
         const ratio = clamp((dArm - Lseg) / dArm, 0.18, 0.78);
@@ -1452,7 +1445,6 @@
         const cBot2 = pt(sDrop + 12, drop);
         const pLowerStart = pt(sLowerStart, drop);
         const pGripStart = pt(sGripStart, drop);
-        const pGripEnd = pt(sGripEnd, drop);
 
         const dArmPath = [
           `M ${xA.toFixed(1)} ${yA.toFixed(1)}`,
