@@ -627,10 +627,15 @@
                 <stop offset="100%" stop-color="#1e293b" stop-opacity="0.25" />
               </linearGradient>
               <linearGradient id="steelTube" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f1f5f9" />
-                <stop offset="28%" stop-color="#cbd5e1" />
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="25%" stop-color="#cbd5e1" />
                 <stop offset="68%" stop-color="#475569" />
                 <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+              <linearGradient id="collarSteel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="55%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#1e293b" />
               </linearGradient>
               <linearGradient id="gripRubber" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#475569" />
@@ -678,7 +683,6 @@
                 stroke-width="2"
                 stroke-linejoin="round"
               />
-              <!-- Cast bevel highlight & bolt bosses -->
               <path
                 d="M78 338 L78 323 L69 319 L69 312 L82 307 L82 274 L71 267 L71 226 L89 215 L102 199 L102 179 L129 179"
                 fill="none"
@@ -689,19 +693,16 @@
               <circle cx="187" cy="331" r="2.2" fill="#355248" stroke="#0f172a" stroke-width="1" />
               <circle cx="179" cy="233" r="2.4" fill="#355248" stroke="#0f172a" stroke-width="1" />
 
-              <!-- Throat cutout -->
               <path
                 d="M74 271 L155 271 L155 308 L78 308"
                 fill="#f8fafc"
                 stroke="#1e293b"
                 stroke-width="1.6"
               />
-              <!-- Plunger shaft & stud bar -->
               <rect x="106" y="158" width="19" height="154" fill="url(#plungerSteel)" stroke="#0f172a" stroke-width="1.4" />
               <rect x="101" y="306" width="29" height="7" rx="1" fill="#475569" stroke="#0f172a" stroke-width="1.2" />
               <rect x="33" y="297" width="93" height="8" rx="1" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4" />
               <line x1="34" y1="299" x2="125" y2="299" stroke="#ffffff" stroke-width="1" stroke-opacity="0.7" />
-              <!-- Collar & clevis ears -->
               <rect x="100" y="151" width="31" height="9" rx="2" fill="#4f7366" stroke="#0f172a" stroke-width="1.3" />
               <rect x="85" y="202" width="18" height="44" rx="4" fill="#62897b" stroke="#0f172a" stroke-width="1.4" />
             </g>
@@ -1011,28 +1012,57 @@
         const nx = sinT;
         const ny = -cosT;
 
+        const pt = (s, n) => ({
+          x: 118 + s * cosT + n * nx,
+          y: 161 - s * sinT + n * ny
+        });
+
         const xA = 118;
         const yA = 161;
-        const pE = { x: xA + 42 * cosT, y: yA - 42 * sinT };
-        const pBend1 = { x: xA + 108 * cosT, y: yA - 108 * sinT };
-        const pPeak = { x: pBend1.x + 26 * cosT + 18 * nx, y: pBend1.y - 26 * sinT + 18 * ny };
-        const pBend2 = { x: pPeak.x + 74 * cosT - 12 * nx, y: pPeak.y - 74 * sinT - 12 * ny };
-        const pValley = { x: pBend2.x + 28 * cosT - 58 * nx, y: pBend2.y - 28 * sinT - 58 * ny };
-        const pBend3 = { x: pValley.x + 42 * cosT + 18 * nx, y: pValley.y - 42 * sinT + 18 * ny };
-        const pGripStart = { x: pBend3.x + 195 * cosT, y: pBend3.y - 195 * sinT };
-        const pGripEnd = { x: pGripStart.x + 62 * cosT, y: pGripStart.y - 62 * sinT };
+        const pE = pt(42, 0);
+
+        // Smooth forged/tubular lever handle curve in local (s, n) coordinates
+        const p1 = pt(96, 0);
+        const c1a = pt(124, 0);
+        const c1b = pt(134, 24);
+        const p2 = pt(166, 24);
+        const c2a = pt(194, 24);
+        const c2b = pt(204, 10);
+        const p3 = pt(232, -26);
+        const c3a = pt(254, -56);
+        const c3b = pt(276, -56);
+        const p4 = pt(302, -24);
+        const c4a = pt(320, 0);
+        const c4b = pt(336, 0);
+        const pGripStart = pt(368, 0);
+        const pGripEnd = pt(452, 0);
 
         const dArm = [
           `M ${xA.toFixed(1)} ${yA.toFixed(1)}`,
-          `L ${pBend1.x.toFixed(1)} ${pBend1.y.toFixed(1)}`,
-          `Q ${pPeak.x.toFixed(1)} ${pPeak.y.toFixed(1)} ${pBend2.x.toFixed(1)} ${pBend2.y.toFixed(1)}`,
-          `L ${pValley.x.toFixed(1)} ${pValley.y.toFixed(1)}`,
-          `Q ${pBend3.x.toFixed(1)} ${pBend3.y.toFixed(1)} ${pGripStart.x.toFixed(1)} ${pGripStart.y.toFixed(1)}`
+          `L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`,
+          `C ${c1a.x.toFixed(1)} ${c1a.y.toFixed(1)}, ${c1b.x.toFixed(1)} ${c1b.y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`,
+          `C ${c2a.x.toFixed(1)} ${c2a.y.toFixed(1)}, ${c2b.x.toFixed(1)} ${c2b.y.toFixed(1)}, ${p3.x.toFixed(1)} ${p3.y.toFixed(1)}`,
+          `C ${c3a.x.toFixed(1)} ${c3a.y.toFixed(1)}, ${c3b.x.toFixed(1)} ${c3b.y.toFixed(1)}, ${p4.x.toFixed(1)} ${p4.y.toFixed(1)}`,
+          `C ${c4a.x.toFixed(1)} ${c4a.y.toFixed(1)}, ${c4b.x.toFixed(1)} ${c4b.y.toFixed(1)}, ${pGripStart.x.toFixed(1)} ${pGripStart.y.toFixed(1)}`
         ].join(" ");
 
         const frag = document.createDocumentFragment();
 
-        // Curved handle arm with machined specular highlight
+        // Grounded shadow beneath the handle curve
+        frag.appendChild(
+          createSvgEl("path", {
+            d: dArm,
+            fill: "none",
+            stroke: "#0f172a",
+            "stroke-opacity": "0.14",
+            "stroke-width": "18",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round",
+            transform: "translate(2 5)"
+          })
+        );
+
+        // Curved handle arm casing + steel tube + specular highlight
         frag.appendChild(
           createSvgEl("path", {
             d: dArm,
@@ -1058,15 +1088,31 @@
             d: dArm,
             fill: "none",
             stroke: "#ffffff",
-            "stroke-opacity": "0.35",
+            "stroke-opacity": "0.42",
             "stroke-width": "2.2",
             "stroke-linecap": "round",
             "stroke-linejoin": "round",
-            transform: "translate(0 -2.4)"
+            transform: `translate(${(2.4 * nx).toFixed(2)} ${(2.4 * ny).toFixed(2)})`
           })
         );
 
-        // Grip sleeve + end cap + ribs
+        // Machined collar ring where steel tube seats into the grip
+        const collarP = pt(368, 0);
+        frag.appendChild(
+          createSvgEl("rect", {
+            x: (collarP.x - 5).toFixed(1),
+            y: (collarP.y - 12.5).toFixed(1),
+            width: "10",
+            height: "25",
+            rx: "2.5",
+            fill: "url(#collarSteel)",
+            stroke: "#0f172a",
+            "stroke-width": "1.3",
+            transform: `rotate(${(-thetaDeg).toFixed(1)} ${collarP.x.toFixed(1)} ${collarP.y.toFixed(1)})`
+          })
+        );
+
+        // Grip sleeve + ribs + rounded end cap
         frag.appendChild(
           createSvgEl("line", {
             x1: pGripStart.x.toFixed(1),
@@ -1074,7 +1120,7 @@
             x2: pGripEnd.x.toFixed(1),
             y2: pGripEnd.y.toFixed(1),
             stroke: "url(#gripRubber)",
-            "stroke-width": "22",
+            "stroke-width": "22.5",
             "stroke-linecap": "round"
           })
         );
@@ -1161,8 +1207,9 @@
 
         // Cut D marker (locked reference position)
         const dScale = Math.min(1.2, Math.max(0.75, Lseg / 300));
-        const xD = pBend2.x + (dScale - 1) * 16 * cosT;
-        const yD = pBend2.y - (dScale - 1) * 16 * sinT;
+        const pD = pt(254 + (dScale - 1) * 16, -56);
+        const xD = pD.x;
+        const yD = pD.y;
 
         const cutD = createSvgEl("g", {
           id: "svgCutD",
