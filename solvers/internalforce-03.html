@@ -259,7 +259,7 @@
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 470 / 250;
+      aspect-ratio: 480 / 260;
       user-select: none;
     }
 
@@ -500,18 +500,18 @@
         <figure class="diagram-panel">
           <svg
             id="frameSvg"
-            viewBox="0 0 470 250"
+            viewBox="0 0 480 260"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
-            aria-label="Pin-connected beam AE with point load at A, inclined member AB, horizontal member BC, vertical member BD, section G, and triangular distributed load peaking at D and tapering to zero at E."
+            aria-label="Pin-connected beam AE with point load at A, inclined member AB, horizontal member BC, vertical member BD, section G, and downward triangular distributed load peaking at D and tapering to zero at E."
           >
             <defs>
               <pattern id="wallHatchC" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                 <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.35" />
               </pattern>
               <linearGradient id="beamGirderGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#d97706" />
-                <stop offset="55%" stop-color="#b45309" />
+                <stop offset="0%" stop-color="#c97a2b" />
+                <stop offset="55%" stop-color="#a85c1b" />
                 <stop offset="100%" stop-color="#78350f" />
               </linearGradient>
               <linearGradient id="strutSteelGrad" x1="0" y1="0" x2="1" y2="1">
@@ -542,71 +542,81 @@
 
             <!-- Wall Support at C -->
             <g id="svgWallC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pinned wall support at C">
-              <rect x="378" y="64" width="9" height="44" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4" />
-              <rect x="387" y="64" width="9" height="44" fill="url(#wallHatchC)" opacity="0.9" />
+              <rect x="378" y="54" width="9" height="44" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4" />
+              <rect x="387" y="54" width="9" height="44" fill="url(#wallHatchC)" opacity="0.9" />
+            </g>
+
+            <!-- Wall Support at E -->
+            <g id="svgWallE" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pinned wall support at E">
+              <rect x="378" y="114" width="9" height="44" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4" />
+              <rect x="387" y="114" width="9" height="44" fill="url(#wallHatchC)" opacity="0.9" />
+              <path d="M 378 124 L 368 128 L 368 144 L 378 148 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.2" />
             </g>
 
             <!-- Link BC and Struts AB, BD -->
-            <line id="memberBC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Horizontal tension link BC" x1="186" y1="84" x2="378" y2="84" stroke="url(#strutSteelGrad)" stroke-width="4.2" stroke-linecap="round" />
-            <line id="memberAB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Inclined strut AB" x1="68" y1="142" x2="186" y2="84" stroke="url(#strutSteelGrad)" stroke-width="4.2" stroke-linecap="round" />
-            <line id="memberBD" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Vertical hanger strut BD" x1="186" y1="84" x2="186" y2="142" stroke="url(#strutSteelGrad)" stroke-width="3.6" stroke-linecap="round" />
+            <line id="memberBC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Horizontal tension link BC" x1="186" y1="74" x2="378" y2="74" stroke="url(#strutSteelGrad)" stroke-width="4.2" stroke-linecap="round" />
+            <line id="memberAB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Inclined strut AB" x1="68" y1="132" x2="186" y2="74" stroke="url(#strutSteelGrad)" stroke-width="4.2" stroke-linecap="round" />
+            <line id="memberBD" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Vertical hanger strut BD" x1="186" y1="74" x2="186" y2="132" stroke="url(#strutSteelGrad)" stroke-width="3.6" stroke-linecap="round" />
 
-            <!-- Beam AE with soffit shadow -->
-            <rect x="70" y="153" width="304" height="3.2" rx="1.5" fill="#0f172a" opacity="0.16" />
-            <rect x="68" y="142" width="306" height="11" fill="url(#beamGirderGrad)" stroke="#0f172a" stroke-width="1.4" />
+            <!-- Clevis Brackets at A and D -->
+            <rect id="svgBracketA" x="62" y="128" width="12" height="17" rx="2.5" fill="#64748b" stroke="#0f172a" stroke-width="1.1" opacity="0.85" />
+            <rect id="svgBracketD" x="180" y="128" width="12" height="17" rx="2.5" fill="#64748b" stroke="#0f172a" stroke-width="1.1" opacity="0.85" />
+
+            <!-- Beam AE -->
+            <rect x="68" y="132" width="306" height="11" fill="url(#beamGirderGrad)" stroke="#0f172a" stroke-width="1.4" />
 
             <!-- Dynamic Triangular Load & Cut G -->
             <g id="svgDynamicLayer"></g>
 
             <!-- Joint Pins & Labels -->
             <g id="svgPinA" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pin joint A">
-              <circle cx="68" cy="147.5" r="4.3" fill="url(#pinCapGrad)" stroke="#0a192f" stroke-width="1.5" />
-              <text x="68" y="167" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">A</text>
+              <circle cx="68" cy="137.5" r="4.3" fill="url(#pinCapGrad)" stroke="#0a192f" stroke-width="1.5" />
+              <text x="64" y="159" font-size="11.5" font-weight="700" font-style="italic" fill="#0a192f" text-anchor="end">A</text>
             </g>
 
             <g id="svgPinBGroup" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pin joint B connecting BC, AB, and BD">
-              <circle id="svgPinB" cx="186" cy="84" r="4.6" fill="url(#pinDarkGrad)" stroke="#0a192f" stroke-width="1.4" />
-              <text id="svgLabelB" x="186" y="76" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">B</text>
+              <circle id="svgPinB" cx="186" cy="74" r="4.8" fill="url(#pinDarkGrad)" stroke="#0a192f" stroke-width="1.4" />
+              <text id="svgLabelB" x="186" y="65" font-size="11.5" font-weight="700" font-style="italic" fill="#0a192f" text-anchor="middle">B</text>
             </g>
 
             <g id="svgPinCGroup" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pin support C">
-              <circle id="svgPinC" cx="378" cy="84" r="4.3" fill="url(#pinCapGrad)" stroke="#0a192f" stroke-width="1.5" />
-              <text id="svgLabelC" x="372" y="76" font-size="11" font-weight="700" fill="#0a192f" text-anchor="end">C</text>
+              <circle id="svgPinC" cx="378" cy="74" r="4.3" fill="url(#pinCapGrad)" stroke="#0a192f" stroke-width="1.5" />
+              <text id="svgLabelC" x="403" y="70" font-size="11.5" font-weight="700" font-style="italic" fill="#0a192f" text-anchor="start">C</text>
             </g>
 
             <g id="svgPinDGroup" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pin joint D">
-              <circle id="svgPinD" cx="186" cy="147.5" r="4" fill="url(#pinCapGrad)" stroke="#0a192f" stroke-width="1.5" />
-              <text id="svgLabelD" x="195" y="166" font-size="11" font-weight="700" fill="#0a192f">D</text>
+              <circle id="svgPinD" cx="186" cy="137.5" r="4" fill="url(#pinCapGrad)" stroke="#0a192f" stroke-width="1.5" />
+              <text id="svgLabelD" x="197" y="157" font-size="11.5" font-weight="700" font-style="italic" fill="#0a192f">D</text>
             </g>
 
-            <g id="svgPinE" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Free end E of beam">
-              <circle cx="374" cy="147.5" r="4.3" fill="url(#pinCapGrad)" stroke="#0a192f" stroke-width="1.5" />
-              <text x="374" y="167" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">E</text>
+            <g id="svgPinE" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pin support E of beam">
+              <circle cx="374" cy="137.5" r="4.3" fill="url(#pinCapGrad)" stroke="#0a192f" stroke-width="1.5" />
+              <text x="366" y="120" font-size="11.5" font-weight="700" font-style="italic" fill="#0a192f" text-anchor="end">E</text>
             </g>
 
             <!-- Load PA at A -->
             <g id="svgLoadPAGroup" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Concentrated downward load PA at A">
-              <rect x="44" y="84" width="48" height="62" fill="transparent" />
-              <line x1="68" y1="102" x2="68" y2="135" stroke="#dc2626" stroke-width="2.2" />
-              <polygon points="68,141 64,133 72,133" fill="#dc2626" />
-              <text id="svgLoadPA" x="68" y="96" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">1500 lb</text>
+              <rect x="44" y="74" width="48" height="62" fill="transparent" />
+              <line x1="68" y1="92" x2="68" y2="125" stroke="#0f172a" stroke-width="2.4" />
+              <polygon points="68,131 63.5,122.5 72.5,122.5" fill="#0f172a" />
+              <text id="svgLoadPA" x="68" y="86" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">1500 lb</text>
             </g>
 
             <!-- Height Dimension hB -->
-            <line id="svgDimHBLine" x1="398" y1="84" x2="398" y2="142" stroke="#334155" stroke-width="1.2" />
-            <line id="svgDimHBTopTick" x1="394" y1="84" x2="402" y2="84" stroke="#334155" stroke-width="1.2" />
-            <line id="svgDimHBBotTick" x1="394" y1="142" x2="402" y2="142" stroke="#334155" stroke-width="1.2" />
-            <text id="svgDimHB" x="405" y="117" font-size="10.5" font-weight="700" fill="#334155">3.00 ft</text>
+            <line id="svgDimHBLine" x1="414" y1="74" x2="414" y2="132" stroke="#334155" stroke-width="1.2" />
+            <line id="svgDimHBTopTick" x1="409" y1="74" x2="419" y2="74" stroke="#334155" stroke-width="1.2" />
+            <line id="svgDimHBBotTick" x1="409" y1="132" x2="419" y2="132" stroke="#334155" stroke-width="1.2" />
+            <text id="svgDimHB" x="424" y="107" font-size="10.5" font-weight="700" fill="#334155">3.00 ft</text>
 
             <!-- Bottom Dimensions -->
-            <line x1="68" y1="224" x2="374" y2="224" stroke="#334155" stroke-width="1.3" />
-            <line x1="68" y1="219" x2="68" y2="229" stroke="#334155" stroke-width="1.2" />
-            <line id="svgDimTickG" x1="129.2" y1="219" x2="129.2" y2="229" stroke="#334155" stroke-width="1.2" />
-            <line id="svgDimTickD" x1="190.4" y1="219" x2="190.4" y2="229" stroke="#334155" stroke-width="1.2" />
-            <line x1="374" y1="219" x2="374" y2="229" stroke="#334155" stroke-width="1.2" />
-            <text id="svgDimAG" x="98.6" y="240" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2.00 ft</text>
-            <text id="svgDimGD" x="159.8" y="240" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2.00 ft</text>
-            <text id="svgDimDE" x="282.2" y="240" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">6.00 ft</text>
+            <line x1="68" y1="234" x2="374" y2="234" stroke="#334155" stroke-width="1.3" />
+            <line x1="68" y1="229" x2="68" y2="239" stroke="#334155" stroke-width="1.2" />
+            <line id="svgDimTickG" x1="129.2" y1="229" x2="129.2" y2="239" stroke="#334155" stroke-width="1.2" />
+            <line id="svgDimTickD" x1="190.4" y1="229" x2="190.4" y2="239" stroke="#334155" stroke-width="1.2" />
+            <line x1="374" y1="229" x2="374" y2="239" stroke="#334155" stroke-width="1.2" />
+            <text id="svgDimAG" x="98.6" y="250" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2.00 ft</text>
+            <text id="svgDimGD" x="159.8" y="250" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2.00 ft</text>
+            <text id="svgDimDE" x="282.2" y="250" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">6.00 ft</text>
           </svg>
           <div id="schematicCallout" class="callout-strip" aria-live="polite"></div>
           <figcaption class="diagram-caption">
@@ -767,6 +777,8 @@
             return String.raw`$\text{Vertical Strut } BD \text{ (} h_B = ${fmt(hb, 2)}\,\text{ft}\text{)}: F_{BD} = ${fmt(Fbd, 2)}\,\text{lb}\uparrow.$`;
           case "supportC":
             return String.raw`$\text{Pin Support } C: \text{anchors link } BC \text{ at elevation } h_B = ${fmt(hb, 2)}\,\text{ft}.$`;
+          case "supportE":
+            return String.raw`$\text{Pin Support } E: \text{anchors right end of beam } AE \text{ to wall}.$`;
           case "cutG":
             return String.raw`$\text{Section } G \text{ (} x_G = ${fmt(lag, 2)}\,\text{ft}\text{)}: N_G = ${fmt(Ng, 2)}\,\text{lb},\; V_G = ${fmt(Vg, 2)}\,\text{lb},\; M_G = ${fmt(Mg, 2)}\,\text{lb}\cdot\text{ft}.$`;
           default:
@@ -778,13 +790,14 @@
         const map = [
           { id: "svgWallC", key: "supportC" },
           { id: "svgPinCGroup", key: "supportC" },
+          { id: "svgWallE", key: "supportE" },
           { id: "memberBC", key: "memberBC" },
           { id: "memberAB", key: "memberAB" },
           { id: "memberBD", key: "memberBD" },
           { id: "svgPinA", key: "memberAB" },
           { id: "svgPinBGroup", key: "memberBD" },
           { id: "svgPinDGroup", key: "memberBD" },
-          { id: "svgPinE", key: "loadWD" },
+          { id: "svgPinE", key: "supportE" },
           { id: "svgLoadPAGroup", key: "loadPA" },
           { id: "svgLoadWDGroup", key: "loadWD" },
           { id: "svgCutGGroup", key: "cutG" }
@@ -825,13 +838,14 @@
       function setupStaticSchematicInteractions() {
         bindSvgAction(byId("svgWallC"), "supportC");
         bindSvgAction(byId("svgPinCGroup"), "supportC");
+        bindSvgAction(byId("svgWallE"), "supportE");
         bindSvgAction(byId("memberBC"), "memberBC");
         bindSvgAction(byId("memberAB"), "memberAB");
         bindSvgAction(byId("memberBD"), "memberBD");
         bindSvgAction(byId("svgPinA"), "memberAB");
         bindSvgAction(byId("svgPinBGroup"), "memberBD");
         bindSvgAction(byId("svgPinDGroup"), "memberBD");
-        bindSvgAction(byId("svgPinE"), "loadWD");
+        bindSvgAction(byId("svgPinE"), "supportE");
         bindSvgAction(byId("svgLoadPAGroup"), "loadPA");
       }
 
@@ -844,13 +858,14 @@
         const xG = Math.min(xEnd - 12, Math.max(xStart + 12, xStart + (lag / totalL) * wSpan));
         const xD = Math.min(xEnd - 8, Math.max(xG + 8, xStart + ((lag + lgd) / totalL) * wSpan));
         const xE = xEnd;
-        const yBeamTop = 142;
-        const yBeamMid = 147.5;
+        const yBeamTop = 132;
+        const yBeamBot = 143;
+        const yBeamMid = 137.5;
 
         const spanAD = Math.max(lag + lgd, 0.1);
         const yB = Math.max(
-          54,
-          yBeamTop - Math.min(78, Math.max(36, (hb / spanAD) * (xD - xStart) * 0.72))
+          46,
+          yBeamTop - Math.min(72, Math.max(34, (hb / spanAD) * (xD - xStart) * 0.72))
         );
 
         const mBC = byId("memberBC");
@@ -876,6 +891,11 @@
           mBD.setAttribute("y2", String(yBeamTop));
         }
 
+        const brA = byId("svgBracketA");
+        const brD = byId("svgBracketD");
+        if (brA) brA.setAttribute("x", (xStart - 6).toFixed(1));
+        if (brD) brD.setAttribute("x", (xD - 6).toFixed(1));
+
         const pinB = byId("svgPinB");
         const lblB = byId("svgLabelB");
         if (pinB) {
@@ -884,7 +904,7 @@
         }
         if (lblB) {
           lblB.setAttribute("x", xD.toFixed(1));
-          lblB.setAttribute("y", (yB - 8).toFixed(1));
+          lblB.setAttribute("y", (yB - 9).toFixed(1));
         }
 
         const pinC = byId("svgPinC");
@@ -894,8 +914,7 @@
           pinC.setAttribute("cy", yB.toFixed(1));
         }
         if (lblC) {
-          lblC.setAttribute("x", String(PIN_C_X - 6));
-          lblC.setAttribute("y", (yB - 8).toFixed(1));
+          lblC.setAttribute("y", (yB - 4).toFixed(1));
         }
 
         const pinD = byId("svgPinD");
@@ -905,8 +924,8 @@
           pinD.setAttribute("cy", String(yBeamMid));
         }
         if (lblD) {
-          lblD.setAttribute("x", (xD + 8).toFixed(1));
-          lblD.setAttribute("y", "166");
+          lblD.setAttribute("x", (xD + 10).toFixed(1));
+          lblD.setAttribute("y", "157");
         }
 
         const dimLine = byId("svgDimHBLine");
@@ -932,9 +951,9 @@
 
         const dyn = byId("svgDynamicLayer");
         if (dyn) {
-          const triHeight = we > 0 ? 32 : 0;
-          const triTopY = yBeamTop - triHeight;
-          const arrowCount = 5;
+          const triDepth = we > 0 ? 44 : 0;
+          const triBotY = yBeamBot + triDepth;
+          const arrowCount = 7;
           const frag = document.createDocumentFragment();
 
           const loadWDGroup = createSvgEl("g", {
@@ -943,32 +962,59 @@
             tabindex: "0",
             role: "button",
             "aria-pressed": "false",
-            "aria-label": "Triangular distributed load on span DE"
+            "aria-label": "Downward triangular distributed load on span DE"
           });
 
-          if (triHeight > 0 && xE > xD) {
+          if (triDepth > 0 && xE > xD) {
+            // Peak vertical arrow at D
+            loadWDGroup.appendChild(
+              createSvgEl("line", {
+                x1: xD.toFixed(1),
+                y1: String(yBeamBot),
+                x2: xD.toFixed(1),
+                y2: (triBotY - 5).toFixed(1),
+                stroke: "#0f172a",
+                "stroke-width": "1.6"
+              })
+            );
             loadWDGroup.appendChild(
               createSvgEl("polygon", {
-                points: `${xD.toFixed(1)},${yBeamTop} ${xD.toFixed(1)},${triTopY.toFixed(1)} ${xE.toFixed(1)},${yBeamTop}`,
-                fill: "rgba(220, 38, 38, 0.14)",
-                stroke: "#dc2626",
-                "stroke-width": "1.6"
+                points: `${xD.toFixed(1)},${triBotY.toFixed(1)} ${(xD - 3.2).toFixed(1)},${(triBotY - 7).toFixed(1)} ${(xD + 3.2).toFixed(1)},${(triBotY - 7).toFixed(1)}`,
+                fill: "#0f172a"
+              })
+            );
+
+            // Hypotenuse from peak at D to zero at E
+            loadWDGroup.appendChild(
+              createSvgEl("line", {
+                x1: xD.toFixed(1),
+                y1: triBotY.toFixed(1),
+                x2: xE.toFixed(1),
+                y2: String(yBeamBot),
+                stroke: "#0f172a",
+                "stroke-width": "1.2"
               })
             );
 
             for (let i = 1; i <= arrowCount; i += 1) {
               const frac = i / (arrowCount + 1);
               const ax = xD + frac * (xE - xD);
-              const topAtX = yBeamTop - (1 - frac) * triHeight;
-              if (yBeamTop - 2 > topAtX) {
+              const botAtX = yBeamBot + (1 - frac) * triDepth;
+              if (botAtX - yBeamBot > 8) {
                 loadWDGroup.appendChild(
                   createSvgEl("line", {
                     x1: ax.toFixed(1),
-                    y1: topAtX.toFixed(1),
+                    y1: String(yBeamBot),
                     x2: ax.toFixed(1),
-                    y2: (yBeamTop - 2).toFixed(1),
-                    stroke: "#dc2626",
-                    "stroke-width": "1.4"
+                    y2: (botAtX - 5).toFixed(1),
+                    stroke: "#0f172a",
+                    "stroke-width": "1.15"
+                  })
+                );
+                loadWDGroup.appendChild(
+                  createSvgEl("polygon", {
+                    points: `${ax.toFixed(1)},${botAtX.toFixed(1)} ${(ax - 2.6).toFixed(1)},${(botAtX - 6).toFixed(1)} ${(ax + 2.6).toFixed(1)},${(botAtX - 6).toFixed(1)}`,
+                    fill: "#0f172a"
                   })
                 );
               }
@@ -976,11 +1022,11 @@
           }
 
           const wdText = createSvgEl("text", {
-            x: Math.min(Math.max(xD + 4, 102), xE - 52).toFixed(1),
-            y: (triTopY - 5).toFixed(1),
+            x: Math.min(Math.max(xD - 18, 92), xE - 68).toFixed(1),
+            y: (triBotY + 14).toFixed(1),
             "font-size": "10.5",
             "font-weight": "700",
-            fill: "#dc2626",
+            fill: "#0f172a",
             "text-anchor": "start"
           });
           wdText.textContent = `${fmt(we, 0)} lb/ft`;
@@ -1002,7 +1048,7 @@
               x: (xG - 10).toFixed(1),
               y: (yBeamTop - 28).toFixed(1),
               width: "20",
-              height: "200",
+              height: "208",
               fill: "transparent"
             })
           );
@@ -1010,22 +1056,31 @@
           cutGGroup.appendChild(
             createSvgEl("line", {
               x1: xG.toFixed(1),
-              y1: (yBeamTop - 14).toFixed(1),
+              y1: (yBeamBot + 1).toFixed(1),
               x2: xG.toFixed(1),
-              y2: "172",
-              stroke: "#0284c7",
-              "stroke-width": "1.8",
-              "stroke-dasharray": "4 2"
+              y2: "229",
+              stroke: "#334155",
+              "stroke-width": "1.2"
+            })
+          );
+
+          cutGGroup.appendChild(
+            createSvgEl("circle", {
+              cx: xG.toFixed(1),
+              cy: String(yBeamMid),
+              r: "2.3",
+              fill: "#0f172a"
             })
           );
 
           const gText = createSvgEl("text", {
-            x: xG.toFixed(1),
-            y: (yBeamTop - 18).toFixed(1),
-            "font-size": "11",
+            x: (xG + 4).toFixed(1),
+            y: (yBeamTop - 5).toFixed(1),
+            "font-size": "11.5",
             "font-weight": "700",
-            fill: "#0284c7",
-            "text-anchor": "middle"
+            fontStyle: "italic",
+            fill: "#0a192f",
+            "text-anchor": "start"
           });
           gText.textContent = "G";
           cutGGroup.appendChild(gText);
