@@ -253,6 +253,9 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
     }
 
     .diagram-panel svg {
@@ -260,10 +263,39 @@
       width: 100%;
       height: auto;
       max-height: 290px;
+      user-select: none;
+    }
+
+    .interactive-part {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .interactive-part:hover,
+    .interactive-part:focus-visible {
+      filter: drop-shadow(0 0 5px rgba(30, 86, 160, 0.45));
+      outline: none;
+    }
+
+    .interactive-part[data-selected="true"] {
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.9));
+    }
+
+    .diagram-readout {
+      min-height: 2.3rem;
+      background: var(--blue-soft);
+      border: 1px solid rgba(30, 86, 160, 0.22);
+      color: var(--navy-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
     }
 
     .diagram-caption {
-      margin-top: 0.65rem;
+      margin-top: 0.1rem;
       font-size: 0.84rem;
       color: var(--text-muted);
       text-align: center;
@@ -474,6 +506,26 @@
             role="img"
             aria-label="Crane boom AB supported by pin A and two-force strut CD with suspended engine load at B and section E along AB."
           >
+            <defs>
+              <pattern id="colHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.35" />
+              </pattern>
+              <linearGradient id="boomSteelGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f59e0b" />
+                <stop offset="55%" stop-color="#d97706" />
+                <stop offset="100%" stop-color="#92400e" />
+              </linearGradient>
+              <linearGradient id="strutSteelGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#60a5fa" />
+                <stop offset="100%" stop-color="#1e3a8a" />
+              </linearGradient>
+              <radialGradient id="pinGoldGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="65%" stop-color="#facc15" />
+                <stop offset="100%" stop-color="#ca8a04" />
+              </radialGradient>
+            </defs>
+
             <!-- Coordinate Axes -->
             <line x1="22" y1="36" x2="54" y2="36" stroke="#1e56a0" stroke-width="2" />
             <polygon points="54,36 48,32.5 48,39.5" fill="#1e56a0" />
@@ -483,30 +535,44 @@
             <polygon points="22,8 18.5,14 25.5,14" fill="#1e56a0" />
             <text x="27" y="13" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
 
-            <!-- Column Support -->
-            <rect x="74" y="42" width="12" height="170" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5" />
+            <!-- Column Support (Anchored Datum) -->
+            <g id="part-columnA" class="interactive-part" tabindex="0" role="button" aria-label="Column support A">
+              <ellipse cx="80" cy="215" rx="18" ry="3.2" fill="#0f172a" opacity="0.16" />
+              <rect x="74" y="42" width="12" height="170" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5" />
+              <rect x="64" y="42" width="10" height="170" fill="url(#colHatch)" opacity="0.85" />
+            </g>
 
             <!-- Strut DC -->
-            <line id="strutLine" x1="86" y1="74" x2="276" y2="148" stroke="#1e56a0" stroke-width="4" stroke-linecap="round" />
-            <circle id="pinD" cx="86" cy="74" r="4.5" fill="#0a192f" />
-            <text id="labelD" x="93" y="69" font-size="11.5" font-weight="700" fill="#0a192f">D</text>
-            <circle id="pinC" cx="276" cy="148" r="4.5" fill="#0a192f" />
-            <text id="labelC" x="276" y="139" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="middle">C</text>
+            <g id="part-strutDC" class="interactive-part" tabindex="0" role="button" aria-label="Two-force strut DC">
+              <line id="strutShadow" x1="88" y1="76" x2="278" y2="150" stroke="#0f172a" stroke-opacity="0.14" stroke-width="4.5" stroke-linecap="round" />
+              <line id="strutLine" x1="86" y1="74" x2="276" y2="148" stroke="url(#strutSteelGrad)" stroke-width="4" stroke-linecap="round" />
+              <circle id="pinD" cx="86" cy="74" r="4.5" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="1.4" />
+              <text id="labelD" x="93" y="69" font-size="11.5" font-weight="700" fill="#0a192f">D</text>
+              <circle id="pinC" cx="276" cy="148" r="4.5" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="1.4" />
+              <text id="labelC" x="276" y="139" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="middle">C</text>
+            </g>
 
             <!-- Boom AB -->
-            <rect id="boomRect" x="86" y="148" width="285" height="12" fill="#b45309" stroke="#0f172a" stroke-width="1.5" />
-            <circle cx="86" cy="154" r="4" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
-            <text x="94" y="175" font-size="11.5" font-weight="700" fill="#0a192f">A</text>
+            <g id="part-boomAB" class="interactive-part" tabindex="0" role="button" aria-label="Crane boom AB">
+              <rect id="boomShadow" x="88" y="161" width="285" height="3.5" rx="1.5" fill="#0f172a" opacity="0.14" />
+              <rect id="boomRect" x="86" y="148" width="285" height="12" fill="url(#boomSteelGrad)" stroke="#0f172a" stroke-width="1.5" />
+              <circle cx="86" cy="154" r="4" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
+              <text x="94" y="175" font-size="11.5" font-weight="700" fill="#0a192f">A</text>
+            </g>
 
             <!-- Section E -->
-            <line id="sectionELine" x1="181" y1="136" x2="181" y2="174" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2" />
-            <text id="sectionELabel" x="181" y="131" font-size="11.5" font-weight="700" fill="#0284c7" text-anchor="middle">E</text>
+            <g id="part-sectionE" class="interactive-part" tabindex="0" role="button" aria-label="Section E along boom AB">
+              <line id="sectionELine" x1="181" y1="136" x2="181" y2="174" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2" />
+              <text id="sectionELabel" x="181" y="131" font-size="11.5" font-weight="700" fill="#0284c7" text-anchor="middle">E</text>
+            </g>
 
             <!-- Load W at B -->
-            <line id="loadStem" x1="362" y1="160" x2="362" y2="188" stroke="#0f172a" stroke-width="2" />
-            <polygon id="loadHead" points="362,195 357.5,187 366.5,187" fill="#dc2626" />
-            <text id="labelB" x="362" y="177" font-size="11.5" font-weight="700" fill="#0a192f">B</text>
-            <text id="svgWeightText" x="362" y="210" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">W</text>
+            <g id="part-loadW" class="interactive-part" tabindex="0" role="button" aria-label="Suspended engine load W at B">
+              <line id="loadStem" x1="362" y1="160" x2="362" y2="188" stroke="#0f172a" stroke-width="2" />
+              <polygon id="loadHead" points="362,195 357.5,187 366.5,187" fill="#dc2626" />
+              <text id="labelB" x="362" y="177" font-size="11.5" font-weight="700" fill="#0a192f">B</text>
+              <text id="svgWeightText" x="362" y="210" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">W</text>
+            </g>
 
             <!-- Dimension Labels -->
             <line id="dimHLine" x1="71" y1="74" x2="71" y2="148" stroke="#334155" stroke-width="1.2" />
@@ -520,6 +586,11 @@
             <text id="svgDimEC" x="228.5" y="241" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">1 m</text>
             <text id="svgDimCB" x="319" y="241" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">1 m</text>
           </svg>
+
+          <div id="diagramReadout" class="diagram-readout" role="status" aria-live="polite">
+            Click or focus column A, strut DC, boom AB, section E, or load W to inspect its role.
+          </div>
+
           <figcaption class="diagram-caption">
             Segment $AE$ is sectioned at $E$; internal forces ($N_E$, $V_E$, $M_E$) are shown in their positive sign convention on the right cut face.
           </figcaption>
@@ -611,6 +682,9 @@
       const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
       const fmt4 = (v) => cleanZero(v).toFixed(4).replace(/\.?0+$/, "");
 
+      let latestReadoutLatex = "";
+      let partDescriptions = {};
+
       function renderMath(target) {
         if (!target) return;
         const run = () => {
@@ -626,6 +700,14 @@
         };
         run();
         requestAnimationFrame(run);
+      }
+
+      function setDiagramReadout(latexStr) {
+        latestReadoutLatex = latexStr;
+        const readout = byId("diagramReadout");
+        if (!readout) return;
+        readout.textContent = latexStr;
+        renderMath(readout);
       }
 
       function setupBackButton() {
@@ -646,7 +728,7 @@
         });
       }
 
-      function updateDiagram({ W, lae, lec, lcb, hd }) {
+      function updateDiagram({ W, lae, lec, lcb, hd, Fcd, Ax, Ay, Ne, Ve, Me }) {
         const totalSpan = Math.max(lae + lec + lcb, 0.2);
         const startX = 86;
         const maxEndX = 362;
@@ -662,16 +744,28 @@
         const yD = Math.max(54, 148 - strutPxRise);
 
         const boomRect = byId("boomRect");
+        const boomShadow = byId("boomShadow");
+        const boomWidth = Math.max(20, xB - startX + 9);
         if (boomRect) {
-          boomRect.setAttribute("width", Math.max(20, xB - startX + 9).toFixed(1));
+          boomRect.setAttribute("width", boomWidth.toFixed(1));
+        }
+        if (boomShadow) {
+          boomShadow.setAttribute("width", boomWidth.toFixed(1));
         }
 
         const strutLine = byId("strutLine");
+        const strutShadow = byId("strutShadow");
         if (strutLine) {
           strutLine.setAttribute("x1", String(startX));
           strutLine.setAttribute("y1", yD.toFixed(1));
           strutLine.setAttribute("x2", xC.toFixed(1));
           strutLine.setAttribute("y2", "148");
+        }
+        if (strutShadow) {
+          strutShadow.setAttribute("x1", String(startX + 2));
+          strutShadow.setAttribute("y1", (yD + 2).toFixed(1));
+          strutShadow.setAttribute("x2", (xC + 2).toFixed(1));
+          strutShadow.setAttribute("y2", "150");
         }
 
         const pinD = byId("pinD");
@@ -770,6 +864,47 @@
           svgDimCB.setAttribute("x", ((xC + xB) / 2).toFixed(1));
           svgDimCB.textContent = `${fmt(lcb, 2)} m`;
         }
+
+        partDescriptions = {
+          "part-columnA": String.raw`$\textbf{Column A:}$ Anchored datum; pin reactions $A_x = ${fmt(Ax, 2)}\,\text{N}\leftarrow$, $A_y = ${fmt(Ay, 2)}\,\text{N}\downarrow$.`,
+          "part-strutDC": String.raw`$\textbf{Strut DC:}$ Two-force member carrying $F_{CD} = ${fmt(Fcd, 2)}\,\text{N}$ over height $h_D = ${fmt(hd, 2)}\,\text{m}$.`,
+          "part-boomAB": String.raw`$\textbf{Boom AB:}$ Total span $x_B = ${fmt(lae + lec + lcb, 2)}\,\text{m}$ with section $E$ at $x_E = ${fmt(lae, 2)}\,\text{m}$.`,
+          "part-sectionE": String.raw`$\textbf{Section E:}$ $N_E = ${fmt(Ne, 2)}\,\text{N}$, $V_E = ${fmt(Ve, 2)}\,\text{N}$, $M_E = ${fmt(Me, 2)}\,\text{N}\cdot\text{m}$.`,
+          "part-loadW": String.raw`$\textbf{Load W:}$ Downward engine weight $W = ${fmt(W, 2)}\,\text{N}$ at overhang ${fmt(lcb, 2)}\,\text{m}$ past $C$.`
+        };
+
+        if (latestReadoutLatex) {
+          const activeId = Object.keys(partDescriptions).find(
+            (id) => byId(id)?.dataset.selected === "true"
+          );
+          if (activeId) {
+            setDiagramReadout(partDescriptions[activeId]);
+          }
+        }
+      }
+
+      function setupDiagramInteractions() {
+        document.querySelectorAll(".interactive-part").forEach((el) => {
+          const activate = () => {
+            document.querySelectorAll(".interactive-part").forEach((item) => {
+              delete item.dataset.selected;
+            });
+            el.dataset.selected = "true";
+            if (partDescriptions[el.id]) {
+              setDiagramReadout(partDescriptions[el.id]);
+            }
+          };
+
+          el.addEventListener("click", activate);
+          el.addEventListener("mouseenter", activate);
+          el.addEventListener("focus", activate);
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              activate();
+            }
+          });
+        });
       }
 
       function solve() {
@@ -829,7 +964,7 @@
         const Ve = cleanZero(-Ay);
         const Me = cleanZero(-Ay * lae);
 
-        updateDiagram({ W, lae, lec, lcb, hd });
+        updateDiagram({ W, lae, lec, lcb, hd, Fcd, Ax, Ay, Ne, Ve, Me });
 
         const stepStrings = [
           String.raw`$W = m g = ${fmt(m, 1)}\,\text{kg} \times ${fmt(g, 2)}\,\text{m/s}^2 = ${fmt(W, 2)}\,\text{N}\downarrow, \quad x_B = ${fmt(xB, 2)}\,\text{m}, \quad \Delta y : \Delta x : L_{CD} = ${fmt4(hd)} : ${fmt4(xC)} : ${fmt4(hyp)}, \quad \sin\theta = \frac{${fmt4(hd)}}{${fmt4(hyp)}}, \quad \cos\theta = \frac{${fmt4(xC)}}{${fmt4(hyp)}}$`,
@@ -856,6 +991,7 @@
       }
 
       setupBackButton();
+      setupDiagramInteractions();
 
       INPUT_IDS.forEach((id) => {
         const el = byId(id);
