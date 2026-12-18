@@ -545,6 +545,112 @@
             role="img"
             aria-label="Wooden frame with vertical post AB, horizontal member BC, inclined strut GH, suspended bucket at C, and section D."
           >
+            <defs>
+              <!-- Soft ambient studio sky / backdrop -->
+              <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f1f5f9" />
+                <stop offset="76%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+
+              <!-- Soil / ground cross-section -->
+              <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.35" />
+                <stop offset="20%" stop-color="#cbd5e1" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0" />
+              </linearGradient>
+
+              <!-- Vertical timber post shading (lit from top-left) -->
+              <linearGradient id="woodVertGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e2b07a" />
+                <stop offset="28%" stop-color="#cf9254" />
+                <stop offset="75%" stop-color="#b47539" />
+                <stop offset="100%" stop-color="#854f22" />
+              </linearGradient>
+
+              <!-- Horizontal timber beam shading -->
+              <linearGradient id="woodHorizGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e8bc8a" />
+                <stop offset="25%" stop-color="#d4985a" />
+                <stop offset="78%" stop-color="#b47438" />
+                <stop offset="100%" stop-color="#7c491e" />
+              </linearGradient>
+
+              <!-- Diagonal timber/steel strut shading -->
+              <linearGradient id="strutSteelGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#60a5fa" />
+                <stop offset="35%" stop-color="#2563eb" />
+                <stop offset="75%" stop-color="#1e40af" />
+                <stop offset="100%" stop-color="#0f2942" />
+              </linearGradient>
+
+              <!-- Concrete base footing -->
+              <linearGradient id="concreteGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="50%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#94a3b8" />
+              </linearGradient>
+
+              <!-- Brushed steel hardware / bolts / hoops -->
+              <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="45%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+
+              <!-- Realistic curved bucket cylinder shading -->
+              <linearGradient id="bucketGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#a16207" />
+                <stop offset="22%" stop-color="#facc15" />
+                <stop offset="48%" stop-color="#eab308" />
+                <stop offset="82%" stop-color="#ca8a04" />
+                <stop offset="100%" stop-color="#713f12" />
+              </linearGradient>
+
+              <!-- Bucket rim interior shadow -->
+              <linearGradient id="bucketInside" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#451a03" />
+                <stop offset="100%" stop-color="#78350f" />
+              </linearGradient>
+
+              <!-- Ground contact shadow -->
+              <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0f172a" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+              </radialGradient>
+
+              <!-- Subtle wood grain pattern (horizontal) -->
+              <pattern id="woodGrainH" width="40" height="12" patternUnits="userSpaceOnUse">
+                <path d="M0 3 Q10 1.5 20 3 T40 3" fill="none" stroke="#6d3b15" stroke-width="0.6" stroke-opacity="0.28" />
+                <path d="M0 7.5 Q12 9 24 7.5 T40 7.5" fill="none" stroke="#6d3b15" stroke-width="0.55" stroke-opacity="0.22" />
+                <path d="M0 10.5 Q8 9.5 18 10.5 T40 10.5" fill="none" stroke="#fef3c7" stroke-width="0.4" stroke-opacity="0.25" />
+              </pattern>
+
+              <!-- Subtle wood grain pattern (vertical) -->
+              <pattern id="woodGrainV" width="12" height="36" patternUnits="userSpaceOnUse">
+                <path d="M3 0 Q1.5 9 3 18 T3 36" fill="none" stroke="#6d3b15" stroke-width="0.6" stroke-opacity="0.28" />
+                <path d="M7.5 0 Q9 12 7.5 24 T7.5 36" fill="none" stroke="#6d3b15" stroke-width="0.55" stroke-opacity="0.22" />
+                <path d="M10 0 Q9 8 10 18 T10 36" fill="none" stroke="#fef3c7" stroke-width="0.4" stroke-opacity="0.22" />
+              </pattern>
+
+              <!-- Concrete aggregate hatch -->
+              <pattern id="soilHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="12" stroke="#64748b" stroke-width="1" stroke-opacity="0.22" />
+              </pattern>
+
+              <!-- Subtle realistic drop shadow -->
+              <filter id="softShadow" x="-15%" y="-15%" width="135%" height="140%">
+                <feDropShadow dx="1.5" dy="2.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.18" />
+              </filter>
+
+              <filter id="boltShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0.6" dy="0.8" stdDeviation="0.6" flood-color="#0f172a" flood-opacity="0.35" />
+              </filter>
+            </defs>
+
+            <!-- Backdrop card surface -->
+            <rect x="0" y="0" width="490" height="232" rx="6" fill="url(#bgSky)" />
+
             <!-- Axes -->
             <line x1="18" y1="34" x2="48" y2="34" stroke="#1e56a0" stroke-width="2" />
             <polygon points="48,34 42,30.5 42,37.5" fill="#1e56a0" />
@@ -554,12 +660,30 @@
             <polygon points="18,8 14.5,14 21.5,14" fill="#1e56a0" />
             <text x="23" y="13" font-size="11" font-weight="700" fill="#163f78">+y</text>
 
-            <!-- Ground at A -->
-            <line x1="150" y1="184" x2="245" y2="184" stroke="#334155" stroke-width="1.6" />
-            <rect x="190" y="176" width="14" height="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2" />
-            <text x="211" y="179" font-size="11" font-weight="700" fill="#0a192f">A</text>
+            <!-- Ground plane & foundation hatch -->
+            <rect x="82" y="184" width="168" height="20" fill="url(#groundGrad)" />
+            <rect x="82" y="184" width="168" height="10" fill="url(#soilHatch)" />
+            <line x1="82" y1="184" x2="250" y2="184" stroke="#334155" stroke-width="1.8" />
+            <!-- Soft ground contact shadow under anchor and footing -->
+            <ellipse cx="197" cy="185" rx="22" ry="3.5" fill="url(#groundShadow)" />
+            <ellipse cx="112" cy="185" rx="14" ry="2.8" fill="url(#groundShadow)" />
+            <ellipse cx="376" cy="185" rx="22" ry="3" fill="url(#groundShadow)" opacity="0.55" />
 
-            <!-- Vertical Post AB -->
+            <!-- Ground anchor stake for guy cable -->
+            <g transform="translate(112, 184)">
+              <polygon points="-5,0 5,0 4,6 -4,6" fill="url(#concreteGrad)" stroke="#475569" stroke-width="0.9" />
+              <path d="M-3,0 L0,-7 L3,0 Z" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="1" />
+              <circle cx="0" cy="-3.5" r="1.4" fill="#0f172a" />
+            </g>
+
+            <!-- Concrete Footing & Steel Base Plate at A -->
+            <rect x="184" y="177" width="26" height="7" rx="1" fill="url(#concreteGrad)" stroke="#334155" stroke-width="1.1" />
+            <rect x="188.5" y="173" width="17" height="4" rx="0.5" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="1" />
+            <circle cx="191.5" cy="175" r="1.1" fill="#1e293b" />
+            <circle cx="202.5" cy="175" r="1.1" fill="#1e293b" />
+            <text x="215" y="180" font-size="11" font-weight="700" fill="#0a192f">A</text>
+
+            <!-- Vertical Post AB (3D beveled timber) -->
             <g
               id="svgPostAB"
               class="svg-interactive"
@@ -567,14 +691,31 @@
               role="button"
               aria-pressed="false"
               aria-label="Vertical post AB"
+              filter="url(#softShadow)"
             >
-              <rect x="191" y="54" width="12" height="122" fill="#d9a066" stroke="#0f172a" stroke-width="1.4" />
+              <!-- Subtle side depth bevel (3D extrusion illusion) -->
+              <polygon points="203,54 206.5,56.5 206.5,173.5 203,176" fill="#6b3d17" stroke="#3b1f09" stroke-width="0.7" />
+              <!-- Front face -->
+              <rect x="191" y="54" width="12" height="122" fill="url(#woodVertGrad)" stroke="#45230a" stroke-width="1.2" />
+              <rect x="191" y="54" width="12" height="122" fill="url(#woodGrainV)" />
+              <!-- Specular left highlight -->
+              <line x1="192.2" y1="55" x2="192.2" y2="175" stroke="#fde68a" stroke-width="0.7" stroke-opacity="0.45" />
             </g>
 
-            <!-- Horizontal Member BC -->
-            <rect x="191" y="54" width="194" height="12" fill="#d9a066" stroke="#0f172a" stroke-width="1.4" />
+            <!-- Horizontal Member BC (3D beveled timber) -->
+            <g filter="url(#softShadow)">
+              <!-- Top edge depth plane -->
+              <polygon points="191,54 194.5,51.2 387.5,51.2 385,54" fill="#ecd0ab" stroke="#6d3b15" stroke-width="0.7" />
+              <!-- Right end grain face -->
+              <polygon points="385,54 387.5,51.2 387.5,63.2 385,66" fill="#78421a" stroke="#45230a" stroke-width="0.7" />
+              <!-- Front face -->
+              <rect x="191" y="54" width="194" height="12" fill="url(#woodHorizGrad)" stroke="#45230a" stroke-width="1.2" />
+              <rect x="191" y="54" width="194" height="12" fill="url(#woodGrainH)" />
+              <!-- Top edge light catch -->
+              <line x1="192" y1="55.2" x2="384" y2="55.2" stroke="#fef3c7" stroke-width="0.7" stroke-opacity="0.5" />
+            </g>
 
-            <!-- Inclined Strut GH (DYNAMIC) -->
+            <!-- Inclined Strut GH (DYNAMIC steel tube with clevis brackets & pins) -->
             <g
               id="svgStrutGH"
               class="svg-interactive"
@@ -582,15 +723,25 @@
               role="button"
               aria-pressed="false"
               aria-label="Inclined strut GH"
+              filter="url(#softShadow)"
             >
-              <line id="svgStrutLine" x1="197" y1="149.5" x2="286.5" y2="60" stroke="#1e56a0" stroke-width="5" stroke-linecap="round" />
-              <circle id="svgStrutG" cx="197" cy="149.5" r="4" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
-              <circle id="svgStrutH" cx="286.5" cy="60" r="4" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
+              <!-- Dark edge casing for tubular depth -->
+              <line id="svgStrutShadow" x1="197" y1="149.5" x2="286.5" y2="60" stroke="#0a192f" stroke-width="7.2" stroke-linecap="round" />
+              <!-- Metallic steel body -->
+              <line id="svgStrutLine" x1="197" y1="149.5" x2="286.5" y2="60" stroke="url(#strutSteelGrad)" stroke-width="5" stroke-linecap="round" />
+              <!-- Glossy cylindrical highlight -->
+              <line id="svgStrutHighlight" x1="197" y1="149.5" x2="286.5" y2="60" stroke="#dbeafe" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6" />
+              <!-- Pin G -->
+              <circle id="svgStrutGPlate" cx="197" cy="149.5" r="5.6" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="1" />
+              <circle id="svgStrutG" cx="197" cy="149.5" r="3" fill="#ffffff" stroke="#0a192f" stroke-width="1.3" filter="url(#boltShadow)" />
+              <!-- Pin H -->
+              <circle id="svgStrutHPlate" cx="286.5" cy="60" r="5.6" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="1" />
+              <circle id="svgStrutH" cx="286.5" cy="60" r="3" fill="#ffffff" stroke="#0a192f" stroke-width="1.3" filter="url(#boltShadow)" />
               <text id="svgStrutGLabel" x="210" y="158.5" font-size="11" font-weight="700" fill="#0a192f">G</text>
               <text id="svgStrutHLabel" x="286.5" y="80" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">H</text>
             </g>
 
-            <!-- Cable & Bucket at C -->
+            <!-- Cable, Shackle & Realistic Tapered Bucket at C -->
             <g
               id="svgBucketC"
               class="svg-interactive"
@@ -598,16 +749,50 @@
               role="button"
               aria-pressed="false"
               aria-label="Suspended bucket at C"
+              filter="url(#softShadow)"
             >
-              <line x1="376" y1="60" x2="376" y2="108" stroke="#0f172a" stroke-width="1.6" />
-              <path d="M362 118 Q376 102 390 118" fill="none" stroke="#92400e" stroke-width="1.8" />
-              <polygon points="362,118 390,118 386,148 366,148" fill="#eab308" stroke="#0f172a" stroke-width="1.4" />
-              <line x1="364" y1="128" x2="388" y2="128" stroke="#0f172a" stroke-width="1.2" />
-              <line x1="365" y1="138" x2="387" y2="138" stroke="#0f172a" stroke-width="1.2" />
+              <!-- Steel collar & eye bolt at C -->
+              <rect x="372" y="53" width="8" height="14" rx="1" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="0.9" />
+              <circle cx="376" cy="60" r="2" fill="#0f172a" />
+              <circle cx="376" cy="69" r="2.2" fill="none" stroke="#334155" stroke-width="1.2" />
+
+              <!-- Twisted steel suspension cable -->
+              <line x1="376" y1="71" x2="376" y2="108" stroke="#1e293b" stroke-width="2" />
+              <line x1="376" y1="71" x2="376" y2="108" stroke="#cbd5e1" stroke-width="0.7" stroke-dasharray="2.5 2.5" />
+
+              <!-- Metal bail handle with shadow -->
+              <path d="M361.5 118.5 Q376 101 390.5 118.5" fill="none" stroke="#1e293b" stroke-width="2.6" />
+              <path d="M361.5 118.5 Q376 101 390.5 118.5" fill="none" stroke="#cbd5e1" stroke-width="1.1" />
+              <!-- Handle hook ring -->
+              <circle cx="376" cy="109" r="2.2" fill="#475569" stroke="#0f172a" stroke-width="0.9" />
+
+              <!-- Bucket tapered curved body -->
+              <path d="M362 118 L366 148 Q376 152 386 148 L390 118 Z" fill="url(#bucketGrad)" stroke="#451a03" stroke-width="1.3" />
+              <!-- Vertical stave seams for realism -->
+              <line x1="369" y1="120" x2="371" y2="149.2" stroke="#713f12" stroke-width="0.6" stroke-opacity="0.45" />
+              <line x1="376" y1="120.5" x2="376" y2="150" stroke="#713f12" stroke-width="0.6" stroke-opacity="0.4" />
+              <line x1="383" y1="120" x2="381" y2="149.2" stroke="#713f12" stroke-width="0.6" stroke-opacity="0.45" />
+              <!-- Left specular reflection stripe -->
+              <polygon points="367.5,120.5 370.5,120.5 372,148.5 369.5,148.2" fill="#fef9c3" fill-opacity="0.38" />
+
+              <!-- Bucket metal hoops (curved to match perspective) -->
+              <path d="M363.2 128 Q376 131 388.8 128" fill="none" stroke="#334155" stroke-width="2.1" />
+              <path d="M363.2 128 Q376 131 388.8 128" fill="none" stroke="#cbd5e1" stroke-width="0.6" stroke-opacity="0.7" />
+              <path d="M364.8 139 Q376 142 387.2 139" fill="none" stroke="#334155" stroke-width="2.1" />
+              <path d="M364.8 139 Q376 142 387.2 139" fill="none" stroke="#cbd5e1" stroke-width="0.6" stroke-opacity="0.7" />
+
+              <!-- Bucket elliptical open rim & interior depth -->
+              <ellipse cx="376" cy="118" rx="14" ry="3.2" fill="url(#bucketInside)" stroke="#451a03" stroke-width="1.2" />
+              <path d="M362 118 Q376 122 390 118" fill="none" stroke="#fef08a" stroke-width="0.8" stroke-opacity="0.65" />
+
+              <!-- Handle pivot lugs -->
+              <circle cx="362" cy="118.5" r="1.8" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="0.8" />
+              <circle cx="390" cy="118.5" r="1.8" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="0.8" />
+
               <text x="394" y="76" font-size="11.5" font-weight="700" fill="#0a192f">C</text>
             </g>
 
-            <!-- Joint B & Cable Anchor -->
+            <!-- Joint B Gusset Plate & Braided Guy Cable Anchor -->
             <g
               id="svgJointB"
               class="svg-interactive"
@@ -615,10 +800,27 @@
               role="button"
               aria-pressed="false"
               aria-label="Joint B and cable anchor"
+              filter="url(#softShadow)"
             >
-              <circle cx="197" cy="60" r="4.2" fill="#facc15" stroke="#0a192f" stroke-width="1.5" />
-              <text x="186" y="54" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="end">B</text>
-              <line x1="195" y1="62" x2="112" y2="184" stroke="#78350f" stroke-width="2.2" />
+              <!-- Steel L-bracket gusset plate -->
+              <path d="M190,53 L206,53 L206,68 L190,68 Z" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="1" />
+              <circle cx="193.5" cy="56.5" r="1" fill="#1e293b" />
+              <circle cx="202.5" cy="56.5" r="1" fill="#1e293b" />
+              <circle cx="193.5" cy="64.5" r="1" fill="#1e293b" />
+              <circle cx="202.5" cy="64.5" r="1" fill="#1e293b" />
+
+              <!-- Guy cable with metallic braided sheen -->
+              <line x1="195" y1="62" x2="112" y2="181" stroke="#451a03" stroke-width="2.6" />
+              <line x1="195" y1="62" x2="112" y2="181" stroke="#a16207" stroke-width="1.3" stroke-dasharray="3.5 2.5" />
+
+              <!-- Turnbuckle near anchor for real-life structural detail -->
+              <line x1="129" y1="156.5" x2="120" y2="169.5" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+              <line x1="129" y1="156.5" x2="120" y2="169.5" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round" />
+
+              <!-- Main Joint B Pin -->
+              <circle cx="197" cy="60" r="4.4" fill="#facc15" stroke="#0a192f" stroke-width="1.4" filter="url(#boltShadow)" />
+              <circle cx="195.8" cy="58.8" r="1.2" fill="#fef9c3" fill-opacity="0.85" />
+              <text x="184" y="53" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="end">B</text>
             </g>
 
             <!-- Dynamic Cut D & Labels -->
@@ -883,26 +1085,33 @@
         const yGRaw = BEAM_Y + (xH - XB) * Math.tan(thetaRad);
         const yG = Math.min(STRUT_MAX_Y, Math.max(BEAM_Y + 10, yGRaw));
 
+        const strutShadow = byId("svgStrutShadow");
         const strutLine = byId("svgStrutLine");
+        const strutHighlight = byId("svgStrutHighlight");
+        const strutGPlate = byId("svgStrutGPlate");
         const strutG = byId("svgStrutG");
+        const strutHPlate = byId("svgStrutHPlate");
         const strutH = byId("svgStrutH");
         const strutGLbl = byId("svgStrutGLabel");
         const strutHLbl = byId("svgStrutHLabel");
 
-        if (strutLine) {
-          strutLine.setAttribute("x1", XB.toFixed(1));
-          strutLine.setAttribute("y1", yG.toFixed(1));
-          strutLine.setAttribute("x2", xH.toFixed(1));
-          strutLine.setAttribute("y2", BEAM_Y.toFixed(1));
-        }
-        if (strutG) {
-          strutG.setAttribute("cx", XB.toFixed(1));
-          strutG.setAttribute("cy", yG.toFixed(1));
-        }
-        if (strutH) {
-          strutH.setAttribute("cx", xH.toFixed(1));
-          strutH.setAttribute("cy", BEAM_Y.toFixed(1));
-        }
+        [strutShadow, strutLine, strutHighlight].forEach((el) => {
+          if (!el) return;
+          el.setAttribute("x1", XB.toFixed(1));
+          el.setAttribute("y1", yG.toFixed(1));
+          el.setAttribute("x2", xH.toFixed(1));
+          el.setAttribute("y2", BEAM_Y.toFixed(1));
+        });
+        [strutGPlate, strutG].forEach((el) => {
+          if (!el) return;
+          el.setAttribute("cx", XB.toFixed(1));
+          el.setAttribute("cy", yG.toFixed(1));
+        });
+        [strutHPlate, strutH].forEach((el) => {
+          if (!el) return;
+          el.setAttribute("cx", xH.toFixed(1));
+          el.setAttribute("cy", BEAM_Y.toFixed(1));
+        });
         if (strutGLbl) {
           strutGLbl.setAttribute("x", (XB + 13).toFixed(1));
           strutGLbl.setAttribute("y", (yG + 9).toFixed(1));
