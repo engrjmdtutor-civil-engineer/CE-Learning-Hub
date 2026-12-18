@@ -71,6 +71,8 @@
     .home-guide-list{list-style:disc;padding-left:18px;margin-bottom:0}
     .home-guide-list li{font-size:.92rem;line-height:1.58;color:#334155;margin-bottom:6px}
     .home-guide-list li:last-child{margin-bottom:0}
+    .solver-search-wrap{margin-bottom:16px}
+    .solver-tabs-wrap{margin-bottom:18px}
   </style>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
@@ -153,10 +155,10 @@
               I am a civil engineer and educator sharing clear, problem-focused video lectures across various CE courses.
             </p>
             <p>
-              For some courses I am not primarily teaching, I will also add them here to assist students who are interested on studying those.
+              For some courses I am not primarily teaching, I will also add them here to assist students who are interested in studying those.
             </p>
             <p>
-              Every video pairs worked sample problems with printable formula sheets and interactive solvers so you can verify your manual calculations step by step. This hub is an ongoing project with new features and modules still being added. So, If you encounter any bugs or issues, do not hesitate to contact me through my socials shown here.
+              Every video pairs worked sample problems with printable formula sheets and interactive solvers so you can verify your manual calculations step by step. This hub is an ongoing project with new features and modules still being added. So, if you encounter any bugs or issues, do not hesitate to contact me through my socials shown here.
             </p>
             <p>
               I genuinely hope it helps you master the fundamentals and learn better. Happy learning!
@@ -256,8 +258,8 @@
         </div>
       </div>
 
-      <!-- Dedicated solver search box (app.js should read this for solver filtering) -->
-      <div class="search-box no-print" role="search" aria-label="Search problem solvers" style="margin-bottom: 16px;">
+      <!-- Dedicated solver search box (app.js reads this for solver filtering) -->
+      <div class="search-box solver-search-wrap no-print" role="search" aria-label="Search problem solvers">
         <label class="sr-only" for="solverSearchInput">Search problem solvers</label>
         <input
           type="search"
@@ -268,7 +270,7 @@
       </div>
 
       <!-- Step 1: Subject / Course Selector -->
-      <div id="solverSubjectTabs" class="course-tabs" role="group" aria-label="Problem Solver Subject Filter" style="margin-bottom: 18px;"></div>
+      <div id="solverSubjectTabs" class="course-tabs solver-tabs-wrap" role="group" aria-label="Problem Solver Subject Filter"></div>
       <!-- Step 2: Matching Problem Solvers for the Selected Subject -->
       <div id="solverCardsContainer" class="calc-grid"></div>
       <p id="calculatorEmpty" class="empty-state" role="status" hidden>No problem solvers match your current filter or search.</p>
