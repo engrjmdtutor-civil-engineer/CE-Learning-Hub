@@ -8,7 +8,7 @@
     name="description"
     content="ENGR. JMD — Civil Engineering Lecture & Formula Hub: Internal Forces in Beams at Section D for Metal Stud Punch (Prob. 1-22) interactive solver."
   />
-  <title>Internal Forces in Beams: Stud Punch Section D (Prob. 1–22) — ENGR. JMD</title>
+  <title>Internal Forces in Beams: Stud Punch Section D — ENGR. JMD</title>
 
   <link
     rel="icon"
@@ -39,7 +39,7 @@
       --border-soft: #e2e8f0;
       --error-bg: #fef2f2;
       --error-border: #fca5a5;
-      --error-text: #b91c1c;
+      --error-text: #991b1b;
       --radius-lg: 12px;
       --radius-md: 8px;
       --radius-sm: 6px;
@@ -120,7 +120,7 @@
     .header-title-group p {
       margin: 0.22rem 0 0;
       font-size: 0.84rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       line-height: 1.35;
     }
 
@@ -137,7 +137,7 @@
       gap: 0.35rem;
       padding: 0.42rem 0.85rem;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--yellow-accent);
       border: 1.5px solid var(--yellow-accent);
       font-size: 0.86rem;
@@ -155,9 +155,9 @@
       align-items: center;
       padding: 0.42rem 0.85rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
       font-size: 0.84rem;
       font-weight: 700;
       white-space: nowrap;
@@ -200,7 +200,8 @@
       font-size: 0.8rem;
       font-weight: 700;
       background: var(--blue-soft);
-      color: var(--blue-accent);
+      color: #163f78;
+      border: 1px solid #bfdbfe;
       padding: 0.24rem 0.72rem;
       border-radius: 999px;
       margin-top: 0.45rem;
@@ -210,9 +211,10 @@
       display: inline-flex;
       align-items: center;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       background: var(--yellow-soft);
       color: var(--navy-dark);
+      border: 1px solid #eab308;
       padding: 0.28rem 0.78rem;
       border-radius: 999px;
       white-space: nowrap;
@@ -253,23 +255,33 @@
       width: 100%;
       height: auto;
       max-height: 255px;
+      user-select: none;
     }
 
     .svg-interactive {
       cursor: pointer;
-      transition: opacity 0.15s ease;
+      transition: opacity 0.15s ease, filter 0.15s ease;
     }
-    .svg-interactive:hover, .svg-interactive:focus-visible { opacity: 0.82; }
+    .svg-interactive:hover,
+    .svg-interactive:focus-visible {
+      opacity: 0.92;
+      filter: drop-shadow(0 0 4px rgba(30, 86, 160, 0.35));
+      outline: none;
+    }
+    .svg-interactive[data-selected="true"] {
+      filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.9));
+    }
 
     .callout-strip {
       margin-top: 0.65rem;
-      padding: 0.55rem 0.75rem;
+      padding: 0.58rem 0.78rem;
       border-radius: var(--radius-sm);
       background: var(--blue-soft);
       border: 1px solid #bfdbfe;
       color: var(--navy-dark);
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       font-weight: 600;
+      line-height: 1.5;
     }
 
     .diagram-caption {
@@ -277,7 +289,7 @@
       font-size: 0.82rem;
       color: var(--text-muted);
       text-align: center;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .controls-panel {
@@ -344,7 +356,7 @@
     .input-box input[type="number"] {
       width: 100%;
       padding: 0.52rem 3.2rem 0.52rem 0.68rem;
-      border: 1px solid var(--border);
+      border: 1.5px solid #94a3b8;
       border-radius: var(--radius-sm);
       font-size: 0.94rem;
       font-weight: 600;
@@ -354,11 +366,11 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .input-box input[type="number"]:hover { border-color: #94a3b8; }
+    .input-box input[type="number"]:hover { border-color: var(--navy-dark); }
 
     .input-box input[type="number"]:focus-visible {
       border-color: var(--blue-accent);
-      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.16);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.18);
     }
 
     .unit-tag {
@@ -375,10 +387,10 @@
       padding: 0.65rem 0.85rem;
       border-radius: var(--radius-sm);
       background: var(--error-bg);
-      border: 1px solid var(--error-border);
+      border: 1.5px solid var(--error-border);
       color: var(--error-text);
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
     }
     .validation-box.is-visible { display: block; }
 
@@ -428,7 +440,7 @@
       border-radius: var(--radius-sm);
       padding: 0.7rem 0.9rem;
       line-height: 1.65;
-      overflow: visible;
+      overflow-x: auto;
       overflow-wrap: anywhere;
       position: static;
       transform: none;
@@ -446,8 +458,8 @@
       margin-right: 0.45rem;
       vertical-align: middle;
     }
-    .step-badge--blue { background: var(--blue-soft); color: var(--blue-accent); }
-    .step-badge--yellow { background: var(--yellow-soft); color: var(--navy-dark); }
+    .step-badge--blue { background: var(--blue-soft); color: #163f78; border: 1px solid #bfdbfe; }
+    .step-badge--yellow { background: var(--yellow-soft); color: var(--navy-dark); border: 1px solid #eab308; }
 
     .katex { font-size: 1em; }
 
@@ -471,7 +483,7 @@
     .result-label {
       display: block;
       font-size: 0.82rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       margin-bottom: 0.25rem;
     }
 
@@ -497,7 +509,7 @@
       <div class="header-brand">
         <span class="brand-badge">ENGR. JMD</span>
         <div class="header-title-group">
-          <h1>Internal Forces in Beams: Stud Punch Section D (Prob. 1–22)</h1>
+          <h1>Internal Forces in Beams: Stud Punch Section D</h1>
           <p>Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
@@ -515,33 +527,42 @@
       <div class="solver-header">
         <div>
           <h2 id="solverHeading">Pin A, Short Link BC &amp; Internal Loadings at Section D</h2>
-          <span class="source-tag">Lecture Example — Internal Forces in Beams (Prob. 1–22)</span>
+          <span class="source-tag">Lecture Example &bull; Internal Forces in Beams</span>
         </div>
-        <span class="convention-tag">SI Units (N, mm, N&middot;m) &bull; Local Arm Axes ($x'$ along arm, $y'$ transverse)</span>
+        <span class="convention-tag">SI Units (N, mm, N&middot;m) &bull; Local Axes ($x'$ axial, $y'$ transverse)</span>
       </div>
 
       <div class="upper-grid">
         <figure class="schematic-card">
           <div class="schematic-head">
-            <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
-            <span class="schematic-hint">Click or focus pin A, link BC, or cut D</span>
+            <span class="schematic-title">Interactive Schematic</span>
+            <span class="schematic-hint">Click or press Enter/Space on frame, pin A, link BC, or cut D</span>
           </div>
           <svg
             id="punchSvg"
             viewBox="0 0 490 232"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
-            aria-label="Metal stud punch with pin A, short link BC, angled handle arm, section D, and 120 N applied force perpendicular to the handle."
+            aria-label="Metal stud punch with pin A, short link BC, angled handle arm, section D, and applied force perpendicular to the handle."
           >
             <!-- Punch Frame Body -->
-            <path
-              d="M110 186 L110 156 L138 156 L138 134 L162 134 L162 186 Z"
-              fill="#64748b"
-              fill-opacity="0.35"
-              stroke="#0f172a"
-              stroke-width="1.5"
-            />
-            <line x1="92" y1="186" x2="210" y2="186" stroke="#334155" stroke-width="2" />
+            <g
+              id="svgFrame"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              aria-label="Punch frame body"
+            >
+              <path
+                d="M110 186 L110 156 L138 156 L138 134 L162 134 L162 186 Z"
+                fill="#64748b"
+                fill-opacity="0.35"
+                stroke="#0f172a"
+                stroke-width="1.5"
+              />
+              <line x1="92" y1="186" x2="210" y2="186" stroke="#334155" stroke-width="2" />
+            </g>
 
             <!-- Short Link BC -->
             <g
@@ -549,6 +570,7 @@
               class="svg-interactive"
               tabindex="0"
               role="button"
+              aria-pressed="false"
               aria-label="Short link BC"
             >
               <line x1="146" y1="146" x2="178" y2="108" stroke="#1e56a0" stroke-width="7" stroke-linecap="round" />
@@ -563,6 +585,7 @@
               class="svg-interactive"
               tabindex="0"
               role="button"
+              aria-pressed="false"
               aria-label="Pin support A"
             >
               <circle cx="182" cy="116" r="6" fill="#facc15" stroke="#0a192f" stroke-width="1.6" />
@@ -572,11 +595,12 @@
             <!-- Handle Arm & Dynamic Cut D -->
             <g id="svgDynamicLayer"></g>
           </svg>
-          <div id="schematicCallout" class="callout-strip" aria-live="polite">
-            Link $BC$ carries compressive force $F_{BC} = 1385.64\text{ N}$ and pin $A$ carries resultant $F_A = 1490.77\text{ N}$.
+          <div id="schematicCallout" class="callout-strip" role="status" aria-live="polite">
+            Link $BC$ carries compressive force $F_{BC} = 1385.64\,\text{N}$ and pin $A$ carries resultant $F_A = 1490.77\,\text{N}$.
           </div>
           <figcaption class="diagram-caption">
-            Segment right of cut $D$ is aligned with the handle arm axis ($x'$ axial, $y'$ transverse). Because $P$ is applied <em>perpendicular</em> to the handle, $N_D = 0$, $V_D = P$, and $M_D = P L_D$. With the default load $P = 120\text{ N}$: $N_D = 0.00\text{ N}$, $V_D = 120.00\text{ N}$, and $M_D = 36.00\text{ N}\cdot\text{m}$.
+            Segment right of cut $D$ uses handle-arm axes ($x'$ axial, $y'$ transverse). Because $P$ acts <em>perpendicular</em> to the handle,
+            $N_D = 0$, $V_D = P$, and $M_D = P L_D$. At defaults ($P = 120\,\text{N}$): $N_D = 0.00\,\text{N}$, $V_D = 120.00\,\text{N}$, $M_D = 36.00\,\text{N}\cdot\text{m}$.
           </figcaption>
         </figure>
 
@@ -584,20 +608,20 @@
           <p class="section-kicker">Loads &amp; Frame Geometry</p>
 
           <div class="preset-row" role="group" aria-label="Quick Input Presets">
-            <button type="button" class="preset-btn is-active" data-preset="default">
-              Default (P = 120 N)
+            <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
+              Default ($P = 120\,\text{N}$)
             </button>
-            <button type="button" class="preset-btn" data-preset="heavy">
-              Heavy Punch (P = 180 N)
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">
+              Heavy Punch ($P = 180\,\text{N}$)
             </button>
-            <button type="button" class="preset-btn" data-preset="zero">
-              Zero Load (P = 0 N)
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset="zero">
+              Zero Load ($P = 0\,\text{N}$)
             </button>
           </div>
 
           <div class="inputs-grid">
             <label class="field" for="inputP">
-              <span class="field-label-text">Handle Force, $P$</span>
+              <span class="field-label-text">Handle Force ($P$)</span>
               <span class="input-box">
                 <input type="number" id="inputP" inputmode="decimal" step="5" min="0" value="120" />
                 <span class="unit-tag">N</span>
@@ -605,7 +629,7 @@
             </label>
 
             <label class="field" for="inputTheta">
-              <span class="field-label-text">Arm Inclination, $\theta$</span>
+              <span class="field-label-text">Arm Inclination ($\theta$)</span>
               <span class="input-box">
                 <input type="number" id="inputTheta" inputmode="decimal" step="1" min="0" max="80" value="30" />
                 <span class="unit-tag">deg</span>
@@ -629,7 +653,7 @@
             </label>
 
             <label class="field" for="inputLseg">
-              <span class="field-label-text">Segment Length $D$ to Load, $L_D$</span>
+              <span class="field-label-text">Segment Length $D$ to Load ($L_D$)</span>
               <span class="input-box">
                 <input type="number" id="inputLseg" inputmode="decimal" step="10" min="10" value="300" />
                 <span class="unit-tag">mm</span>
@@ -640,7 +664,8 @@
           <div id="validationBox" class="validation-box" role="alert"></div>
 
           <div class="summary-callout">
-            <strong>Worked Solution Note:</strong> Moment equilibrium about pin $A$ gives $F_{BC} = \dfrac{P d_P}{d_{BC}\cos\theta}$. Because $P$ is applied <em>perpendicular</em> to the handle, on the segment to the right of $D$ the force $P$ acts purely transversely ($y'$), giving $N_D = 0$, $V_D = P$, and $M_D = P L_D$.
+            <strong>Solution Note:</strong> $\sum M_A = 0$ gives $F_{BC} = \dfrac{P d_P}{d_{BC}\cos\theta}$. With $P$ <em>perpendicular</em> to the handle,
+            the right segment of cut $D$ carries purely transverse $P$ ($y'$), yielding $N_D = 0$, $V_D = P$, and $M_D = P L_D$.
           </div>
         </div>
       </div>
@@ -687,18 +712,21 @@
 
       const PRESETS = {
         default: { P: 120, theta: 30, dLink: 50, dArm: 500, Lseg: 300 },
-        heavy: { P: 180, theta: 30, dLink: 50, dArm: 500, Lseg: 300 },
-        zero: { P: 0, theta: 30, dLink: 50, dArm: 500, Lseg: 300 }
+        heavy:   { P: 180, theta: 30, dLink: 50, dArm: 500, Lseg: 300 },
+        zero:    { P: 0,   theta: 30, dLink: 50, dArm: 500, Lseg: 300 }
       };
 
       const byId = (id) => document.getElementById(id);
       const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
       const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
 
+      let selectedPartId = "";
+      let partMessages = {};
+      const rafQueue = new WeakMap();
+
       function parseNum(id) {
         const el = byId(id);
-        if (!el) return Number.NaN;
-        const raw = el.value.trim();
+        const raw = el?.value?.trim() ?? "";
         return raw === "" ? Number.NaN : Number.parseFloat(raw);
       }
 
@@ -710,6 +738,9 @@
 
       function renderMath(target) {
         if (!target) return;
+        const prev = rafQueue.get(target);
+        if (prev) cancelAnimationFrame(prev);
+
         const run = () => {
           if (typeof window.renderMathInElement === "function") {
             window.renderMathInElement(target, {
@@ -722,7 +753,11 @@
           }
         };
         run();
-        requestAnimationFrame(run);
+        const handle = requestAnimationFrame(() => {
+          rafQueue.delete(target);
+          run();
+        });
+        rafQueue.set(target, handle);
       }
 
       function setupBackButton() {
@@ -749,40 +784,55 @@
         renderMath(box);
       }
 
-      function setupInteractiveSchematic() {
-        const pinA = byId("svgPinA");
-        const linkBC = byId("svgLinkBC");
-        const bindings = [
-          {
-            el: pinA,
-            msg: "Pin A: resists $A_x = P\\sin\\theta$ (left) and $A_y = F_{BC} + P\\cos\\theta$ (up)."
-          },
-          {
-            el: linkBC,
-            msg: "Short link BC: two-force member in compression carrying $F_{BC}$."
+      function selectSchematicPart(id) {
+        selectedPartId = id;
+        document.querySelectorAll(".svg-interactive").forEach((node) => {
+          const isSelected = node.id === id;
+          if (isSelected) {
+            node.dataset.selected = "true";
+          } else {
+            delete node.dataset.selected;
           }
-        ];
-        bindings.forEach(({ el, msg }) => {
-          if (!el) return;
-          const act = () => setCalloutText(msg);
-          el.addEventListener("click", act);
-          el.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter" || ev.key === " ") {
-              ev.preventDefault();
-              act();
-            }
-          });
+          node.setAttribute("aria-pressed", String(isSelected));
+        });
+        if (partMessages[id]) {
+          setCalloutText(partMessages[id]);
+        }
+      }
+
+      function bindInteractiveNode(el, id) {
+        if (!el) return;
+        el.id = id;
+        const activate = () => selectSchematicPart(id);
+        el.addEventListener("click", activate);
+        el.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            activate();
+          }
         });
       }
 
-      function updateDiagram({ P, thetaDeg, Lseg }) {
+      function setupInteractiveSchematic() {
+        ["svgFrame", "svgLinkBC", "svgPinA"].forEach((id) => {
+          bindInteractiveNode(byId(id), id);
+        });
+      }
+
+      function updateDiagram({ P, thetaDeg, Lseg, Fbc, Ax, Ay, Fa, Nd, Vd, Md }) {
+        partMessages = {
+          svgFrame: String.raw`Punch frame: supports link anchor $C$ and pin $A$ during stud punching.`,
+          svgLinkBC: String.raw`Short link $BC$: two-force compressive member carrying $F_{BC} = ${fmt(Fbc, 2)}\,\text{N}$.`,
+          svgPinA: String.raw`Pin $A$: $A_x = ${fmt(Ax, 2)}\,\text{N}\leftarrow$, $A_y = ${fmt(Ay, 2)}\,\text{N}\uparrow$, resultant $F_A = ${fmt(Fa, 2)}\,\text{N}$.`,
+          svgCutD: String.raw`Section $D$: $N_D = ${fmt(Nd, 2)}\,\text{N}$, $V_D = ${fmt(Vd, 2)}\,\text{N}$, $M_D = ${fmt(Md, 2)}\,\text{N}\cdot\text{m}$.`
+        };
+
         const dyn = byId("svgDynamicLayer");
         if (!dyn) return;
 
         const rad = (thetaDeg * Math.PI) / 180;
         const x0 = 182;
         const y0 = 116;
-        // Arm length chosen so the handle stays inside the viewBox for 0° ≤ θ ≤ 80°
         const armLen = 115;
         const xEnd = x0 + armLen * Math.cos(rad);
         const yEnd = y0 - armLen * Math.sin(rad);
@@ -822,40 +872,32 @@
           class: "svg-interactive",
           tabindex: "0",
           role: "button",
+          "aria-pressed": String(selectedPartId === "svgCutD"),
           "aria-label": "Cross section D along handle arm"
         });
         cutD.appendChild(
           createSvgEl("circle", {
             cx: xD.toFixed(1),
             cy: yD.toFixed(1),
-            r: "5",
+            r: "5.5",
             fill: "#0284c7",
             stroke: "#ffffff",
             "stroke-width": "1.5"
           })
         );
         const dTxt = createSvgEl("text", {
-          x: (xD - 6).toFixed(1),
+          x: (xD - 7).toFixed(1),
           y: (yD + 18).toFixed(1),
           "font-size": "11.5",
           "font-weight": "700",
-          fill: "#0284c7"
+          fill: "#0369a1"
         });
         dTxt.textContent = "D";
         cutD.appendChild(dTxt);
-        const actD = () =>
-          setCalloutText("Section D: segment to the right has length $L_D$ and carries transverse $P$ along $y'$ (so $N_D = 0$, $V_D = P$, $M_D = P L_D$).");
-        cutD.addEventListener("click", actD);
-        cutD.addEventListener("keydown", (ev) => {
-          if (ev.key === "Enter" || ev.key === " ") {
-            ev.preventDefault();
-            actD();
-          }
-        });
+        bindInteractiveNode(cutD, "svgCutD");
         frag.appendChild(cutD);
 
-        // Applied load P arrow at end of handle — perpendicular to the arm,
-        // pointing right-down toward the tip (consistent with the math).
+        // Applied load P arrow perpendicular to arm
         const nx = Math.sin(rad);
         const ny = Math.cos(rad);
         const tipX = xEnd;
@@ -873,7 +915,6 @@
             "stroke-width": "2.6"
           })
         );
-        // Arrowhead at the tip
         const headSize = 6;
         const arrowAngle = Math.atan2(tipY - tailY, tipX - tailX);
         const hx1 = tipX - headSize * Math.cos(arrowAngle - Math.PI / 7);
@@ -892,7 +933,7 @@
           y: (tailY + 4).toFixed(1),
           "font-size": "11",
           "font-weight": "700",
-          fill: "#dc2626",
+          fill: "#991b1b",
           "text-anchor": "end"
         });
         pLbl.textContent = `P = ${fmt(P, 0)} N`;
@@ -909,6 +950,10 @@
         frag.appendChild(lLbl);
 
         dyn.replaceChildren(frag);
+
+        if (selectedPartId && partMessages[selectedPartId]) {
+          selectSchematicPart(selectedPartId);
+        }
       }
 
       function solve() {
@@ -934,13 +979,151 @@
         }
 
         if (errMsg) {
-          validationBox.textContent = errMsg;
-          validationBox.classList.add("is-visible");
-          stepsList.replaceChildren();
+          if (validationBox) {
+            validationBox.textContent = errMsg;
+            validationBox.classList.add("is-visible");
+          }
+          stepsList?.replaceChildren();
           ["outNd", "outVd", "outMd"].forEach((id) => {
-            byId(id).textContent = "\u2014";
+            const node = byId(id);
+            if (node) node.textContent = "\u2014";
           });
           return;
         }
 
-        validation
+        if (validationBox) {
+          validationBox.textContent = "";
+          validationBox.classList.remove("is-visible");
+        }
+
+        const rad = (thetaDeg * Math.PI) / 180;
+        const cosT = Math.cos(rad);
+        const sinT = Math.sin(rad);
+
+        // Moment equilibrium about pin A: F_BC * d_BC * cos(theta) = P * d_P
+        const Fbc = cleanZero((P * dArm) / (dLink * cosT));
+        const Ax = cleanZero(P * sinT);
+        const Ay = cleanZero(Fbc + P * cosT);
+        const Fa = cleanZero(Math.hypot(Ax, Ay));
+
+        // Segment right of cut D (local x' along arm, y' transverse perpendicular to P)
+        const Lm = Lseg / 1000;
+        const Nd = 0;
+        const Vd = cleanZero(P);
+        const Md = cleanZero(P * Lm);
+
+        updateDiagram({ P, thetaDeg, Lseg, Fbc, Ax, Ay, Fa, Nd, Vd, Md });
+
+        if (!selectedPartId) {
+          setCalloutText(
+            String.raw`Link $BC$ carries compressive force $F_{BC} = ${fmt(Fbc, 2)}\,\text{N}$ and pin $A$ carries resultant $F_A = ${fmt(Fa, 2)}\,\text{N}$.`
+          );
+        }
+
+        const steps = [
+          {
+            badge: "STEP 1",
+            tone: "blue",
+            latex: String.raw`Link $BC$ force from $\sum M_A = 0$: $F_{BC} = \dfrac{P\,d_P}{d_{BC}\cos\theta} = \dfrac{${fmt(P, 2)}(${fmt(dArm, 0)})}{${fmt(dLink, 0)}\cos(${fmt(thetaDeg, 1)}^\circ)} = ${fmt(Fbc, 2)}\,\text{N}$ (compression).`
+          },
+          {
+            badge: "STEP 2",
+            tone: "yellow",
+            latex: String.raw`Pin $A$ reactions: $A_x = P\sin\theta = ${fmt(Ax, 2)}\,\text{N}\leftarrow$, $A_y = F_{BC} + P\cos\theta = ${fmt(Ay, 2)}\,\text{N}\uparrow$, resultant $F_A = ${fmt(Fa, 2)}\,\text{N}$.`
+          },
+          {
+            badge: "STEP 3",
+            tone: "blue",
+            latex: String.raw`Internal normal &amp; shear at $D$ (local arm axes): $\sum F_{x'} = 0 \implies N_D = ${fmt(Nd, 2)}\,\text{N}$; $\sum F_{y'} = 0 \implies V_D = P = ${fmt(Vd, 2)}\,\text{N}$.`
+          },
+          {
+            badge: "STEP 4",
+            tone: "yellow",
+            latex: String.raw`Bending moment at $D$: $M_D = P\,L_D = ${fmt(P, 2)}(${fmt(Lm, 3)}\,\text{m}) = ${fmt(Md, 2)}\,\text{N}\cdot\text{m}$.`
+          }
+        ];
+
+        if (stepsList) {
+          const frag = document.createDocumentFragment();
+          steps.forEach((s) => {
+            const li = document.createElement("li");
+            li.className = "step-card";
+            const badge = document.createElement("span");
+            badge.className = `step-badge step-badge--${s.tone}`;
+            badge.textContent = s.badge;
+            const body = document.createElement("span");
+            body.textContent = s.latex;
+            li.append(badge, body);
+            frag.appendChild(li);
+          });
+          stepsList.replaceChildren(frag);
+        }
+
+        const outNd = byId("outNd");
+        const outVd = byId("outVd");
+        const outMd = byId("outMd");
+        if (outNd) outNd.textContent = `${fmt(Nd, 2)} N`;
+        if (outVd) outVd.textContent = `${fmt(Vd, 2)} N`;
+        if (outMd) outMd.textContent = `${fmt(Md, 2)} N\u00B7m`;
+
+        renderMath(resultsPanel);
+      }
+
+      function setupPresets() {
+        const buttons = document.querySelectorAll(".preset-btn");
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.getAttribute("data-preset");
+            const data = PRESETS[key];
+            if (!data) return;
+
+            byId("inputP").value = String(data.P);
+            byId("inputTheta").value = String(data.theta);
+            byId("inputDlink").value = String(data.dLink);
+            byId("inputDarm").value = String(data.dArm);
+            byId("inputLseg").value = String(data.Lseg);
+
+            buttons.forEach((b) => {
+              b.classList.remove("is-active");
+              b.setAttribute("aria-pressed", "false");
+            });
+            btn.classList.add("is-active");
+            btn.setAttribute("aria-pressed", "true");
+            solve();
+          });
+        });
+      }
+
+      setupBackButton();
+      setupInteractiveSchematic();
+      setupPresets();
+
+      INPUT_IDS.forEach((id) => {
+        const el = byId(id);
+        if (!el) return;
+        const handleChange = () => {
+          document.querySelectorAll(".preset-btn").forEach((b) => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          solve();
+        };
+        el.addEventListener("input", handleChange);
+        el.addEventListener("change", handleChange);
+      });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => {
+          solve();
+          renderMath(document.body);
+        });
+      } else {
+        solve();
+        renderMath(document.body);
+      }
+
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>
