@@ -2466,7 +2466,7 @@ const MODULES_DATA = [
     course: "concrete",
     moduleNumber: "Module 05",
     title: "How to Analyze Doubly Reinforced Beams (Part 2)",
-    youtubeId: "BsexgjTpW3E",
+    youtubeId: "bphaZIu2Wy8",
     description:
       "Walks through analysis of a doubly reinforced rectangular concrete beam with two layers of tension steel, covering force equilibrium, compression and tension steel stress checks, neutral axis recomputation, transition strength reduction factor, and ultimate moment capacity under NSCP provisions. Video created by Reignite Review Center (Reignite Review); credited to the original creator for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
