@@ -253,9 +253,6 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
     }
 
     .diagram-panel svg {
@@ -263,39 +260,10 @@
       width: 100%;
       height: auto;
       max-height: 295px;
-      user-select: none;
-    }
-
-    .interactive-part {
-      cursor: pointer;
-      transition: filter 0.15s ease;
-    }
-
-    .interactive-part:hover,
-    .interactive-part:focus-visible {
-      filter: drop-shadow(0 0 5px rgba(30, 86, 160, 0.45));
-      outline: none;
-    }
-
-    .interactive-part[data-selected="true"] {
-      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.9));
-    }
-
-    .diagram-readout {
-      min-height: 2.3rem;
-      background: var(--blue-soft);
-      border: 1px solid rgba(30, 86, 160, 0.22);
-      color: var(--navy-dark);
-      border-radius: var(--radius-sm);
-      padding: 0.45rem 0.75rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
     }
 
     .diagram-caption {
-      margin-top: 0.1rem;
+      margin-top: 0.65rem;
       font-size: 0.84rem;
       color: var(--text-muted);
       text-align: center;
@@ -508,26 +476,6 @@
             role="img"
             aria-label="Pin-connected beam AE with point load at A, inclined member AB, horizontal member BC, vertical member BD, section G, and triangular distributed load peaking at D and tapering to zero at E."
           >
-            <defs>
-              <pattern id="wallHatchC" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.35" />
-              </pattern>
-              <linearGradient id="beamSteelGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f59e0b" />
-                <stop offset="55%" stop-color="#d97706" />
-                <stop offset="100%" stop-color="#92400e" />
-              </linearGradient>
-              <linearGradient id="strutBlueGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#60a5fa" />
-                <stop offset="100%" stop-color="#1e3a8a" />
-              </linearGradient>
-              <radialGradient id="pinGoldGrad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#fef08a" />
-                <stop offset="65%" stop-color="#facc15" />
-                <stop offset="100%" stop-color="#ca8a04" />
-              </radialGradient>
-            </defs>
-
             <!-- Coordinate Axes -->
             <line x1="18" y1="34" x2="48" y2="34" stroke="#1e56a0" stroke-width="2" />
             <polygon points="48,34 42,30.5 42,37.5" fill="#1e56a0" />
@@ -537,50 +485,44 @@
             <polygon points="18,8 14.5,14 21.5,14" fill="#1e56a0" />
             <text x="23" y="13" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
 
-            <!-- Wall Support at C (Anchored Datum) -->
-            <g id="part-supportC" class="interactive-part" tabindex="0" role="button" aria-label="Wall support at C">
-              <rect x="378" y="64" width="9" height="44" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4" />
-              <rect x="387" y="64" width="9" height="44" fill="url(#wallHatchC)" opacity="0.88" />
-            </g>
+            <!-- Wall Support at C -->
+            <rect x="378" y="64" width="9" height="44" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4" />
+            <line x1="387" y1="68" x2="394" y2="62" stroke="#475569" stroke-width="1.3" />
+            <line x1="387" y1="78" x2="394" y2="72" stroke="#475569" stroke-width="1.3" />
+            <line x1="387" y1="88" x2="394" y2="82" stroke="#475569" stroke-width="1.3" />
+            <line x1="387" y1="98" x2="394" y2="92" stroke="#475569" stroke-width="1.3" />
 
             <!-- Link BC and Struts AB, BD -->
-            <g id="part-struts" class="interactive-part" tabindex="0" role="button" aria-label="Struts AB, BC, and BD">
-              <line id="memberBC" x1="186" y1="84" x2="378" y2="84" stroke="url(#strutBlueGrad)" stroke-width="3.5" />
-              <line id="memberAB" x1="68" y1="142" x2="186" y2="84" stroke="url(#strutBlueGrad)" stroke-width="3.5" />
-              <line id="memberBD" x1="186" y1="84" x2="186" y2="142" stroke="#1e56a0" stroke-width="3" />
-            </g>
+            <line id="memberBC" x1="186" y1="84" x2="378" y2="84" stroke="#1e56a0" stroke-width="3.5" />
+            <line id="memberAB" x1="68" y1="142" x2="186" y2="84" stroke="#1e56a0" stroke-width="3.5" />
+            <line id="memberBD" x1="186" y1="84" x2="186" y2="142" stroke="#1e56a0" stroke-width="3" />
 
             <!-- Beam AE -->
-            <g id="part-beamAE" class="interactive-part" tabindex="0" role="button" aria-label="Pin-connected beam AE">
-              <rect x="70" y="154" width="306" height="3.2" rx="1.5" fill="#0f172a" opacity="0.14" />
-              <rect x="68" y="142" width="306" height="11" fill="url(#beamSteelGrad)" stroke="#0f172a" stroke-width="1.4" />
-            </g>
+            <rect x="68" y="142" width="306" height="11" fill="#b45309" stroke="#0f172a" stroke-width="1.4" />
 
             <!-- Dynamic Triangular Load & Cut G -->
             <g id="svgDynamicLayer"></g>
 
             <!-- Joint Pins & Labels -->
-            <circle cx="68" cy="147.5" r="3.8" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="1.5" />
+            <circle cx="68" cy="147.5" r="3.8" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
             <text x="68" y="167" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">A</text>
 
             <circle id="svgPinB" cx="186" cy="84" r="4" fill="#0a192f" />
             <text id="svgLabelB" x="186" y="76" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">B</text>
 
-            <circle id="svgPinC" cx="378" cy="84" r="3.8" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="1.5" />
+            <circle id="svgPinC" cx="378" cy="84" r="3.8" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
             <text id="svgLabelC" x="372" y="76" font-size="11" font-weight="700" fill="#0a192f" text-anchor="end">C</text>
 
-            <circle id="svgPinD" cx="186" cy="147.5" r="3.5" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="1.5" />
+            <circle id="svgPinD" cx="186" cy="147.5" r="3.5" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
             <text id="svgLabelD" x="195" y="166" font-size="11" font-weight="700" fill="#0a192f">D</text>
 
-            <circle cx="374" cy="147.5" r="3.8" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="1.5" />
+            <circle cx="374" cy="147.5" r="3.8" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
             <text x="374" y="167" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">E</text>
 
             <!-- Load PA at A -->
-            <g id="part-loadPA" class="interactive-part" tabindex="0" role="button" aria-label="Point load PA at A">
-              <line x1="68" y1="102" x2="68" y2="135" stroke="#dc2626" stroke-width="2.2" />
-              <polygon points="68,141 64,133 72,133" fill="#dc2626" />
-              <text id="svgLoadPA" x="68" y="96" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">1500 lb</text>
-            </g>
+            <line x1="68" y1="102" x2="68" y2="135" stroke="#dc2626" stroke-width="2.2" />
+            <polygon points="68,141 64,133 72,133" fill="#dc2626" />
+            <text id="svgLoadPA" x="68" y="96" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">1500 lb</text>
 
             <!-- Height Dimension hB -->
             <line id="svgDimHBLine" x1="398" y1="84" x2="398" y2="142" stroke="#334155" stroke-width="1.2" />
@@ -596,11 +538,6 @@
             <text id="svgDimGD" x="159.8" y="240" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2.00 ft</text>
             <text id="svgDimDE" x="282.2" y="240" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">6.00 ft</text>
           </svg>
-
-          <div id="diagramReadout" class="diagram-readout" role="status" aria-live="polite">
-            Click or focus support C, struts AB/BC/BD, beam AE, load P_A, triangular load, or section G to inspect its role.
-          </div>
-
           <figcaption class="diagram-caption">
             Segment $AG$ is sectioned at $G$; internal loadings ($N_G$, $V_G$, $M_G$) follow positive right-face conventions.
           </figcaption>
@@ -639,7 +576,7 @@
             </label>
           </div>
 
-          <div id="validationBox" class="validation-box" role="alert"></div>
+          <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
 
           <div class="helper-note">
             $N_G \rightarrow$ ($+x$), $V_G \downarrow$ ($-y$ shear sign convention), and $M_G \circlearrowleft$ on segment $AG$.
@@ -685,8 +622,12 @@
       const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
       const fmt4 = (v) => cleanZero(v).toFixed(4).replace(/\.?0+$/, "");
 
-      let latestReadoutLatex = "";
-      let partDescriptions = {};
+      function parseInput(id) {
+        const el = byId(id);
+        if (!el) return Number.NaN;
+        const raw = el.value.trim();
+        return raw === "" ? Number.NaN : Number.parseFloat(raw);
+      }
 
       function createSvgEl(tag, attrs = {}) {
         const el = document.createElementNS(SVG_NS, tag);
@@ -711,14 +652,6 @@
         requestAnimationFrame(run);
       }
 
-      function setDiagramReadout(latexStr) {
-        latestReadoutLatex = latexStr;
-        const readout = byId("diagramReadout");
-        if (!readout) return;
-        readout.textContent = latexStr;
-        renderMath(readout);
-      }
-
       function setupBackButton() {
         const btn = byId("backButton");
         if (!btn) return;
@@ -737,7 +670,7 @@
         });
       }
 
-      function updateDiagram({ Pa, we, lag, lgd, lde, hb, Fbc, Fba, Fbd, Wtri, Ng, Vg, Mg }) {
+      function updateDiagram({ Pa, we, lag, lgd, lde, hb }) {
         const totalL = Math.max(lag + lgd + lde, 0.1);
         const xStart = 68;
         const xEnd = 374;
@@ -827,19 +760,11 @@
           const arrowCount = 5;
           const frag = document.createDocumentFragment();
 
-          const loadGroup = createSvgEl("g", {
-            id: "part-loadTri",
-            class: "interactive-part",
-            tabindex: "0",
-            role: "button",
-            "aria-label": "Triangular distributed load DE"
-          });
-
           if (triHeight > 0 && xE > xD) {
-            loadGroup.appendChild(
+            frag.appendChild(
               createSvgEl("polygon", {
                 points: `${xD.toFixed(1)},${yBeamTop} ${xD.toFixed(1)},${triTopY.toFixed(1)} ${xE.toFixed(1)},${yBeamTop}`,
-                fill: "rgba(220, 38, 38, 0.14)",
+                fill: "rgba(220, 38, 38, 0.12)",
                 stroke: "#dc2626",
                 "stroke-width": "1.6"
               })
@@ -850,7 +775,7 @@
               const ax = xD + frac * (xE - xD);
               const topAtX = yBeamTop - (1 - frac) * triHeight;
               if (yBeamTop - 2 > topAtX) {
-                loadGroup.appendChild(
+                frag.appendChild(
                   createSvgEl("line", {
                     x1: ax.toFixed(1),
                     y1: topAtX.toFixed(1),
@@ -873,17 +798,9 @@
             "text-anchor": "start"
           });
           wdText.textContent = `${fmt(we, 0)} lb/ft`;
-          loadGroup.appendChild(wdText);
-          frag.appendChild(loadGroup);
+          frag.appendChild(wdText);
 
-          const cutGroup = createSvgEl("g", {
-            id: "part-sectionG",
-            class: "interactive-part",
-            tabindex: "0",
-            role: "button",
-            "aria-label": "Section G along beam AE"
-          });
-          cutGroup.appendChild(
+          frag.appendChild(
             createSvgEl("line", {
               x1: xG.toFixed(1),
               y1: (yBeamTop - 14).toFixed(1),
@@ -904,8 +821,7 @@
             "text-anchor": "middle"
           });
           gText.textContent = "G";
-          cutGroup.appendChild(gText);
-          frag.appendChild(cutGroup);
+          frag.appendChild(gText);
 
           dyn.replaceChildren(frag);
         }
@@ -921,69 +837,35 @@
           tickD.setAttribute("x2", xD.toFixed(1));
         }
 
-        byId("svgLoadPA").textContent = `${fmt(Pa, 0)} lb`;
-        byId("svgDimAG").setAttribute("x", ((xStart + xG) / 2).toFixed(1));
-        byId("svgDimAG").textContent = `${fmt(lag, 2)} ft`;
-        byId("svgDimGD").setAttribute("x", ((xG + xD) / 2).toFixed(1));
-        byId("svgDimGD").textContent = `${fmt(lgd, 2)} ft`;
-        byId("svgDimDE").setAttribute("x", ((xD + xE) / 2).toFixed(1));
-        byId("svgDimDE").textContent = `${fmt(lde, 2)} ft`;
+        const loadPaEl = byId("svgLoadPA");
+        if (loadPaEl) loadPaEl.textContent = `${fmt(Pa, 0)} lb`;
 
-        partDescriptions = {
-          "part-supportC": String.raw`$\textbf{Wall Support C:}$ Anchored datum; link $BC$ carries $F_{BC} = ${fmt(Fbc, 2)}\,\text{lb}$ at height $h_B = ${fmt(hb, 2)}\,\text{ft}$.`,
-          "part-struts": String.raw`$\textbf{Struts AB, BC, BD:}$ $F_{BC} = ${fmt(Fbc, 2)}\,\text{lb}$, $F_{BA} = ${fmt(Fba, 2)}\,\text{lb}$, $F_{BD} = ${fmt(Fbd, 2)}\,\text{lb}$.`,
-          "part-beamAE": String.raw`$\textbf{Beam AE:}$ Total span $x_E = ${fmt(lag + lgd + lde, 2)}\,\text{ft}$ with section $G$ at ${fmt(lag, 2)}\,\text{ft}$ from $A$.`,
-          "part-loadPA": String.raw`$\textbf{Point Load } P_A\textbf{:}$ Downward load of ${fmt(Pa, 0)}\,\text{lb}$ at pin $A$.`,
-          "part-loadTri": String.raw`$\textbf{Triangular Load:}$ Peak $w_D = ${fmt(we, 0)}\,\text{lb/ft}$ over ${fmt(lde, 2)}\,\text{ft}$, resultant $W_{\text{tri}} = ${fmt(Wtri, 2)}\,\text{lb}$.`,
-          "part-sectionG": String.raw`$\textbf{Section G:}$ $N_G = ${fmt(Ng, 2)}\,\text{lb}$, $V_G = ${fmt(Vg, 2)}\,\text{lb}$, $M_G = ${fmt(Mg, 2)}\,\text{lb}\cdot\text{ft}$.`
-        };
+        const dimAgEl = byId("svgDimAG");
+        if (dimAgEl) {
+          dimAgEl.setAttribute("x", ((xStart + xG) / 2).toFixed(1));
+          dimAgEl.textContent = `${fmt(lag, 2)} ft`;
+        }
 
-        setupDiagramInteractions();
+        const dimGdEl = byId("svgDimGD");
+        if (dimGdEl) {
+          dimGdEl.setAttribute("x", ((xG + xD) / 2).toFixed(1));
+          dimGdEl.textContent = `${fmt(lgd, 2)} ft`;
+        }
 
-        if (latestReadoutLatex) {
-          const activeId = Object.keys(partDescriptions).find(
-            (id) => byId(id)?.dataset.selected === "true"
-          );
-          if (activeId) {
-            setDiagramReadout(partDescriptions[activeId]);
-          }
+        const dimDeEl = byId("svgDimDE");
+        if (dimDeEl) {
+          dimDeEl.setAttribute("x", ((xD + xE) / 2).toFixed(1));
+          dimDeEl.textContent = `${fmt(lde, 2)} ft`;
         }
       }
 
-      function setupDiagramInteractions() {
-        document.querySelectorAll(".interactive-part").forEach((el) => {
-          if (el.dataset.bound === "true") return;
-          el.dataset.bound = "true";
-
-          const activate = () => {
-            document.querySelectorAll(".interactive-part").forEach((item) => {
-              delete item.dataset.selected;
-            });
-            el.dataset.selected = "true";
-            if (partDescriptions[el.id]) {
-              setDiagramReadout(partDescriptions[el.id]);
-            }
-          };
-
-          el.addEventListener("click", activate);
-          el.addEventListener("mouseenter", activate);
-          el.addEventListener("focus", activate);
-          el.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              activate();
-            }
-          });
-        });
-      }
-
       function solve() {
-        const Pa = Number.parseFloat(byId("inputPa").value);
-        const we = Number.parseFloat(byId("inputWe").value);
-        const lag = Number.parseFloat(byId("inputLag").value);
-        const lgd = Number.parseFloat(byId("inputLgd").value);
-        const lde = Number.parseFloat(byId("inputLde").value);
-        const hb = Number.parseFloat(byId("inputHb").value);
+        const Pa = parseInput("inputPa");
+        const we = parseInput("inputWe");
+        const lag = parseInput("inputLag");
+        const lgd = parseInput("inputLgd");
+        const lde = parseInput("inputLde");
+        const hb = parseInput("inputHb");
 
         const validationBox = byId("validationBox");
         const stepsList = byId("stepsList");
@@ -999,17 +881,19 @@
         }
 
         if (errMsg) {
-          validationBox.textContent = errMsg;
-          validationBox.classList.add("is-visible");
-          renderMath(validationBox);
-          stepsList.replaceChildren();
-          byId("outNg").textContent = "—";
-          byId("outVg").textContent = "—";
-          byId("outMg").textContent = "—";
+          if (validationBox) {
+            validationBox.textContent = errMsg;
+            validationBox.classList.add("is-visible");
+            renderMath(validationBox);
+          }
+          if (stepsList) stepsList.replaceChildren();
+          if (byId("outNg")) byId("outNg").textContent = "—";
+          if (byId("outVg")) byId("outVg").textContent = "—";
+          if (byId("outMg")) byId("outMg").textContent = "—";
           return;
         }
 
-        validationBox.classList.remove("is-visible");
+        if (validationBox) validationBox.classList.remove("is-visible");
 
         const xD = cleanZero(lag + lgd);
         const xE = cleanZero(xD + lde);
@@ -1026,7 +910,16 @@
         const Vg = cleanZero(Fbd - Pa);
         const Mg = cleanZero(Vg * lag);
 
-        updateDiagram({ Pa, we, lag, lgd, lde, hb, Fbc, Fba, Fbd, Wtri, Ng, Vg, Mg });
+        if (![hypAB, Fbc, Fba, Fbd, Ng, Vg, Mg].every(Number.isFinite)) {
+          if (validationBox) {
+            validationBox.textContent = "$\\text{Computed values are out of range; check input magnitudes.}$";
+            validationBox.classList.add("is-visible");
+            renderMath(validationBox);
+          }
+          return;
+        }
+
+        updateDiagram({ Pa, we, lag, lgd, lde, hb });
 
         const stepStrings = [
           String.raw`$W_{\text{tri}} = \frac{1}{2}(${fmt(we, 1)}\,\text{lb/ft})(${fmt(lde, 2)}\,\text{ft}) = ${fmt(Wtri, 2)}\,\text{lb}\downarrow, \quad \bar{x}_D = \frac{1}{3}(${fmt(lde, 2)}\,\text{ft}) = ${fmt(distRfromD, 2)}\,\text{ft}, \quad \bar{x}_E = ${fmt(distRfromE, 2)}\,\text{ft}, \quad x_E = ${fmt(xE, 2)}\,\text{ft}, \quad L_{AB} = \sqrt{${fmt4(xD)}^2 + ${fmt4(hb)}^2} = ${fmt4(hypAB)}\,\text{ft}$`,
@@ -1043,11 +936,11 @@
           return li;
         });
 
-        stepsList.replaceChildren(...stepItems);
+        if (stepsList) stepsList.replaceChildren(...stepItems);
 
-        byId("outNg").textContent = `${fmt(Ng, 2)} lb`;
-        byId("outVg").textContent = `${fmt(Vg, 2)} lb`;
-        byId("outMg").textContent = `${fmt(Mg, 2)} lb\u00B7ft`;
+        if (byId("outNg")) byId("outNg").textContent = `${fmt(Ng, 2)} lb`;
+        if (byId("outVg")) byId("outVg").textContent = `${fmt(Vg, 2)} lb`;
+        if (byId("outMg")) byId("outMg").textContent = `${fmt(Mg, 2)} lb\u00B7ft`;
 
         renderMath(resultsPanel);
       }
