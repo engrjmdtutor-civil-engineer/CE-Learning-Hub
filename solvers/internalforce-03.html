@@ -594,7 +594,9 @@
 
             <!-- Height Dimension hB -->
             <line id="svgDimHBLine" x1="398" y1="84" x2="398" y2="142" stroke="#334155" stroke-width="1.2" />
-            <text id="svgDimHB" x="404" y="117" font-size="10.5" font-weight="700" fill="#334155">3 ft</text>
+            <line id="svgDimHBTopTick" x1="394" y1="84" x2="402" y2="84" stroke="#334155" stroke-width="1.2" />
+            <line id="svgDimHBBotTick" x1="394" y1="142" x2="402" y2="142" stroke="#334155" stroke-width="1.2" />
+            <text id="svgDimHB" x="405" y="117" font-size="10.5" font-weight="700" fill="#334155">3.00 ft</text>
 
             <!-- Bottom Dimensions -->
             <line x1="68" y1="224" x2="374" y2="224" stroke="#334155" stroke-width="1.3" />
@@ -892,6 +894,7 @@
           pinC.setAttribute("cy", yB.toFixed(1));
         }
         if (lblC) {
+          lblC.setAttribute("x", String(PIN_C_X - 6));
           lblC.setAttribute("y", (yB - 8).toFixed(1));
         }
 
@@ -907,10 +910,20 @@
         }
 
         const dimLine = byId("svgDimHBLine");
+        const dimTopTick = byId("svgDimHBTopTick");
+        const dimBotTick = byId("svgDimHBBotTick");
         const dimLabel = byId("svgDimHB");
         if (dimLine) {
           dimLine.setAttribute("y1", yB.toFixed(1));
           dimLine.setAttribute("y2", String(yBeamTop));
+        }
+        if (dimTopTick) {
+          dimTopTick.setAttribute("y1", yB.toFixed(1));
+          dimTopTick.setAttribute("y2", yB.toFixed(1));
+        }
+        if (dimBotTick) {
+          dimBotTick.setAttribute("y1", String(yBeamTop));
+          dimBotTick.setAttribute("y2", String(yBeamTop));
         }
         if (dimLabel) {
           dimLabel.setAttribute("y", ((yB + yBeamTop) / 2 + 4).toFixed(1));
@@ -963,7 +976,7 @@
           }
 
           const wdText = createSvgEl("text", {
-            x: Math.min(xD + 4, xE - 4).toFixed(1),
+            x: Math.min(Math.max(xD + 4, 102), xE - 52).toFixed(1),
             y: (triTopY - 5).toFixed(1),
             "font-size": "10.5",
             "font-weight": "700",
