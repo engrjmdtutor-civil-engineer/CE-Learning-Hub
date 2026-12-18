@@ -252,7 +252,7 @@
       display: block;
       width: 100%;
       height: auto;
-      max-height: 245px;
+      aspect-ratio: 490 / 225;
       user-select: none;
     }
 
@@ -978,7 +978,7 @@
           bindInteractiveNode(loadGroup, "svgLoadP");
           frag.appendChild(loadGroup);
 
-          // Height indicator h
+          // Height indicator h with alignment ticks
           const hX = Math.min(396, xPulley + 42);
           frag.appendChild(
             createSvgEl("line", {
@@ -989,6 +989,26 @@
               stroke: "#334155",
               "stroke-width": "1.2",
               "stroke-dasharray": "3 2"
+            })
+          );
+          frag.appendChild(
+            createSvgEl("line", {
+              x1: (hX - 4).toFixed(1),
+              y1: yPulley.toFixed(1),
+              x2: (hX + 4).toFixed(1),
+              y2: yPulley.toFixed(1),
+              stroke: "#334155",
+              "stroke-width": "1.2"
+            })
+          );
+          frag.appendChild(
+            createSvgEl("line", {
+              x1: (hX - 4).toFixed(1),
+              y1: yBeam.toFixed(1),
+              x2: (hX + 4).toFixed(1),
+              y2: yBeam.toFixed(1),
+              stroke: "#334155",
+              "stroke-width": "1.2"
             })
           );
           const hLbl = createSvgEl("text", {
@@ -1038,7 +1058,10 @@
         // Move anchor B so its y matches the horizontal cable
         const bCircle = byId("svgAnchorB_circle");
         const bText = byId("svgAnchorB_text");
-        if (bCircle) bCircle.setAttribute("cy", yCableTop.toFixed(1));
+        if (bCircle) {
+          bCircle.setAttribute("cx", "424");
+          bCircle.setAttribute("cy", yCableTop.toFixed(1));
+        }
         if (bText) bText.setAttribute("y", (yCableTop - 6).toFixed(1));
 
         const tickD = byId("svgTickD");
