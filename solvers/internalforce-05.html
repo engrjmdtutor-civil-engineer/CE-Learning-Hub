@@ -505,17 +505,17 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="header-brand">
-        <span class="brand-badge">ENGR. JMD</span>
+        <span class="brand-badge">$\text{ENGR. JMD}$</span>
         <div class="header-title-group">
-          <h1>Internal Forces in Beams: Section C with Pulley (Prob. 1–6)</h1>
-          <p>Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Problem Solver</p>
+          <h1>$\text{Internal Forces in Beams: Section C with Pulley (Prob. 1–6)}$</h1>
+          <p>$\text{Civil Engineering Lecture \&amp; Formula Hub} \bullet \text{Interactive Problem Solver}$</p>
         </div>
       </div>
       <div class="header-actions">
         <button type="button" id="backButton" class="back-btn" aria-label="Go back to previous page">
-          &larr; Back
+          $\leftarrow \text{Back}$
         </button>
-        <span class="topic-pill">Statics</span>
+        <span class="topic-pill">$\text{Statics}$</span>
       </div>
     </div>
   </header>
@@ -524,17 +524,17 @@
     <section class="solver-card" aria-labelledby="solverHeading">
       <div class="solver-header">
         <div>
-          <h2 id="solverHeading">Normal Force, Shear Force, and Moment at Section C</h2>
-          <span class="source-tag">Lecture Example — Internal Forces in Beams</span>
+          <h2 id="solverHeading">$\text{Normal Force, Shear Force, and Moment at Section C}$</h2>
+          <span class="source-tag">$\text{Lecture Example — Internal Forces in Beams}$</span>
         </div>
-        <span class="convention-tag">SI Units (kN, m, kN&middot;m) &bull; +x &rarr;, +y &uarr;, +M (&#8634;)</span>
+        <span class="convention-tag">$\text{SI } (\text{kN, m, kN}\cdot\text{m}) \bullet +x\rightarrow,\; +y\uparrow,\; +M\circlearrowleft$</span>
       </div>
 
       <div class="upper-grid">
         <figure class="schematic-card">
           <div class="schematic-head">
-            <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
-            <span class="schematic-hint">Click or focus any joint, anchor, member, or cut</span>
+            <span class="schematic-title">$\text{Interactive Schematic (Scales with Geometry)}$</span>
+            <span class="schematic-hint">$\text{Click or focus any joint, anchor, member, or cut}$</span>
           </div>
           <svg
             id="pulleySvg"
@@ -609,74 +609,74 @@
             <text id="svgDimL3" x="380.5" y="210" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">0.75 m</text>
           </svg>
           <div id="schematicCallout" class="callout-strip" role="status" aria-live="polite">
-            Cable tension $T = \dfrac{P(L_1+L_2+L_3)}{h+r}$ from $\circlearrowleft +\sum M_A = 0$; cable exits pulley horizontally at height $h+r$ above the beam.
+            $T = \dfrac{P(L_1+L_2+L_3)}{h+r}, \quad \circlearrowleft +\sum M_A = 0, \quad y_{\text{cable}} = h + r$
           </div>
           <figcaption class="diagram-caption">
-            Segment $AC$ (right of cut $C$) is analyzed. At the cut face: $N_C > 0$ denotes compression (cut face pushes $AC$ right), $V_C > 0$ denotes upward shear, and $M_C > 0$ denotes sagging moment (clockwise on the cut face of $AC$).
+            $\text{Segment } AC \text{ (right of } C\text{): } N_C > 0 \text{ (compression)}, \; V_C > 0 \text{ (upward)}, \; M_C > 0 \text{ (sagging, CW on } AC\text{)}.$
           </figcaption>
         </figure>
 
         <div class="controls-panel">
-          <p class="section-kicker">Loads &amp; Frame Geometry</p>
+          <p class="section-kicker">$\text{Loads \&amp; Frame Geometry}$</p>
 
           <div class="preset-row" role="group" aria-label="Quick Input Presets">
             <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
-              Default (P = 8 kN)
+              $P = 8\,\text{kN}$
             </button>
             <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">
-              Heavy Load (P = 12 kN)
+              $P = 12\,\text{kN}$
             </button>
             <button type="button" class="preset-btn" aria-pressed="false" data-preset="zero">
-              Zero Load (P = 0 kN)
+              $P = 0\,\text{kN}$
             </button>
           </div>
 
           <div class="inputs-grid">
             <label class="field" for="inputP">
-              <span class="field-label-text">Suspended Load, $P$</span>
+              <span class="field-label-text">$P$</span>
               <span class="input-box">
                 <input type="number" id="inputP" inputmode="decimal" step="0.5" min="0" value="8" />
-                <span class="unit-tag">kN</span>
+                <span class="unit-tag">$\text{kN}$</span>
               </span>
             </label>
 
             <label class="field" for="inputH">
-              <span class="field-label-text">Pulley Height, $h$</span>
+              <span class="field-label-text">$h$</span>
               <span class="input-box">
                 <input type="number" id="inputH" inputmode="decimal" step="0.05" min="0.05" value="0.5" />
-                <span class="unit-tag">m</span>
+                <span class="unit-tag">$\text{m}$</span>
               </span>
             </label>
 
             <label class="field" for="inputR">
-              <span class="field-label-text">Pulley Radius, $r$</span>
+              <span class="field-label-text">$r$</span>
               <span class="input-box">
                 <input type="number" id="inputR" inputmode="decimal" step="0.05" min="0.01" value="0.1" />
-                <span class="unit-tag">m</span>
+                <span class="unit-tag">$\text{m}$</span>
               </span>
             </label>
 
             <label class="field" for="inputL1">
-              <span class="field-label-text">Load $P$ to Pulley, $L_1$</span>
+              <span class="field-label-text">$L_1$</span>
               <span class="input-box">
                 <input type="number" id="inputL1" inputmode="decimal" step="0.05" min="0.05" value="0.75" />
-                <span class="unit-tag">m</span>
+                <span class="unit-tag">$\text{m}$</span>
               </span>
             </label>
 
             <label class="field" for="inputL2">
-              <span class="field-label-text">Pulley to Section $C$, $L_2$</span>
+              <span class="field-label-text">$L_2$</span>
               <span class="input-box">
                 <input type="number" id="inputL2" inputmode="decimal" step="0.05" min="0.05" value="0.75" />
-                <span class="unit-tag">m</span>
+                <span class="unit-tag">$\text{m}$</span>
               </span>
             </label>
 
             <label class="field" for="inputL3">
-              <span class="field-label-text">Section $C$ to Pin $A$, $L_3$</span>
+              <span class="field-label-text">$L_3$</span>
               <span class="input-box">
                 <input type="number" id="inputL3" inputmode="decimal" step="0.05" min="0.05" value="0.75" />
-                <span class="unit-tag">m</span>
+                <span class="unit-tag">$\text{m}$</span>
               </span>
             </label>
           </div>
@@ -684,27 +684,27 @@
           <div id="validationBox" class="validation-box" role="alert"></div>
 
           <div class="summary-callout">
-            <strong>Worked Solution Note:</strong> For a frictionless pulley, cable tension $T = \dfrac{P(L_1+L_2+L_3)}{h+r}$ and the horizontal cable run acts at height $h+r$ above $A$. Negative $N_C$ and $V_C$ indicate compression and downward shear on segment $AC$, respectively.
+            $T = \dfrac{P(L_1+L_2+L_3)}{h+r}, \quad y_{\text{cable}} = h+r, \quad N_C < 0 \implies \text{compression}, \quad V_C < 0 \implies \downarrow$
           </div>
         </div>
       </div>
 
       <div id="resultsPanel" class="results-panel" aria-live="polite">
-        <h3>Step-by-Step Equilibrium Solution</h3>
+        <h3>$\text{Step-by-Step Equilibrium Solution}$</h3>
         <ol id="stepsList" class="steps-list"></ol>
 
         <div class="final-grid">
           <div class="result-box">
-            <span class="result-label">Normal Force ($N_C$)</span>
-            <strong id="outNc" class="result-value">&mdash;</strong>
+            <span class="result-label">$N_C$</span>
+            <strong id="outNc" class="result-value">$\text{—}$</strong>
           </div>
           <div class="result-box">
-            <span class="result-label">Shear Force ($V_C$)</span>
-            <strong id="outVc" class="result-value">&mdash;</strong>
+            <span class="result-label">$V_C$</span>
+            <strong id="outVc" class="result-value">$\text{—}$</strong>
           </div>
           <div class="result-box">
-            <span class="result-label">Bending Moment ($M_C$)</span>
-            <strong id="outMc" class="result-value">&mdash;</strong>
+            <span class="result-label">$M_C$</span>
+            <strong id="outMc" class="result-value">$\text{—}$</strong>
           </div>
         </div>
       </div>
@@ -828,12 +828,12 @@
         const yCable = cleanZero(h + r);
 
         partMessages = {
-          svgWallA: String.raw`$\textbf{Pin A:}$ Resists horizontal reaction $A_x = ${fmt(Ax, 2)}\,\text{kN}\leftarrow$ and vertical reaction $A_y = ${fmt(Ay, 2)}\,\text{kN}\uparrow$.`,
-          svgAnchorB: String.raw`$\textbf{Anchor B:}$ Holds the horizontal cable at height $h + r = ${fmt(yCable, 2)}\,\text{m}$ above the beam.`,
-          svgBeam: String.raw`$\textbf{Beam AC:}$ Right segment of length $L_3 = ${fmt(L3, 2)}\,\text{m}$ used for internal equilibrium at cut $C$.`,
-          svgPulleyCable: String.raw`$\textbf{Pulley \& Cable:}$ Frictionless tension $T = ${fmt(T, 2)}\,\text{kN}$ from $\circlearrowleft +\sum M_A = 0$.`,
-          svgLoadP: String.raw`$\textbf{Load P:}$ Downward suspended load $P = ${fmt(P, 2)}\,\text{kN}$ at distance $L = ${fmt(totalL, 2)}\,\text{m}$ from $A$.`,
-          svgCutC: String.raw`$\textbf{Section C:}$ $N_C = ${fmt(Nc, 2)}\,\text{kN}$, $V_C = ${fmt(Vc, 2)}\,\text{kN}$, $M_C = ${fmt(Mc, 2)}\,\text{kN}\cdot\text{m}$.`
+          svgWallA: String.raw`$A_x = ${fmt(Ax, 2)}\,\text{kN}\leftarrow, \quad A_y = ${fmt(Ay, 2)}\,\text{kN}\uparrow$`,
+          svgAnchorB: String.raw`$B: \quad y_{\text{cable}} = h + r = ${fmt(yCable, 2)}\,\text{m}$`,
+          svgBeam: String.raw`$AC: \quad L_3 = ${fmt(L3, 2)}\,\text{m}$`,
+          svgPulleyCable: String.raw`$T = ${fmt(T, 2)}\,\text{kN}, \quad \circlearrowleft +\sum M_A = 0$`,
+          svgLoadP: String.raw`$P = ${fmt(P, 2)}\,\text{kN}, \quad L = ${fmt(totalL, 2)}\,\text{m}$`,
+          svgCutC: String.raw`$N_C = ${fmt(Nc, 2)}\,\text{kN}, \quad V_C = ${fmt(Vc, 2)}\,\text{kN}, \quad M_C = ${fmt(Mc, 2)}\,\text{kN}\cdot\text{m}$`
         };
 
         const xStart = 78;
@@ -1062,25 +1062,29 @@
         const outVc = byId("outVc");
         const outMc = byId("outMc");
 
-        let errMsg = "";
+        let errLatex = "";
         if (![P, h, r, L1, L2, L3].every(Number.isFinite)) {
-          errMsg = "Please enter valid numeric values in all fields.";
+          errLatex = String.raw`$\text{Error: enter valid numeric values in all fields.}$`;
         } else if (P < 0) {
-          errMsg = "Suspended load P must be 0 kN or greater.";
+          errLatex = String.raw`$\text{Error: } P \ge 0\,\text{kN.}$`;
         } else if (h <= 0 || r <= 0) {
-          errMsg = "Pulley height h and radius r must be greater than 0 m.";
+          errLatex = String.raw`$\text{Error: } h > 0\,\text{m} \text{ and } r > 0\,\text{m.}$`;
         } else if (L1 <= 0 || L2 <= 0 || L3 <= 0) {
-          errMsg = "All beam segment lengths (L1, L2, L3) must be greater than 0 m.";
+          errLatex = String.raw`$\text{Error: } L_1, L_2, L_3 > 0\,\text{m.}$`;
         }
 
-        if (errMsg) {
+        if (errLatex) {
           if (validationBox) {
-            validationBox.textContent = errMsg;
+            validationBox.textContent = errLatex;
             validationBox.classList.add("is-visible");
+            renderMath(validationBox);
           }
           if (stepsList) stepsList.replaceChildren();
           [outNc, outVc, outMc].forEach((node) => {
-            if (node) node.textContent = "\u2014";
+            if (node) {
+              node.textContent = String.raw`$\text{—}$`;
+              renderMath(node);
+            }
           });
           return;
         }
@@ -1108,24 +1112,24 @@
 
         const steps = [
           {
-            badge: "STEP 1",
+            badge: "$\\text{STEP 1}$",
             tone: "blue",
-            latex: String.raw`Support reactions on entire boom ($L = ${fmt(totalL, 2)}\,\text{m}$, cable height $h + r = ${fmt(yCable, 2)}\,\text{m}$): $\circlearrowleft +\sum M_A = 0 \implies P(${fmt(totalL, 2)}) - T(${fmt(yCable, 2)}) = 0 \implies T = ${fmt(T, 2)}\,\text{kN}$, $A_x = ${fmt(Ax, 2)}\,\text{kN}\leftarrow$, and $A_y = ${fmt(Ay, 2)}\,\text{kN}\uparrow$.`
+            latex: String.raw`$L = ${fmt(totalL, 2)}\,\text{m},\; h+r = ${fmt(yCable, 2)}\,\text{m},\; \circlearrowleft +\sum M_A = 0 \implies P(${fmt(totalL, 2)}) - T(${fmt(yCable, 2)}) = 0 \implies T = ${fmt(T, 2)}\,\text{kN},\; A_x = ${fmt(Ax, 2)}\,\text{kN}\leftarrow,\; A_y = ${fmt(Ay, 2)}\,\text{kN}\uparrow$`
           },
           {
-            badge: "STEP 2",
+            badge: "$\\text{STEP 2}$",
             tone: "yellow",
-            latex: String.raw`Normal force at Section $C$ on right segment $AC$: $+\rightarrow \sum F_x = 0 \implies -N_C - A_x = 0 \implies N_C = ${fmt(Nc, 2)}\,\text{kN}$ (${fmt(compressionMag, 2)}\,\text{kN}$ compression; cut face pushes $AC\rightarrow$).`
+            latex: String.raw`$+\rightarrow \sum F_x = 0 \implies -N_C - A_x = 0 \implies N_C = ${fmt(Nc, 2)}\,\text{kN} \quad (${fmt(compressionMag, 2)}\,\text{kN}\;\text{comp.})$`
           },
           {
-            badge: "STEP 3",
+            badge: "$\\text{STEP 3}$",
             tone: "blue",
-            latex: String.raw`Shear force at Section $C$: $+\uparrow \sum F_y = 0 \implies V_C + A_y = 0 \implies V_C = ${fmt(Vc, 2)}\,\text{kN}$ (${fmt(shearMag, 2)}\,\text{kN}\downarrow$ on $AC$ at $C$).`
+            latex: String.raw`$+\uparrow \sum F_y = 0 \implies V_C + A_y = 0 \implies V_C = ${fmt(Vc, 2)}\,\text{kN} \quad (${fmt(shearMag, 2)}\,\text{kN}\downarrow)$`
           },
           {
-            badge: "STEP 4",
+            badge: "$\\text{STEP 4}$",
             tone: "yellow",
-            latex: String.raw`Bending moment at Section $C$: $\circlearrowleft +\sum M_C = 0 \implies A_y(L_3) - M_C = 0 \implies M_C = ${fmt(Ay, 2)}(${fmt(L3, 2)}) = ${fmt(Mc, 2)}\,\text{kN}\cdot\text{m}$ (sagging, CW on cut face of $AC$).`
+            latex: String.raw`$\circlearrowleft +\sum M_C = 0 \implies A_y(L_3) - M_C = 0 \implies M_C = ${fmt(Ay, 2)}(${fmt(L3, 2)}) = ${fmt(Mc, 2)}\,\text{kN}\cdot\text{m} \quad (\text{sagging, CW})$`
           }
         ];
 
@@ -1145,9 +1149,9 @@
           stepsList.replaceChildren(frag);
         }
 
-        if (outNc) outNc.textContent = `${fmt(Nc, 2)} kN`;
-        if (outVc) outVc.textContent = `${fmt(Vc, 2)} kN`;
-        if (outMc) outMc.textContent = `${fmt(Mc, 2)} kN\u00B7m`;
+        if (outNc) outNc.textContent = String.raw`$${fmt(Nc, 2)}\,\text{kN}$`;
+        if (outVc) outVc.textContent = String.raw`$${fmt(Vc, 2)}\,\text{kN}$`;
+        if (outMc) outMc.textContent = String.raw`$${fmt(Mc, 2)}\,\text{kN}\cdot\text{m}$`;
 
         renderMath(resultsPanel);
       }
