@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta
+    name="description"
+    content="ENGR. JMD — Civil Engineering Lecture & Formula Hub: Internal Forces in Beams at Section C with Pulley & Cable (Prob. 1-6) interactive solver."
+  />
+  <title>Internal Forces in Beams: Section C with Pulley (Prob. 1–6) — ENGR. JMD</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Crect x='8' y='34' width='48' height='7' rx='2' fill='%23facc15'/%3E%3Ccircle cx='34' cy='18' r='8' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Cline x1='34' y1='26' x2='34' y2='34' stroke='%2338bdf8' stroke-width='3'/%3E%3Cline x1='12' y1='34' x2='28' y2='14' stroke='%23facc15' stroke-width='2.5'/%3E%3Cline x1='34' y1='10' x2='58' y2='10' stroke='%23facc15' stroke-width='2.5'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+
+  <style>
+    :root {
+      --navy-dark: #0a192f;
+      --navy-mid: #0f2942;
+      --blue-accent: #1e56a0;
+      --blue-soft: #eff6ff;
+      --yellow-accent: #facc15;
+      --yellow-alt: #ffc107;
+      --yellow-soft: #fef9c3;
+      --bg-page: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #b91c1c;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+      --shadow-card: 0 4px 16px rgba(10, 25, 47, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scrollbar-gutter: stable; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--blue-accent);
+      outline-offset: 2px;
+    }
+
+    .site-header {
+      background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow-accent);
+      padding: 0.95rem 1.5rem;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+      padding: 0.45rem 0.72rem;
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-title-group { min-width: 0; }
+
+    .header-title-group h1 {
+      margin: 0;
+      font-size: clamp(1.12rem, 2.1vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .header-title-group p {
+      margin: 0.22rem 0 0;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--yellow-accent);
+      border: 1.5px solid var(--yellow-accent);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .back-btn:hover { background: var(--yellow-accent); color: var(--navy-dark); }
+    .back-btn:focus-visible { outline-color: var(--yellow-accent); }
+
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .main-container {
+      max-width: 1140px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
+    }
+
+    .solver-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.1rem, 2.5vw, 1.75rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .solver-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .solver-header h2 {
+      margin: 0;
+      font-size: clamp(1.12rem, 1.9vw, 1.34rem);
+      color: var(--navy-dark);
+    }
+
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      margin-top: 0.45rem;
+    }
+
+    .convention-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--yellow-soft);
+      color: var(--navy-dark);
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .upper-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) { .upper-grid { grid-template-columns: 1fr; } }
+
+    .schematic-card {
+      margin: 0;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+    }
+
+    .schematic-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.82rem;
+    }
+
+    .schematic-title { font-weight: 700; color: var(--navy-dark); }
+    .schematic-hint { color: var(--text-muted); font-size: 0.78rem; }
+
+    .schematic-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 245px;
+    }
+
+    .svg-interactive {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .svg-interactive:hover, .svg-interactive:focus-visible { opacity: 0.82; }
+
+    .callout-strip {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      color: var(--navy-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .diagram-caption {
+      margin-top: 0.55rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .section-kicker {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .preset-btn {
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .preset-btn:hover { border-color: var(--navy-dark); background: #f1f5f9; }
+    .preset-btn.is-active {
+      background: var(--navy-dark);
+      color: var(--yellow-accent);
+      border-color: var(--navy-dark);
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    @media (max-width: 560px) { .inputs-grid { grid-template-columns: 1fr; } }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+
+    .field-label-text { line-height: 1.35; }
+
+    .input-box { position: relative; display: flex; align-items: center; }
+
+    .input-box input[type="number"] {
+      width: 100%;
+      padding: 0.52rem 3.1rem 0.52rem 0.68rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--surface);
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-box input[type="number"]:hover { border-color: #94a3b8; }
+
+    .input-box input[type="number"]:focus-visible {
+      border-color: var(--blue-accent);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.16);
+    }
+
+    .unit-tag {
+      position: absolute;
+      right: 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .validation-box {
+      display: none;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .validation-box.is-visible { display: block; }
+
+    .summary-callout {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--yellow-alt);
+      border-radius: var(--radius-sm);
+      padding: 0.68rem 0.85rem;
+      font-size: 0.84rem;
+      color: var(--navy-dark);
+      line-height: 1.55;
+    }
+
+    .results-panel {
+      margin-top: 1.5rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--blue-accent);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .results-panel h3 {
+      margin: 0 0 0.85rem;
+      font-size: 1.05rem;
+      color: var(--navy-dark);
+    }
+
+    .steps-list {
+      margin: 0 0 1.25rem;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      position: static;
+      transform: none;
+      user-select: text;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.9rem;
+      line-height: 1.65;
+      overflow: visible;
+      overflow-wrap: anywhere;
+      position: static;
+      transform: none;
+      user-select: text;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      margin-right: 0.45rem;
+      vertical-align: middle;
+    }
+    .step-badge--blue { background: var(--blue-soft); color: var(--blue-accent); }
+    .step-badge--yellow { background: var(--yellow-soft); color: var(--navy-dark); }
+
+    .katex { font-size: 1em; }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 680px) { .final-grid { grid-template-columns: 1fr; } }
+
+    .result-box {
+      min-width: 0;
+      background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      padding: 0.82rem 1rem;
+      border-bottom: 3px solid var(--yellow-alt);
+    }
+
+    .result-label {
+      display: block;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 0.25rem;
+    }
+
+    .result-value {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--yellow-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="brand-badge">ENGR. JMD</span>
+        <div class="header-title-group">
+          <h1>Internal Forces in Beams: Section C with Pulley (Prob. 1–6)</h1>
+          <p>Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Problem Solver</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="backButton" class="back-btn" aria-label="Go back to previous page">
+          &larr; Back
+        </button>
+        <span class="topic-pill">Statics</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="solver-card" aria-labelledby="solverHeading">
+      <div class="solver-header">
+        <div>
+          <h2 id="solverHeading">Normal Force, Shear Force, and Moment at Section C</h2>
+          <span class="source-tag">Lecture Example — Internal Forces in Beams</span>
+        </div>
+        <span class="convention-tag">SI Units (kN, m, kN&middot;m) &bull; +x &rarr;, +y &uarr;, +M (&#8634;)</span>
+      </div>
+
+      <div class="upper-grid">
+        <figure class="schematic-card">
+          <div class="schematic-head">
+            <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
+            <span class="schematic-hint">Click or focus any joint, anchor, or cut</span>
+          </div>
+          <svg
+            id="pulleySvg"
+            viewBox="0 0 490 225"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Cantilevered beam pinned at wall A, with pulley at height h, cable anchored at B on wall, suspended load P at beam's left end, and section C between pulley and A."
+          >
+            <!-- Axes -->
+            <line x1="18" y1="32" x2="48" y2="32" stroke="#1e56a0" stroke-width="2" />
+            <polygon points="48,32 42,28.5 42,35.5" fill="#1e56a0" />
+            <text x="52" y="36" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
+
+            <line x1="18" y1="32" x2="18" y2="8" stroke="#1e56a0" stroke-width="2" />
+            <polygon points="18,8 14.5,14 21.5,14" fill="#1e56a0" />
+            <text x="23" y="13" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
+
+            <!-- Wall at Right End A -->
+            <g
+              id="svgWallA"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-label="Pin support A attached to wall"
+            >
+              <rect x="424" y="48" width="10" height="106" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4" />
+              <line x1="434" y1="56" x2="441" y2="50" stroke="#475569" stroke-width="1.2" />
+              <line x1="434" y1="74" x2="441" y2="68" stroke="#475569" stroke-width="1.2" />
+              <line x1="434" y1="92" x2="441" y2="86" stroke="#475569" stroke-width="1.2" />
+              <line x1="434" y1="110" x2="441" y2="104" stroke="#475569" stroke-width="1.2" />
+              <line x1="434" y1="128" x2="441" y2="122" stroke="#475569" stroke-width="1.2" />
+              <line x1="434" y1="146" x2="441" y2="140" stroke="#475569" stroke-width="1.2" />
+              <circle cx="420" cy="134" r="4.5" fill="#ffffff" stroke="#0a192f" stroke-width="1.5" />
+              <text x="415" y="124" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="end">A</text>
+            </g>
+
+            <!-- Cable Anchor B (dynamic y) -->
+            <g
+              id="svgAnchorB"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-label="Cable anchor B on wall"
+            >
+              <circle id="svgAnchorB_circle" cx="424" cy="60" r="4" fill="#facc15" stroke="#0a192f" stroke-width="1.5" />
+              <text id="svgAnchorB_text" x="417" y="54" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="end">B</text>
+            </g>
+
+            <!-- Horizontal Beam -->
+            <rect x="78" y="128" width="346" height="12" fill="#38bdf8" fill-opacity="0.48" stroke="#0f172a" stroke-width="1.5" />
+
+            <!-- Dynamic Pulley, Cable, Load P, and Cut C -->
+            <g id="svgDynamicLayer"></g>
+
+            <!-- Dimension Bar -->
+            <line x1="78" y1="194" x2="424" y2="194" stroke="#334155" stroke-width="1.3" />
+            <line id="svgTickP" x1="78" y1="189" x2="78" y2="199" stroke="#334155" stroke-width="1.2" />
+            <line id="svgTickD" x1="251" y1="189" x2="251" y2="199" stroke="#334155" stroke-width="1.2" />
+            <line id="svgTickC" x1="337" y1="189" x2="337" y2="199" stroke="#334155" stroke-width="1.2" />
+            <line id="svgTickA" x1="424" y1="189" x2="424" y2="199" stroke="#334155" stroke-width="1.2" />
+
+            <text id="svgDimL1" x="164.5" y="210" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">0.75 m</text>
+            <text id="svgDimL2" x="294" y="210" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">0.75 m</text>
+            <text id="svgDimL3" x="380.5" y="210" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">0.75 m</text>
+          </svg>
+          <div id="schematicCallout" class="callout-strip" aria-live="polite">
+            Cable tension $T = \dfrac{P(L_1+L_2+L_3)}{h+r}$ from $\circlearrowleft +\sum M_A = 0$; cable exits pulley horizontally at height $h+r$ above the beam.
+          </div>
+          <figcaption class="diagram-caption">
+            Segment $AC$ (right of cut $C$) is analyzed. At the cut face: $N_C > 0$ denotes compression (cut face pushes $AC$ right), $V_C > 0$ denotes upward shear, and $M_C > 0$ denotes sagging moment (clockwise on the cut face of $AC$).
+          </figcaption>
+        </figure>
+
+        <div class="controls-panel">
+          <p class="section-kicker">Loads &amp; Frame Geometry</p>
+
+          <div class="preset-row" role="group" aria-label="Quick Input Presets">
+            <button type="button" class="preset-btn is-active" data-preset="default">
+              Default (P = 8 kN)
+            </button>
+            <button type="button" class="preset-btn" data-preset="heavy">
+              Heavy Load (P = 12 kN)
+            </button>
+            <button type="button" class="preset-btn" data-preset="zero">
+              Zero Load (P = 0 kN)
+            </button>
+          </div>
+
+          <div class="inputs-grid">
+            <label class="field" for="inputP">
+              <span class="field-label-text">Suspended Load, $P$</span>
+              <span class="input-box">
+                <input type="number" id="inputP" inputmode="decimal" step="0.5" min="0" value="8" />
+                <span class="unit-tag">kN</span>
+              </span>
+            </label>
+
+            <label class="field" for="inputH">
+              <span class="field-label-text">Pulley Height, $h$</span>
+              <span class="input-box">
+                <input type="number" id="inputH" inputmode="decimal" step="0.05" min="0.05" value="0.5" />
+                <span class="unit-tag">m</span>
+              </span>
+            </label>
+
+            <label class="field" for="inputR">
+              <span class="field-label-text">Pulley Radius, $r$</span>
+              <span class="input-box">
+                <input type="number" id="inputR" inputmode="decimal" step="0.05" min="0.01" value="0.1" />
+                <span class="unit-tag">m</span>
+              </span>
+            </label>
+
+            <label class="field" for="inputL1">
+              <span class="field-label-text">Load $P$ to Pulley, $L_1$</span>
+              <span class="input-box">
+                <input type="number" id="inputL1" inputmode="decimal" step="0.05" min="0.05" value="0.75" />
+                <span class="unit-tag">m</span>
+              </span>
+            </label>
+
+            <label class="field" for="inputL2">
+              <span class="field-label-text">Pulley to Section $C$, $L_2$</span>
+              <span class="input-box">
+                <input type="number" id="inputL2" inputmode="decimal" step="0.05" min="0.05" value="0.75" />
+                <span class="unit-tag">m</span>
+              </span>
+            </label>
+
+            <label class="field" for="inputL3">
+              <span class="field-label-text">Section $C$ to Pin $A$, $L_3$</span>
+              <span class="input-box">
+                <input type="number" id="inputL3" inputmode="decimal" step="0.05" min="0.05" value="0.75" />
+                <span class="unit-tag">m</span>
+              </span>
+            </label>
+          </div>
+
+          <div id="validationBox" class="validation-box" role="alert"></div>
+
+          <div class="summary-callout">
+            <strong>Worked Solution Note:</strong> For a frictionless pulley, cable tension $T = \dfrac{P(L_1+L_2+L_3)}{h+r}$ and the horizontal cable run acts at height $h+r$ above $A$. Negative $N_C$ and $V_C$ indicate compression and downward shear on segment $AC$, respectively.
+          </div>
+        </div>
+      </div>
+
+      <div id="resultsPanel" class="results-panel" aria-live="polite">
+        <h3>Step-by-Step Equilibrium Solution</h3>
+        <ol id="stepsList" class="steps-list"></ol>
+
+        <div class="final-grid">
+          <div class="result-box">
+            <span class="result-label">Normal Force ($N_C$)</span>
+            <strong id="outNc" class="result-value">&mdash;</strong>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Shear Force ($V_C$)</span>
+            <strong id="outVc" class="result-value">&mdash;</strong>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Bending Moment ($M_C$)</span>
+            <strong id="outMc" class="result-value">&mdash;</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const EPS = 1e-9;
+      const INPUT_IDS = ["inputP", "inputH", "inputR", "inputL1", "inputL2", "inputL3"];
+
+      const PRESETS = {
+        default: { P: 8, h: 0.5, r: 0.1, L1: 0.75, L2: 0.75, L3: 0.75 },
+        heavy:   { P: 12, h: 0.5, r: 0.1, L1: 0.75, L2: 0.75, L3: 0.75 },
+        zero:    { P: 0, h: 0.5, r: 0.1, L1: 0.75, L2: 0.75, L3: 0.75 }
+      };
+
+      const byId = (id) => document.getElementById(id);
+      const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
+      const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
+
+      function parseNum(id) {
+        const el = byId(id);
+        if (!el) return Number.NaN;
+        const raw = el.value.trim();
+        return raw === "" ? Number.NaN : Number.parseFloat(raw);
+      }
+
+      function createSvgEl(tag, attrs = {}) {
+        const el = document.createElementNS(SVG_NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+        return el;
+      }
+
+      function renderMath(target) {
+        if (!target) return;
+        const run = () => {
+          if (typeof window.renderMathInElement === "function") {
+            window.renderMathInElement(target, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false }
+              ],
+              throwOnError: false
+            });
+          }
+        };
+        run();
+        requestAnimationFrame(run);
+      }
+
+      function setupBackButton() {
+        const btn = byId("backButton");
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          const sameOriginRef =
+            document.referrer && document.referrer.startsWith(window.location.origin);
+          if (window.history.length > 1 && sameOriginRef) {
+            window.history.back();
+            return;
+          }
+          const inSolversDir = window.location.pathname.includes("/solvers/");
+          window.location.href = inSolversDir
+            ? "../index.html#view-calculators"
+            : "index.html#view-calculators";
+        });
+      }
+
+      function setCalloutText(latexStr) {
+        const box = byId("schematicCallout");
+        if (!box) return;
+        box.textContent = latexStr;
+        renderMath(box);
+      }
+
+      function setupInteractiveSchematic() {
+        const items = [
+          {
+            id: "svgWallA",
+            msg: "Pin support $A$: resists horizontal reaction $A_x = T$ (leftward) and vertical reaction $A_y = P$ (upward)."
+          },
+          {
+            id: "svgAnchorB",
+            msg: "Cable anchor $B$: holds horizontal cable at height $h + r$ above the beam."
+          }
+        ];
+
+        items.forEach(({ id, msg }) => {
+          const el = byId(id);
+          if (!el) return;
+          const activate = () => setCalloutText(msg);
+          el.addEventListener("click", activate);
+          el.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              activate();
+            }
+          });
+        });
+      }
+
+      function updateDiagram({ P, h, r, L1, L2, L3 }) {
+        const xStart = 78;
+        const xEnd = 424;
+        const spanPx = xEnd - xStart;
+        const totalL = Math.max(L1 + L2 + L3, 0.3);
+
+        const xPulley = xStart + (L1 / totalL) * spanPx;
+        const xC = xStart + ((L1 + L2) / totalL) * spanPx;
+        const yBeam = 128;
+        const pulleyR = Math.min(22, Math.max(12, (r / (h + r)) * 46));
+        const yPulley = Math.max(66, yBeam - Math.min(64, Math.max(34, (h / totalL) * 185)));
+        const yCableTop = yPulley - pulleyR;
+
+        const dyn = byId("svgDynamicLayer");
+        if (dyn) {
+          const frag = document.createDocumentFragment();
+
+          // Mast from beam to pulley
+          frag.appendChild(
+            createSvgEl("rect", {
+              x: (xPulley - 4.5).toFixed(1),
+              y: yPulley.toFixed(1),
+              width: "9",
+              height: (yBeam - yPulley).toFixed(1),
+              fill: "#38bdf8",
+              "fill-opacity": "0.55",
+              stroke: "#0f172a",
+              "stroke-width": "1.4"
+            })
+          );
+
+          // Cable segment from beam's left end up to pulley
+          frag.appendChild(
+            createSvgEl("line", {
+              x1: xStart.toFixed(1),
+              y1: (yBeam + 6).toFixed(1),
+              x2: (xPulley - pulleyR * 0.72).toFixed(1),
+              y2: (yPulley - pulleyR * 0.68).toFixed(1),
+              stroke: "#b45309",
+              "stroke-width": "3"
+            })
+          );
+
+          // Horizontal cable from pulley to anchor B (at dynamic yCableTop)
+          frag.appendChild(
+            createSvgEl("line", {
+              x1: xPulley.toFixed(1),
+              y1: yCableTop.toFixed(1),
+              x2: "424",
+              y2: yCableTop.toFixed(1),
+              stroke: "#b45309",
+              "stroke-width": "3"
+            })
+          );
+
+          // Pulley wheel
+          frag.appendChild(
+            createSvgEl("circle", {
+              cx: xPulley.toFixed(1),
+              cy: yPulley.toFixed(1),
+              r: pulleyR.toFixed(1),
+              fill: "#e2e8f0",
+              stroke: "#0a192f",
+              "stroke-width": "2"
+            })
+          );
+          frag.appendChild(
+            createSvgEl("circle", {
+              cx: xPulley.toFixed(1),
+              cy: yPulley.toFixed(1),
+              r: "3.5",
+              fill: "#0a192f"
+            })
+          );
+
+          // Load P arrow
+          frag.appendChild(
+            createSvgEl("line", {
+              x1: xStart.toFixed(1),
+              y1: (yBeam + 12).toFixed(1),
+              x2: xStart.toFixed(1),
+              y2: (yBeam + 45).toFixed(1),
+              stroke: "#dc2626",
+              "stroke-width": "2.4"
+            })
+          );
+          frag.appendChild(
+            createSvgEl("polygon", {
+              points: `${xStart},${yBeam + 53} ${xStart - 5},${yBeam + 44} ${xStart + 5},${yBeam + 44}`,
+              fill: "#dc2626"
+            })
+          );
+          // P label — moved right of the tick to avoid overlap with the dimension bar
+          const pLbl = createSvgEl("text", {
+            x: (xStart + 10).toFixed(1),
+            y: (yBeam + 56).toFixed(1),
+            "font-size": "10.5",
+            "font-weight": "700",
+            fill: "#dc2626",
+            "text-anchor": "start"
+          });
+          pLbl.textContent = `P = ${fmt(P, 1)} kN`;
+          frag.appendChild(pLbl);
+
+          // Height indicator h
+          const hX = Math.min(396, xPulley + 42);
+          frag.appendChild(
+            createSvgEl("line", {
+              x1: hX.toFixed(1),
+              y1: yPulley.toFixed(1),
+              x2: hX.toFixed(1),
+              y2: yBeam.toFixed(1),
+              stroke: "#334155",
+              "stroke-width": "1.2",
+              "stroke-dasharray": "3 2"
+            })
+          );
+          const hLbl = createSvgEl("text", {
+            x: (hX + 5).toFixed(1),
+            y: ((yPulley + yBeam) / 2 + 4).toFixed(1),
+            "font-size": "10",
+            "font-weight": "700",
+            fill: "#334155"
+          });
+          hLbl.textContent = `h=${fmt(h, 2)}m`;
+          frag.appendChild(hLbl);
+
+          // Section C cut line
+          const cutC = createSvgEl("g", {
+            class: "svg-interactive",
+            tabindex: "0",
+            role: "button",
+            "aria-label": "Section C along beam"
+          });
+          cutC.appendChild(
+            createSvgEl("line", {
+              x1: xC.toFixed(1),
+              y1: (yBeam - 14).toFixed(1),
+              x2: xC.toFixed(1),
+              y2: "178",
+              stroke: "#0284c7",
+              "stroke-width": "1.8",
+              "stroke-dasharray": "4 2"
+            })
+          );
+          const cLbl = createSvgEl("text", {
+            x: xC.toFixed(1),
+            y: (yBeam - 18).toFixed(1),
+            "font-size": "11.5",
+            "font-weight": "700",
+            fill: "#0284c7",
+            "text-anchor": "middle"
+          });
+          cLbl.textContent = "C";
+          cutC.appendChild(cLbl);
+          const activateC = () =>
+            setCalloutText("Section $C$: evaluated on right segment $AC$ using equilibrium of forces and moment about $C$.");
+          cutC.addEventListener("click", activateC);
+          cutC.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              activateC();
+            }
+          });
+          frag.appendChild(cutC);
+
+          dyn.replaceChildren(frag);
+        }
+
+        // Move anchor B so its y matches the horizontal cable
+        const bCircle = byId("svgAnchorB_circle");
+        const bText = byId("svgAnchorB_text");
+        if (bCircle) bCircle.setAttribute("cy", yCableTop.toFixed(1));
+        if (bText) bText.setAttribute("y", (yCableTop - 6).toFixed(1));
+
+        byId("svgTickD").setAttribute("x1", xPulley.toFixed(1));
+        byId("svgTickD").setAttribute("x2", xPulley.toFixed(1));
+        byId("svgTickC").setAttribute("x1", xC.toFixed(1));
+        byId("svgTickC").setAttribute("x2", xC.toFixed(1));
+
+        byId("svgDimL1").setAttribute("x", ((xStart + xPulley) / 2).toFixed(1));
+        byId("svgDimL1").textContent = `${fmt(L1, 2)} m`;
+        byId("svgDimL2").setAttribute("x", ((xPulley + xC) / 2).toFixed(1));
+        byId("svgDimL2").textContent = `${fmt(L2, 2)} m`;
+        byId("svgDimL3").setAttribute("x", ((xC + xEnd) / 2).toFixed(1));
+        byId("svgDimL3").textContent = `${fmt(L3, 2)} m`;
+      }
+
+      function solve() {
+        const P = parseNum("inputP");
+        const h = parseNum("inputH");
+        const r = parseNum("inputR");
+        const L1 = parseNum("inputL1");
+        const L2 = parseNum("inputL2");
+        const L3 = parseNum("inputL3");
+
+        const validationBox = byId("validationBox");
+        const stepsList = byId("stepsList");
+        const resultsPanel = byId("resultsPanel");
+
+        let errMsg = "";
+        if (![P, h, r, L1, L2, L3].every(Number.isFinite)) {
+          errMsg = "Please enter valid numeric values in all fields.";
+        } else if (P < 0) {
+          errMsg = "Suspended load P must be 0 kN or greater.";
+        } else if (h <= 0 || r <= 0) {
+          errMsg = "Pulley height h and radius r must be greater than 0 m.";
+        } else if (L1 <= 0 || L2 <= 0 || L3 <= 0) {
+          errMsg = "All beam segment lengths (L1, L2, L3) must be greater than 0 m.";
+        }
+
+        if (errMsg) {
+          validationBox.textContent = errMsg;
+          validationBox.classList.add("is-visible");
+          stepsList.replaceChildren();
+          ["outNc", "outVc", "outMc"].forEach((id) => {
+            byId(id).textContent = "\u2014";
+          });
+          return;
+        }
+
+        validationBox.classList.remove("is-visible");
+
+        const totalL = cleanZero(L1 + L2 + L3);
+        const yCable = cleanZero(h + r);
+
+        // Support reactions from ΣM_A = 0 on entire beam+pulley system
+        const T = cleanZero((P * totalL) / yCable);   // cable tension
+        const Ax = T;                                  // leftward reaction at A
+        const Ay = P;                                  // upward reaction at A
+
+        // Segment AC (right of cut C): internal forces with
+        // Nc left-positive, Vc up-positive, Mc CCW-positive
+        const Nc = cleanZero(-Ax);       // left-positive value; negative => compression
+        const Vc = cleanZero(-Ay);       // up-positive value; negative => downward shear
+        const Mc = cleanZero(Ay * L3);   // CCW-positive value; positive => CW actual = sagging
+
+        updateDiagram({ P, h, r, L1, L2, L3 });
+
+        const compressionMag = Math.abs(Nc);
+        const shearMag = Math.abs(Vc);
+
+        const steps = [
+          {
+            badge: "STEP 1",
+            tone: "blue",
+            latex: String.raw`Support reactions on entire boom ($L = ${fmt(totalL, 2)}\,\text{m}$, cable height $h + r = ${fmt(yCable, 2)}\,\text{m}$): $\circlearrowleft +\sum M_A = 0 \implies P(${fmt(totalL, 2)}) - T(${fmt(yCable, 2)}) = 0 \implies T = ${fmt(T, 2)}\,\text{kN}$, $A_x = ${fmt(Ax, 2)}\,\text{kN}\leftarrow$, and $A_y = ${fmt(Ay, 2)}\,\text{kN}\uparrow$.`
+          },
+          {
+            badge: "STEP 2",
+            tone: "yellow",
+            latex: String.raw`Normal force at Section $C$ on right segment $AC$: $+\rightarrow \sum F_x = 0 \implies -N_C - A_x = 0 \implies N_C = ${fmt(Nc, 2)}\,\text{kN}$. Since $N_C < 0$, the internal normal force is ${fmt(compressionMag, 2)} kN compression (cut face pushes $AC$ to the right $\rightarrow$).`
+          },
+          {
+            badge: "STEP 3",
+            tone: "blue",
+            latex: String.raw`Shear force at Section $C$: $+\uparrow \sum F_y = 0 \implies V_C + A_y = 0 \implies V_C = ${fmt(Vc, 2)}\,\text{kN}$. Since $V_C < 0$, the internal shear on $AC$ at $C$ is ${fmt(shearMag, 2)} kN downward ($\downarrow$).`
+          },
+          {
+            badge: "STEP 4",
+            tone: "yellow",
+            latex: String.raw`Bending moment at Section $C$: $\circlearrowleft +\sum M_C = 0 \implies A_y(L_3) - M_C = 0 \implies M_C = ${fmt(Ay, 2)}(${fmt(L3, 2)}) = ${fmt(Mc, 2)}\,\text{kN}\cdot\text{m}$ (sagging, i.e. CW on the cut face of $AC$).`
+          }
+        ];
+
+        const frag = document.createDocumentFragment();
+        steps.forEach((s) => {
+          const li = document.createElement("li");
+          li.className = "step-card";
+          const badge = document.createElement("span");
+          badge.className = `step-badge step-badge--${s.tone}`;
+          badge.textContent = s.badge;
+          const body = document.createElement("span");
+          body.textContent = s.latex;
+          li.append(badge, body);
+          frag.appendChild(li);
+        });
+        stepsList.replaceChildren(frag);
+
+        byId("outNc").textContent = `${fmt(Nc, 2)} kN`;
+        byId("outVc").textContent = `${fmt(Vc, 2)} kN`;
+        byId("outMc").textContent = `${fmt(Mc, 2)} kN\u00B7m`;
+
+        renderMath(resultsPanel);
+      }
+
+      function setupPresets() {
+        const buttons = document.querySelectorAll(".preset-btn");
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.getAttribute("data-preset");
+            const data = PRESETS[key];
+            if (!data) return;
+
+            byId("inputP").value = String(data.P);
+            byId("inputH").value = String(data.h);
+            byId("inputR").value = String(data.r);
+            byId("inputL1").value = String(data.L1);
+            byId("inputL2").value = String(data.L2);
+            byId("inputL3").value = String(data.L3);
+
+            buttons.forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            solve();
+          });
+        });
+      }
+
+      setupBackButton();
+      setupInteractiveSchematic();
+      setupPresets();
+
+      INPUT_IDS.forEach((id) => {
+        const el = byId(id);
+        if (!el) return;
+        const handleChange = () => {
+          document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("is-active"));
+          solve();
+        };
+        el.addEventListener("input", handleChange);
+        el.addEventListener("change", handleChange);
+      });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => {
+          solve();
+          renderMath(document.body);
+        });
+      } else {
+        solve();
+        renderMath(document.body);
+      }
+
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>
