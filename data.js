@@ -2848,5 +2848,13 @@ const SOLVERS_DATA = [
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/internalforce-06.html",
     openInNewTab: false
+  },
+  {
+    id: "internalforce-07",
+    course: "statics",
+    title: "Internal Resultant Forces in a Metal Stud Punch",
+    summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
+    url: "solvers/internalforce-07.html",
+    openInNewTab: false
   }
 ];
