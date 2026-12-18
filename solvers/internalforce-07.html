@@ -610,7 +610,7 @@
             viewBox="0 0 600 370"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
-            aria-label="Metal stud punch with cast frame, link BC at 60 degrees from vertical, pin A, curved handle arm with 30 degree inclination, sections E and D, 50 mm, 100 mm, 200 mm, and 300 mm dimensions, and 120 N hand load."
+            aria-label="Metal stud punch with cast frame, link BC at 60 degrees from vertical, pin A, stepped offset handle arm with 30 degree inclination, sections E and D, 50 mm, 100 mm, 200 mm, and 300 mm dimensions, and 120 N hand load."
           >
             <defs>
               <linearGradient id="bgStudio" x1="0" y1="0" x2="0" y2="1">
@@ -802,7 +802,7 @@
             <polygon points="157,137 156,144 163,142" fill="#0f172a" />
             <text id="svgThetaLabel" x="169" y="154" font-size="13" font-weight="700" fill="#0f172a">30°</text>
 
-            <!-- Curved Offset Handle Arm, E, D, Grip, Hand & Dimensions -->
+            <!-- Stepped Offset Handle Arm, E, D, Grip, Hand & Dimensions -->
             <g id="svgDynamicLayer"></g>
           </svg>
           <div id="schematicCallout" class="callout-strip" role="status" aria-live="polite">
@@ -1067,31 +1067,31 @@
 
         const xA = 118;
         const yA = 161;
-        const pE = pt(42, 0);
+        const pE = pt(56, 0);
 
-        // Smooth forged/tubular lever handle curve in local (s, n) coordinates
-        const p1 = pt(96, 0);
-        const c1a = pt(124, 0);
-        const c1b = pt(134, 24);
-        const p2 = pt(166, 24);
-        const c2a = pt(194, 24);
-        const c2b = pt(204, 10);
-        const p3 = pt(232, -26);
-        const c3a = pt(254, -56);
-        const c3b = pt(276, -56);
-        const p4 = pt(302, -24);
-        const c4a = pt(320, 0);
-        const c4b = pt(336, 0);
-        const pGripStart = pt(368, 0);
-        const pGripEnd = pt(452, 0);
+        // Stepped offset (cranked) handle matching the reference diagram:
+        // Upper straight along n=0 -> smooth 90° bend down -> straight drop (D) -> smooth 90° bend right -> lower straight at n=-110
+        const drop = -110;
+        const sBendTop = 122;
+        const sDrop = 166;
+        const pTopEnd = pt(sBendTop, 0);
+        const cTop1 = pt(sDrop - 8, 0);
+        const cTop2 = pt(sDrop, -16);
+        const pDropStart = pt(sDrop, -36);
+        const pDropEnd = pt(sDrop, drop + 36);
+        const cBot1 = pt(sDrop, drop + 12);
+        const cBot2 = pt(sDrop + 16, drop);
+        const pLowerStart = pt(sDrop + 44, drop);
+        const pGripStart = pt(335, drop);
+        const pGripEnd = pt(415, drop);
 
         const dArm = [
           `M ${xA.toFixed(1)} ${yA.toFixed(1)}`,
-          `L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`,
-          `C ${c1a.x.toFixed(1)} ${c1a.y.toFixed(1)}, ${c1b.x.toFixed(1)} ${c1b.y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`,
-          `C ${c2a.x.toFixed(1)} ${c2a.y.toFixed(1)}, ${c2b.x.toFixed(1)} ${c2b.y.toFixed(1)}, ${p3.x.toFixed(1)} ${p3.y.toFixed(1)}`,
-          `C ${c3a.x.toFixed(1)} ${c3a.y.toFixed(1)}, ${c3b.x.toFixed(1)} ${c3b.y.toFixed(1)}, ${p4.x.toFixed(1)} ${p4.y.toFixed(1)}`,
-          `C ${c4a.x.toFixed(1)} ${c4a.y.toFixed(1)}, ${c4b.x.toFixed(1)} ${c4b.y.toFixed(1)}, ${pGripStart.x.toFixed(1)} ${pGripStart.y.toFixed(1)}`
+          `L ${pTopEnd.x.toFixed(1)} ${pTopEnd.y.toFixed(1)}`,
+          `C ${cTop1.x.toFixed(1)} ${cTop1.y.toFixed(1)}, ${cTop2.x.toFixed(1)} ${cTop2.y.toFixed(1)}, ${pDropStart.x.toFixed(1)} ${pDropStart.y.toFixed(1)}`,
+          `L ${pDropEnd.x.toFixed(1)} ${pDropEnd.y.toFixed(1)}`,
+          `C ${cBot1.x.toFixed(1)} ${cBot1.y.toFixed(1)}, ${cBot2.x.toFixed(1)} ${cBot2.y.toFixed(1)}, ${pLowerStart.x.toFixed(1)} ${pLowerStart.y.toFixed(1)}`,
+          `L ${pGripStart.x.toFixed(1)} ${pGripStart.y.toFixed(1)}`
         ].join(" ");
 
         const frag = document.createDocumentFragment();
@@ -1110,7 +1110,7 @@
           })
         );
 
-        // Curved handle arm casing + steel tube + specular highlight
+        // Stepped handle arm casing + steel tube + specular highlight
         frag.appendChild(
           createSvgEl("path", {
             d: dArm,
@@ -1145,7 +1145,7 @@
         );
 
         // Machined collar ring where steel tube seats into the grip
-        const collarP = pt(368, 0);
+        const collarP = pt(335, drop);
         frag.appendChild(
           createSvgEl("rect", {
             x: (collarP.x - 5).toFixed(1),
@@ -1180,8 +1180,7 @@
             y2: pGripEnd.y.toFixed(1),
             stroke: "url(#gripRibs)",
             "stroke-width": "20",
-            "stroke-linecap": "round",
-            transform: `rotate(${(-thetaDeg).toFixed(1)} ${pGripStart.x.toFixed(1)} ${pGripStart.y.toFixed(1)})`
+            "stroke-linecap": "round"
           })
         );
 
@@ -1194,7 +1193,7 @@
         });
         hand.appendChild(
           createSvgEl("path", {
-            d: `M ${(pGripStart.x + 2).toFixed(1)} ${(pGripStart.y - 14).toFixed(1)} C ${(pGripStart.x + 18).toFixed(1)} ${(pGripStart.y - 54).toFixed(1)}, ${(pGripEnd.x + 30).toFixed(1)} ${(pGripEnd.y - 46).toFixed(1)}, ${(pGripEnd.x + 26).toFixed(1)} ${(pGripEnd.y + 10).toFixed(1)} L ${(pGripEnd.x - 4).toFixed(1)} ${(pGripEnd.y + 18).toFixed(1)} Z`
+            d: `M ${(pGripStart.x + 2).toFixed(1)} ${(pGripStart.y - 14).toFixed(1)} C ${(pGripStart.x + 18).toFixed(1)} ${(pGripStart.y - 52).toFixed(1)}, ${(pGripEnd.x + 26).toFixed(1)} ${(pGripEnd.y - 44).toFixed(1)}, ${(pGripEnd.x + 22).toFixed(1)} ${(pGripEnd.y + 10).toFixed(1)} L ${(pGripEnd.x - 4).toFixed(1)} ${(pGripEnd.y + 18).toFixed(1)} Z`
           })
         );
         hand.appendChild(
@@ -1222,7 +1221,7 @@
         });
         frag.appendChild(hand);
 
-        // Point E marker
+        // Point E marker (on the upper straight segment)
         const cutE = createSvgEl("g", {
           id: "svgCutE",
           class: "svg-interactive",
@@ -1243,7 +1242,7 @@
         );
         const eLbl = createSvgEl("text", {
           x: (pE.x - 14).toFixed(1),
-          y: (pE.y - 4).toFixed(1),
+          y: (pE.y - 6).toFixed(1),
           "font-size": "13.5",
           "font-style": "italic",
           "font-weight": "700",
@@ -1254,9 +1253,9 @@
         attachInteractiveHandlers(cutE);
         frag.appendChild(cutE);
 
-        // Cut D marker (locked reference position)
+        // Cut D marker (on the perpendicular drop section, 50 mm below top centerline)
         const dScale = Math.min(1.2, Math.max(0.75, Lseg / 300));
-        const pD = pt(254 + (dScale - 1) * 16, -56);
+        const pD = pt(sDrop, -38 - (dScale - 1) * 14);
         const xD = pD.x;
         const yD = pD.y;
 
@@ -1279,8 +1278,8 @@
           })
         );
         const dLbl = createSvgEl("text", {
-          x: (xD - 18).toFixed(1),
-          y: (yD + 4).toFixed(1),
+          x: (xD - 20).toFixed(1),
+          y: (yD + 8).toFixed(1),
           "font-size": "14",
           "font-style": "italic",
           "font-weight": "700",
@@ -1291,13 +1290,12 @@
         attachInteractiveHandlers(cutD);
         frag.appendChild(cutD);
 
-        // Applied load P arrow
-        const midGripX = (pGripStart.x + pGripEnd.x) / 2;
-        const midGripY = (pGripStart.y + pGripEnd.y) / 2;
-        const tipX = midGripX - 3;
-        const tipY = midGripY - 4;
-        const tailX = tipX - 34;
-        const tailY = tipY - 58;
+        // Applied load P arrow (perpendicular to the grip, pointing down-right)
+        const midGrip = pt(375, drop);
+        const tipX = midGrip.x + 12 * nx;
+        const tipY = midGrip.y + 12 * ny;
+        const tailX = midGrip.x + 62 * nx;
+        const tailY = midGrip.y + 62 * ny;
 
         const loadG = createSvgEl("g", {
           id: "svgLoadP",
