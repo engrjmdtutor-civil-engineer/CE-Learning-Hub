@@ -703,13 +703,11 @@
               aria-label="Punch frame body"
               filter="url(#castShadow)"
             >
-              <!-- Subtle 3D cast-iron rear bevel edge -->
               <path
                 d="M74 342 L74 326 L65 322 L65 309 L78 304 L78 276 L67 269 L67 224 L86 212 L98 197 L98 175 L133 175 L133 194 L156 194 L156 214 L186 214 L203 238 L203 342 Z"
                 fill="url(#frameBevelSide)"
                 transform="translate(4, 2)"
               />
-              <!-- Main cast-iron painted housing -->
               <path
                 d="M74 342 L74 326 L65 322 L65 309 L78 304 L78 276 L67 269 L67 224 L86 212 L98 197 L98 175 L133 175 L133 194 L156 194 L156 214 L186 214 L203 238 L203 342 Z"
                 fill="url(#frameGreen)"
@@ -717,14 +715,12 @@
                 stroke-width="2"
                 stroke-linejoin="round"
               />
-              <!-- Inner raised cast bevel highlight -->
               <path
                 d="M78 338 L78 323 L69 319 L69 312 L82 307 L82 274 L71 267 L71 226 L89 215 L102 199 L102 179 L129 179"
                 fill="none"
                 stroke="url(#frameRim)"
                 stroke-width="1.6"
               />
-              <!-- Hex bolt fasteners on frame housing -->
               <circle cx="88" cy="331" r="2.8" fill="#273e36" stroke="#0f172a" stroke-width="1" />
               <circle cx="88" cy="331" r="1.2" fill="#94a3b8" />
               <circle cx="187" cy="331" r="2.8" fill="#273e36" stroke="#0f172a" stroke-width="1" />
@@ -739,7 +735,6 @@
                 stroke="#1e293b"
                 stroke-width="1.6"
               />
-              <!-- Throat inner ceiling shadow -->
               <rect x="75" y="272" width="79" height="5" fill="#0f172a" fill-opacity="0.14" />
 
               <!-- Hardened steel punch plunger & die anvil -->
@@ -790,19 +785,14 @@
               <text x="131" y="180" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">A</text>
             </g>
 
-            <!-- Angle Callouts (Locked Reference Labels) -->
-            <line x1="94.5" y1="146" x2="94.5" y2="62" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4,3" />
-            <line x1="94.5" y1="146" x2="140" y2="90" stroke="#0f172a" stroke-width="1.2" />
-            <path d="M94.5 92 A54 54 0 0 1 122 104" fill="none" stroke="#0f172a" stroke-width="1.3" />
+            <!-- Angle Callout at B (60 deg from vertical) -->
+            <line x1="94.5" y1="146" x2="94.5" y2="62" stroke="#0f172a" stroke-width="1.15" stroke-dasharray="4,3" />
+            <line x1="94.5" y1="146" x2="140" y2="90" stroke="#0f172a" stroke-width="1.15" />
+            <path d="M94.5 92 A54 54 0 0 1 122 104" fill="none" stroke="#0f172a" stroke-width="1.25" />
             <polygon points="122,104 114,103 118,97" fill="#0f172a" />
             <text x="72" y="84" font-size="13" font-weight="700" fill="#0f172a">60°</text>
 
-            <line x1="118" y1="161" x2="196" y2="161" stroke="#0f172a" stroke-width="1.2" />
-            <path d="M164 161 A46 46 0 0 0 157 137" fill="none" stroke="#0f172a" stroke-width="1.3" />
-            <polygon points="157,137 156,144 163,142" fill="#0f172a" />
-            <text id="svgThetaLabel" x="169" y="154" font-size="13" font-weight="700" fill="#0f172a">30°</text>
-
-            <!-- Stepped Offset Handle Arm, E, D, Grip, Hand & Dimensions -->
+            <!-- Stepped Offset Handle Arm, E, D, Grip, Hand & Orthogonal Dimensions -->
             <g id="svgDynamicLayer"></g>
           </svg>
           <div id="schematicCallout" class="callout-strip" role="status" aria-live="polite">
@@ -1006,7 +996,7 @@
           case "svgCutD":
             return String.raw`Section $D$: $N_D = ${fmt(s.Nd, 2)}\,\text{N}$, $V_D = ${fmt(s.Vd, 2)}\,\text{N}$, $M_D = ${fmt(s.Md, 2)}\,\text{N}\cdot\text{m}$.`;
           case "svgLoadP":
-            return String.raw`Applied handle force: $P = ${fmt(s.P, 2)}\,\text{N}$ acting along the grip.`;
+            return String.raw`Applied handle force: $P = ${fmt(s.P, 2)}\,\text{N}$ acting perpendicular to the grip.`;
           default:
             return "";
         }
@@ -1045,45 +1035,73 @@
         });
       }
 
+      function addArrowLine(parent, x1, y1, x2, y2, stroke = "#334155", headSize = 6) {
+        parent.appendChild(
+          createSvgEl("line", { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke, "stroke-width": "1.05" })
+        );
+        const drawHead = (tx, ty, fx, fy) => {
+          const a = Math.atan2(ty - fy, tx - fx);
+          const p1x = tx - headSize * Math.cos(a - Math.PI / 6);
+          const p1y = ty - headSize * Math.sin(a - Math.PI / 6);
+          const p2x = tx - headSize * Math.cos(a + Math.PI / 6);
+          const p2y = ty - headSize * Math.sin(a + Math.PI / 6);
+          parent.appendChild(
+            createSvgEl("polygon", {
+              points: `${tx.toFixed(1)},${ty.toFixed(1)} ${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)}`,
+              fill: stroke,
+              stroke: "none"
+            })
+          );
+        };
+        drawHead(x1, y1, x2, y2);
+        drawHead(x2, y2, x1, y1);
+      }
+
       function updateDiagram(state) {
         latestState = state;
         const { P, thetaDeg, Lseg } = state;
         const dyn = byId("svgDynamicLayer");
         if (!dyn) return;
 
-        const thetaLbl = byId("svgThetaLabel");
-        if (thetaLbl) thetaLbl.textContent = `${fmt(thetaDeg, 0)}°`;
-
         const rad = (thetaDeg * Math.PI) / 180;
         const cosT = Math.cos(rad);
         const sinT = Math.sin(rad);
-        const nx = sinT;
-        const ny = -cosT;
 
-        const pt = (s, n) => ({
-          x: 118 + s * cosT + n * nx,
-          y: 161 - s * sinT + n * ny
-        });
+        // True orthogonal local axes (SVG y points downward):
+        // u (along arm up-right) = (cosT, -sinT)
+        // n (perpendicular up-left) = (-sinT, -cosT)
+        const ux = cosT;
+        const uy = -sinT;
+        const nx = -sinT;
+        const ny = -cosT;
 
         const xA = 118;
         const yA = 161;
-        const pE = pt(56, 0);
+        const pt = (s, n) => ({
+          x: xA + s * ux + n * nx,
+          y: yA + s * uy + n * ny
+        });
 
-        // Stepped offset (cranked) handle matching the reference diagram:
-        // Upper straight along n=0 -> smooth 90° bend down -> straight drop (D) -> smooth 90° bend right -> lower straight at n=-110
-        const drop = -110;
-        const sBendTop = 122;
-        const sDrop = 166;
+        // Stepped offset handle geometry in orthogonal (s, n) coordinates
+        const drop = -92;       // total perpendicular drop from upper to lower centerline
+        const sBendTop = 114;   // end of upper straight segment
+        const sDrop = 148;      // centerline of perpendicular drop section (D)
+        const sLowerStart = 182;// start of lower parallel straight segment
+        const sGripStart = 308; // collar / start of black grip
+        const sGripEnd = 378;   // end of black grip
+        const sMidGrip = (sGripStart + sGripEnd) / 2;
+
+        const pE = pt(62, 0);
         const pTopEnd = pt(sBendTop, 0);
-        const cTop1 = pt(sDrop - 8, 0);
-        const cTop2 = pt(sDrop, -16);
-        const pDropStart = pt(sDrop, -36);
-        const pDropEnd = pt(sDrop, drop + 36);
+        const cTop1 = pt(sDrop - 12, 0);
+        const cTop2 = pt(sDrop, -12);
+        const pDropStart = pt(sDrop, -32);
+        const pDropEnd = pt(sDrop, drop + 32);
         const cBot1 = pt(sDrop, drop + 12);
-        const cBot2 = pt(sDrop + 16, drop);
-        const pLowerStart = pt(sDrop + 44, drop);
-        const pGripStart = pt(335, drop);
-        const pGripEnd = pt(415, drop);
+        const cBot2 = pt(sDrop + 12, drop);
+        const pLowerStart = pt(sLowerStart, drop);
+        const pGripStart = pt(sGripStart, drop);
+        const pGripEnd = pt(sGripEnd, drop);
 
         const dArm = [
           `M ${xA.toFixed(1)} ${yA.toFixed(1)}`,
@@ -1096,14 +1114,14 @@
 
         const frag = document.createDocumentFragment();
 
-        // Grounded shadow beneath the handle curve
+        // Grounded shadow beneath the handle
         frag.appendChild(
           createSvgEl("path", {
             d: dArm,
             fill: "none",
             stroke: "#0f172a",
             "stroke-opacity": "0.14",
-            "stroke-width": "18",
+            "stroke-width": "17",
             "stroke-linecap": "round",
             "stroke-linejoin": "round",
             transform: "translate(2 5)"
@@ -1116,7 +1134,7 @@
             d: dArm,
             fill: "none",
             stroke: "#0f172a",
-            "stroke-width": "17.5",
+            "stroke-width": "16.5",
             "stroke-linecap": "round",
             "stroke-linejoin": "round"
           })
@@ -1126,7 +1144,7 @@
             d: dArm,
             fill: "none",
             stroke: "url(#steelTube)",
-            "stroke-width": "12.5",
+            "stroke-width": "11.8",
             "stroke-linecap": "round",
             "stroke-linejoin": "round"
           })
@@ -1136,31 +1154,59 @@
             d: dArm,
             fill: "none",
             stroke: "#ffffff",
-            "stroke-opacity": "0.48",
-            "stroke-width": "2.2",
+            "stroke-opacity": "0.52",
+            "stroke-width": "2.1",
             "stroke-linecap": "round",
             "stroke-linejoin": "round",
             transform: `translate(${(2.4 * nx).toFixed(2)} ${(2.4 * ny).toFixed(2)})`
           })
         );
 
+        // Subtle angle arc at pin A (theta deg from horizontal)
+        const arcR = 46;
+        const arcEnd = pt(arcR, 0);
+        frag.appendChild(
+          createSvgEl("line", {
+            x1: xA, y1: yA, x2: xA + 74, y2: yA,
+            stroke: "#0f172a", "stroke-width": "1.1"
+          })
+        );
+        if (thetaDeg > 1) {
+          frag.appendChild(
+            createSvgEl("path", {
+              d: `M ${(xA + arcR).toFixed(1)} ${yA.toFixed(1)} A ${arcR} ${arcR} 0 0 0 ${arcEnd.x.toFixed(1)} ${arcEnd.y.toFixed(1)}`,
+              fill: "none",
+              stroke: "#0f172a",
+              "stroke-width": "1.2"
+            })
+          );
+          const thetaLbl = createSvgEl("text", {
+            x: (xA + 52).toFixed(1),
+            y: (yA - 6).toFixed(1),
+            "font-size": "12.5",
+            "font-weight": "700",
+            fill: "#0f172a"
+          });
+          thetaLbl.textContent = `${fmt(thetaDeg, 0)}°`;
+          frag.appendChild(thetaLbl);
+        }
+
         // Machined collar ring where steel tube seats into the grip
-        const collarP = pt(335, drop);
         frag.appendChild(
           createSvgEl("rect", {
-            x: (collarP.x - 5).toFixed(1),
-            y: (collarP.y - 12.5).toFixed(1),
+            x: (pGripStart.x - 5).toFixed(1),
+            y: (pGripStart.y - 11.5).toFixed(1),
             width: "10",
-            height: "25",
-            rx: "2.5",
+            height: "23",
+            rx: "2.2",
             fill: "url(#collarSteel)",
             stroke: "#0f172a",
-            "stroke-width": "1.3",
-            transform: `rotate(${(-thetaDeg).toFixed(1)} ${collarP.x.toFixed(1)} ${collarP.y.toFixed(1)})`
+            "stroke-width": "1.25",
+            transform: `rotate(${(-thetaDeg).toFixed(1)} ${pGripStart.x.toFixed(1)} ${pGripStart.y.toFixed(1)})`
           })
         );
 
-        // Grip sleeve + ribs + rounded end cap
+        // Rubber grip sleeve + ribs
         frag.appendChild(
           createSvgEl("line", {
             x1: pGripStart.x.toFixed(1),
@@ -1168,7 +1214,7 @@
             x2: pGripEnd.x.toFixed(1),
             y2: pGripEnd.y.toFixed(1),
             stroke: "url(#gripRubber)",
-            "stroke-width": "22.5",
+            "stroke-width": "21",
             "stroke-linecap": "round"
           })
         );
@@ -1179,49 +1225,47 @@
             x2: pGripEnd.x.toFixed(1),
             y2: pGripEnd.y.toFixed(1),
             stroke: "url(#gripRibs)",
-            "stroke-width": "20",
+            "stroke-width": "19",
             "stroke-linecap": "round"
           })
         );
 
-        // Hand holding the grip with shaded knuckles & fingers
+        // Hand gripping the handle (oriented in local frame)
         const hand = createSvgEl("g", {
           fill: "url(#handSkin)",
           stroke: "#475569",
-          "stroke-width": "1.25",
-          filter: "url(#castShadow)"
+          "stroke-width": "1.2",
+          filter: "url(#castShadow)",
+          transform: `translate(${pGripStart.x.toFixed(1)} ${pGripStart.y.toFixed(1)}) rotate(${(-thetaDeg).toFixed(1)})`
         });
         hand.appendChild(
           createSvgEl("path", {
-            d: `M ${(pGripStart.x + 2).toFixed(1)} ${(pGripStart.y - 14).toFixed(1)} C ${(pGripStart.x + 18).toFixed(1)} ${(pGripStart.y - 52).toFixed(1)}, ${(pGripEnd.x + 26).toFixed(1)} ${(pGripEnd.y - 44).toFixed(1)}, ${(pGripEnd.x + 22).toFixed(1)} ${(pGripEnd.y + 10).toFixed(1)} L ${(pGripEnd.x - 4).toFixed(1)} ${(pGripEnd.y + 18).toFixed(1)} Z`
+            d: "M 4 -10 C 16 -44, 58 -42, 62 -6 L 62 12 C 62 18, 12 18, 4 12 Z"
           })
         );
         hand.appendChild(
           createSvgEl("path", {
-            d: `M ${(pGripStart.x + 16).toFixed(1)} ${(pGripStart.y - 26).toFixed(1)} Q ${(pGripEnd.x + 6).toFixed(1)} ${(pGripEnd.y - 34).toFixed(1)} ${(pGripEnd.x + 18).toFixed(1)} ${(pGripEnd.y - 10).toFixed(1)}`,
+            d: "M 18 -24 Q 40 -30 50 -8",
             fill: "none",
             stroke: "#9a6b54",
-            "stroke-width": "1.1",
-            "stroke-opacity": "0.65"
+            "stroke-width": "1",
+            "stroke-opacity": "0.6"
           })
         );
-        [0, 13, 26, 39].forEach((offset) => {
-          const fx = pGripStart.x + (14 + offset) * cosT;
-          const fy = pGripStart.y - (14 + offset) * sinT;
+        [14, 27, 40, 53].forEach((fx) => {
           hand.appendChild(
             createSvgEl("rect", {
               x: (fx - 5.5).toFixed(1),
-              y: (fy + 4).toFixed(1),
+              y: "2",
               width: "11",
-              height: "10",
-              rx: "4.5",
-              transform: `rotate(${(-thetaDeg).toFixed(1)} ${fx.toFixed(1)} ${fy.toFixed(1)})`
+              height: "12",
+              rx: "4.5"
             })
           );
         });
         frag.appendChild(hand);
 
-        // Point E marker (on the upper straight segment)
+        // Point E marker (upper straight segment)
         const cutE = createSvgEl("g", {
           id: "svgCutE",
           class: "svg-interactive",
@@ -1234,15 +1278,15 @@
           createSvgEl("circle", {
             cx: pE.x.toFixed(1),
             cy: pE.y.toFixed(1),
-            r: "4.4",
+            r: "4.2",
             fill: "#0f172a",
             stroke: "#ffffff",
-            "stroke-width": "1.3"
+            "stroke-width": "1.2"
           })
         );
         const eLbl = createSvgEl("text", {
           x: (pE.x - 14).toFixed(1),
-          y: (pE.y - 6).toFixed(1),
+          y: (pE.y - 7).toFixed(1),
           "font-size": "13.5",
           "font-style": "italic",
           "font-weight": "700",
@@ -1253,12 +1297,8 @@
         attachInteractiveHandlers(cutE);
         frag.appendChild(cutE);
 
-        // Cut D marker (on the perpendicular drop section, 50 mm below top centerline)
-        const dScale = Math.min(1.2, Math.max(0.75, Lseg / 300));
-        const pD = pt(sDrop, -38 - (dScale - 1) * 14);
-        const xD = pD.x;
-        const yD = pD.y;
-
+        // Cut D marker (on the perpendicular drop section)
+        const pD = pt(sDrop, -34);
         const cutD = createSvgEl("g", {
           id: "svgCutD",
           class: "svg-interactive",
@@ -1269,17 +1309,17 @@
         });
         cutD.appendChild(
           createSvgEl("circle", {
-            cx: xD.toFixed(1),
-            cy: yD.toFixed(1),
-            r: "5.7",
+            cx: pD.x.toFixed(1),
+            cy: pD.y.toFixed(1),
+            r: "5.5",
             fill: "#0284c7",
             stroke: "#ffffff",
-            "stroke-width": "1.6"
+            "stroke-width": "1.5"
           })
         );
         const dLbl = createSvgEl("text", {
-          x: (xD - 20).toFixed(1),
-          y: (yD + 8).toFixed(1),
+          x: (pD.x - 20).toFixed(1),
+          y: (pD.y + 6).toFixed(1),
           "font-size": "14",
           "font-style": "italic",
           "font-weight": "700",
@@ -1290,13 +1330,9 @@
         attachInteractiveHandlers(cutD);
         frag.appendChild(cutD);
 
-        // Applied load P arrow (perpendicular to the grip, pointing down-right)
-        const midGrip = pt(375, drop);
-        const tipX = midGrip.x + 12 * nx;
-        const tipY = midGrip.y + 12 * ny;
-        const tailX = midGrip.x + 62 * nx;
-        const tailY = midGrip.y + 62 * ny;
-
+        // Applied load P arrow (perpendicular to grip, pointing down-right along -n)
+        const pTip = pt(sMidGrip, drop + 14);
+        const pTail = pt(sMidGrip, drop + 68);
         const loadG = createSvgEl("g", {
           id: "svgLoadP",
           class: "svg-interactive",
@@ -1307,29 +1343,29 @@
         });
         loadG.appendChild(
           createSvgEl("line", {
-            x1: tailX.toFixed(1),
-            y1: tailY.toFixed(1),
-            x2: tipX.toFixed(1),
-            y2: tipY.toFixed(1),
+            x1: pTail.x.toFixed(1),
+            y1: pTail.y.toFixed(1),
+            x2: pTip.x.toFixed(1),
+            y2: pTip.y.toFixed(1),
             stroke: "#dc2626",
             "stroke-width": "2.8"
           })
         );
-        const ang = Math.atan2(tipY - tailY, tipX - tailX);
+        const ang = Math.atan2(pTip.y - pTail.y, pTip.x - pTail.x);
         const hs = 9.5;
-        const hx1 = tipX - hs * Math.cos(ang - Math.PI / 7);
-        const hy1 = tipY - hs * Math.sin(ang - Math.PI / 7);
-        const hx2 = tipX - hs * Math.cos(ang + Math.PI / 7);
-        const hy2 = tipY - hs * Math.sin(ang + Math.PI / 7);
+        const hx1 = pTip.x - hs * Math.cos(ang - Math.PI / 7);
+        const hy1 = pTip.y - hs * Math.sin(ang - Math.PI / 7);
+        const hx2 = pTip.x - hs * Math.cos(ang + Math.PI / 7);
+        const hy2 = pTip.y - hs * Math.sin(ang + Math.PI / 7);
         loadG.appendChild(
           createSvgEl("polygon", {
-            points: `${tipX.toFixed(1)},${tipY.toFixed(1)} ${hx1.toFixed(1)},${hy1.toFixed(1)} ${hx2.toFixed(1)},${hy2.toFixed(1)}`,
+            points: `${pTip.x.toFixed(1)},${pTip.y.toFixed(1)} ${hx1.toFixed(1)},${hy1.toFixed(1)} ${hx2.toFixed(1)},${hy2.toFixed(1)}`,
             fill: "#dc2626"
           })
         );
         const pLbl = createSvgEl("text", {
-          x: (tailX - 24).toFixed(1),
-          y: (tailY - 6).toFixed(1),
+          x: (pTail.x - 18).toFixed(1),
+          y: (pTail.y - 8).toFixed(1),
           "font-size": "13.5",
           "font-weight": "700",
           fill: "#991b1b"
@@ -1339,71 +1375,78 @@
         attachInteractiveHandlers(loadG);
         frag.appendChild(loadG);
 
-        // Reference Dimension Lines & Locked Labels
+        // Orthogonal Reference Dimension Lines
         const dims = createSvgEl("g", {
-          stroke: "#334155",
-          "stroke-width": "1.1",
+          stroke: "#475569",
+          "stroke-width": "0.95",
           fill: "#0f172a",
-          "font-size": "12",
+          "font-size": "11.5",
           "font-weight": "600"
         });
 
-        dims.appendChild(
-          createSvgEl("line", {
-            x1: xA,
-            y1: yA,
-            x2: (xA + 22 * nx).toFixed(1),
-            y2: (yA + 22 * ny).toFixed(1)
-          })
-        );
-        dims.appendChild(
-          createSvgEl("line", {
-            x1: pE.x.toFixed(1),
-            y1: pE.y.toFixed(1),
-            x2: (pE.x + 22 * nx).toFixed(1),
-            y2: (pE.y + 22 * ny).toFixed(1)
-          })
-        );
+        // Upper 100 mm (A -> drop centerline)
+        const d100a1 = pt(0, 6);
+        const d100a2 = pt(0, 56);
+        const d100b1 = pt(sDrop, 6);
+        const d100b2 = pt(sDrop, 56);
+        dims.appendChild(createSvgEl("line", { x1: d100a1.x.toFixed(1), y1: d100a1.y.toFixed(1), x2: d100a2.x.toFixed(1), y2: d100a2.y.toFixed(1) }));
+        dims.appendChild(createSvgEl("line", { x1: d100b1.x.toFixed(1), y1: d100b1.y.toFixed(1), x2: d100b2.x.toFixed(1), y2: d100b2.y.toFixed(1) }));
+        const d100m1 = pt(0, 48);
+        const d100m2 = pt(sDrop, 48);
+        addArrowLine(dims, d100m1.x, d100m1.y, d100m2.x, d100m2.y, "#475569", 5.5);
+        const t100Top = pt(sDrop * 0.45, 58);
+        const el100Top = createSvgEl("text", { x: (t100Top.x - 16).toFixed(1), y: t100Top.y.toFixed(1), stroke: "none" });
+        el100Top.textContent = "100 mm";
+        dims.appendChild(el100Top);
 
-        const labels = [
-          { x: "118", y: "98", text: "50 mm" },
-          { x: "194", y: "74", text: "100 mm" },
-          { x: "306", y: "82", text: "50 mm" },
-          { x: "340", y: "156", text: "100 mm" },
-          { x: "312", y: "316", text: "200 mm" },
-          { x: "468", y: "238", text: `${fmt(Lseg, 0)} mm` }
-        ];
-        labels.forEach(({ x, y, text }) => {
-          const t = createSvgEl("text", { x, y, stroke: "none" });
-          t.textContent = text;
-          dims.appendChild(t);
-        });
+        // Drop 50 mm (upper centerline -> D) & 100 mm (D -> lower centerline)
+        const drTop = pt(sDrop, 0);
+        const drTopExt = pt(sDrop + 44, 0);
+        const drD = pt(sDrop, -34);
+        const drDExt = pt(sDrop + 44, -34);
+        const drBot = pt(sDrop, drop);
+        const drBotExt = pt(sDrop + 44, drop);
+        dims.appendChild(createSvgEl("line", { x1: drTop.x.toFixed(1), y1: drTop.y.toFixed(1), x2: drTopExt.x.toFixed(1), y2: drTopExt.y.toFixed(1) }));
+        dims.appendChild(createSvgEl("line", { x1: drD.x.toFixed(1), y1: drD.y.toFixed(1), x2: drDExt.x.toFixed(1), y2: drDExt.y.toFixed(1) }));
+        dims.appendChild(createSvgEl("line", { x1: drBot.x.toFixed(1), y1: drBot.y.toFixed(1), x2: drBotExt.x.toFixed(1), y2: drBotExt.y.toFixed(1) }));
+        const dr50a = pt(sDrop + 36, 0);
+        const dr50b = pt(sDrop + 36, -34);
+        const dr100b = pt(sDrop + 36, drop);
+        addArrowLine(dims, dr50a.x, dr50a.y, dr50b.x, dr50b.y, "#475569", 5);
+        addArrowLine(dims, dr50b.x, dr50b.y, dr100b.x, dr100b.y, "#475569", 5);
+        const t50 = pt(sDrop + 48, -14);
+        const el50 = createSvgEl("text", { x: t50.x.toFixed(1), y: t50.y.toFixed(1), stroke: "none" });
+        el50.textContent = "50 mm";
+        dims.appendChild(el50);
+        const t100Side = pt(sDrop + 48, -64);
+        const el100Side = createSvgEl("text", { x: t100Side.x.toFixed(1), y: t100Side.y.toFixed(1), stroke: "none" });
+        el100Side.textContent = "100 mm";
+        dims.appendChild(el100Side);
 
-        dims.appendChild(
-          createSvgEl("line", {
-            x1: xA,
-            y1: yA,
-            x2: "294",
-            y2: "356",
-            "stroke-dasharray": "3,2"
-          })
-        );
-        dims.appendChild(
-          createSvgEl("line", {
-            x1: xD.toFixed(1),
-            y1: yD.toFixed(1),
-            x2: "392",
-            y2: "282"
-          })
-        );
-        dims.appendChild(
-          createSvgEl("line", {
-            x1: pGripEnd.x.toFixed(1),
-            y1: pGripEnd.y.toFixed(1),
-            x2: "578",
-            y2: "178"
-          })
-        );
+        // Lower 200 mm (A -> drop centerline) & 300 mm (drop centerline -> grip load)
+        const nDimBot = -152;
+        const bA1 = pt(0, -10);
+        const bA2 = pt(0, nDimBot - 8);
+        const bD1 = pt(sDrop, drop - 8);
+        const bD2 = pt(sDrop, nDimBot - 8);
+        const bP1 = pt(sMidGrip, drop - 10);
+        const bP2 = pt(sMidGrip, nDimBot - 8);
+        dims.appendChild(createSvgEl("line", { x1: bA1.x.toFixed(1), y1: bA1.y.toFixed(1), x2: bA2.x.toFixed(1), y2: bA2.y.toFixed(1), "stroke-dasharray": "3,2" }));
+        dims.appendChild(createSvgEl("line", { x1: bD1.x.toFixed(1), y1: bD1.y.toFixed(1), x2: bD2.x.toFixed(1), y2: bD2.y.toFixed(1) }));
+        dims.appendChild(createSvgEl("line", { x1: bP1.x.toFixed(1), y1: bP1.y.toFixed(1), x2: bP2.x.toFixed(1), y2: bP2.y.toFixed(1) }));
+        const lA = pt(0, nDimBot);
+        const lD = pt(sDrop, nDimBot);
+        const lP = pt(sMidGrip, nDimBot);
+        addArrowLine(dims, lA.x, lA.y, lD.x, lD.y, "#475569", 5.5);
+        addArrowLine(dims, lD.x, lD.y, lP.x, lP.y, "#475569", 5.5);
+        const t200 = pt(sDrop * 0.5, nDimBot - 12);
+        const el200 = createSvgEl("text", { x: (t200.x - 18).toFixed(1), y: t200.y.toFixed(1), stroke: "none" });
+        el200.textContent = "200 mm";
+        dims.appendChild(el200);
+        const t300 = pt((sDrop + sMidGrip) * 0.5, nDimBot - 12);
+        const el300 = createSvgEl("text", { x: (t300.x - 18).toFixed(1), y: t300.y.toFixed(1), stroke: "none" });
+        el300.textContent = `${fmt(Lseg, 0)} mm`;
+        dims.appendChild(el300);
 
         frag.appendChild(dims);
         dyn.replaceChildren(frag);
