@@ -39,7 +39,7 @@
       --border-soft: #e2e8f0;
       --error-bg: #fef2f2;
       --error-border: #fca5a5;
-      --error-text: #b91c1c;
+      --error-text: #991b1b;
       --radius-lg: 12px;
       --radius-md: 8px;
       --radius-sm: 6px;
@@ -120,7 +120,7 @@
     .header-title-group p {
       margin: 0.22rem 0 0;
       font-size: 0.84rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       line-height: 1.35;
     }
 
@@ -137,7 +137,7 @@
       gap: 0.35rem;
       padding: 0.42rem 0.85rem;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--yellow-accent);
       border: 1.5px solid var(--yellow-accent);
       font-size: 0.86rem;
@@ -155,9 +155,9 @@
       align-items: center;
       padding: 0.42rem 0.85rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
       font-size: 0.84rem;
       font-weight: 700;
       white-space: nowrap;
@@ -200,7 +200,8 @@
       font-size: 0.8rem;
       font-weight: 700;
       background: var(--blue-soft);
-      color: var(--blue-accent);
+      color: #163f78;
+      border: 1px solid #bfdbfe;
       padding: 0.24rem 0.72rem;
       border-radius: 999px;
       margin-top: 0.45rem;
@@ -210,9 +211,10 @@
       display: inline-flex;
       align-items: center;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       background: var(--yellow-soft);
       color: var(--navy-dark);
+      border: 1px solid #eab308;
       padding: 0.28rem 0.78rem;
       border-radius: 999px;
       white-space: nowrap;
@@ -253,23 +255,33 @@
       width: 100%;
       height: auto;
       max-height: 255px;
+      user-select: none;
     }
 
     .svg-interactive {
       cursor: pointer;
-      transition: opacity 0.15s ease;
+      transition: opacity 0.15s ease, filter 0.15s ease;
     }
-    .svg-interactive:hover, .svg-interactive:focus-visible { opacity: 0.82; }
+    .svg-interactive:hover,
+    .svg-interactive:focus-visible {
+      opacity: 0.92;
+      filter: drop-shadow(0 0 4px rgba(30, 86, 160, 0.35));
+      outline: none;
+    }
+    .svg-interactive[data-selected="true"] {
+      filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.9));
+    }
 
     .callout-strip {
       margin-top: 0.65rem;
-      padding: 0.55rem 0.75rem;
+      padding: 0.58rem 0.78rem;
       border-radius: var(--radius-sm);
       background: var(--blue-soft);
       border: 1px solid #bfdbfe;
       color: var(--navy-dark);
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       font-weight: 600;
+      line-height: 1.5;
     }
 
     .diagram-caption {
@@ -277,7 +289,7 @@
       font-size: 0.82rem;
       color: var(--text-muted);
       text-align: center;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .controls-panel {
@@ -344,7 +356,7 @@
     .input-box input[type="number"] {
       width: 100%;
       padding: 0.52rem 3.1rem 0.52rem 0.68rem;
-      border: 1px solid var(--border);
+      border: 1.5px solid #94a3b8;
       border-radius: var(--radius-sm);
       font-size: 0.94rem;
       font-weight: 600;
@@ -354,11 +366,11 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .input-box input[type="number"]:hover { border-color: #94a3b8; }
+    .input-box input[type="number"]:hover { border-color: var(--navy-dark); }
 
     .input-box input[type="number"]:focus-visible {
       border-color: var(--blue-accent);
-      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.16);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.18);
     }
 
     .unit-tag {
@@ -375,10 +387,10 @@
       padding: 0.65rem 0.85rem;
       border-radius: var(--radius-sm);
       background: var(--error-bg);
-      border: 1px solid var(--error-border);
+      border: 1.5px solid var(--error-border);
       color: var(--error-text);
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
     }
     .validation-box.is-visible { display: block; }
 
@@ -428,7 +440,7 @@
       border-radius: var(--radius-sm);
       padding: 0.7rem 0.9rem;
       line-height: 1.65;
-      overflow: visible;
+      overflow-x: auto;
       overflow-wrap: anywhere;
       position: static;
       transform: none;
@@ -446,8 +458,8 @@
       margin-right: 0.45rem;
       vertical-align: middle;
     }
-    .step-badge--blue { background: var(--blue-soft); color: var(--blue-accent); }
-    .step-badge--yellow { background: var(--yellow-soft); color: var(--navy-dark); }
+    .step-badge--blue { background: var(--blue-soft); color: #163f78; border: 1px solid #bfdbfe; }
+    .step-badge--yellow { background: var(--yellow-soft); color: var(--navy-dark); border: 1px solid #eab308; }
 
     .katex { font-size: 1em; }
 
@@ -471,7 +483,7 @@
     .result-label {
       display: block;
       font-size: 0.82rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       margin-bottom: 0.25rem;
     }
 
@@ -515,16 +527,16 @@
       <div class="solver-header">
         <div>
           <h2 id="solverHeading">Resultant Internal Loadings at Cross Section D</h2>
-          <span class="source-tag">Lecture Example — Internal Forces in Beams (Prob. 1–15)</span>
+          <span class="source-tag">Lecture Example &bull; Internal Forces in Beams (Prob. 1–15)</span>
         </div>
-        <span class="convention-tag">US Units (lb, ft, lb&middot;ft) &bull; +x &rarr;, +y &uarr;, +M (&#8634;)</span>
+        <span class="convention-tag">US Units (lb, ft, lb&middot;ft) &bull; $+x\rightarrow,\; +y\uparrow,\; +M\circlearrowleft$</span>
       </div>
 
       <div class="upper-grid">
         <figure class="schematic-card">
           <div class="schematic-head">
-            <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
-            <span class="schematic-hint">Click or focus any joint, strut, or cut</span>
+            <span class="schematic-title">Interactive Schematic</span>
+            <span class="schematic-hint">Click or press Enter/Space on any member, joint, or cut</span>
           </div>
           <svg
             id="frameSvg"
@@ -536,11 +548,11 @@
             <!-- Axes -->
             <line x1="18" y1="34" x2="48" y2="34" stroke="#1e56a0" stroke-width="2" />
             <polygon points="48,34 42,30.5 42,37.5" fill="#1e56a0" />
-            <text x="52" y="38" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
+            <text x="52" y="38" font-size="11" font-weight="700" fill="#163f78">+x</text>
 
             <line x1="18" y1="34" x2="18" y2="8" stroke="#1e56a0" stroke-width="2" />
             <polygon points="18,8 14.5,14 21.5,14" fill="#1e56a0" />
-            <text x="23" y="13" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
+            <text x="23" y="13" font-size="11" font-weight="700" fill="#163f78">+y</text>
 
             <!-- Ground at A -->
             <line x1="150" y1="184" x2="245" y2="184" stroke="#475569" stroke-width="1.6" />
@@ -548,17 +560,27 @@
             <text x="211" y="179" font-size="11" font-weight="700" fill="#0a192f">A</text>
 
             <!-- Vertical Post AB -->
-            <rect x="191" y="54" width="12" height="122" fill="#d9a066" stroke="#0f172a" stroke-width="1.4" />
+            <g
+              id="svgPostAB"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              aria-label="Vertical post AB"
+            >
+              <rect x="191" y="54" width="12" height="122" fill="#d9a066" stroke="#0f172a" stroke-width="1.4" />
+            </g>
 
             <!-- Horizontal Member BC -->
             <rect x="191" y="54" width="194" height="12" fill="#d9a066" stroke="#0f172a" stroke-width="1.4" />
 
-            <!-- Inclined Strut GH (DYNAMIC — updated by JS to match theta and current lengths) -->
+            <!-- Inclined Strut GH (DYNAMIC) -->
             <g
               id="svgStrutGH"
               class="svg-interactive"
               tabindex="0"
               role="button"
+              aria-pressed="false"
               aria-label="Inclined strut GH"
             >
               <line id="svgStrutLine" x1="197" y1="149.5" x2="286.5" y2="60" stroke="#1e56a0" stroke-width="5" stroke-linecap="round" />
@@ -569,12 +591,21 @@
             </g>
 
             <!-- Cable & Bucket at C -->
-            <line x1="376" y1="60" x2="376" y2="108" stroke="#0f172a" stroke-width="1.6" />
-            <path d="M362 118 Q376 102 390 118" fill="none" stroke="#b45309" stroke-width="1.8" />
-            <polygon points="362,118 390,118 386,148 366,148" fill="#eab308" stroke="#0f172a" stroke-width="1.4" />
-            <line x1="364" y1="128" x2="388" y2="128" stroke="#0f172a" stroke-width="1.2" />
-            <line x1="365" y1="138" x2="387" y2="138" stroke="#0f172a" stroke-width="1.2" />
-            <text x="394" y="76" font-size="11.5" font-weight="700" fill="#0a192f">C</text>
+            <g
+              id="svgBucketC"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              aria-label="Suspended bucket at C"
+            >
+              <line x1="376" y1="60" x2="376" y2="108" stroke="#0f172a" stroke-width="1.6" />
+              <path d="M362 118 Q376 102 390 118" fill="none" stroke="#b45309" stroke-width="1.8" />
+              <polygon points="362,118 390,118 386,148 366,148" fill="#eab308" stroke="#0f172a" stroke-width="1.4" />
+              <line x1="364" y1="128" x2="388" y2="128" stroke="#0f172a" stroke-width="1.2" />
+              <line x1="365" y1="138" x2="387" y2="138" stroke="#0f172a" stroke-width="1.2" />
+              <text x="394" y="76" font-size="11.5" font-weight="700" fill="#0a192f">C</text>
+            </g>
 
             <!-- Joint B & Cable Anchor -->
             <g
@@ -582,6 +613,7 @@
               class="svg-interactive"
               tabindex="0"
               role="button"
+              aria-pressed="false"
               aria-label="Joint B and cable anchor"
             >
               <circle cx="197" cy="60" r="4.2" fill="#facc15" stroke="#0a192f" stroke-width="1.5" />
@@ -603,12 +635,12 @@
             <text id="svgDimDH" x="264" y="21" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">1 ft</text>
             <text id="svgDimHC" x="331" y="21" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2 ft</text>
           </svg>
-          <div id="schematicCallout" class="callout-strip" aria-live="polite">
+          <div id="schematicCallout" class="callout-strip" role="status" aria-live="polite">
             Free-body segment $BD$ uses support reactions $B_x$ (left) and $B_y$ (down) from member $BC$ equilibrium.
           </div>
           <figcaption class="diagram-caption">
-            Negative signs on $V_D$ and $M_D$ indicate those internal loadings act opposite to the assumed positive right-face conventions on segment $BD$.<br />
-            Strut $GH$ is drawn dynamically from the current $\theta$ and lengths; for very large $\theta$ the diagram clamps $G$ to the base of the post (schematic only — the calculation uses the exact $\theta$).
+            Negative $V_D$ or $M_D$ means the internal loading opposes the assumed positive right-face convention on segment $BD$.
+            Strut $GH$ clamps visually inside the post for very large $\theta$; calculations always use exact inputs.
           </figcaption>
         </figure>
 
@@ -616,20 +648,20 @@
           <p class="section-kicker">Loads &amp; Frame Geometry</p>
 
           <div class="preset-row" role="group" aria-label="Quick Input Presets">
-            <button type="button" class="preset-btn is-active" data-preset="default">
-              Default (P = 150 lb)
+            <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
+              Default ($P = 150\text{ lb}$)
             </button>
-            <button type="button" class="preset-btn" data-preset="heavy">
-              Heavy Bucket (P = 225 lb)
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">
+              Heavy Bucket ($P = 225\text{ lb}$)
             </button>
-            <button type="button" class="preset-btn" data-preset="zero">
-              Zero Load (P = 0 lb)
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset="zero">
+              Zero Load ($P = 0\text{ lb}$)
             </button>
           </div>
 
           <div class="inputs-grid">
             <label class="field" for="inputP">
-              <span class="field-label-text">Bucket Load, $P$</span>
+              <span class="field-label-text">Bucket Load ($P$)</span>
               <span class="input-box">
                 <input type="number" id="inputP" inputmode="decimal" step="10" min="0" value="150" />
                 <span class="unit-tag">lb</span>
@@ -637,7 +669,7 @@
             </label>
 
             <label class="field" for="inputTheta">
-              <span class="field-label-text">Strut Angle, $\theta$</span>
+              <span class="field-label-text">Strut Angle ($\theta$)</span>
               <span class="input-box">
                 <input type="number" id="inputTheta" inputmode="decimal" step="1" min="5" max="85" value="45" />
                 <span class="unit-tag">deg</span>
@@ -645,7 +677,7 @@
             </label>
 
             <label class="field" for="inputLbd">
-              <span class="field-label-text">Length $B$ to Section $D$, $L_{BD}$</span>
+              <span class="field-label-text">Length $B$ to $D$ ($L_{BD}$)</span>
               <span class="input-box">
                 <input type="number" id="inputLbd" inputmode="decimal" step="0.25" min="0.1" value="1.0" />
                 <span class="unit-tag">ft</span>
@@ -653,7 +685,7 @@
             </label>
 
             <label class="field" for="inputLdh">
-              <span class="field-label-text">Length $D$ to Pin $H$, $L_{DH}$</span>
+              <span class="field-label-text">Length $D$ to $H$ ($L_{DH}$)</span>
               <span class="input-box">
                 <input type="number" id="inputLdh" inputmode="decimal" step="0.25" min="0.1" value="1.0" />
                 <span class="unit-tag">ft</span>
@@ -661,7 +693,7 @@
             </label>
 
             <label class="field" for="inputLhc">
-              <span class="field-label-text">Length $H$ to Load $C$, $L_{HC}$</span>
+              <span class="field-label-text">Length $H$ to $C$ ($L_{HC}$)</span>
               <span class="input-box">
                 <input type="number" id="inputLhc" inputmode="decimal" step="0.25" min="0.1" value="2.0" />
                 <span class="unit-tag">ft</span>
@@ -672,7 +704,8 @@
           <div id="validationBox" class="validation-box" role="alert"></div>
 
           <div class="summary-callout">
-            <strong>Worked Solution Note:</strong> Taking $\sum M_B = 0$ on member $BC$ yields $F_{GH} = \dfrac{P(L_{BD}+L_{DH}+L_{HC})}{(L_{BD}+L_{DH})\sin\theta}$. With default inputs ($P = 150\text{ lb}$, $\theta = 45^\circ$), $F_{GH} = 424.26\text{ lb}$, $B_x = 300.00\text{ lb}$, and $B_y = 150.00\text{ lb}$.
+            <strong>Solution Note:</strong> $\sum M_B = 0$ on $BC$ gives $F_{GH} = \dfrac{P(L_{BD}+L_{DH}+L_{HC})}{(L_{BD}+L_{DH})\sin\theta}$.
+            At defaults ($P = 150\text{ lb}$, $\theta = 45^\circ$), $F_{GH} = 424.26\text{ lb}$, $B_x = 300.00\text{ lb}$, and $B_y = 150.00\text{ lb}$.
           </div>
         </div>
       </div>
@@ -723,21 +756,22 @@
         zero:    { P: 0,   theta: 45, Lbd: 1.0, Ldh: 1.0, Lhc: 2.0 }
       };
 
-      // Frame diagram reference geometry (px). Beam BC top edge sits at y=54 and
-      // the B joint is at (197, 60); C anchor point is at (376, 60).
       const XB = 197;
       const XC = 376;
       const BEAM_Y = 60;
-      const STRUT_MAX_Y = 172;   // stay inside the drawn post (post bottom is at y=176)
+      const STRUT_MAX_Y = 172;
 
       const byId = (id) => document.getElementById(id);
       const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
       const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
 
+      let selectedPartId = "";
+      let partMessages = {};
+      const rafQueue = new WeakMap();
+
       function parseNum(id) {
         const el = byId(id);
-        if (!el) return Number.NaN;
-        const raw = el.value.trim();
+        const raw = el?.value?.trim() ?? "";
         return raw === "" ? Number.NaN : Number.parseFloat(raw);
       }
 
@@ -749,6 +783,9 @@
 
       function renderMath(target) {
         if (!target) return;
+        const prev = rafQueue.get(target);
+        if (prev) cancelAnimationFrame(prev);
+
         const run = () => {
           if (typeof window.renderMathInElement === "function") {
             window.renderMathInElement(target, {
@@ -761,7 +798,11 @@
           }
         };
         run();
-        requestAnimationFrame(run);
+        const handle = requestAnimationFrame(() => {
+          rafQueue.delete(target);
+          run();
+        });
+        rafQueue.set(target, handle);
       }
 
       function setupBackButton() {
@@ -788,33 +829,50 @@
         renderMath(box);
       }
 
-      function setupInteractiveSchematic() {
-        const items = [
-          {
-            id: "svgStrutGH",
-            msg: "Two-force strut $GH$: carries force $F_{GH}$ at angle $\\theta$; its vertical component at $H$ balances the moment of $P$ about $B$."
-          },
-          {
-            id: "svgJointB",
-            msg: "Joint $B$: transfers support reactions $B_x$ (left) and $B_y$ (down) into segment $BD$."
+      function selectSchematicPart(id) {
+        selectedPartId = id;
+        document.querySelectorAll(".svg-interactive").forEach((node) => {
+          const isSelected = node.id === id;
+          if (isSelected) {
+            node.dataset.selected = "true";
+          } else {
+            delete node.dataset.selected;
           }
-        ];
+          node.setAttribute("aria-pressed", String(isSelected));
+        });
+        if (partMessages[id]) {
+          setCalloutText(partMessages[id]);
+        }
+      }
 
-        items.forEach(({ id, msg }) => {
-          const el = byId(id);
-          if (!el) return;
-          const activate = () => setCalloutText(msg);
-          el.addEventListener("click", activate);
-          el.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter" || ev.key === " ") {
-              ev.preventDefault();
-              activate();
-            }
-          });
+      function bindInteractiveNode(el, id) {
+        if (!el) return;
+        el.id = id;
+        const activate = () => selectSchematicPart(id);
+        el.addEventListener("click", activate);
+        el.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            activate();
+          }
         });
       }
 
-      function updateDiagram({ P, thetaDeg, Lbd, Ldh, Lhc }) {
+      function setupInteractiveSchematic() {
+        ["svgPostAB", "svgStrutGH", "svgBucketC", "svgJointB"].forEach((id) => {
+          bindInteractiveNode(byId(id), id);
+        });
+      }
+
+      function updateDiagram({ P, thetaDeg, Lbd, Ldh, Lhc, Fgh, Bx, By, Nd, Vd, Md }) {
+        partMessages = {
+          svgPostAB: String.raw`Post $AB$: anchors joint $B$ and strut end $G$ to ground at $A$.`,
+          svgStrutGH: String.raw`Strut $GH$: $F_{GH} = ${fmt(Fgh, 2)}\,\text{lb}$ at $\theta = ${fmt(thetaDeg, 1)}^\circ$; its vertical component at $H$ balances $P$ about $B$.`,
+          svgBucketC: String.raw`Bucket load at $C$: $P = ${fmt(P, 2)}\,\text{lb}\downarrow$ at distance $L_{BC} = ${fmt(Lbd + Ldh + Lhc, 2)}\,\text{ft}$ from $B$.`,
+          svgJointB: String.raw`Joint $B$: transfers reactions $B_x = ${fmt(Bx, 2)}\,\text{lb}\leftarrow$ and $B_y = ${fmt(By, 2)}\,\text{lb}\downarrow$ into segment $BD$.`,
+          svgCutD: String.raw`Section $D$: $N_D = ${fmt(Nd, 2)}\,\text{lb}$, $V_D = ${fmt(Vd, 2)}\,\text{lb}$, $M_D = ${fmt(Md, 2)}\,\text{lb}\cdot\text{ft}$.`
+        };
+
         const spanPx = XC - XB;
         const totalL = Math.max(Lbd + Ldh + Lhc, 0.3);
 
@@ -822,12 +880,9 @@
         const xH = XB + ((Lbd + Ldh) / totalL) * spanPx;
 
         const thetaRad = (thetaDeg * Math.PI) / 180;
-        // G sits directly below B on the post; vertical drop from H is L_BH * tan(theta)
-        // in pixels, clamped so G stays inside the drawn post.
         const yGRaw = BEAM_Y + (xH - XB) * Math.tan(thetaRad);
         const yG = Math.min(STRUT_MAX_Y, Math.max(BEAM_Y + 10, yGRaw));
 
-        // --- Dynamic strut GH ---
         const strutLine = byId("svgStrutLine");
         const strutG = byId("svgStrutG");
         const strutH = byId("svgStrutH");
@@ -857,7 +912,6 @@
           strutHLbl.setAttribute("y", "80");
         }
 
-        // --- Dynamic cut D & P label ---
         const dyn = byId("svgDynamicLayer");
         if (dyn) {
           const frag = document.createDocumentFragment();
@@ -866,6 +920,7 @@
             class: "svg-interactive",
             tabindex: "0",
             role: "button",
+            "aria-pressed": String(selectedPartId === "svgCutD"),
             "aria-label": "Cross section D along member BC"
           });
           cutD.appendChild(
@@ -884,21 +939,12 @@
             y: "89",
             "font-size": "11.5",
             "font-weight": "700",
-            fill: "#0284c7",
+            fill: "#0369a1",
             "text-anchor": "middle"
           });
           dLbl.textContent = "D";
           cutD.appendChild(dLbl);
-
-          const activateD = () =>
-            setCalloutText("Cross section $D$: evaluated on segment $BD$ using $\\sum F_x = 0$, $\\sum F_y = 0$, and $\\sum M_D = 0$.");
-          cutD.addEventListener("click", activateD);
-          cutD.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter" || ev.key === " ") {
-              ev.preventDefault();
-              activateD();
-            }
-          });
+          bindInteractiveNode(cutD, "svgCutD");
           frag.appendChild(cutD);
 
           const pTxt = createSvgEl("text", {
@@ -906,7 +952,7 @@
             y: "166",
             "font-size": "10.5",
             "font-weight": "700",
-            fill: "#dc2626",
+            fill: "#991b1b",
             "text-anchor": "middle"
           });
           pTxt.textContent = `P = ${fmt(P, 0)} lb`;
@@ -915,17 +961,30 @@
           dyn.replaceChildren(frag);
         }
 
-        byId("svgTickD").setAttribute("x1", xD.toFixed(1));
-        byId("svgTickD").setAttribute("x2", xD.toFixed(1));
-        byId("svgTickH").setAttribute("x1", xH.toFixed(1));
-        byId("svgTickH").setAttribute("x2", xH.toFixed(1));
+        byId("svgTickD")?.setAttribute("x1", xD.toFixed(1));
+        byId("svgTickD")?.setAttribute("x2", xD.toFixed(1));
+        byId("svgTickH")?.setAttribute("x1", xH.toFixed(1));
+        byId("svgTickH")?.setAttribute("x2", xH.toFixed(1));
 
-        byId("svgDimBD").setAttribute("x", ((XB + xD) / 2).toFixed(1));
-        byId("svgDimBD").textContent = `${fmt(Lbd, 2)} ft`;
-        byId("svgDimDH").setAttribute("x", ((xD + xH) / 2).toFixed(1));
-        byId("svgDimDH").textContent = `${fmt(Ldh, 2)} ft`;
-        byId("svgDimHC").setAttribute("x", ((xH + XC) / 2).toFixed(1));
-        byId("svgDimHC").textContent = `${fmt(Lhc, 2)} ft`;
+        const dimBD = byId("svgDimBD");
+        const dimDH = byId("svgDimDH");
+        const dimHC = byId("svgDimHC");
+        if (dimBD) {
+          dimBD.setAttribute("x", ((XB + xD) / 2).toFixed(1));
+          dimBD.textContent = `${fmt(Lbd, 2)} ft`;
+        }
+        if (dimDH) {
+          dimDH.setAttribute("x", ((xD + xH) / 2).toFixed(1));
+          dimDH.textContent = `${fmt(Ldh, 2)} ft`;
+        }
+        if (dimHC) {
+          dimHC.setAttribute("x", ((xH + XC) / 2).toFixed(1));
+          dimHC.textContent = `${fmt(Lhc, 2)} ft`;
+        }
+
+        if (selectedPartId && partMessages[selectedPartId]) {
+          selectSchematicPart(selectedPartId);
+        }
       }
 
       function solve() {
@@ -951,16 +1010,22 @@
         }
 
         if (errMsg) {
-          validationBox.textContent = errMsg;
-          validationBox.classList.add("is-visible");
-          stepsList.replaceChildren();
+          if (validationBox) {
+            validationBox.textContent = errMsg;
+            validationBox.classList.add("is-visible");
+          }
+          stepsList?.replaceChildren();
           ["outNd", "outVd", "outMd"].forEach((id) => {
-            byId(id).textContent = "\u2014";
+            const node = byId(id);
+            if (node) node.textContent = "\u2014";
           });
           return;
         }
 
-        validationBox.classList.remove("is-visible");
+        if (validationBox) {
+          validationBox.textContent = "";
+          validationBox.classList.remove("is-visible");
+        }
 
         const thetaRad = (thetaDeg * Math.PI) / 180;
         const Lbh = cleanZero(Lbd + Ldh);
@@ -975,7 +1040,7 @@
         const Vd = cleanZero(-By);
         const Md = cleanZero(-By * Lbd);
 
-        updateDiagram({ P, thetaDeg, Lbd, Ldh, Lhc });
+        updateDiagram({ P, thetaDeg, Lbd, Ldh, Lhc, Fgh, Bx, By, Nd, Vd, Md });
 
         const steps = [
           {
@@ -1000,23 +1065,28 @@
           }
         ];
 
-        const frag = document.createDocumentFragment();
-        steps.forEach((s) => {
-          const li = document.createElement("li");
-          li.className = "step-card";
-          const badge = document.createElement("span");
-          badge.className = `step-badge step-badge--${s.tone}`;
-          badge.textContent = s.badge;
-          const body = document.createElement("span");
-          body.textContent = s.latex;
-          li.append(badge, body);
-          frag.appendChild(li);
-        });
-        stepsList.replaceChildren(frag);
+        if (stepsList) {
+          const frag = document.createDocumentFragment();
+          steps.forEach((s) => {
+            const li = document.createElement("li");
+            li.className = "step-card";
+            const badge = document.createElement("span");
+            badge.className = `step-badge step-badge--${s.tone}`;
+            badge.textContent = s.badge;
+            const body = document.createElement("span");
+            body.textContent = s.latex;
+            li.append(badge, body);
+            frag.appendChild(li);
+          });
+          stepsList.replaceChildren(frag);
+        }
 
-        byId("outNd").textContent = `${fmt(Nd, 2)} lb`;
-        byId("outVd").textContent = `${fmt(Vd, 2)} lb`;
-        byId("outMd").textContent = `${fmt(Md, 2)} lb\u00B7ft`;
+        const outNd = byId("outNd");
+        const outVd = byId("outVd");
+        const outMd = byId("outMd");
+        if (outNd) outNd.textContent = `${fmt(Nd, 2)} lb`;
+        if (outVd) outVd.textContent = `${fmt(Vd, 2)} lb`;
+        if (outMd) outMd.textContent = `${fmt(Md, 2)} lb\u00B7ft`;
 
         renderMath(resultsPanel);
       }
@@ -1035,8 +1105,12 @@
             byId("inputLdh").value = String(data.Ldh);
             byId("inputLhc").value = String(data.Lhc);
 
-            buttons.forEach((b) => b.classList.remove("is-active"));
+            buttons.forEach((b) => {
+              b.classList.remove("is-active");
+              b.setAttribute("aria-pressed", "false");
+            });
             btn.classList.add("is-active");
+            btn.setAttribute("aria-pressed", "true");
             solve();
           });
         });
@@ -1050,7 +1124,10 @@
         const el = byId(id);
         if (!el) return;
         const handleChange = () => {
-          document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("is-active"));
+          document.querySelectorAll(".preset-btn").forEach((b) => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-pressed", "false");
+          });
           solve();
         };
         el.addEventListener("input", handleChange);
