@@ -612,6 +612,9 @@
                 <stop offset="65%" stop-color="#cbd5e1" />
                 <stop offset="100%" stop-color="#475569" />
               </radialGradient>
+              <filter id="softDrop" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="1.5" dy="2" stdDeviation="1.8" flood-color="#0f172a" flood-opacity="0.16" />
+              </filter>
             </defs>
 
             <!-- Coordinate Axes (+x, +y) -->
@@ -623,8 +626,11 @@
             <polygon points="16,10 12,18 20,18" fill="#1e56a0" />
             <text x="22" y="18" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
 
+            <!-- Ground Datum Track (Roller F slides along this datum as ACF moves) -->
+            <line x1="94" y1="222" x2="416" y2="222" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3" />
+
             <!-- Pin Support at E (Bottom Left, Anchored Datum) -->
-            <g id="part-supportE" class="interactive-part" tabindex="0" role="button" aria-label="Pin support at E">
+            <g id="part-supportE" class="interactive-part" tabindex="0" role="button" aria-label="Pin support at E" filter="url(#softDrop)">
               <ellipse id="svg-e-shadow" cx="122" cy="229" rx="22" ry="3.5" fill="#0f172a" opacity="0.18" />
               <polygon id="svg-e-tri" points="122,202 110,222 134,222" fill="#0a192f" />
               <circle cx="122" cy="206" r="2.6" fill="#facc15" />
@@ -633,8 +639,8 @@
               <text id="svg-e-label" x="108" y="218" font-size="11" font-weight="800" fill="#0a192f">E</text>
             </g>
 
-            <!-- Roller Support at F (Bottom Right, Anchored Datum) -->
-            <g id="part-supportF" class="interactive-part" tabindex="0" role="button" aria-label="Roller support at F">
+            <!-- Roller Support at F (Bottom Right, Dynamically Slides with Member ACF) -->
+            <g id="part-supportF" class="interactive-part" tabindex="0" role="button" aria-label="Roller support at F" filter="url(#softDrop)">
               <ellipse id="svg-f-shadow" cx="338" cy="229" rx="22" ry="3.5" fill="#0f172a" opacity="0.18" />
               <polygon id="svg-f-tri" points="338,202 326,216 350,216" fill="#0a192f" />
               <circle id="svg-f-r1" cx="332" cy="219" r="3" fill="url(#rollerGrad)" stroke="#0a192f" stroke-width="1" />
@@ -651,7 +657,7 @@
               <line id="svg-abe-light" x1="122" y1="42" x2="122" y2="202" stroke="url(#steelBeamGrad)" stroke-width="3.6" stroke-linecap="round" />
             </g>
 
-            <!-- Inclined Member ACF -->
+            <!-- Inclined Member ACF (Moves dynamically through A, C, and F) -->
             <g id="part-memberACF" class="interactive-part" tabindex="0" role="button" aria-label="Inclined member ACF">
               <line id="svg-acf-shadow" x1="124" y1="44" x2="340" y2="204" stroke="#0f172a" stroke-opacity="0.14" stroke-width="8" stroke-linecap="round" />
               <line id="svg-acf-dark" x1="122" y1="42" x2="338" y2="202" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
@@ -698,7 +704,7 @@
             <line id="svg-vdim-line" x1="86" y1="42" x2="86" y2="202" stroke="#475569" stroke-width="1.2" />
             <line x1="82" y1="42" x2="90" y2="42" stroke="#475569" stroke-width="1.2" />
             <line id="svg-vdim-b" x1="82" y1="122" x2="90" y2="122" stroke="#475569" stroke-width="1.2" />
-            <line x1="82" y1="202" x2="90" y2="202" stroke="#475569" stroke-width="1.2" />
+            <line id="svg-vdim-e" x1="82" y1="202" x2="90" y2="202" stroke="#475569" stroke-width="1.2" />
             <text id="svg-h1-label" x="79" y="86" font-size="9.5" font-weight="700" fill="#334155" text-anchor="end">2.7 m</text>
             <text id="svg-h2-label" x="79" y="166" font-size="9.5" font-weight="700" fill="#334155" text-anchor="end">2.7 m</text>
 
@@ -889,11 +895,9 @@
 
       function updateDiagramGeometry({ P, h1, h2, xP, xBC, L, F, Ey, Cy, By_ABE, Ay_ABE }) {
         const xA_px = 122;
-        const xF_px = 338;
-        const hScale = (xF_px - xA_px) / Math.max(L, 0.2);
-        const xP_px = xA_px + xP * hScale;
-        const xBC_px = xA_px + xBC * hScale;
-        const xBcdEnd_px = Math.max(xP_px, xBC_px);
+        const maxSpanPx = 280;
+        const defaultL = 4.8;
+        const hScale = Math.min(maxSpanPx / Math.max(L, xP, xBC, 0.2), 216 / defaultL);
 
         const yA_px = 42;
         const yE_px = 202;
@@ -901,15 +905,26 @@
         const clampedRatio = Math.min(0.84, Math.max(0.16, ratioH1));
         const yB_px = yA_px + clampedRatio * (yE_px - yA_px);
 
-        // Keep Roller Support F anchored to the dynamic end of member ACF
-        byId("svg-f-shadow").setAttribute("cx", String(xF_px));
-        byId("svg-f-tri").setAttribute("points", `${xF_px},${yE_px} ${xF_px - 12},${yE_px + 14} ${xF_px + 12},${yE_px + 14}`);
-        byId("svg-f-r1").setAttribute("cx", String(xF_px - 6));
-        byId("svg-f-r2").setAttribute("cx", String(xF_px + 6));
-        byId("svg-f-base").setAttribute("x", String(xF_px - 18));
-        byId("svg-f-hatch").setAttribute("x", String(xF_px - 22));
-        byId("svg-f-label").setAttribute("x", String(xF_px + 10));
+        const xBC_px = xA_px + xBC * hScale;
+        const xP_px = xA_px + xP * hScale;
+        const xBcdEnd_px = Math.max(xP_px, xBC_px);
 
+        // Compute inclined member ACF dynamically from pin A through pin C down to datum E/F
+        const xF_px = xA_px + (xBC_px - xA_px) * ((yE_px - yA_px) / Math.max(yB_px - yA_px, 1));
+
+        // Update Roller Support F dynamically anchored to member ACF
+        byId("svg-f-shadow").setAttribute("cx", xF_px.toFixed(1));
+        byId("svg-f-tri").setAttribute(
+          "points",
+          `${xF_px.toFixed(1)},${yE_px} ${(xF_px - 12).toFixed(1)},${yE_px + 14} ${(xF_px + 12).toFixed(1)},${yE_px + 14}`
+        );
+        byId("svg-f-r1").setAttribute("cx", (xF_px - 6).toFixed(1));
+        byId("svg-f-r2").setAttribute("cx", (xF_px + 6).toFixed(1));
+        byId("svg-f-base").setAttribute("x", (xF_px - 18).toFixed(1));
+        byId("svg-f-hatch").setAttribute("x", (xF_px - 22).toFixed(1));
+        byId("svg-f-label").setAttribute("x", (xF_px + 10).toFixed(1));
+
+        // Vertical Member ABE
         byId("svg-abe-shadow").setAttribute("y1", String(yA_px + 2));
         byId("svg-abe-shadow").setAttribute("y2", String(yE_px + 2));
         byId("svg-abe-dark").setAttribute("y1", String(yA_px));
@@ -917,29 +932,32 @@
         byId("svg-abe-light").setAttribute("y1", String(yA_px));
         byId("svg-abe-light").setAttribute("y2", String(yE_px));
 
+        // Inclined Member ACF (moves with A, B/C, and F)
         byId("svg-acf-shadow").setAttribute("x1", String(xA_px + 2));
         byId("svg-acf-shadow").setAttribute("y1", String(yA_px + 2));
-        byId("svg-acf-shadow").setAttribute("x2", String(xF_px + 2));
+        byId("svg-acf-shadow").setAttribute("x2", (xF_px + 2).toFixed(1));
         byId("svg-acf-shadow").setAttribute("y2", String(yE_px + 2));
         byId("svg-acf-dark").setAttribute("x1", String(xA_px));
         byId("svg-acf-dark").setAttribute("y1", String(yA_px));
-        byId("svg-acf-dark").setAttribute("x2", String(xF_px));
+        byId("svg-acf-dark").setAttribute("x2", xF_px.toFixed(1));
         byId("svg-acf-dark").setAttribute("y2", String(yE_px));
         byId("svg-acf-light").setAttribute("x1", String(xA_px));
         byId("svg-acf-light").setAttribute("y1", String(yA_px));
-        byId("svg-acf-light").setAttribute("x2", String(xF_px));
+        byId("svg-acf-light").setAttribute("x2", xF_px.toFixed(1));
         byId("svg-acf-light").setAttribute("y2", String(yE_px));
 
+        // Horizontal Member BCD
         byId("svg-bcd-shadow").setAttribute("y1", String(yB_px + 2));
         byId("svg-bcd-shadow").setAttribute("y2", String(yB_px + 2));
-        byId("svg-bcd-shadow").setAttribute("x2", String(xBcdEnd_px + 2));
+        byId("svg-bcd-shadow").setAttribute("x2", (xBcdEnd_px + 2).toFixed(1));
         byId("svg-bcd-dark").setAttribute("y1", String(yB_px));
         byId("svg-bcd-dark").setAttribute("y2", String(yB_px));
-        byId("svg-bcd-dark").setAttribute("x2", String(xBcdEnd_px));
+        byId("svg-bcd-dark").setAttribute("x2", xBcdEnd_px.toFixed(1));
         byId("svg-bcd-light").setAttribute("y1", String(yB_px));
         byId("svg-bcd-light").setAttribute("y2", String(yB_px));
-        byId("svg-bcd-light").setAttribute("x2", String(xBcdEnd_px));
+        byId("svg-bcd-light").setAttribute("x2", xBcdEnd_px.toFixed(1));
 
+        // Pins A, B, C, D
         byId("svg-a-pin").setAttribute("cy", String(yA_px));
         byId("svg-a-label").setAttribute("y", String(yA_px - 4));
 
@@ -948,34 +966,36 @@
         byId("svg-b-label").setAttribute("x", String(xA_px + (bLabelBelow ? 9 : 11)));
         byId("svg-b-label").setAttribute("y", String(bLabelBelow ? yB_px + 14 : yB_px - 6));
 
-        byId("svg-c-pin").setAttribute("cx", String(xBC_px));
+        byId("svg-c-pin").setAttribute("cx", xBC_px.toFixed(1));
         byId("svg-c-pin").setAttribute("cy", String(yB_px));
         const cNearD = Math.abs(xBC_px - xP_px) < 18;
-        byId("svg-c-label").setAttribute("x", String(xBC_px + (cNearD ? -10 : 4)));
+        byId("svg-c-label").setAttribute("x", (xBC_px + (cNearD ? -10 : 4)).toFixed(1));
         byId("svg-c-label").setAttribute("y", String(yB_px - 10));
 
-        byId("svg-d-pin").setAttribute("cx", String(xP_px));
+        byId("svg-d-pin").setAttribute("cx", xP_px.toFixed(1));
         byId("svg-d-pin").setAttribute("cy", String(yB_px));
-        byId("svg-d-label").setAttribute("x", String(xP_px + 8));
+        byId("svg-d-label").setAttribute("x", (xP_px + 8).toFixed(1));
         byId("svg-d-label").setAttribute("y", String(yB_px + (bLabelBelow ? 4 : -6)));
 
+        // Load P Arrow
         const pRectY = Math.max(24, yB_px - 88);
         const pTipY = yB_px - 5;
-        byId("svg-p-arrow").setAttribute("x1", String(xP_px));
-        byId("svg-p-arrow").setAttribute("x2", String(xP_px));
+        byId("svg-p-arrow").setAttribute("x1", xP_px.toFixed(1));
+        byId("svg-p-arrow").setAttribute("x2", xP_px.toFixed(1));
         byId("svg-p-arrow").setAttribute("y1", String(pRectY + 21));
         byId("svg-p-arrow").setAttribute("y2", String(pTipY - 6));
 
         byId("svg-p-head").setAttribute(
           "points",
-          `${xP_px},${pTipY} ${xP_px - 6},${pTipY - 10} ${xP_px + 6},${pTipY - 10}`
+          `${xP_px.toFixed(1)},${pTipY} ${(xP_px - 6).toFixed(1)},${pTipY - 10} ${(xP_px + 6).toFixed(1)},${pTipY - 10}`
         );
-        byId("svg-p-rect").setAttribute("x", String(xP_px - 41));
+        byId("svg-p-rect").setAttribute("x", (xP_px - 41).toFixed(1));
         byId("svg-p-rect").setAttribute("y", String(pRectY));
-        byId("svg-p-label").setAttribute("x", String(xP_px));
+        byId("svg-p-label").setAttribute("x", xP_px.toFixed(1));
         byId("svg-p-label").setAttribute("y", String(pRectY + 13));
         byId("svg-p-label").textContent = `P = ${fmt(P, 0)} N`;
 
+        // Left Vertical Dimensions
         byId("svg-vdim-b").setAttribute("y1", String(yB_px));
         byId("svg-vdim-b").setAttribute("y2", String(yB_px));
         const h1MidY = (yA_px + yB_px) / 2 + 3;
@@ -985,13 +1005,14 @@
         byId("svg-h2-label").setAttribute("y", String(h2MidY));
         byId("svg-h2-label").textContent = `${fmt(h2, 1)} m`;
 
+        // Bottom Span Dimension L_EF
         byId("svg-hdim-line").setAttribute("x1", String(xA_px));
-        byId("svg-hdim-line").setAttribute("x2", String(xF_px));
+        byId("svg-hdim-line").setAttribute("x2", xF_px.toFixed(1));
         byId("svg-hdim-left").setAttribute("x1", String(xA_px));
         byId("svg-hdim-left").setAttribute("x2", String(xA_px));
-        byId("svg-hdim-right").setAttribute("x1", String(xF_px));
-        byId("svg-hdim-right").setAttribute("x2", String(xF_px));
-        byId("svg-lef-label").setAttribute("x", String((xA_px + xF_px) / 2));
+        byId("svg-hdim-right").setAttribute("x1", xF_px.toFixed(1));
+        byId("svg-hdim-right").setAttribute("x2", xF_px.toFixed(1));
+        byId("svg-lef-label").setAttribute("x", ((xA_px + xF_px) / 2).toFixed(1));
         byId("svg-lef-label").textContent = `Span E to F = ${fmt(L, 1)} m`;
 
         partDescriptions = {
