@@ -36,12 +36,12 @@
       --surface: #ffffff;
       --surface-subtle: #f8fafc;
       --text-main: #0f172a;
-      --text-muted: #475569;
+      --text-muted: #334155;
       --border: #cbd5e1;
       --border-soft: #e2e8f0;
       --error-bg: #fef2f2;
       --error-border: #fca5a5;
-      --error-text: #b91c1c;
+      --error-text: #991b1b;
       --radius-lg: 12px;
       --radius-md: 8px;
       --radius-sm: 6px;
@@ -133,7 +133,7 @@
     .header-title-group p {
       margin: 0.22rem 0 0;
       font-size: 0.84rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       line-height: 1.35;
     }
 
@@ -150,7 +150,7 @@
       gap: 0.35rem;
       padding: 0.42rem 0.85rem;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(10, 25, 47, 0.45);
       color: var(--yellow-accent);
       border: 1.5px solid var(--yellow-accent);
       font-size: 0.86rem;
@@ -174,9 +174,9 @@
       align-items: center;
       padding: 0.42rem 0.85rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
       font-size: 0.84rem;
       font-weight: 700;
       white-space: nowrap;
@@ -222,7 +222,8 @@
       font-size: 0.8rem;
       font-weight: 700;
       background: var(--blue-soft);
-      color: var(--blue-accent);
+      color: #163f78;
+      border: 1px solid #bfdbfe;
       padding: 0.25rem 0.75rem;
       border-radius: 999px;
       margin-top: 0.45rem;
@@ -232,9 +233,10 @@
       display: inline-flex;
       align-items: center;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       background: var(--yellow-soft);
       color: var(--navy-dark);
+      border: 1px solid #eab308;
       padding: 0.3rem 0.8rem;
       border-radius: 999px;
       white-space: nowrap;
@@ -271,7 +273,7 @@
 
     .diagram-caption {
       margin-top: 0.55rem;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
       text-align: center;
       line-height: 1.55;
@@ -326,7 +328,7 @@
     .input-box input[type="number"] {
       width: 100%;
       padding: 0.52rem 3.5rem 0.52rem 0.68rem;
-      border: 1px solid var(--border);
+      border: 1.5px solid #94a3b8;
       border-radius: var(--radius-sm);
       font-size: 0.94rem;
       font-weight: 600;
@@ -337,12 +339,12 @@
     }
 
     .input-box input[type="number"]:hover {
-      border-color: #94a3b8;
+      border-color: var(--navy-dark);
     }
 
     .input-box input[type="number"]:focus-visible {
       border-color: var(--blue-accent);
-      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.16);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.2);
     }
 
     .unit-tag {
@@ -364,11 +366,15 @@
       padding: 0.65rem 0.85rem;
       border-radius: var(--radius-sm);
       background: var(--error-bg);
-      border: 1px solid var(--error-border);
+      border: 1.5px solid var(--error-border);
       color: var(--error-text);
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.5;
+    }
+
+    .validation-box.is-visible {
+      display: block;
     }
 
     .results-panel {
@@ -399,7 +405,7 @@
 
     .step-card {
       background: var(--surface);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 0.7rem 0.9rem;
       line-height: 1.65;
@@ -429,12 +435,12 @@
     .result-label {
       display: block;
       font-size: 0.82rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       margin-bottom: 0.25rem;
     }
 
     .result-label .katex {
-      color: #cbd5e1;
+      color: #e2e8f0;
     }
 
     .result-value {
@@ -495,11 +501,11 @@
             <!-- Coordinate Axes -->
             <line x1="20" y1="45" x2="60" y2="45" stroke="#1e56a0" stroke-width="2" />
             <polygon points="60,45 53,41 53,49" fill="#1e56a0" />
-            <text x="64" y="49" font-size="11" fill="#1e56a0" font-weight="bold">+x</text>
+            <text x="64" y="49" font-size="11" fill="#0f172a" font-weight="bold">+x</text>
 
             <line x1="20" y1="45" x2="20" y2="12" stroke="#1e56a0" stroke-width="2" />
             <polygon points="20,12 16,19 24,19" fill="#1e56a0" />
-            <text x="25" y="18" font-size="11" fill="#1e56a0" font-weight="bold">+y</text>
+            <text x="25" y="18" font-size="11" fill="#0f172a" font-weight="bold">+y</text>
 
             <!-- Beam Body -->
             <rect x="65" y="110" width="290" height="14" fill="#cbd5e1" stroke="#0a192f" stroke-width="2" />
@@ -515,17 +521,17 @@
             <text x="336" y="164" font-size="12" font-weight="bold" fill="#0a192f">Roller B</text>
 
             <!-- Inclined Force P acting down-left at angle theta from horizontal -->
-            <line id="load-line" x1="235" y1="42.7" x2="195" y2="110" stroke="#dc2626" stroke-width="3" />
-            <polygon id="load-arrow" points="195,110 205,104 198,98" fill="#dc2626" />
-            <line x1="155" y1="110" x2="245" y2="110" stroke="#475569" stroke-dasharray="4,3" />
-            <text id="load-label" x="235" y="36" font-size="13" font-weight="bold" fill="#dc2626">P (kN)</text>
-            <text id="angle-label" x="220" y="98" font-size="12" font-weight="bold" fill="#dc2626">θ°</text>
+            <line id="load-line" x1="235" y1="42.7" x2="195" y2="110" stroke="#b91c1c" stroke-width="3" />
+            <polygon id="load-arrow" points="195,110 205,104 198,98" fill="#b91c1c" />
+            <line x1="155" y1="110" x2="245" y2="110" stroke="#334155" stroke-dasharray="4,3" />
+            <text id="load-label" x="235" y="36" font-size="13" font-weight="bold" fill="#991b1b">P (kN)</text>
+            <text id="angle-label" x="220" y="98" font-size="12" font-weight="bold" fill="#991b1b">θ°</text>
 
             <!-- Dimension line 'a' -->
-            <line id="dim-a-line" x1="65" y1="182" x2="195" y2="182" stroke="#334155" stroke-width="1.5" />
-            <line x1="65" y1="176" x2="65" y2="188" stroke="#334155" stroke-width="1.5" />
-            <line id="dim-a-ext" x1="195" y1="176" x2="195" y2="188" stroke="#334155" stroke-width="1.5" />
-            <text id="dim-a-label" x="122" y="177" font-size="12" font-weight="bold" fill="#334155">a (m)</text>
+            <line id="dim-a-line" x1="65" y1="182" x2="195" y2="182" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="65" y1="176" x2="65" y2="188" stroke="#0f172a" stroke-width="1.5" />
+            <line id="dim-a-ext" x1="195" y1="176" x2="195" y2="188" stroke="#0f172a" stroke-width="1.5" />
+            <text id="dim-a-label" x="122" y="177" font-size="12" font-weight="bold" fill="#0f172a">a (m)</text>
 
             <!-- Dimension line 'L' -->
             <line x1="65" y1="200" x2="355" y2="200" stroke="#0a192f" stroke-width="1.5" />
@@ -618,20 +624,14 @@
       const byId = (id) => document.getElementById(id);
 
       function renderMath(targetEl) {
-        if (!targetEl) return;
-        const run = () => {
-          if (typeof window.renderMathInElement === "function") {
-            window.renderMathInElement(targetEl, {
-              delimiters: [
-                { left: "$$", right: "$$", display: true },
-                { left: "$", right: "$", display: false }
-              ],
-              throwOnError: false
-            });
-          }
-        };
-        run();
-        requestAnimationFrame(run);
+        if (!targetEl || typeof window.renderMathInElement !== "function") return;
+        window.renderMathInElement(targetEl, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
       }
 
       function updateDiagram(a, L, thetaDeg) {
@@ -694,7 +694,7 @@
           a < 0 ||
           a > L
         ) {
-          errorBox.style.display = "block";
+          errorBox.classList.add("is-visible");
           renderMath(errorBox);
           stepsList.replaceChildren();
           byId("out-Ax").textContent = "—";
@@ -703,7 +703,7 @@
           return;
         }
 
-        errorBox.style.display = "none";
+        errorBox.classList.remove("is-visible");
 
         const thetaRad = thetaDeg * (Math.PI / 180);
         const Px = P * Math.cos(thetaRad);
