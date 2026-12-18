@@ -503,7 +503,7 @@
             viewBox="0 0 480 260"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
-            aria-label="Pin-connected beam AE with point load at A, inclined member AB, horizontal member BC, vertical member BD, section G, and downward triangular distributed load peaking at D and tapering to zero at E."
+            aria-label="Pin-connected beam AE with point load at A, inclined member AB, rods BG and BC, vertical member BD, section G, and downward triangular distributed load peaking at D and tapering to zero at E."
           >
             <defs>
               <pattern id="wallHatchC" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -553,8 +553,9 @@
               <path d="M 378 124 L 368 128 L 368 144 L 378 148 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.2" />
             </g>
 
-            <!-- Link BC and Struts AB, BD -->
-            <line id="memberBC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Horizontal tension link BC" x1="186" y1="74" x2="378" y2="74" stroke="url(#strutSteelGrad)" stroke-width="4.2" stroke-linecap="round" />
+            <!-- Rods BC, BG, and Struts AB, BD -->
+            <line id="memberBC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Horizontal rod BC" x1="186" y1="74" x2="378" y2="74" stroke="url(#strutSteelGrad)" stroke-width="4.2" stroke-linecap="round" />
+            <line id="memberBG" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Diagonal rod BG connecting pin B to section G" x1="186" y1="74" x2="129.2" y2="132" stroke="url(#strutSteelGrad)" stroke-width="3.6" stroke-linecap="round" />
             <line id="memberAB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Inclined strut AB" x1="68" y1="132" x2="186" y2="74" stroke="url(#strutSteelGrad)" stroke-width="4.2" stroke-linecap="round" />
             <line id="memberBD" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Vertical hanger strut BD" x1="186" y1="74" x2="186" y2="132" stroke="url(#strutSteelGrad)" stroke-width="3.6" stroke-linecap="round" />
 
@@ -574,7 +575,7 @@
               <text x="64" y="159" font-size="11.5" font-weight="700" font-style="italic" fill="#0a192f" text-anchor="end">A</text>
             </g>
 
-            <g id="svgPinBGroup" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pin joint B connecting BC, AB, and BD">
+            <g id="svgPinBGroup" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pin joint B connecting BC, BG, AB, and BD">
               <circle id="svgPinB" cx="186" cy="74" r="4.8" fill="url(#pinDarkGrad)" stroke="#0a192f" stroke-width="1.4" />
               <text id="svgLabelB" x="186" y="65" font-size="11.5" font-weight="700" font-style="italic" fill="#0a192f" text-anchor="middle">B</text>
             </g>
@@ -760,9 +761,10 @@
         }
 
         const {
-          Pa, we, lag, lde, hb, xD, xE, Wtri, hypAB,
+          Pa, we, lag, lgd, lde, hb, xD, xE, Wtri, hypAB,
           Fbc, Fba, Fbd, Ng, Vg, Mg
         } = state;
+        const hypBG = Math.hypot(lgd, hb);
 
         switch (featureKey) {
           case "loadPA":
@@ -770,19 +772,21 @@
           case "loadWD":
             return String.raw`$\text{Triangular Load on } DE \text{ (length } ${fmt(lde, 2)}\,\text{ft}\text{)}: w_D = ${fmt(we, 0)}\,\text{lb/ft},\; W_{\text{tri}} = ${fmt(Wtri, 2)}\,\text{lb}\downarrow.$`;
           case "memberBC":
-            return String.raw`$\text{Horizontal Link } BC: F_{BC} = ${fmt(Fbc, 2)}\,\text{lb}\rightarrow \text{ (tension).}$`;
+            return String.raw`$\text{Horizontal Rod } BC: F_{BC} = ${fmt(Fbc, 2)}\,\text{lb}\rightarrow \text{ (tension).}$`;
+          case "memberBG":
+            return String.raw`$\text{Diagonal Rod } BG \text{ (} L_{BG} = ${fmt4(hypBG)}\,\text{ft}\text{)}: \text{connects pin } B \text{ to section } G.$`;
           case "memberAB":
             return String.raw`$\text{Inclined Strut } AB \text{ (} L_{AB} = ${fmt4(hypAB)}\,\text{ft}\text{)}: F_{BA} = ${fmt(Fba, 2)}\,\text{lb}.$`;
           case "memberBD":
             return String.raw`$\text{Vertical Strut } BD \text{ (} h_B = ${fmt(hb, 2)}\,\text{ft}\text{)}: F_{BD} = ${fmt(Fbd, 2)}\,\text{lb}\uparrow.$`;
           case "supportC":
-            return String.raw`$\text{Pin Support } C: \text{anchors link } BC \text{ at elevation } h_B = ${fmt(hb, 2)}\,\text{ft}.$`;
+            return String.raw`$\text{Pin Support } C: \text{anchors rod } BC \text{ at elevation } h_B = ${fmt(hb, 2)}\,\text{ft}.$`;
           case "supportE":
             return String.raw`$\text{Pin Support } E: \text{anchors right end of beam } AE \text{ to wall}.$`;
           case "cutG":
             return String.raw`$\text{Section } G \text{ (} x_G = ${fmt(lag, 2)}\,\text{ft}\text{)}: N_G = ${fmt(Ng, 2)}\,\text{lb},\; V_G = ${fmt(Vg, 2)}\,\text{lb},\; M_G = ${fmt(Mg, 2)}\,\text{lb}\cdot\text{ft}.$`;
           default:
-            return String.raw`$\text{Pin-Connected Beam } AE \text{ (} x_D = ${fmt(xD, 2)}\,\text{ft},\; x_E = ${fmt(xE, 2)}\,\text{ft}\text{)}: \text{select any member, joint, load, or cut } G.$`;
+            return String.raw`$\text{Pin-Connected Beam } AE \text{ (} x_D = ${fmt(xD, 2)}\,\text{ft},\; x_E = ${fmt(xE, 2)}\,\text{ft}\text{)}: \text{select any rod, joint, load, or cut } G.$`;
         }
       }
 
@@ -792,6 +796,7 @@
           { id: "svgPinCGroup", key: "supportC" },
           { id: "svgWallE", key: "supportE" },
           { id: "memberBC", key: "memberBC" },
+          { id: "memberBG", key: "memberBG" },
           { id: "memberAB", key: "memberAB" },
           { id: "memberBD", key: "memberBD" },
           { id: "svgPinA", key: "memberAB" },
@@ -840,6 +845,7 @@
         bindSvgAction(byId("svgPinCGroup"), "supportC");
         bindSvgAction(byId("svgWallE"), "supportE");
         bindSvgAction(byId("memberBC"), "memberBC");
+        bindSvgAction(byId("memberBG"), "memberBG");
         bindSvgAction(byId("memberAB"), "memberAB");
         bindSvgAction(byId("memberBD"), "memberBD");
         bindSvgAction(byId("svgPinA"), "memberAB");
@@ -869,6 +875,7 @@
         );
 
         const mBC = byId("memberBC");
+        const mBG = byId("memberBG");
         const mAB = byId("memberAB");
         const mBD = byId("memberBD");
 
@@ -877,6 +884,12 @@
           mBC.setAttribute("y1", yB.toFixed(1));
           mBC.setAttribute("x2", String(PIN_C_X));
           mBC.setAttribute("y2", yB.toFixed(1));
+        }
+        if (mBG) {
+          mBG.setAttribute("x1", xD.toFixed(1));
+          mBG.setAttribute("y1", yB.toFixed(1));
+          mBG.setAttribute("x2", xG.toFixed(1));
+          mBG.setAttribute("y2", String(yBeamTop));
         }
         if (mAB) {
           mAB.setAttribute("x1", String(xStart));
@@ -966,7 +979,6 @@
           });
 
           if (triDepth > 0 && xE > xD) {
-            // Peak vertical arrow at D
             loadWDGroup.appendChild(
               createSvgEl("line", {
                 x1: xD.toFixed(1),
@@ -984,7 +996,6 @@
               })
             );
 
-            // Hypotenuse from peak at D to zero at E
             loadWDGroup.appendChild(
               createSvgEl("line", {
                 x1: xD.toFixed(1),
