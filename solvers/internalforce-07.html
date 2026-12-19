@@ -664,26 +664,39 @@
             <defs>
               <linearGradient id="bgStudio" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#f8fafc" />
-                <stop offset="92%" stop-color="#f1f5f9" />
-                <stop offset="100%" stop-color="#e2e8f0" />
+                <stop offset="92%" stop-color="#eef2f6" />
+                <stop offset="100%" stop-color="#dce4ee" />
               </linearGradient>
+              <pattern id="studioGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#cbd5e1" stroke-width="0.45" stroke-opacity="0.45" />
+              </pattern>
+              <pattern id="castTexture" width="8" height="8" patternUnits="userSpaceOnUse">
+                <circle cx="1.5" cy="2" r="0.65" fill="#0f172a" fill-opacity="0.11" />
+                <circle cx="5.8" cy="1.2" r="0.5" fill="#ecfdf5" fill-opacity="0.12" />
+                <circle cx="4.2" cy="5.7" r="0.6" fill="#0f172a" fill-opacity="0.09" />
+                <circle cx="7.1" cy="6.8" r="0.45" fill="#ecfdf5" fill-opacity="0.1" />
+              </pattern>
+              <pattern id="benchGrain" width="60" height="8" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="2" x2="60" y2="2" stroke="#475569" stroke-width="0.6" stroke-opacity="0.22" />
+                <line x1="0" y1="6" x2="60" y2="6" stroke="#f8fafc" stroke-width="0.5" stroke-opacity="0.35" />
+              </pattern>
               <linearGradient id="benchSurface" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#e2e8f0" />
-                <stop offset="35%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#94a3b8" />
+                <stop offset="0%" stop-color="#cbd5e1" />
+                <stop offset="32%" stop-color="#b8c4d2" />
+                <stop offset="100%" stop-color="#8796a8" />
               </linearGradient>
               <linearGradient id="frameGreen" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#9ec0b3" />
-                <stop offset="38%" stop-color="#5d8476" />
-                <stop offset="78%" stop-color="#3f6155" />
-                <stop offset="100%" stop-color="#273e36" />
+                <stop offset="0%" stop-color="#a7c8bb" />
+                <stop offset="36%" stop-color="#5d8476" />
+                <stop offset="76%" stop-color="#3c5d52" />
+                <stop offset="100%" stop-color="#22362f" />
               </linearGradient>
               <linearGradient id="frameBevelSide" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#2c463d" />
-                <stop offset="100%" stop-color="#192a24" />
+                <stop offset="100%" stop-color="#14221d" />
               </linearGradient>
               <linearGradient id="frameRim" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#dcebe5" stop-opacity="0.78" />
+                <stop offset="0%" stop-color="#e6f4ee" stop-opacity="0.86" />
                 <stop offset="100%" stop-color="#1e293b" stop-opacity="0.25" />
               </linearGradient>
               <linearGradient id="steelTube" x1="0" y1="0" x2="0" y2="1">
@@ -693,50 +706,52 @@
                 <stop offset="100%" stop-color="#0f172a" />
               </linearGradient>
               <linearGradient id="collarSteel" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f1f5f9" />
+                <stop offset="0%" stop-color="#f8fafc" />
                 <stop offset="50%" stop-color="#64748b" />
-                <stop offset="100%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#0f172a" />
               </linearGradient>
               <linearGradient id="gripRubber" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#475569" />
-                <stop offset="38%" stop-color="#1e293b" />
-                <stop offset="85%" stop-color="#090d16" />
+                <stop offset="0%" stop-color="#526074" />
+                <stop offset="34%" stop-color="#1e293b" />
+                <stop offset="84%" stop-color="#090d16" />
                 <stop offset="100%" stop-color="#020617" />
               </linearGradient>
               <linearGradient id="handSkin" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fae4d4" />
-                <stop offset="50%" stop-color="#e3ba9f" />
-                <stop offset="100%" stop-color="#b07d63" />
+                <stop offset="0%" stop-color="#fce9da" />
+                <stop offset="48%" stop-color="#e3ba9f" />
+                <stop offset="100%" stop-color="#a57157" />
               </linearGradient>
               <linearGradient id="plungerSteel" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#334155" />
-                <stop offset="32%" stop-color="#e2e8f0" />
-                <stop offset="55%" stop-color="#94a3b8" />
-                <stop offset="100%" stop-color="#1e293b" />
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="28%" stop-color="#f1f5f9" />
+                <stop offset="56%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#0f172a" />
               </linearGradient>
               <linearGradient id="sheetMetal" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f1f5f9" />
-                <stop offset="50%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#64748b" />
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="48%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#475569" />
               </linearGradient>
               <radialGradient id="groundShade" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#0f172a" stop-opacity="0.32" />
-                <stop offset="70%" stop-color="#0f172a" stop-opacity="0.1" />
+                <stop offset="0%" stop-color="#0f172a" stop-opacity="0.38" />
+                <stop offset="68%" stop-color="#0f172a" stop-opacity="0.14" />
                 <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
               </radialGradient>
               <filter id="castShadow" x="-10%" y="-10%" width="125%" height="125%">
-                <feDropShadow dx="2" dy="3" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.22" />
+                <feDropShadow dx="2" dy="3" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.24" />
               </filter>
             </defs>
 
             <!-- Studio Backdrop -->
             <rect x="0" y="0" width="600" height="342" fill="url(#bgStudio)" />
+            <rect x="0" y="0" width="600" height="342" fill="url(#studioGrid)" />
 
             <!-- Anchored Workbench Surface & Contact Shadow -->
             <rect x="0" y="342" width="600" height="28" fill="url(#benchSurface)" />
-            <line x1="0" y1="342" x2="600" y2="342" stroke="#475569" stroke-width="1.2" />
-            <ellipse cx="148" cy="347" rx="134" ry="11" fill="url(#groundShade)" />
-            <line x1="42" y1="342" x2="262" y2="342" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
+            <rect x="0" y="342" width="600" height="28" fill="url(#benchGrain)" />
+            <line x1="0" y1="342" x2="600" y2="342" stroke="#334155" stroke-width="1.35" />
+            <ellipse cx="144" cy="346.5" rx="138" ry="10.5" fill="url(#groundShade)" />
+            <line x1="42" y1="342" x2="262" y2="342" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" />
 
             <!-- Cast-Iron Punch Frame -->
             <g
@@ -762,36 +777,47 @@
                 stroke-linejoin="round"
               />
               <path
+                d="M74 342 L74 326 L65 322 L65 309 L78 304 L78 276 L67 269 L67 224 L86 212 L98 197 L98 175 L133 175 L133 194 L156 194 L156 214 L186 214 L203 238 L203 342 Z"
+                fill="url(#castTexture)"
+                pointer-events="none"
+              />
+              <path
                 d="M78 338 L78 323 L69 319 L69 312 L82 307 L82 274 L71 267 L71 226 L89 215 L102 199 L102 179 L129 179"
                 fill="none"
                 stroke="url(#frameRim)"
-                stroke-width="1.6"
+                stroke-width="1.65"
               />
-              <circle cx="88" cy="331" r="2.8" fill="#273e36" stroke="#0f172a" stroke-width="1" />
-              <circle cx="88" cy="331" r="1.2" fill="#94a3b8" />
-              <circle cx="187" cy="331" r="2.8" fill="#273e36" stroke="#0f172a" stroke-width="1" />
-              <circle cx="187" cy="331" r="1.2" fill="#94a3b8" />
-              <circle cx="179" cy="233" r="3" fill="#273e36" stroke="#0f172a" stroke-width="1" />
-              <circle cx="179" cy="233" r="1.3" fill="#94a3b8" />
+              <!-- Mounting bolts & boss rivets -->
+              <circle cx="88" cy="331" r="3.2" fill="url(#collarSteel)" stroke="#0f172a" stroke-width="1" />
+              <circle cx="88" cy="331" r="1.3" fill="#1e293b" />
+              <circle cx="187" cy="331" r="3.2" fill="url(#collarSteel)" stroke="#0f172a" stroke-width="1" />
+              <circle cx="187" cy="331" r="1.3" fill="#1e293b" />
+              <circle cx="179" cy="233" r="3.4" fill="url(#collarSteel)" stroke="#0f172a" stroke-width="1" />
+              <circle cx="179" cy="233" r="1.4" fill="#1e293b" />
 
               <!-- Recessed punch jaw throat opening -->
               <path
                 d="M74 271 L155 271 L155 308 L78 308"
-                fill="#f1f5f9"
+                fill="#e2e8f0"
                 stroke="#1e293b"
                 stroke-width="1.6"
               />
-              <rect x="75" y="272" width="79" height="5" fill="#0f172a" fill-opacity="0.14" />
+              <rect x="75" y="272" width="79" height="6" fill="#0f172a" fill-opacity="0.2" />
+              <rect x="78" y="303" width="76" height="4" fill="#0f172a" fill-opacity="0.12" />
 
               <!-- Hardened steel punch plunger & die anvil -->
               <rect x="106" y="158" width="19" height="154" fill="url(#plungerSteel)" stroke="#0f172a" stroke-width="1.4" />
+              <line x1="115.5" y1="160" x2="115.5" y2="306" stroke="#ffffff" stroke-width="0.8" stroke-opacity="0.55" />
               <rect x="101" y="306" width="29" height="7" rx="1" fill="#334155" stroke="#0f172a" stroke-width="1.2" />
               <!-- Metal stud sheet clamped in jaw -->
               <rect x="33" y="297" width="93" height="8" rx="1" fill="url(#sheetMetal)" stroke="#0f172a" stroke-width="1.4" />
-              <line x1="34" y1="298.5" x2="125" y2="298.5" stroke="#ffffff" stroke-width="1" stroke-opacity="0.85" />
+              <line x1="34" y1="298.5" x2="125" y2="298.5" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.9" />
+              <line x1="36" y1="303.5" x2="124" y2="303.5" stroke="#334155" stroke-width="0.7" stroke-opacity="0.45" />
               <!-- Upper bushing guide & linkage boss -->
               <rect x="100" y="151" width="31" height="9" rx="2" fill="#4f7366" stroke="#0f172a" stroke-width="1.3" />
+              <line x1="102" y1="152.5" x2="129" y2="152.5" stroke="#dcfce7" stroke-width="0.8" stroke-opacity="0.55" />
               <rect x="85" y="202" width="18" height="44" rx="4" fill="#62897b" stroke="#0f172a" stroke-width="1.4" />
+              <rect x="85" y="202" width="18" height="44" rx="4" fill="url(#castTexture)" pointer-events="none" />
             </g>
 
             <!-- Short Link BC (dynamically articulated around fixed pin C on frame boss) -->
@@ -821,10 +847,11 @@
               filter="url(#castShadow)"
             >
               <title>Pin A — support reactions (select to inspect)</title>
-              <circle cx="118" cy="161" r="11" fill="url(#collarSteel)" stroke="#0f172a" stroke-width="1.5" />
+              <circle cx="118" cy="161" r="11.4" fill="url(#collarSteel)" stroke="#0f172a" stroke-width="1.5" />
               <circle cx="118" cy="161" r="7.8" fill="#facc15" stroke="#0f172a" stroke-width="1.6" />
-              <circle cx="115.8" cy="158.8" r="2.3" fill="#fef9c3" fill-opacity="0.82" />
-              <circle cx="118" cy="161" r="2.6" fill="#0f172a" />
+              <circle cx="115.6" cy="158.6" r="2.5" fill="#fef9c3" fill-opacity="0.88" />
+              <circle cx="118" cy="161" r="3.1" fill="#1e293b" stroke="#0f172a" stroke-width="0.9" />
+              <circle cx="118" cy="161" r="1.2" fill="#94a3b8" />
               <text class="svg-label-halo" x="131" y="181" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">A</text>
             </g>
 
@@ -1179,6 +1206,14 @@
         );
 
         frag.appendChild(
+          createSvgEl("path", {
+            d: dOuter,
+            fill: "url(#castTexture)",
+            "pointer-events": "none"
+          })
+        );
+
+        frag.appendChild(
           createSvgEl("line", {
             x1: (xC + ux * 11).toFixed(1),
             y1: (yC + uy * 11).toFixed(1),
@@ -1198,9 +1233,9 @@
             x2: (xB - ux * 8 + nx * 3.4).toFixed(1),
             y2: (yB - uy * 8 + ny * 3.4).toFixed(1),
             stroke: "#ecfdf5",
-            "stroke-width": "1.2",
+            "stroke-width": "1.3",
             "stroke-linecap": "round",
-            "stroke-opacity": "0.58"
+            "stroke-opacity": "0.66"
           })
         );
 
@@ -1228,7 +1263,7 @@
             cx: xB.toFixed(1),
             cy: yB.toFixed(1),
             r: "5.0",
-            fill: "#e2e8f0",
+            fill: "url(#collarSteel)",
             stroke: "#0f172a",
             "stroke-width": "1.5"
           })
@@ -1326,6 +1361,14 @@
         );
 
         frag.appendChild(
+          createSvgEl("path", {
+            d: dOuter,
+            fill: "url(#castTexture)",
+            "pointer-events": "none"
+          })
+        );
+
+        frag.appendChild(
           createSvgEl("line", {
             x1: xB.toFixed(1),
             y1: yB.toFixed(1),
@@ -1345,9 +1388,9 @@
             x2: (xA + nx * 6.0).toFixed(1),
             y2: (yA + ny * 6.0).toFixed(1),
             stroke: "#ecfdf5",
-            "stroke-width": "1.3",
+            "stroke-width": "1.35",
             "stroke-linecap": "round",
-            "stroke-opacity": "0.58"
+            "stroke-opacity": "0.65"
           })
         );
 
@@ -1356,7 +1399,7 @@
             cx: xB.toFixed(1),
             cy: yB.toFixed(1),
             r: "5.2",
-            fill: "#e2e8f0",
+            fill: "url(#collarSteel)",
             stroke: "#0f172a",
             "stroke-width": "1.5"
           })
@@ -1445,11 +1488,11 @@
             d: dArmPath,
             fill: "none",
             stroke: "#0f172a",
-            "stroke-opacity": "0.14",
-            "stroke-width": "17",
+            "stroke-opacity": "0.16",
+            "stroke-width": "17.5",
             "stroke-linecap": "round",
             "stroke-linejoin": "round",
-            transform: "translate(2 5)"
+            transform: "translate(2.5 5.5)"
           })
         );
 
@@ -1478,7 +1521,7 @@
             d: dArmPath,
             fill: "none",
             stroke: "#ffffff",
-            "stroke-opacity": "0.52",
+            "stroke-opacity": "0.58",
             "stroke-width": "2.1",
             "stroke-linecap": "round",
             "stroke-linejoin": "round",
@@ -1544,27 +1587,38 @@
             "stroke-width": "1.2"
           })
         );
-        for (let rx = 10; rx < gripLen - 6; rx += 7) {
+        gripGroup.appendChild(
+          createSvgEl("line", {
+            x1: "8",
+            y1: "-8.2",
+            x2: (gripLen - 8).toFixed(1),
+            y2: "-8.2",
+            stroke: "#94a3b8",
+            "stroke-width": "0.75",
+            "stroke-opacity": "0.42"
+          })
+        );
+        for (let rx = 10; rx < gripLen - 6; rx += 6.5) {
           gripGroup.appendChild(
             createSvgEl("line", {
               x1: String(rx),
-              y1: "-8.5",
+              y1: "-8.8",
               x2: String(rx),
-              y2: "8.5",
+              y2: "8.8",
               stroke: "#020617",
-              "stroke-width": "1.2",
-              "stroke-opacity": "0.7"
+              "stroke-width": "1.25",
+              "stroke-opacity": "0.76"
             })
           );
           gripGroup.appendChild(
             createSvgEl("line", {
-              x1: String(rx + 1.2),
-              y1: "-8.5",
-              x2: String(rx + 1.2),
-              y2: "8.5",
-              stroke: "#94a3b8",
-              "stroke-width": "0.5",
-              "stroke-opacity": "0.35"
+              x1: String(rx + 1.3),
+              y1: "-8.8",
+              x2: String(rx + 1.3),
+              y2: "8.8",
+              stroke: "#cbd5e1",
+              "stroke-width": "0.55",
+              "stroke-opacity": "0.38"
             })
           );
         }
@@ -1589,8 +1643,8 @@
             d: "M 18 -29 C 30 -34, 46 -33, 56 -22",
             fill: "none",
             stroke: "#fff7ed",
-            "stroke-width": "1.6",
-            "stroke-opacity": "0.62"
+            "stroke-width": "1.7",
+            "stroke-opacity": "0.68"
           })
         );
         hand.appendChild(
@@ -1599,7 +1653,7 @@
             fill: "none",
             stroke: "#9a6b54",
             "stroke-width": "1.1",
-            "stroke-opacity": "0.45"
+            "stroke-opacity": "0.48"
           })
         );
         hand.appendChild(
@@ -1608,7 +1662,7 @@
             fill: "none",
             stroke: "#9a6b54",
             "stroke-width": "0.9",
-            "stroke-opacity": "0.45"
+            "stroke-opacity": "0.48"
           })
         );
         [
@@ -1644,10 +1698,10 @@
               height: "3.4",
               rx: "1.4",
               fill: "#fff7ed",
-              "fill-opacity": "0.55",
+              "fill-opacity": "0.6",
               stroke: "#9a6b54",
               "stroke-width": "0.5",
-              "stroke-opacity": "0.4"
+              "stroke-opacity": "0.42"
             })
           );
         });
