@@ -139,6 +139,14 @@ const SOLVERS_DATA = [
     summary: "Solve for normal stress in a bar under axial loading using equilbrium equations.",
     url: "solvers/pssom-01.html",
     openInNewTab: false
+  },
+  {
+    id: "pssom-02",
+    course: "strength",
+    title: "Average Normal Stress in a Rod",
+    summary: "Solve for normal stress in a rod under axial loading using equilbrium equations.",
+    url: "solvers/pssom-02.html",
+    openInNewTab: false
   }
 ];
 
