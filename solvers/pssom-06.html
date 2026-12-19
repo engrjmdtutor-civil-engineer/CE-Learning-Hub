@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Average Normal &amp; Shear Stress in Inclined Timber Joint — ENGR. JMD</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Cpath d='M12 48h40v6H12z' fill='%2394a3b8'/%3E%3Cpath d='M22 48V34h12l14-20 8 5-14 21v8z' fill='%23facc15'/%3E%3Cpath d='M48 11l6 4' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --navy-dark: #0a192f;
+      --navy-mid: #112240;
+      --blue-primary: #1e56a0;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --yellow-accent: #facc15;
+      --yellow-hover: #eab308;
+      --yellow-soft: #fef9c3;
+      --bg-page: #f4f6f9;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-subtle: #cbd5e1;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --danger-text: #991b1b;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    /* Top Header Bar */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow-accent);
+      padding: 16px 20px;
+      box-shadow: 0 4px 14px rgba(10, 25, 47, 0.16);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .title-block p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(250, 204, 21, 0.18);
+      border-color: var(--yellow-accent);
+      color: var(--yellow-accent);
+    }
+
+    .subject-pill {
+      background: var(--blue-primary);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Main Container & Card */
+    .main-wrap {
+      max-width: 1120px;
+      margin: 24px auto 44px;
+      padding: 0 16px;
+    }
+
+    .solver-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--navy-dark);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-title-group h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--navy-dark);
+    }
+
+    .source-pill {
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      border: 1px solid var(--blue-border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .units-badge {
+      background: #f8fafc;
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Two-Column Grid */
+    .upper-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .upper-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Column: Schematic */
+    .schematic-card {
+      margin: 0;
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .schematic-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .schematic-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .schematic-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .schematic-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+    }
+
+    .svg-interactive {
+      cursor: pointer;
+      transition: filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .svg-interactive:hover {
+      filter: brightness(1.06) drop-shadow(0 0 4px rgba(30, 86, 160, 0.45));
+    }
+
+    .svg-interactive:focus-visible {
+      outline: none;
+      filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.95));
+    }
+
+    .svg-interactive[data-selected="true"] {
+      filter: drop-shadow(0 0 5px rgba(234, 179, 8, 0.95));
+    }
+
+    .callout-strip {
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--blue-primary);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      color: var(--navy-dark);
+      min-height: 44px;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Right Column: Controls & Inputs */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-kicker {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue-primary);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      background: #f1f5f9;
+      color: var(--navy-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--navy-dark);
+      background: var(--blue-soft);
+    }
+
+    .preset-btn.is-active {
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-color: var(--navy-dark);
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 12px;
+    }
+
+    @media (max-width: 520px) {
+      .inputs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field-label-text {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.15);
+    }
+
+    .input-box input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      padding: 7px 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+      background: transparent;
+    }
+
+    .input-box input:focus {
+      outline: none;
+    }
+
+    .unit-tag {
+      padding: 7px 9px;
+      background: #f1f5f9;
+      border-left: 1px solid #e2e8f0;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .validation-box {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 4px solid #dc2626;
+      color: var(--danger-text);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .validation-box.is-visible {
+      display: block;
+    }
+
+    .summary-callout {
+      background: var(--yellow-soft);
+      border: 1px solid #fde047;
+      border-left: 4px solid var(--yellow-hover);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      color: var(--navy-dark);
+      line-height: 1.5;
+    }
+
+    /* Lower Results Panel */
+    .results-panel {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 2px solid #e2e8f0;
+    }
+
+    .results-panel h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--navy-dark);
+    }
+
+    .steps-list {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-card {
+      position: static;
+      transform: none;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      overflow-wrap: anywhere;
+      user-select: text;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .step-badge--blue {
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      border: 1px solid var(--blue-border);
+    }
+
+    .step-badge--yellow {
+      background: var(--yellow-soft);
+      color: #854d0e;
+      border: 1px solid #fde047;
+    }
+
+    .step-body {
+      position: static;
+      transform: none;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+      user-select: text;
+    }
+
+    /* Final Metric Cards */
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .final-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .result-box {
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      border-bottom: 3px solid var(--yellow-accent);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .result-label {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .result-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--yellow-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Focus & Reduced Motion */
+    :focus-visible {
+      outline: 3px solid var(--blue-primary);
+      outline-offset: 2px;
+    }
+
+    .site-header :focus-visible {
+      outline-color: var(--yellow-accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="brand-badge">ENGR. JMD</span>
+        <div class="title-block">
+          <h1>Average Normal &amp; Shear Stress in Inclined Timber Joint</h1>
+          <p>Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Problem Solver</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <a href="../index.html#view-calculators" id="backLink" class="back-btn">&larr; Back</a>
+        <span class="subject-pill">Strength of Materials</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="solver-card" aria-labelledby="solverCardTitle">
+      <div class="card-topbar">
+        <div class="card-title-group">
+          <h2 id="solverCardTitle">Notched Timber Joint Bearing &amp; Shear Stress</h2>
+          <span class="source-pill">Lecture Example &mdash; Average Normal &amp; Shear Stress</span>
+        </div>
+        <span class="units-badge">US Customary (lb, in., psi) &bull; +x &rarr;, +y &uarr;</span>
+      </div>
+
+      <div class="upper-grid">
+        <!-- Left Column: Interactive Grounded 3D Isometric Timber Schematic -->
+        <figure class="schematic-card">
+          <div class="schematic-head">
+            <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
+            <span class="schematic-hint">Click or focus any plane, member, or load</span>
+          </div>
+
+          <svg
+            id="jointSvg"
+            viewBox="0 -25 500 365"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Isometric timber notched joint with an inclined member pressing against vertical bearing face AB, horizontal bearing face BC, and horizontal shear plane DB."
+          >
+            <defs>
+              <!-- Wood & Shadow Gradients -->
+              <linearGradient id="woodTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#deb384" />
+                <stop offset="100%" stop-color="#c6915a" />
+              </linearGradient>
+              <linearGradient id="woodFront" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b57c45" />
+                <stop offset="100%" stop-color="#8c5828" />
+              </linearGradient>
+              <linearGradient id="woodEnd" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#9e6834" />
+                <stop offset="100%" stop-color="#78491e" />
+              </linearGradient>
+              <linearGradient id="strutFront" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e3bc91" />
+                <stop offset="100%" stop-color="#bd8750" />
+              </linearGradient>
+              <linearGradient id="strutSide" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c48d56" />
+                <stop offset="100%" stop-color="#966130" />
+              </linearGradient>
+              <pattern id="woodGrain" width="16" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+                <path d="M0 3 Q8 1.5 16 3 M0 7 Q8 8.5 16 7" fill="none" stroke="#6b3e16" stroke-width="0.65" stroke-opacity="0.28" />
+              </pattern>
+              <pattern id="shearHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#facc15" stroke-width="1.6" stroke-opacity="0.65" />
+              </pattern>
+              <filter id="softShadow" x="-10%" y="-10%" width="125%" height="125%">
+                <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.16" />
+              </filter>
+            </defs>
+
+            <!-- Coordinate Axes -->
+            <g aria-hidden="true">
+              <line x1="22" y1="42" x2="56" y2="42" stroke="#1e56a0" stroke-width="2" />
+              <polygon points="56,42 49,38.5 49,45.5" fill="#1e56a0" />
+              <text x="61" y="46" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
+
+              <line x1="22" y1="42" x2="22" y2="12" stroke="#1e56a0" stroke-width="2" />
+              <polygon points="22,12 18.5,19 25.5,19" fill="#1e56a0" />
+              <text x="27" y="17" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
+            </g>
+
+            <!-- Dynamic Isometric Assembly Layer -->
+            <g id="svgAssembly" filter="url(#softShadow)"></g>
+
+            <!-- Interactive Overlay Hotspots (populated & positioned dynamically) -->
+            <g id="svgHotspots"></g>
+
+            <!-- Dimension & Annotation Layer -->
+            <g id="svgAnnotations"></g>
+          </svg>
+
+          <div id="schematicCallout" class="callout-strip" role="status" aria-live="polite">
+            Select bearing face $AB$, bearing face $BC$, shear plane $DB$, or load $P$ on the schematic to inspect its free-body force and area.
+          </div>
+
+          <figcaption class="diagram-caption">
+            Smooth contact at $AB$ and $BC$ transmits normal compressive forces only ($F_{AB}$ and $F_{BC}$).
+            Horizontal plane $DB$ resists the horizontal thrust $V = F_{AB}$ in direct shear.
+          </figcaption>
+        </figure>
+
+        <!-- Right Column: Inputs & Presets -->
+        <div class="controls-panel">
+          <p class="section-kicker">Applied Load &amp; Joint Geometry</p>
+
+          <div class="preset-row" role="group" aria-label="Quick Input Presets">
+            <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
+              Default ($600\text{ lb}$, $3:4:5$)
+            </button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">
+              High Load ($900\text{ lb}$)
+            </button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset="wide">
+              Wider Timber ($b = 2.0\text{ in.}$)
+            </button>
+          </div>
+
+          <div class="inputs-grid">
+            <label class="field" for="inputP">
+              <span class="field-label-text">Compressive Force ($P$)</span>
+              <span class="input-box">
+                <input type="number" id="inputP" inputmode="decimal" step="25" min="0" value="600" />
+                <span class="unit-tag">lb</span>
+              </span>
+            </label>
+
+            <label class="field" for="inputSlopeH">
+              <span class="field-label-text">Slope Horizontal Run ($h$)</span>
+              <span class="input-box">
+                <input type="number" id="inputSlopeH" inputmode="decimal" step="1" min="0.1" value="3" />
+                <span class="unit-tag">run</span>
+              </span>
+            </label>
+
+            <label class="field" for="inputSlopeV">
+              <span class="field-label-text">Slope Vertical Rise ($v$)</span>
+              <span class="input-box">
+                <input type="number" id="inputSlopeV" inputmode="decimal" step="1" min="0.1" value="4" />
+                <span class="unit-tag">rise</span>
+              </span>
+            </label>
+
+            <label class="field" for="inputWidth">
+              <span class="field-label-text">Member Width ($b$)</span>
+              <span class="input-box">
+                <input type="number" id="inputWidth" inputmode="decimal" step="0.25" min="0.1" value="1.5" />
+                <span class="unit-tag">in.</span>
+              </span>
+            </label>
+
+            <label class="field" for="inputLab">
+              <span class="field-label-text">Notch Depth $AB$ ($h_{AB}$)</span>
+              <span class="input-box">
+                <input type="number" id="inputLab" inputmode="decimal" step="0.25" min="0.1" value="1.0" />
+                <span class="unit-tag">in.</span>
+              </span>
+            </label>
+
+            <label class="field" for="inputLbc">
+              <span class="field-label-text">Seat Length $BC$ ($L_{BC}$)</span>
+              <span class="input-box">
+                <input type="number" id="inputLbc" inputmode="decimal" step="0.25" min="0.1" value="2.0" />
+                <span class="unit-tag">in.</span>
+              </span>
+            </label>
+
+            <label class="field" for="inputLdb">
+              <span class="field-label-text">Shear Length $DB$ ($L_{DB}$)</span>
+              <span class="input-box">
+                <input type="number" id="inputLdb" inputmode="decimal" step="0.25" min="0.1" value="3.0" />
+                <span class="unit-tag">in.</span>
+              </span>
+            </label>
+          </div>
+
+          <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
+
+          <div class="summary-callout">
+            <strong>Equilibrium &amp; Stress Summary:</strong> Resolving $P$ along the $h:v:r$ slope gives
+            $F_{AB} = P(h/r)$ on vertical plane $AB$ and $F_{BC} = P(v/r)$ on horizontal plane $BC$.
+            At defaults ($P = 600\text{ lb}$, $3:4:5$), $\sigma_{AB} = 240.0\text{ psi}$, $\sigma_{BC} = 160.0\text{ psi}$, and $\tau_{\text{avg}} = 80.0\text{ psi}$.
+          </div>
+        </div>
+      </div>
+
+      <!-- Lower Results Panel -->
+      <div id="resultsPanel" class="results-panel" aria-live="polite">
+        <h3>Step-by-Step Equilibrium &amp; Stress Solution</h3>
+        <ol id="stepsList" class="steps-list"></ol>
+
+        <div class="final-grid">
+          <div class="result-box">
+            <span class="result-label">Compressive Stress on $AB$ ($\sigma_{AB}$)</span>
+            <strong id="outSigmaAB" class="result-value">&mdash;</strong>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Compressive Stress on $BC$ ($\sigma_{BC}$)</span>
+            <strong id="outSigmaBC" class="result-value">&mdash;</strong>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Average Shear Stress on $DB$ ($\tau_{\text{avg}}$)</span>
+            <strong id="outTauDB" class="result-value">&mdash;</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const PRESETS = {
+        default: { P: 600, h: 3, v: 4, b: 1.5, hAB: 1.0, lBC: 2.0, lDB: 3.0 },
+        heavy: { P: 900, h: 3, v: 4, b: 1.5, hAB: 1.0, lBC: 2.0, lDB: 3.0 },
+        wide: { P: 600, h: 3, v: 4, b: 2.0, hAB: 1.25, lBC: 2.5, lDB: 3.5 }
+      };
+
+      const inputs = {
+        P: document.getElementById("inputP"),
+        h: document.getElementById("inputSlopeH"),
+        v: document.getElementById("inputSlopeV"),
+        b: document.getElementById("inputWidth"),
+        hAB: document.getElementById("inputLab"),
+        lBC: document.getElementById("inputLbc"),
+        lDB: document.getElementById("inputLdb")
+      };
+
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
+      const validationBox = document.getElementById("validationBox");
+      const stepsList = document.getElementById("stepsList");
+      const outSigmaAB = document.getElementById("outSigmaAB");
+      const outSigmaBC = document.getElementById("outSigmaBC");
+      const outTauDB = document.getElementById("outTauDB");
+      const calloutStrip = document.getElementById("schematicCallout");
+      const svgAssembly = document.getElementById("svgAssembly");
+      const svgHotspots = document.getElementById("svgHotspots");
+      const svgAnnotations = document.getElementById("svgAnnotations");
+
+      let selectedPart = "planeAB";
+      let latestState = null;
+
+      // Safe Back Button Navigation
+      const backLink = document.getElementById("backLink");
+      if (backLink) {
+        backLink.addEventListener("click", (e) => {
+          if (document.referrer && document.referrer.includes(window.location.host)) {
+            e.preventDefault();
+            window.history.back();
+          }
+        });
+      }
+
+      // Resilient KaTeX Render Helper
+      function renderMath(targetEl = document.body) {
+        if (typeof window.renderMathInElement === "function" && targetEl) {
+          window.renderMathInElement(targetEl, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+      window.addEventListener("load", () => renderMath(document.body));
+
+      // Safe formatter: trims trailing zeros ONLY after a decimal point,
+      // so integer values like 150 / 600 are never stripped to 15 / 6.
+      function fmt(val, dec = 2) {
+        if (!Number.isFinite(val)) return "0";
+        let s = val.toFixed(dec);
+        if (s.indexOf(".") !== -1) {
+          s = s.replace(/0+$/, "").replace(/\.$/, "");
+        }
+        return s;
+      }
+
+      function readInputs() {
+        return {
+          P: parseFloat(inputs.P.value),
+          h: parseFloat(inputs.h.value),
+          v: parseFloat(inputs.v.value),
+          b: parseFloat(inputs.b.value),
+          hAB: parseFloat(inputs.hAB.value),
+          lBC: parseFloat(inputs.lBC.value),
+          lDB: parseFloat(inputs.lDB.value)
+        };
+      }
+
+      function syncPresetButtons(vals) {
+        presetButtons.forEach((btn) => {
+          const preset = PRESETS[btn.dataset.preset];
+          const isMatch =
+            preset &&
+            Math.abs(vals.P - preset.P) < 1e-6 &&
+            Math.abs(vals.h - preset.h) < 1e-6 &&
+            Math.abs(vals.v - preset.v) < 1e-6 &&
+            Math.abs(vals.b - preset.b) < 1e-6 &&
+            Math.abs(vals.hAB - preset.hAB) < 1e-6 &&
+            Math.abs(vals.lBC - preset.lBC) < 1e-6 &&
+            Math.abs(vals.lDB - preset.lDB) < 1e-6;
+          btn.classList.toggle("is-active", Boolean(isMatch));
+          btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+        });
+      }
+
+      function validate(vals) {
+        if (Object.values(vals).some((n) => !Number.isFinite(n))) {
+          return "Please enter valid numeric values for all load and geometry fields.";
+        }
+        if (vals.P < 0) {
+          return "Compressive force P must be greater than or equal to 0 lb.";
+        }
+        if (vals.h <= 0 || vals.v <= 0) {
+          return "Slope components h (run) and v (rise) must both be greater than 0.";
+        }
+        if (vals.b <= 0 || vals.hAB <= 0 || vals.lBC <= 0 || vals.lDB <= 0) {
+          return "All timber dimensions (width b, notch depth AB, length BC, and length DB) must be greater than 0 in.";
+        }
+        return "";
+      }
+
+      function updateCallout() {
+        if (!latestState) {
+          calloutStrip.textContent = "Enter valid load and geometry values to inspect the joint.";
+          return;
+        }
+        const { P, h, v, r, b, hAB, lBC, lDB, Fab, Fbc, Vdb, Aab, Abc, Adb, sigmaAB, sigmaBC, tauDB } = latestState;
+
+        const messages = {
+          loadP: String.raw`<strong>Inclined Force $P = ${fmt(P, 1)}\text{ lb}$:</strong> Acts along slope ${fmt(h, 2)}:${fmt(v, 2)}:$${fmt(r, 2)}$, resolving into $P_x = ${fmt(Fab, 2)}\text{ lb}\ (\leftarrow)$ and $P_y = ${fmt(Fbc, 2)}\text{ lb}\ (\downarrow)$.`,
+          planeAB: String.raw`<strong>Vertical Contact Plane $AB$:</strong> Area $A_{AB} = (${fmt(hAB, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.}) = ${fmt(Aab, 3)}\text{ in.}^2$, resisting $F_{AB} = ${fmt(Fab, 2)}\text{ lb}$ with $\sigma_{AB} = ${fmt(sigmaAB, 2)}\text{ psi}$.`,
+          planeBC: String.raw`<strong>Horizontal Contact Plane $BC$:</strong> Area $A_{BC} = (${fmt(lBC, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.}) = ${fmt(Abc, 3)}\text{ in.}^2$, resisting $F_{BC} = ${fmt(Fbc, 2)}\text{ lb}$ with $\sigma_{BC} = ${fmt(sigmaBC, 2)}\text{ psi}$.`,
+          planeDB: String.raw`<strong>Horizontal Shear Plane $DB$:</strong> Area $A_{DB} = (${fmt(lDB, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.}) = ${fmt(Adb, 3)}\text{ in.}^2$, resisting direct shear $V = ${fmt(Vdb, 2)}\text{ lb}$ with $\tau_{\text{avg}} = ${fmt(tauDB, 2)}\text{ psi}$.`
+        };
+
+        calloutStrip.innerHTML = messages[selectedPart] || messages.planeAB;
+        renderMath(calloutStrip);
+      }
+
+      function renderSchematic(state) {
+        if (!state) return;
+        const { P, h, v, b, hAB, lBC, lDB } = state;
+
+        // Isometric projection helper: X along beam right, Y up, Z depth back-left
+        const cos30 = 0.866;
+        const sin30 = 0.5;
+
+        // Clamp visual scale so diagram stays crisp and balanced for any valid input
+        const pxPerInX = Math.max(24, Math.min(44, 155 / Math.max(lDB + lBC, 3.5)));
+        const pxPerInY = Math.max(20, Math.min(34, 44 / Math.max(hAB, 0.8)));
+        const pxPerInZ = Math.max(18, Math.min(32, 42 / Math.max(b, 1.0)));
+
+        const dX = lDB * pxPerInX;
+        const cX = lBC * pxPerInX;
+        const stubRight = 46;
+        const hNotch = hAB * pxPerInY;
+        const hBase = Math.max(24, hNotch * 0.95);
+        const depthZ = b * pxPerInZ;
+
+        // Anchor point B (front bottom-left corner of the notch)
+        const Bx = 195;
+        const By = 212;
+
+        const iso = (x, y, z) => ({
+          x: Bx + x * cos30 - z * cos30,
+          y: By - y - x * sin30 - z * sin30
+        });
+
+        const ptStr = (pts) => pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+
+        // Key front-face coordinates (z = 0); D lies at x = -dX, y = 0 (same level as B)
+        const pB = iso(0, 0, 0);
+        const pA = iso(0, hNotch, 0);
+        const pD_front = iso(-dX, 0, 0);
+        const pTopLeft = iso(-dX, hNotch, 0);
+        const pBotLeft = iso(-dX, -hBase, 0);
+        const pBotB = iso(0, -hBase, 0);
+        const pC = iso(cX, 0, 0);
+        const pRightTop = iso(cX + stubRight, 0, 0);
+        const pRightBot = iso(cX + stubRight, -hBase, 0);
+
+        // Back-face coordinates (z = depthZ)
+        const pB_back = iso(0, 0, depthZ);
+        const pA_back = iso(0, hNotch, depthZ);
+        const pTopLeft_back = iso(-dX, hNotch, depthZ);
+        const pBotLeft_back = iso(-dX, -hBase, depthZ);
+        const pC_back = iso(cX, 0, depthZ);
+        const pRightTop_back = iso(cX + stubRight, 0, depthZ);
+
+        // Inclined strut geometry rising from AB and BC along slope (h : v)
+        const slopeLen = Math.hypot(h, v);
+        const ux = h / slopeLen;
+        const uy = v / slopeLen;
+        const strutLen = 112;
+        const dxS = ux * strutLen;
+        const dyS = uy * strutLen;
+
+        const pA_top = iso(dxS, hNotch + dyS, 0);
+        const pC_top = iso(cX + dxS, dyS, 0);
+        const pA_top_back = iso(dxS, hNotch + dyS, depthZ);
+        const pC_top_back = iso(cX + dxS, dyS, depthZ);
+
+        // Force arrow P acting down-left along slope onto top of strut
+        const midTopX = (pA_top.x + pA_top_back.x + pC_top.x + pC_top_back.x) / 4;
+        const midTopY = (pA_top.y + pA_top_back.y + pC_top.y + pC_top_back.y) / 4;
+        // Screen direction of inclined axis (from top-right down-left)
+        const tipX = midTopX;
+        const tipY = midTopY;
+        const tailX = tipX + 46 * (ux * cos30);
+        const tailY = tipY - 46 * (uy + ux * sin30);
+
+        // Arrowhead polygon
+        const ang = Math.atan2(tipY - tailY, tipX - tailX);
+        const ah1x = tipX - 11 * Math.cos(ang - 0.42);
+        const ah1y = tipY - 11 * Math.sin(ang - 0.42);
+        const ah2x = tipX - 11 * Math.cos(ang + 0.42);
+        const ah2y = tipY - 11 * Math.sin(ang + 0.42);
+
+        // Build base assembly SVG
+        svgAssembly.innerHTML = `
+          <!-- Horizontal Timber Member -->
+          <polygon points="${ptStr([pTopLeft, pA, pA_back, pTopLeft_back])}" fill="url(#woodTop)" stroke="#5c3412" stroke-width="1.3" />
+          <polygon points="${ptStr([pTopLeft, pA, pA_back, pTopLeft_back])}" fill="url(#woodGrain)" />
+
+          <polygon points="${ptStr([pC, pRightTop, pRightTop_back, pC_back])}" fill="url(#woodTop)" stroke="#5c3412" stroke-width="1.3" />
+          <polygon points="${ptStr([pC, pRightTop, pRightTop_back, pC_back])}" fill="url(#woodGrain)" />
+
+          <!-- Front Face of Horizontal Timber -->
+          <polygon points="${ptStr([pTopLeft, pA, pB, pC, pRightTop, pRightBot, pBotB, pBotLeft])}" fill="url(#woodFront)" stroke="#5c3412" stroke-width="1.35" />
+          <polygon points="${ptStr([pTopLeft, pA, pB, pC, pRightTop, pRightBot, pBotB, pBotLeft])}" fill="url(#woodGrain)" />
+
+          <!-- Left End Grain Face -->
+          <polygon points="${ptStr([pTopLeft_back, pTopLeft, pBotLeft, pBotLeft_back])}" fill="url(#woodEnd)" stroke="#5c3412" stroke-width="1.3" />
+
+          <!-- Horizontal Shear Plane DB Dashed Reference Line -->
+          <line x1="${pD_front.x.toFixed(1)}" y1="${pD_front.y.toFixed(1)}" x2="${pB.x.toFixed(1)}" y2="${pB.y.toFixed(1)}" stroke="#facc15" stroke-width="2.2" stroke-dasharray="5,3" />
+
+          <!-- Inclined Strut Member -->
+          <polygon points="${ptStr([pA_back, pA_top_back, pA_top, pA])}" fill="url(#strutSide)" stroke="#5c3412" stroke-width="1.3" />
+          <polygon points="${ptStr([pA, pA_top, pC_top, pC, pB])}" fill="url(#strutFront)" stroke="#5c3412" stroke-width="1.4" />
+          <polygon points="${ptStr([pA, pA_top, pC_top, pC, pB])}" fill="url(#woodGrain)" />
+          <polygon points="${ptStr([pA_top_back, pC_top_back, pC_top, pA_top])}" fill="#ecd0b0" stroke="#5c3412" stroke-width="1.2" />
+
+          <!-- Joint Seam Highlight Lines -->
+          <line x1="${pA.x.toFixed(1)}" y1="${pA.y.toFixed(1)}" x2="${pB.x.toFixed(1)}" y2="${pB.y.toFixed(1)}" stroke="#0a192f" stroke-width="2" />
+          <line x1="${pB.x.toFixed(1)}" y1="${pB.y.toFixed(1)}" x2="${pC.x.toFixed(1)}" y2="${pC.y.toFixed(1)}" stroke="#0a192f" stroke-width="2" />
+        `;
+
+        // Interactive Clickable Hotspots
+        const isSel = (id) => (selectedPart === id ? "true" : "false");
+        const strokeFor = (id) => (selectedPart === id ? "#facc15" : "transparent");
+        const fillFor = (id, base) => (selectedPart === id ? base : "rgba(255,255,255,0.01)");
+
+        svgHotspots.innerHTML = `
+          <!-- Plane AB Hotspot -->
+          <g
+            class="svg-interactive"
+            data-part="planeAB"
+            data-selected="${isSel("planeAB")}"
+            aria-pressed="${isSel("planeAB")}"
+            tabindex="0"
+            role="button"
+            aria-label="Vertical contact plane AB"
+          >
+            <polygon
+              points="${ptStr([pA, pB, pB_back, pA_back])}"
+              fill="${fillFor("planeAB", "rgba(250,204,21,0.34)")}"
+              stroke="${selectedPart === "planeAB" ? "#eab308" : "#1e56a0"}"
+              stroke-width="${selectedPart === "planeAB" ? "2.4" : "1.2"}"
+              stroke-dasharray="3,2"
+            />
+          </g>
+
+          <!-- Plane BC Hotspot -->
+          <g
+            class="svg-interactive"
+            data-part="planeBC"
+            data-selected="${isSel("planeBC")}"
+            aria-pressed="${isSel("planeBC")}"
+            tabindex="0"
+            role="button"
+            aria-label="Horizontal contact plane BC"
+          >
+            <polygon
+              points="${ptStr([pB, pC, pC_back, pB_back])}"
+              fill="${fillFor("planeBC", "rgba(250,204,21,0.34)")}"
+              stroke="${selectedPart === "planeBC" ? "#eab308" : "#1e56a0"}"
+              stroke-width="${selectedPart === "planeBC" ? "2.4" : "1.2"}"
+              stroke-dasharray="3,2"
+            />
+          </g>
+
+          <!-- Shear Plane DB Hotspot -->
+          <g
+            class="svg-interactive"
+            data-part="planeDB"
+            data-selected="${isSel("planeDB")}"
+            aria-pressed="${isSel("planeDB")}"
+            tabindex="0"
+            role="button"
+            aria-label="Horizontal shear plane DB"
+          >
+            <polygon
+              points="${ptStr([pD_front, pB, pB_back, iso(-dX, 0, depthZ)])}"
+              fill="${selectedPart === "planeDB" ? "url(#shearHatch)" : "rgba(250,204,21,0.12)"}"
+              stroke="${selectedPart === "planeDB" ? "#facc15" : "#eab308"}"
+              stroke-width="${selectedPart === "planeDB" ? "2.2" : "1.1"}"
+              stroke-dasharray="4,2"
+            />
+          </g>
+
+          <!-- Applied Load P Hotspot -->
+          <g
+            class="svg-interactive"
+            data-part="loadP"
+            data-selected="${isSel("loadP")}"
+            aria-pressed="${isSel("loadP")}"
+            tabindex="0"
+            role="button"
+            aria-label="Applied compressive force P"
+          >
+            <line x1="${tailX.toFixed(1)}" y1="${tailY.toFixed(1)}" x2="${tipX.toFixed(1)}" y2="${tipY.toFixed(1)}" stroke="transparent" stroke-width="16" />
+            <line x1="${tailX.toFixed(1)}" y1="${tailY.toFixed(1)}" x2="${tipX.toFixed(1)}" y2="${tipY.toFixed(1)}" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+            <polygon points="${tipX.toFixed(1)},${tipY.toFixed(1)} ${ah1x.toFixed(1)},${ah1y.toFixed(1)} ${ah2x.toFixed(1)},${ah2y.toFixed(1)}" fill="#dc2626" stroke="${strokeFor("loadP")}" stroke-width="1" />
+          </g>
+        `;
+
+        // Slope Triangle near Load P
+        const stBaseX = tailX + 6;
+        const stBaseY = tailY + 24;
+        const stRun = 18;
+        const stRise = Math.max(12, Math.min(26, 18 * (v / h)));
+
+        // Dimension Lines & Point Labels
+        const dimOffset1 = 16;
+        const pD_dim = { x: pBotLeft.x + dimOffset1 * sin30, y: pBotLeft.y + dimOffset1 * cos30 };
+        const pB_dim = { x: pBotB.x + dimOffset1 * sin30, y: pBotB.y + dimOffset1 * cos30 };
+        const pC_bot = iso(cX, -hBase, 0);
+        const pC_dim = { x: pC_bot.x + dimOffset1 * sin30, y: pC_bot.y + dimOffset1 * cos30 };
+
+        // Width b dimension on left end
+        const pW1 = { x: pBotLeft.x - 10 * cos30, y: pBotLeft.y + 10 * sin30 };
+        const pW2 = { x: pBotLeft_back.x - 10 * cos30, y: pBotLeft_back.y + 10 * sin30 };
+
+        // Notch height hAB dimension on left
+        const pH1 = { x: pTopLeft.x - 12, y: pTopLeft.y };
+        const pH2 = { x: pD_front.x - 12, y: pD_front.y };
+
+        svgAnnotations.innerHTML = `
+          <!-- Corner Letters -->
+          <text x="${(pA.x - 11).toFixed(1)}" y="${(pA.y - 4).toFixed(1)}" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
+          <text x="${(pB.x - 12).toFixed(1)}" y="${(pB.y + 12).toFixed(1)}" font-size="11.5" font-weight="800" fill="#0a192f">B</text>
+          <text x="${(pC.x + 7).toFixed(1)}" y="${(pC.y + 12).toFixed(1)}" font-size="11.5" font-weight="800" fill="#0a192f">C</text>
+          <text x="${(pD_front.x + 6).toFixed(1)}" y="${(pD_front.y + 12).toFixed(1)}" font-size="11.5" font-weight="800" fill="#0a192f">D</text>
+
+          <!-- Force P Label & Slope Triangle -->
+          <text x="${(tailX + 8).toFixed(1)}" y="${(tailY + 4).toFixed(1)}" font-size="12" font-weight="800" fill="#dc2626">P = ${fmt(P, 0)} lb</text>
+          <polyline points="${stBaseX.toFixed(1)},${stBaseY.toFixed(1)} ${(stBaseX + stRun).toFixed(1)},${stBaseY.toFixed(1)} ${(stBaseX + stRun).toFixed(1)},${(stBaseY - stRise).toFixed(1)}" fill="none" stroke="#0f172a" stroke-width="1.2" />
+          <text x="${(stBaseX + stRun / 2).toFixed(1)}" y="${(stBaseY + 11).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">${fmt(h, 1)}</text>
+          <text x="${(stBaseX + stRun + 4).toFixed(1)}" y="${(stBaseY - stRise / 2 + 3).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f172a">${fmt(v, 1)}</text>
+
+          <!-- Notch Height hAB Dimension -->
+          <line x1="${pH1.x.toFixed(1)}" y1="${pH1.y.toFixed(1)}" x2="${pH2.x.toFixed(1)}" y2="${pH2.y.toFixed(1)}" stroke="#334155" stroke-width="1.2" />
+          <line x1="${(pH1.x - 4).toFixed(1)}" y1="${pH1.y.toFixed(1)}" x2="${(pH1.x + 8).toFixed(1)}" y2="${pH1.y.toFixed(1)}" stroke="#334155" stroke-width="1.2" />
+          <line x1="${(pH2.x - 4).toFixed(1)}" y1="${pH2.y.toFixed(1)}" x2="${(pH2.x + 8).toFixed(1)}" y2="${pH2.y.toFixed(1)}" stroke="#334155" stroke-width="1.2" />
+          <text x="${(pH1.x - 7).toFixed(1)}" y="${((pH1.y + pH2.y) / 2 + 4).toFixed(1)}" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="end">${fmt(hAB, 2)} in.</text>
+
+          <!-- Width b Dimension -->
+          <line x1="${pW1.x.toFixed(1)}" y1="${pW1.y.toFixed(1)}" x2="${pW2.x.toFixed(1)}" y2="${pW2.y.toFixed(1)}" stroke="#334155" stroke-width="1.2" />
+          <line x1="${pBotLeft.x.toFixed(1)}" y1="${pBotLeft.y.toFixed(1)}" x2="${pW1.x.toFixed(1)}" y2="${pW1.y.toFixed(1)}" stroke="#64748b" stroke-width="1" />
+          <line x1="${pBotLeft_back.x.toFixed(1)}" y1="${pBotLeft_back.y.toFixed(1)}" x2="${pW2.x.toFixed(1)}" y2="${pW2.y.toFixed(1)}" stroke="#64748b" stroke-width="1" />
+          <text x="${((pW1.x + pW2.x) / 2 - 6).toFixed(1)}" y="${((pW1.y + pW2.y) / 2 + 12).toFixed(1)}" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="end">${fmt(b, 2)} in.</text>
+
+          <!-- Length L_DB Dimension -->
+          <line x1="${pBotLeft.x.toFixed(1)}" y1="${pBotLeft.y.toFixed(1)}" x2="${pD_dim.x.toFixed(1)}" y2="${pD_dim.y.toFixed(1)}" stroke="#64748b" stroke-width="1" />
+          <line x1="${pBotB.x.toFixed(1)}" y1="${pBotB.y.toFixed(1)}" x2="${pB_dim.x.toFixed(1)}" y2="${pB_dim.y.toFixed(1)}" stroke="#64748b" stroke-width="1" />
+          <line x1="${pD_dim.x.toFixed(1)}" y1="${pD_dim.y.toFixed(1)}" x2="${pB_dim.x.toFixed(1)}" y2="${pB_dim.y.toFixed(1)}" stroke="#334155" stroke-width="1.2" />
+          <text x="${((pD_dim.x + pB_dim.x) / 2 + 5).toFixed(1)}" y="${((pD_dim.y + pB_dim.y) / 2 + 13).toFixed(1)}" font-size="10.5" font-weight="700" fill="#0a192f">${fmt(lDB, 2)} in.</text>
+
+          <!-- Length L_BC Dimension -->
+          <line x1="${pC_bot.x.toFixed(1)}" y1="${pC_bot.y.toFixed(1)}" x2="${pC_dim.x.toFixed(1)}" y2="${pC_dim.y.toFixed(1)}" stroke="#64748b" stroke-width="1" />
+          <line x1="${pB_dim.x.toFixed(1)}" y1="${pB_dim.y.toFixed(1)}" x2="${pC_dim.x.toFixed(1)}" y2="${pC_dim.y.toFixed(1)}" stroke="#334155" stroke-width="1.2" />
+          <text x="${((pB_dim.x + pC_dim.x) / 2 + 5).toFixed(1)}" y="${((pB_dim.y + pC_dim.y) / 2 + 13).toFixed(1)}" font-size="10.5" font-weight="700" fill="#0a192f">${fmt(lBC, 2)} in.</text>
+        `;
+
+        // Bind interaction handlers on SVG hotspots
+        svgHotspots.querySelectorAll(".svg-interactive").forEach((el) => {
+          const activate = () => {
+            selectedPart = el.dataset.part;
+            renderSchematic(state);
+            updateCallout();
+          };
+          el.addEventListener("click", activate);
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              activate();
+            }
+          });
+        });
+      }
+
+      function solve() {
+        const vals = readInputs();
+        syncPresetButtons(vals);
+
+        const errMsg = validate(vals);
+        if (errMsg) {
+          validationBox.textContent = errMsg;
+          validationBox.classList.add("is-visible");
+
+          // Clear stale results so the panel never shows values from a previous valid solve
+          stepsList.replaceChildren();
+          outSigmaAB.textContent = "—";
+          outSigmaBC.textContent = "—";
+          outTauDB.textContent = "—";
+          latestState = null;
+          updateCallout();
+          return;
+        }
+        validationBox.classList.remove("is-visible");
+
+        const { P, h, v, b, hAB, lBC, lDB } = vals;
+        const r = Math.hypot(h, v);
+
+        // Step 1: Internal Normal Forces on Smooth Planes AB and BC
+        const Fab = P * (h / r);
+        const Fbc = P * (v / r);
+
+        // Step 2: Direct Shear Force on Horizontal Plane DB
+        const Vdb = Fab;
+
+        // Step 3: Contact and Shear Areas
+        const Aab = hAB * b;
+        const Abc = lBC * b;
+        const Adb = lDB * b;
+
+        // Step 4: Average Normal and Shear Stresses
+        const sigmaAB = Fab / Aab;
+        const sigmaBC = Fbc / Abc;
+        const tauDB = Vdb / Adb;
+
+        latestState = { P, h, v, r, b, hAB, lBC, lDB, Fab, Fbc, Vdb, Aab, Abc, Adb, sigmaAB, sigmaBC, tauDB };
+
+        stepsList.innerHTML = String.raw`
+          <li class="step-card">
+            <span class="step-badge step-badge--blue">Step 1 &mdash; Internal Bearing Forces on Inclined Member</span>
+            <div class="step-body">
+              Compute the slope hypotenuse $r = \sqrt{h^2 + v^2} = \sqrt{${fmt(h, 2)}^2 + ${fmt(v, 2)}^2} = ${fmt(r, 4)}$.
+              From equilibrium of the inclined member with smooth bearing surfaces at $AB$ and $BC$:
+              $$\xrightarrow{+} \sum F_x = 0: \quad F_{AB} - ${fmt(P, 2)}\text{ lb}\left(\dfrac{${fmt(h, 2)}}{${fmt(r, 4)}}\right) = 0 \implies F_{AB} = ${fmt(Fab, 2)}\text{ lb}\ (\rightarrow)$$
+              $$+\uparrow \sum F_y = 0: \quad F_{BC} - ${fmt(P, 2)}\text{ lb}\left(\dfrac{${fmt(v, 2)}}{${fmt(r, 4)}}\right) = 0 \implies F_{BC} = ${fmt(Fbc, 2)}\text{ lb}\ (\uparrow)$$
+            </div>
+          </li>
+
+          <li class="step-card">
+            <span class="step-badge step-badge--yellow">Step 2 &mdash; Shear Force on Horizontal Plane DB</span>
+            <div class="step-body">
+              Isolating the top lug segment $ABD$ of the horizontal member, the vertical face $AB$ pushes to the left with $F_{AB} = ${fmt(Fab, 2)}\text{ lb}$:
+              $$\xrightarrow{+} \sum F_x = 0: \quad V - ${fmt(Fab, 2)}\text{ lb} = 0 \implies V = ${fmt(Vdb, 2)}\text{ lb}\ (\rightarrow)$$
+            </div>
+          </li>
+
+          <li class="step-card">
+            <span class="step-badge step-badge--blue">Step 3 &mdash; Average Compressive Stresses on AB and BC</span>
+            <div class="step-body">
+              Divide each normal contact force by its bearing area ($b = ${fmt(b, 2)}\text{ in.}$):
+              $$\sigma_{AB} = \dfrac{F_{AB}}{A_{AB}} = \dfrac{${fmt(Fab, 2)}\text{ lb}}{(${fmt(hAB, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.})} = \dfrac{${fmt(Fab, 2)}\text{ lb}}{${fmt(Aab, 3)}\text{ in.}^2} = \mathbf{${fmt(sigmaAB, 2)}\text{ psi}}\ \text{(C)}$$
+              $$\sigma_{BC} = \dfrac{F_{BC}}{A_{BC}} = \dfrac{${fmt(Fbc, 2)}\text{ lb}}{(${fmt(lBC, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.})} = \dfrac{${fmt(Fbc, 2)}\text{ lb}}{${fmt(Abc, 3)}\text{ in.}^2} = \mathbf{${fmt(sigmaBC, 2)}\text{ psi}}\ \text{(C)}$$
+            </div>
+          </li>
+
+          <li class="step-card">
+            <span class="step-badge step-badge--yellow">Step 4 &mdash; Average Shear Stress Along Plane DB</span>
+            <div class="step-body">
+              Distribute the horizontal shear force $V$ uniformly over the sectioned horizontal shear plane $DB$:
+              $$\tau_{\text{avg}} = \dfrac{V}{A_{DB}} = \dfrac{${fmt(Vdb, 2)}\text{ lb}}{(${fmt(lDB, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.})} = \dfrac{${fmt(Vdb, 2)}\text{ lb}}{${fmt(Adb, 3)}\text{ in.}^2} = \mathbf{${fmt(tauDB, 2)}\text{ psi}}$$
+            </div>
+          </li>
+        `;
+
+        outSigmaAB.textContent = `${fmt(sigmaAB, 2)} psi (C)`;
+        outSigmaBC.textContent = `${fmt(sigmaBC, 2)} psi (C)`;
+        outTauDB.textContent = `${fmt(tauDB, 2)} psi (→)`;
+
+        renderSchematic(latestState);
+        updateCallout();
+        renderMath(document.getElementById("resultsPanel"));
+      }
+
+      // Attach listeners to inputs
+      Object.values(inputs).forEach((el) => {
+        el.addEventListener("input", solve);
+        el.addEventListener("change", solve);
+      });
+
+      // Attach listeners to presets
+      presetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          inputs.P.value = p.P;
+          inputs.h.value = p.h;
+          inputs.v.value = p.v;
+          inputs.b.value = p.b;
+          inputs.hAB.value = p.hAB;
+          inputs.lBC.value = p.lBC;
+          inputs.lDB.value = p.lDB;
+          solve();
+        });
+      });
+
+      // Initial run
+      solve();
+    })();
+  </script>
+</body>
+</html>
