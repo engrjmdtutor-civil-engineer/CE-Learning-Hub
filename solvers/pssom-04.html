@@ -114,24 +114,36 @@
       white-space: nowrap;
     }
 
+    .brand-badge .katex,
+    .course-pill .katex,
+    .preset-btn .katex,
+    .step-badge .katex {
+      color: inherit;
+      font-size: 0.96em;
+    }
+
     .header-titles {
       min-width: 0;
     }
 
     .site-header h1 {
       margin: 0;
-      font-size: clamp(1.12rem, 2.2vw, 1.45rem);
+      font-size: clamp(1.06rem, 2.1vw, 1.38rem);
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.25;
       letter-spacing: -0.015em;
       color: #ffffff;
     }
 
     .header-subtitle {
-      margin: 0.2rem 0 0;
+      margin: 0.22rem 0 0;
       font-size: 0.82rem;
       font-weight: 500;
       color: #cbd5e1;
+    }
+
+    .site-header .katex {
+      color: inherit;
     }
 
     .header-actions {
@@ -162,6 +174,10 @@
     .back-btn:hover {
       background: var(--accent);
       color: var(--navy-deep);
+    }
+
+    .back-btn .katex {
+      color: inherit;
     }
 
     .course-pill {
@@ -211,7 +227,7 @@
     .solver-top-bar h2 {
       margin: 0;
       color: var(--navy-deep);
-      font-size: clamp(1.12rem, 2vw, 1.36rem);
+      font-size: clamp(1.06rem, 1.9vw, 1.3rem);
       font-weight: 800;
       letter-spacing: -0.015em;
     }
@@ -366,7 +382,7 @@
       color: var(--muted);
       padding-top: 0.55rem;
       border-top: 1px dashed var(--border);
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     /* Right Column: Controls & Inputs */
@@ -383,9 +399,8 @@
 
     .section-kicker {
       margin: 0 0 0.65rem;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
       color: var(--muted);
       font-weight: 800;
     }
@@ -564,8 +579,7 @@
       display: inline-block;
       font-size: 0.72rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       padding: 0.18rem 0.62rem;
       border-radius: 999px;
       margin-right: 0.55rem;
@@ -664,15 +678,15 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-cluster">
-        <span class="brand-badge">ENGR. JMD</span>
+        <span class="brand-badge">$\text{ENGR. JMD}$</span>
         <div class="header-titles">
-          <h1>Average Shear Stress in Double- &amp; Single-Shear Pins</h1>
-          <p class="header-subtitle">Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Problem Solver</p>
+          <h1>$\text{Average Shear Stress in Double- \&amp; Single-Shear Pins}$</h1>
+          <p class="header-subtitle">$\text{Civil Engineering Lecture \&amp; Formula Hub} \bullet \text{Interactive Problem Solver}$</p>
         </div>
       </div>
       <div class="header-actions">
-        <a href="../index.html#view-calculators" id="goBackBtn" class="back-btn" aria-label="Back to Interactive Problem Solvers">&larr; Back</a>
-        <span class="course-pill">Strength of Materials</span>
+        <a href="../index.html#view-calculators" id="goBackBtn" class="back-btn" aria-label="Back to Interactive Problem Solvers">$\leftarrow \text{Back}$</a>
+        <span class="course-pill">$\text{Strength of Materials}$</span>
       </div>
     </div>
   </header>
@@ -681,23 +695,23 @@
     <section class="solver-card" id="solver-pin-shear-stress" aria-labelledby="card-title">
       <div class="solver-top-bar">
         <div class="card-title-wrap">
-          <h2 id="card-title">Beam Equilibrium &amp; Average Shear Stress in Pins A and B</h2>
-          <span class="source-tag">Lecture Example &mdash; Average Shear Stress</span>
+          <h2 id="card-title">$\text{Beam Equilibrium \&amp; Average Shear Stress in Pins } A \text{ and } B$</h2>
+          <span class="source-tag">$\text{Lecture Example} - \text{Average Shear Stress}$</span>
         </div>
-        <span class="unit-badge">SI Units (kN, N, m, mm, MPa) &bull; +x &rarr;, +y &uarr;, +M &#8634;</span>
+        <span class="unit-badge">$\text{SI Units (kN, N, m, mm, MPa)} \bullet +x \rightarrow,\; +y \uparrow,\; +M \circlearrowleft$</span>
       </div>
 
       <div class="upper-grid">
         <!-- Left Column: Interactive SVG Schematic -->
         <figure class="schematic-card">
           <div class="schematic-head">
-            <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
-            <span class="schematic-hint">Click or focus any pin, cable, or load</span>
+            <span class="schematic-title">$\text{Interactive Schematic (Scales with Geometry)}$</span>
+            <span class="schematic-hint">$\text{Click or focus any pin, cable, or load}$</span>
           </div>
 
           <svg
             id="pinShearSvg"
-            viewBox="0 0 516 266"
+            viewBox="0 0 548 266"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
             aria-label="Horizontal beam AB supported by double-shear pin A and inclined cable BC at pin B with vertical load P at distance a from A, plus free-body diagram on the right."
@@ -730,22 +744,22 @@
             </defs>
 
             <!-- Panel Labels -->
-            <text x="164" y="17" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Physical Assembly</text>
-            <line x1="322" y1="10" x2="322" y2="256" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="4,4" />
-            <text x="418" y="17" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Free-Body Diagram (Beam AB)</text>
+            <text x="170" y="17" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Physical Assembly</text>
+            <line x1="340" y1="10" x2="340" y2="256" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="4,4" />
+            <text x="444" y="17" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Free-Body Diagram (Beam AB)</text>
 
             <!-- Left Double-Shear Clevis Bracket at A -->
             <rect x="20" y="102" width="14" height="62" rx="2" fill="#cbd5e1" stroke="#0f2942" stroke-width="1.4" />
             <rect x="20" y="102" width="14" height="62" fill="url(#wallHatch)" opacity="0.45" />
             <rect x="34" y="114" width="18" height="38" fill="#94a3b8" stroke="#0f2942" stroke-width="1.2" opacity="0.7" />
 
-            <!-- Ceiling Anchor C -->
-            <rect x="242" y="24" width="58" height="12" rx="2" fill="#cbd5e1" stroke="#0f2942" stroke-width="1.4" />
-            <rect x="242" y="24" width="58" height="12" fill="url(#wallHatch)" opacity="0.45" />
-            <circle cx="271" cy="39" r="4.5" fill="url(#pinMetal)" stroke="#0f2942" stroke-width="1.3" />
-            <text x="281" y="42" font-size="10" font-weight="800" fill="#0a192f">C</text>
+            <!-- Ceiling Anchor C (offset right of B to give 3:4 inclined cable) -->
+            <rect x="299" y="54" width="40" height="12" rx="2" fill="#cbd5e1" stroke="#0f2942" stroke-width="1.4" />
+            <rect x="299" y="54" width="40" height="12" fill="url(#wallHatch)" opacity="0.45" />
+            <circle cx="319" cy="69" r="4.5" fill="url(#pinMetal)" stroke="#0f2942" stroke-width="1.3" />
+            <text x="326" y="73" font-size="10" font-weight="800" fill="#0a192f">C</text>
 
-            <!-- Inclined Cable BC (Interactive) -->
+            <!-- Inclined Cable BC (Interactive) — 3 horizontal : 4 vertical -->
             <g
               id="partCableBC"
               class="svg-interactive"
@@ -756,15 +770,15 @@
               aria-label="Inclined cable BC carrying force FB"
             >
               <title>Cable BC — Single-shear pin B force FB</title>
-              <line id="svgCableRing" class="hover-ring" x1="271" y1="39" x2="271" y2="133" stroke-width="13" stroke-linecap="round" />
-              <line id="svgCableLine" class="select-glow" x1="271" y1="39" x2="271" y2="133" stroke="url(#cableGrad)" stroke-width="5.5" stroke-linecap="round" />
-              <line id="svgCableCore" x1="271" y1="39" x2="271" y2="133" stroke="#0f2942" stroke-width="1" stroke-dasharray="5,4" opacity="0.55" />
+              <line id="svgCableRing" class="hover-ring" x1="319" y1="69" x2="271" y2="133" stroke-width="13" stroke-linecap="round" />
+              <line id="svgCableLine" class="select-glow" x1="319" y1="69" x2="271" y2="133" stroke="url(#cableGrad)" stroke-width="5.5" stroke-linecap="round" />
+              <line id="svgCableCore" x1="319" y1="69" x2="271" y2="133" stroke="#0f2942" stroke-width="1" stroke-dasharray="5,4" opacity="0.55" />
 
-              <!-- Slope Triangle on Cable BC -->
-              <polyline points="274,88 294,88 294,61" fill="none" stroke="#1e56a0" stroke-width="1.3" />
-              <text x="284" y="99" font-size="9" font-weight="800" fill="#1e56a0" text-anchor="middle">3</text>
-              <text x="298" y="78" font-size="9" font-weight="800" fill="#1e56a0" text-anchor="start">4</text>
-              <text x="266" y="76" font-size="9" font-weight="800" fill="#0f2942" text-anchor="end">5</text>
+              <!-- Slope Triangle on Cable BC (3 horizontal : 4 vertical : 5) -->
+              <polyline points="295,101 307,101 307,85" fill="none" stroke="#1e56a0" stroke-width="1.3" />
+              <text x="301" y="113" font-size="9" font-weight="800" fill="#1e56a0" text-anchor="middle">3</text>
+              <text x="311" y="95" font-size="9" font-weight="800" fill="#1e56a0" text-anchor="start">4</text>
+              <text x="292" y="90" font-size="9" font-weight="800" fill="#0f2942" text-anchor="end">5</text>
             </g>
 
             <!-- Horizontal Beam AB -->
@@ -835,105 +849,105 @@
 
             <!-- Right Panel: Free-Body Diagram of Beam AB -->
             <g id="fbdLayer">
-              <rect x="348" y="128" width="132" height="12" rx="1.5" fill="#cbd5e1" stroke="#0f2942" stroke-width="1.4" />
+              <rect x="366" y="128" width="132" height="12" rx="1.5" fill="#cbd5e1" stroke="#0f2942" stroke-width="1.4" />
 
               <!-- Pin A Reactions (Ax, Ay) -->
               <g id="fbdGroupA" class="fbd-highlight is-active">
-                <line x1="348" y1="134" x2="333" y2="134" stroke="#0a192f" stroke-width="2.2" />
-                <polygon points="329,134 336,131 336,137" fill="#0a192f" />
-                <text id="fbdAxText" x="332" y="158" font-size="9.2" font-weight="800" fill="#0a192f">Ax</text>
+                <line x1="366" y1="134" x2="351" y2="134" stroke="#0a192f" stroke-width="2.2" />
+                <polygon points="347,134 354,131 354,137" fill="#0a192f" />
+                <text id="fbdAxText" x="350" y="158" font-size="9.2" font-weight="800" fill="#0a192f">Ax</text>
 
-                <line x1="348" y1="128" x2="348" y2="96" stroke="#1e56a0" stroke-width="2.2" />
-                <polygon points="348,91 344.5,99 351.5,99" fill="#1e56a0" />
-                <text id="fbdAyText" x="360" y="102" font-size="9.2" font-weight="800" fill="#1e56a0">Ay</text>
+                <line x1="366" y1="128" x2="366" y2="96" stroke="#1e56a0" stroke-width="2.2" />
+                <polygon points="366,91 362.5,99 369.5,99" fill="#1e56a0" />
+                <text id="fbdAyText" x="378" y="102" font-size="9.2" font-weight="800" fill="#1e56a0">Ay</text>
               </g>
 
               <!-- P (down) -->
               <g id="fbdGroupP" class="fbd-highlight">
-                <line id="fbdPLine" x1="392" y1="74" x2="392" y2="123" stroke="#dc2626" stroke-width="2.3" />
-                <polygon id="fbdPHead" points="392,127 388.5,119 395.5,119" fill="#dc2626" />
-                <text id="fbdPText" x="392" y="67" font-size="9.2" font-weight="800" fill="#dc2626" text-anchor="middle">30 kN</text>
+                <line id="fbdPLine" x1="410" y1="74" x2="410" y2="123" stroke="#dc2626" stroke-width="2.3" />
+                <polygon id="fbdPHead" points="410,127 406.5,119 413.5,119" fill="#dc2626" />
+                <text id="fbdPText" x="410" y="67" font-size="9.2" font-weight="800" fill="#dc2626" text-anchor="middle">30 kN</text>
               </g>
 
               <!-- FB (up-right along 3:4:5) -->
               <g id="fbdGroupB" class="fbd-highlight">
-                <line x1="480" y1="128" x2="502" y2="78" stroke="#0f2942" stroke-width="2.3" />
-                <polygon points="504,73 497.5,79 503.5,82" fill="#0f2942" />
-                <text id="fbdFBText" x="506" y="64" font-size="9.2" font-weight="800" fill="#0f2942" text-anchor="end">FB</text>
+                <line x1="498" y1="128" x2="526" y2="90" stroke="#0f2942" stroke-width="2.3" />
+                <polygon points="530,84 528.6,91.7 523,87.5" fill="#0f2942" />
+                <text id="fbdFBText" x="537" y="74" font-size="9.2" font-weight="800" fill="#0f2942" text-anchor="end">FB</text>
               </g>
 
               <!-- FBD dimensions -->
-              <line x1="348" y1="196" x2="392" y2="196" stroke="#64748b" stroke-width="1.1" />
-              <text id="fbdALabel" x="370" y="211" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">2.0 m</text>
-              <line x1="392" y1="196" x2="480" y2="196" stroke="#64748b" stroke-width="1.1" />
-              <text id="fbdBLabel" x="436" y="211" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">4.0 m</text>
+              <line x1="366" y1="196" x2="410" y2="196" stroke="#64748b" stroke-width="1.1" />
+              <text id="fbdALabel" x="388" y="211" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">2.0 m</text>
+              <line x1="410" y1="196" x2="498" y2="196" stroke="#64748b" stroke-width="1.1" />
+              <text id="fbdBLabel" x="454" y="211" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">4.0 m</text>
             </g>
           </svg>
 
           <div id="schematicCallout" class="callout-strip" aria-live="polite">
-            Click any pin, cable, or load above to inspect shear planes, resultant force, and average shear stress.
+            $\text{Click any pin, cable, or load above to inspect shear planes, resultant force, and average shear stress.}$
           </div>
 
           <figcaption class="diagram-caption">
-            Pin $A$ carries the resultant reaction $F_A = \sqrt{A_x^2 + A_y^2}$ in <strong>double shear</strong> ($V_A = F_A / 2$, $A_A = \frac{\pi}{4}d_A^2$). Pin $B$ carries the cable force $F_B$ in <strong>single shear</strong> ($V_B = F_B$, $A_B = \frac{\pi}{4}d_B^2$).
+            $\text{Pin } A \text{ carries the resultant reaction } F_A = \sqrt{A_x^2 + A_y^2} \text{ in } \textbf{double shear} \;(V_A = F_A / 2,\; A_A = \frac{\pi}{4}d_A^2).\; \text{Pin } B \text{ carries the cable force } F_B \text{ in } \textbf{single shear} \;(V_B = F_B,\; A_B = \frac{\pi}{4}d_B^2).$
           </figcaption>
         </figure>
 
         <!-- Right Column: Inputs & Presets -->
         <div class="controls-panel">
           <div>
-            <p class="section-kicker">Loads, Span Geometry &amp; Pin Diameters</p>
+            <p class="section-kicker">$\text{Loads, Span Geometry \&amp; Pin Diameters}$</p>
 
             <div class="preset-row" role="group" aria-label="Quick Problem Presets">
               <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
-                Default (30 kN, 20/30 mm)
+                $\text{Default } (30\,\text{kN},\; 20/30\,\text{mm})$
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="highLoad">
-                High Load (50 kN)
+                $\text{High Load } (50\,\text{kN})$
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="equalPins">
-                Equal Pins (25 mm / 25 mm)
+                $\text{Equal Pins } (25\,\text{mm} / 25\,\text{mm})$
               </button>
             </div>
 
             <div class="inputs-grid">
               <label class="field" for="inp-P">
-                <span class="field-label-text">Vertical Load, $P$</span>
+                <span class="field-label-text">$\text{Vertical Load, } P$</span>
                 <span class="input-box">
                   <input type="number" id="inp-P" inputmode="decimal" value="30" step="1" min="0.1" max="5000" />
-                  <span class="unit-tag">kN</span>
+                  <span class="unit-tag">$\text{kN}$</span>
                 </span>
               </label>
 
               <label class="field" for="inp-a">
-                <span class="field-label-text">Distance $A$ to Load, $a$</span>
+                <span class="field-label-text">$\text{Distance } A \text{ to Load, } a$</span>
                 <span class="input-box">
                   <input type="number" id="inp-a" inputmode="decimal" value="2" step="0.5" min="0.2" max="50" />
-                  <span class="unit-tag">m</span>
+                  <span class="unit-tag">$\text{m}$</span>
                 </span>
               </label>
 
               <label class="field" for="inp-b">
-                <span class="field-label-text">Distance Load to $B$, $b$</span>
+                <span class="field-label-text">$\text{Distance Load to } B,\; b$</span>
                 <span class="input-box">
                   <input type="number" id="inp-b" inputmode="decimal" value="4" step="0.5" min="0.2" max="50" />
-                  <span class="unit-tag">m</span>
+                  <span class="unit-tag">$\text{m}$</span>
                 </span>
               </label>
 
               <label class="field" for="inp-dA">
-                <span class="field-label-text">Pin $A$ Diameter, $d_A$</span>
+                <span class="field-label-text">$\text{Pin } A \text{ Diameter, } d_A$</span>
                 <span class="input-box">
                   <input type="number" id="inp-dA" inputmode="decimal" value="20" step="1" min="2" max="300" />
-                  <span class="unit-tag">mm</span>
+                  <span class="unit-tag">$\text{mm}$</span>
                 </span>
               </label>
 
               <label class="field" for="inp-dB">
-                <span class="field-label-text">Pin $B$ Diameter, $d_B$</span>
+                <span class="field-label-text">$\text{Pin } B \text{ Diameter, } d_B$</span>
                 <span class="input-box">
                   <input type="number" id="inp-dB" inputmode="decimal" value="30" step="1" min="2" max="300" />
-                  <span class="unit-tag">mm</span>
+                  <span class="unit-tag">$\text{mm}$</span>
                 </span>
               </label>
             </div>
@@ -942,36 +956,36 @@
           <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
 
           <p class="summary-callout">
-            <strong>Shear Convention:</strong> Average shear stress is $\tau_{\text{avg}} = V / A$, where $A = \frac{\pi}{4}d^2$. Cable $BC$ follows the $3\text{–}4\text{–}5$ slope ($\cos\alpha = 3/5$, $\sin\alpha = 4/5$).
+            $\textbf{Shear Convention:}\; \tau_{\text{avg}} = \dfrac{V}{A},\; A = \dfrac{\pi}{4}d^2.\; \text{Cable } BC \text{ follows } 3\text{–}4\text{–}5 \;(\cos\alpha = \tfrac{3}{5},\; \sin\alpha = \tfrac{4}{5}).$
           </p>
         </div>
       </div>
 
       <!-- Lower Results Panel -->
       <div class="results-panel" aria-live="polite">
-        <h3>Step-by-Step Equilibrium &amp; Shear Stress Solution</h3>
+        <h3>$\text{Step-by-Step Equilibrium \&amp; Shear Stress Solution}$</h3>
         <ol id="stepsList" class="steps-list"></ol>
 
         <div class="final-grid">
           <div class="final-card">
-            <span class="final-label">Resultant Pin Force ($F_A$)</span>
-            <strong id="outFA" class="final-value">&mdash;</strong>
-            <span id="outFASub" class="final-sub">&mdash;</span>
+            <span class="final-label">$\text{Resultant Pin Force } (F_A)$</span>
+            <strong id="outFA" class="final-value">$\text{—}$</strong>
+            <span id="outFASub" class="final-sub">$\text{—}$</span>
           </div>
           <div class="final-card">
-            <span class="final-label">Cable / Pin $B$ Force ($F_B$)</span>
-            <strong id="outFB" class="final-value">&mdash;</strong>
-            <span id="outFBSub" class="final-sub">&mdash;</span>
+            <span class="final-label">$\text{Cable / Pin } B \text{ Force } (F_B)$</span>
+            <strong id="outFB" class="final-value">$\text{—}$</strong>
+            <span id="outFBSub" class="final-sub">$\text{—}$</span>
           </div>
           <div class="final-card">
-            <span class="final-label">Pin $A$ Shear Stress ($(\tau_A)_{\text{avg}}$)</span>
-            <strong id="outTauA" class="final-value">&mdash;</strong>
-            <span id="outTauASub" class="final-sub">&mdash;</span>
+            <span class="final-label">$\text{Pin } A \text{ Shear Stress } ((\tau_A)_{\text{avg}})$</span>
+            <strong id="outTauA" class="final-value">$\text{—}$</strong>
+            <span id="outTauASub" class="final-sub">$\text{—}$</span>
           </div>
           <div class="final-card">
-            <span class="final-label">Pin $B$ Shear Stress ($(\tau_B)_{\text{avg}}$)</span>
-            <strong id="outTauB" class="final-value">&mdash;</strong>
-            <span id="outTauBSub" class="final-sub">&mdash;</span>
+            <span class="final-label">$\text{Pin } B \text{ Shear Stress } ((\tau_B)_{\text{avg}})$</span>
+            <strong id="outTauB" class="final-value">$\text{—}$</strong>
+            <span id="outTauBSub" class="final-sub">$\text{—}$</span>
           </div>
         </div>
       </div>
@@ -997,6 +1011,11 @@
 
       const byId = (id) => document.getElementById(id);
       const fmt = (val, dec = 2) => (Math.abs(val) < EPS ? 0 : val).toFixed(dec);
+      // Trimmed formatter: no forced trailing decimals, no rounding to integer
+      const fmtN = (val, dec = 2) => {
+        const n = Math.abs(val) < EPS ? 0 : val;
+        return String(Number(n.toFixed(dec)));
+      };
 
       let selectedPart = "partPinA";
       let latestState = null;
@@ -1060,11 +1079,11 @@
         });
       }
 
-      function buildStepLi(badgeText, badgeVariant, latexHtml) {
+      function buildStepLi(badgeLatex, badgeVariant, latexHtml) {
         const li = document.createElement("li");
         const badge = document.createElement("span");
         badge.className = `step-badge ${badgeVariant === "yellow" ? "step-badge--yellow" : "step-badge--blue"}`;
-        badge.textContent = badgeText;
+        badge.textContent = badgeLatex;
 
         const body = document.createElement("span");
         body.className = "step-content";
@@ -1102,10 +1121,10 @@
         }
         const s = latestState;
         const map = {
-          partPinA: String.raw`$\textbf{Pin A (Double Shear): }F_A = ${fmt(s.FA, 2)}\,\text{kN},\; V_A = \frac{F_A}{2} = ${fmt(s.VA, 2)}\,\text{kN},\; A_A = ${fmt(s.AA_mm2, 1)}\,\text{mm}^2,\; (\tau_A)_{\text{avg}} = ${fmt(s.tauA, 1)}\,\text{MPa}.$`,
-          partPinB: String.raw`$\textbf{Pin B (Single Shear): }F_B = ${fmt(s.FB, 2)}\,\text{kN},\; V_B = F_B = ${fmt(s.VB, 2)}\,\text{kN},\; A_B = ${fmt(s.AB_mm2, 1)}\,\text{mm}^2,\; (\tau_B)_{\text{avg}} = ${fmt(s.tauB, 1)}\,\text{MPa}.$`,
-          partCableBC: String.raw`$\textbf{Cable BC: }F_B = ${fmt(s.FB, 2)}\,\text{kN (T)}\text{ at }3\text{–}4\text{–}5\text{ slope}\implies \text{Pin B } V_B = ${fmt(s.VB, 2)}\,\text{kN},\; (\tau_B)_{\text{avg}} = ${fmt(s.tauB, 1)}\,\text{MPa}.$`,
-          partLoadP: String.raw`$\textbf{Applied Load P: }P = ${fmt(s.P, 1)}\,\text{kN}\;(\downarrow)\text{ at } a = ${fmt(s.a, 2)}\,\text{m from } A\text{ and } b = ${fmt(s.b, 2)}\,\text{m from } B.$`
+          partPinA: String.raw`$\textbf{Pin } A \text{ (Double Shear): } F_A = ${fmt(s.FA, 2)}\,\text{kN},\; V_A = \frac{F_A}{2} = ${fmt(s.VA, 2)}\,\text{kN},\; A_A = ${fmt(s.AA_mm2, 1)}\,\text{mm}^2,\; (\tau_A)_{\text{avg}} = ${fmt(s.tauA, 1)}\,\text{MPa}.$`,
+          partPinB: String.raw`$\textbf{Pin } B \text{ (Single Shear): } F_B = ${fmt(s.FB, 2)}\,\text{kN},\; V_B = F_B = ${fmt(s.VB, 2)}\,\text{kN},\; A_B = ${fmt(s.AB_mm2, 1)}\,\text{mm}^2,\; (\tau_B)_{\text{avg}} = ${fmt(s.tauB, 1)}\,\text{MPa}.$`,
+          partCableBC: String.raw`$\textbf{Cable } BC\text{: } F_B = ${fmt(s.FB, 2)}\,\text{kN (T)} \text{ at } 3\text{–}4\text{–}5 \text{ slope} \implies \text{Pin } B\; V_B = ${fmt(s.VB, 2)}\,\text{kN},\; (\tau_B)_{\text{avg}} = ${fmt(s.tauB, 1)}\,\text{MPa}.$`,
+          partLoadP: String.raw`$\textbf{Applied Load } P\text{: } P = ${fmtN(s.P, 2)}\,\text{kN}\;(\downarrow) \text{ at } a = ${fmt(s.a, 2)}\,\text{m from } A \text{ and } b = ${fmt(s.b, 2)}\,\text{m from } B.$`
         };
         box.textContent = map[selectedPart] || map.partPinA;
         renderMath(box);
@@ -1124,32 +1143,32 @@
         byId("svgLoadLine").setAttribute("x2", xP.toFixed(1));
         byId("svgLoadHead").setAttribute("points", `${xP.toFixed(1)},122 ${(xP - 4.5).toFixed(1)},113 ${(xP + 4.5).toFixed(1)},113`);
         byId("svgLoadText").setAttribute("x", xP.toFixed(1));
-        byId("svgLoadText").textContent = `P = ${fmt(s.P, 0)} kN`;
+        byId("svgLoadText").textContent = `P = ${fmtN(s.P, 2)} kN`;
         byId("svgLoadRing").setAttribute("x", (xP - 14).toFixed(1));
 
         byId("svgDimPLine").setAttribute("x1", xP.toFixed(1));
         byId("svgDimPLine").setAttribute("x2", xP.toFixed(1));
         byId("svgDimALine").setAttribute("x2", xP.toFixed(1));
         byId("svgDimALabel").setAttribute("x", ((xA + xP) / 2).toFixed(1));
-        byId("svgDimALabel").textContent = `${fmt(s.a, 1)} m`;
+        byId("svgDimALabel").textContent = `${fmtN(s.a, 2)} m`;
 
         byId("svgDimBLine").setAttribute("x1", xP.toFixed(1));
         byId("svgDimBLabel").setAttribute("x", ((xP + xB) / 2).toFixed(1));
-        byId("svgDimBLabel").textContent = `${fmt(s.b, 1)} m`;
+        byId("svgDimBLabel").textContent = `${fmtN(s.b, 2)} m`;
 
         // FBD scaling
-        const fA = 348;
-        const fB = 480;
+        const fA = 366;
+        const fB = 498;
         const fP = fA + ratio * (fB - fA);
         byId("fbdPLine").setAttribute("x1", fP.toFixed(1));
         byId("fbdPLine").setAttribute("x2", fP.toFixed(1));
         byId("fbdPHead").setAttribute("points", `${fP.toFixed(1)},127 ${(fP - 3.5).toFixed(1)},119 ${(fP + 3.5).toFixed(1)},119`);
         byId("fbdPText").setAttribute("x", fP.toFixed(1));
-        byId("fbdPText").textContent = `${fmt(s.P, 0)} kN`;
+        byId("fbdPText").textContent = `${fmtN(s.P, 2)} kN`;
         byId("fbdALabel").setAttribute("x", ((fA + fP) / 2).toFixed(1));
-        byId("fbdALabel").textContent = `${fmt(s.a, 1)} m`;
+        byId("fbdALabel").textContent = `${fmtN(s.a, 2)} m`;
         byId("fbdBLabel").setAttribute("x", ((fP + fB) / 2).toFixed(1));
-        byId("fbdBLabel").textContent = `${fmt(s.b, 1)} m`;
+        byId("fbdBLabel").textContent = `${fmtN(s.b, 2)} m`;
       }
 
       function solve() {
@@ -1181,27 +1200,23 @@
         errBox.classList.remove("is-visible");
 
         const L = v.a + v.b;
-        // Moment equilibrium about A: F_B * (4/5) * L - P * a = 0
-        const FB = (v.P * v.a) / (0.8 * L); // kN
-        const Ax = FB * 0.6; // kN (←)
-        const Ay = v.P - FB * 0.8; // kN (↑)
-        const FA = Math.hypot(Ax, Ay); // kN
+        // 3-4-5 cable at B: sin(alpha)=4/5 (vertical), cos(alpha)=3/5 (horizontal)
+        // Sum M_A = 0:  F_B*(4/5)*L - P*a = 0
+        const FB = (v.P * v.a) / (0.8 * L);
+        const Ax = FB * 0.6;
+        const Ay = v.P - FB * 0.8;
+        const FA = Math.hypot(Ax, Ay);
 
-        // Double shear at A, single shear at B
-        const VA = FA / 2; // kN
-        const VB = FB; // kN
+        const VA = FA / 2;   // double shear at A
+        const VB = FB;       // single shear at B
 
-        // Areas in m^2 and mm^2
         const dA_m = v.dA / 1000;
         const dB_m = v.dB / 1000;
-        const AA_m2 = (Math.PI / 4) * dA_m * dA_m;
-        const AB_m2 = (Math.PI / 4) * dB_m * dB_m;
         const AA_mm2 = (Math.PI / 4) * v.dA * v.dA;
         const AB_mm2 = (Math.PI / 4) * v.dB * v.dB;
 
-        // Average shear stress in MPa (kN / m^2 = kPa; divide by 1000 => MPa; equivalently (VA*1e3)/AA_mm2)
-        const tauA = (VA * 1000) / AA_mm2;
-        const tauB = (VB * 1000) / AB_mm2;
+        const tauA = (VA * 1000) / AA_mm2; // N / mm^2 = MPa
+        const tauB = (VB * 1000) / AB_mm2; // N / mm^2 = MPa
 
         latestState = {
           ...v,
@@ -1214,8 +1229,6 @@
           VB,
           dA_m,
           dB_m,
-          AA_m2,
-          AB_m2,
           AA_mm2,
           AB_mm2,
           tauA,
@@ -1224,25 +1237,25 @@
 
         const steps = [
           buildStepLi(
-            "Step 1 — Beam Equilibrium Equations",
+            String.raw`$\text{Step 1} - \text{Beam Equilibrium}$`,
             "blue",
             String.raw`$\circlearrowleft+\sum M_A = 0:\quad F_B\left(\dfrac{4}{5}\right)(${fmt(L, 1)}\,\text{m}) - ${fmt(v.P, 1)}\,\text{kN}(${fmt(v.a, 1)}\,\text{m}) = 0 \implies F_B = ${fmt(FB, 2)}\,\text{kN}$<br/>` +
               String.raw`$\xrightarrow{+}\sum F_x = 0:\quad ${fmt(FB, 2)}\left(\dfrac{3}{5}\right) - A_x = 0 \implies A_x = ${fmt(Ax, 2)}\,\text{kN}\;(\leftarrow)$<br/>` +
               String.raw`$+\uparrow\sum F_y = 0:\quad A_y + ${fmt(FB, 2)}\left(\dfrac{4}{5}\right) - ${fmt(v.P, 1)}\,\text{kN} = 0 \implies A_y = ${fmt(Ay, 2)}\,\text{kN}\;(\uparrow)$`
           ),
           buildStepLi(
-            "Step 2 — Resultant Force on Pin A",
+            String.raw`$\text{Step 2} - \text{Resultant at } A$`,
             "yellow",
             String.raw`$F_A = \sqrt{A_x^2 + A_y^2} = \sqrt{(${fmt(Ax, 2)}\,\text{kN})^2 + (${fmt(Ay, 2)}\,\text{kN})^2} = ${fmt(FA, 2)}\,\text{kN}$`
           ),
           buildStepLi(
-            "Step 3 — Shear Forces on Pins A (Double) & B (Single)",
+            String.raw`$\text{Step 3} - \text{Shear Forces } V_A, V_B$`,
             "blue",
             String.raw`$\text{Double shear at } A:\quad V_A = \dfrac{F_A}{2} = \dfrac{${fmt(FA, 2)}\,\text{kN}}{2} = ${fmt(VA, 2)}\,\text{kN}$<br/>` +
               String.raw`$\text{Single shear at } B:\quad V_B = F_B = ${fmt(VB, 2)}\,\text{kN}$`
           ),
           buildStepLi(
-            "Step 4 — Average Shear Stress in Each Pin",
+            String.raw`$\text{Step 4} - \text{Average Shear Stress}$`,
             "yellow",
             String.raw`$(\tau_A)_{\text{avg}} = \dfrac{V_A}{A_A} = \dfrac{${fmt(VA, 2)}(10^3)\,\text{N}}{\dfrac{\pi}{4}(${dA_m.toFixed(3)}\,\text{m})^2} = ${fmt(tauA, 1)}\,\text{MPa}$<br/>` +
               String.raw`$(\tau_B)_{\text{avg}} = \dfrac{V_B}{A_B} = \dfrac{${fmt(VB, 2)}(10^3)\,\text{N}}{\dfrac{\pi}{4}(${dB_m.toFixed(3)}\,\text{m})^2} = ${fmt(tauB, 1)}\,\text{MPa}$`
@@ -1258,12 +1271,12 @@
         byId("outFBSub").textContent = String.raw`$\text{Single shear: } V_B = ${fmt(VB, 2)}\,\text{kN}$`;
 
         byId("outTauA").textContent = String.raw`$${fmt(tauA, 1)}\,\text{MPa}$`;
-        byId("outTauASub").textContent = String.raw`$d_A = ${fmt(v.dA, 0)}\,\text{mm}\; (A_A = ${fmt(AA_mm2, 1)}\,\text{mm}^2)$`;
+        byId("outTauASub").textContent = String.raw`$d_A = ${fmtN(v.dA, 2)}\,\text{mm}\; (A_A = ${fmt(AA_mm2, 1)}\,\text{mm}^2)$`;
 
         byId("outTauB").textContent = String.raw`$${fmt(tauB, 1)}\,\text{MPa}$`;
-        byId("outTauBSub").textContent = String.raw`$d_B = ${fmt(v.dB, 0)}\,\text{mm}\; (A_B = ${fmt(AB_mm2, 1)}\,\text{mm}^2)$`;
+        byId("outTauBSub").textContent = String.raw`$d_B = ${fmtN(v.dB, 2)}\,\text{mm}\; (A_B = ${fmt(AB_mm2, 1)}\,\text{mm}^2)$`;
 
-        renderMath(document.querySelector(".results-panel"));
+        renderMath(document.querySelector(".solver-card"));
         updateDiagram(latestState);
         updateCallout();
       }
