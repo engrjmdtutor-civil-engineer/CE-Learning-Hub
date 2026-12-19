@@ -850,7 +850,7 @@
                 Equal Areas (500/500 mm&sup2;)
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="highLoad">
-                High Load (6 kN, 200 mm)
+                High Load (6 kN, L=200 mm)
               </button>
             </div>
 
@@ -1025,6 +1025,17 @@
         return li;
       }
 
+      function clearFinalOutputs() {
+        ["outX", "outFAB", "outFC", "outSigma"].forEach((id) => {
+          const el = byId(id);
+          if (el) el.textContent = "—";
+        });
+        ["outXSub", "outFABSub", "outFCSub", "outSigmaSub"].forEach((id) => {
+          const el = byId(id);
+          if (el) el.textContent = "—";
+        });
+      }
+
       function updateCallout() {
         const box = byId("schematicCallout");
         if (!box) return;
@@ -1095,6 +1106,7 @@
           renderMath(errBox);
           stepsList.replaceChildren();
           latestState = null;
+          clearFinalOutputs();
           updateCallout();
           return;
         }
