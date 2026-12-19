@@ -66,6 +66,12 @@ document.addEventListener("DOMContentLoaded", () => {
     Array.isArray(typeof SOLVERS_DATA !== "undefined" ? SOLVERS_DATA : null)
       ? SOLVERS_DATA
       : [];
+  const solvers = getSolvers();
+  const moduleById = MODULES_BY_ID;
+  const modulesByCourse = MODULES_BY_COURSE;
+  const moduleSearchIndex = MODULE_SEARCH_INDEX;
+  const solversByCourse = SOLVERS_BY_COURSE;
+  const solverSearchIndex = SOLVER_SEARCH_INDEX;
 
   function getSafeSolverUrl(value) {
     const raw = String(value || "").trim();
@@ -104,28 +110,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Filter Helper
   function getFilteredModules() {
-    return modules.filter((mod) => {
-      const matchesCourse =
-        selectedCourse === "all" || mod.course === selectedCourse;
-      if (!matchesCourse) return false;
-      if (!searchQuery) return true;
+    const candidates =
+      selectedCourse === "all"
+        ? modules
+        : modulesByCourse.get(selectedCourse) || [];
+    if (!searchQuery) return candidates;
 
-      const q = searchQuery;
-      const inTitle = (mod.title || "").toLowerCase().includes(q);
-      const inDesc = (mod.description || "").toLowerCase().includes(q);
-      const inModule = (mod.moduleNumber || "").toLowerCase().includes(q);
-      const inCourse =
-        (mod.course || "").toLowerCase().includes(q) ||
-        (courseLabels[mod.course] || "").toLowerCase().includes(q);
-      const inFormulas = getModuleFormulas(mod).some(
-        (f) =>
-          (f.name || "").toLowerCase().includes(q) ||
-          (f.equation || "").toLowerCase().includes(q) ||
-          (f.note || "").toLowerCase().includes(q)
-      );
-
-      return inTitle || inDesc || inModule || inCourse || inFormulas;
-    });
+    return candidates.filter((module) =>
+      (moduleSearchIndex.get(String(module.id)) || []).some((field) =>
+        field.includes(searchQuery)
+      )
+    );
   }
 
   // 1. Top View Switcher
@@ -323,7 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const item = e.target.closest(".module-item");
         if (!item || !moduleListEl.contains(item)) return;
 
-        const chosen = modules.find((m) => String(m.id) === item.dataset.id);
+        const chosen = moduleById.get(item.dataset.id);
         if (!chosen) return;
 
         setActiveModuleItem(item);
@@ -566,22 +561,17 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderSolverCards() {
     if (!solverCardsContainerEl) return;
 
-    const solvers = getSolvers();
-    const matching = solvers.filter((solver) => {
-      const matchesCourse =
-        selectedSolverCourse === "all" || solver.course === selectedSolverCourse;
-      if (!matchesCourse) return false;
-      if (!solverSearchQuery) return true;
-
-      const q = solverSearchQuery;
-      const courseName = courseLabels[solver.course] || "";
-      return (
-        (solver.title || "").toLowerCase().includes(q) ||
-        (solver.summary || "").toLowerCase().includes(q) ||
-        (solver.course || "").toLowerCase().includes(q) ||
-        courseName.toLowerCase().includes(q)
-      );
-    });
+    const candidates =
+      selectedSolverCourse === "all"
+        ? solvers
+        : solversByCourse.get(selectedSolverCourse) || [];
+    const matching = solverSearchQuery
+      ? candidates.filter((solver) =>
+          (solverSearchIndex.get(String(solver.id)) || []).some((field) =>
+            field.includes(solverSearchQuery)
+          )
+        )
+      : candidates;
 
     if (matching.length === 0) {
       solverCardsContainerEl.innerHTML = "";
@@ -623,10 +613,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCourseTabs();
   const initialFiltered = getFilteredModules();
   if (initialFiltered.length > 0) {
-    const initialMod =
-      initialFiltered.find((m) => String(m.id) === activeModuleId) ||
-      initialFiltered[0];
-    loadLesson(initialMod);
+    loadLesson(initialFiltered[0]);
   }
   renderModuleList(initialFiltered);
   renderSolverSubjectTabs();

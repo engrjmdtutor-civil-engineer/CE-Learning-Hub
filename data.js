@@ -2858,3 +2858,94 @@ const SOLVERS_DATA = [
     openInNewTab: false
   }
 ];
+
+function buildDataIndexes(modules, solvers) {
+  if (Object.prototype.hasOwnProperty.call(COURSES, "all")) {
+    throw new Error('"all" is reserved for the all-courses filter.');
+  }
+
+  const allById = new Map();
+  const modulesById = new Map();
+  const solversById = new Map();
+  const modulesByCourse = new Map();
+  const solversByCourse = new Map();
+  const moduleSearchIndex = new Map();
+  const solverSearchIndex = new Map();
+
+  function addItems(items, kind) {
+    const byId = kind === "module" ? modulesById : solversById;
+    const byCourse = kind === "module" ? modulesByCourse : solversByCourse;
+    const searchIndex =
+      kind === "module" ? moduleSearchIndex : solverSearchIndex;
+
+    items.forEach((item, index) => {
+      if (!item || typeof item.id !== "string" || !item.id.trim()) {
+        throw new Error(
+          `${kind} at index ${index} must have a non-empty string id.`
+        );
+      }
+      if (allById.has(item.id)) {
+        throw new Error(
+          `Duplicate data id "${item.id}" across modules and solvers.`
+        );
+      }
+      if (
+        typeof item.course !== "string" ||
+        item.course === "all" ||
+        !Object.prototype.hasOwnProperty.call(COURSES, item.course)
+      ) {
+        throw new Error(`${kind} "${item.id}" has an invalid course key.`);
+      }
+
+      allById.set(item.id, item);
+      byId.set(item.id, item);
+
+      if (!byCourse.has(item.course)) byCourse.set(item.course, []);
+      byCourse.get(item.course).push(item);
+
+      const courseText = `${item.course} ${COURSES[item.course]}`;
+      const searchableFields =
+        kind === "module"
+          ? [
+              item.title,
+              item.description,
+              item.moduleNumber,
+              courseText,
+              ...(Array.isArray(item.formulas)
+                ? item.formulas.flatMap((formula) => [
+                    formula.name,
+                    formula.equation,
+                    formula.note
+                  ])
+                : [])
+            ]
+          : [item.title, item.summary, courseText];
+      searchIndex.set(
+        item.id,
+        searchableFields.map((value) => String(value ?? "").toLowerCase())
+      );
+    });
+  }
+
+  addItems(modules, "module");
+  addItems(solvers, "solver");
+
+  return {
+    allById,
+    modulesById,
+    solversById,
+    modulesByCourse,
+    solversByCourse,
+    moduleSearchIndex,
+    solverSearchIndex
+  };
+}
+
+const DATA_INDEXES = buildDataIndexes(MODULES_DATA, SOLVERS_DATA);
+const DATA_BY_ID = DATA_INDEXES.allById;
+const MODULES_BY_ID = DATA_INDEXES.modulesById;
+const SOLVERS_BY_ID = DATA_INDEXES.solversById;
+const MODULES_BY_COURSE = DATA_INDEXES.modulesByCourse;
+const SOLVERS_BY_COURSE = DATA_INDEXES.solversByCourse;
+const MODULE_SEARCH_INDEX = DATA_INDEXES.moduleSearchIndex;
+const SOLVER_SEARCH_INDEX = DATA_INDEXES.solverSearchIndex;
