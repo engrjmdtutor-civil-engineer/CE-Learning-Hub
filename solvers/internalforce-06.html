@@ -8,7 +8,7 @@
     name="description"
     content="ENGR. JMD — Civil Engineering Lecture & Formula Hub: Internal Forces in Beams at Section D (Prob. 1-15) interactive solver."
   />
-  <title>Internal Forces in Beams: Section D — ENGR. JMD </title>
+  <title>Internal Forces in Beams: Section D — ENGR. JMD</title>
 
   <link
     rel="icon"
@@ -56,7 +56,8 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.55;
+      font-size: 1rem;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -71,7 +72,7 @@
       background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
       color: #ffffff;
       border-bottom: 4px solid var(--yellow-accent);
-      padding: 0.95rem 1.5rem;
+      padding: 1rem 1.5rem;
     }
 
     .header-inner {
@@ -98,9 +99,9 @@
       background: var(--yellow-accent);
       color: var(--navy-dark);
       font-weight: 900;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       letter-spacing: 0.03em;
-      padding: 0.45rem 0.72rem;
+      padding: 0.45rem 0.74rem;
       border-radius: var(--radius-md);
       white-space: nowrap;
       flex-shrink: 0;
@@ -110,18 +111,19 @@
 
     .header-title-group h1 {
       margin: 0;
-      font-size: clamp(1.12rem, 2.1vw, 1.45rem);
+      font-size: clamp(1.14rem, 2.1vw, 1.46rem);
       font-weight: 800;
       letter-spacing: -0.015em;
-      line-height: 1.2;
+      line-height: 1.24;
       color: #ffffff;
     }
 
     .header-title-group p {
-      margin: 0.22rem 0 0;
-      font-size: 0.84rem;
-      color: #e2e8f0;
-      line-height: 1.35;
+      margin: 0.24rem 0 0;
+      font-size: 0.88rem;
+      color: #f1f5f9;
+      font-weight: 500;
+      line-height: 1.38;
     }
 
     .header-actions {
@@ -135,12 +137,12 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.42rem 0.85rem;
+      padding: 0.44rem 0.88rem;
       border-radius: var(--radius-md);
       background: rgba(10, 25, 47, 0.55);
       color: var(--yellow-accent);
       border: 1.5px solid var(--yellow-accent);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -153,19 +155,19 @@
     .topic-pill {
       display: inline-flex;
       align-items: center;
-      padding: 0.42rem 0.85rem;
+      padding: 0.44rem 0.88rem;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.4);
       color: #ffffff;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       white-space: nowrap;
     }
 
     .main-container {
       max-width: 1140px;
-      margin: 1.5rem auto;
+      margin: 1.6rem auto;
       padding: 0 1rem 3rem;
     }
 
@@ -173,7 +175,7 @@
       background: var(--surface);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
-      padding: clamp(1.1rem, 2.5vw, 1.75rem);
+      padding: clamp(1.2rem, 2.5vw, 1.85rem);
       box-shadow: var(--shadow-card);
     }
 
@@ -182,40 +184,42 @@
       flex-wrap: wrap;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.75rem 1rem;
       border-bottom: 1px solid var(--border-soft);
-      padding-bottom: 0.9rem;
-      margin-bottom: 1.35rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.45rem;
     }
 
     .solver-header h2 {
       margin: 0;
-      font-size: clamp(1.12rem, 1.9vw, 1.34rem);
+      font-size: clamp(1.16rem, 1.9vw, 1.38rem);
+      font-weight: 800;
       color: var(--navy-dark);
+      line-height: 1.3;
     }
 
     .source-tag {
       display: inline-flex;
       align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       background: var(--blue-soft);
-      color: #163f78;
+      color: var(--navy-dark);
       border: 1px solid #93c5fd;
-      padding: 0.24rem 0.72rem;
+      padding: 0.28rem 0.78rem;
       border-radius: 999px;
-      margin-top: 0.45rem;
+      margin-top: 0.48rem;
     }
 
     .convention-tag {
       display: inline-flex;
       align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       background: var(--yellow-soft);
       color: var(--navy-dark);
       border: 1px solid #ca8a04;
-      padding: 0.28rem 0.78rem;
+      padding: 0.32rem 0.84rem;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -223,7 +227,7 @@
     .upper-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.35rem;
+      gap: 1.45rem;
       align-items: start;
     }
 
@@ -234,7 +238,7 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 0.9rem;
+      padding: 1rem;
     }
 
     .schematic-head {
@@ -242,13 +246,13 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.4rem;
-      margin-bottom: 0.6rem;
-      font-size: 0.82rem;
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.84rem;
     }
 
     .schematic-title { font-weight: 700; color: var(--navy-dark); }
-    .schematic-hint { color: var(--text-muted); font-size: 0.78rem; font-weight: 600; }
+    .schematic-hint { color: var(--blue-accent); font-size: 0.82rem; font-weight: 700; }
 
     .schematic-card svg {
       display: block;
@@ -273,53 +277,53 @@
     }
 
     .callout-strip {
-      margin-top: 0.65rem;
-      padding: 0.58rem 0.78rem;
+      margin-top: 0.7rem;
+      padding: 0.64rem 0.85rem;
       border-radius: var(--radius-sm);
       background: var(--blue-soft);
       border: 1px solid #93c5fd;
-      color: #163f78;
-      font-size: 0.83rem;
+      color: var(--navy-dark);
+      font-size: 0.88rem;
       font-weight: 600;
-      line-height: 1.5;
+      line-height: 1.58;
     }
 
     .diagram-caption {
-      margin-top: 0.55rem;
-      font-size: 0.82rem;
+      margin-top: 0.6rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
       text-align: center;
-      line-height: 1.5;
+      line-height: 1.58;
     }
 
     .controls-panel {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.95rem;
     }
 
     .section-kicker {
       margin: 0;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--navy-dark);
     }
 
     .preset-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
     .preset-btn {
-      padding: 0.36rem 0.72rem;
+      padding: 0.4rem 0.78rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--navy-dark);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -335,7 +339,7 @@
     .inputs-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.8rem;
+      gap: 0.88rem;
     }
 
     @media (max-width: 560px) { .inputs-grid { grid-template-columns: 1fr; } }
@@ -343,23 +347,23 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
-      font-size: 0.85rem;
-      font-weight: 600;
+      gap: 0.34rem;
+      font-size: 0.89rem;
+      font-weight: 700;
       color: var(--navy-dark);
     }
 
-    .field-label-text { line-height: 1.35; }
+    .field-label-text { line-height: 1.38; }
 
     .input-box { position: relative; display: flex; align-items: center; }
 
     .input-box input[type="number"] {
       width: 100%;
-      padding: 0.52rem 3.1rem 0.52rem 0.68rem;
+      padding: 0.58rem 3.25rem 0.58rem 0.74rem;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
-      font-size: 0.94rem;
-      font-weight: 600;
+      font-size: 0.98rem;
+      font-weight: 700;
       color: var(--text-main);
       background: var(--surface);
       font-variant-numeric: tabular-nums;
@@ -375,8 +379,8 @@
 
     .unit-tag {
       position: absolute;
-      right: 0.65rem;
-      font-size: 0.78rem;
+      right: 0.68rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-muted);
       pointer-events: none;
@@ -384,13 +388,14 @@
 
     .validation-box {
       display: none;
-      padding: 0.65rem 0.85rem;
+      padding: 0.7rem 0.88rem;
       border-radius: var(--radius-sm);
       background: var(--error-bg);
       border: 1.5px solid var(--error-border);
       color: var(--error-text);
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 700;
+      line-height: 1.52;
     }
     .validation-box.is-visible { display: block; }
 
@@ -399,34 +404,35 @@
       border: 1px solid #ca8a04;
       border-left: 4px solid var(--yellow-alt);
       border-radius: var(--radius-sm);
-      padding: 0.68rem 0.85rem;
-      font-size: 0.84rem;
+      padding: 0.72rem 0.9rem;
+      font-size: 0.88rem;
       color: var(--navy-dark);
-      line-height: 1.55;
+      line-height: 1.62;
     }
 
     .results-panel {
-      margin-top: 1.5rem;
+      margin-top: 1.55rem;
       background: var(--surface-subtle);
       border: 1px solid var(--border-soft);
-      border-left: 4px solid var(--blue-accent);
+      border-left: 5px solid var(--blue-accent);
       border-radius: var(--radius-md);
-      padding: 1.15rem 1.25rem;
+      padding: 1.25rem 1.35rem;
     }
 
     .results-panel h3 {
-      margin: 0 0 0.85rem;
-      font-size: 1.05rem;
+      margin: 0 0 0.9rem;
+      font-size: 1.08rem;
+      font-weight: 800;
       color: var(--navy-dark);
     }
 
     .steps-list {
-      margin: 0 0 1.25rem;
+      margin: 0 0 1.3rem;
       padding: 0;
       list-style: none;
       display: grid;
-      gap: 0.6rem;
-      font-size: 0.93rem;
+      gap: 0.68rem;
+      font-size: 0.95rem;
       color: var(--text-main);
       font-variant-numeric: tabular-nums;
       position: static;
@@ -438,8 +444,8 @@
       background: var(--surface);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-sm);
-      padding: 0.7rem 0.9rem;
-      line-height: 1.65;
+      padding: 0.76rem 0.96rem;
+      line-height: 1.72;
       overflow-x: auto;
       overflow-wrap: anywhere;
       position: static;
@@ -449,24 +455,24 @@
 
     .step-badge {
       display: inline-block;
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 0.14rem 0.55rem;
+      padding: 0.16rem 0.58rem;
       border-radius: 999px;
-      margin-right: 0.45rem;
+      margin-right: 0.5rem;
       vertical-align: middle;
     }
-    .step-badge--blue { background: var(--blue-soft); color: #163f78; border: 1px solid #93c5fd; }
+    .step-badge--blue { background: var(--blue-soft); color: var(--navy-dark); border: 1px solid #93c5fd; }
     .step-badge--yellow { background: var(--yellow-soft); color: var(--navy-dark); border: 1px solid #ca8a04; }
 
-    .katex { font-size: 1em; }
+    .katex { font-size: 1.02em; }
 
     .final-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.85rem;
+      gap: 0.9rem;
     }
 
     @media (max-width: 680px) { .final-grid { grid-template-columns: 1fr; } }
@@ -476,23 +482,26 @@
       background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
       color: #ffffff;
       border-radius: var(--radius-sm);
-      padding: 0.82rem 1rem;
+      padding: 0.88rem 1.05rem;
       border-bottom: 3px solid var(--yellow-alt);
     }
 
     .result-label {
       display: block;
-      font-size: 0.82rem;
-      color: #e2e8f0;
-      margin-bottom: 0.25rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 0.28rem;
+      line-height: 1.35;
     }
 
     .result-value {
       display: block;
-      font-size: 1.12rem;
-      font-weight: 700;
+      font-size: 1.14rem;
+      font-weight: 800;
       color: var(--yellow-accent);
       font-variant-numeric: tabular-nums;
+      line-height: 1.35;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -536,7 +545,7 @@
         <figure class="schematic-card">
           <div class="schematic-head">
             <span class="schematic-title">Interactive Schematic</span>
-            <span class="schematic-hint">Click or press Enter/Space on any member, joint, or cut</span>
+            <span class="schematic-hint">Select any member, joint, or cut</span>
           </div>
           <svg
             id="frameSvg"
@@ -838,11 +847,11 @@
             <text id="svgDimHC" x="331" y="21" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2 ft</text>
           </svg>
           <div id="schematicCallout" class="callout-strip" role="status" aria-live="polite">
-            Free-body segment $BD$ uses support reactions $B_x$ (left) and $B_y$ (down) from member $BC$ equilibrium.
+            Segment $BD$ uses joint reactions $B_x$ (left) and $B_y$ (down) from member $BC$ equilibrium.
           </div>
           <figcaption class="diagram-caption">
-            Negative $V_D$ or $M_D$ means the internal loading opposes the assumed positive right-face convention on segment $BD$.
-            Strut $GH$ clamps visually inside the post for very large $\theta$; calculations always use exact inputs.
+            Negative $V_D$ or $M_D$ means the internal loading opposes the positive right-face convention on segment $BD$.
+            For large $\theta$, strut $GH$ clamps visually inside the post while calculations use exact inputs.
           </figcaption>
         </figure>
 
@@ -906,7 +915,7 @@
           <div id="validationBox" class="validation-box" role="alert"></div>
 
           <div class="summary-callout">
-            <strong>Solution Note:</strong> $\sum M_B = 0$ on $BC$ gives $F_{GH} = \dfrac{P(L_{BD}+L_{DH}+L_{HC})}{(L_{BD}+L_{DH})\sin\theta}$.
+            <strong>Key Relation:</strong> $\sum M_B = 0$ on $BC$ gives $F_{GH} = \dfrac{P(L_{BD}+L_{DH}+L_{HC})}{(L_{BD}+L_{DH})\sin\theta}$.
             At defaults ($P = 150\text{ lb}$, $\theta = 45^\circ$), $F_{GH} = 424.26\text{ lb}$, $B_x = 300.00\text{ lb}$, and $B_y = 150.00\text{ lb}$.
           </div>
         </div>
@@ -1068,7 +1077,7 @@
 
       function updateDiagram({ P, thetaDeg, Lbd, Ldh, Lhc, Fgh, Bx, By, Nd, Vd, Md }) {
         partMessages = {
-          svgPostAB: String.raw`Post $AB$: anchors joint $B$ and strut end $G$ to ground at $A$.`,
+          svgPostAB: String.raw`Post $AB$: anchors joint $B$ and strut pin $G$ to ground at $A$.`,
           svgStrutGH: String.raw`Strut $GH$: $F_{GH} = ${fmt(Fgh, 2)}\,\text{lb}$ at $\theta = ${fmt(thetaDeg, 1)}^\circ$; its vertical component at $H$ balances $P$ about $B$.`,
           svgBucketC: String.raw`Bucket load at $C$: $P = ${fmt(P, 2)}\,\text{lb}\downarrow$ at distance $L_{BC} = ${fmt(Lbd + Ldh + Lhc, 2)}\,\text{ft}$ from $B$.`,
           svgJointB: String.raw`Joint $B$: transfers reactions $B_x = ${fmt(Bx, 2)}\,\text{lb}\leftarrow$ and $B_y = ${fmt(By, 2)}\,\text{lb}\downarrow$ into segment $BD$.`,
@@ -1209,13 +1218,13 @@
 
         let errMsg = "";
         if (![P, thetaDeg, Lbd, Ldh, Lhc].every(Number.isFinite)) {
-          errMsg = "Please enter valid numeric values in all fields.";
+          errMsg = "Enter valid numbers in all fields.";
         } else if (P < 0) {
           errMsg = "Bucket load P must be 0 lb or greater.";
         } else if (thetaDeg < 5 || thetaDeg > 85) {
-          errMsg = "Strut angle theta must be between 5 deg and 85 deg.";
+          errMsg = "Strut angle theta must be between 5 and 85 deg.";
         } else if (Lbd <= 0 || Ldh <= 0 || Lhc <= 0) {
-          errMsg = "All segment lengths (L_BD, L_DH, L_HC) must be greater than 0 ft.";
+          errMsg = "Segment lengths (L_BD, L_DH, L_HC) must exceed 0 ft.";
         }
 
         if (errMsg) {
@@ -1255,22 +1264,22 @@
           {
             badge: "STEP 1",
             tone: "blue",
-            latex: String.raw`Member $BC$ equilibrium ($L_{BH} = ${fmt(Lbh, 2)}\,\text{ft}$, $L_{BC} = ${fmt(Lbc, 2)}\,\text{ft}$): $\circlearrowleft +\sum M_B = 0 \implies F_{GH} = ${fmt(Fgh, 2)}\,\text{lb}$, $B_x = ${fmt(Bx, 2)}\,\text{lb}\leftarrow$, and $B_y = ${fmt(By, 2)}\,\text{lb}\downarrow$.`
+            latex: String.raw`Member $BC$ ($L_{BH} = ${fmt(Lbh, 2)}\,\text{ft}$, $L_{BC} = ${fmt(Lbc, 2)}\,\text{ft}$): $\circlearrowleft +\sum M_B = 0 \implies F_{GH} = ${fmt(Fgh, 2)}\,\text{lb}$, $B_x = ${fmt(Bx, 2)}\,\text{lb}\leftarrow$, $B_y = ${fmt(By, 2)}\,\text{lb}\downarrow$.`
           },
           {
             badge: "STEP 2",
             tone: "yellow",
-            latex: String.raw`Normal force at Section $D$ (segment $BD$): $+\rightarrow \sum F_x = 0 \implies N_D - ${fmt(Bx, 2)} = 0 \implies N_D = ${fmt(Nd, 2)}\,\text{lb}$.`
+            latex: String.raw`Normal force at $D$ (segment $BD$): $+\rightarrow \sum F_x = 0 \implies N_D - ${fmt(Bx, 2)} = 0 \implies N_D = ${fmt(Nd, 2)}\,\text{lb}$.`
           },
           {
             badge: "STEP 3",
             tone: "blue",
-            latex: String.raw`Shear force at Section $D$: $+\uparrow \sum F_y = 0 \implies -V_D - ${fmt(By, 2)} = 0 \implies V_D = ${fmt(Vd, 2)}\,\text{lb}$.`
+            latex: String.raw`Shear force at $D$: $+\uparrow \sum F_y = 0 \implies -V_D - ${fmt(By, 2)} = 0 \implies V_D = ${fmt(Vd, 2)}\,\text{lb}$.`
           },
           {
             badge: "STEP 4",
             tone: "yellow",
-            latex: String.raw`Bending moment at Section $D$: $\circlearrowleft +\sum M_D = 0 \implies ${fmt(By, 2)}(${fmt(Lbd, 2)}) + M_D = 0 \implies M_D = ${fmt(Md, 2)}\,\text{lb}\cdot\text{ft}$.`
+            latex: String.raw`Bending moment at $D$: $\circlearrowleft +\sum M_D = 0 \implies ${fmt(By, 2)}(${fmt(Lbd, 2)}) + M_D = 0 \implies M_D = ${fmt(Md, 2)}\,\text{lb}\cdot\text{ft}$.`
           }
         ];
 
