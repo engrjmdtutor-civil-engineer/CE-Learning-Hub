@@ -1156,7 +1156,7 @@
           partBeam: String.raw`$\textbf{Cantilever Beam: }b \times H = ${fmt(s.b, 0)} \times ${fmt(s.H, 0)}\,\text{mm},\; L = ${fmt(s.L, 2)}\,\text{m},\; d = H - d' = ${fmt(s.d, 0)}\,\text{mm}.$`,
           partDeadLoad: String.raw`$\textbf{Uniform Dead Load: }w_D = ${fmt(s.wD, 2)}\,\text{kN/m}\text{ (self-weight included) }\Rightarrow M_{u,D} = 1.2\left(\frac{w_D L^2}{2}\right) = ${fmt(s.MuD, 2)}\,\text{kN}\cdot\text{m}.$`,
           partLiveLoad: String.raw`$\textbf{Tip Live Load: }P_L = ${fmt(s.PL, 2)}\,\text{kN}\text{ at free end }\Rightarrow M_{u,L} = 1.6(P_L L) = ${fmt(s.MuL, 2)}\,\text{kN}\cdot\text{m}.$`,
-          partSection: String.raw`$\textbf{Top Tension Layer: }A_{s,\text{req}} = ${fmtComma(s.AsReq, 2)}\,\text{mm}^2\text{ (${s.n20Raw.toFixed(2)} }\rightarrow ${s.n20}\text{-}20\,\text{mm}\varnothing\text{); Best 1-layer: }\text{${s.bestOptionText}}.$`
+          partSection: String.raw`$\textbf{Top Tension Layer: }A_{s,\text{req}} = ${fmtComma(s.AsReq, 2)}\,\text{mm}^2\text{ (${s.n20Raw.toFixed(2)}}\rightarrow ${s.n20}\text{-}20\,\text{mm}\varnothing\text{); Best 1-layer: }\text{${s.bestOptionText}}.$`
         };
         box.textContent = map[selectedPart] || map.partBeam;
         renderMath(box);
@@ -1476,6 +1476,9 @@
         const termUnderRoot = 1 - (2 * Rn) / (0.85 * v.fc);
         const rhoMaxTC = ((0.85 * v.fc) / v.fy) * beta1 * (3 / 8);
 
+        // Minimum flexural tension steel per NSCP 409.6.1.2
+        const AsMin = Math.max((0.25 * Math.sqrt(v.fc)) / v.fy, 1.4 / v.fy) * v.b * d;
+
         let rhoReq = Infinity;
         let isDRB = false;
         let As1 = 0;
@@ -1484,6 +1487,8 @@
         let Mn1 = 0;
         let As2 = 0;
         let AsReq = 0;
+        let AsCalc = 0;
+        let governsMin = false;
 
         if (termUnderRoot <= 0) {
           isDRB = true;
@@ -1499,7 +1504,12 @@
           As2 = Math.max(0, (Mn - Mn1) / (v.fy * (d - v.dprime)));
           AsReq = As1 + As2;
         } else {
-          AsReq = rhoReq * v.b * d;
+          AsCalc = rhoReq * v.b * d;
+          AsReq = AsCalc;
+          if (AsReq < AsMin) {
+            AsReq = AsMin;
+            governsMin = true;
+          }
         }
 
         // Part 2: Required number of 20 mmø tension bars
@@ -1547,6 +1557,9 @@
           aMaxTC,
           As2,
           AsReq,
+          AsMin,
+          AsCalc,
+          governsMin,
           Ab20,
           n20Raw,
           n20,
@@ -1607,11 +1620,16 @@
             )
           );
         } else {
+          const srbStepHtml = governsMin
+            ? String.raw`$A_{s,\text{calc}} = \rho\,b\,d = ${rhoReq.toFixed(5)}(${fmt(v.b, 0)})(${fmt(d, 0)}) = ${fmtComma(AsCalc, 2)}\,\text{mm}^2$<br/>` +
+              String.raw`$A_{s,\min} = \max\left(\dfrac{0.25\sqrt{f'_c}}{f_{yl}},\,\dfrac{1.4}{f_{yl}}\right) b d = ${fmtComma(AsMin, 2)}\,\text{mm}^2 \quad \text{(governs)}$<br/>` +
+              String.raw`$A_s = ${fmtComma(AsReq, 2)}\,\text{mm}^2$`
+            : String.raw`$A_s = \rho\,b\,d = ${rhoReq.toFixed(5)}(${fmt(v.b, 0)})(${fmt(d, 0)}) = ${fmtComma(AsReq, 2)}\,\text{mm}^2$`;
           steps.push(
             buildStepLi(
               "Step 4 — Required Tension Steel Area (SRB)",
               "yellow",
-              String.raw`$A_s = \rho\,b\,d = ${rhoReq.toFixed(5)}(${fmt(v.b, 0)})(${fmt(d, 0)}) = ${fmtComma(AsReq, 2)}\,\text{mm}^2$`
+              srbStepHtml
             )
           );
         }
@@ -1635,7 +1653,8 @@
             const verdict = opt.isSuitable
               ? `<span class="status-pill status-pill--ok">Fits 1 Layer</span>`
               : `<span class="status-pill status-pill--no">Does Not Fit</span>`;
-            return `<tr class="${opt.isSuitable ? "is-winner" : ""}">
+            const isBest = bestCandidate && opt.count === bestCandidate.count && opt.db === bestCandidate.db;
+            return `<tr class="${isBest ? "is-winner" : ""}">
               <td>$${opt.count}\\text{-}${opt.db}\\,\\text{mm}\\varnothing$</td>
               <td>$${fmtComma(opt.AsProv, 0)}\\,\\text{mm}^2$</td>
               <td>${areaBadge}</td>
@@ -1672,7 +1691,9 @@
         byId("outAs").textContent = String.raw`$${fmtComma(AsReq, 2)}\,\text{mm}^2$`;
         byId("outAsSub").textContent = isDRB
           ? `DRB Design (As1 = ${fmtComma(As1, 1)}, As2 = ${fmtComma(As2, 1)} mm²)`
-          : `SRB Design (ρ = ${rhoReq.toFixed(5)} ≤ ρmax)`;
+          : governsMin
+            ? `SRB Design (As,min governs; ρ = ${rhoReq.toFixed(5)} ≤ ρmax)`
+            : `SRB Design (ρ = ${rhoReq.toFixed(5)} ≤ ρmax)`;
 
         byId("outN20").textContent = String.raw`$${n20}\,\text{pcs}\;(20\,\text{mm}\varnothing)$`;
         byId("outN20Sub").textContent = `Exact N = ${n20Raw.toFixed(2)} bars (Ab = 314.16 mm²)`;
