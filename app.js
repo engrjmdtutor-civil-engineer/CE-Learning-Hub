@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     formulaLoadMoreBtn = document.createElement("button");
     formulaLoadMoreBtn.type = "button";
     formulaLoadMoreBtn.className = "btn-secondary";
-    formulaLoadMoreBtn.textContent = "Load Remaining Formula Sheets";
+    formulaLoadMoreBtn.textContent = "Show All Remaining";
 
     formulaBatchBarEl.append(formulaStatusEl, formulaLoadMoreBtn);
     formulaSheetsContainer.insertAdjacentElement("afterend", formulaBatchBarEl);
@@ -208,9 +208,9 @@ document.addEventListener("DOMContentLoaded", () => {
       formulaStatusEl.textContent = `Showing all ${formulaTotalCount} formula sheets.`;
       formulaLoadMoreBtn.hidden = true;
     } else {
-      formulaStatusEl.textContent = `Showing ${formulaRenderedCount} of ${formulaTotalCount} formula sheets (rendering remaining in background).`;
+      formulaStatusEl.textContent = `Showing ${formulaRenderedCount} of ${formulaTotalCount} sheets (loading the rest).`;
       formulaLoadMoreBtn.hidden = false;
-      formulaLoadMoreBtn.textContent = `Render Remaining (${remaining})`;
+      formulaLoadMoreBtn.textContent = `Show Remaining (${remaining})`;
     }
   }
 
@@ -402,7 +402,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (activeLessonTitle) activeLessonTitle.textContent = "No Module Selected";
       if (activeLessonDesc) {
         activeLessonDesc.textContent =
-          "Select or add a module to watch the lecture and review key equations.";
+          "Pick a module to watch the lecture and review its key equations.";
       }
       if (activeLessonFormulas) activeLessonFormulas.innerHTML = "";
       return;
@@ -463,7 +463,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!moduleListEl) return;
 
     if (filtered.length === 0) {
-      moduleListEl.innerHTML = `<p style="padding:18px;color:#475569;">No modules match your search filter.</p>`;
+      moduleListEl.innerHTML = `<p style="padding:18px;color:#334155;">No modules match your search.</p>`;
       loadLesson(null);
       return;
     }
@@ -592,7 +592,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const filtered = getFilteredModules();
       if (selectedCourse === "all" && filtered.length > LARGE_PRINT_THRESHOLD) {
         const ok = window.confirm(
-          `You are about to print ${filtered.length} modules across all courses. Continue?`
+          `Print ${filtered.length} modules across all courses?`
         );
         if (!ok) return;
       }
@@ -622,7 +622,7 @@ document.addEventListener("DOMContentLoaded", () => {
         L_m <= 0
       ) {
         axialResult.innerHTML =
-          "<strong>Error:</strong> Enter valid numeric values. Area (A), length (L), and Modulus (E) must be greater than zero.";
+          "<strong>Error:</strong> Enter valid numbers. Area (A), length (L), and modulus (E) must be greater than zero.";
         axialResult.classList.add("visible");
         return;
       }
@@ -635,7 +635,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const delta_mm = (P_N * L_mm) / (A_mm2 * E_MPa);
 
       axialResult.innerHTML = `
-        <strong>Self-Check Results:</strong><br/>
+        <strong>Results:</strong><br/>
         &bull; Normal Stress ($\\sigma = P / A$): <strong>${sigma_MPa.toFixed(2)} MPa</strong><br/>
         &bull; Axial Elongation ($\\delta = PL / AE$): <strong>${delta_mm.toFixed(3)} mm</strong>
       `;
@@ -670,7 +670,7 @@ document.addEventListener("DOMContentLoaded", () => {
         Fy <= 0
       ) {
         steelResult.innerHTML =
-          "<strong>Error:</strong> Enter valid numeric values. Gross area, thickness, bolt diameter, and yield strength must be positive; bolt count must be a non-negative whole number.";
+          "<strong>Error:</strong> Enter positive numbers for gross area, thickness, bolt diameter, and yield strength, and a non-negative whole number for bolt count.";
         steelResult.classList.add("visible");
         return;
       }
@@ -679,14 +679,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const An = Ag - nNum * (dh * t);
       if (An <= 0) {
         steelResult.innerHTML =
-          "<strong>Error:</strong> The calculated net area must be greater than zero. Check the gross area, hole count, bolt diameter, and plate thickness.";
+          "<strong>Error:</strong> Net area must be greater than zero. Check your gross area, hole count, bolt diameter, and thickness.";
         steelResult.classList.add("visible");
         return;
       }
       const phiPn_kN = (0.9 * Fy * Ag) / 1000;
 
       steelResult.innerHTML = `
-        <strong>Self-Check Results:</strong><br/>
+        <strong>Results:</strong><br/>
         &bull; Effective Hole Diameter ($d_h = d_b + 2\\text{ mm}$): <strong>${dh.toFixed(1)} mm</strong><br/>
         &bull; Net Cross-Sectional Area ($A_n$): <strong>${An.toFixed(1)} mm&sup2;</strong><br/>
         &bull; LRFD Gross Yielding Capacity ($\\phi P_n = 0.90 F_y A_g$): <strong>${phiPn_kN.toFixed(2)} kN</strong>
@@ -813,7 +813,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
             <a href="${esc(
               getSafeSolverUrl(solver.url)
-            )}" class="btn-primary"${targetAttr}>Open Problem Solver</a>
+            )}" class="btn-primary"${targetAttr}>Open Solver</a>
           </article>
         `;
       })
@@ -846,3 +846,4 @@ document.addEventListener("DOMContentLoaded", () => {
     renderMath(document.body);
   });
 });
+```[cite: 4]
