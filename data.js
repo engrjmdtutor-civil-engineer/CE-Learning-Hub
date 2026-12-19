@@ -2,11 +2,12 @@ const COURSES = {
   strength: "Strength of Materials",
   steel: "Steel Design",
   hydraulics: "Hydraulics",
-  statics:"Statics of Rigid Bodies",
-  theory:"Theory of Structures",
-  concrete:"Reinforced Concrete Design"
+  statics: "Statics of Rigid Bodies",
+  theory: "Theory of Structures",
+  concrete: "Reinforced Concrete Design"
 };
 
+// Course files (e.g., modules/strength.js) assign MODULE_GROUPS.strength = [ ... ];
 const MODULE_GROUPS = {};
 
 const SOLVERS_DATA = [
@@ -121,6 +122,9 @@ function buildDataIndexes(modules, solvers) {
     throw new Error('"all" is reserved for the all-courses filter.');
   }
 
+  const safeModules = Array.isArray(modules) ? modules : [];
+  const safeSolvers = Array.isArray(solvers) ? solvers : [];
+
   const allById = new Map();
   const modulesById = new Map();
   const solversById = new Map();
@@ -160,6 +164,7 @@ function buildDataIndexes(modules, solvers) {
       if (!byCourse.has(item.course)) byCourse.set(item.course, []);
       byCourse.get(item.course).push(item);
 
+      const courseText = `${item.course} ${COURSES[item.course]}`;
       const formulaFields = Array.isArray(item.formulas)
         ? item.formulas.filter(Boolean).flatMap((formula) => [
             formula.name,
@@ -169,8 +174,9 @@ function buildDataIndexes(modules, solvers) {
         : [];
       const searchableFields =
         kind === "module"
-          ? [item.title, item.moduleNumber]
-          : [item.title, item.summary];
+          ? [item.title, item.moduleNumber, item.description, courseText, ...formulaFields]
+          : [item.title, item.summary, courseText];
+
       searchIndex.set(
         item.id,
         searchableFields.map((value) => String(value ?? "").toLowerCase())
@@ -178,8 +184,8 @@ function buildDataIndexes(modules, solvers) {
     });
   }
 
-  addItems(modules, "module");
-  addItems(solvers, "solver");
+  addItems(safeModules, "module");
+  addItems(safeSolvers, "solver");
 
   return {
     allById,
@@ -192,7 +198,7 @@ function buildDataIndexes(modules, solvers) {
   };
 }
 
-let MODULES_DATA;
+let MODULES_DATA = [];
 let DATA_INDEXES;
 let DATA_BY_ID;
 let MODULES_BY_ID;
@@ -202,8 +208,13 @@ let SOLVERS_BY_COURSE;
 let MODULE_SEARCH_INDEX;
 let SOLVER_SEARCH_INDEX;
 
-document.addEventListener("DOMContentLoaded", () => {
-  MODULES_DATA = Object.values(MODULE_GROUPS).flat();
+function refreshHubDataIndexes() {
+  const groups =
+    typeof MODULE_GROUPS === "object" && MODULE_GROUPS !== null
+      ? Object.values(MODULE_GROUPS).filter(Array.isArray)
+      : [];
+
+  MODULES_DATA = groups.flat();
   DATA_INDEXES = buildDataIndexes(MODULES_DATA, SOLVERS_DATA);
   DATA_BY_ID = DATA_INDEXES.allById;
   MODULES_BY_ID = DATA_INDEXES.modulesById;
@@ -212,4 +223,20 @@ document.addEventListener("DOMContentLoaded", () => {
   SOLVERS_BY_COURSE = DATA_INDEXES.solversByCourse;
   MODULE_SEARCH_INDEX = DATA_INDEXES.moduleSearchIndex;
   SOLVER_SEARCH_INDEX = DATA_INDEXES.solverSearchIndex;
+
+  window.MODULES_DATA = MODULES_DATA;
+  window.DATA_INDEXES = DATA_INDEXES;
+  window.DATA_BY_ID = DATA_BY_ID;
+  window.MODULES_BY_ID = MODULES_BY_ID;
+  window.SOLVERS_BY_ID = SOLVERS_BY_ID;
+  window.MODULES_BY_COURSE = MODULES_BY_COURSE;
+  window.SOLVERS_BY_COURSE = SOLVERS_BY_COURSE;
+  window.MODULE_SEARCH_INDEX = MODULE_SEARCH_INDEX;
+  window.SOLVER_SEARCH_INDEX = SOLVER_SEARCH_INDEX;
+
+  return DATA_INDEXES;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  refreshHubDataIndexes();
 });
