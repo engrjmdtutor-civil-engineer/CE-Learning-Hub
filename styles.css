@@ -46,11 +46,7 @@ textarea {
   font: inherit;
 }
 
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-a:focus-visible {
+:is(button, input, select, textarea, a):focus-visible {
   outline: 3px solid var(--navy-dark);
   outline-offset: 2px;
 }
@@ -244,12 +240,10 @@ a:focus-visible {
 
 .search-box input {
   width: 100%;
-  max-width: 100%;
   padding: 10px 14px;
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
   font-size: 0.95rem;
-  font-weight: 400;
   line-height: 1.4;
   color: var(--text-dark);
   background: var(--white);
@@ -338,22 +332,17 @@ a:focus-visible {
   color: var(--navy-dark);
   padding: 4px 11px;
   border-radius: 999px;
-}
-
-.home-eyebrow,
-.home-tag--yellow {
   background: var(--yellow-soft);
   border: 1px solid var(--yellow-hover);
 }
 
 .home-tag--navy {
   background: var(--hover-tint);
-  border: 1px solid var(--border-color);
+  border-color: var(--border-color);
 }
 
 .home-hero h2 {
-  margin-top: 12px;
-  margin-bottom: 8px;
+  margin: 12px 0 8px;
   font-size: clamp(1.4rem, 2.5vw, 1.8rem);
   font-weight: 800;
   line-height: 1.25;
@@ -412,7 +401,6 @@ a:focus-visible {
 }
 
 .profile-header h3 {
-  margin: 0;
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.3;
@@ -500,37 +488,31 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-.profile-link[href*="youtube.com"],
 .profile-link.social-youtube {
   background-color: #cc0000;
   border-color: #cc0000;
 }
 
-.profile-link[href*="youtube.com"]:hover,
 .profile-link.social-youtube:hover {
   background-color: #a80000;
   border-color: #a80000;
 }
 
-.profile-link[href*="facebook.com"],
 .profile-link.social-facebook {
   background-color: #1466d6;
   border-color: #1466d6;
 }
 
-.profile-link[href*="facebook.com"]:hover,
 .profile-link.social-facebook:hover {
   background-color: #0f4fa8;
   border-color: #0f4fa8;
 }
 
-.profile-link[href*="linkedin.com"],
 .profile-link.social-linkedin {
   background-color: #0a66c2;
   border-color: #0a66c2;
 }
 
-.profile-link[href*="linkedin.com"]:hover,
 .profile-link.social-linkedin:hover {
   background-color: #004182;
   border-color: #004182;
@@ -597,8 +579,7 @@ a:focus-visible {
 
 .video-wrapper iframe {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
@@ -815,7 +796,6 @@ a:focus-visible {
   content-visibility: auto;
   contain-intrinsic-size: auto 280px;
   break-inside: avoid;
-  page-break-inside: avoid;
 }
 
 .formula-card h3 {
@@ -934,7 +914,6 @@ a:focus-visible {
   border: 1px solid var(--border-color);
   border-radius: 6px;
   font-size: 1rem;
-  font-weight: 400;
   line-height: 1.4;
   color: var(--text-dark);
   background: var(--white);
@@ -1055,21 +1034,18 @@ a:focus-visible {
   .btn-secondary,
   .formula-batch-bar,
   .profile-link,
-  button {
+  button,
+  .site-header::before,
+  .calc-result {
     display: none !important;
   }
 
   .site-header {
     background: var(--white) !important;
-    background-image: none !important;
     box-shadow: none !important;
     color: #000000 !important;
     border-bottom: 2px solid #000000;
     padding: 10px 0;
-  }
-
-  .site-header::before {
-    display: none !important;
   }
 
   .subtitle {
@@ -1094,12 +1070,10 @@ a:focus-visible {
   .formula-card {
     border: 1px solid #334155;
     border-top: 3px solid #000000;
-    content-visibility: visible !important;
-    contain: none !important;
+    content-visibility: visible;
+    contain: none;
     contain-intrinsic-size: auto;
-    break-inside: avoid;
-    page-break-inside: avoid;
-    box-shadow: none !important;
+    box-shadow: none;
   }
 
   .formula-card h3,
@@ -1115,7 +1089,7 @@ a:focus-visible {
 
   .equation-block,
   .katex-display {
-    overflow: visible !important;
+    overflow: visible;
   }
 
   .equation-block {
@@ -1125,9 +1099,5 @@ a:focus-visible {
   .formula-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-  }
-
-  .calc-result {
-    display: none !important;
   }
 }
