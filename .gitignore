@@ -1,0 +1,19 @@
+# Environment variables and local config
+.env
+.env.*
+!.env.example
+
+# Keys, certificates, and credentials
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+service-account*.json
+*secret*.json
+*credentials*.json
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
