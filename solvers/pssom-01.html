@@ -876,7 +876,7 @@
 
             <div class="preset-row" role="group" aria-label="Quick Problem Presets">
               <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
-                Default (Attached Problem)
+                Default
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavyBC">
                 Heavy Collar Load
@@ -940,7 +940,7 @@
           <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
 
           <p class="summary-callout">
-            <strong>Collar Note (Attached Problem):</strong> Collar $B$ shows two opposing $9\,\text{kN}$ arrows ($P_B = 18\,\text{kN}$ total leftward), and collar $C$ shows two opposing $4\,\text{kN}$ arrows ($P_C = 8\,\text{kN}$ total rightward). Method of sections yields $P_{AB} = P_A$, $P_{BC} = P_A + P_B$, and $P_{CD} = P_D$ (with equilibrium check $\Sigma F_x = 0$).
+            <strong>Collar Note:</strong> Collar $B$ shows two opposing $9\,\text{kN}$ arrows ($P_B = 18\,\text{kN}$ total leftward), and collar $C$ shows two opposing $4\,\text{kN}$ arrows ($P_C = 8\,\text{kN}$ total rightward). Method of sections yields $P_{AB} = P_A$, $P_{BC} = P_A + P_B$, and $P_{CD} = P_D$ (with equilibrium check $\Sigma F_x = 0$).
           </p>
         </div>
       </div>
@@ -1182,7 +1182,7 @@
 
         errBox.classList.remove("is-visible");
 
-        // Method of sections (matching attached problem)
+        // Method of sections
         const PAB = v.PA;
         const PBC = v.PA + v.PB;
         const PCD = v.PD;
