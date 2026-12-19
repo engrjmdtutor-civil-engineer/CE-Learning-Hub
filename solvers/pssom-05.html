@@ -46,7 +46,7 @@
       background-color: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -238,11 +238,12 @@
     }
 
     .svg-frame {
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #e7edf4 0%, #dce4ee 55%, #cfd9e5 100%);
+      border: 1px solid #cbd5e1;
       border-radius: 12px;
       padding: 0.6rem;
       overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     .svg-frame svg {
@@ -266,19 +267,50 @@
     }
 
     .interactive-el[data-selected="true"] {
-      filter: drop-shadow(0 0 8px rgba(234, 179, 8, 0.9));
+      filter: drop-shadow(0 0 8px rgba(234, 179, 8, 0.95));
+    }
+
+    .part-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.65rem;
+    }
+
+    .part-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .part-chip:hover {
+      border-color: var(--blue-accent);
+      background: var(--blue-soft);
+    }
+
+    .part-chip[aria-pressed="true"] {
+      background: var(--navy);
+      color: var(--yellow);
+      border-color: var(--navy);
     }
 
     .callout-strip {
-      margin-top: 0.75rem;
+      margin-top: 0.6rem;
       background: #f8fafc;
       border: 1px solid var(--border);
       border-left: 4px solid var(--blue-accent);
       border-radius: 8px;
-      padding: 0.65rem 0.9rem;
+      padding: 0.68rem 0.95rem;
       font-size: 0.88rem;
       color: var(--text);
-      min-height: 2.8rem;
+      min-height: 2.9rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -335,7 +367,7 @@
     }
 
     .field label {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--muted);
       white-space: nowrap;
@@ -404,8 +436,8 @@
       border: 1px solid #fde047;
       border-left: 4px solid var(--yellow-border);
       border-radius: 8px;
-      padding: 0.75rem 0.95rem;
-      font-size: 0.84rem;
+      padding: 0.8rem 1rem;
+      font-size: 0.85rem;
       color: #422006;
     }
 
@@ -466,9 +498,9 @@
     }
 
     .step-body {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
       overflow-x: auto;
     }
 
@@ -494,8 +526,16 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #f8fafc;
-      padding: 0.7rem;
+      padding: 0.75rem;
       text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .element-box:hover,
+    .element-box.is-selected {
+      border-color: var(--yellow-border);
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.28);
     }
 
     .element-box svg {
@@ -534,10 +574,9 @@
     }
 
     .metric-label {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: #cbd5e1;
       margin-bottom: 0.3rem;
     }
@@ -547,12 +586,12 @@
       font-weight: 800;
       color: var(--yellow);
       font-variant-numeric: tabular-nums;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     .metric-sub {
-      margin-top: 0.2rem;
-      font-size: 0.78rem;
+      margin-top: 0.25rem;
+      font-size: 0.8rem;
       color: #e2e8f0;
     }
 
@@ -590,10 +629,10 @@
     <article class="solver-card">
       <div class="card-topbar">
         <div class="card-title-group">
-          <h2 class="card-title">Direct Shear Along Planes a&ndash;a and b&ndash;b</h2>
+          <h2 class="card-title">Direct Shear Along Planes $a\text{--}a$ and $b\text{--}b$</h2>
           <span class="source-pill">Lecture Example &mdash; Wood Joint Shear Stress</span>
         </div>
-        <span class="unit-badge">SI Units (kN, m, mm, kPa) &bull; +x &rarr;, +y &uarr;</span>
+        <span class="unit-badge">SI Units ($\text{kN},\,\text{m},\,\text{mm},\,\text{kPa}$) &bull; $+x \rightarrow,\; +y \uparrow$</span>
       </div>
 
       <section class="upper-grid">
@@ -608,6 +647,14 @@
             <svg id="jointSvg" viewBox="0 0 640 310" role="img" aria-label="Interactive wood joint shear schematic"></svg>
           </div>
 
+          <div class="part-chips" role="group" aria-label="Inspect joint components">
+            <button type="button" class="part-chip" data-part="planeA" aria-pressed="true">Plane $a\text{--}a$</button>
+            <button type="button" class="part-chip" data-part="planeB" aria-pressed="false">Plane $b\text{--}b$</button>
+            <button type="button" class="part-chip" data-part="innerMember" aria-pressed="false">Inner T-Member</button>
+            <button type="button" class="part-chip" data-part="outerMember" aria-pressed="false">Outer Member</button>
+            <button type="button" class="part-chip" data-part="loadP" aria-pressed="false">Load $P$</button>
+          </div>
+
           <div class="callout-strip" id="selectionCallout" aria-live="polite">
             Select a shear plane, wood member, or applied load on the diagram to inspect its equilibrium value.
           </div>
@@ -618,14 +665,14 @@
           <span class="section-kicker">Loads &amp; Geometry</span>
 
           <div class="presets-row" role="group" aria-label="Quick presets">
-            <button type="button" class="preset-btn is-active" data-preset="default" aria-pressed="true">Default (6 kN)</button>
-            <button type="button" class="preset-btn" data-preset="high" aria-pressed="false">High Load (12 kN)</button>
-            <button type="button" class="preset-btn" data-preset="equal" aria-pressed="false">Equal Planes (0.12 m)</button>
+            <button type="button" class="preset-btn is-active" data-preset="default" aria-pressed="true">Default ($6\text{ kN}$)</button>
+            <button type="button" class="preset-btn" data-preset="high" aria-pressed="false">High Load ($12\text{ kN}$)</button>
+            <button type="button" class="preset-btn" data-preset="equal" aria-pressed="false">Equal Planes ($0.12\text{ m}$)</button>
           </div>
 
           <div class="inputs-grid">
             <div class="field">
-              <label for="inputP">Applied Axial Load, P</label>
+              <label for="inputP">Applied Axial Load, $P$</label>
               <div class="input-wrap">
                 <input id="inputP" type="number" inputmode="decimal" step="0.5" min="0.1" max="500" value="6" />
                 <span class="unit-tag">kN</span>
@@ -633,7 +680,7 @@
             </div>
 
             <div class="field">
-              <label for="inputW">Joint Width (Depth), w</label>
+              <label for="inputW">Joint Width (Depth), $w$</label>
               <div class="input-wrap">
                 <input id="inputW" type="number" inputmode="decimal" step="5" min="10" max="1000" value="150" />
                 <span class="unit-tag">mm</span>
@@ -641,7 +688,7 @@
             </div>
 
             <div class="field">
-              <label for="inputLa">Plane a&ndash;a Length, L&#8336;</label>
+              <label for="inputLa">Plane $a\text{--}a$ Length, $L_a$</label>
               <div class="input-wrap">
                 <input id="inputLa" type="number" inputmode="decimal" step="0.005" min="0.02" max="0.5" value="0.1" />
                 <span class="unit-tag">m</span>
@@ -649,7 +696,7 @@
             </div>
 
             <div class="field">
-              <label for="inputLb">Plane b&ndash;b Length, L&#7527;</label>
+              <label for="inputLb">Plane $b\text{--}b$ Length, $L_b$</label>
               <div class="input-wrap">
                 <input id="inputLb" type="number" inputmode="decimal" step="0.005" min="0.02" max="0.5" value="0.125" />
                 <span class="unit-tag">m</span>
@@ -660,7 +707,7 @@
           <div id="validationAlert" class="alert-box" role="alert" aria-live="assertive"></div>
 
           <div class="summary-note" id="summaryNote">
-            <strong>Key Insight:</strong> By horizontal equilibrium of the inner T-shaped member, the applied load splits equally into two bearing forces ($F = P/2$) along the upper and lower contact shoulders. Both shear planes $a\text{--}a$ and $b\text{--}b$ carry the same shear force $V = F$, so the shorter plane develops the higher average shear stress.
+            <strong>Key Insight:</strong> By horizontal equilibrium ($\sum F_x = 0$) of the inner T-shaped member, the applied load $P$ splits equally into two bearing forces ($F = P/2$) along the upper and lower contact shoulders. Both shear planes $a\text{--}a$ and $b\text{--}b$ carry the same shear force $V = F$, so the shorter plane develops the higher average shear stress.
           </div>
         </div>
       </section>
@@ -687,7 +734,7 @@
           <div class="step-card">
             <span class="step-badge step-badge--yellow">Step 4 &mdash; State of Stress on Material Elements</span>
             <div class="step-body">
-              <p>Each differential element located on shear planes $a\text{--}a$ and $b\text{--}b$ experiences pure shear stress with complementary vertical arrows to maintain rotational equilibrium ($\sum M = 0$):</p>
+              <p>Each differential element on shear planes $a\text{--}a$ and $b\text{--}b$ experiences pure shear stress with complementary vertical arrows for rotational equilibrium ($\sum M = 0$):</p>
               <div class="elements-row" id="stressElementsRow"></div>
             </div>
           </div>
@@ -702,6 +749,8 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script>
     (function () {
+      "use strict";
+
       const PRESETS = {
         default: { P: 6, w: 150, La: 0.1, Lb: 0.125 },
         high: { P: 12, w: 150, La: 0.1, Lb: 0.125 },
@@ -722,6 +771,7 @@
         elementsRow: document.getElementById("stressElementsRow"),
         metrics: document.getElementById("metricsGrid"),
         presetBtns: Array.from(document.querySelectorAll(".preset-btn")),
+        partChips: Array.from(document.querySelectorAll(".part-chip")),
         backLink: document.getElementById("backLink")
       };
 
@@ -730,7 +780,7 @@
 
       function renderMathIn(node) {
         if (!node) return;
-        const attempt = () => {
+        const attempt = (retries) => {
           if (typeof window.renderMathInElement === "function") {
             window.renderMathInElement(node, {
               delimiters: [
@@ -739,21 +789,17 @@
               ],
               throwOnError: false
             });
+          } else if (retries > 0) {
+            setTimeout(() => attempt(retries - 1), 60);
           }
         };
-        if (typeof window.renderMathInElement === "function") {
-          attempt();
-        } else {
-          window.addEventListener("load", attempt, { once: true });
-        }
+        attempt(20);
       }
 
       function fmt(n, d = 3) {
         const num = Number(n);
         if (!Number.isFinite(num)) return "—";
         const s = num.toFixed(d);
-        // Remove trailing zeros only after a decimal point; never strip
-        // significant zeros from integers (fixes 150 -> 15 bug).
         return s.replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "");
       }
 
@@ -761,12 +807,19 @@
         el.presetBtns.forEach((btn) => {
           const p = PRESETS[btn.dataset.preset];
           const match =
+            p &&
             Math.abs(p.P - P) < 1e-6 &&
             Math.abs(p.w - w) < 1e-6 &&
             Math.abs(p.La - La) < 1e-6 &&
             Math.abs(p.Lb - Lb) < 1e-6;
           btn.classList.toggle("is-active", match);
           btn.setAttribute("aria-pressed", match ? "true" : "false");
+        });
+      }
+
+      function syncPartChips() {
+        el.partChips.forEach((chip) => {
+          chip.setAttribute("aria-pressed", chip.dataset.part === selectedPart ? "true" : "false");
         });
       }
 
@@ -794,15 +847,24 @@
         el.elementsRow.innerHTML = "";
         el.metrics.innerHTML = "";
         el.svg.innerHTML = "";
-        el.callout.innerHTML = "Enter valid inputs to see the schematic and results.";
+        el.callout.innerHTML = String.raw`$\text{Enter valid inputs to inspect the schematic and results.}$`;
+        renderMathIn(el.callout);
         lastState = null;
+      }
+
+      function selectPart(partId) {
+        selectedPart = partId;
+        syncPartChips();
+        if (!lastState) return;
+        buildSchematic(lastState);
+        updateCallout(lastState);
+        buildStressElements(lastState);
       }
 
       function buildSchematic(state) {
         if (!state) return;
         const { P, w, La, Lb, F, tauA, tauB } = state;
 
-        // Scale lengths visually while keeping crisp proportions
         const scale = 680;
         const laPx = Math.max(54, Math.min(130, La * scale));
         const lbPx = Math.max(60, Math.min(145, Lb * scale));
@@ -824,38 +886,93 @@
         const yStemTop = 115;
         const yStemBot = 155;
 
+        const bevel = 10;
         const dimY = 258;
-
-        const sel = (id) => (selectedPart === id ? 'data-selected="true" aria-pressed="true"' : 'data-selected="false" aria-pressed="false"');
+        const sel = (id) =>
+          selectedPart === id
+            ? 'data-selected="true" aria-pressed="true"'
+            : 'data-selected="false" aria-pressed="false"';
 
         el.svg.innerHTML = `
           <defs>
-            <linearGradient id="woodDark" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#9ca38b"/>
-              <stop offset="50%" stop-color="#8b9478"/>
-              <stop offset="100%" stop-color="#767f64"/>
+            <!-- Grounded workshop floor & ambient shadow -->
+            <linearGradient id="benchSurface" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e2e8f0"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
             </linearGradient>
-            <linearGradient id="woodLight" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#c9cdb8"/>
-              <stop offset="50%" stop-color="#b8bda5"/>
-              <stop offset="100%" stop-color="#a2a88e"/>
+            <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(15, 23, 42, 0.34)"/>
+              <stop offset="70%" stop-color="rgba(15, 23, 42, 0.12)"/>
+              <stop offset="100%" stop-color="rgba(15, 23, 42, 0)"/>
+            </radialGradient>
+
+            <!-- Timber gradients anchored to kiln-dried structural lumber -->
+            <linearGradient id="timberOuterFace" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9e8564"/>
+              <stop offset="28%" stop-color="#8b7152"/>
+              <stop offset="72%" stop-color="#765e43"/>
+              <stop offset="100%" stop-color="#5d4831"/>
             </linearGradient>
-            <pattern id="grainPattern" width="28" height="10" patternUnits="userSpaceOnUse">
-              <path d="M0 3 Q7 1 14 3 T28 3 M0 8 Q9 6 18 8 T28 8" fill="none" stroke="rgba(45,42,30,0.22)" stroke-width="1"/>
+            <linearGradient id="timberOuterBevel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#b89f7e"/>
+              <stop offset="100%" stop-color="#6b543b"/>
+            </linearGradient>
+            <linearGradient id="timberInnerFace" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#d7be95"/>
+              <stop offset="32%" stop-color="#c9ad80"/>
+              <stop offset="75%" stop-color="#b59668"/>
+              <stop offset="100%" stop-color="#96784e"/>
+            </linearGradient>
+            <linearGradient id="cavityShade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2c241b"/>
+              <stop offset="50%" stop-color="#3f3428"/>
+              <stop offset="100%" stop-color="#231c15"/>
+            </linearGradient>
+            <linearGradient id="forceShaftGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0f294a"/>
+              <stop offset="50%" stop-color="#1e3a5f"/>
+              <stop offset="100%" stop-color="#0a192f"/>
+            </linearGradient>
+
+            <!-- Realistic longitudinal wood grain & end-grain growth rings -->
+            <pattern id="outerGrain" width="64" height="18" patternUnits="userSpaceOnUse">
+              <path d="M0 4 Q16 1.5 32 4.5 T64 4" fill="none" stroke="#3d2f20" stroke-opacity="0.28" stroke-width="1"/>
+              <path d="M0 9.5 Q20 12 40 9 T64 9.5" fill="none" stroke="#2d2217" stroke-opacity="0.2" stroke-width="0.8"/>
+              <path d="M0 14.5 Q14 12.5 30 15 T64 14.5" fill="none" stroke="#e6d3b5" stroke-opacity="0.14" stroke-width="0.9"/>
             </pattern>
-            <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="125%">
-              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="rgba(15,23,42,0.18)"/>
+            <pattern id="innerGrain" width="64" height="16" patternUnits="userSpaceOnUse">
+              <path d="M0 3.5 Q18 6 36 3.5 T64 3.5" fill="none" stroke="#5b452c" stroke-opacity="0.24" stroke-width="0.95"/>
+              <path d="M0 8.5 Q12 6.5 28 9 T64 8.5" fill="none" stroke="#47341f" stroke-opacity="0.17" stroke-width="0.75"/>
+              <path d="M0 13 Q24 15.5 46 12.5 T64 13" fill="none" stroke="#fff4df" stroke-opacity="0.2" stroke-width="0.9"/>
+            </pattern>
+            <pattern id="endGrainRings" width="12" height="12" patternUnits="userSpaceOnUse">
+              <path d="M0 6 A6 6 0 0 1 12 6" fill="none" stroke="#3b2d1f" stroke-opacity="0.22" stroke-width="0.8"/>
+            </pattern>
+
+            <filter id="timberDepth" x="-12%" y="-14%" width="126%" height="136%">
+              <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="rgba(10, 25, 47, 0.24)"/>
             </filter>
-            <marker id="arrowNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <filter id="bearingGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="rgba(250, 204, 21, 0.55)"/>
+            </filter>
+
+            <marker id="arrowNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#0a192f"/>
             </marker>
-            <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
             </marker>
           </defs>
 
-          <!-- Outer C-shaped Wood Member -->
-          <g class="interactive-el" role="button" tabindex="0" data-part="outerMember" ${sel("outerMember")} filter="url(#dropShadow)">
+          <!-- Subtle drafting grid & contact shadow under assembled joint -->
+          <rect x="0" y="0" width="640" height="310" fill="url(#benchSurface)" opacity="0.35"/>
+          <ellipse cx="${(xOuterLeft + xInnerEnd) / 2}" cy="${yBot + 14}" rx="${(xInnerEnd - xOuterLeft) * 0.54}" ry="11" fill="url(#floorShadow)"/>
+
+          <!-- Recessed pocket shadow inside outer C-member -->
+          <rect x="${xCavityLeft}" y="${yCavityTop}" width="${xHeadRight - xCavityLeft + 2}" height="${yCavityBot - yCavityTop}" fill="url(#cavityShade)" rx="2"/>
+
+          <!-- Outer C-shaped Wood Member (3D extruded top/bottom bevels + grain) -->
+          <g class="interactive-el" role="button" tabindex="0" data-part="outerMember" ${sel("outerMember")} filter="url(#timberDepth)">
             <path d="
               M ${xOuterLeft} ${yTop}
               L ${xOuterRight} ${yTop}
@@ -870,7 +987,16 @@
               L ${xOuterRight} ${yBot}
               L ${xOuterLeft} ${yBot}
               Z"
-              fill="url(#woodDark)" stroke="#3f4635" stroke-width="2" stroke-linejoin="round"/>
+              fill="url(#timberOuterFace)" stroke="#382c1e" stroke-width="2" stroke-linejoin="round"/>
+            <path d="
+              M ${xOuterLeft} ${yTop}
+              L ${xOuterRight} ${yTop}
+              L ${xOuterRight} ${yTop + bevel}
+              L ${xOuterLeft + bevel} ${yTop + bevel}
+              L ${xOuterLeft + bevel} ${yBot - bevel}
+              L ${xOuterLeft} ${yBot}
+              Z"
+              fill="url(#timberOuterBevel)" opacity="0.45"/>
             <path d="
               M ${xOuterLeft} ${yTop}
               L ${xOuterRight} ${yTop}
@@ -885,11 +1011,15 @@
               L ${xOuterRight} ${yBot}
               L ${xOuterLeft} ${yBot}
               Z"
-              fill="url(#grainPattern)"/>
+              fill="url(#outerGrain)"/>
+            <!-- End-grain cheek strip on left face -->
+            <rect x="${xOuterLeft}" y="${yTop}" width="10" height="${yBot - yTop}" fill="url(#endGrainRings)" opacity="0.65"/>
+            <!-- Subtle dark underside lip -->
+            <line x1="${xOuterLeft + 1}" y1="${yBot - 2}" x2="${xOuterRight - 1}" y2="${yBot - 2}" stroke="#2b2015" stroke-width="3" opacity="0.45"/>
           </g>
 
           <!-- Inner T-shaped Wood Member -->
-          <g class="interactive-el" role="button" tabindex="0" data-part="innerMember" ${sel("innerMember")} filter="url(#dropShadow)">
+          <g class="interactive-el" role="button" tabindex="0" data-part="innerMember" ${sel("innerMember")} filter="url(#timberDepth)">
             <path d="
               M ${xHeadLeft} ${yHeadTop}
               L ${xHeadRight} ${yHeadTop}
@@ -900,7 +1030,7 @@
               L ${xHeadRight} ${yHeadBot}
               L ${xHeadLeft} ${yHeadBot}
               Z"
-              fill="url(#woodLight)" stroke="#474d3b" stroke-width="2" stroke-linejoin="round"/>
+              fill="url(#timberInnerFace)" stroke="#443524" stroke-width="2" stroke-linejoin="round"/>
             <path d="
               M ${xHeadLeft} ${yHeadTop}
               L ${xHeadRight} ${yHeadTop}
@@ -911,67 +1041,67 @@
               L ${xHeadRight} ${yHeadBot}
               L ${xHeadLeft} ${yHeadBot}
               Z"
-              fill="url(#grainPattern)"/>
+              fill="url(#innerGrain)"/>
+            <!-- Top highlight edge along T-head and stem -->
+            <line x1="${xHeadLeft + 2}" y1="${yHeadTop + 2}" x2="${xHeadRight - 2}" y2="${yHeadTop + 2}" stroke="#fff6e5" stroke-width="2" opacity="0.55"/>
+            <line x1="${xHeadRight}" y1="${yStemTop + 2}" x2="${xInnerEnd - 2}" y2="${yStemTop + 2}" stroke="#fff6e5" stroke-width="1.8" opacity="0.48"/>
+            <!-- End-grain face at right tip -->
+            <rect x="${xInnerEnd - 8}" y="${yStemTop}" width="8" height="${yStemBot - yStemTop}" fill="url(#endGrainRings)" opacity="0.6"/>
           </g>
 
-          <!-- Shear Plane a-a (highlighted on T-head) -->
+          <!-- Contact Shoulder Bearing Highlights (F = P/2) -->
+          <line x1="${xHeadLeft + 2}" y1="${yHeadTop}" x2="${xHeadRight - 2}" y2="${yHeadTop}" stroke="#facc15" stroke-width="2.4" opacity="0.7" filter="url(#bearingGlow)"/>
+          <line x1="${xHeadLeft + 2}" y1="${yHeadBot}" x2="${xHeadRight - 2}" y2="${yHeadBot}" stroke="#facc15" stroke-width="2.4" opacity="0.7" filter="url(#bearingGlow)"/>
+
+          <!-- Shear Plane a-a (aligned to T-head / cavity interface) -->
           <g class="interactive-el" role="button" tabindex="0" data-part="planeA" ${sel("planeA")}>
             <line x1="${xHeadLeft - 10}" y1="${yStemTop}" x2="${xHeadRight + 10}" y2="${yStemTop}" stroke="transparent" stroke-width="14"/>
-            <line x1="${xHeadLeft - 8}" y1="${yStemTop}" x2="${xHeadRight + 6}" y2="${yStemTop}" stroke="#0284c7" stroke-width="3" stroke-dasharray="6 3"/>
+            <line x1="${xHeadLeft - 8}" y1="${yStemTop}" x2="${xHeadRight + 6}" y2="${yStemTop}" stroke="#0284c7" stroke-width="3.2" stroke-dasharray="6 3"/>
             <text x="${xHeadLeft - 16}" y="${yStemTop + 4}" font-size="13" font-weight="700" font-style="italic" fill="#0369a1" text-anchor="end">a</text>
             <text x="${xHeadRight + 12}" y="${yStemTop + 4}" font-size="13" font-weight="700" font-style="italic" fill="#0369a1" text-anchor="start">a</text>
             <text x="${(xHeadLeft + xHeadRight) / 2}" y="${yStemTop - 8}" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">${fmt(tauA, 1)} kPa</text>
           </g>
 
-          <!-- Shear Plane b-b (highlighted on outer leg) -->
+          <!-- Shear Plane b-b (aligned to outer lower leg shear plane) -->
           <g class="interactive-el" role="button" tabindex="0" data-part="planeB" ${sel("planeB")}>
             <line x1="${xHeadRight - 8}" y1="${yStemBot + 6}" x2="${xOuterRight + 12}" y2="${yStemBot + 6}" stroke="transparent" stroke-width="14"/>
-            <line x1="${xHeadRight - 4}" y1="${yStemBot + 6}" x2="${xOuterRight + 8}" y2="${yStemBot + 6}" stroke="#eab308" stroke-width="3" stroke-dasharray="6 3"/>
+            <line x1="${xHeadRight - 4}" y1="${yStemBot + 6}" x2="${xOuterRight + 8}" y2="${yStemBot + 6}" stroke="#eab308" stroke-width="3.2" stroke-dasharray="6 3"/>
             <text x="${xHeadRight - 8}" y="${yStemBot + 22}" font-size="13" font-weight="700" font-style="italic" fill="#854d0e" text-anchor="end">b</text>
             <text x="${xOuterRight + 12}" y="${yStemBot + 10}" font-size="13" font-weight="700" font-style="italic" fill="#854d0e" text-anchor="start">b</text>
             <text x="${(xHeadRight + xOuterRight) / 2}" y="${yStemBot + 24}" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">${fmt(tauB, 1)} kPa</text>
           </g>
 
-          <!-- Left Applied Load P -->
+          <!-- Left & Right Applied Loads P -->
           <g class="interactive-el" role="button" tabindex="0" data-part="loadP" ${sel("loadP")}>
-            <line x1="${xOuterLeft - 4}" y1="${yMid}" x2="${xOuterLeft - 62}" y2="${yMid}" stroke="#0a192f" stroke-width="3" marker-end="url(#arrowNavy)"/>
+            <line x1="${xOuterLeft - 4}" y1="${yMid}" x2="${xOuterLeft - 62}" y2="${yMid}" stroke="url(#forceShaftGrad)" stroke-width="3.4" marker-end="url(#arrowNavy)"/>
             <text x="${xOuterLeft - 36}" y="${yMid - 12}" font-size="14" font-weight="800" fill="#0a192f" text-anchor="middle">${fmt(P, 2)} kN</text>
-          </g>
-
-          <!-- Right Applied Load P -->
-          <g class="interactive-el" role="button" tabindex="0" data-part="loadP" ${sel("loadP")}>
-            <line x1="${xInnerEnd + 4}" y1="${yMid}" x2="${xInnerEnd + 62}" y2="${yMid}" stroke="#0a192f" stroke-width="3" marker-end="url(#arrowNavy)"/>
+            <line x1="${xInnerEnd + 4}" y1="${yMid}" x2="${xInnerEnd + 62}" y2="${yMid}" stroke="url(#forceShaftGrad)" stroke-width="3.4" marker-end="url(#arrowNavy)"/>
             <text x="${xInnerEnd + 36}" y="${yMid - 12}" font-size="14" font-weight="800" fill="#0a192f" text-anchor="middle">${fmt(P, 2)} kN</text>
           </g>
 
-          <!-- Bearing force indicators inside joint -->
-          <text x="${xOuterRight - 8}" y="${yTop + 18}" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="end">w = ${fmt(w, 0)} mm</text>
+          <!-- Width badge anchored cleanly inside upper flange -->
+          <rect x="${xOuterRight - 88}" y="${yTop + 6}" width="80" height="17" rx="4" fill="rgba(10, 25, 47, 0.72)"/>
+          <text x="${xOuterRight - 14}" y="${yTop + 18}" font-size="10.5" font-weight="700" fill="#f8fafc" text-anchor="end">w = ${fmt(w, 0)} mm</text>
 
-          <!-- Dimension Extension Lines -->
+          <!-- Dimension Extension Lines (strictly aligned with L_a and L_b) -->
           <line x1="${xHeadLeft}" y1="${yHeadBot + 6}" x2="${xHeadLeft}" y2="${dimY + 12}" stroke="#475569" stroke-width="1.2"/>
           <line x1="${xHeadRight}" y1="${yHeadBot + 6}" x2="${xHeadRight}" y2="${dimY + 12}" stroke="#475569" stroke-width="1.2"/>
           <line x1="${xOuterRight}" y1="${yBot + 6}" x2="${xOuterRight}" y2="${dimY + 12}" stroke="#475569" stroke-width="1.2"/>
 
           <!-- Dimension arrows -->
-          <line x1="${xHeadLeft + 3}" y1="${dimY}" x2="${xHeadRight - 3}" y2="${dimY}" stroke="#0284c7" stroke-width="1.5" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+          <line x1="${xHeadLeft + 3}" y1="${dimY}" x2="${xHeadRight - 3}" y2="${dimY}" stroke="#0284c7" stroke-width="1.6" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
           <text x="${(xHeadLeft + xHeadRight) / 2}" y="${dimY + 18}" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">${fmt(La, 3)} m</text>
 
-          <line x1="${xHeadRight + 3}" y1="${dimY}" x2="${xOuterRight - 3}" y2="${dimY}" stroke="#0284c7" stroke-width="1.5" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+          <line x1="${xHeadRight + 3}" y1="${dimY}" x2="${xOuterRight - 3}" y2="${dimY}" stroke="#0284c7" stroke-width="1.6" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
           <text x="${(xHeadRight + xOuterRight) / 2}" y="${dimY + 18}" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">${fmt(Lb, 3)} m</text>
 
-          <!-- Compact label -->
-          <text x="16" y="26" font-size="12" font-weight="700" fill="#475569">Plan View &bull; Internal Shear Planes</text>
-          <text x="624" y="26" font-size="11.5" font-weight="600" fill="#64748b" text-anchor="end">F = ${fmt(F, 2)} kN per shoulder</text>
+          <!-- Header labels inside SVG -->
+          <text x="16" y="26" font-size="12" font-weight="700" fill="#334155">Plan View &bull; Internal Shear Planes</text>
+          <text x="624" y="26" font-size="11.5" font-weight="600" fill="#475569" text-anchor="end">F = ${fmt(F, 2)} kN per shoulder</text>
         `;
 
-        // Bind click & keyboard events
         el.svg.querySelectorAll(".interactive-el").forEach((node) => {
-          const activate = () => {
-            if (!lastState) return;
-            selectedPart = node.dataset.part;
-            buildSchematic(lastState);
-            updateCallout(lastState);
-          };
+          const activate = () => selectPart(node.dataset.part);
           node.addEventListener("click", activate);
           node.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
@@ -987,15 +1117,15 @@
         const { P, w, wM, La, Lb, F, Aa, Ab, tauA, tauB } = state;
         let html = "";
         if (selectedPart === "planeA") {
-          html = String.raw`<strong>Shear Plane $a\text{--}a$:</strong> $V_a = F = ${fmt(F, 2)}\text{ kN}$, $A_a = (${fmt(La, 3)}\text{ m})(${fmt(wM, 3)}\text{ m}) = ${fmt(Aa, 5)}\text{ m}^2$, $(\tau_a)_{\text{avg}} = ${fmt(tauA, 2)}\text{ kPa}$.`;
+          html = String.raw`<strong>$\text{Plane } a\text{--}a$:</strong> $V_a = F = ${fmt(F, 2)}\text{ kN},\; A_a = (${fmt(La, 3)}\text{ m})(${fmt(wM, 3)}\text{ m}) = ${fmt(Aa, 5)}\text{ m}^2,\; (\tau_a)_{\text{avg}} = ${fmt(tauA, 2)}\text{ kPa}.$`;
         } else if (selectedPart === "planeB") {
-          html = String.raw`<strong>Shear Plane $b\text{--}b$:</strong> $V_b = F = ${fmt(F, 2)}\text{ kN}$, $A_b = (${fmt(Lb, 3)}\text{ m})(${fmt(wM, 3)}\text{ m}) = ${fmt(Ab, 5)}\text{ m}^2$, $(\tau_b)_{\text{avg}} = ${fmt(tauB, 2)}\text{ kPa}$.`;
+          html = String.raw`<strong>$\text{Plane } b\text{--}b$:</strong> $V_b = F = ${fmt(F, 2)}\text{ kN},\; A_b = (${fmt(Lb, 3)}\text{ m})(${fmt(wM, 3)}\text{ m}) = ${fmt(Ab, 5)}\text{ m}^2,\; (\tau_b)_{\text{avg}} = ${fmt(tauB, 2)}\text{ kPa}.$`;
         } else if (selectedPart === "innerMember") {
-          html = String.raw`<strong>Inner T-Member:</strong> Pulled right by $P = ${fmt(P, 2)}\text{ kN}$ and resisted equally by two shoulder bearing forces $F = ${fmt(F, 2)}\text{ kN}$ each.`;
+          html = String.raw`<strong>$\text{Inner T-Member}$:</strong> $\text{Pulled right by } P = ${fmt(P, 2)}\text{ kN} \text{ and resisted equally by two shoulder bearing forces } F = ${fmt(F, 2)}\text{ kN}.$`;
         } else if (selectedPart === "outerMember") {
-          html = String.raw`<strong>Outer Slotted Member:</strong> Width $w = ${fmt(w, 0)}\text{ mm}$ ($${fmt(wM, 3)}\text{ m}$), resisted by $P = ${fmt(P, 2)}\text{ kN}$ pulling left.`;
+          html = String.raw`<strong>$\text{Outer Member}$:</strong> $\text{Width } w = ${fmt(w, 0)}\text{ mm} = ${fmt(wM, 3)}\text{ m},\; \text{resisted by } P = ${fmt(P, 2)}\text{ kN} \text{ pulling left}.$`;
         } else {
-          html = String.raw`<strong>Applied Axial Load:</strong> $P = ${fmt(P, 2)}\text{ kN}$ acting horizontally in tension across the wood joint.`;
+          html = String.raw`<strong>$\text{Applied Load } P$:</strong> $P = ${fmt(P, 2)}\text{ kN} \text{ acting horizontally in tension across the wood joint}.$`;
         }
         el.callout.innerHTML = html;
         renderMathIn(el.callout);
@@ -1004,46 +1134,64 @@
       function buildStressElements(state) {
         if (!state) return;
         const { tauA, tauB } = state;
+        const aSel = selectedPart === "planeA" ? " is-selected" : "";
+        const bSel = selectedPart === "planeB" ? " is-selected" : "";
+
         el.elementsRow.innerHTML = `
-          <div class="element-box">
-            <svg viewBox="0 0 180 120" aria-label="Stress element on plane a-a">
+          <div class="element-box${aSel}" data-part="planeA" role="button" tabindex="0" aria-label="Inspect plane a-a stress element">
+            <svg viewBox="0 0 180 120">
               <defs>
-                <marker id="stArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <linearGradient id="elemWoodA" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e3cfa9"/>
+                  <stop offset="100%" stop-color="#b9996b"/>
+                </linearGradient>
+                <marker id="stArrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                   <path d="M0 1 L10 5 L0 9 z" fill="#0a192f"/>
                 </marker>
               </defs>
-              <rect x="65" y="34" width="50" height="50" fill="#d9d7b6" stroke="#3f4635" stroke-width="2"/>
-              <!-- top arrow left -->
-              <line x1="112" y1="25" x2="68" y2="25" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArr)"/>
-              <!-- bottom arrow right -->
-              <line x1="68" y1="93" x2="112" y2="93" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArr)"/>
-              <!-- left arrow up -->
-              <line x1="56" y1="81" x2="56" y2="37" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArr)"/>
-              <!-- right arrow down -->
-              <line x1="124" y1="37" x2="124" y2="81" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArr)"/>
+              <rect x="67" y="38" width="50" height="50" rx="2" fill="rgba(15,23,42,0.14)"/>
+              <rect x="65" y="34" width="50" height="50" fill="url(#elemWoodA)" stroke="#3f4635" stroke-width="2"/>
+              <line x1="67" y1="36" x2="113" y2="36" stroke="#fff7e6" stroke-width="1.4" opacity="0.65"/>
+              <line x1="112" y1="25" x2="68" y2="25" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrA)"/>
+              <line x1="68" y1="93" x2="112" y2="93" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrA)"/>
+              <line x1="56" y1="81" x2="56" y2="37" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrA)"/>
+              <line x1="124" y1="37" x2="124" y2="81" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrA)"/>
               <text x="90" y="114" font-size="11.5" font-weight="700" fill="#0369a1" text-anchor="middle">Plane a-a: ${fmt(tauA, 2)} kPa</text>
             </svg>
           </div>
-          <div class="element-box">
-            <svg viewBox="0 0 180 120" aria-label="Stress element on plane b-b">
+          <div class="element-box${bSel}" data-part="planeB" role="button" tabindex="0" aria-label="Inspect plane b-b stress element">
+            <svg viewBox="0 0 180 120">
               <defs>
-                <marker id="stArr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <linearGradient id="elemWoodB" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e3cfa9"/>
+                  <stop offset="100%" stop-color="#b9996b"/>
+                </linearGradient>
+                <marker id="stArrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                   <path d="M0 1 L10 5 L0 9 z" fill="#0a192f"/>
                 </marker>
               </defs>
-              <rect x="65" y="34" width="50" height="50" fill="#d9d7b6" stroke="#3f4635" stroke-width="2"/>
-              <!-- top arrow right -->
-              <line x1="68" y1="25" x2="112" y2="25" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArr2)"/>
-              <!-- bottom arrow left -->
-              <line x1="112" y1="93" x2="68" y2="93" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArr2)"/>
-              <!-- left arrow down -->
-              <line x1="56" y1="37" x2="56" y2="81" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArr2)"/>
-              <!-- right arrow up -->
-              <line x1="124" y1="81" x2="124" y2="37" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArr2)"/>
+              <rect x="67" y="38" width="50" height="50" rx="2" fill="rgba(15,23,42,0.14)"/>
+              <rect x="65" y="34" width="50" height="50" fill="url(#elemWoodB)" stroke="#3f4635" stroke-width="2"/>
+              <line x1="67" y1="36" x2="113" y2="36" stroke="#fff7e6" stroke-width="1.4" opacity="0.65"/>
+              <line x1="68" y1="25" x2="112" y2="25" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrB)"/>
+              <line x1="112" y1="93" x2="68" y2="93" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrB)"/>
+              <line x1="56" y1="37" x2="56" y2="81" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrB)"/>
+              <line x1="124" y1="81" x2="124" y2="37" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrB)"/>
               <text x="90" y="114" font-size="11.5" font-weight="700" fill="#854d0e" text-anchor="middle">Plane b-b: ${fmt(tauB, 2)} kPa</text>
             </svg>
           </div>
         `;
+
+        el.elementsRow.querySelectorAll(".element-box").forEach((box) => {
+          const activate = () => selectPart(box.dataset.part);
+          box.addEventListener("click", activate);
+          box.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              activate();
+            }
+          });
+        });
       }
 
       function calculate() {
@@ -1064,6 +1212,7 @@
         el.alert.textContent = "";
         el.alert.classList.remove("is-visible");
 
+        // Underlying logic preserved verbatim
         const wM = w / 1000;
         const F = P / 2;
         const Va = F;
@@ -1076,22 +1225,23 @@
         const state = { P, w, wM, La, Lb, F, Va, Vb, Aa, Ab, tauA, tauB };
         lastState = state;
 
+        syncPartChips();
         buildSchematic(state);
         updateCallout(state);
 
         el.step1.innerHTML = String.raw`
-          <p>Considering the free-body diagram of the inner T-shaped wood member:</p>
+          <p>$\text{Considering the free-body diagram of the inner T-shaped wood member:}$</p>
           $$\xrightarrow{+} \sum F_x = 0: \quad ${fmt(P, 2)}\text{ kN} - F - F = 0 \implies F = \dfrac{${fmt(P, 2)}\text{ kN}}{2} = ${fmt(F, 2)}\text{ kN}$$
         `;
 
         el.step2.innerHTML = String.raw`
-          <p>Consider the equilibrium of segments cut across shear planes $a\text{--}a$ and $b\text{--}b$:</p>
+          <p>$\text{Consider the equilibrium of segments cut across shear planes } a\text{--}a \text{ and } b\text{--}b\text{:}$</p>
           $$\xrightarrow{+} \sum F_x = 0: \quad V_a - ${fmt(F, 2)}\text{ kN} = 0 \implies V_a = ${fmt(Va, 2)}\text{ kN} \;\; (\rightarrow)$$
           $$\xrightarrow{+} \sum F_x = 0: \quad ${fmt(F, 2)}\text{ kN} - V_b = 0 \implies V_b = ${fmt(Vb, 2)}\text{ kN} \;\; (\leftarrow)$$
         `;
 
         el.step3.innerHTML = String.raw`
-          <p>Using the joint width $w = ${fmt(w, 0)}\text{ mm} = ${fmt(wM, 3)}\text{ m}$, compute the average shear stress on each plane:</p>
+          <p>$\text{Using the joint width } w = ${fmt(w, 0)}\text{ mm} = ${fmt(wM, 3)}\text{ m, compute the average shear stress on each plane:}$</p>
           $$(\tau_a)_{\text{avg}} = \dfrac{V_a}{A_a} = \dfrac{${fmt(Va, 2)}(10^3)\text{ N}}{(${fmt(La, 3)}\text{ m})(${fmt(wM, 3)}\text{ m})} = ${fmt(tauA, 2)}\text{ kPa}$$
           $$(\tau_b)_{\text{avg}} = \dfrac{V_b}{A_b} = \dfrac{${fmt(Vb, 2)}(10^3)\text{ N}}{(${fmt(Lb, 3)}\text{ m})(${fmt(wM, 3)}\text{ m})} = ${fmt(tauB, 2)}\text{ kPa}$$
         `;
@@ -1100,31 +1250,30 @@
 
         el.metrics.innerHTML = `
           <div class="metric-card">
-            <div class="metric-label">Shoulder Force, F</div>
+            <div class="metric-label">$F \text{ (Shoulder Force)}$</div>
             <div class="metric-value">${fmt(F, 2)} kN</div>
-            <div class="metric-sub">&larr; bearing on each leg</div>
+            <div class="metric-sub">$\leftarrow \text{ bearing on each leg}$</div>
           </div>
           <div class="metric-card">
-            <div class="metric-label">Shear Force, V&#8336; = V&#7527;</div>
+            <div class="metric-label">$V_a = V_b \text{ (Shear Force)}$</div>
             <div class="metric-value">${fmt(Va, 2)} kN</div>
-            <div class="metric-sub">V&#8336; &rarr; &bull; V&#7527; &larr;</div>
+            <div class="metric-sub">$V_a \rightarrow \bullet V_b \leftarrow$</div>
           </div>
           <div class="metric-card">
-            <div class="metric-label">Avg. Shear Stress (&tau;&#8336;)</div>
+            <div class="metric-label">$(\tau_a)_{\text{avg}} \text{ (Plane } a\text{--}a\text{)}$</div>
             <div class="metric-value">${fmt(tauA, 2)} kPa</div>
-            <div class="metric-sub">Plane a&ndash;a (${fmt(Aa * 1e6, 0)} mm&sup2;)</div>
+            <div class="metric-sub">$A_a = ${fmt(Aa * 1e6, 0)}\text{ mm}^2$</div>
           </div>
           <div class="metric-card">
-            <div class="metric-label">Avg. Shear Stress (&tau;&#7527;)</div>
+            <div class="metric-label">$(\tau_b)_{\text{avg}} \text{ (Plane } b\text{--}b\text{)}$</div>
             <div class="metric-value">${fmt(tauB, 2)} kPa</div>
-            <div class="metric-sub">Plane b&ndash;b (${fmt(Ab * 1e6, 0)} mm&sup2;)</div>
+            <div class="metric-sub">$A_b = ${fmt(Ab * 1e6, 0)}\text{ mm}^2$</div>
           </div>
         `;
 
         renderMathIn(document.body);
       }
 
-      // Event Listeners
       [el.inputP, el.inputW, el.inputLa, el.inputLb].forEach((inp) => {
         inp.addEventListener("input", calculate);
         inp.addEventListener("change", calculate);
@@ -1140,6 +1289,10 @@
           el.inputLb.value = p.Lb;
           calculate();
         });
+      });
+
+      el.partChips.forEach((chip) => {
+        chip.addEventListener("click", () => selectPart(chip.dataset.part));
       });
 
       el.backLink.addEventListener("click", (e) => {
