@@ -123,6 +123,14 @@ const SOLVERS_DATA = [
     summary: "Interactive solver for Reinforced Concrete Design",
     url: "solvers/psrcd-01.html",
     openInNewTab: false
+  },
+  {
+    id: "pssteel-01",
+    course: "steel",
+    title: "CE Past Board: Eccentric Welded Connection",
+    summary: "Interactive solver for Principles of Steel Design",
+    url: "solvers/pssteel-01.html",
+    openInNewTab: false
   }
 ];
 
