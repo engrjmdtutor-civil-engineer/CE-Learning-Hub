@@ -21,10 +21,3 @@ A free static learning portal for civil engineering students and board exam revi
 * `solvers/` — Standalone interactive HTML solvers (e.g., `solvers/beam-solver.html`, `solvers/SSB-UDL.html`)
 * `assets/` — Static assets such as `assets/favicon.png` and `assets/profile.jpg`
 
-## Note on Search Visibility
-
-GitHub repository pages (`github.com/...`) often outrank new GitHub Pages sites at first because repositories already have strong domain authority. To help the **live site** appear first when people search:
-
-1. Keep the live GitHub Pages URL at the top of this `README.md` (already done above) and link it in your YouTube, Facebook, and LinkedIn bios.
-2. Submit `https://engrjmdtutor-civil-engineer.github.io/engr-jmd-hub/` and `sitemap.xml` in **Google Search Console**, and keep `robots.txt` updated.
-3. Use clear, topic-specific `<title>` tags and descriptions on `index.html` and each file in `solvers/`.
