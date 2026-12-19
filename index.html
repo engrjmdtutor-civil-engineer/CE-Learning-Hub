@@ -37,6 +37,9 @@
 
     .solver-search-wrap{margin-bottom:16px}
     .solver-tabs-wrap{margin-bottom:18px}
+
+    .profile-avatar-wrap{display:flex;justify-content:center;align-items:center;margin:4px auto 18px;padding:5px;border-radius:50%;background:linear-gradient(135deg,#0a192f 0%,#1d3557 55%,#facc15 100%);width:fit-content;box-shadow:0 8px 20px rgba(10,25,47,.14)}
+    .profile-avatar-wrap .profile-avatar{margin:0;border:3px solid #ffffff;box-shadow:none}
   </style>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
@@ -101,15 +104,17 @@
             <span class="home-tag home-tag--yellow">Creator Background</span>
             <h3>ENGR. JMD</h3>
           </div>
-          <img
-            class="profile-avatar"
-            src="assets/profile.jpg"
-            alt="Portrait of Engr. JMD"
-            width="168"
-            height="168"
-            loading="eager"
-            decoding="async"
-          />
+          <div class="profile-avatar-wrap">
+            <img
+              class="profile-avatar"
+              src="assets/profile.jpg"
+              alt="Portrait of Engr. JMD"
+              width="180"
+              height="180"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
           <div class="profile-bio">
             <p>I am a civil engineer and educator sharing clear, problem-focused video lectures across various CE courses.</p>
             <p>For some courses I am not primarily teaching, I will also add them here to assist students who are interested in studying those.</p>
