@@ -4,38 +4,36 @@ MODULE_GROUPS.mstc = [
   // ==========================================
   {
     id: "mstc-01",
-    course: "concrete",
-    moduleNumber: "Module 01",
-    title: "Design of Singlys Reinforced Beam",
-    youtubeId: "D5NzOWUxazA",
-    description:
-      "Covers strain and stress conditions for tension-controlled, transition-zone, and compression-controlled singly reinforced concrete beams, load combinations, and step-by-step flexural design and maximum reinforcement ratio calculations under NSCP provisions. Video created by Reignite Review Center (Reignite Review); credited to the original creator for educational reference.",
-    credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
+    course: "mstc",
+    moduleNumber: "Part 1",
+    title: "CE Past Board Exams (MSTC) | Looks Familiar Problems (Part 1)",
+    youtubeId: "2EUtTR5qo6E",
+    description: "Reviews 15 civil engineering licensure board exam refresher problems across applied mathematics, surveying, transportation and highway engineering, and construction management, covering geometry and trigonometry, probability, circular curves, benefit-cost ratio, equipment production, total resistance, tape corrections, horizontal distance from zenith angles, and queueing delays.",
     formulas: [
       {
-        name: "Balanced Steel Ratio",
-        equation: "$\\rho_b = \\dfrac{0.85 \\beta_1 f'_c}{f_y} \\left(\\dfrac{600}{600 + f_y}\\right) \\left(\\dfrac{d_t}{d}\\right)$",
-        note: "$f'_c$ and $f_y$ in $\\text{MPa}$, $d_t$ and $d$ in $\\text{mm}$, and $\\beta_1$ is the concrete stress-block depth factor."
+        name: "Horizontal Distance from Slope & Zenith Angle",
+        equation: "$D_H = S \\sin z$",
+        note: "Horizontal distance $D_H$ and slope distance $S$ in $\\text{m}$, with zenith angle $z$ in degrees ($^\\circ$)."
       },
       {
-        name: "Maximum Steel Ratio (Tension-Controlled)",
-        equation: "$\\rho_{\\max, TC} = \\dfrac{0.85 \\beta_1 f'_c}{f_y} \\left(\\dfrac{3}{8}\\right) \\left(\\dfrac{d_t}{d}\\right)$",
-        note: "Corresponds to outermost tension reinforcement strain $\\varepsilon_t \\ge 0.005$ and $\\phi = 0.90$."
+        name: "Tape Correction for Actual Length",
+        equation: "$L_{\\text{actual}} = L_{\\text{measured}} \\left(\\dfrac{L'}{L}\\right)$",
+        note: "Actual and measured lengths $L_{\\text{actual}}, L_{\\text{measured}}$ in $\\text{m}$, actual tape length $L'$ in $\\text{m}$, and nominal tape length $L$ in $\\text{m}$."
       },
       {
-        name: "Maximum Steel Ratio (Transition Limit)",
-        equation: "$\\rho_{\\max, tr} = \\dfrac{0.85 \\beta_1 f'_c}{f_y} \\left(\\dfrac{3}{7}\\right) \\left(\\dfrac{d_t}{d}\\right)$",
-        note: "Corresponds to outermost tension reinforcement strain $\\varepsilon_t = 0.004$."
+        name: "Total Resistance (Grade & Rolling)",
+        equation: "$R_T = R_r + R_g = (r_r \\pm 10 G) W$",
+        note: "Total resistance $R_T$ and weight $W$ in $\\text{kg}$ or $\\text{kN}$, rolling resistance factor $r_r$ in $\\text{kg}/\\text{t}$ (or $\\text{kN}/\\text{kN}$), and grade $G$ in percent ($\\text{\\%}$)."
       },
       {
-        name: "Required Reinforcement Ratio from Moment Strength",
-        equation: "$\\rho = \\dfrac{0.85 f'_c}{f_y} \\left(1 - \\sqrt{1 - \\dfrac{2 R_n}{0.85 f'_c}}\\right)$",
-        note: "Coefficient of resistance $R_n = \\dfrac{M_u}{\\phi b d^2}$ in $\\text{MPa}$, with $M_u$ in $\\text{N}\\cdot\\text{mm}$, $b$ and $d$ in $\\text{mm}$, and $A_s = \\rho b d$ in $\\text{mm}^2$."
+        name: "Equipment Production Rate",
+        equation: "$Q = V_c \\cdot N_c \\cdot E$",
+        note: "Production $Q$ in $\\text{m}^3/\\text{h}$ (LCM/h), volume per cycle $V_c$ in $\\text{m}^3$, cycles per hour $N_c$ in $\\text{cycles}/\\text{h}$, and job efficiency factor $E$ (dimensionless)."
       },
       {
-        name: "Design Flexural Strength",
-        equation: "$\\phi M_n = \\phi A_s f_y \\left(d - \\dfrac{a}{2}\\right)$",
-        note: "$\\phi M_n$ in $\\text{N}\\cdot\\text{mm}$ (divide by $10^6$ for $\\text{kN}\\cdot\\text{m}$), $A_s$ in $\\text{mm}^2$, $f_y$ in $\\text{MPa}$, $d$ in $\\text{mm}$, and equivalent stress block depth $a = \\dfrac{A_s f_y}{0.85 f'_c b}$ in $\\text{mm}$."
+        name: "Benefit-Cost Ratio",
+        equation: "$B/C = \\dfrac{PW_{\\text{benefits}}}{PW_{\\text{costs}}} = \\dfrac{EUAB}{EUAC}$",
+        note: "Present worth $PW$ and equivalent uniform annual values $EUAB, EUAC$ in monetary units at discount rate $i$ over project life $n$."
       }
     ]
   }
