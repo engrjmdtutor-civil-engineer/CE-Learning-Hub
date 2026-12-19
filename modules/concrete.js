@@ -144,8 +144,8 @@ MODULE_GROUPS.concrete = [
     id: "rcd-05",
     course: "concrete",
     moduleNumber: "Module 05",
-    title: "How to Analyze Doubly Reinforced Beams (Part 2)",
-    youtubeId: "BsexgjTpW3E",
+    title: "How to Analyze Doubly Reinforced Beams (Part 1)",
+    youtubeId: "bphaZIu2Wy8",
     description:
       "Walks through analysis of a doubly reinforced rectangular concrete beam with two layers of tension steel, covering force equilibrium, compression and tension steel stress checks, neutral axis recomputation, transition strength reduction factor, and ultimate moment capacity under NSCP provisions. Video created by Reignite Review Center (Reignite Review); credited to the original creator for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
@@ -176,7 +176,7 @@ MODULE_GROUPS.concrete = [
     id: "rcd-06",
     course: "concrete",
     moduleNumber: "Module 06",
-    title: "How to Analyze Doubly Reinforced Beams — Multi-Layer & Stress Check",
+    title: "HHow to Analyze Doubly Reinforced Beams (Part 2)",
     youtubeId: "BsexgjTpW3E",
     description:
       "Reinforces analysis of doubly reinforced concrete beams with multiple reinforcement layers and partial yielding checks, demonstrating how to solve for neutral axis depth $c$, evaluate $\\varepsilon_t$ and $\\phi$, and compute nominal and ultimate flexural strength under NSCP provisions. Video created by Reignite Review Center (Reignite Review); credited to the original creator for educational reference.",
