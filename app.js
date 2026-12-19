@@ -22,7 +22,10 @@ document.addEventListener("DOMContentLoaded", () => {
     typeof COURSES === "object" && COURSES !== null && !Array.isArray(COURSES)
       ? COURSES
       : {};
-  const modules = Array.isArray(MODULES_DATA) ? MODULES_DATA : [];
+  const modules =
+    typeof MODULES_DATA !== "undefined" && Array.isArray(MODULES_DATA)
+      ? MODULES_DATA
+      : [];
   let activeModuleId = null;
 
   // Cache & chunked-render state for Formula Sheets
@@ -607,10 +610,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if (axialCalcForm && axialResult) {
     axialCalcForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const P_kN = parseFloat(document.getElementById("axialP").value);
-      const A_mm2 = parseFloat(document.getElementById("axialA").value);
-      const L_m = parseFloat(document.getElementById("axialL").value);
-      const E_GPa = parseFloat(document.getElementById("axialE").value);
+      const P_kN = parseFloat(document.getElementById("axialP")?.value ?? "");
+      const A_mm2 = parseFloat(document.getElementById("axialA")?.value ?? "");
+      const L_m = parseFloat(document.getElementById("axialL")?.value ?? "");
+      const E_GPa = parseFloat(document.getElementById("axialE")?.value ?? "");
 
       if (
         !Number.isFinite(P_kN) ||
@@ -649,12 +652,12 @@ document.addEventListener("DOMContentLoaded", () => {
   if (steelCalcForm && steelResult) {
     steelCalcForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const Ag = parseFloat(document.getElementById("steelAg").value);
-      const t = parseFloat(document.getElementById("steelT").value);
-      const db = parseFloat(document.getElementById("steelDb").value);
-      const Fy = parseFloat(document.getElementById("steelFy").value);
+      const Ag = parseFloat(document.getElementById("steelAg")?.value ?? "");
+      const t = parseFloat(document.getElementById("steelT")?.value ?? "");
+      const db = parseFloat(document.getElementById("steelDb")?.value ?? "");
+      const Fy = parseFloat(document.getElementById("steelFy")?.value ?? "");
 
-      const nRaw = document.getElementById("steelN").value.trim();
+      const nRaw = (document.getElementById("steelN")?.value ?? "").trim();
       const nNum = Number(nRaw);
       const nValid = nRaw !== "" && Number.isInteger(nNum) && nNum >= 0;
 
@@ -846,4 +849,3 @@ document.addEventListener("DOMContentLoaded", () => {
     renderMath(document.body);
   });
 });
-
