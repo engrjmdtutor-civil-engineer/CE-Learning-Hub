@@ -105,10 +105,10 @@
       flex-shrink: 0;
       background: var(--accent);
       color: var(--navy-deep);
-      font-weight: 900;
-      font-size: 0.8rem;
-      letter-spacing: 0.04em;
-      padding: 0.38rem 0.7rem;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      padding: 0.36rem 0.68rem;
       border-radius: 8px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
       white-space: nowrap;
@@ -120,18 +120,19 @@
 
     .site-header h1 {
       margin: 0;
-      font-size: clamp(1.12rem, 2.2vw, 1.45rem);
+      font-size: clamp(1.1rem, 2.1vw, 1.42rem);
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.22;
       letter-spacing: -0.015em;
       color: #ffffff;
     }
 
     .header-subtitle {
-      margin: 0.2rem 0 0;
+      margin: 0.22rem 0 0;
       font-size: 0.82rem;
       font-weight: 500;
       color: #cbd5e1;
+      letter-spacing: 0.01em;
     }
 
     .header-actions {
@@ -165,7 +166,7 @@
     }
 
     .course-pill {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 800;
       color: var(--navy-deep);
       background: var(--accent);
@@ -211,7 +212,7 @@
     .solver-top-bar h2 {
       margin: 0;
       color: var(--navy-deep);
-      font-size: clamp(1.12rem, 2vw, 1.36rem);
+      font-size: clamp(1.1rem, 1.9vw, 1.32rem);
       font-weight: 800;
       letter-spacing: -0.015em;
     }
@@ -219,7 +220,7 @@
     .source-tag {
       display: inline-flex;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       background: var(--blue-soft);
       color: var(--blue);
       border: 1px solid var(--blue-border);
@@ -231,7 +232,7 @@
     .unit-badge {
       display: inline-flex;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--navy);
       background: var(--surface);
@@ -277,7 +278,7 @@
     }
 
     .schematic-title {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--navy-deep);
       letter-spacing: -0.01em;
@@ -297,22 +298,29 @@
       background: #ffffff;
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
+      user-select: none;
     }
 
     .svg-interactive {
       cursor: pointer;
       outline: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .svg-interactive .hover-ring {
+      transition: stroke 0.15s ease, stroke-width 0.15s ease, opacity 0.15s ease;
+      opacity: 0;
     }
 
     .svg-interactive:hover .hover-ring,
     .svg-interactive:focus-visible .hover-ring,
     .svg-interactive[data-selected="true"] .hover-ring {
       stroke: #facc15;
-      stroke-width: 2.8;
+      stroke-width: 2.6;
       opacity: 1;
     }
 
-    .svg-interactive[data-selected="true"] .select-glow {
+    .svg-interactive[data-selected="true"] {
       filter: url(#selectedGlow);
     }
 
@@ -321,10 +329,12 @@
       color: #f8fafc;
       border-left: 4px solid var(--accent);
       border-radius: var(--radius-sm);
-      padding: 0.58rem 0.8rem;
-      font-size: 0.81rem;
+      padding: 0.62rem 0.85rem;
+      font-size: 0.82rem;
       line-height: 1.5;
-      min-height: 2.85rem;
+      min-height: 2.95rem;
+      display: flex;
+      align-items: center;
     }
 
     .callout-strip .katex {
@@ -333,11 +343,11 @@
     }
 
     .diagram-caption {
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       color: var(--muted);
       padding-top: 0.55rem;
       border-top: 1px dashed var(--border);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     /* Right Column: Controls & Inputs */
@@ -354,7 +364,7 @@
 
     .section-kicker {
       margin: 0 0 0.65rem;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
@@ -374,7 +384,7 @@
       color: var(--navy-deep);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.28rem 0.72rem;
+      padding: 0.3rem 0.75rem;
       font-family: inherit;
       font-size: 0.75rem;
       font-weight: 700;
@@ -397,7 +407,7 @@
     .inputs-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.72rem 0.85rem;
+      gap: 0.78rem 0.88rem;
     }
 
     @media (max-width: 520px) {
@@ -409,12 +419,12 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 0.26rem;
+      gap: 0.28rem;
       min-width: 0;
     }
 
     .field-label-text {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--navy-deep);
       white-space: nowrap;
@@ -430,7 +440,7 @@
 
     input[type="number"] {
       width: 100%;
-      padding: 0.52rem 3.55rem 0.52rem 0.72rem;
+      padding: 0.54rem 3.55rem 0.54rem 0.72rem;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       font-size: 0.92rem;
@@ -479,13 +489,13 @@
 
     .summary-callout {
       margin: 0;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: #334155;
       background: var(--card);
       border: 1px solid var(--border-soft);
       border-left: 4px solid var(--accent-dark);
       border-radius: var(--radius-sm);
-      padding: 0.65rem 0.85rem;
+      padding: 0.68rem 0.88rem;
       line-height: 1.55;
     }
 
@@ -501,15 +511,13 @@
 
     .results-panel h3 {
       margin: 0 0 0.9rem;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--navy-deep);
       letter-spacing: -0.01em;
     }
 
     .steps-list {
-      position: static;
-      transform: none;
       margin: 0 0 1.25rem;
       padding: 0;
       list-style: none;
@@ -520,24 +528,22 @@
     }
 
     .steps-list li {
-      position: static;
-      transform: none;
       background: var(--card);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-sm);
-      padding: 0.75rem 0.95rem;
+      padding: 0.78rem 0.98rem;
       overflow-wrap: anywhere;
       user-select: text;
-      line-height: 1.68;
+      line-height: 1.7;
     }
 
     .step-badge {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 0.16rem 0.58rem;
+      padding: 0.18rem 0.6rem;
       border-radius: 999px;
       margin-right: 0.55rem;
       vertical-align: middle;
@@ -583,7 +589,7 @@
     .final-card {
       background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
       color: #ffffff;
-      padding: 0.9rem 1.05rem;
+      padding: 0.92rem 1.05rem;
       border-radius: var(--radius-md);
       border-bottom: 3px solid var(--accent);
       box-shadow: var(--shadow-box);
@@ -635,15 +641,15 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-cluster">
-        <span class="brand-badge">ENGR. JMD</span>
+        <span class="brand-badge">$\text{ENGR. JMD}$</span>
         <div class="header-titles">
-          <h1>Load Position for Equal Normal Stress in Member AC</h1>
-          <p class="header-subtitle">Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Problem Solver</p>
+          <h1>$\text{Load Position for Equal Normal Stress in Member } AC$</h1>
+          <p class="header-subtitle">$\text{Civil Engineering Lecture \& Formula Hub} \;\bullet\; \text{Interactive Problem Solver}$</p>
         </div>
       </div>
       <div class="header-actions">
-        <a href="../index.html#view-calculators" id="goBackBtn" class="back-btn" aria-label="Back to Interactive Problem Solvers">&larr; Back</a>
-        <span class="course-pill">Strength of Materials</span>
+        <a href="../index.html#view-calculators" id="goBackBtn" class="back-btn" aria-label="Back to Interactive Problem Solvers">$\leftarrow \text{Back}$</a>
+        <span class="course-pill">$\text{Strength of Materials}$</span>
       </div>
     </div>
   </header>
@@ -652,18 +658,18 @@
     <section class="solver-card" id="solver-equal-stress-position" aria-labelledby="card-title">
       <div class="solver-top-bar">
         <div class="card-title-wrap">
-          <h2 id="card-title">Member AC Equilibrium &amp; Equal Tensile/Compressive Stress</h2>
-          <span class="source-tag">Lecture Example &mdash; Average Normal Stress</span>
+          <h2 id="card-title">$\text{Member } AC \text{ Equilibrium \& Equal Tensile/Compressive Stress}$</h2>
+          <span class="source-tag">$\text{Lecture Example} - \text{Average Normal Stress}$</span>
         </div>
-        <span class="unit-badge">SI Units (N, kN, mm, mm&sup2;, MPa) &bull; +x &rarr;, +y &uarr;, +M &#8634;</span>
+        <span class="unit-badge">$\text{SI Units } (\text{N, kN, mm, mm}^2\text{, MPa}) \;\bullet\; +x\rightarrow,\; +y\uparrow,\; +M\circlearrowleft$</span>
       </div>
 
       <div class="upper-grid">
         <!-- Left Column: Interactive SVG Schematic -->
         <figure class="schematic-card">
           <div class="schematic-head">
-            <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
-            <span class="schematic-hint">Click or focus any joint, member, or load</span>
+            <span class="schematic-title">$\text{Interactive Schematic (Scales with Geometry)}$</span>
+            <span class="schematic-hint">$\text{Click or focus any joint, member, or arrow}$</span>
           </div>
 
           <svg
@@ -699,6 +705,9 @@
               <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
                 <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0a192f" flood-opacity="0.14" />
               </filter>
+              <filter id="selectedGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#facc15" flood-opacity="0.65" />
+              </filter>
             </defs>
 
             <!-- Panel Dividers & Headings -->
@@ -715,6 +724,7 @@
             <g
               id="partRodAB"
               class="svg-interactive"
+              data-part="partRodAB"
               tabindex="0"
               role="button"
               aria-pressed="false"
@@ -723,7 +733,7 @@
             >
               <line x1="76" y1="40" x2="76" y2="132" stroke="url(#rodGrad)" stroke-width="8" stroke-linecap="round" />
               <line x1="76" y1="40" x2="76" y2="132" stroke="#0f2942" stroke-width="1.1" stroke-dasharray="5,4" opacity="0.55" />
-              <line class="hover-ring" x1="76" y1="40" x2="76" y2="132" stroke="transparent" stroke-width="14" />
+              <line class="hover-ring" x1="76" y1="40" x2="76" y2="132" stroke="transparent" stroke-width="14" stroke-linecap="round" />
               <circle cx="76" cy="44" r="5" fill="url(#pinGrad)" stroke="#0f2942" stroke-width="1.4" />
               <text x="89" y="92" font-size="9.8" font-weight="800" fill="#1e56a0">Rod AB</text>
             </g>
@@ -732,6 +742,7 @@
             <g
               id="partMemberAC"
               class="svg-interactive"
+              data-part="partMemberAC"
               tabindex="0"
               role="button"
               aria-pressed="false"
@@ -764,16 +775,17 @@
             <g
               id="partLoadP"
               class="svg-interactive"
+              data-part="partLoadP"
               tabindex="0"
               role="button"
-              aria-pressed="false"
-              data-selected="false"
+              aria-pressed="true"
+              data-selected="true"
               aria-label="Vertical applied load P at distance x"
             >
               <line id="svgLoadLine" x1="176" y1="68" x2="176" y2="122" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" />
               <polygon id="svgLoadHead" points="176,126 171.5,117 180.5,117" fill="#dc2626" />
               <text id="svgLoadText" x="176" y="61" font-size="10" font-weight="800" fill="#dc2626" text-anchor="middle">P = 3.0 kN</text>
-              <rect id="svgLoadRing" class="hover-ring" x="164" y="48" width="24" height="82" rx="5" fill="none" stroke="transparent" />
+              <rect id="svgLoadRing" class="hover-ring" x="148" y="48" width="56" height="82" rx="6" fill="none" stroke="transparent" />
             </g>
 
             <!-- Dimension x (from A to P) -->
@@ -801,24 +813,57 @@
               <circle cx="348" cy="132" r="3.6" fill="#ffffff" stroke="#0f2942" stroke-width="1.4" />
               <text x="334" y="136" font-size="10" font-weight="800" fill="#0a192f">A</text>
 
-              <!-- FAB Upward Arrow -->
-              <line x1="348" y1="125" x2="348" y2="66" stroke="#1e56a0" stroke-width="2.5" stroke-linecap="round" />
-              <polygon points="348,61 344,70 352,70" fill="#1e56a0" />
-              <text id="fbdFABText" x="348" y="54" font-size="9.6" font-weight="800" fill="#1e56a0" text-anchor="middle">FAB = 1143 N</text>
+              <!-- FAB Upward Arrow (Interactive, synced with Rod AB) -->
+              <g
+                class="svg-interactive"
+                data-part="partRodAB"
+                tabindex="0"
+                role="button"
+                aria-pressed="false"
+                data-selected="false"
+                aria-label="Free-body force FAB in tie rod AB"
+              >
+                <line x1="348" y1="125" x2="348" y2="66" stroke="#1e56a0" stroke-width="2.5" stroke-linecap="round" />
+                <polygon points="348,61 344,70 352,70" fill="#1e56a0" />
+                <text id="fbdFABText" x="348" y="54" font-size="9.5" font-weight="800" fill="#1e56a0" text-anchor="middle">FAB = 1,143 N</text>
+                <rect class="hover-ring" x="328" y="42" width="44" height="86" rx="5" fill="none" stroke="transparent" />
+              </g>
 
-              <!-- Load P Downward Arrow -->
-              <line id="fbdPLine" x1="428" y1="68" x2="428" y2="121" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" />
-              <polygon id="fbdPHead" points="428,125 424,116 432,116" fill="#dc2626" />
-              <text id="fbdPText" x="428" y="61" font-size="9.6" font-weight="800" fill="#dc2626" text-anchor="middle">P = 3000 N</text>
+              <!-- Load P Downward Arrow (Interactive, synced with Load P) -->
+              <g
+                class="svg-interactive"
+                data-part="partLoadP"
+                tabindex="0"
+                role="button"
+                aria-pressed="true"
+                data-selected="true"
+                aria-label="Free-body applied load P"
+              >
+                <line id="fbdPLine" x1="428" y1="68" x2="428" y2="121" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" />
+                <polygon id="fbdPHead" points="428,125 424,116 432,116" fill="#dc2626" />
+                <text id="fbdPText" x="428" y="61" font-size="9.5" font-weight="800" fill="#dc2626" text-anchor="middle">P = 3,000 N</text>
+                <rect id="fbdPRing" class="hover-ring" x="398" y="48" width="60" height="80" rx="5" fill="none" stroke="transparent" />
+              </g>
 
-              <!-- FC Upward Reaction Arrow at C -->
-              <line x1="479" y1="214" x2="479" y2="167" stroke="#0f2942" stroke-width="2.5" stroke-linecap="round" />
-              <polygon points="479,163 475,172 483,172" fill="#0f2942" />
-              <text id="fbdFCText" x="479" y="229" font-size="9.6" font-weight="800" fill="#0f2942" text-anchor="middle">FC = 1857 N</text>
+              <!-- FC Upward Reaction Arrow at C (Interactive, synced with Member AC / Support C) -->
+              <g
+                class="svg-interactive"
+                data-part="partMemberAC"
+                tabindex="0"
+                role="button"
+                aria-pressed="false"
+                data-selected="false"
+                aria-label="Free-body bearing reaction FC at support C"
+              >
+                <line x1="479" y1="214" x2="479" y2="167" stroke="#0f2942" stroke-width="2.5" stroke-linecap="round" />
+                <polygon points="479,163 475,172 483,172" fill="#0f2942" />
+                <text id="fbdFCText" x="479" y="229" font-size="9.5" font-weight="800" fill="#0f2942" text-anchor="middle">FC = 1,857 N</text>
+                <rect class="hover-ring" x="448" y="160" width="58" height="76" rx="5" fill="none" stroke="transparent" />
+              </g>
 
               <!-- Dimension x on FBD -->
-              <line x1="348" y1="94" x2="428" y2="94" stroke="#64748b" stroke-width="1.2" />
-              <text id="fbdXLabel" x="388" y="90" font-size="9.2" font-weight="800" fill="#475569" text-anchor="middle">x</text>
+              <line id="fbdXLine" x1="348" y1="94" x2="428" y2="94" stroke="#64748b" stroke-width="1.2" />
+              <text id="fbdXLabel" x="388" y="90" font-size="9.1" font-weight="800" fill="#475569" text-anchor="middle">x = 124 mm</text>
 
               <!-- Dimension L on FBD -->
               <line x1="348" y1="194" x2="479" y2="194" stroke="#475569" stroke-width="1.2" />
@@ -829,61 +874,61 @@
           </svg>
 
           <div id="schematicCallout" class="callout-strip" aria-live="polite">
-            Click any element above to inspect its force, area, stress condition, and equilibrium contribution.
+            $\text{Click any element above to inspect its force, area, stress condition, and equilibrium contribution.}$
           </div>
 
           <figcaption class="diagram-caption">
-            Equal-stress condition $\sigma_{AB} = \sigma_C \Rightarrow \frac{F_{AB}}{A_{AB}} = \frac{F_C}{A_C}$ couples vertical equilibrium ($\sum F_y = 0$) and moment equilibrium ($\sum M_A = 0$) to solve for $F_{AB}$, $F_C$, and load position $x$.
+            $\text{Equal-stress condition: }\sigma_{AB} = \sigma_C \implies \dfrac{F_{AB}}{A_{AB}} = \dfrac{F_C}{A_C}\text{ couples }\sum F_y = 0\text{ and }\sum M_A = 0\text{ to solve for }F_{AB},\; F_C,\text{ and }x.$
           </figcaption>
         </figure>
 
         <!-- Right Column: Inputs & Presets -->
         <div class="controls-panel">
           <div>
-            <p class="section-kicker">Loads, Geometry &amp; Bearing Areas</p>
+            <p class="section-kicker">$\text{Loads, Geometry \& Bearing Areas}$</p>
 
             <div class="preset-row" role="group" aria-label="Quick Problem Presets">
               <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
-                Default (3 kN, 400/650 mm&sup2;)
+                $\text{Default }(3\,\text{kN},\; 400/650\,\text{mm}^2)$
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="equalAreas">
-                Equal Areas (500/500 mm&sup2;)
+                $\text{Equal Areas }(500/500\,\text{mm}^2)$
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="highLoad">
-                High Load (6 kN, L=200 mm)
+                $\text{High Load }(6\,\text{kN},\; L = 200\,\text{mm})$
               </button>
             </div>
 
             <div class="inputs-grid">
               <label class="field" for="inp-P">
-                <span class="field-label-text">Vertical Load, $P$</span>
+                <span class="field-label-text">$\text{Vertical Load, }P$</span>
                 <span class="input-box">
                   <input type="number" id="inp-P" inputmode="decimal" value="3.0" step="0.1" min="0.01" max="5000" />
-                  <span class="unit-tag">kN</span>
+                  <span class="unit-tag">$\text{kN}$</span>
                 </span>
               </label>
 
               <label class="field" for="inp-L">
-                <span class="field-label-text">Span Length $A$ to $C$, $L$</span>
+                <span class="field-label-text">$\text{Span Length }A\text{ to }C,\;L$</span>
                 <span class="input-box">
                   <input type="number" id="inp-L" inputmode="decimal" value="200" step="5" min="10" max="10000" />
-                  <span class="unit-tag">mm</span>
+                  <span class="unit-tag">$\text{mm}$</span>
                 </span>
               </label>
 
               <label class="field" for="inp-AAB">
-                <span class="field-label-text">Rod $AB$ Area, $A_{AB}$</span>
+                <span class="field-label-text">$\text{Rod }AB\text{ Area, }A_{AB}$</span>
                 <span class="input-box">
                   <input type="number" id="inp-AAB" inputmode="decimal" value="400" step="10" min="1" max="100000" />
-                  <span class="unit-tag">mm&sup2;</span>
+                  <span class="unit-tag">$\text{mm}^2$</span>
                 </span>
               </label>
 
               <label class="field" for="inp-AC">
-                <span class="field-label-text">Support $C$ Area, $A_C$</span>
+                <span class="field-label-text">$\text{Support }C\text{ Area, }A_C$</span>
                 <span class="input-box">
                   <input type="number" id="inp-AC" inputmode="decimal" value="650" step="10" min="1" max="100000" />
-                  <span class="unit-tag">mm&sup2;</span>
+                  <span class="unit-tag">$\text{mm}^2$</span>
                 </span>
               </label>
             </div>
@@ -892,36 +937,36 @@
           <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
 
           <p class="summary-callout">
-            <strong>Design Requirement:</strong> For a valid interior load position ($0 &lt; x &lt; L$), the vertical reaction $F_C$ must be positive so the moment equation $x = \dfrac{F_C L}{P}$ lies within the span $AC$.
+            $\textbf{Design Requirement: }\text{For a valid interior load position }(0 &lt; x &lt; L),\; F_C &gt; 0\text{ so that }x = \dfrac{F_C L}{P}\text{ lies within span }AC.$
           </p>
         </div>
       </div>
 
       <!-- Lower Results Panel -->
       <div class="results-panel" aria-live="polite">
-        <h3>Step-by-Step Equilibrium &amp; Equal-Stress Solution</h3>
+        <h3>$\text{Step-by-Step Equilibrium \& Equal-Stress Solution}$</h3>
         <ol id="stepsList" class="steps-list"></ol>
 
         <div class="final-grid">
           <div class="final-card">
-            <span class="final-label">Load Position from $A$ ($x$)</span>
-            <strong id="outX" class="final-value">&mdash;</strong>
-            <span id="outXSub" class="final-sub">&mdash;</span>
+            <span class="final-label">$\text{Load Position from }A\;(x)$</span>
+            <strong id="outX" class="final-value">$-$</strong>
+            <span id="outXSub" class="final-sub">$-$</span>
           </div>
           <div class="final-card">
-            <span class="final-label">Tie Rod Force ($F_{AB}$)</span>
-            <strong id="outFAB" class="final-value">&mdash;</strong>
-            <span id="outFABSub" class="final-sub">&mdash;</span>
+            <span class="final-label">$\text{Tie Rod Force }(F_{AB})$</span>
+            <strong id="outFAB" class="final-value">$-$</strong>
+            <span id="outFABSub" class="final-sub">$-$</span>
           </div>
           <div class="final-card">
-            <span class="final-label">Bearing Reaction ($F_C$)</span>
-            <strong id="outFC" class="final-value">&mdash;</strong>
-            <span id="outFCSub" class="final-sub">&mdash;</span>
+            <span class="final-label">$\text{Bearing Reaction }(F_C)$</span>
+            <strong id="outFC" class="final-value">$-$</strong>
+            <span id="outFCSub" class="final-sub">$-$</span>
           </div>
           <div class="final-card">
-            <span class="final-label">Equal Normal Stress ($\sigma$)</span>
-            <strong id="outSigma" class="final-value">&mdash;</strong>
-            <span id="outSigmaSub" class="final-sub">&mdash;</span>
+            <span class="final-label">$\text{Equal Normal Stress }(\sigma)$</span>
+            <strong id="outSigma" class="final-value">$-$</strong>
+            <span id="outSigmaSub" class="final-sub">$-$</span>
           </div>
         </div>
       </div>
@@ -1011,11 +1056,11 @@
         });
       }
 
-      function buildStepLi(badgeText, badgeVariant, latexHtml) {
+      function buildStepLi(badgeLatex, badgeVariant, latexHtml) {
         const li = document.createElement("li");
         const badge = document.createElement("span");
         badge.className = `step-badge ${badgeVariant === "yellow" ? "step-badge--yellow" : "step-badge--blue"}`;
-        badge.textContent = badgeText;
+        badge.textContent = badgeLatex;
 
         const body = document.createElement("span");
         body.className = "step-content";
@@ -1028,12 +1073,13 @@
       function clearFinalOutputs() {
         ["outX", "outFAB", "outFC", "outSigma"].forEach((id) => {
           const el = byId(id);
-          if (el) el.textContent = "—";
+          if (el) el.textContent = String.raw`$-$`;
         });
         ["outXSub", "outFABSub", "outFCSub", "outSigmaSub"].forEach((id) => {
           const el = byId(id);
-          if (el) el.textContent = "—";
+          if (el) el.textContent = String.raw`$-$`;
         });
+        renderMath(document.querySelector(".final-grid"));
       }
 
       function updateCallout() {
@@ -1047,7 +1093,7 @@
         const s = latestState;
         const map = {
           partRodAB: String.raw`$\textbf{Tie Rod AB (Tension): }A_{AB} = ${fmt(s.AAB, 0)}\,\text{mm}^2,\; F_{AB} = ${fmtComma(s.FAB, 0)}\,\text{N (T)},\; \sigma_{AB} = ${fmt(s.sigma, 2)}\,\text{MPa}.$`,
-          partMemberAC: String.raw`$\textbf{Member AC & Support C (Compression): }A_C = ${fmt(s.AC, 0)}\,\text{mm}^2,\; F_C = ${fmtComma(s.FC, 0)}\,\text{N (C)},\; \sigma_C = ${fmt(s.sigma, 2)}\,\text{MPa}.$`,
+          partMemberAC: String.raw`$\textbf{Member AC \& Support C (Compression): }A_C = ${fmt(s.AC, 0)}\,\text{mm}^2,\; F_C = ${fmtComma(s.FC, 0)}\,\text{N (C)},\; \sigma_C = ${fmt(s.sigma, 2)}\,\text{MPa}.$`,
           partLoadP: String.raw`$\textbf{Applied Load P: }P = ${fmt(s.P, 2)}\,\text{kN} = ${fmtComma(s.PN, 0)}\,\text{N}\;(\downarrow)\text{ at } x = ${fmt(s.x, 1)}\,\text{mm from } A.$`
         };
         box.textContent = map[selectedPart] || map.partLoadP;
@@ -1068,7 +1114,7 @@
         byId("svgLoadHead").setAttribute("points", `${xP},126 ${xP - 4.5},117 ${xP + 4.5},117`);
         byId("svgLoadText").setAttribute("x", xP);
         byId("svgLoadText").textContent = `P = ${fmt(s.P, 1)} kN`;
-        byId("svgLoadRing").setAttribute("x", xP - 12);
+        byId("svgLoadRing").setAttribute("x", xP - 28);
 
         byId("svgDimXLine").setAttribute("x2", xP);
         byId("svgDimXTick2").setAttribute("x1", xP);
@@ -1086,9 +1132,12 @@
         byId("fbdPHead").setAttribute("points", `${fP},125 ${fP - 4},116 ${fP + 4},116`);
         byId("fbdPText").setAttribute("x", fP);
         byId("fbdPText").textContent = `P = ${fmtComma(s.PN, 0)} N`;
+        byId("fbdPRing").setAttribute("x", fP - 30);
         byId("fbdFABText").textContent = `FAB = ${fmtComma(s.FAB, 0)} N`;
         byId("fbdFCText").textContent = `FC = ${fmtComma(s.FC, 0)} N`;
+        byId("fbdXLine").setAttribute("x2", fP);
         byId("fbdXLabel").setAttribute("x", (fA + fP) / 2);
+        byId("fbdXLabel").textContent = `x = ${fmt(s.x, 0)} mm`;
         byId("fbdLLabel").textContent = `${fmt(s.L, 0)} mm`;
       }
 
@@ -1137,24 +1186,24 @@
 
         const steps = [
           buildStepLi(
-            "Step 1 — Equilibrium Equations for Member AC",
+            String.raw`$\text{Step 1} - \text{Equilibrium Equations for Member } AC$`,
             "blue",
             String.raw`$+\uparrow\sum F_y = 0:\quad F_{AB} + F_C - ${fmtComma(PN, 0)}\,\text{N} = 0 \quad (1)$<br/>` +
               String.raw`$\circlearrowleft+\sum M_A = 0:\quad -(${fmtComma(PN, 0)}\,\text{N})x + F_C(${fmt(v.L, 0)}\,\text{mm}) = 0 \quad (2)$`
           ),
           buildStepLi(
-            "Step 2 — Equal Average Normal Stress Condition",
+            String.raw`$\text{Step 2} - \text{Equal Average Normal Stress Condition}$`,
             "yellow",
             String.raw`$\sigma = \dfrac{F_{AB}}{A_{AB}} = \dfrac{F_C}{A_C} \implies \dfrac{F_{AB}}{${fmt(v.AAB, 0)}\,\text{mm}^2} = \dfrac{F_C}{${fmt(v.AC, 0)}\,\text{mm}^2} \implies F_C = ${fmt(kArea, 4)}\,F_{AB}$`
           ),
           buildStepLi(
-            "Step 3 — Solve for Rod Force & Bearing Reaction",
+            String.raw`$\text{Step 3} - \text{Solve for Rod Force \& Bearing Reaction}$`,
             "blue",
             String.raw`$\text{Substitute into Eq. (1): } F_{AB}(1 + ${fmt(kArea, 4)}) = ${fmtComma(PN, 0)}\,\text{N}$<br/>` +
               String.raw`$F_{AB} = ${fmtComma(FAB, 0)}\,\text{N}\;\text{(T)}, \qquad F_C = ${fmtComma(FC, 0)}\,\text{N}\;\text{(C)}$`
           ),
           buildStepLi(
-            "Step 4 — Load Position x & Equal Normal Stress",
+            String.raw`$\text{Step 4} - \text{Load Position } x \text{ \& Equal Normal Stress}$`,
             "yellow",
             String.raw`$\text{From Eq. (2): } x = \dfrac{F_C L}{P} = \dfrac{(${fmtComma(FC, 0)}\,\text{N})(${fmt(v.L, 0)}\,\text{mm})}{${fmtComma(PN, 0)}\,\text{N}} = ${fmt(x, 1)}\,\text{mm}$<br/>` +
               String.raw`$\sigma_{AB} = \sigma_C = \dfrac{${fmtComma(FAB, 0)}\,\text{N}}{${fmt(v.AAB, 0)}\,\text{mm}^2} = ${fmt(sigma, 2)}\,\text{MPa}$`
@@ -1165,16 +1214,18 @@
         renderMath(stepsList);
 
         byId("outX").textContent = String.raw`$x = ${fmt(x, 1)}\,\text{mm}$`;
-        byId("outXSub").textContent = inSpan ? `Valid: 0 < x < ${fmt(v.L, 0)} mm` : "Outside span limits";
+        byId("outXSub").textContent = inSpan
+          ? String.raw`$\text{Valid: } 0 < x < ${fmt(v.L, 0)}\,\text{mm}$`
+          : String.raw`$\text{Outside span limits}$`;
 
         byId("outFAB").textContent = String.raw`$${fmtComma(FAB, 0)}\,\text{N}\;\text{(T)}$`;
-        byId("outFABSub").textContent = `Tension in Rod AB`;
+        byId("outFABSub").textContent = String.raw`$\text{Tension in Rod } AB$`;
 
         byId("outFC").textContent = String.raw`$${fmtComma(FC, 0)}\,\text{N}\;\text{(C)}$`;
-        byId("outFCSub").textContent = `Compression at Support C`;
+        byId("outFCSub").textContent = String.raw`$\text{Compression at Support } C$`;
 
         byId("outSigma").textContent = String.raw`$${fmt(sigma, 2)}\,\text{MPa}$`;
-        byId("outSigmaSub").textContent = `Equal in AB & C`;
+        byId("outSigmaSub").textContent = String.raw`$\text{Equal in } AB \text{ \& } C$`;
 
         renderMath(document.querySelector(".final-grid"));
         updateDiagram(latestState);
@@ -1182,9 +1233,10 @@
       }
 
       function selectPart(partId) {
+        if (!partId) return;
         selectedPart = partId;
         document.querySelectorAll(".svg-interactive").forEach((el) => {
-          const active = el.id === partId;
+          const active = (el.dataset.part || el.id) === partId;
           el.setAttribute("data-selected", String(active));
           el.setAttribute("aria-pressed", String(active));
         });
@@ -1193,11 +1245,12 @@
 
       function initSvg() {
         document.querySelectorAll(".svg-interactive").forEach((el) => {
-          el.addEventListener("click", () => selectPart(el.id));
+          const partId = el.dataset.part || el.id;
+          el.addEventListener("click", () => selectPart(partId));
           el.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              selectPart(el.id);
+              selectPart(partId);
             }
           });
         });
@@ -1244,6 +1297,7 @@
         });
 
         solve();
+        selectPart(selectedPart);
         renderMath(document.body);
       }
 
@@ -1257,3 +1311,4 @@
   </script>
 </body>
 </html>
+```[cite: 2]
