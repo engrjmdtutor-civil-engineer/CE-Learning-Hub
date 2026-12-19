@@ -9,8 +9,6 @@ const COURSES = {
 
 const MODULE_GROUPS = {};
 
-const MODULES_DATA = Object.values(MODULE_GROUPS).flat();
-
 const SOLVERS_DATA = [
   {
     id: "ssb-01",
@@ -194,11 +192,24 @@ function buildDataIndexes(modules, solvers) {
   };
 }
 
-const DATA_INDEXES = buildDataIndexes(MODULES_DATA, SOLVERS_DATA);
-const DATA_BY_ID = DATA_INDEXES.allById;
-const MODULES_BY_ID = DATA_INDEXES.modulesById;
-const SOLVERS_BY_ID = DATA_INDEXES.solversById;
-const MODULES_BY_COURSE = DATA_INDEXES.modulesByCourse;
-const SOLVERS_BY_COURSE = DATA_INDEXES.solversByCourse;
-const MODULE_SEARCH_INDEX = DATA_INDEXES.moduleSearchIndex;
-const SOLVER_SEARCH_INDEX = DATA_INDEXES.solverSearchIndex;
+let MODULES_DATA;
+let DATA_INDEXES;
+let DATA_BY_ID;
+let MODULES_BY_ID;
+let SOLVERS_BY_ID;
+let MODULES_BY_COURSE;
+let SOLVERS_BY_COURSE;
+let MODULE_SEARCH_INDEX;
+let SOLVER_SEARCH_INDEX;
+
+document.addEventListener("DOMContentLoaded", () => {
+  MODULES_DATA = Object.values(MODULE_GROUPS).flat();
+  DATA_INDEXES = buildDataIndexes(MODULES_DATA, SOLVERS_DATA);
+  DATA_BY_ID = DATA_INDEXES.allById;
+  MODULES_BY_ID = DATA_INDEXES.modulesById;
+  SOLVERS_BY_ID = DATA_INDEXES.solversById;
+  MODULES_BY_COURSE = DATA_INDEXES.modulesByCourse;
+  SOLVERS_BY_COURSE = DATA_INDEXES.solversByCourse;
+  MODULE_SEARCH_INDEX = DATA_INDEXES.moduleSearchIndex;
+  SOLVER_SEARCH_INDEX = DATA_INDEXES.solverSearchIndex;
+});
