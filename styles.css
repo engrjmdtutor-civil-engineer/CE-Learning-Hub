@@ -4,6 +4,7 @@
 
 :root {
   --navy-dark: #0a192f;
+  --navy-deep: #061120;
   --navy-mid: #112240;
   --navy-light: #1d3557;
   --yellow-accent: #facc15;
@@ -74,7 +75,7 @@ a:focus-visible {
   background-image:
     radial-gradient(640px 180px at 88% 0%, rgba(250, 204, 21, 0.14), transparent 65%),
     radial-gradient(520px 220px at 10% 100%, rgba(29, 53, 87, 0.65), transparent 70%),
-    linear-gradient(180deg, #061120 0%, var(--navy-dark) 52%, var(--navy-mid) 100%);
+    linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-dark) 52%, var(--navy-mid) 100%);
   color: var(--white);
   border-bottom: 4px solid var(--yellow-accent);
   padding: 20px 0;
@@ -257,8 +258,7 @@ a:focus-visible {
 }
 
 .home-hero {
-  background:
-    linear-gradient(180deg, var(--white) 0%, var(--surface-subtle) 100%);
+  background: linear-gradient(180deg, var(--white) 0%, var(--surface-subtle) 100%);
   border: 1px solid var(--border-color);
   border-left: 5px solid var(--yellow-accent);
   border-radius: var(--radius-lg);
@@ -269,17 +269,27 @@ a:focus-visible {
     0 6px 18px rgba(10, 25, 47, 0.07);
 }
 
-.home-eyebrow {
+.home-eyebrow,
+.home-tag {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--navy-dark);
-  background: var(--yellow-soft);
-  border: 1px solid var(--yellow-hover);
   padding: 4px 10px;
   border-radius: 999px;
+}
+
+.home-eyebrow,
+.home-tag--yellow {
+  background: var(--yellow-soft);
+  border: 1px solid var(--yellow-hover);
+}
+
+.home-tag--navy {
+  background: var(--hover-tint);
+  border: 1px solid var(--border-color);
 }
 
 .home-hero h2 {
@@ -346,26 +356,16 @@ a:focus-visible {
   color: var(--navy-dark);
 }
 
-.home-tag {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-
-.home-tag--yellow {
-  background: var(--yellow-soft);
-  color: var(--navy-dark);
-  border: 1px solid var(--yellow-hover);
-}
-
-.home-tag--navy {
-  background: var(--hover-tint);
-  color: var(--navy-dark);
-  border: 1px solid var(--border-color);
+.profile-avatar-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 4px auto 18px;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-light) 55%, var(--yellow-accent) 100%);
+  width: fit-content;
+  box-shadow: 0 8px 20px rgba(10, 25, 47, 0.14);
 }
 
 .profile-avatar {
@@ -376,11 +376,7 @@ a:focus-visible {
   object-fit: cover;
   object-position: center 20%;
   border-radius: 50%;
-  border: 3px solid var(--yellow-accent);
-  box-shadow:
-    0 0 0 4px var(--yellow-soft),
-    0 8px 18px rgba(10, 25, 47, 0.14);
-  margin: 4px auto 18px;
+  border: 3px solid var(--white);
   display: block;
 }
 
@@ -444,42 +440,36 @@ a:focus-visible {
 .profile-link.social-youtube {
   background-color: #cc0000;
   border-color: #cc0000;
-  color: var(--white);
 }
 
 .profile-link[href*="youtube.com"]:hover,
 .profile-link.social-youtube:hover {
   background-color: #a80000;
   border-color: #a80000;
-  color: var(--white);
 }
 
 .profile-link[href*="facebook.com"],
 .profile-link.social-facebook {
   background-color: #1466d6;
   border-color: #1466d6;
-  color: var(--white);
 }
 
 .profile-link[href*="facebook.com"]:hover,
 .profile-link.social-facebook:hover {
   background-color: #0f4fa8;
   border-color: #0f4fa8;
-  color: var(--white);
 }
 
 .profile-link[href*="linkedin.com"],
 .profile-link.social-linkedin {
   background-color: #0a66c2;
   border-color: #0a66c2;
-  color: var(--white);
 }
 
 .profile-link[href*="linkedin.com"]:hover,
 .profile-link.social-linkedin:hover {
   background-color: #004182;
   border-color: #004182;
-  color: var(--white);
 }
 
 .home-guide-box {
@@ -502,7 +492,6 @@ a:focus-visible {
 .home-guide-list {
   list-style: disc;
   padding-left: 18px;
-  margin-bottom: 0;
 }
 
 .home-guide-list li {
@@ -921,10 +910,7 @@ a:focus-visible {
     border-radius: var(--radius-lg);
   }
 
-  .home-hero {
-    padding: 18px;
-  }
-
+  .home-hero,
   .profile-card {
     padding: 18px;
   }
@@ -961,7 +947,7 @@ a:focus-visible {
    ========================================================================== */
 @media print {
   body {
-    background: #ffffff;
+    background: var(--white);
     color: #000000;
   }
 
@@ -978,7 +964,7 @@ a:focus-visible {
   }
 
   .site-header {
-    background: #ffffff !important;
+    background: var(--white) !important;
     background-image: none !important;
     box-shadow: none !important;
     color: #000000 !important;
@@ -991,7 +977,7 @@ a:focus-visible {
   }
 
   .brand-badge {
-    background: #ffffff !important;
+    background: var(--white) !important;
     box-shadow: none !important;
     color: #000000 !important;
     border: 1px solid #000000;
@@ -1018,7 +1004,7 @@ a:focus-visible {
   }
 
   .badge {
-    background: #ffffff !important;
+    background: var(--white) !important;
     color: #000000 !important;
     border: 1px solid #000000;
   }
