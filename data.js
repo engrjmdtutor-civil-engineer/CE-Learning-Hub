@@ -136,7 +136,7 @@ const SOLVERS_DATA = [
     id: "pssom-01",
     course: "strength",
     title: "P1: Normal Stress",
-    summary: "Solvefor Maximum Average Normal Stress in a bar under axial loading.",
+    summary: "Solve for Maximum Average Normal Stress in a bar under axial loading.",
     url: "solvers/pssom-01.html",
     openInNewTab: false
   },
