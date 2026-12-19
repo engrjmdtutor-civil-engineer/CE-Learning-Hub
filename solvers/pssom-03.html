@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta
+    name="description"
+    content="Interactive Strength of Materials solver: Determine load position x on member AC so average compressive stress at support C equals average tensile stress in tie rod AB."
+  />
+  <title>Load Position for Equal Normal Stress in Member AC — ENGR. JMD</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Cline x1='16' y1='12' x2='16' y2='36' stroke='%23cbd5e1' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='14' y='34' width='38' height='7' rx='2' fill='%2394a3b8'/%3E%3Crect x='46' y='41' width='6' height='13' fill='%2394a3b8'/%3E%3Cline x1='32' y1='14' x2='32' y2='31' stroke='%23facc15' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpolygon points='32,34 27,27 37,27' fill='%23facc15'/%3E%3Ccircle cx='16' cy='36' r='4' fill='%23facc15'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-deep: #0a192f;
+      --blue: #1e56a0;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --accent: #facc15;
+      --accent-dark: #f4b400;
+      --accent-soft: #fef9c3;
+      --accent-border: #fde047;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --error: #b91c1c;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-card: 0 12px 32px rgba(10, 25, 47, 0.06), 0 2px 6px rgba(10, 25, 47, 0.04);
+      --shadow-box: 0 6px 16px rgba(10, 25, 47, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(30, 86, 160, 0.05), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* Top Header Bar */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      color: #ffffff;
+      padding: 1.15rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 4px 18px rgba(10, 25, 47, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1.25rem;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      flex-shrink: 0;
+      background: var(--accent);
+      color: var(--navy-deep);
+      font-weight: 900;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+    }
+
+    .header-titles {
+      min-width: 0;
+    }
+
+    .site-header h1 {
+      margin: 0;
+      font-size: clamp(1.12rem, 2.2vw, 1.45rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .header-subtitle {
+      margin: 0.2rem 0 0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .back-btn {
+      appearance: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent);
+      color: var(--navy-deep);
+    }
+
+    .course-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      background: var(--accent);
+      padding: 0.34rem 0.8rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* Main Container & Card */
+    main {
+      max-width: 1140px;
+      margin: 1.75rem auto;
+      padding: 0 1rem 3.5rem;
+    }
+
+    .solver-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: clamp(1.2rem, 2.8vw, 1.9rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .solver-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 1.05rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 0.75rem;
+    }
+
+    .solver-top-bar h2 {
+      margin: 0;
+      color: var(--navy-deep);
+      font-size: clamp(1.12rem, 2vw, 1.36rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .unit-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Two-Column Grid */
+    .upper-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .upper-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Column: Interactive Schematic */
+    .schematic-card {
+      margin: 0;
+      background: linear-gradient(180deg, #fcfdff 0%, #f3f6fa 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .schematic-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem 0.75rem;
+    }
+
+    .schematic-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.01em;
+    }
+
+    .schematic-hint {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .schematic-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .svg-interactive {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .svg-interactive:hover .hover-ring,
+    .svg-interactive:focus-visible .hover-ring,
+    .svg-interactive[data-selected="true"] .hover-ring {
+      stroke: #facc15;
+      stroke-width: 2.8;
+      opacity: 1;
+    }
+
+    .svg-interactive[data-selected="true"] .select-glow {
+      filter: url(#selectedGlow);
+    }
+
+    .callout-strip {
+      background: var(--navy-deep);
+      color: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 0.58rem 0.8rem;
+      font-size: 0.81rem;
+      line-height: 1.5;
+      min-height: 2.85rem;
+    }
+
+    .callout-strip .katex {
+      color: var(--accent);
+      font-size: 0.96em;
+    }
+
+    .diagram-caption {
+      font-size: 0.77rem;
+      color: var(--muted);
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--border);
+      line-height: 1.5;
+    }
+
+    /* Right Column: Controls & Inputs */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.95rem;
+    }
+
+    .section-kicker {
+      margin: 0 0 0.65rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .preset-btn {
+      appearance: none;
+      background: var(--card);
+      color: var(--navy-deep);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.28rem 0.72rem;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .preset-btn.is-active {
+      background: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: var(--accent);
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.72rem 0.85rem;
+    }
+
+    @media (max-width: 520px) {
+      .inputs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.26rem;
+      min-width: 0;
+    }
+
+    .field-label-text {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 0.52rem 3.55rem 0.52rem 0.72rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--navy-deep);
+      background: var(--card);
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="number"]:hover {
+      border-color: #94a3b8;
+    }
+
+    input[type="number"]:focus-visible {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.14);
+    }
+
+    .unit-tag {
+      position: absolute;
+      right: 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .validation-box {
+      color: var(--error);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--error);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.8rem;
+      font-weight: 700;
+      font-size: 0.81rem;
+      display: none;
+    }
+
+    .validation-box.is-visible {
+      display: block;
+    }
+
+    .summary-callout {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #334155;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--accent-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      line-height: 1.55;
+    }
+
+    /* Lower Results Panel */
+    .results-panel {
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--blue);
+      padding: 1.25rem 1.35rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .results-panel h3 {
+      margin: 0 0 0.9rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.01em;
+    }
+
+    .steps-list {
+      position: static;
+      transform: none;
+      margin: 0 0 1.25rem;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.91rem;
+      color: #1e293b;
+    }
+
+    .steps-list li {
+      position: static;
+      transform: none;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.95rem;
+      overflow-wrap: anywhere;
+      user-select: text;
+      line-height: 1.68;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+      margin-right: 0.55rem;
+      vertical-align: middle;
+    }
+
+    .step-badge--blue {
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+    }
+
+    .step-badge--yellow {
+      color: #854d0e;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .step-content {
+      display: inline;
+      overflow-wrap: anywhere;
+      user-select: text;
+    }
+
+    /* Final Metric Cards */
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 900px) {
+      .final-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .final-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .final-card {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      color: #ffffff;
+      padding: 0.9rem 1.05rem;
+      border-radius: var(--radius-md);
+      border-bottom: 3px solid var(--accent);
+      box-shadow: var(--shadow-box);
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+    }
+
+    .final-label {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .final-value {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      min-height: 1.5rem;
+    }
+
+    .final-sub {
+      font-size: 0.73rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .final-card .katex {
+      color: inherit;
+      font-size: 0.97em;
+    }
+
+    .katex {
+      font-size: 1.01em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-cluster">
+        <span class="brand-badge">ENGR. JMD</span>
+        <div class="header-titles">
+          <h1>Load Position for Equal Normal Stress in Member AC</h1>
+          <p class="header-subtitle">Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Problem Solver</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="../index.html#view-calculators" id="goBackBtn" class="back-btn" aria-label="Back to Interactive Problem Solvers">&larr; Back</a>
+        <span class="course-pill">Strength of Materials</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="solver-card" id="solver-equal-stress-position" aria-labelledby="card-title">
+      <div class="solver-top-bar">
+        <div class="card-title-wrap">
+          <h2 id="card-title">Member AC Equilibrium &amp; Equal Tensile/Compressive Stress</h2>
+          <span class="source-tag">Lecture Example &mdash; Average Normal Stress</span>
+        </div>
+        <span class="unit-badge">SI Units (N, kN, mm, mm&sup2;, MPa) &bull; +x &rarr;, +y &uarr;, +M &#8634;</span>
+      </div>
+
+      <div class="upper-grid">
+        <!-- Left Column: Interactive SVG Schematic -->
+        <figure class="schematic-card">
+          <div class="schematic-head">
+            <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
+            <span class="schematic-hint">Click or focus any joint, member, or load</span>
+          </div>
+
+          <svg
+            id="memberACSvg"
+            viewBox="0 0 510 264"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Member AC supported by vertical tie rod AB at left and smooth bearing pad C at right, with downward vertical load P at distance x and free-body diagram on the right."
+          >
+            <defs>
+              <pattern id="concreteHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.35" />
+              </pattern>
+              <linearGradient id="ceilingGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <linearGradient id="rodGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="45%" stop-color="#f1f5f9" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+              <linearGradient id="memberGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#cbd5e1" />
+                <stop offset="35%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+              <radialGradient id="pinGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="60%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </radialGradient>
+              <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0a192f" flood-opacity="0.14" />
+              </filter>
+            </defs>
+
+            <!-- Panel Dividers & Headings -->
+            <text x="164" y="17" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Physical Assembly</text>
+            <line x1="322" y1="10" x2="322" y2="254" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="4,4" />
+            <text x="415" y="17" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Free-Body Diagram (Member AC)</text>
+
+            <!-- Ceiling Anchor B -->
+            <rect x="34" y="26" width="84" height="14" rx="2" fill="url(#ceilingGrad)" stroke="#0f2942" stroke-width="1.4" />
+            <rect x="34" y="26" width="84" height="14" fill="url(#concreteHatch)" opacity="0.45" />
+            <text x="58" y="54" font-size="10.5" font-weight="800" fill="#0a192f">B</text>
+
+            <!-- Tie Rod AB (Interactive) -->
+            <g
+              id="partRodAB"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              data-selected="false"
+              aria-label="Vertical tie rod AB in tension"
+            >
+              <line x1="76" y1="40" x2="76" y2="132" stroke="url(#rodGrad)" stroke-width="8" stroke-linecap="round" />
+              <line x1="76" y1="40" x2="76" y2="132" stroke="#0f2942" stroke-width="1.1" stroke-dasharray="5,4" opacity="0.55" />
+              <line class="hover-ring" x1="76" y1="40" x2="76" y2="132" stroke="transparent" stroke-width="14" />
+              <circle cx="76" cy="44" r="5" fill="url(#pinGrad)" stroke="#0f2942" stroke-width="1.4" />
+              <text x="89" y="92" font-size="9.8" font-weight="800" fill="#1e56a0">Rod AB</text>
+            </g>
+
+            <!-- Tapered Member AC & Base Pad C (Interactive) -->
+            <g
+              id="partMemberAC"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              data-selected="false"
+              aria-label="Member AC with bearing support C"
+              filter="url(#dropShadow)"
+            >
+              <!-- Tapered beam body -->
+              <polygon
+                points="72,126 278,126 278,176 261,176 258,154 72,140"
+                fill="url(#memberGrad)"
+                stroke="#0f2942"
+                stroke-width="1.6"
+              />
+              <!-- Bearing foot C -->
+              <rect x="256" y="176" width="28" height="9" rx="1.5" fill="#64748b" stroke="#0f2942" stroke-width="1.4" />
+              <!-- Ground / Bearing Pad under C -->
+              <rect x="242" y="185" width="56" height="10" rx="2" fill="#cbd5e1" stroke="#0f2942" stroke-width="1.4" />
+              <rect x="242" y="185" width="56" height="10" fill="url(#concreteHatch)" opacity="0.5" />
+              <rect class="hover-ring" x="68" y="122" width="232" height="77" rx="6" fill="none" stroke="transparent" />
+              <text x="56" y="146" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="end">A</text>
+              <text x="292" y="168" font-size="10.5" font-weight="800" fill="#0a192f">C</text>
+            </g>
+
+            <!-- Pin A -->
+            <circle cx="76" cy="133" r="5.3" fill="url(#pinGrad)" stroke="#0f2942" stroke-width="1.5" />
+            <circle cx="76" cy="133" r="1.8" fill="#facc15" />
+
+            <!-- Applied Load P at position x (Interactive) -->
+            <g
+              id="partLoadP"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              data-selected="false"
+              aria-label="Vertical applied load P at distance x"
+            >
+              <line id="svgLoadLine" x1="176" y1="68" x2="176" y2="122" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" />
+              <polygon id="svgLoadHead" points="176,126 171.5,117 180.5,117" fill="#dc2626" />
+              <text id="svgLoadText" x="176" y="61" font-size="10" font-weight="800" fill="#dc2626" text-anchor="middle">P = 3.0 kN</text>
+              <rect id="svgLoadRing" class="hover-ring" x="164" y="48" width="24" height="82" rx="5" fill="none" stroke="transparent" />
+            </g>
+
+            <!-- Dimension x (from A to P) -->
+            <line id="svgDimXLine" x1="76" y1="212" x2="176" y2="212" stroke="#1e56a0" stroke-width="1.35" />
+            <line x1="76" y1="145" x2="76" y2="239" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+            <line id="svgDimXTick1" x1="76" y1="207" x2="76" y2="217" stroke="#1e56a0" stroke-width="1.35" />
+            <line id="svgDimXTick2" x1="176" y1="130" x2="176" y2="217" stroke="#1e56a0" stroke-width="1.35" />
+            <text id="svgDimXLabel" x="126" y="207" font-size="9.6" font-weight="800" fill="#1e56a0" text-anchor="middle">x = 124 mm</text>
+
+            <!-- Dimension L (span A to C) -->
+            <line x1="76" y1="234" x2="270" y2="234" stroke="#0f2942" stroke-width="1.4" />
+            <line x1="270" y1="196" x2="270" y2="239" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+            <line x1="76" y1="229" x2="76" y2="239" stroke="#0f2942" stroke-width="1.4" />
+            <line x1="270" y1="229" x2="270" y2="239" stroke="#0f2942" stroke-width="1.4" />
+            <text id="svgDimLLabel" x="173" y="248" font-size="9.8" font-weight="800" fill="#0f2942" text-anchor="middle">L = 200 mm</text>
+
+            <!-- Right Panel: Free-Body Diagram of Member AC -->
+            <g id="fbdLayer">
+              <polygon
+                points="344,126 486,126 486,162 473,162 471,144 344,137"
+                fill="#e2e8f0"
+                stroke="#0f2942"
+                stroke-width="1.5"
+              />
+              <circle cx="348" cy="132" r="3.6" fill="#ffffff" stroke="#0f2942" stroke-width="1.4" />
+              <text x="334" y="136" font-size="10" font-weight="800" fill="#0a192f">A</text>
+
+              <!-- FAB Upward Arrow -->
+              <line x1="348" y1="125" x2="348" y2="66" stroke="#1e56a0" stroke-width="2.5" stroke-linecap="round" />
+              <polygon points="348,61 344,70 352,70" fill="#1e56a0" />
+              <text id="fbdFABText" x="348" y="54" font-size="9.6" font-weight="800" fill="#1e56a0" text-anchor="middle">FAB = 1143 N</text>
+
+              <!-- Load P Downward Arrow -->
+              <line id="fbdPLine" x1="428" y1="68" x2="428" y2="121" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" />
+              <polygon id="fbdPHead" points="428,125 424,116 432,116" fill="#dc2626" />
+              <text id="fbdPText" x="428" y="61" font-size="9.6" font-weight="800" fill="#dc2626" text-anchor="middle">P = 3000 N</text>
+
+              <!-- FC Upward Reaction Arrow at C -->
+              <line x1="479" y1="214" x2="479" y2="167" stroke="#0f2942" stroke-width="2.5" stroke-linecap="round" />
+              <polygon points="479,163 475,172 483,172" fill="#0f2942" />
+              <text id="fbdFCText" x="479" y="229" font-size="9.6" font-weight="800" fill="#0f2942" text-anchor="middle">FC = 1857 N</text>
+
+              <!-- Dimension x on FBD -->
+              <line x1="348" y1="94" x2="428" y2="94" stroke="#64748b" stroke-width="1.2" />
+              <text id="fbdXLabel" x="388" y="90" font-size="9.2" font-weight="800" fill="#475569" text-anchor="middle">x</text>
+
+              <!-- Dimension L on FBD -->
+              <line x1="348" y1="194" x2="479" y2="194" stroke="#475569" stroke-width="1.2" />
+              <line x1="348" y1="142" x2="348" y2="199" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+              <line x1="479" y1="165" x2="479" y2="199" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+              <text id="fbdLLabel" x="414" y="207" font-size="9.4" font-weight="800" fill="#475569" text-anchor="middle">200 mm</text>
+            </g>
+          </svg>
+
+          <div id="schematicCallout" class="callout-strip" aria-live="polite">
+            Click any element above to inspect its force, area, stress condition, and equilibrium contribution.
+          </div>
+
+          <figcaption class="diagram-caption">
+            Equal-stress condition $\sigma_{AB} = \sigma_C \Rightarrow \frac{F_{AB}}{A_{AB}} = \frac{F_C}{A_C}$ couples vertical equilibrium ($\sum F_y = 0$) and moment equilibrium ($\sum M_A = 0$) to solve for $F_{AB}$, $F_C$, and load position $x$.
+          </figcaption>
+        </figure>
+
+        <!-- Right Column: Inputs & Presets -->
+        <div class="controls-panel">
+          <div>
+            <p class="section-kicker">Loads, Geometry &amp; Bearing Areas</p>
+
+            <div class="preset-row" role="group" aria-label="Quick Problem Presets">
+              <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
+                Default (3 kN, 400/650 mm&sup2;)
+              </button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="equalAreas">
+                Equal Areas (500/500 mm&sup2;)
+              </button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="highLoad">
+                High Load (6 kN, 200 mm)
+              </button>
+            </div>
+
+            <div class="inputs-grid">
+              <label class="field" for="inp-P">
+                <span class="field-label-text">Vertical Load, $P$</span>
+                <span class="input-box">
+                  <input type="number" id="inp-P" inputmode="decimal" value="3.0" step="0.1" min="0.01" max="5000" />
+                  <span class="unit-tag">kN</span>
+                </span>
+              </label>
+
+              <label class="field" for="inp-L">
+                <span class="field-label-text">Span Length $A$ to $C$, $L$</span>
+                <span class="input-box">
+                  <input type="number" id="inp-L" inputmode="decimal" value="200" step="5" min="10" max="10000" />
+                  <span class="unit-tag">mm</span>
+                </span>
+              </label>
+
+              <label class="field" for="inp-AAB">
+                <span class="field-label-text">Rod $AB$ Area, $A_{AB}$</span>
+                <span class="input-box">
+                  <input type="number" id="inp-AAB" inputmode="decimal" value="400" step="10" min="1" max="100000" />
+                  <span class="unit-tag">mm&sup2;</span>
+                </span>
+              </label>
+
+              <label class="field" for="inp-AC">
+                <span class="field-label-text">Support $C$ Area, $A_C$</span>
+                <span class="input-box">
+                  <input type="number" id="inp-AC" inputmode="decimal" value="650" step="10" min="1" max="100000" />
+                  <span class="unit-tag">mm&sup2;</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
+
+          <p class="summary-callout">
+            <strong>Design Requirement:</strong> For a valid interior load position ($0 &lt; x &lt; L$), the vertical reaction $F_C$ must be positive so the moment equation $x = \dfrac{F_C L}{P}$ lies within the span $AC$.
+          </p>
+        </div>
+      </div>
+
+      <!-- Lower Results Panel -->
+      <div class="results-panel" aria-live="polite">
+        <h3>Step-by-Step Equilibrium &amp; Equal-Stress Solution</h3>
+        <ol id="stepsList" class="steps-list"></ol>
+
+        <div class="final-grid">
+          <div class="final-card">
+            <span class="final-label">Load Position from $A$ ($x$)</span>
+            <strong id="outX" class="final-value">&mdash;</strong>
+            <span id="outXSub" class="final-sub">&mdash;</span>
+          </div>
+          <div class="final-card">
+            <span class="final-label">Tie Rod Force ($F_{AB}$)</span>
+            <strong id="outFAB" class="final-value">&mdash;</strong>
+            <span id="outFABSub" class="final-sub">&mdash;</span>
+          </div>
+          <div class="final-card">
+            <span class="final-label">Bearing Reaction ($F_C$)</span>
+            <strong id="outFC" class="final-value">&mdash;</strong>
+            <span id="outFCSub" class="final-sub">&mdash;</span>
+          </div>
+          <div class="final-card">
+            <span class="final-label">Equal Normal Stress ($\sigma$)</span>
+            <strong id="outSigma" class="final-value">&mdash;</strong>
+            <span id="outSigmaSub" class="final-sub">&mdash;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const EPS = 1e-9;
+
+      const PRESETS = {
+        default:    { P: 3.0, L: 200, AAB: 400, AC: 650 },
+        equalAreas: { P: 3.0, L: 200, AAB: 500, AC: 500 },
+        highLoad:   { P: 6.0, L: 200, AAB: 400, AC: 650 }
+      };
+
+      const INPUT_IDS = ["inp-P", "inp-L", "inp-AAB", "inp-AC"];
+
+      const byId = (id) => document.getElementById(id);
+      const fmt = (val, dec = 2) => (Math.abs(val) < EPS ? 0 : val).toFixed(dec);
+      const fmtComma = (val, dec = 0) =>
+        (Math.abs(val) < EPS ? 0 : val).toLocaleString("en-US", {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
+
+      let selectedPart = "partLoadP";
+      let latestState = null;
+
+      function renderMath(targetEl) {
+        if (!targetEl) return;
+        const attempt = (retriesLeft) => {
+          if (typeof window.renderMathInElement === "function") {
+            window.renderMathInElement(targetEl, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false }
+              ],
+              throwOnError: false
+            });
+          } else if (retriesLeft > 0) {
+            setTimeout(() => attempt(retriesLeft - 1), 60);
+          }
+        };
+        attempt(15);
+      }
+
+      function readInputs() {
+        return {
+          P: Number.parseFloat(byId("inp-P").value),
+          L: Number.parseFloat(byId("inp-L").value),
+          AAB: Number.parseFloat(byId("inp-AAB").value),
+          AC: Number.parseFloat(byId("inp-AC").value)
+        };
+      }
+
+      function validateInputs(v) {
+        for (const val of Object.values(v)) {
+          if (!Number.isFinite(val)) {
+            return String.raw`$\text{Please enter valid numeric values in all fields.}$`;
+          }
+        }
+        if (v.P <= 0) return String.raw`$\text{Vertical load } P \text{ must be greater than } 0\,\text{kN}.$`;
+        if (v.L <= 0) return String.raw`$\text{Span length } L \text{ must be greater than } 0\,\text{mm}.$`;
+        if (v.AAB <= 0 || v.AC <= 0) {
+          return String.raw`$\text{Cross-sectional areas } A_{AB} \text{ and } A_C \text{ must be greater than } 0\,\text{mm}^2.$`;
+        }
+        return "";
+      }
+
+      function syncPresetButtons(v) {
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          const p = PRESETS[btn.dataset.preset];
+          const match =
+            p &&
+            Math.abs(v.P - p.P) < EPS &&
+            Math.abs(v.L - p.L) < EPS &&
+            Math.abs(v.AAB - p.AAB) < EPS &&
+            Math.abs(v.AC - p.AC) < EPS;
+          btn.classList.toggle("is-active", Boolean(match));
+          btn.setAttribute("aria-pressed", String(Boolean(match)));
+        });
+      }
+
+      function buildStepLi(badgeText, badgeVariant, latexHtml) {
+        const li = document.createElement("li");
+        const badge = document.createElement("span");
+        badge.className = `step-badge ${badgeVariant === "yellow" ? "step-badge--yellow" : "step-badge--blue"}`;
+        badge.textContent = badgeText;
+
+        const body = document.createElement("span");
+        body.className = "step-content";
+        body.innerHTML = latexHtml;
+
+        li.append(badge, body);
+        return li;
+      }
+
+      function updateCallout() {
+        const box = byId("schematicCallout");
+        if (!box) return;
+        if (!latestState) {
+          box.textContent = String.raw`$\text{Enter valid loads, span } L\text{, and areas to inspect.}$`;
+          renderMath(box);
+          return;
+        }
+        const s = latestState;
+        const map = {
+          partRodAB: String.raw`$\textbf{Tie Rod AB (Tension): }A_{AB} = ${fmt(s.AAB, 0)}\,\text{mm}^2,\; F_{AB} = ${fmtComma(s.FAB, 0)}\,\text{N (T)},\; \sigma_{AB} = ${fmt(s.sigma, 2)}\,\text{MPa}.$`,
+          partMemberAC: String.raw`$\textbf{Member AC & Support C (Compression): }A_C = ${fmt(s.AC, 0)}\,\text{mm}^2,\; F_C = ${fmtComma(s.FC, 0)}\,\text{N (C)},\; \sigma_C = ${fmt(s.sigma, 2)}\,\text{MPa}.$`,
+          partLoadP: String.raw`$\textbf{Applied Load P: }P = ${fmt(s.P, 2)}\,\text{kN} = ${fmtComma(s.PN, 0)}\,\text{N}\;(\downarrow)\text{ at } x = ${fmt(s.x, 1)}\,\text{mm from } A.$`
+        };
+        box.textContent = map[selectedPart] || map.partLoadP;
+        renderMath(box);
+      }
+
+      function updateDiagram(s) {
+        if (!s) return;
+
+        // Clamp ratio visually inside [0.12, 0.88] so arrows stay legible
+        const ratio = Math.max(0.12, Math.min(0.88, s.x / s.L));
+        const xA = 76;
+        const xC = 270;
+        const xP = xA + ratio * (xC - xA);
+
+        byId("svgLoadLine").setAttribute("x1", xP);
+        byId("svgLoadLine").setAttribute("x2", xP);
+        byId("svgLoadHead").setAttribute("points", `${xP},126 ${xP - 4.5},117 ${xP + 4.5},117`);
+        byId("svgLoadText").setAttribute("x", xP);
+        byId("svgLoadText").textContent = `P = ${fmt(s.P, 1)} kN`;
+        byId("svgLoadRing").setAttribute("x", xP - 12);
+
+        byId("svgDimXLine").setAttribute("x2", xP);
+        byId("svgDimXTick2").setAttribute("x1", xP);
+        byId("svgDimXTick2").setAttribute("x2", xP);
+        byId("svgDimXLabel").setAttribute("x", (xA + xP) / 2);
+        byId("svgDimXLabel").textContent = `x = ${fmt(s.x, 0)} mm`;
+        byId("svgDimLLabel").textContent = `L = ${fmt(s.L, 0)} mm`;
+
+        // FBD load position
+        const fA = 348;
+        const fC = 479;
+        const fP = fA + ratio * (fC - fA);
+        byId("fbdPLine").setAttribute("x1", fP);
+        byId("fbdPLine").setAttribute("x2", fP);
+        byId("fbdPHead").setAttribute("points", `${fP},125 ${fP - 4},116 ${fP + 4},116`);
+        byId("fbdPText").setAttribute("x", fP);
+        byId("fbdPText").textContent = `P = ${fmtComma(s.PN, 0)} N`;
+        byId("fbdFABText").textContent = `FAB = ${fmtComma(s.FAB, 0)} N`;
+        byId("fbdFCText").textContent = `FC = ${fmtComma(s.FC, 0)} N`;
+        byId("fbdXLabel").setAttribute("x", (fA + fP) / 2);
+        byId("fbdLLabel").textContent = `${fmt(s.L, 0)} mm`;
+      }
+
+      function solve() {
+        const v = readInputs();
+        syncPresetButtons(v);
+
+        const errBox = byId("validationBox");
+        const stepsList = byId("stepsList");
+        const errLatex = validateInputs(v);
+
+        if (errLatex) {
+          errBox.textContent = errLatex;
+          errBox.classList.add("is-visible");
+          renderMath(errBox);
+          stepsList.replaceChildren();
+          latestState = null;
+          updateCallout();
+          return;
+        }
+
+        errBox.classList.remove("is-visible");
+
+        const PN = v.P * 1000; // N
+        const kArea = v.AC / v.AAB; // FC = kArea * FAB
+
+        // Eq. (1): FAB + FC - PN = 0  =>  FAB * (1 + kArea) = PN
+        const FAB = PN / (1 + kArea);
+        const FC = kArea * FAB;
+
+        // Eq. (2): -PN * x + FC * L = 0  =>  x = (FC * L) / PN
+        const x = (FC * v.L) / PN;
+
+        // Equal average normal stress (MPa = N / mm^2)
+        const sigma = FAB / v.AAB;
+
+        const inSpan = x > 0 && x < v.L;
+        if (!inSpan) {
+          errBox.textContent = String.raw`$\text{Warning: Computed } x = ${fmt(x, 1)}\,\text{mm lies outside } (0,\,${fmt(v.L, 0)}\,\text{mm}).$`;
+          errBox.classList.add("is-visible");
+          renderMath(errBox);
+        }
+
+        latestState = { ...v, PN, kArea, FAB, FC, x, sigma, inSpan };
+
+        const steps = [
+          buildStepLi(
+            "Step 1 — Equilibrium Equations for Member AC",
+            "blue",
+            String.raw`$+\uparrow\sum F_y = 0:\quad F_{AB} + F_C - ${fmtComma(PN, 0)}\,\text{N} = 0 \quad (1)$<br/>` +
+              String.raw`$\circlearrowleft+\sum M_A = 0:\quad -(${fmtComma(PN, 0)}\,\text{N})x + F_C(${fmt(v.L, 0)}\,\text{mm}) = 0 \quad (2)$`
+          ),
+          buildStepLi(
+            "Step 2 — Equal Average Normal Stress Condition",
+            "yellow",
+            String.raw`$\sigma = \dfrac{F_{AB}}{A_{AB}} = \dfrac{F_C}{A_C} \implies \dfrac{F_{AB}}{${fmt(v.AAB, 0)}\,\text{mm}^2} = \dfrac{F_C}{${fmt(v.AC, 0)}\,\text{mm}^2} \implies F_C = ${fmt(kArea, 4)}\,F_{AB}$`
+          ),
+          buildStepLi(
+            "Step 3 — Solve for Rod Force & Bearing Reaction",
+            "blue",
+            String.raw`$\text{Substitute into Eq. (1): } F_{AB}(1 + ${fmt(kArea, 4)}) = ${fmtComma(PN, 0)}\,\text{N}$<br/>` +
+              String.raw`$F_{AB} = ${fmtComma(FAB, 0)}\,\text{N}\;\text{(T)}, \qquad F_C = ${fmtComma(FC, 0)}\,\text{N}\;\text{(C)}$`
+          ),
+          buildStepLi(
+            "Step 4 — Load Position x & Equal Normal Stress",
+            "yellow",
+            String.raw`$\text{From Eq. (2): } x = \dfrac{F_C L}{P} = \dfrac{(${fmtComma(FC, 0)}\,\text{N})(${fmt(v.L, 0)}\,\text{mm})}{${fmtComma(PN, 0)}\,\text{N}} = ${fmt(x, 1)}\,\text{mm}$<br/>` +
+              String.raw`$\sigma_{AB} = \sigma_C = \dfrac{${fmtComma(FAB, 0)}\,\text{N}}{${fmt(v.AAB, 0)}\,\text{mm}^2} = ${fmt(sigma, 2)}\,\text{MPa}$`
+          )
+        ];
+
+        stepsList.replaceChildren(...steps);
+        renderMath(stepsList);
+
+        byId("outX").textContent = String.raw`$x = ${fmt(x, 1)}\,\text{mm}$`;
+        byId("outXSub").textContent = inSpan ? `Valid: 0 < x < ${fmt(v.L, 0)} mm` : "Outside span limits";
+
+        byId("outFAB").textContent = String.raw`$${fmtComma(FAB, 0)}\,\text{N}\;\text{(T)}$`;
+        byId("outFABSub").textContent = `Tension in Rod AB`;
+
+        byId("outFC").textContent = String.raw`$${fmtComma(FC, 0)}\,\text{N}\;\text{(C)}$`;
+        byId("outFCSub").textContent = `Compression at Support C`;
+
+        byId("outSigma").textContent = String.raw`$${fmt(sigma, 2)}\,\text{MPa}$`;
+        byId("outSigmaSub").textContent = `Equal in AB & C`;
+
+        renderMath(document.querySelector(".final-grid"));
+        updateDiagram(latestState);
+        updateCallout();
+      }
+
+      function selectPart(partId) {
+        selectedPart = partId;
+        document.querySelectorAll(".svg-interactive").forEach((el) => {
+          const active = el.id === partId;
+          el.setAttribute("data-selected", String(active));
+          el.setAttribute("aria-pressed", String(active));
+        });
+        updateCallout();
+      }
+
+      function initSvg() {
+        document.querySelectorAll(".svg-interactive").forEach((el) => {
+          el.addEventListener("click", () => selectPart(el.id));
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectPart(el.id);
+            }
+          });
+        });
+      }
+
+      function initBackButton() {
+        const backBtn = byId("goBackBtn");
+        if (!backBtn) return;
+        backBtn.addEventListener("click", (e) => {
+          if (document.referrer) {
+            try {
+              const refUrl = new URL(document.referrer);
+              if (refUrl.origin === window.location.origin && window.history.length > 1) {
+                e.preventDefault();
+                window.history.back();
+              }
+            } catch (_) {
+              // Fallback to href
+            }
+          }
+        });
+      }
+
+      function init() {
+        initBackButton();
+        initSvg();
+
+        INPUT_IDS.forEach((id) => {
+          const el = byId(id);
+          el.addEventListener("input", solve);
+          el.addEventListener("change", solve);
+        });
+
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const p = PRESETS[btn.dataset.preset];
+            if (!p) return;
+            byId("inp-P").value = p.P;
+            byId("inp-L").value = p.L;
+            byId("inp-AAB").value = p.AAB;
+            byId("inp-AC").value = p.AC;
+            solve();
+          });
+        });
+
+        solve();
+        renderMath(document.body);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>
