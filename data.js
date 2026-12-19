@@ -16,7 +16,7 @@ const SOLVERS_DATA = [
     id: "ssb-01",
     course: "statics",
     title: "Simply Supported Beam: Support Reactions",
-    summary: "Calculate support reactions and force components with step-by-step SI equilibrium equations.",
+    summary: "Find support reactions and force components using SI equilibrium equations.",
     url: "solvers/ssb-01.html",
     openInNewTab: false
   },
@@ -24,7 +24,7 @@ const SOLVERS_DATA = [
     id: "ssb-02",
     course: "statics",
     title: "Simply Supported Beam: Uniformly Distributed Load (UDL)",
-    summary: "Determine support reactions for a simply supported beam carrying a UDL using step-by-step SI equilibrium.",
+    summary: "Find support reactions under a UDL using step-by-step SI equilibrium.",
     url: "solvers/ssb-02.html",
     openInNewTab: false
   },
@@ -32,7 +32,7 @@ const SOLVERS_DATA = [
     id: "ssb-03",
     course: "statics",
     title: "Simply Supported Beam: Combined UDL and Point Load",
-    summary: "Solve for support reactions under combined uniform and point loads with step-by-step SI equilibrium.",
+    summary: "Find support reactions under combined uniform and point loads using SI equilibrium.",
     url: "solvers/ssb-03.html",
     openInNewTab: false
   },
@@ -40,7 +40,7 @@ const SOLVERS_DATA = [
     id: "frame-01",
     course: "statics",
     title: "Frame Analysis: Problem 1",
-    summary: "Solve for external reactions and member forces in a rigid frame using equilibrium equations.",
+    summary: "Calculate external reactions and member forces in a rigid frame using equilibrium.",
     url: "solvers/frame-01.html",
     openInNewTab: false
   },
@@ -48,7 +48,7 @@ const SOLVERS_DATA = [
     id: "frame-02",
     course: "statics",
     title: "Frame Analysis: Problem 2",
-    summary: "Compute support reactions and internal pin forces in a multi-member frame via step-by-step equilibrium.",
+    summary: "Calculate support reactions and internal pin forces in a multi-member frame.",
     url: "solvers/frame-02.html",
     openInNewTab: false
   },
@@ -56,7 +56,7 @@ const SOLVERS_DATA = [
     id: "frame-03",
     course: "statics",
     title: "Frame Analysis: Problem 3",
-    summary: "Analyze a structural frame to determine support reactions and internal member forces step by step.",
+    summary: "Determine support reactions and internal member forces in a structural frame.",
     url: "solvers/frame-03.html",
     openInNewTab: false
   },
@@ -64,7 +64,7 @@ const SOLVERS_DATA = [
     id: "internalforce-01",
     course: "statics",
     title: "IF1: Internal Forces — Cantilever Beam with UVL",
-    summary: "Find internal normal, shear, and bending moment resultants in a cantilever beam under a uniformly varying load.",
+    summary: "Find internal normal, shear, and bending moment resultants under a uniformly varying load.",
     url: "solvers/internalforce-01.html",
     openInNewTab: false
   },
@@ -72,7 +72,7 @@ const SOLVERS_DATA = [
     id: "internalforce-02",
     course: "statics",
     title: "IF2: Internal Forces — Suspended Crane Boom",
-    summary: "Calculate support reactions and internal resultant forces at a specified section of a suspended crane boom.",
+    summary: "Find support reactions and internal resultant forces at a section of a suspended crane boom.",
     url: "solvers/internalforce-02.html",
     openInNewTab: false
   },
@@ -80,7 +80,7 @@ const SOLVERS_DATA = [
     id: "internalforce-03",
     course: "statics",
     title: "IF3: Internal Forces — Beam Section in a Frame",
-    summary: "Determine internal normal, shear, and moment resultants at a beam cross section within a frame.",
+    summary: "Find internal normal, shear, and moment resultants at a beam cross section in a frame.",
     url: "solvers/internalforce-03.html",
     openInNewTab: false
   },
@@ -88,7 +88,7 @@ const SOLVERS_DATA = [
     id: "internalforce-04",
     course: "statics",
     title: "IF4: Internal Forces — Beam with Internal Hinge",
-    summary: "Solve for support reactions and internal resultant forces in a compound beam with an internal hinge.",
+    summary: "Find support reactions and internal resultant forces in a compound beam with an internal hinge.",
     url: "solvers/internalforce-04.html",
     openInNewTab: false
   },
@@ -96,7 +96,7 @@ const SOLVERS_DATA = [
     id: "internalforce-05",
     course: "statics",
     title: "IF5: Internal Forces — Frame Problem 1",
-    summary: "Calculate reactions and internal resultant forces at a designated cross section in a frame.",
+    summary: "Find reactions and internal resultant forces at a specified frame cross section.",
     url: "solvers/internalforce-05.html",
     openInNewTab: false
   },
@@ -104,7 +104,7 @@ const SOLVERS_DATA = [
     id: "internalforce-06",
     course: "statics",
     title: "IF6: Internal Forces — Frame Problem 2",
-    summary: "Determine reactions and internal normal, shear, and moment resultants in a structural frame.",
+    summary: "Find reactions and internal normal, shear, and moment resultants in a structural frame.",
     url: "solvers/internalforce-06.html",
     openInNewTab: false
   },
@@ -112,7 +112,7 @@ const SOLVERS_DATA = [
     id: "internalforce-07",
     course: "statics",
     title: "IF7: Internal Forces — Metal Stud Punch",
-    summary: "Evaluate mechanical equilibrium and internal resultant forces acting on a metal stud punch.",
+    summary: "Analyze equilibrium and internal resultant forces acting on a metal stud punch.",
     url: "solvers/internalforce-07.html",
     openInNewTab: false
   },
@@ -120,7 +120,7 @@ const SOLVERS_DATA = [
     id: "psrcd-01",
     course: "concrete",
     title: "CE Past Board: RC Cantilever Beam Design",
-    summary: "Step-by-step reinforced concrete design solver for a cantilever beam from a CE board exam problem.",
+    summary: "Step-by-step reinforced concrete cantilever beam design from a past CE board exam problem.",
     url: "solvers/psrcd-01.html",
     openInNewTab: false
   },
@@ -128,7 +128,7 @@ const SOLVERS_DATA = [
     id: "pssteel-01",
     course: "steel",
     title: "CE Past Board: Eccentric Welded Connection",
-    summary: "Step-by-step steel design solver for an eccentric welded connection from a CE board exam problem.",
+    summary: "Step-by-step eccentric welded connection design from a past CE board exam problem.",
     url: "solvers/pssteel-01.html",
     openInNewTab: false
   },
@@ -136,7 +136,7 @@ const SOLVERS_DATA = [
     id: "pssom-01",
     course: "strength",
     title: "Normal Stress P1: Maximum Average Stress in a Bar",
-    summary: "Solve for the maximum average normal stress in an axially loaded bar.",
+    summary: "Find the maximum average normal stress in an axially loaded bar.",
     url: "solvers/pssom-01.html",
     openInNewTab: false
   },
@@ -144,7 +144,7 @@ const SOLVERS_DATA = [
     id: "pssom-02",
     course: "strength",
     title: "Normal Stress P2: Axially Loaded Rod",
-    summary: "Calculate the average normal stress developed in a rod under axial loading.",
+    summary: "Find the average normal stress in a rod under axial load.",
     url: "solvers/pssom-02.html",
     openInNewTab: false
   },
@@ -152,7 +152,7 @@ const SOLVERS_DATA = [
     id: "pssom-03",
     course: "strength",
     title: "Normal Stress P3: Load Placement Within Stress Limits",
-    summary: "Determine the permissible load location while keeping material normal stress within allowable limits.",
+    summary: "Find the allowable load position while keeping normal stress within design limits.",
     url: "solvers/pssom-03.html",
     openInNewTab: false
   },
@@ -160,7 +160,7 @@ const SOLVERS_DATA = [
     id: "pssom-04",
     course: "strength",
     title: "Shear Stress P1: Support Pin in a Beam",
-    summary: "Determine the average shear stress acting on a pin supporting a loaded beam.",
+    summary: "Find the average shear stress on a pin supporting a loaded beam.",
     url: "solvers/pssom-04.html",
     openInNewTab: false
   },
@@ -168,15 +168,15 @@ const SOLVERS_DATA = [
     id: "pssom-05",
     course: "strength",
     title: "Shear Stress P2: Stress Along Shear Planes",
-    summary: "Calculate the average shear stress developed along specified shear planes.",
+    summary: "Find the average shear stress along specified shear planes.",
     url: "solvers/pssom-05.html",
     openInNewTab: false
   },
   {
     id: "pssom-06",
     course: "strength",
-    title: "Stress P1: Stresses in a wood block",
-    summary: "Calculate the average compressive abd shear stress developed along specified planes.",
+    title: "Stress P1: Stresses in a Wood Block",
+    summary: "Calculate average compressive and shear stresses along specified planes.",
     url: "solvers/pssom-06.html",
     openInNewTab: false
   }
@@ -305,3 +305,4 @@ function refreshHubDataIndexes() {
 document.addEventListener("DOMContentLoaded", () => {
   refreshHubDataIndexes();
 });
+```[cite: 3]
