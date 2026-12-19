@@ -296,12 +296,39 @@
 
     .svg-interactive:hover,
     .svg-interactive:focus-visible {
-      opacity: 0.92;
+      opacity: 0.96;
+      filter: drop-shadow(0 0 4px rgba(21, 65, 124, 0.45));
       outline: none;
     }
 
     .svg-interactive.is-selected {
-      filter: drop-shadow(0 0 5px rgba(21, 65, 124, 0.65));
+      filter: drop-shadow(0 0 5px rgba(21, 65, 124, 0.72));
+    }
+
+    .member-highlight-ring {
+      opacity: 0;
+      transition: opacity 0.16s ease, stroke 0.16s ease;
+      pointer-events: none;
+    }
+
+    .svg-interactive:hover .member-highlight-ring,
+    .svg-interactive:focus-visible .member-highlight-ring {
+      opacity: 0.55;
+    }
+
+    .svg-interactive.is-selected .member-highlight-ring {
+      opacity: 0.95;
+      stroke: #facc15;
+    }
+
+    .member-badge {
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .svg-interactive:hover .member-badge,
+    .svg-interactive:focus-visible .member-badge,
+    .svg-interactive.is-selected .member-badge {
+      opacity: 1;
     }
 
     .callout-strip {
@@ -598,6 +625,21 @@
                 <stop offset="50%" stop-color="#15417c" />
                 <stop offset="100%" stop-color="#09172a" />
               </linearGradient>
+              <linearGradient id="hangerSteelGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#93c5fd" />
+                <stop offset="50%" stop-color="#1d4ed8" />
+                <stop offset="100%" stop-color="#09172a" />
+              </linearGradient>
+              <linearGradient id="turnbuckleGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="50%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+              <linearGradient id="clevisSteelGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#cbd5e1" />
+                <stop offset="55%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
 
               <!-- Brushed hardware & pin caps -->
               <radialGradient id="pinCapGrad" cx="35%" cy="30%" r="70%">
@@ -646,7 +688,7 @@
             <g id="svgWallC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pinned wall support at C" filter="url(#frameDepth)">
               <rect x="378" y="54" width="9" height="44" fill="url(#concreteWallGrad)" stroke="#09172a" stroke-width="1.4" />
               <rect x="387" y="54" width="9" height="44" fill="url(#wallHatchC)" opacity="0.92" />
-              <rect x="374" y="69" width="5" height="10" rx="0.8" fill="#475569" stroke="#09172a" stroke-width="1" />
+              <rect id="svgWallCClevis" x="373" y="69" width="6" height="10" rx="1" fill="#475569" stroke="#09172a" stroke-width="1" />
             </g>
 
             <!-- Wall Support at E -->
@@ -658,11 +700,79 @@
               <circle cx="373" cy="144" r="1.1" fill="#0f172a" />
             </g>
 
-            <!-- Rods BC and Struts AB, BD -->
+            <!-- Interactive Structural Members AB, BC, and BD -->
             <g filter="url(#frameDepth)">
-              <line id="memberBC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Horizontal rod BC" x1="190.4" y1="74" x2="378" y2="74" stroke="url(#rodSteelGrad)" stroke-width="4.4" stroke-linecap="round" />
-              <line id="memberAB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Inclined strut AB" x1="68" y1="137.5" x2="190.4" y2="74" stroke="url(#strutSteelGrad)" stroke-width="4.6" stroke-linecap="round" />
-              <line id="memberBD" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Vertical hanger strut BD" x1="190.4" y1="74" x2="190.4" y2="137.5" stroke="url(#rodSteelGrad)" stroke-width="4" stroke-linecap="round" />
+              <!-- Horizontal Tension Rod BC with Turnbuckle -->
+              <g id="memberBC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Horizontal tension rod BC with turnbuckle">
+                <!-- Wide invisible hit target for easy click/tap -->
+                <line id="memberBCHit" x1="190.4" y1="74" x2="378" y2="74" stroke="transparent" stroke-width="18" stroke-linecap="round" />
+                <!-- Selection / hover glow ring -->
+                <line id="memberBCRing" class="member-highlight-ring" x1="190.4" y1="74" x2="378" y2="74" stroke="#60a5fa" stroke-width="10" stroke-linecap="round" />
+                <!-- Dark steel casing -->
+                <line id="memberBCCasing" x1="190.4" y1="74" x2="378" y2="74" stroke="#09172a" stroke-width="5.6" stroke-linecap="round" />
+                <!-- Metallic rod body -->
+                <line id="memberBCCore" x1="190.4" y1="74" x2="378" y2="74" stroke="url(#rodSteelGrad)" stroke-width="3.6" stroke-linecap="round" />
+                <!-- Cylindrical top specular highlight -->
+                <line id="memberBCHighlight" x1="192" y1="73.1" x2="376" y2="73.1" stroke="#dbeafe" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.7" />
+                <!-- End clevis forks & turnbuckle adjuster sleeve -->
+                <rect id="memberBCClevisL" x="195" y="70.8" width="10" height="6.4" rx="1.4" fill="url(#clevisSteelGrad)" stroke="#09172a" stroke-width="0.9" />
+                <rect id="memberBCClevisR" x="363" y="70.8" width="10" height="6.4" rx="1.4" fill="url(#clevisSteelGrad)" stroke="#09172a" stroke-width="0.9" />
+                <g id="memberBCTurnbuckle">
+                  <rect x="272" y="70.3" width="24" height="7.4" rx="2" fill="url(#turnbuckleGrad)" stroke="#09172a" stroke-width="1" />
+                  <rect x="277" y="72.2" width="14" height="3.6" rx="1" fill="#09172a" opacity="0.72" />
+                  <line x1="274.5" y1="70.5" x2="274.5" y2="77.5" stroke="#09172a" stroke-width="0.9" />
+                  <line x1="293.5" y1="70.5" x2="293.5" y2="77.5" stroke="#09172a" stroke-width="0.9" />
+                </g>
+                <!-- Interactive member tag pill -->
+                <g id="memberBCBadge" class="member-badge" opacity="0.94">
+                  <rect x="270" y="51" width="28" height="14" rx="4" fill="#09172a" stroke="#facc15" stroke-width="1" />
+                  <text x="284" y="61" font-size="9" font-weight="800" fill="#facc15" text-anchor="middle">BC</text>
+                </g>
+              </g>
+
+              <!-- Inclined Compression Strut AB with Clevis Ends -->
+              <g id="memberAB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Inclined compression strut AB">
+                <!-- Wide invisible hit target -->
+                <line id="memberABHit" x1="68" y1="137.5" x2="190.4" y2="74" stroke="transparent" stroke-width="18" stroke-linecap="round" />
+                <!-- Selection / hover glow ring -->
+                <line id="memberABRing" class="member-highlight-ring" x1="68" y1="137.5" x2="190.4" y2="74" stroke="#60a5fa" stroke-width="11" stroke-linecap="round" />
+                <!-- Dark outer casing for structural tube depth -->
+                <line id="memberABCasing" x1="68" y1="137.5" x2="190.4" y2="74" stroke="#09172a" stroke-width="6.8" stroke-linecap="round" />
+                <!-- Metallic steel strut core -->
+                <line id="memberABCore" x1="68" y1="137.5" x2="190.4" y2="74" stroke="url(#strutSteelGrad)" stroke-width="4.6" stroke-linecap="round" />
+                <!-- Glossy tubular highlight -->
+                <line id="memberABHighlight" x1="68" y1="137.5" x2="190.4" y2="74" stroke="#dbeafe" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.65" />
+                <!-- End clevis collars -->
+                <line id="memberABClevisA" x1="68" y1="137.5" x2="80" y2="131.3" stroke="url(#clevisSteelGrad)" stroke-width="7.4" stroke-linecap="round" />
+                <line id="memberABClevisB" x1="178.4" y1="80.2" x2="190.4" y2="74" stroke="url(#clevisSteelGrad)" stroke-width="7.4" stroke-linecap="round" />
+                <!-- Interactive member tag pill -->
+                <g id="memberABBadge" class="member-badge" opacity="0.94">
+                  <rect x="104" y="88" width="28" height="14" rx="4" fill="#09172a" stroke="#facc15" stroke-width="1" />
+                  <text x="118" y="98" font-size="9" font-weight="800" fill="#facc15" text-anchor="middle">AB</text>
+                </g>
+              </g>
+
+              <!-- Vertical Hanger Member BD with Upper & Lower Clevises -->
+              <g id="memberBD" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Vertical hanger member BD">
+                <!-- Wide invisible hit target -->
+                <line id="memberBDHit" x1="190.4" y1="74" x2="190.4" y2="137.5" stroke="transparent" stroke-width="18" stroke-linecap="round" />
+                <!-- Selection / hover glow ring -->
+                <line id="memberBDRing" class="member-highlight-ring" x1="190.4" y1="74" x2="190.4" y2="137.5" stroke="#60a5fa" stroke-width="10.5" stroke-linecap="round" />
+                <!-- Dark steel casing -->
+                <line id="memberBDCasing" x1="190.4" y1="74" x2="190.4" y2="137.5" stroke="#09172a" stroke-width="5.8" stroke-linecap="round" />
+                <!-- Vertical metallic core -->
+                <line id="memberBDCore" x1="190.4" y1="74" x2="190.4" y2="137.5" stroke="url(#hangerSteelGrad)" stroke-width="3.8" stroke-linecap="round" />
+                <!-- Left-edge light reflection -->
+                <line id="memberBDHighlight" x1="189.4" y1="76" x2="189.4" y2="135.5" stroke="#dbeafe" stroke-width="0.95" stroke-linecap="round" stroke-opacity="0.7" />
+                <!-- Upper & lower clevis sleeves -->
+                <rect id="memberBDClevisTop" x="187" y="79" width="6.8" height="9" rx="1.4" fill="url(#clevisSteelGrad)" stroke="#09172a" stroke-width="0.9" />
+                <rect id="memberBDClevisBot" x="187" y="121" width="6.8" height="9" rx="1.4" fill="url(#clevisSteelGrad)" stroke="#09172a" stroke-width="0.9" />
+                <!-- Interactive member tag pill -->
+                <g id="memberBDBadge" class="member-badge" opacity="0.94">
+                  <rect x="198" y="98" width="28" height="14" rx="4" fill="#09172a" stroke="#facc15" stroke-width="1" />
+                  <text x="212" y="108" font-size="9" font-weight="800" fill="#facc15" text-anchor="middle">BD</text>
+                </g>
+              </g>
             </g>
 
             <!-- Clevis Brackets at A and D -->
@@ -689,7 +799,7 @@
             </g>
 
             <g id="svgPinBGroup" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pin joint B connecting BC, AB, and BD">
-              <circle id="svgPinBPlate" cx="190.4" cy="74" r="6.4" fill="#475569" stroke="#09172a" stroke-width="1" />
+              <circle id="svgPinBPlate" cx="190.4" cy="74" r="6.8" fill="#475569" stroke="#09172a" stroke-width="1" />
               <circle id="svgPinB" cx="190.4" cy="74" r="4.6" fill="url(#pinDarkGrad)" stroke="#09172a" stroke-width="1.4" />
               <text id="svgLabelB" x="190.4" y="64" font-size="11.5" font-weight="800" font-style="italic" fill="#09172a" text-anchor="middle">B</text>
             </g>
@@ -894,7 +1004,7 @@
           case "loadWD":
             return String.raw`$\text{Triangular Load on } DE \text{ (length } ${fmt(lde, 2)}\,\text{ft}\text{)}: w_D = ${fmt(we, 0)}\,\text{lb/ft},\; W_{\text{tri}} = ${fmt(Wtri, 2)}\,\text{lb}\downarrow.$`;
           case "memberBC":
-            return String.raw`$\text{Horizontal Rod } BC: F_{BC} = ${fmt(Fbc, 2)}\,\text{lb}\rightarrow \text{ (tension).}$`;
+            return String.raw`$\text{Horizontal Rod } BC \text{ (length } ${fmt(lde, 2)}\,\text{ft}\text{)}: F_{BC} = ${fmt(Fbc, 2)}\,\text{lb}\rightarrow \text{ (tension)}.$`;
           case "memberAB":
             return String.raw`$\text{Inclined Strut } AB \text{ (} L_{AB} = ${fmt4(hypAB)}\,\text{ft}\text{)}: F_{BA} = ${fmt(Fba, 2)}\,\text{lb}.$`;
           case "memberBD":
@@ -992,27 +1102,118 @@
           yBeamTop - Math.min(72, Math.max(34, (hb / spanAD) * (xD - xStart) * 0.72))
         );
 
-        const mBC = byId("memberBC");
-        const mAB = byId("memberAB");
-        const mBD = byId("memberBD");
+        const setLineCoords = (id, x1, y1, x2, y2) => {
+          const el = byId(id);
+          if (!el) return;
+          el.setAttribute("x1", x1.toFixed(1));
+          el.setAttribute("y1", y1.toFixed(1));
+          el.setAttribute("x2", x2.toFixed(1));
+          el.setAttribute("y2", y2.toFixed(1));
+        };
 
-        if (mBC) {
-          mBC.setAttribute("x1", xD.toFixed(1));
-          mBC.setAttribute("y1", yB.toFixed(1));
-          mBC.setAttribute("x2", String(PIN_C_X));
-          mBC.setAttribute("y2", yB.toFixed(1));
+        // Update Member BC (Rod + Clevises + Turnbuckle + Badge)
+        ["memberBCHit", "memberBCRing", "memberBCCasing", "memberBCCore"].forEach((id) => {
+          setLineCoords(id, xD, yB, PIN_C_X, yB);
+        });
+        setLineCoords("memberBCHighlight", xD + 1.5, yB - 0.9, PIN_C_X - 1.5, yB - 0.9);
+
+        const bcClevisL = byId("memberBCClevisL");
+        const bcClevisR = byId("memberBCClevisR");
+        const bcTurnbuckle = byId("memberBCTurnbuckle");
+        const bcBadge = byId("memberBCBadge");
+        const bcMidX = (xD + PIN_C_X) / 2;
+
+        if (bcClevisL) {
+          bcClevisL.setAttribute("x", (xD + 5).toFixed(1));
+          bcClevisL.setAttribute("y", (yB - 3.2).toFixed(1));
         }
-        if (mAB) {
-          mAB.setAttribute("x1", String(xStart));
-          mAB.setAttribute("y1", String(yBeamMid));
-          mAB.setAttribute("x2", xD.toFixed(1));
-          mAB.setAttribute("y2", yB.toFixed(1));
+        if (bcClevisR) {
+          bcClevisR.setAttribute("x", (PIN_C_X - 15).toFixed(1));
+          bcClevisR.setAttribute("y", (yB - 3.2).toFixed(1));
         }
-        if (mBD) {
-          mBD.setAttribute("x1", xD.toFixed(1));
-          mBD.setAttribute("y1", yB.toFixed(1));
-          mBD.setAttribute("x2", xD.toFixed(1));
-          mBD.setAttribute("y2", String(yBeamMid));
+        if (bcTurnbuckle) {
+          bcTurnbuckle.setAttribute(
+            "transform",
+            `translate(${(bcMidX - 284).toFixed(1)}, ${(yB - 74).toFixed(1)})`
+          );
+          bcTurnbuckle.style.display = PIN_C_X - xD < 52 ? "none" : "";
+        }
+        if (bcBadge) {
+          bcBadge.setAttribute(
+            "transform",
+            `translate(${(bcMidX - 284).toFixed(1)}, ${(yB - 74).toFixed(1)})`
+          );
+        }
+
+        // Update Member AB (Inclined Strut + Clevis Ends + Badge)
+        ["memberABHit", "memberABRing", "memberABCasing", "memberABCore", "memberABHighlight"].forEach((id) => {
+          setLineCoords(id, xStart, yBeamMid, xD, yB);
+        });
+        const dxAB = xD - xStart;
+        const dyAB = yB - yBeamMid;
+        const lenAB = Math.hypot(dxAB, dyAB) || 1;
+        const clevisOffsetAB = Math.min(13, lenAB * 0.22);
+        const uxAB = dxAB / lenAB;
+        const uyAB = dyAB / lenAB;
+
+        setLineCoords(
+          "memberABClevisA",
+          xStart,
+          yBeamMid,
+          xStart + uxAB * clevisOffsetAB,
+          yBeamMid + uyAB * clevisOffsetAB
+        );
+        setLineCoords(
+          "memberABClevisB",
+          xD - uxAB * clevisOffsetAB,
+          yB - uyAB * clevisOffsetAB,
+          xD,
+          yB
+        );
+
+        const abBadge = byId("memberABBadge");
+        if (abBadge) {
+          const abMidX = (xStart + xD) / 2 - 10;
+          const abMidY = (yBeamMid + yB) / 2 - 12;
+          abBadge.setAttribute(
+            "transform",
+            `translate(${(abMidX - 118).toFixed(1)}, ${(abMidY - 95).toFixed(1)})`
+          );
+        }
+
+        // Update Member BD (Vertical Hanger + Clevis Sleeves + Badge)
+        ["memberBDHit", "memberBDRing", "memberBDCasing", "memberBDCore"].forEach((id) => {
+          setLineCoords(id, xD, yB, xD, yBeamMid);
+        });
+        setLineCoords("memberBDHighlight", xD - 1.0, yB + 2, xD - 1.0, yBeamMid - 2);
+
+        const bdClevisTop = byId("memberBDClevisTop");
+        const bdClevisBot = byId("memberBDClevisBot");
+        const bdBadge = byId("memberBDBadge");
+        const bdSpanY = yBeamMid - yB;
+        const sleeveH = Math.min(9, Math.max(4, bdSpanY * 0.16));
+
+        if (bdClevisTop) {
+          bdClevisTop.setAttribute("x", (xD - 3.4).toFixed(1));
+          bdClevisTop.setAttribute("y", (yB + 5).toFixed(1));
+          bdClevisTop.setAttribute("height", sleeveH.toFixed(1));
+        }
+        if (bdClevisBot) {
+          bdClevisBot.setAttribute("x", (xD - 3.4).toFixed(1));
+          bdClevisBot.setAttribute("y", (yBeamMid - 5 - sleeveH).toFixed(1));
+          bdClevisBot.setAttribute("height", sleeveH.toFixed(1));
+        }
+        if (bdBadge) {
+          const bdMidY = (yB + yBeamMid) / 2;
+          bdBadge.setAttribute(
+            "transform",
+            `translate(${(xD - 190.4).toFixed(1)}, ${(bdMidY - 105).toFixed(1)})`
+          );
+        }
+
+        const wallCClevis = byId("svgWallCClevis");
+        if (wallCClevis) {
+          wallCClevis.setAttribute("y", (yB - 5).toFixed(1));
         }
 
         const brA = byId("svgBracketA");
