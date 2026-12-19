@@ -131,6 +131,14 @@ const SOLVERS_DATA = [
     summary: "Interactive solver for Principles of Steel Design",
     url: "solvers/pssteel-01.html",
     openInNewTab: false
+  },
+  {
+    id: "pssom-01",
+    course: "strength",
+    title: "Maximum Average Normal Stress in a Bar",
+    summary: "Solve for normal stress in a bar under axial loading using equilbrium equations.",
+    url: "solvers/pssom-01.html",
+    openInNewTab: false
   }
 ];
 
