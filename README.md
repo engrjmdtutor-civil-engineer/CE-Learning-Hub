@@ -18,6 +18,6 @@ A free static learning portal for civil engineering students and board exam revi
 * `data.js` — Course registry, index builders, and solver metadata
 * `app.js` — Navigation, filtering, search, rendering, and calculator logic
 * `modules/` — Per-course module data files (e.g., `modules/strength.js`)
-* `solvers/` — Standalone interactive HTML solvers (e.g., `solvers/beam-solver.html`, `solvers/SSB-UDL.html`)
+* `solvers/` — Standalone interactive HTML solvers (e.g., `solvers/ssb-01.html`, `solvers/ssb-02.html`)
 * `assets/` — Static assets such as `assets/favicon.png` and `assets/profile.jpg`
 
