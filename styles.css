@@ -946,6 +946,10 @@ a:focus-visible {
    PRINT STYLES FOR CLEAN PDF FORMULA SHEETS
    ========================================================================== */
 @media print {
+  @page {
+    margin: 12mm;
+  }
+
   body {
     background: var(--white);
     color: #000000;
@@ -994,8 +998,12 @@ a:focus-visible {
   .formula-card {
     border: 1px solid #334155;
     border-top: 3px solid #000000;
-    content-visibility: visible;
+    content-visibility: visible !important;
+    contain: none !important;
     contain-intrinsic-size: auto;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
   }
 
   .formula-card h3,
@@ -1011,7 +1019,11 @@ a:focus-visible {
 
   .equation-block,
   .katex-display {
-    overflow: visible;
+    overflow: visible !important;
+  }
+
+  .equation-block {
+    break-inside: avoid;
   }
 
   .formula-grid {
