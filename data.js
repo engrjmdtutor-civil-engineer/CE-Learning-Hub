@@ -135,17 +135,25 @@ const SOLVERS_DATA = [
   {
     id: "pssom-01",
     course: "strength",
-    title: "Maximum Average Normal Stress in a Bar",
-    summary: "Solve for normal stress in a bar under axial loading using equilbrium equations.",
+    title: "P1: Normal Stress",
+    summary: "Solvefor Maximum Average Normal Stress in a bar under axial loading.",
     url: "solvers/pssom-01.html",
     openInNewTab: false
   },
   {
     id: "pssom-02",
     course: "strength",
-    title: "Average Normal Stress in a Rod",
-    summary: "Solve for normal stress in a rod under axial loading using equilbrium equations.",
+    title: "P2: Normal Stress",
+    summary: "Solve for normal stress in a rod under axial loading.",
     url: "solvers/pssom-02.html",
+    openInNewTab: false
+  },
+  {
+    id: "pssom-03",
+    course: "strength",
+    title: "P3: Normal Stress",
+    summary: "Solve for the location of a load while managing stress in the material",
+    url: "solvers/pssom-03.html",
     openInNewTab: false
   }
 ];
