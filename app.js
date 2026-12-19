@@ -846,4 +846,4 @@ document.addEventListener("DOMContentLoaded", () => {
     renderMath(document.body);
   });
 });
-```[cite: 4]
+
