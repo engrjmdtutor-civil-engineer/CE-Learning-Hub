@@ -563,68 +563,200 @@
             aria-label="Cantilevered beam pinned at wall A, with pulley at height h, cable running from left beam end over pulley to anchor B on wall, suspended load P at beam's left end, and section C between pulley and A."
           >
             <defs>
-              <pattern id="wallHatchA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.35" />
-              </pattern>
-              <linearGradient id="beamSteelGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#7dd3fc" />
-                <stop offset="50%" stop-color="#38bdf8" />
-                <stop offset="100%" stop-color="#0284c7" />
+              <!-- Studio Backdrop & Subtle Technical Grid -->
+              <linearGradient id="studioBackdrop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f8fbff" />
+                <stop offset="58%" stop-color="#f1f5f9" />
+                <stop offset="100%" stop-color="#e7eef6" />
               </linearGradient>
+              <radialGradient id="keyLightGlow" cx="18%" cy="8%" r="74%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+                <stop offset="55%" stop-color="#ffffff" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.08" />
+              </radialGradient>
+              <pattern id="draftGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#94a3b8" stroke-width="0.45" stroke-opacity="0.16" />
+              </pattern>
+
+              <!-- Directional Cast Shadow Gradients -->
+              <linearGradient id="softShadowGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0f172a" stop-opacity="0.18" />
+                <stop offset="60%" stop-color="#0f172a" stop-opacity="0.06" />
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="wallCastShadow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0f172a" stop-opacity="0.24" />
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+              </linearGradient>
+              <radialGradient id="shadowEllipseGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0f172a" stop-opacity="0.26" />
+                <stop offset="65%" stop-color="#0f172a" stop-opacity="0.09" />
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+              </radialGradient>
+
+              <!-- Concrete Wall Materials & Textures -->
+              <pattern id="wallHatchA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#334155" stroke-width="0.95" stroke-opacity="0.26" />
+              </pattern>
+              <pattern id="concretePattern" width="24" height="24" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="5" r="0.65" fill="#475569" fill-opacity="0.34" />
+                <circle cx="11" cy="3" r="0.5" fill="#f8fafc" fill-opacity="0.48" />
+                <circle cx="18" cy="7" r="0.85" fill="#334155" fill-opacity="0.26" />
+                <circle cx="7" cy="14" r="0.7" fill="#475569" fill-opacity="0.3" />
+                <circle cx="15" cy="15" r="0.55" fill="#f1f5f9" fill-opacity="0.42" />
+                <circle cx="21" cy="19" r="0.75" fill="#334155" fill-opacity="0.28" />
+                <circle cx="4" cy="21" r="0.48" fill="#e2e8f0" fill-opacity="0.45" />
+                <polygon points="12,10 14,9.2 13.4,11.6 11.4,11.2" fill="#475569" fill-opacity="0.18" />
+                <polygon points="2,11 3.6,10.2 3.2,12" fill="#64748b" fill-opacity="0.2" />
+                <polygon points="18,22 20,21 19.3,23.2" fill="#334155" fill-opacity="0.16" />
+              </pattern>
+              <linearGradient id="concreteFrontGrad" x1="0" y1="0" x2="1" y2="0.15">
+                <stop offset="0%" stop-color="#d6dee7" />
+                <stop offset="10%" stop-color="#b8c3d0" />
+                <stop offset="55%" stop-color="#9ca8b7" />
+                <stop offset="100%" stop-color="#7c8999" />
+              </linearGradient>
+              <linearGradient id="concreteTopGrad" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e5ebf2" />
+                <stop offset="58%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#a8b4c4" />
+              </linearGradient>
+              <linearGradient id="concreteSideGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="60%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+
+              <!-- Structural Steel I-Beam & Plates -->
+              <pattern id="brushedSteelPattern" width="32" height="6" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="1.2" x2="32" y2="1.2" stroke="#ffffff" stroke-width="0.38" stroke-opacity="0.14" />
+                <line x1="0" y1="3.4" x2="32" y2="3.4" stroke="#082f49" stroke-width="0.38" stroke-opacity="0.14" />
+                <line x1="0" y1="5.1" x2="32" y2="5.1" stroke="#e0f2fe" stroke-width="0.3" stroke-opacity="0.1" />
+              </pattern>
+              <linearGradient id="beamTopFlangeGrad" x1="0" y1="0" x2="1" y2="0.4">
+                <stop offset="0%" stop-color="#d7f1fe" />
+                <stop offset="28%" stop-color="#93dafc" />
+                <stop offset="76%" stop-color="#5cc5f8" />
+                <stop offset="100%" stop-color="#32a4dd" />
+              </linearGradient>
+              <linearGradient id="beamFlangeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7dd3fc" />
+                <stop offset="42%" stop-color="#0ea5e9" />
+                <stop offset="100%" stop-color="#0369a1" />
+              </linearGradient>
+              <linearGradient id="beamWebGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#082f49" />
+                <stop offset="22%" stop-color="#0c4a6e" />
+                <stop offset="68%" stop-color="#0369a1" />
+                <stop offset="100%" stop-color="#1c8ac9" />
+              </linearGradient>
+              <linearGradient id="beamBottomFlangeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2297d4" />
+                <stop offset="50%" stop-color="#0c4a6e" />
+                <stop offset="100%" stop-color="#06263d" />
+              </linearGradient>
+              <linearGradient id="steelPlateGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f1f5f9" />
+                <stop offset="42%" stop-color="#cbd5e1" />
+                <stop offset="78%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+              <linearGradient id="yokeSteelGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#9bd8f9" />
+                <stop offset="28%" stop-color="#e0f2fe" />
+                <stop offset="52%" stop-color="#64b8e6" />
+                <stop offset="85%" stop-color="#1d6fa3" />
+                <stop offset="100%" stop-color="#0f4164" />
+              </linearGradient>
+              <linearGradient id="yokeRearGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#334155" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+
+              <!-- Cable, Pulley Sheave & Hardware -->
               <linearGradient id="cableBronzeGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f59e0b" />
-                <stop offset="60%" stop-color="#b45309" />
+                <stop offset="0%" stop-color="#fcd34d" />
+                <stop offset="35%" stop-color="#d97706" />
+                <stop offset="72%" stop-color="#b45309" />
                 <stop offset="100%" stop-color="#78350f" />
               </linearGradient>
-              <radialGradient id="sheaveGrad" cx="35%" cy="30%" r="70%">
+              <radialGradient id="sheaveFlangeGrad" cx="34%" cy="28%" r="72%">
                 <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="65%" stop-color="#e2e8f0" />
-                <stop offset="100%" stop-color="#94a3b8" />
+                <stop offset="54%" stop-color="#cbd5e1" />
+                <stop offset="82%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#334155" />
               </radialGradient>
-              <radialGradient id="anchorGoldGrad" cx="35%" cy="30%" r="70%">
+              <radialGradient id="sheaveGrad" cx="36%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="52%" stop-color="#e2e8f0" />
+                <stop offset="82%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#475569" />
+              </radialGradient>
+              <radialGradient id="sheaveHubGrad" cx="32%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="55%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#475569" />
+              </radialGradient>
+              <radialGradient id="anchorGoldGrad" cx="32%" cy="26%" r="72%">
+                <stop offset="0%" stop-color="#fef9c3" />
+                <stop offset="46%" stop-color="#facc15" />
+                <stop offset="82%" stop-color="#ca8a04" />
+                <stop offset="100%" stop-color="#713f12" />
+              </radialGradient>
+              <linearGradient id="brassHexGrad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#fef08a" />
-                <stop offset="65%" stop-color="#facc15" />
-                <stop offset="100%" stop-color="#ca8a04" />
+                <stop offset="50%" stop-color="#eab308" />
+                <stop offset="100%" stop-color="#854d0e" />
+              </linearGradient>
+
+              <!-- Suspended Cast-Iron Weight & Crimson Load Vector -->
+              <linearGradient id="castIronGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#334155" />
+                <stop offset="24%" stop-color="#64748b" />
+                <stop offset="40%" stop-color="#475569" />
+                <stop offset="78%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+              <radialGradient id="castIronTopGrad" cx="36%" cy="32%" r="70%">
+                <stop offset="0%" stop-color="#94a3b8" />
+                <stop offset="55%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#1e293b" />
               </radialGradient>
+              <linearGradient id="crimsonArrowGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#dc2626" />
+                <stop offset="50%" stop-color="#b91c1c" />
+                <stop offset="100%" stop-color="#7f1d1d" />
+              </linearGradient>
             </defs>
 
+            <!-- Studio Backdrop & Subtle Technical Grid -->
+            <rect x="0" y="0" width="490" height="225" rx="7" fill="url(#studioBackdrop)" />
+            <rect x="0" y="0" width="490" height="225" rx="7" fill="url(#draftGrid)" />
+            <rect x="0" y="0" width="490" height="225" rx="7" fill="url(#keyLightGlow)" />
+            <rect x="0.5" y="0.5" width="489" height="224" rx="6.5" fill="none" stroke="#dbe3ed" stroke-width="1" />
+
+            <!-- Ambient Cast Shadows Behind Beam & Wall -->
+            <g pointer-events="none">
+              <polygon points="81,140 426,140 431,149 87,149" fill="url(#softShadowGrad)" />
+              <rect x="78" y="139.6" width="346" height="2.4" rx="1" fill="#0f172a" opacity="0.2" />
+              <polygon points="424,168 462,168 469,163 469,172 462,176 428,176" fill="url(#softShadowGrad)" />
+            </g>
+
             <!-- Axes -->
-            <line x1="18" y1="32" x2="48" y2="32" stroke="#1e56a0" stroke-width="2" />
-            <polygon points="48,32 42,28.5 42,35.5" fill="#1e56a0" />
-            <text x="52" y="36" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
+            <g pointer-events="none">
+              <line x1="18" y1="32" x2="48" y2="32" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+              <line x1="18" y1="32" x2="18" y2="8" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+              <line x1="18" y1="32" x2="48" y2="32" stroke="#1e56a0" stroke-width="1.9" stroke-linecap="round" />
+              <polygon points="49,32 42,28.5 42,35.5" fill="#1e56a0" />
+              <text x="53" y="35.8" font-size="11" font-weight="700" fill="#1e56a0" paint-order="stroke" stroke="#f8fbff" stroke-width="2.5">+x</text>
 
-            <line x1="18" y1="32" x2="18" y2="8" stroke="#1e56a0" stroke-width="2" />
-            <polygon points="18,8 14.5,14 21.5,14" fill="#1e56a0" />
-            <text x="23" y="13" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
-
-            <!-- Wall at Right End A -->
-            <g
-              id="svgWallA"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-label="Pin support A attached to wall"
-            >
-              <rect x="424" y="48" width="9" height="106" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4" />
-              <rect x="433" y="48" width="10" height="106" fill="url(#wallHatchA)" opacity="0.9" />
-              <circle cx="420" cy="134" r="4.5" fill="url(#sheaveGrad)" stroke="#0a192f" stroke-width="1.5" />
-              <text x="412" y="122" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="end">A</text>
+              <line x1="18" y1="32" x2="18" y2="8" stroke="#1e56a0" stroke-width="1.9" stroke-linecap="round" />
+              <polygon points="18,7 14.5,14 21.5,14" fill="#1e56a0" />
+              <text x="23.5" y="13.5" font-size="11" font-weight="700" fill="#1e56a0" paint-order="stroke" stroke="#f8fbff" stroke-width="2.5">+y</text>
+              <circle cx="18" cy="32" r="2.2" fill="#1e56a0" stroke="#ffffff" stroke-width="0.8" />
             </g>
 
-            <!-- Cable Anchor B (dynamic y) -->
-            <g
-              id="svgAnchorB"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-label="Cable anchor B on wall"
-            >
-              <rect id="svgAnchorB_bracket" x="415" y="54" width="11" height="12" rx="2" fill="none" stroke="#0a192f" stroke-width="1.4" />
-              <circle id="svgAnchorB_circle" cx="424" cy="60" r="4.2" fill="url(#anchorGoldGrad)" stroke="#0a192f" stroke-width="1.5" />
-              <text id="svgAnchorB_text" x="408" y="64" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="end">B</text>
-            </g>
-
-            <!-- Horizontal Beam AC -->
+            <!-- Horizontal Beam AC (2.5D Wide-Flange Structural Steel I-Beam) -->
             <g
               id="svgBeam"
               class="svg-interactive"
@@ -632,23 +764,123 @@
               role="button"
               aria-label="Horizontal beam member AC"
             >
-              <rect x="80" y="140" width="344" height="3.2" rx="1.5" fill="#0f172a" opacity="0.16" />
-              <rect x="78" y="128" width="346" height="12" fill="url(#beamSteelGrad)" fill-opacity="0.72" stroke="#0f172a" stroke-width="1.5" />
+              <!-- Receding top flange plane (+6, -5 oblique depth) -->
+              <polygon points="78,128 84,123 426,123 424,128" fill="url(#beamTopFlangeGrad)" stroke="#0c4a6e" stroke-width="0.9" stroke-linejoin="round" />
+              <line x1="84" y1="124.6" x2="424" y2="124.6" stroke="#f0f9ff" stroke-width="0.65" opacity="0.55" />
+
+              <!-- Front profile: top flange lip -->
+              <rect x="78" y="128" width="346" height="2.7" fill="url(#beamFlangeGrad)" />
+              <!-- Recessed shaded steel web -->
+              <rect x="78" y="130.7" width="346" height="6.8" fill="url(#beamWebGrad)" />
+              <rect x="78" y="130.7" width="346" height="6.8" fill="url(#brushedSteelPattern)" />
+              <!-- Bottom flange highlight & front face -->
+              <line x1="78" y1="137.45" x2="424" y2="137.45" stroke="#38bdf8" stroke-width="0.7" opacity="0.6" />
+              <rect x="78" y="137.5" width="346" height="2.5" fill="url(#beamBottomFlangeGrad)" />
+
+              <!-- Top specular corner highlight & end edge depth -->
+              <line x1="78.5" y1="128.45" x2="423.5" y2="128.45" stroke="#e0f2fe" stroke-width="0.85" opacity="0.85" />
+              <line x1="80" y1="129.5" x2="80" y2="139" stroke="#e0f2fe" stroke-width="0.7" opacity="0.35" />
+              <rect x="419" y="128" width="5" height="12" fill="url(#wallCastShadow)" transform="rotate(180 421.5 134)" opacity="0.65" />
+
+              <!-- Crisp structural outer frame -->
+              <rect x="78" y="128" width="346" height="12" rx="0.5" fill="none" stroke="#082f49" stroke-width="1.2" />
             </g>
 
-            <!-- Dynamic Pulley, Cable, Load P, and Cut C -->
+            <!-- Structural Concrete Wall & Pinned Clevis Support at Right End A -->
+            <g
+              id="svgWallA"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-label="Pin support A attached to wall"
+            >
+              <!-- 3D concrete wall receding top & shadowed right side -->
+              <polygon points="424,30 430,25 468,25 462,30" fill="url(#concreteTopGrad)" stroke="#1e293b" stroke-width="0.95" stroke-linejoin="round" />
+              <polygon points="424,30 430,25 468,25 462,30" fill="url(#concretePattern)" opacity="0.65" />
+              <polygon points="462,30 468,25 468,163 462,168" fill="url(#concreteSideGrad)" stroke="#1e293b" stroke-width="0.95" stroke-linejoin="round" />
+
+              <!-- Main concrete wall front cutaway section -->
+              <rect x="424" y="30" width="38" height="138" fill="url(#concreteFrontGrad)" stroke="#1e293b" stroke-width="1.15" />
+              <rect x="424" y="30" width="38" height="138" fill="url(#concretePattern)" />
+              <rect x="424" y="30" width="38" height="138" fill="url(#wallHatchA)" />
+
+              <!-- Formwork lift joints & tie-rod cone dimples -->
+              <line x1="424.8" y1="77" x2="461.2" y2="77" stroke="#475569" stroke-width="0.6" stroke-opacity="0.32" />
+              <line x1="424.8" y1="122" x2="461.2" y2="122" stroke="#475569" stroke-width="0.6" stroke-opacity="0.32" />
+              <circle cx="449" cy="54" r="1.9" fill="#64748b" stroke="#334155" stroke-width="0.6" opacity="0.65" />
+              <circle cx="449" cy="148" r="1.9" fill="#64748b" stroke="#334155" stroke-width="0.6" opacity="0.65" />
+
+              <!-- Bright left bevel highlight along wall face -->
+              <line x1="425" y1="30.8" x2="425" y2="167.2" stroke="#f8fafc" stroke-width="0.9" opacity="0.58" />
+
+              <!-- Embedded anchor rods & washers behind Pin A backing plate -->
+              <g pointer-events="none">
+                <rect x="426" y="120.5" width="16" height="2.4" rx="0.6" fill="#475569" stroke="#1e293b" stroke-width="0.5" opacity="0.72" />
+                <line x1="442" y1="118.8" x2="442" y2="124.5" stroke="#1e293b" stroke-width="1.3" stroke-linecap="round" opacity="0.72" />
+                <rect x="426" y="145.1" width="16" height="2.4" rx="0.6" fill="#475569" stroke="#1e293b" stroke-width="0.5" opacity="0.72" />
+                <line x1="442" y1="143.4" x2="442" y2="149.1" stroke="#1e293b" stroke-width="1.3" stroke-linecap="round" opacity="0.72" />
+              </g>
+
+              <!-- Contact shadow on concrete behind flange plate -->
+              <rect x="426.2" y="117.5" width="2.4" height="33.5" fill="#0f172a" opacity="0.22" />
+
+              <!-- Steel backing flange plate at A -->
+              <rect x="422.2" y="117" width="4.4" height="34" rx="0.8" fill="url(#steelPlateGrad)" stroke="#0f172a" stroke-width="1" />
+
+              <!-- Shadow cast by projecting clevis ear onto beam web -->
+              <path d="M 412.5 127.2 L 422.4 127.2 L 422.4 143.2 L 419.5 143.2 A 8.2 8.2 0 0 1 412.5 127.2 Z" fill="#0f172a" opacity="0.24" />
+
+              <!-- Projecting front steel clevis ear overlapping beam end -->
+              <path d="M 422.5 125.6 L 420 125.6 A 8.4 8.4 0 0 0 420 142.4 L 422.5 142.4 Z" fill="url(#steelPlateGrad)" stroke="#0f172a" stroke-width="1.05" stroke-linejoin="round" />
+
+              <!-- Machined hinge pin A with bronze bearing bushing -->
+              <circle cx="420" cy="134" r="5.3" fill="#0f172a" />
+              <circle cx="420" cy="134" r="4.6" fill="url(#anchorGoldGrad)" stroke="#713f12" stroke-width="0.6" />
+              <circle cx="420" cy="134" r="3.1" fill="url(#sheaveGrad)" stroke="#334155" stroke-width="0.65" />
+              <line x1="417.8" y1="135.1" x2="422.2" y2="132.9" stroke="#334155" stroke-width="0.7" stroke-linecap="round" opacity="0.75" />
+
+              <!-- Crisp Label A -->
+              <text x="408" y="118.5" font-size="11.5" font-weight="800" fill="#0a192f" text-anchor="end" paint-order="stroke" stroke="#f8fbff" stroke-width="3.6" stroke-linejoin="round">A</text>
+            </g>
+
+            <!-- Dynamic Pulley, Cable, Load P, Dimensions h & r, and Cut C -->
             <g id="svgDynamicLayer"></g>
 
-            <!-- Dimension Bar -->
-            <line x1="78" y1="194" x2="424" y2="194" stroke="#334155" stroke-width="1.3" />
-            <line id="svgTickP" x1="78" y1="189" x2="78" y2="199" stroke="#334155" stroke-width="1.2" />
-            <line id="svgTickD" x1="251" y1="189" x2="251" y2="199" stroke="#334155" stroke-width="1.2" />
-            <line id="svgTickC" x1="337" y1="189" x2="337" y2="199" stroke="#334155" stroke-width="1.2" />
-            <line id="svgTickA" x1="424" y1="189" x2="424" y2="199" stroke="#334155" stroke-width="1.2" />
+            <!-- Cable Anchor B (dynamic y aligned strictly with horizontal cable) -->
+            <g
+              id="svgAnchorB"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-label="Cable anchor B on wall"
+            >
+              <!-- Contact shadow & embedded concrete anchor studs -->
+              <rect id="svgAnchorB_shadow" x="426.2" y="49.5" width="2.4" height="22" fill="#0f172a" opacity="0.22" />
+              <rect id="svgAnchorB_rodTop" x="426" y="51.8" width="13.5" height="2.1" rx="0.5" fill="#475569" stroke="#1e293b" stroke-width="0.5" opacity="0.72" />
+              <line id="svgAnchorB_hookTop" x1="439.5" y1="50.3" x2="439.5" y2="55.4" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round" opacity="0.72" />
+              <rect id="svgAnchorB_rodBot" x="426" y="66.1" width="13.5" height="2.1" rx="0.5" fill="#475569" stroke="#1e293b" stroke-width="0.5" opacity="0.72" />
+              <line id="svgAnchorB_hookBot" x1="439.5" y1="64.6" x2="439.5" y2="69.7" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round" opacity="0.72" />
 
-            <text id="svgDimL1" x="164.5" y="210" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">0.75 m</text>
-            <text id="svgDimL2" x="294" y="210" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">0.75 m</text>
-            <text id="svgDimL3" x="380.5" y="210" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">0.75 m</text>
+              <!-- Wall anchor steel backing plate -->
+              <rect id="svgAnchorB_bracket" x="422.2" y="49" width="4.4" height="22" rx="0.8" fill="url(#steelPlateGrad)" stroke="#0f172a" stroke-width="1" />
+              <!-- Projecting pad-eye ear -->
+              <path id="svgAnchorB_lug" d="M 422.5 53.5 L 420 53.5 A 6.5 6.5 0 0 0 420 66.5 L 422.5 66.5 Z" fill="url(#steelPlateGrad)" stroke="#0f172a" stroke-width="1" stroke-linejoin="round" />
+              <!-- Bronze shackle pin -->
+              <circle id="svgAnchorB_circle" cx="420" cy="60" r="3.6" fill="url(#anchorGoldGrad)" stroke="#0a192f" stroke-width="1.2" />
+              <circle id="svgAnchorB_pinCore" cx="420" cy="60" r="1.4" fill="#fef9c3" opacity="0.85" />
+              <text id="svgAnchorB_text" x="408" y="64" font-size="11.5" font-weight="800" fill="#0a192f" text-anchor="end" paint-order="stroke" stroke="#f8fbff" stroke-width="3.6" stroke-linejoin="round">B</text>
+            </g>
+
+            <!-- Dimension Bar -->
+            <line x1="78" y1="194" x2="424" y2="194" stroke="#334155" stroke-width="1.25" />
+            <line id="svgTickP" x1="78" y1="189" x2="78" y2="199" stroke="#334155" stroke-width="1.25" />
+            <line id="svgTickD" x1="251" y1="189" x2="251" y2="199" stroke="#334155" stroke-width="1.25" />
+            <line id="svgTickC" x1="337" y1="189" x2="337" y2="199" stroke="#334155" stroke-width="1.25" />
+            <line id="svgTickA" x1="424" y1="189" x2="424" y2="199" stroke="#334155" stroke-width="1.25" />
+
+            <text id="svgDimL1" x="164.5" y="210" font-size="10.2" font-weight="700" fill="#0a192f" text-anchor="middle" paint-order="stroke" stroke="#eaf0f7" stroke-width="2.5">0.75 m</text>
+            <text id="svgDimL2" x="294" y="210" font-size="10.2" font-weight="700" fill="#0a192f" text-anchor="middle" paint-order="stroke" stroke="#eaf0f7" stroke-width="2.5">0.75 m</text>
+            <text id="svgDimL3" x="380.5" y="210" font-size="10.2" font-weight="700" fill="#0a192f" text-anchor="middle" paint-order="stroke" stroke="#eaf0f7" stroke-width="2.5">0.75 m</text>
           </svg>
           <div id="schematicCallout" class="callout-strip" role="status" aria-live="polite">
             $T = \dfrac{P(L_1+L_2+L_3)}{h+r}, \quad \circlearrowleft +\sum M_A = 0, \quad y_{\text{cable}} = h + r$
@@ -797,6 +1029,37 @@
         return el;
       }
 
+      function appendPillLabel(parent, { text, x, y, anchor = "start", fontSize = 9.6, fill = "#0a192f", stroke = "#cbd5e1", bg = "#ffffff", bgOpacity = 0.94, padX = 4.5, h = 14.5 }) {
+        const approxW = text.length * (fontSize * 0.56) + padX * 2;
+        let rectX = x;
+        if (anchor === "middle") rectX = x - approxW / 2;
+        else if (anchor === "end") rectX = x - approxW;
+        parent.appendChild(
+          createSvgEl("rect", {
+            x: rectX.toFixed(1),
+            y: (y - h / 2 - 2.6).toFixed(1),
+            width: approxW.toFixed(1),
+            height: h.toFixed(1),
+            rx: "3.5",
+            fill: bg,
+            "fill-opacity": String(bgOpacity),
+            stroke,
+            "stroke-width": "0.8"
+          })
+        );
+        const textX = anchor === "start" ? rectX + padX : anchor === "end" ? rectX + approxW - padX : x;
+        const lbl = createSvgEl("text", {
+          x: textX.toFixed(1),
+          y: (y + 0.5).toFixed(1),
+          "font-size": String(fontSize),
+          "font-weight": "700",
+          fill,
+          "text-anchor": anchor
+        });
+        lbl.textContent = text;
+        parent.appendChild(lbl);
+      }
+
       function renderMath(target) {
         if (!target || typeof window.renderMathInElement !== "function") return;
         window.renderMathInElement(target, {
@@ -880,6 +1143,7 @@
 
         const xStart = 78;
         const xEnd = 424;
+        const xAnchorPin = 420;
         const spanPx = xEnd - xStart;
         const spanL = Math.max(totalL, 0.3);
 
@@ -890,11 +1154,63 @@
         const yPulley = Math.max(66, yBeam - Math.min(64, Math.max(34, (h / spanL) * 185)));
         const yCableTop = yPulley - pulleyR;
 
+        // Exact external upper-left tangent point on pulley pitch circle from beam left attachment (xStart, yBeam)
+        const dxT = xStart - xPulley;
+        const dyT = yBeam - yPulley;
+        const distT = Math.hypot(dxT, dyT);
+        const alphaT = Math.atan2(dyT, dxT);
+        const betaT = Math.acos(Math.min(0.999, pulleyR / Math.max(distT, EPS)));
+        const thetaTan = alphaT + betaT;
+        const xTan = xPulley + pulleyR * Math.cos(thetaTan);
+        const yTan = yPulley + pulleyR * Math.sin(thetaTan);
+        const ropeDeg = (Math.atan2(yTan - yBeam, xTan - xStart) * 180) / Math.PI;
+
         const dyn = byId("svgDynamicLayer");
         if (dyn) {
           const frag = document.createDocumentFragment();
 
-          // Pulley + continuous rope from beam left end over pulley to anchor B
+          // ---- Alignment Extension Hairlines & Span Dimension Arrowheads ----
+          const dimGuides = createSvgEl("g", { "pointer-events": "none" });
+          const addGuideLine = (x1, y1, x2, y2) => {
+            dimGuides.appendChild(
+              createSvgEl("line", {
+                x1: x1.toFixed(1), y1: y1.toFixed(1),
+                x2: x2.toFixed(1), y2: y2.toFixed(1),
+                stroke: "#64748b", "stroke-width": "0.85",
+                "stroke-dasharray": "2.6 2.4", opacity: "0.52"
+              })
+            );
+          };
+          addGuideLine(xStart, 184, xStart, 194);
+          addGuideLine(xPulley, yPulley + 4, xPulley, 194);
+          addGuideLine(xC, 178, xC, 194);
+          addGuideLine(xEnd, 168, xEnd, 194);
+
+          const addSpanArrows = (xA, xB) => {
+            if (xB - xA < 18) return;
+            dimGuides.appendChild(createSvgEl("polygon", {
+              points: `${xA.toFixed(1)},194 ${(xA + 4.8).toFixed(1)},191.6 ${(xA + 4.8).toFixed(1)},196.4`,
+              fill: "#334155"
+            }));
+            dimGuides.appendChild(createSvgEl("polygon", {
+              points: `${xB.toFixed(1)},194 ${(xB - 4.8).toFixed(1)},191.6 ${(xB - 4.8).toFixed(1)},196.4`,
+              fill: "#334155"
+            }));
+          };
+          addSpanArrows(xStart, xPulley);
+          addSpanArrows(xPulley, xC);
+          addSpanArrows(xC, xEnd);
+
+          [xStart, xPulley, xC, xEnd].forEach((tx) => {
+            dimGuides.appendChild(createSvgEl("line", {
+              x1: (tx - 2.6).toFixed(1), y1: "196.6",
+              x2: (tx + 2.6).toFixed(1), y2: "191.4",
+              stroke: "#0f172a", "stroke-width": "1.2", "stroke-linecap": "round"
+            }));
+          });
+          frag.appendChild(dimGuides);
+
+          // ---- Pulley Assembly & Braided Wire Rope ----
           const pulleyGroup = createSvgEl("g", {
             class: "svg-interactive",
             tabindex: "0",
@@ -902,189 +1218,567 @@
             "aria-label": "Frictionless pulley and cable connected to anchor B"
           });
 
+          // Rear steel yoke plate (oblique depth +3.8, -3.2)
+          const rYokeW = 4.2;
           pulleyGroup.appendChild(
-            createSvgEl("rect", {
-              x: (xPulley - 4.5).toFixed(1),
-              y: yPulley.toFixed(1),
-              width: "9",
-              height: (yBeam - yPulley).toFixed(1),
-              fill: "url(#beamSteelGrad)",
-              "fill-opacity": "0.75",
+            createSvgEl("path", {
+              d: [
+                `M ${(xPulley + 3.8 - rYokeW).toFixed(1)} ${(yPulley - 3.2).toFixed(1)}`,
+                `A ${rYokeW} ${rYokeW} 0 0 1 ${(xPulley + 3.8 + rYokeW).toFixed(1)} ${(yPulley - 3.2).toFixed(1)}`,
+                `L ${(xPulley + 3.8 + 6.4).toFixed(1)} ${(yBeam - 4.8).toFixed(1)}`,
+                `L ${(xPulley + 3.8 - 6.4).toFixed(1)} ${(yBeam - 4.8).toFixed(1)} Z`
+              ].join(" "),
+              fill: "url(#yokeRearGrad)",
               stroke: "#0f172a",
-              "stroke-width": "1.4"
+              "stroke-width": "0.8"
             })
           );
 
+          // Soft cast shadow behind sheave wheel
+          pulleyGroup.appendChild(
+            createSvgEl("circle", {
+              cx: (xPulley + 2.6).toFixed(1),
+              cy: (yPulley + 3.2).toFixed(1),
+              r: (pulleyR + 2.1).toFixed(1),
+              fill: "#0f172a",
+              opacity: "0.14"
+            })
+          );
+
+          // Outer sheave rim flange & recessed cable groove
+          const flangeOuterR = pulleyR + 2.1;
+          pulleyGroup.appendChild(
+            createSvgEl("circle", {
+              cx: xPulley.toFixed(1), cy: yPulley.toFixed(1),
+              r: (flangeOuterR + 0.4).toFixed(1),
+              fill: "#0f172a"
+            })
+          );
+          pulleyGroup.appendChild(
+            createSvgEl("circle", {
+              cx: xPulley.toFixed(1), cy: yPulley.toFixed(1),
+              r: flangeOuterR.toFixed(1),
+              fill: "url(#sheaveFlangeGrad)",
+              stroke: "#1e293b", "stroke-width": "0.7"
+            })
+          );
+          pulleyGroup.appendChild(
+            createSvgEl("circle", {
+              cx: xPulley.toFixed(1), cy: yPulley.toFixed(1),
+              r: pulleyR.toFixed(1),
+              fill: "none",
+              stroke: "#1e293b",
+              "stroke-width": "2.6"
+            })
+          );
+          const webR = Math.max(6, pulleyR - 2.2);
+          pulleyGroup.appendChild(
+            createSvgEl("circle", {
+              cx: xPulley.toFixed(1), cy: yPulley.toFixed(1),
+              r: webR.toFixed(1),
+              fill: "url(#sheaveGrad)",
+              stroke: "#475569",
+              "stroke-width": "0.75"
+            })
+          );
+
+          // Anisotropic lathe-turned metallic sheen wedges
+          pulleyGroup.appendChild(
+            createSvgEl("path", {
+              d: `M ${xPulley.toFixed(1)} ${yPulley.toFixed(1)} L ${(xPulley - webR * 0.92).toFixed(1)} ${(yPulley - webR * 0.35).toFixed(1)} A ${webR.toFixed(1)} ${webR.toFixed(1)} 0 0 1 ${(xPulley - webR * 0.25).toFixed(1)} ${(yPulley - webR * 0.96).toFixed(1)} Z`,
+              fill: "#ffffff", opacity: "0.34"
+            })
+          );
+          pulleyGroup.appendChild(
+            createSvgEl("path", {
+              d: `M ${xPulley.toFixed(1)} ${yPulley.toFixed(1)} L ${(xPulley + webR * 0.92).toFixed(1)} ${(yPulley + webR * 0.35).toFixed(1)} A ${webR.toFixed(1)} ${webR.toFixed(1)} 0 0 1 ${(xPulley + webR * 0.25).toFixed(1)} ${(yPulley + webR * 0.96).toFixed(1)} Z`,
+              fill: "#334155", opacity: "0.14"
+            })
+          );
+
+          // Drilled lightening holes scaled to sheave diameter
+          const hubR = Math.max(4.1, pulleyR * 0.32);
+          const holeOrbit = (hubR + webR) / 2;
+          const holeR = Math.max(1.45, (webR - hubR) * 0.31);
+          if (holeR >= 1.45) {
+            for (let i = 0; i < 5; i += 1) {
+              const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5 + 0.31;
+              const hx = xPulley + holeOrbit * Math.cos(ang);
+              const hy = yPulley + holeOrbit * Math.sin(ang);
+              pulleyGroup.appendChild(createSvgEl("circle", {
+                cx: hx.toFixed(1), cy: hy.toFixed(1), r: holeR.toFixed(1),
+                fill: "#cfd9e4", stroke: "#475569", "stroke-width": "0.6"
+              }));
+              pulleyGroup.appendChild(createSvgEl("circle", {
+                cx: (hx + 0.35).toFixed(1), cy: (hy + 0.45).toFixed(1),
+                r: Math.max(0.8, holeR - 0.5).toFixed(1),
+                fill: "#9aa8b8", opacity: "0.45"
+              }));
+            }
+          }
+
+          // Raised center hub boss
+          pulleyGroup.appendChild(
+            createSvgEl("circle", {
+              cx: xPulley.toFixed(1), cy: yPulley.toFixed(1),
+              r: hubR.toFixed(1),
+              fill: "url(#sheaveHubGrad)",
+              stroke: "#334155",
+              "stroke-width": "0.7"
+            })
+          );
+
+          // Subtle internal radius r indicator line
+          pulleyGroup.appendChild(
+            createSvgEl("line", {
+              x1: xPulley.toFixed(1), y1: yPulley.toFixed(1),
+              x2: xPulley.toFixed(1), y2: yCableTop.toFixed(1),
+              stroke: "#1e56a0", "stroke-width": "0.95",
+              "stroke-dasharray": "2 1.5", opacity: "0.85"
+            })
+          );
+          pulleyGroup.appendChild(
+            createSvgEl("circle", {
+              cx: xPulley.toFixed(1), cy: yCableTop.toFixed(1),
+              r: "1.45", fill: "#1e56a0"
+            })
+          );
+
+          // ---- Multi-layer Braided Wire Rope Path (Exact Tangency) ----
           const ropePath = [
             `M ${xStart.toFixed(1)} ${yBeam.toFixed(1)}`,
-            `L ${(xPulley - pulleyR * 0.25).toFixed(1)} ${(yCableTop + 0.6).toFixed(1)}`,
-            `L ${xEnd.toFixed(1)} ${yCableTop.toFixed(1)}`
+            `L ${xTan.toFixed(1)} ${yTan.toFixed(1)}`,
+            `A ${pulleyR.toFixed(1)} ${pulleyR.toFixed(1)} 0 0 1 ${xPulley.toFixed(1)} ${yCableTop.toFixed(1)}`,
+            `L ${xAnchorPin.toFixed(1)} ${yCableTop.toFixed(1)}`
           ].join(" ");
 
           pulleyGroup.appendChild(
             createSvgEl("path", {
-              d: ropePath,
-              fill: "none",
-              stroke: "url(#cableBronzeGrad)",
-              "stroke-width": "3.2",
-              "stroke-linecap": "round",
-              "stroke-linejoin": "round"
+              d: ropePath, transform: "translate(0.9, 1.9)",
+              fill: "none", stroke: "#0f172a", "stroke-width": "3.4",
+              "stroke-linecap": "round", "stroke-linejoin": "round", opacity: "0.18"
+            })
+          );
+          pulleyGroup.appendChild(
+            createSvgEl("path", {
+              d: ropePath, fill: "none", stroke: "#451a03", "stroke-width": "4.0",
+              "stroke-linecap": "round", "stroke-linejoin": "round"
+            })
+          );
+          pulleyGroup.appendChild(
+            createSvgEl("path", {
+              d: ropePath, fill: "none", stroke: "url(#cableBronzeGrad)", "stroke-width": "2.7",
+              "stroke-linecap": "round", "stroke-linejoin": "round"
+            })
+          );
+          pulleyGroup.appendChild(
+            createSvgEl("path", {
+              d: ropePath, fill: "none", stroke: "#fde68a", "stroke-width": "1.55",
+              "stroke-dasharray": "2.2 3.1", "stroke-linecap": "butt",
+              "stroke-linejoin": "round", opacity: "0.7"
+            })
+          );
+          pulleyGroup.appendChild(
+            createSvgEl("path", {
+              d: ropePath, transform: "translate(0, -0.55)",
+              fill: "none", stroke: "#fef3c7", "stroke-width": "0.6",
+              "stroke-linecap": "round", "stroke-linejoin": "round", opacity: "0.58"
             })
           );
 
-          pulleyGroup.appendChild(
-            createSvgEl("circle", {
-              cx: xPulley.toFixed(1),
-              cy: yPulley.toFixed(1),
-              r: pulleyR.toFixed(1),
-              fill: "url(#sheaveGrad)",
-              stroke: "#0a192f",
-              "stroke-width": "2"
-            })
-          );
-          pulleyGroup.appendChild(
-            createSvgEl("circle", {
-              cx: xPulley.toFixed(1),
-              cy: yPulley.toFixed(1),
-              r: "3.6",
-              fill: "url(#anchorGoldGrad)",
-              stroke: "#0a192f",
-              "stroke-width": "1.1"
-            })
-          );
+          // Left-end swaged ferrule sleeve & forged pad-eye lug at (xStart, yBeam)
+          const ferruleG = createSvgEl("g", {
+            transform: `translate(${xStart.toFixed(1)}, ${yBeam.toFixed(1)}) rotate(${ropeDeg.toFixed(2)})`
+          });
+          ferruleG.appendChild(createSvgEl("rect", {
+            x: "2.2", y: "-2.3", width: "6.4", height: "4.6", rx: "1",
+            fill: "url(#steelPlateGrad)", stroke: "#0f172a", "stroke-width": "0.7"
+          }));
+          ferruleG.appendChild(createSvgEl("line", {
+            x1: "4.4", y1: "-2.2", x2: "4.4", y2: "2.2", stroke: "#334155", "stroke-width": "0.6"
+          }));
+          ferruleG.appendChild(createSvgEl("line", {
+            x1: "6.6", y1: "-2.2", x2: "6.6", y2: "2.2", stroke: "#334155", "stroke-width": "0.6"
+          }));
+          pulleyGroup.appendChild(ferruleG);
+
+          pulleyGroup.appendChild(createSvgEl("path", {
+            d: `M ${(xStart - 1.5).toFixed(1)} ${yBeam.toFixed(1)} L ${(xStart - 1.5).toFixed(1)} ${(yBeam - 2.6).toFixed(1)} A 3.4 3.4 0 0 1 ${(xStart + 5.3).toFixed(1)} ${(yBeam - 2.6).toFixed(1)} L ${(xStart + 6.5).toFixed(1)} ${yBeam.toFixed(1)} Z`,
+            fill: "url(#steelPlateGrad)", stroke: "#0f172a", "stroke-width": "0.8"
+          }));
+          pulleyGroup.appendChild(createSvgEl("circle", {
+            cx: (xStart + 0.2).toFixed(1), cy: (yBeam - 0.8).toFixed(1), r: "1.9",
+            fill: "url(#anchorGoldGrad)", stroke: "#0f172a", "stroke-width": "0.65"
+          }));
+
+          // Right-end swaged turnbuckle/ferrule sleeve entering Anchor B
+          pulleyGroup.appendChild(createSvgEl("rect", {
+            x: (xAnchorPin - 14.5).toFixed(1), y: (yCableTop - 2.4).toFixed(1),
+            width: "9.5", height: "4.8", rx: "1.1",
+            fill: "url(#steelPlateGrad)", stroke: "#0f172a", "stroke-width": "0.7"
+          }));
+          pulleyGroup.appendChild(createSvgEl("line", {
+            x1: (xAnchorPin - 11.4).toFixed(1), y1: (yCableTop - 2.3).toFixed(1),
+            x2: (xAnchorPin - 11.4).toFixed(1), y2: (yCableTop + 2.3).toFixed(1),
+            stroke: "#334155", "stroke-width": "0.6"
+          }));
+          pulleyGroup.appendChild(createSvgEl("line", {
+            x1: (xAnchorPin - 8.2).toFixed(1), y1: (yCableTop - 2.3).toFixed(1),
+            x2: (xAnchorPin - 8.2).toFixed(1), y2: (yCableTop + 2.3).toFixed(1),
+            stroke: "#334155", "stroke-width": "0.6"
+          }));
+
+          // Front tapered steel mounting yoke bracket bolted onto beam top flange
+          pulleyGroup.appendChild(createSvgEl("polygon", {
+            points: `${(xPulley - 10).toFixed(1)},${yBeam.toFixed(1)} ${(xPulley + 12.5).toFixed(1)},${yBeam.toFixed(1)} ${(xPulley + 15.5).toFixed(1)},${(yBeam - 3.6).toFixed(1)} ${(xPulley - 6.5).toFixed(1)},${(yBeam - 3.6).toFixed(1)}`,
+            fill: "#0f172a", opacity: "0.2"
+          }));
+          pulleyGroup.appendChild(createSvgEl("polygon", {
+            points: `${(xPulley - 11.5).toFixed(1)},${(yBeam - 2.6).toFixed(1)} ${(xPulley - 7.8).toFixed(1)},${(yBeam - 5.2).toFixed(1)} ${(xPulley + 14.5).toFixed(1)},${(yBeam - 5.2).toFixed(1)} ${(xPulley + 11.5).toFixed(1)},${(yBeam - 2.6).toFixed(1)}`,
+            fill: "#dbeafe", stroke: "#0c4a6e", "stroke-width": "0.7"
+          }));
+          pulleyGroup.appendChild(createSvgEl("rect", {
+            x: (xPulley - 11.5).toFixed(1), y: (yBeam - 2.7).toFixed(1),
+            width: "23", height: "2.9", rx: "0.6",
+            fill: "url(#yokeSteelGrad)", stroke: "#0c4a6e", "stroke-width": "0.85"
+          }));
+          [xPulley - 8.2, xPulley + 8.2].forEach((bx) => {
+            pulleyGroup.appendChild(createSvgEl("rect", {
+              x: (bx - 1.7).toFixed(1), y: (yBeam - 4.4).toFixed(1),
+              width: "3.4", height: "1.9", rx: "0.4",
+              fill: "url(#steelPlateGrad)", stroke: "#0f172a", "stroke-width": "0.55"
+            }));
+          });
+
+          const armTopR = 4.35;
+          pulleyGroup.appendChild(createSvgEl("path", {
+            d: [
+              `M ${(xPulley - armTopR).toFixed(1)} ${yPulley.toFixed(1)}`,
+              `A ${armTopR} ${armTopR} 0 0 1 ${(xPulley + armTopR).toFixed(1)} ${yPulley.toFixed(1)}`,
+              `L ${(xPulley + 6.9).toFixed(1)} ${(yBeam - 2.6).toFixed(1)}`,
+              `L ${(xPulley - 6.9).toFixed(1)} ${(yBeam - 2.6).toFixed(1)} Z`
+            ].join(" "),
+            fill: "url(#yokeSteelGrad)", stroke: "#0c4a6e", "stroke-width": "0.95", "stroke-linejoin": "round"
+          }));
+          pulleyGroup.appendChild(createSvgEl("line", {
+            x1: (xPulley - 0.8).toFixed(1), y1: (yPulley + 4.4).toFixed(1),
+            x2: (xPulley - 1.3).toFixed(1), y2: (yBeam - 3.6).toFixed(1),
+            stroke: "#f0f9ff", "stroke-width": "1.0", opacity: "0.62"
+          }));
+
+          // Machined brass hex axle nut & washer
+          pulleyGroup.appendChild(createSvgEl("circle", {
+            cx: xPulley.toFixed(1), cy: yPulley.toFixed(1), r: "3.6",
+            fill: "#334155", stroke: "#0f172a", "stroke-width": "0.6"
+          }));
+          const hexPts = [];
+          for (let i = 0; i < 6; i += 1) {
+            const a = (i * Math.PI) / 3 - Math.PI / 6;
+            hexPts.push(`${(xPulley + 2.85 * Math.cos(a)).toFixed(1)},${(yPulley + 2.85 * Math.sin(a)).toFixed(1)}`);
+          }
+          pulleyGroup.appendChild(createSvgEl("polygon", {
+            points: hexPts.join(" "),
+            fill: "url(#brassHexGrad)", stroke: "#713f12", "stroke-width": "0.65"
+          }));
+          pulleyGroup.appendChild(createSvgEl("circle", {
+            cx: (xPulley - 0.3).toFixed(1), cy: (yPulley - 0.3).toFixed(1), r: "1.05",
+            fill: "#713f12", opacity: "0.7"
+          }));
+
           bindInteractiveNode(pulleyGroup, "svgPulleyCable");
           frag.appendChild(pulleyGroup);
 
-          // Load P interactive group
+          // ---- Suspended Load P (Forged Shackle + Calibrated Cast-Iron Weight) ----
           const loadGroup = createSvgEl("g", {
             class: "svg-interactive",
             tabindex: "0",
             role: "button",
             "aria-label": "Suspended load P at left end"
           });
-          loadGroup.appendChild(
-            createSvgEl("line", {
-              x1: xStart.toFixed(1),
-              y1: (yBeam + 12).toFixed(1),
-              x2: xStart.toFixed(1),
-              y2: (yBeam + 45).toFixed(1),
-              stroke: "#991b1b",
-              "stroke-width": "2.4"
-            })
-          );
-          loadGroup.appendChild(
-            createSvgEl("polygon", {
-              points: `${xStart},${yBeam + 53} ${xStart - 5},${yBeam + 44} ${xStart + 5},${yBeam + 44}`,
-              fill: "#991b1b"
-            })
-          );
-          const pLbl = createSvgEl("text", {
-            x: (xStart + 10).toFixed(1),
-            y: (yBeam + 56).toFixed(1),
-            "font-size": "10.5",
-            "font-weight": "700",
-            fill: "#991b1b",
-            "text-anchor": "start"
-          });
-          pLbl.textContent = `P = ${fmt(P, 1)} kN`;
-          loadGroup.appendChild(pLbl);
+
+          loadGroup.appendChild(createSvgEl("rect", {
+            x: (xStart - 3.6).toFixed(1), y: (yBeam + 12).toFixed(1),
+            width: "7.2", height: "2.3", rx: "0.4",
+            fill: "url(#steelPlateGrad)", stroke: "#0f172a", "stroke-width": "0.7"
+          }));
+          loadGroup.appendChild(createSvgEl("path", {
+            d: `M ${(xStart - 2.9).toFixed(1)} ${(yBeam + 14.3).toFixed(1)} L ${(xStart - 2.9).toFixed(1)} ${(yBeam + 16.5).toFixed(1)} A 2.9 2.9 0 0 0 ${(xStart + 2.9).toFixed(1)} ${(yBeam + 16.5).toFixed(1)} L ${(xStart + 2.9).toFixed(1)} ${(yBeam + 14.3).toFixed(1)} Z`,
+            fill: "url(#steelPlateGrad)", stroke: "#0f172a", "stroke-width": "0.75"
+          }));
+          loadGroup.appendChild(createSvgEl("circle", {
+            cx: xStart.toFixed(1), cy: (yBeam + 16.2).toFixed(1), r: "1.35",
+            fill: "url(#anchorGoldGrad)", stroke: "#0f172a", "stroke-width": "0.5"
+          }));
+
+          const flipLoadLeft = xC - xStart < 96;
+          if (P > EPS) {
+            const halfW = Math.min(13.2, Math.max(9.6, 8.6 + P * 0.28));
+            const topY = yBeam + 29.5;
+            const botY = yBeam + 47.8;
+
+            loadGroup.appendChild(createSvgEl("line", {
+              x1: xStart.toFixed(1), y1: (yBeam + 17.5).toFixed(1),
+              x2: xStart.toFixed(1), y2: (topY - 2.2).toFixed(1),
+              stroke: "#1e293b", "stroke-width": "2.4"
+            }));
+            loadGroup.appendChild(createSvgEl("line", {
+              x1: (xStart - 0.35).toFixed(1), y1: (yBeam + 17.5).toFixed(1),
+              x2: (xStart - 0.35).toFixed(1), y2: (topY - 2.2).toFixed(1),
+              stroke: "#cbd5e1", "stroke-width": "0.75", "stroke-dasharray": "1.6 1.8"
+            }));
+            loadGroup.appendChild(createSvgEl("ellipse", {
+              cx: xStart.toFixed(1), cy: (topY - 1.6).toFixed(1),
+              rx: "2.8", ry: "2.2", fill: "none", stroke: "#334155", "stroke-width": "1.35"
+            }));
+
+            loadGroup.appendChild(createSvgEl("ellipse", {
+              cx: xStart.toFixed(1), cy: (botY + 5.2).toFixed(1),
+              rx: (halfW * 1.15).toFixed(1), ry: "2.8",
+              fill: "url(#shadowEllipseGrad)"
+            }));
+
+            const cylPath = [
+              `M ${(xStart - halfW).toFixed(1)} ${topY.toFixed(1)}`,
+              `L ${(xStart - halfW).toFixed(1)} ${botY.toFixed(1)}`,
+              `A ${halfW.toFixed(1)} 2.8 0 0 0 ${(xStart + halfW).toFixed(1)} ${botY.toFixed(1)}`,
+              `L ${(xStart + halfW).toFixed(1)} ${topY.toFixed(1)} Z`
+            ].join(" ");
+            loadGroup.appendChild(createSvgEl("path", {
+              d: cylPath, fill: "url(#castIronGrad)", stroke: "#0f172a", "stroke-width": "0.95"
+            }));
+            loadGroup.appendChild(createSvgEl("path", {
+              d: `M ${(xStart - halfW + 0.3).toFixed(1)} ${(botY - 3.6).toFixed(1)} A ${halfW.toFixed(1)} 2.6 0 0 0 ${(xStart + halfW - 0.3).toFixed(1)} ${(botY - 3.6).toFixed(1)}`,
+              fill: "none", stroke: "#ef4444", "stroke-width": "1.7", opacity: "0.86"
+            }));
+            loadGroup.appendChild(createSvgEl("ellipse", {
+              cx: xStart.toFixed(1), cy: topY.toFixed(1),
+              rx: halfW.toFixed(1), ry: "2.7",
+              fill: "url(#castIronTopGrad)", stroke: "#0f172a", "stroke-width": "0.85"
+            }));
+            loadGroup.appendChild(createSvgEl("path", {
+              d: `M ${(xStart - halfW * 0.78).toFixed(1)} ${(topY - 1.1).toFixed(1)} A ${(halfW * 0.85).toFixed(1)} 2.1 0 0 1 ${(xStart + halfW * 0.65).toFixed(1)} ${(topY - 1.2).toFixed(1)}`,
+              fill: "none", stroke: "#e2e8f0", "stroke-width": "0.65", opacity: "0.62"
+            }));
+            const wLbl = createSvgEl("text", {
+              x: xStart.toFixed(1), y: ((topY + botY) / 2 + 1.4).toFixed(1),
+              "font-size": "8.8", "font-weight": "800", fill: "#f8fafc",
+              "text-anchor": "middle", opacity: "0.94"
+            });
+            wLbl.textContent = "P";
+            loadGroup.appendChild(wLbl);
+
+            const arrX = flipLoadLeft ? xStart - halfW - 6.8 : xStart + halfW + 6.8;
+            loadGroup.appendChild(createSvgEl("line", {
+              x1: arrX.toFixed(1), y1: (yBeam + 26).toFixed(1),
+              x2: arrX.toFixed(1), y2: (yBeam + 49).toFixed(1),
+              stroke: "url(#crimsonArrowGrad)", "stroke-width": "2.3", "stroke-linecap": "round"
+            }));
+            loadGroup.appendChild(createSvgEl("polygon", {
+              points: `${arrX.toFixed(1)},${yBeam + 55.2} ${(arrX - 4.3).toFixed(1)},${yBeam + 47.4} ${(arrX + 4.3).toFixed(1)},${yBeam + 47.4}`,
+              fill: "#b91c1c"
+            }));
+
+            const pillX = flipLoadLeft ? arrX - 5.5 : arrX + 6;
+            appendPillLabel(loadGroup, {
+              text: `P = ${fmt(P, 1)} kN`,
+              x: pillX,
+              y: yBeam + 42,
+              anchor: flipLoadLeft ? "end" : "start",
+              fontSize: flipLoadLeft ? 8.8 : 9.6,
+              fill: "#991b1b",
+              stroke: "rgba(185,28,28,0.34)",
+              bg: "#ffffff",
+              padX: flipLoadLeft ? 3.5 : 4.2,
+              h: 14.2
+            });
+          } else {
+            loadGroup.appendChild(createSvgEl("ellipse", {
+              cx: xStart.toFixed(1), cy: (yBeam + 20.5).toFixed(1),
+              rx: "2.8", ry: "3.2", fill: "none", stroke: "#475569", "stroke-width": "1.25"
+            }));
+            loadGroup.appendChild(createSvgEl("line", {
+              x1: xStart.toFixed(1), y1: (yBeam + 26).toFixed(1),
+              x2: xStart.toFixed(1), y2: (yBeam + 46).toFixed(1),
+              stroke: "#991b1b", "stroke-width": "1.8", "stroke-dasharray": "3 2.5", opacity: "0.55"
+            }));
+            loadGroup.appendChild(createSvgEl("polygon", {
+              points: `${xStart.toFixed(1)},${yBeam + 52} ${(xStart - 3.6).toFixed(1)},${yBeam + 45.2} ${(xStart + 3.6).toFixed(1)},${yBeam + 45.2}`,
+              fill: "#991b1b", opacity: "0.55"
+            }));
+            appendPillLabel(loadGroup, {
+              text: `P = 0.0 kN`,
+              x: flipLoadLeft ? xStart - 8 : xStart + 10,
+              y: yBeam + 40,
+              anchor: flipLoadLeft ? "end" : "start",
+              fontSize: 9.2,
+              fill: "#991b1b",
+              stroke: "rgba(185,28,28,0.28)",
+              bg: "#ffffff",
+              h: 14
+            });
+          }
           bindInteractiveNode(loadGroup, "svgLoadP");
           frag.appendChild(loadGroup);
 
-          // Height indicator h with alignment ticks
-          const hX = Math.min(396, xPulley + 42);
-          frag.appendChild(
-            createSvgEl("line", {
-              x1: hX.toFixed(1),
-              y1: yPulley.toFixed(1),
-              x2: hX.toFixed(1),
-              y2: yBeam.toFixed(1),
-              stroke: "#334155",
-              "stroke-width": "1.2",
-              "stroke-dasharray": "3 2"
-            })
-          );
-          frag.appendChild(
-            createSvgEl("line", {
-              x1: (hX - 4).toFixed(1),
-              y1: yPulley.toFixed(1),
-              x2: (hX + 4).toFixed(1),
-              y2: yPulley.toFixed(1),
-              stroke: "#334155",
-              "stroke-width": "1.2"
-            })
-          );
-          frag.appendChild(
-            createSvgEl("line", {
-              x1: (hX - 4).toFixed(1),
-              y1: yBeam.toFixed(1),
-              x2: (hX + 4).toFixed(1),
-              y2: yBeam.toFixed(1),
-              stroke: "#334155",
-              "stroke-width": "1.2"
-            })
-          );
-          const hLbl = createSvgEl("text", {
-            x: (hX + 6).toFixed(1),
-            y: ((yPulley + yBeam) / 2 + 4).toFixed(1),
-            "font-size": "10",
-            "font-weight": "700",
-            fill: "#334155"
-          });
-          hLbl.textContent = `h = ${fmt(h, 2)} m`;
-          frag.appendChild(hLbl);
+          // ---- Vertical Dimension Indicators: h & r (smart collision avoidance) ----
+          const dimHGroup = createSvgEl("g", { "pointer-events": "none" });
+          let hX = Math.min(354, xPulley + pulleyR + 30);
+          let hAnchor = "start";
+          if (xC > xPulley && xC - xPulley < 102) {
+            if (xC + 68 < 400) {
+              hX = xC + 16;
+            } else {
+              hX = Math.max(92, xPulley - pulleyR - 20);
+              hAnchor = "end";
+            }
+          } else if (xPulley > 335) {
+            hX = Math.max(92, xPulley - pulleyR - 20);
+            hAnchor = "end";
+          }
 
-          // Section C cut line
+          dimHGroup.appendChild(createSvgEl("line", {
+            x1: xPulley.toFixed(1), y1: yPulley.toFixed(1),
+            x2: (hAnchor === "start" ? hX + 3.5 : hX - 3.5).toFixed(1), y2: yPulley.toFixed(1),
+            stroke: "#475569", "stroke-width": "0.85", "stroke-dasharray": "2.2 2", opacity: "0.7"
+          }));
+          if (hAnchor === "end") {
+            dimHGroup.appendChild(createSvgEl("line", {
+              x1: xPulley.toFixed(1), y1: yCableTop.toFixed(1),
+              x2: (hX - 3.5).toFixed(1), y2: yCableTop.toFixed(1),
+              stroke: "#475569", "stroke-width": "0.85", "stroke-dasharray": "2.2 2", opacity: "0.7"
+            }));
+          }
+
+          dimHGroup.appendChild(createSvgEl("line", {
+            x1: hX.toFixed(1), y1: yCableTop.toFixed(1),
+            x2: hX.toFixed(1), y2: yPulley.toFixed(1),
+            stroke: "#1e56a0", "stroke-width": "1.2"
+          }));
+          dimHGroup.appendChild(createSvgEl("line", {
+            x1: hX.toFixed(1), y1: yPulley.toFixed(1),
+            x2: hX.toFixed(1), y2: yBeam.toFixed(1),
+            stroke: "#334155", "stroke-width": "1.2"
+          }));
+          [yCableTop, yPulley, yBeam].forEach((yy) => {
+            dimHGroup.appendChild(createSvgEl("line", {
+              x1: (hX - 3.6).toFixed(1), y1: yy.toFixed(1),
+              x2: (hX + 3.6).toFixed(1), y2: yy.toFixed(1),
+              stroke: yy === yCableTop ? "#1e56a0" : "#334155", "stroke-width": "1.1"
+            }));
+          });
+          dimHGroup.appendChild(createSvgEl("polygon", {
+            points: `${hX.toFixed(1)},${(yPulley + 0.4).toFixed(1)} ${(hX - 2.3).toFixed(1)},${(yPulley + 4.8).toFixed(1)} ${(hX + 2.3).toFixed(1)},${(yPulley + 4.8).toFixed(1)}`,
+            fill: "#334155"
+          }));
+          dimHGroup.appendChild(createSvgEl("polygon", {
+            points: `${hX.toFixed(1)},${(yBeam - 0.4).toFixed(1)} ${(hX - 2.3).toFixed(1)},${(yBeam - 4.8).toFixed(1)} ${(hX + 2.3).toFixed(1)},${(yBeam - 4.8).toFixed(1)}`,
+            fill: "#334155"
+          }));
+
+          const rMidY = (yCableTop + yPulley) / 2;
+          const dirSign = hAnchor === "start" ? 1 : -1;
+          const rElbowX = hX + dirSign * 7.5;
+          const rLabelY = Math.max(18, yCableTop - 7.5);
+          dimHGroup.appendChild(createSvgEl("polyline", {
+            points: `${hX.toFixed(1)},${rMidY.toFixed(1)} ${rElbowX.toFixed(1)},${(rLabelY - 0.6).toFixed(1)} ${(rElbowX + dirSign * 3.5).toFixed(1)},${(rLabelY - 0.6).toFixed(1)}`,
+            fill: "none", stroke: "#1e56a0", "stroke-width": "0.9"
+          }));
+          appendPillLabel(dimHGroup, {
+            text: `r = ${fmt(r, 2)} m`,
+            x: rElbowX + dirSign * 4,
+            y: rLabelY,
+            anchor: hAnchor,
+            fontSize: 8.8,
+            fill: "#1e56a0",
+            stroke: "rgba(30,86,160,0.3)",
+            bg: "#eff6ff",
+            padX: 3.6,
+            h: 12.6
+          });
+
+          appendPillLabel(dimHGroup, {
+            text: `h = ${fmt(h, 2)} m`,
+            x: hX + dirSign * 6,
+            y: (yPulley + yBeam) / 2 + 1.5,
+            anchor: hAnchor,
+            fontSize: 9.2,
+            fill: "#0f172a",
+            stroke: "#cbd5e1",
+            bg: "#ffffff",
+            padX: 3.8,
+            h: 13.2
+          });
+          frag.appendChild(dimHGroup);
+
+          // ---- Section C Cut Plane ----
           const cutC = createSvgEl("g", {
             class: "svg-interactive",
             tabindex: "0",
             role: "button",
             "aria-label": "Section C along beam"
           });
-          cutC.appendChild(
-            createSvgEl("line", {
-              x1: xC.toFixed(1),
-              y1: (yBeam - 14).toFixed(1),
-              x2: xC.toFixed(1),
-              y2: "178",
-              stroke: "#0284c7",
-              "stroke-width": "1.8",
-              "stroke-dasharray": "4 2"
-            })
-          );
-          const cLbl = createSvgEl("text", {
-            x: xC.toFixed(1),
-            y: (yBeam - 18).toFixed(1),
-            "font-size": "11.5",
-            "font-weight": "700",
-            fill: "#0284c7",
-            "text-anchor": "middle"
+          cutC.appendChild(createSvgEl("rect", {
+            x: (xC - 1.5).toFixed(1), y: (yBeam - 0.3).toFixed(1),
+            width: "3", height: "12.6",
+            fill: "#38bdf8", opacity: "0.42"
+          }));
+          cutC.appendChild(createSvgEl("line", {
+            x1: xC.toFixed(1), y1: (yBeam - 11).toFixed(1),
+            x2: xC.toFixed(1), y2: "178",
+            stroke: "#ffffff", "stroke-width": "3.6", opacity: "0.75"
+          }));
+          cutC.appendChild(createSvgEl("line", {
+            x1: xC.toFixed(1), y1: (yBeam - 11).toFixed(1),
+            x2: xC.toFixed(1), y2: "178",
+            stroke: "#0284c7", "stroke-width": "1.9", "stroke-dasharray": "4.5 2.4"
+          }));
+          cutC.appendChild(createSvgEl("line", {
+            x1: (xC - 4.5).toFixed(1), y1: "178",
+            x2: (xC + 4.5).toFixed(1), y2: "178",
+            stroke: "#0284c7", "stroke-width": "1.6", "stroke-linecap": "round"
+          }));
+
+          const cPillY = xEnd - xC < 34 ? Math.max(yCableTop + 14, 98) : 110;
+          appendPillLabel(cutC, {
+            text: "C",
+            x: xC,
+            y: cPillY,
+            anchor: "middle",
+            fontSize: 10.6,
+            fill: "#0369a1",
+            stroke: "#0284c7",
+            bg: "#ffffff",
+            bgOpacity: 0.96,
+            padX: 4.8,
+            h: 14.8
           });
-          cLbl.textContent = "C";
-          cutC.appendChild(cLbl);
           bindInteractiveNode(cutC, "svgCutC");
           frag.appendChild(cutC);
 
           dyn.replaceChildren(frag);
         }
 
-        // Move anchor B bracket, circle, and label to match the horizontal cable
-        const bBracket = byId("svgAnchorB_bracket");
-        const bCircle = byId("svgAnchorB_circle");
-        const bText = byId("svgAnchorB_text");
-        if (bBracket) {
-          bBracket.setAttribute("x", "416");
-          bBracket.setAttribute("y", (yCableTop - 6).toFixed(1));
-        }
-        if (bCircle) {
-          bCircle.setAttribute("cx", "424");
-          bCircle.setAttribute("cy", yCableTop.toFixed(1));
-        }
-        if (bText) {
-          bText.setAttribute("x", "408");
-          bText.setAttribute("y", (yCableTop + 4).toFixed(1));
-        }
+        // Move Anchor B hardware stack, embedded studs, pin, and label cleanly to yCableTop
+        const setAttrs = (id, attrs) => {
+          const el = byId(id);
+          if (!el) return;
+          Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+        };
 
+        setAttrs("svgAnchorB_shadow", { y: (yCableTop - 10.5).toFixed(1) });
+        setAttrs("svgAnchorB_rodTop", { y: (yCableTop - 8.2).toFixed(1) });
+        setAttrs("svgAnchorB_hookTop", { y1: (yCableTop - 9.7).toFixed(1), y2: (yCableTop - 4.6).toFixed(1) });
+        setAttrs("svgAnchorB_rodBot", { y: (yCableTop + 6.1).toFixed(1) });
+        setAttrs("svgAnchorB_hookBot", { y1: (yCableTop + 4.6).toFixed(1), y2: (yCableTop + 9.7).toFixed(1) });
+        setAttrs("svgAnchorB_bracket", { x: "422.2", y: (yCableTop - 11).toFixed(1) });
+        setAttrs("svgAnchorB_lug", {
+          d: `M 422.5 ${(yCableTop - 6.5).toFixed(1)} L 420 ${(yCableTop - 6.5).toFixed(1)} A 6.5 6.5 0 0 0 420 ${(yCableTop + 6.5).toFixed(1)} L 422.5 ${(yCableTop + 6.5).toFixed(1)} Z`
+        });
+        setAttrs("svgAnchorB_circle", { cx: String(xAnchorPin), cy: yCableTop.toFixed(1) });
+        setAttrs("svgAnchorB_pinCore", { cx: String(xAnchorPin), cy: yCableTop.toFixed(1) });
+        setAttrs("svgAnchorB_text", { x: "408", y: (yCableTop + 4).toFixed(1) });
+
+        // Update dimension ticks & labels with gentle anti-overlap staggering on very narrow spans
         const tickD = byId("svgTickD");
         const tickC = byId("svgTickC");
         const dimL1 = byId("svgDimL1");
@@ -1099,16 +1793,29 @@
           tickC.setAttribute("x1", xC.toFixed(1));
           tickC.setAttribute("x2", xC.toFixed(1));
         }
+
+        const w1 = xPulley - xStart;
+        const w2 = xC - xPulley;
+        const w3 = xEnd - xC;
+        const stagger2 = w1 < 46 || w2 < 46;
+        const stagger3 = w2 < 46 && w3 < 46 ? false : w3 < 46 && !stagger2;
+
         if (dimL1) {
           dimL1.setAttribute("x", ((xStart + xPulley) / 2).toFixed(1));
+          dimL1.setAttribute("y", "210");
+          dimL1.setAttribute("font-size", w1 < 46 ? "8.6" : "10.2");
           dimL1.textContent = `${fmt(L1, 2)} m`;
         }
         if (dimL2) {
           dimL2.setAttribute("x", ((xPulley + xC) / 2).toFixed(1));
+          dimL2.setAttribute("y", stagger2 ? "220.5" : "210");
+          dimL2.setAttribute("font-size", w2 < 46 ? "8.6" : "10.2");
           dimL2.textContent = `${fmt(L2, 2)} m`;
         }
         if (dimL3) {
           dimL3.setAttribute("x", ((xC + xEnd) / 2).toFixed(1));
+          dimL3.setAttribute("y", stagger3 ? "220.5" : "210");
+          dimL3.setAttribute("font-size", w3 < 46 ? "8.6" : "10.2");
           dimL3.textContent = `${fmt(L3, 2)} m`;
         }
 
