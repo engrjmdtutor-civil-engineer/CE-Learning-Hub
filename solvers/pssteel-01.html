@@ -121,15 +121,15 @@
 
     .site-header h1 {
       margin: 0;
-      font-size: clamp(1.12rem, 2.2vw, 1.45rem);
+      font-size: clamp(1.06rem, 2.05vw, 1.36rem);
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.25;
       letter-spacing: -0.015em;
       color: #ffffff;
     }
 
     .header-subtitle {
-      margin: 0.2rem 0 0;
+      margin: 0.22rem 0 0;
       font-size: 0.82rem;
       font-weight: 500;
       color: #cbd5e1;
@@ -166,11 +166,11 @@
     }
 
     .course-pill {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--navy-deep);
       background: var(--accent);
-      padding: 0.34rem 0.8rem;
+      padding: 0.32rem 0.82rem;
       border-radius: 999px;
       letter-spacing: 0.02em;
       white-space: nowrap;
@@ -212,7 +212,7 @@
     .solver-top-bar h2 {
       margin: 0;
       color: var(--navy-deep);
-      font-size: clamp(1.12rem, 2vw, 1.36rem);
+      font-size: clamp(1.04rem, 1.85vw, 1.26rem);
       font-weight: 800;
       letter-spacing: -0.015em;
     }
@@ -285,7 +285,7 @@
     }
 
     .schematic-hint {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--muted);
     }
@@ -320,8 +320,8 @@
       border-left: 4px solid var(--accent);
       border-radius: var(--radius-sm);
       padding: 0.58rem 0.8rem;
-      font-size: 0.81rem;
-      line-height: 1.5;
+      font-size: 0.82rem;
+      line-height: 1.55;
       min-height: 2.85rem;
     }
 
@@ -331,11 +331,11 @@
     }
 
     .diagram-caption {
-      font-size: 0.77rem;
+      font-size: 0.79rem;
       color: var(--muted);
       padding-top: 0.55rem;
       border-top: 1px dashed var(--border);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     /* Right Column: Controls & Inputs */
@@ -352,9 +352,8 @@
 
     .section-kicker {
       margin: 0 0 0.65rem;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
       color: var(--muted);
       font-weight: 800;
     }
@@ -374,7 +373,7 @@
       border-radius: 999px;
       padding: 0.28rem 0.72rem;
       font-family: inherit;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -389,6 +388,10 @@
     .preset-btn.is-active {
       background: var(--navy-deep);
       border-color: var(--navy-deep);
+      color: var(--accent);
+    }
+
+    .preset-btn.is-active .katex {
       color: var(--accent);
     }
 
@@ -412,7 +415,7 @@
     }
 
     .field-label-text {
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       font-weight: 700;
       color: var(--navy-deep);
       white-space: nowrap;
@@ -453,7 +456,7 @@
     .unit-tag {
       position: absolute;
       right: 0.65rem;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--muted);
       pointer-events: none;
@@ -467,7 +470,7 @@
       border-radius: var(--radius-sm);
       padding: 0.6rem 0.8rem;
       font-weight: 700;
-      font-size: 0.81rem;
+      font-size: 0.82rem;
       display: none;
     }
 
@@ -477,14 +480,14 @@
 
     .summary-callout {
       margin: 0;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: #334155;
       background: var(--card);
       border: 1px solid var(--border-soft);
       border-left: 4px solid var(--accent-dark);
       border-radius: var(--radius-sm);
       padding: 0.65rem 0.85rem;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     /* Lower Results Panel */
@@ -531,10 +534,9 @@
 
     .step-badge {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
       padding: 0.16rem 0.58rem;
       border-radius: 999px;
       margin-right: 0.55rem;
@@ -585,7 +587,7 @@
     }
 
     .final-label {
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       color: #cbd5e1;
       font-weight: 600;
     }
@@ -600,7 +602,7 @@
     }
 
     .final-sub {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: #94a3b8;
       font-weight: 600;
     }
@@ -627,15 +629,15 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-cluster">
-        <span class="brand-badge">ENGR. JMD</span>
+        <span class="brand-badge">$\text{ENGR. JMD}$</span>
         <div class="header-titles">
-          <h1>Eccentric Welded Connection</h1>
-          <p class="header-subtitle">Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Problem Solver</p>
+          <h1>$\text{Eccentric Welded Connection}$</h1>
+          <p class="header-subtitle">$\text{Civil Engineering Lecture \&amp; Formula Hub} \bullet \text{Interactive Problem Solver}$</p>
         </div>
       </div>
       <div class="header-actions">
-        <a href="../index.html#view-calculators" id="goBackBtn" class="back-btn" aria-label="Back to Interactive Problem Solvers">&larr; Back</a>
-        <span class="course-pill">Steel Design</span>
+        <a href="../index.html#view-calculators" id="goBackBtn" class="back-btn" aria-label="Back to Interactive Problem Solvers">$\leftarrow \text{Back}$</a>
+        <span class="course-pill">$\text{Steel Design}$</span>
       </div>
     </div>
   </header>
@@ -644,18 +646,18 @@
     <section class="solver-card" id="solver-eccentric-weld" aria-labelledby="card-title">
       <div class="solver-top-bar">
         <div class="card-title-wrap">
-          <h2 id="card-title">Bracket Fillet Weld Group — Direct Shear, Flexure &amp; Throat Size</h2>
-          <span class="source-tag">Structural Steel Design</span>
+          <h2 id="card-title">$\text{Bracket Fillet Weld Group: Direct Shear, Flexure \&amp; Throat Size } t$</h2>
+          <span class="source-tag">$\text{Structural Steel Design}$</span>
         </div>
-        <span class="unit-badge">SI Units (N, mm, MPa, kN) &bull; +x &rarr;, +y &uarr;, +M &#8634;</span>
+        <span class="unit-badge">$\text{SI: N, mm, MPa, kN} \bullet +x\rightarrow,\; +y\uparrow,\; +M\circlearrowleft$</span>
       </div>
 
       <div class="upper-grid">
         <!-- Left Column: Interactive Schematic -->
         <figure class="schematic-card">
           <div class="schematic-head">
-            <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
-            <span class="schematic-hint">Click or focus any joint, member, or load</span>
+            <span class="schematic-title">$\text{Interactive Schematic (Scales with } a, b\text{)}$</span>
+            <span class="schematic-hint">$\text{Click or focus any joint, member, or load}$</span>
           </div>
 
           <svg
@@ -666,18 +668,15 @@
             aria-label="Side elevation and front elevation of wide-flange steel column with bottom-clipped gusset bracket attached by two vertical fillet welds of length b, carrying eccentric downward load P at distance a."
           >
             <defs>
-              <!-- Steel workshop drafting grid background -->
               <pattern id="draftGrid" width="16" height="16" patternUnits="userSpaceOnUse">
                 <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#f1f5f9" stroke-width="0.9" />
               </pattern>
 
-              <!-- Diagonal fillet weld hatching matching reference -->
               <pattern id="weldHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                 <rect width="5" height="5" fill="#fff1f2" />
                 <line x1="0" y1="0" x2="0" y2="5" stroke="#dc2626" stroke-width="1.35" />
               </pattern>
 
-              <!-- Structural steel column gradient -->
               <linearGradient id="columnSteelGrad" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stop-color="#2563eb" />
                 <stop offset="30%" stop-color="#3b82f6" />
@@ -685,7 +684,6 @@
                 <stop offset="100%" stop-color="#1d4ed8" />
               </linearGradient>
 
-              <!-- Column front flange face gradient -->
               <linearGradient id="columnFrontGrad" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stop-color="#1d4ed8" />
                 <stop offset="20%" stop-color="#3b82f6" />
@@ -693,23 +691,20 @@
                 <stop offset="100%" stop-color="#1d4ed8" />
               </linearGradient>
 
-              <!-- Gusset bracket plate gradient -->
               <linearGradient id="bracketPlateGrad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#e0f2fe" />
                 <stop offset="55%" stop-color="#dbeafe" />
                 <stop offset="100%" stop-color="#bfdbfe" />
               </linearGradient>
 
-              <!-- Subtle drop shadow for steel plates -->
               <filter id="steelDropShadow" x="-10%" y="-10%" width="125%" height="125%">
                 <feDropShadow dx="1.8" dy="2.5" stdDeviation="1.8" flood-color="#0a192f" flood-opacity="0.18" />
               </filter>
             </defs>
 
-            <!-- Subtle Engineering Grid Background -->
             <rect x="0" y="0" width="510" height="258" fill="url(#draftGrid)" />
 
-            <!-- Coordinate Axes (Top Left) -->
+            <!-- Coordinate Axes -->
             <line x1="12" y1="28" x2="36" y2="28" stroke="#1e56a0" stroke-width="1.7" />
             <polygon points="36,28 30,24.8 30,31.2" fill="#1e56a0" />
             <text x="39" y="31.5" font-size="9.5" font-weight="800" fill="#1e56a0">+x</text>
@@ -718,11 +713,7 @@
             <polygon points="12,8 8.8,14 15.2,14" fill="#1e56a0" />
             <text x="16" y="13" font-size="9.5" font-weight="800" fill="#1e56a0">+y</text>
 
-            <!-- ============================================================ -->
-            <!-- LEFT VIEW: SIDE ELEVATION (Matches Reference Left Diagram)   -->
-            <!-- ============================================================ -->
-
-            <!-- Wide-Flange Steel Column (Side Elevation) -->
+            <!-- Side Elevation -->
             <g
               id="partColumn"
               class="svg-interactive"
@@ -732,7 +723,6 @@
               data-selected="false"
               aria-label="Wide-flange structural steel column support"
             >
-              <!-- Main Column Body with Wavy Section Cut Top & Bottom -->
               <path
                 d="M 24,38 Q 42,32 58,38 T 90,38 L 90,224 Q 74,230 58,224 T 24,224 Z"
                 fill="url(#columnSteelGrad)"
@@ -740,18 +730,14 @@
                 stroke-width="1.5"
                 filter="url(#steelDropShadow)"
               />
-              <!-- Left Flange Inner Line -->
               <line x1="33" y1="36.2" x2="33" y2="225.8" stroke="#0f2942" stroke-width="1.2" />
-              <!-- Right Flange Inner Line (welding face at x = 90) -->
               <line x1="81" y1="36.2" x2="81" y2="225.8" stroke="#0f2942" stroke-width="1.2" />
-              <!-- Specular Flange Highlight -->
               <line x1="83" y1="38" x2="83" y2="224" stroke="#93c5fd" stroke-width="1" opacity="0.65" />
 
               <rect class="hover-ring" x="21" y="32" width="72" height="198" rx="4" fill="none" stroke="transparent" />
               <text x="57" y="25" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="middle">Side View</text>
             </g>
 
-            <!-- Gusset Bracket Plate (Side Elevation: Horizontal top, vertical right, clipped bottom-right corner) -->
             <g
               id="partBracket"
               class="svg-interactive"
@@ -770,11 +756,8 @@
                 stroke-linejoin="round"
                 filter="url(#steelDropShadow)"
               />
-              <!-- Top edge metallic highlight -->
               <line id="svgBracketTopHighlight" x1="91" y1="77.5" x2="210.5" y2="77.5" stroke="#ffffff" stroke-width="1.2" opacity="0.8" />
-              <!-- Vertical weld-toe relief/crease line near left edge -->
               <line id="svgBracketCrease" x1="104" y1="76" x2="104" y2="186" stroke="#475569" stroke-width="1.1" />
-              <!-- Subtle Centroid CG Reference -->
               <line id="svgCentroidLine" x1="84" y1="131" x2="218" y2="131" stroke="#475569" stroke-width="1" stroke-dasharray="4,3" opacity="0.7" />
               <circle id="svgCentroidDot" cx="94.5" cy="131" r="3" fill="#0f2942" stroke="#facc15" stroke-width="1.2" />
               <text id="svgCentroidLabel" x="110" y="127" font-size="8.8" font-weight="800" fill="#334155">CG</text>
@@ -788,7 +771,6 @@
               />
             </g>
 
-            <!-- Two Vertical Fillet Welds (Side Elevation Strip along x = 90..99) -->
             <g
               id="partWelds"
               class="svg-interactive"
@@ -811,7 +793,6 @@
               <rect id="svgWeldRing" class="hover-ring" x="87" y="73" width="15" height="116" rx="2" fill="none" stroke="transparent" />
             </g>
 
-            <!-- Eccentric Vertical Load P (Side Elevation: Red Downward Arrow at Top-Right Corner of Bracket) -->
             <g
               id="partLoad"
               class="svg-interactive"
@@ -827,7 +808,6 @@
               <rect id="svgLoadRing" class="hover-ring" x="198" y="28" width="28" height="49" rx="4" fill="none" stroke="transparent" />
             </g>
 
-            <!-- Eccentricity Dimension a (Top of Side Elevation: x = 90 to x = 212) -->
             <g id="svgDimALayer">
               <line id="svgDimALine" x1="90" y1="58" x2="212" y2="58" stroke="#0f2942" stroke-width="1.2" />
               <polygon id="svgDimAArrowL" points="90,58 96,55.5 96,60.5" fill="#0f2942" />
@@ -837,7 +817,6 @@
               <text id="svgDimAText" x="151" y="51" font-size="10" font-weight="800" fill="#0a192f" text-anchor="middle">a = 200 mm</text>
             </g>
 
-            <!-- Weld Length Dimension b (Right of Side Elevation Bracket) -->
             <g id="svgDimBLayer">
               <line id="svgDimBLine" x1="230" y1="76" x2="230" y2="186" stroke="#0f2942" stroke-width="1.2" />
               <polygon id="svgDimBArrowTop" points="230,76 227.5,82 232.5,82" fill="#0f2942" />
@@ -847,12 +826,9 @@
               <text id="svgDimBText" x="235" y="135" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="start">b = 500</text>
             </g>
 
-            <!-- Divider between Side Elevation and Front Elevation -->
             <line x1="286" y1="20" x2="286" y2="238" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,4" />
 
-            <!-- ============================================================ -->
-            <!-- RIGHT VIEW: FRONT ELEVATION + CRITICAL FIBER VECTOR SUMMARY  -->
-            <!-- ============================================================ -->
+            <!-- Front Elevation -->
             <g
               id="partVectors"
               class="svg-interactive"
@@ -864,7 +840,6 @@
             >
               <text x="398" y="21" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="middle">Front View (2 Welds)</text>
 
-              <!-- Column Front Face with Wavy Section Cuts Top & Bottom -->
               <path
                 d="M 308,38 Q 332,32 354,38 T 400,38 L 400,224 Q 378,230 354,224 T 308,224 Z"
                 fill="url(#columnFrontGrad)"
@@ -873,7 +848,6 @@
                 filter="url(#steelDropShadow)"
               />
 
-              <!-- Front Elevation Gusset Plate + Two Opposite Vertical Fillet Welds -->
               <rect
                 id="svgFrontPlate"
                 x="325"
@@ -884,7 +858,6 @@
                 stroke="#0f2942"
                 stroke-width="1.3"
               />
-              <!-- Left Vertical Fillet Weld (Hatched) -->
               <rect
                 id="svgFrontWeldL"
                 x="317"
@@ -895,7 +868,6 @@
                 stroke="#0f2942"
                 stroke-width="1.2"
               />
-              <!-- Right Vertical Fillet Weld (Hatched) -->
               <rect
                 id="svgFrontWeldR"
                 x="383"
@@ -906,7 +878,6 @@
                 stroke="#0f2942"
                 stroke-width="1.2"
               />
-              <!-- Center Bracket Web Thickness Strip (Matching Reference Front View) -->
               <rect
                 id="svgFrontWeb"
                 x="350"
@@ -918,12 +889,10 @@
                 stroke-width="1.2"
               />
 
-              <!-- Red Downward Load P on Center Web -->
               <line id="svgFrontLoadLine" x1="354" y1="36" x2="354" y2="66" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
               <polygon id="svgFrontLoadHead" points="354,74 348.5,63 359.5,63" fill="#dc2626" />
               <text id="svgFrontLoadText" x="363" y="54" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="start">P</text>
 
-              <!-- Front Elevation Weld Length Dimension b -->
               <line id="svgFrontDimBLine" x1="414" y1="76" x2="414" y2="186" stroke="#0f2942" stroke-width="1.2" />
               <polygon id="svgFrontDimBArrowTop" points="414,76 411.5,82 416.5,82" fill="#0f2942" />
               <polygon id="svgFrontDimBArrowBot" points="414,186 411.5,180 416.5,180" fill="#0f2942" />
@@ -931,7 +900,6 @@
               <line id="svgFrontDimBTickBot" x1="395" y1="186" x2="420" y2="186" stroke="#0f2942" stroke-width="1.1" />
               <text id="svgFrontDimBText" x="420" y="135" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="start">b = 500 mm</text>
 
-              <!-- Bottom Compact Live Force & Throat Readout Strip -->
               <rect x="296" y="232" width="204" height="20" rx="5" fill="#0a192f" />
               <text id="svgThroatSummary" x="398" y="245.5" font-size="9.2" font-weight="800" fill="#facc15" text-anchor="middle">PR = 936 N/mm • Part 3: t = 12 mm</text>
 
@@ -940,69 +908,69 @@
           </svg>
 
           <div id="schematicCallout" class="callout-strip" aria-live="polite">
-            Click any element above to inspect its governing weld mechanics and live values.
+            $\text{Click any element above to inspect its governing weld mechanics and live values.}$
           </div>
 
           <figcaption class="diagram-caption">
-            Two vertical fillet welds of length $b$ on opposite sides of the bracket web resist direct vertical shear $P_{dy} = \frac{P}{2b}$ and bending shear $P_{mx} = \frac{Mc}{I}$ at the extreme top/bottom fibers ($c = b/2$).
+            $\text{Two vertical fillet welds of length } b \text{ resist direct shear } P_{dy} = \dfrac{P}{2b} \text{ and flexural shear } P_{mx} = \dfrac{Mc}{I} \text{ at } c = \dfrac{b}{2}.$
           </figcaption>
         </figure>
 
         <!-- Right Column: Inputs & Presets -->
         <div class="controls-panel">
           <div>
-            <p class="section-kicker">Connection Loads, Geometry &amp; Weld Specs</p>
+            <p class="section-kicker">$\text{Connection Loads, Geometry \&amp; Weld Specs}$</p>
 
             <div class="preset-row" role="group" aria-label="Quick Problem Presets">
               <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
-                Default
+                $\text{Default}$
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="concentric">
-                Concentric Load (a = 0 mm)
+                $\text{Concentric } (a = 0\,\text{mm})$
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="e70xx">
-                Higher Weld Stress (Fv = 145 MPa)
+                $\text{Higher } F_v = 145\,\text{MPa}$
               </button>
             </div>
 
             <div class="inputs-grid">
               <label class="field" for="inp-P">
-                <span class="field-label-text">Applied Vertical Load, $P$</span>
+                <span class="field-label-text">$\text{Applied Load, } P$</span>
                 <span class="input-box">
                   <input type="number" id="inp-P" inputmode="decimal" value="360" step="5" min="0" max="5000" />
-                  <span class="unit-tag">kN</span>
+                  <span class="unit-tag">$\text{kN}$</span>
                 </span>
               </label>
 
               <label class="field" for="inp-a">
-                <span class="field-label-text">Load Eccentricity, $a$</span>
+                <span class="field-label-text">$\text{Eccentricity, } a$</span>
                 <span class="input-box">
                   <input type="number" id="inp-a" inputmode="decimal" value="200" step="10" min="0" max="1500" />
-                  <span class="unit-tag">mm</span>
+                  <span class="unit-tag">$\text{mm}$</span>
                 </span>
               </label>
 
               <label class="field" for="inp-b">
-                <span class="field-label-text">Vertical Weld Length, $b$</span>
+                <span class="field-label-text">$\text{Weld Length, } b$</span>
                 <span class="input-box">
                   <input type="number" id="inp-b" inputmode="decimal" value="500" step="10" min="50" max="2000" />
-                  <span class="unit-tag">mm</span>
+                  <span class="unit-tag">$\text{mm}$</span>
                 </span>
               </label>
 
               <label class="field" for="inp-Fv">
-                <span class="field-label-text">Allowable Weld Stress, $F_v$</span>
+                <span class="field-label-text">$\text{Allowable Stress, } F_v$</span>
                 <span class="input-box">
                   <input type="number" id="inp-Fv" inputmode="decimal" value="93" step="1" min="10" max="400" />
-                  <span class="unit-tag">MPa</span>
+                  <span class="unit-tag">$\text{MPa}$</span>
                 </span>
               </label>
 
               <label class="field" for="inp-PR3" style="grid-column: 1 / -1;">
-                <span class="field-label-text">Given Resultant Force for Part 3 Thickness Check, $P_{R,3}$</span>
+                <span class="field-label-text">$\text{Part 3 Resultant Force, } P_{R,3}$</span>
                 <span class="input-box">
                   <input type="number" id="inp-PR3" inputmode="decimal" value="750" step="10" min="0" max="10000" />
-                  <span class="unit-tag">N/mm</span>
+                  <span class="unit-tag">$\text{N/mm}$</span>
                 </span>
               </label>
             </div>
@@ -1011,31 +979,31 @@
           <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
 
           <p class="summary-callout">
-            <strong>Elastic Weld Method Note:</strong> Treating the two vertical fillet weld lines as unit-thickness line elements gives $I = 2\left(\dfrac{b^3}{12}\right)$ and $c = \dfrac{b}{2}$. For Part 3, effective throat thickness is $t_e = 0.707\,t$, and required leg size $t$ is rounded up to the next whole millimeter.
+            $\textbf{Elastic Weld Method: } I = 2\!\left(\dfrac{b^3}{12}\right),\; c = \dfrac{b}{2},\; t_e = 0.707\,t,\; t = \left\lceil \dfrac{P_{R,3}}{0.707\,F_v} \right\rceil.$
           </p>
         </div>
       </div>
 
       <!-- Lower Results Panel -->
       <div class="results-panel" aria-live="polite">
-        <h3>Step-by-Step Elastic Weld Analysis</h3>
+        <h3>$\text{Step-by-Step Elastic Weld Analysis}$</h3>
         <ol id="stepsList" class="steps-list"></ol>
 
         <div class="final-grid">
           <div class="final-card">
-            <span class="final-label">1. Direct Vertical Shear ($a = 0$)</span>
-            <strong id="outPdy" class="final-value">&mdash;</strong>
-            <span id="outPdySub" class="final-sub">&mdash;</span>
+            <span class="final-label">$\text{1. Direct Shear } (a = 0)$</span>
+            <strong id="outPdy" class="final-value">$\text{—}$</strong>
+            <span id="outPdySub" class="final-sub">$\text{—}$</span>
           </div>
           <div class="final-card">
-            <span class="final-label">2. Resultant Force ($P_R$)</span>
-            <strong id="outPR" class="final-value">&mdash;</strong>
-            <span id="outPRSub" class="final-sub">&mdash;</span>
+            <span class="final-label">$\text{2. Resultant Force } (P_R)$</span>
+            <strong id="outPR" class="final-value">$\text{—}$</strong>
+            <span id="outPRSub" class="final-sub">$\text{—}$</span>
           </div>
           <div class="final-card">
-            <span class="final-label">3. Required Weld Thickness ($t$)</span>
-            <strong id="outThick" class="final-value">&mdash;</strong>
-            <span id="outThickSub" class="final-sub">&mdash;</span>
+            <span class="final-label">$\text{3. Weld Thickness } (t)$</span>
+            <strong id="outThick" class="final-value">$\text{—}$</strong>
+            <span id="outThickSub" class="final-sub">$\text{—}$</span>
           </div>
         </div>
       </div>
@@ -1101,14 +1069,14 @@
       function validateInputs(v) {
         for (const val of Object.values(v)) {
           if (!Number.isFinite(val)) {
-            return String.raw`$\text{Please enter valid numeric values in all input fields.}$`;
+            return String.raw`$\text{Error: enter valid numeric values in all fields.}$`;
           }
         }
-        if (v.P < 0) return String.raw`$\text{Applied load } P \text{ must be } \ge 0\,\text{kN}.$`;
-        if (v.a < 0) return String.raw`$\text{Eccentricity } a \text{ must be } \ge 0\,\text{mm}.$`;
-        if (v.b <= 0) return String.raw`$\text{Vertical weld length } b \text{ must be greater than } 0\,\text{mm}.$`;
-        if (v.Fv <= 0) return String.raw`$\text{Allowable weld shear stress } F_v \text{ must be greater than } 0\,\text{MPa}.$`;
-        if (v.PR3 < 0) return String.raw`$\text{Part 3 resultant force } P_{R,3} \text{ must be } \ge 0\,\text{N/mm}.$`;
+        if (v.P < 0) return String.raw`$\text{Error: } P \ge 0\,\text{kN}.$`;
+        if (v.a < 0) return String.raw`$\text{Error: } a \ge 0\,\text{mm}.$`;
+        if (v.b <= 0) return String.raw`$\text{Error: } b > 0\,\text{mm}.$`;
+        if (v.Fv <= 0) return String.raw`$\text{Error: } F_v > 0\,\text{MPa}.$`;
+        if (v.PR3 < 0) return String.raw`$\text{Error: } P_{R,3} \ge 0\,\text{N/mm}.$`;
         return "";
       }
 
@@ -1127,11 +1095,11 @@
         });
       }
 
-      function buildStepLi(badgeText, badgeVariant, latexHtml) {
+      function buildStepLi(badgeLatex, badgeVariant, latexHtml) {
         const li = document.createElement("li");
         const badge = document.createElement("span");
         badge.className = `step-badge ${badgeVariant === "yellow" ? "step-badge--yellow" : "step-badge--blue"}`;
-        badge.textContent = badgeText;
+        badge.textContent = badgeLatex;
 
         const body = document.createElement("span");
         body.className = "step-content";
@@ -1151,11 +1119,11 @@
         }
         const s = latestState;
         const map = {
-          partColumn: String.raw`$\textbf{Column Flange: }\text{Rigid support resisting vertical shear } P = ${fmt(s.P, 1)}\,\text{kN}\text{ and eccentric moment } M = P\cdot a = ${fmtComma(s.M, 0)}\,\text{N}\cdot\text{mm}.$`,
-          partBracket: String.raw`$\textbf{Gusset Bracket Web: }\text{Transfers load at eccentricity } a = ${fmt(s.a, 0)}\,\text{mm}\text{ to two opposite vertical welds of length } b = ${fmt(s.b, 0)}\,\text{mm}.$`,
-          partWelds: String.raw`$\textbf{Two Vertical Fillet Welds: }L_{\text{total}} = 2b = ${fmt(2 * s.b, 0)}\,\text{mm},\quad I = 2\left(\frac{b^3}{12}\right) = ${fmtComma(s.I, 0)}\,\text{mm}^3,\quad c = \frac{b}{2} = ${fmt(s.c, 0)}\,\text{mm}.$`,
-          partLoad: String.raw`$\textbf{Eccentric Load }P\textbf{: }P = ${fmt(s.P, 1)}\,\text{kN} = ${fmtComma(s.PN, 0)}\,\text{N}\text{ acting downward }(\downarrow)\text{ at } a = ${fmt(s.a, 0)}\,\text{mm}\text{ from weld CG}.$`,
-          partVectors: String.raw`$\textbf{Front View & Critical Fiber: }P_{dx} = 0,\; P_{dy} = ${fmt(s.Pdy, 2)}\,\text{N/mm}\,(\downarrow),\; P_{mx} = ${fmt(s.Pmx, 2)}\,\text{N/mm}\,(\rightarrow) \implies P_R = ${fmt(s.PR, 2)}\,\text{N/mm}.$`
+          partColumn: String.raw`$\text{Column: } P = ${fmt(s.P, 1)}\,\text{kN},\; M = P\cdot a = ${fmtComma(s.M, 0)}\,\text{N}\cdot\text{mm}.$`,
+          partBracket: String.raw`$\text{Bracket: } a = ${fmt(s.a, 0)}\,\text{mm},\; b = ${fmt(s.b, 0)}\,\text{mm}.$`,
+          partWelds: String.raw`$\text{Welds: } L_{\text{total}} = 2b = ${fmt(2 * s.b, 0)}\,\text{mm},\; I = ${fmtComma(s.I, 0)}\,\text{mm}^3,\; c = ${fmt(s.c, 0)}\,\text{mm}.$`,
+          partLoad: String.raw`$\text{Load: } P = ${fmt(s.P, 1)}\,\text{kN} = ${fmtComma(s.PN, 0)}\,\text{N}\downarrow,\; a = ${fmt(s.a, 0)}\,\text{mm}.$`,
+          partVectors: String.raw`$\text{Fiber: } P_{dx} = 0,\; P_{dy} = ${fmt(s.Pdy, 2)}\,\text{N/mm}\downarrow,\; P_{mx} = ${fmt(s.Pmx, 2)}\,\text{N/mm}\rightarrow \implies P_R = ${fmt(s.PR, 2)}\,\text{N/mm}.$`
         };
         box.textContent = map[selectedPart] || map.partWelds;
         renderMath(box);
@@ -1164,19 +1132,16 @@
       function updateDiagram(state) {
         if (!state) return;
 
-        // Elevation scaling for weld length b and eccentricity a
         const weldPxH = Math.max(66, Math.min(136, (state.b / 500) * 110));
         const yCenter = 131;
         const yTop = yCenter - weldPxH / 2;
         const yBot = yCenter + weldPxH / 2;
 
-        // Column welding face is at x = 90; eccentricity a extends right to xLoad
         const xFace = 90;
         const eccPx = Math.max(24, Math.min(132, (state.a / 200) * 122));
         const xLoad = xFace + eccPx;
         const chamfer = Math.min(20, eccPx * 0.45, weldPxH * 0.25);
 
-        // Side Elevation Bracket Polygon (horizontal top, vertical right, clipped bottom-right corner)
         byId("svgBracketPoly").setAttribute(
           "points",
           `${xFace},${yTop} ${xLoad},${yTop} ${xLoad},${yBot - chamfer} ${xLoad - chamfer},${yBot} ${xFace},${yBot}`
@@ -1193,13 +1158,11 @@
           `${xFace - 2},${yTop - 3} ${xLoad + 3},${yTop - 3} ${xLoad + 3},${yBot - chamfer + 2} ${xLoad - chamfer + 2},${yBot + 3} ${xFace - 2},${yBot + 3}`
         );
 
-        // Side Elevation Weld Strip
         byId("svgWeldStrip").setAttribute("y", yTop);
         byId("svgWeldStrip").setAttribute("height", weldPxH);
         byId("svgWeldRing").setAttribute("y", yTop - 3);
         byId("svgWeldRing").setAttribute("height", weldPxH + 6);
 
-        // Eccentric Load P (Red Downward Arrow at Top-Right Corner of Bracket)
         const yArrowTip = yTop - 2;
         const yArrowTop = Math.max(24, yArrowTip - 40);
         byId("svgLoadLine").setAttribute("x1", xLoad);
@@ -1218,7 +1181,6 @@
         byId("svgLoadRing").setAttribute("y", yArrowTop - 4);
         byId("svgLoadRing").setAttribute("height", yArrowTip - yArrowTop + 7);
 
-        // Dimension a (Top of Side Elevation: x = 90 to xLoad)
         const yDimA = yTop - 18;
         byId("svgDimALine").setAttribute("x2", xLoad);
         byId("svgDimALine").setAttribute("y1", yDimA);
@@ -1235,7 +1197,6 @@
         byId("svgDimAText").setAttribute("y", yDimA - 6);
         byId("svgDimAText").textContent = `a = ${fmt(state.a, 0)} mm`;
 
-        // Dimension b (Right of Side Elevation Bracket)
         const xDimB = xLoad + 18;
         byId("svgDimBLine").setAttribute("x1", xDimB);
         byId("svgDimBLine").setAttribute("x2", xDimB);
@@ -1254,7 +1215,6 @@
         byId("svgDimBText").setAttribute("x", xDimB + 5);
         byId("svgDimBText").textContent = `b = ${fmt(state.b, 0)}`;
 
-        // Front Elevation (Right Side) Dynamic Height & Labels
         byId("svgFrontPlate").setAttribute("y", yTop);
         byId("svgFrontPlate").setAttribute("height", weldPxH);
         byId("svgFrontWeldL").setAttribute("y", yTop);
@@ -1302,35 +1262,30 @@
           updateDiagram(null);
           updateCallout();
 
-          byId("outPdy").textContent = "$\\text{—}$";
-          byId("outPdySub").textContent = "Check input values";
-          byId("outPR").textContent = "$\\text{—}$";
-          byId("outPRSub").textContent = "Check input values";
-          byId("outThick").textContent = "$\\text{—}$";
-          byId("outThickSub").textContent = "Check input values";
+          byId("outPdy").textContent = String.raw`$\text{—}$`;
+          byId("outPdySub").textContent = String.raw`$\text{Check inputs}$`;
+          byId("outPR").textContent = String.raw`$\text{—}$`;
+          byId("outPRSub").textContent = String.raw`$\text{Check inputs}$`;
+          byId("outThick").textContent = String.raw`$\text{—}$`;
+          byId("outThickSub").textContent = String.raw`$\text{Check inputs}$`;
           renderMath(document.querySelector(".final-grid"));
           return;
         }
 
         errBox.classList.remove("is-visible");
 
-        // Convert load P to N
         const PN = v.P * 1000;
-
-        // Part 1: Average vertical force per unit length (a = 0)
         const totalLength = 2 * v.b;
         const Pdx = 0;
-        const Pdy = PN / totalLength; // N/mm
+        const Pdy = PN / totalLength;
 
-        // Part 2: Resultant force per unit length of eccentric load P
-        const M = PN * v.a; // N·mm
-        const c = v.b / 2; // mm
-        const I = 2 * (Math.pow(v.b, 3) / 12); // mm^3 (unit throat)
-        const Pmx = (M * c) / I; // N/mm
+        const M = PN * v.a;
+        const c = v.b / 2;
+        const I = 2 * (Math.pow(v.b, 3) / 12);
+        const Pmx = (M * c) / I;
         const Pmy = 0;
-        const PR = Math.hypot(Pdx + Pmx, Pdy + Pmy); // N/mm
+        const PR = Math.hypot(Pdx + Pmx, Pdy + Pmy);
 
-        // Part 3: Required weld thickness t for given PR3
         const tExact = v.PR3 / (v.Fv * 0.707);
         const tRounded = v.PR3 <= EPS ? 0 : Math.ceil(tExact - 1e-9);
 
@@ -1354,26 +1309,25 @@
 
         steps.push(
           buildStepLi(
-            "Step 1 — Direct Vertical Shear (a = 0)",
+            "1",
             "blue",
-            String.raw`$\text{Convert applied load: }P = ${fmt(v.P, 2)}\,\text{kN} = ${fmtComma(PN, 0)}\,\text{N},\qquad L_{\text{total}} = 2b = 2(${fmt(v.b, 0)}) = ${fmt(totalLength, 0)}\,\text{mm}$<br/>` +
-              String.raw`$P_{dy} = \dfrac{P}{2b} = \dfrac{${fmtComma(PN, 0)}}{${fmt(v.b, 0)}(2)} = ${fmt(Pdy, 2)}\,\text{N/mm}\;(\downarrow), \qquad P_{dx} = 0$`
+            String.raw`$P = ${fmt(v.P, 2)}\,\text{kN} = ${fmtComma(PN, 0)}\,\text{N},\quad L_{\text{total}} = 2b = ${fmt(totalLength, 0)}\,\text{mm}$<br/>` +
+              String.raw`$P_{dy} = \dfrac{P}{2b} = \dfrac{${fmtComma(PN, 0)}}{${fmt(v.b, 0)}(2)} = ${fmt(Pdy, 2)}\,\text{N/mm}\downarrow,\quad P_{dx} = 0$`
           )
         );
 
         steps.push(
           buildStepLi(
-            "Step 2 — Bending Shear Component (Pmx)",
+            "2",
             "yellow",
-            String.raw`$M = P \cdot a = ${fmtComma(PN, 0)}(${fmt(v.a, 0)}) = ${fmtComma(M, 0)}\,\text{N}\cdot\text{mm}, \qquad c = \dfrac{b}{2} = \dfrac{${fmt(v.b, 0)}}{2} = ${fmt(c, 1)}\,\text{mm}$<br/>` +
-              String.raw`$I = 2\left(\dfrac{b^3}{12}\right) = 2\left(\dfrac{${fmt(v.b, 0)}^3}{12}\right) = ${fmtComma(I, 2)}\,\text{mm}^3$<br/>` +
-              String.raw`$P_{mx} = \dfrac{M c}{I} = \dfrac{${fmtComma(PN, 0)}(${fmt(v.a, 0)})(${fmt(c, 1)})}{2\left(\frac{${fmt(v.b, 0)}^3}{12}\right)} = ${fmt(Pmx, 2)}\,\text{N/mm}\;(\rightarrow), \qquad P_{my} = 0$`
+            String.raw`$M = P\cdot a = ${fmtComma(M, 0)}\,\text{N}\cdot\text{mm},\quad c = \dfrac{b}{2} = ${fmt(c, 1)}\,\text{mm},\quad I = 2\!\left(\dfrac{b^3}{12}\right) = ${fmtComma(I, 2)}\,\text{mm}^3$<br/>` +
+              String.raw`$P_{mx} = \dfrac{Mc}{I} = \dfrac{${fmtComma(PN, 0)}(${fmt(v.a, 0)})(${fmt(c, 1)})}{2\!\left(\frac{${fmt(v.b, 0)}^3}{12}\right)} = ${fmt(Pmx, 2)}\,\text{N/mm}\rightarrow,\quad P_{my} = 0$`
           )
         );
 
         steps.push(
           buildStepLi(
-            "Step 3 — Resultant Force per Unit Length (PR)",
+            "3",
             "blue",
             String.raw`$P_R = \sqrt{(P_{dx} + P_{mx})^2 + (P_{dy} + P_{my})^2} = \sqrt{(0 + ${fmt(Pmx, 2)})^2 + (${fmt(Pdy, 2)} + 0)^2} = ${fmt(PR, 2)}\,\text{N/mm}$`
           )
@@ -1381,25 +1335,24 @@
 
         steps.push(
           buildStepLi(
-            "Step 4 — Required Weld Thickness (Part 3)",
+            "4",
             "yellow",
-            String.raw`$\text{Using effective throat } t_e = 0.707\,t\text{ with }P_{R,3} = ${fmt(v.PR3, 2)}\,\text{N/mm}\text{ and }F_v = ${fmt(v.Fv, 1)}\,\text{MPa}:$<br/>` +
-              String.raw`$F_v = \dfrac{P_{R,3}}{0.707\,t} \implies t = \dfrac{${fmt(v.PR3, 2)}}{${fmt(v.Fv, 1)}(0.707)} = ${fmt(tExact, 3)}\,\text{mm} \approx ${tRounded}\,\text{mm}$`
+            String.raw`$t_e = 0.707\,t,\quad P_{R,3} = ${fmt(v.PR3, 2)}\,\text{N/mm},\quad F_v = ${fmt(v.Fv, 1)}\,\text{MPa}$<br/>` +
+              String.raw`$t = \dfrac{P_{R,3}}{0.707\,F_v} = \dfrac{${fmt(v.PR3, 2)}}{${fmt(v.Fv, 1)}(0.707)} = ${fmt(tExact, 3)}\,\text{mm} \approx ${tRounded}\,\text{mm}$`
           )
         );
 
         stepsList.replaceChildren(...steps);
         renderMath(stepsList);
 
-        // Update Final Metric Cards
-        byId("outPdy").textContent = String.raw`$${fmt(Pdy, 2)}\,\text{N/mm} \downarrow$`;
-        byId("outPdySub").textContent = `Pure vertical shear across 2b = ${fmt(totalLength, 0)} mm`;
+        byId("outPdy").textContent = String.raw`$${fmt(Pdy, 2)}\,\text{N/mm}\downarrow$`;
+        byId("outPdySub").textContent = String.raw`$2b = ${fmt(totalLength, 0)}\,\text{mm}$`;
 
         byId("outPR").textContent = String.raw`$${fmt(PR, 2)}\,\text{N/mm}$`;
-        byId("outPRSub").textContent = `Pmx = ${fmt(Pmx, 2)} →, Pdy = ${fmt(Pdy, 2)} ↓`;
+        byId("outPRSub").textContent = String.raw`$P_{mx} = ${fmt(Pmx, 2)}\rightarrow,\; P_{dy} = ${fmt(Pdy, 2)}\downarrow$`;
 
         byId("outThick").textContent = String.raw`$${tRounded}\,\text{mm}$`;
-        byId("outThickSub").textContent = `Exact t = ${fmt(tExact, 3)} mm at Fv = ${fmt(v.Fv, 0)} MPa`;
+        byId("outThickSub").textContent = String.raw`$t_{\text{exact}} = ${fmt(tExact, 3)}\,\text{mm},\; F_v = ${fmt(v.Fv, 0)}\,\text{MPa}$`;
 
         renderMath(document.querySelector(".final-grid"));
         updateDiagram(latestState);
