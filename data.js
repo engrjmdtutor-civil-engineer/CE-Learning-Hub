@@ -305,4 +305,4 @@ function refreshHubDataIndexes() {
 document.addEventListener("DOMContentLoaded", () => {
   refreshHubDataIndexes();
 });
-```[cite: 3]
+
