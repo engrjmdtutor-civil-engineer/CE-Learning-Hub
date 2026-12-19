@@ -51,13 +51,14 @@
     }
 
     .katex {
-      font-size: 1em;
+      font-size: 1.02em;
     }
 
     .katex-display {
       margin: 0.45rem 0;
       overflow-x: auto;
       overflow-y: hidden;
+      padding-bottom: 0.15rem;
     }
 
     /* Header */
@@ -314,13 +315,14 @@
       border-left: 4px solid var(--blue-accent);
       border-radius: 8px;
       padding: 0.6rem 0.85rem;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: var(--text);
       min-height: 2.75rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
+      overflow-x: auto;
     }
 
     /* Controls Column */
@@ -443,8 +445,9 @@
       border-left: 4px solid var(--yellow-border);
       border-radius: 8px;
       padding: 0.72rem 0.9rem;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: #422006;
+      overflow-x: auto;
     }
 
     /* Lower Results Panel */
@@ -574,7 +577,7 @@
     }
 
     .metric-label {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: #cbd5e1;
       margin-bottom: 0.25rem;
@@ -589,7 +592,7 @@
     }
 
     .metric-sub {
-      margin-top: 0.22rem;
+      margin-top: 0.25rem;
       font-size: 0.78rem;
       color: #e2e8f0;
     }
@@ -611,15 +614,15 @@
   <header class="hub-header">
     <div class="hub-header-inner">
       <div class="brand-group">
-        <span class="brand-badge">$\text{ENGR. JMD}$</span>
+        <span class="brand-badge">ENGR. JMD</span>
         <div>
-          <h1 class="brand-title">$\text{Average Shear Stress in a Wood Joint}$</h1>
-          <p class="brand-subtitle">$\text{Civil Engineering Lecture \& Formula Hub} \bullet \text{Interactive Problem Solver}$</p>
+          <h1 class="brand-title">Average Shear Stress in a Wood Joint</h1>
+          <p class="brand-subtitle">Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
       <div class="header-actions">
-        <a href="../index.html#view-calculators" class="back-btn" id="backLink">$\leftarrow \text{Back}$</a>
-        <span class="subject-pill">$\text{Strength of Materials}$</span>
+        <a href="../index.html#view-calculators" class="back-btn" id="backLink">&larr; Back</a>
+        <span class="subject-pill">Strength of Materials</span>
       </div>
     </div>
   </header>
@@ -628,18 +631,18 @@
     <article class="solver-card">
       <div class="card-topbar">
         <div class="card-title-group">
-          <h2 class="card-title">$\text{Direct Shear Along Planes } a\text{--}a \text{ and } b\text{--}b$</h2>
-          <span class="source-pill">$\text{Lecture Example} \text{---} \text{Wood Joint Shear Stress}$</span>
+          <h2 class="card-title">Direct Shear Along Planes $a\text{--}a$ and $b\text{--}b$</h2>
+          <span class="source-pill">Lecture Example &mdash; Wood Joint Shear Stress</span>
         </div>
-        <span class="unit-badge">$\text{SI Units } (\text{kN},\,\text{m},\,\text{mm},\,\text{kPa}) \bullet +x \rightarrow,\; +y \uparrow$</span>
+        <span class="unit-badge">SI Units (kN, m, mm, kPa) &bull; $+x \rightarrow,\; +y \uparrow$</span>
       </div>
 
       <section class="upper-grid">
         <!-- Left Column: Interactive Schematic -->
         <div>
           <div class="schematic-header">
-            <span class="section-kicker">$\text{Interactive Schematic (Scales with Geometry)}$</span>
-            <span class="schematic-hint">$\text{Click or focus any member, plane, or load}$</span>
+            <span class="section-kicker">Interactive Schematic (Scales with Geometry)</span>
+            <span class="schematic-hint">Click or focus any member, plane, or load</span>
           </div>
 
           <div class="svg-frame">
@@ -647,58 +650,58 @@
           </div>
 
           <div class="part-chips" role="group" aria-label="Inspect joint components">
-            <button type="button" class="part-chip" data-part="planeA" aria-pressed="true">$\text{Plane } a\text{--}a$</button>
-            <button type="button" class="part-chip" data-part="planeB" aria-pressed="false">$\text{Plane } b\text{--}b$</button>
-            <button type="button" class="part-chip" data-part="innerMember" aria-pressed="false">$\text{Inner T-Member}$</button>
-            <button type="button" class="part-chip" data-part="outerMember" aria-pressed="false">$\text{Outer Member}$</button>
-            <button type="button" class="part-chip" data-part="loadP" aria-pressed="false">$\text{Load } P$</button>
+            <button type="button" class="part-chip" data-part="planeA" aria-pressed="true">Plane $a\text{--}a$</button>
+            <button type="button" class="part-chip" data-part="planeB" aria-pressed="false">Plane $b\text{--}b$</button>
+            <button type="button" class="part-chip" data-part="innerMember" aria-pressed="false">Inner T-Member</button>
+            <button type="button" class="part-chip" data-part="outerMember" aria-pressed="false">Outer Member</button>
+            <button type="button" class="part-chip" data-part="loadP" aria-pressed="false">Load $P$</button>
           </div>
 
           <div class="callout-strip" id="selectionCallout" aria-live="polite">
-            $\text{Select a shear plane, wood member, or applied load to inspect equilibrium.}$
+            Select a shear plane, wood member, or applied load to inspect equilibrium.
           </div>
         </div>
 
         <!-- Right Column: Inputs & Presets -->
         <div>
-          <span class="section-kicker">$\text{Loads \& Geometry}$</span>
+          <span class="section-kicker">Loads &amp; Geometry</span>
 
           <div class="presets-row" role="group" aria-label="Quick presets">
-            <button type="button" class="preset-btn is-active" data-preset="default" aria-pressed="true">$\text{Default } (6\text{ kN})$</button>
-            <button type="button" class="preset-btn" data-preset="high" aria-pressed="false">$\text{High Load } (12\text{ kN})$</button>
-            <button type="button" class="preset-btn" data-preset="equal" aria-pressed="false">$\text{Equal Planes } (0.12\text{ m})$</button>
+            <button type="button" class="preset-btn is-active" data-preset="default" aria-pressed="true">Default ($6\text{ kN}$)</button>
+            <button type="button" class="preset-btn" data-preset="high" aria-pressed="false">High Load ($12\text{ kN}$)</button>
+            <button type="button" class="preset-btn" data-preset="equal" aria-pressed="false">Equal Planes ($0.12\text{ m}$)</button>
           </div>
 
           <div class="inputs-grid">
             <div class="field">
-              <label for="inputP">$\text{Applied Axial Load, } P$</label>
+              <label for="inputP">Applied Axial Load, $P$</label>
               <div class="input-wrap">
                 <input id="inputP" type="number" inputmode="decimal" step="0.5" min="0.1" max="500" value="6" />
-                <span class="unit-tag">$\text{kN}$</span>
+                <span class="unit-tag">kN</span>
               </div>
             </div>
 
             <div class="field">
-              <label for="inputW">$\text{Joint Width (Depth), } w$</label>
+              <label for="inputW">Joint Width (Depth), $w$</label>
               <div class="input-wrap">
                 <input id="inputW" type="number" inputmode="decimal" step="5" min="10" max="1000" value="150" />
-                <span class="unit-tag">$\text{mm}$</span>
+                <span class="unit-tag">mm</span>
               </div>
             </div>
 
             <div class="field">
-              <label for="inputLa">$\text{Plane } a\text{--}a \text{ Length, } L_a$</label>
+              <label for="inputLa">Plane $a\text{--}a$ Length, $L_a$</label>
               <div class="input-wrap">
                 <input id="inputLa" type="number" inputmode="decimal" step="0.005" min="0.02" max="0.5" value="0.1" />
-                <span class="unit-tag">$\text{m}$</span>
+                <span class="unit-tag">m</span>
               </div>
             </div>
 
             <div class="field">
-              <label for="inputLb">$\text{Plane } b\text{--}b \text{ Length, } L_b$</label>
+              <label for="inputLb">Plane $b\text{--}b$ Length, $L_b$</label>
               <div class="input-wrap">
                 <input id="inputLb" type="number" inputmode="decimal" step="0.005" min="0.02" max="0.5" value="0.125" />
-                <span class="unit-tag">$\text{m}$</span>
+                <span class="unit-tag">m</span>
               </div>
             </div>
           </div>
@@ -706,34 +709,34 @@
           <div id="validationAlert" class="alert-box" role="alert" aria-live="assertive"></div>
 
           <div class="summary-note" id="summaryNote">
-            $\textbf{Key Insight: } \sum F_x = 0 \implies F = \dfrac{P}{2}, \quad V_a = V_b = F, \quad \tau_{\text{avg}} = \dfrac{V}{A}$
+            <strong>Key Insight:</strong> $\sum F_x = 0 \implies F = \dfrac{P}{2}, \quad V_a = V_b = F, \quad \tau_{\text{avg}} = \dfrac{V}{A}$
           </div>
         </div>
       </section>
 
       <section class="results-section">
-        <h3 class="results-heading">$\text{Step-by-Step Equilibrium \& Shear Stress Solution}$</h3>
+        <h3 class="results-heading">Step-by-Step Equilibrium &amp; Shear Stress Solution</h3>
 
         <div class="steps-stack">
           <div class="step-card">
-            <span class="step-badge step-badge--blue">$\text{Step 1} \text{---} \text{Internal Loadings}$</span>
+            <span class="step-badge step-badge--blue">Step 1 &mdash; Internal Loadings</span>
             <div class="step-body" id="step1Body"></div>
           </div>
 
           <div class="step-card">
-            <span class="step-badge step-badge--yellow">$\text{Step 2} \text{---} \text{Shear Force Equilibrium}$</span>
+            <span class="step-badge step-badge--yellow">Step 2 &mdash; Shear Force Equilibrium</span>
             <div class="step-body" id="step2Body"></div>
           </div>
 
           <div class="step-card">
-            <span class="step-badge step-badge--blue">$\text{Step 3} \text{---} \text{Average Shear Stress}$</span>
+            <span class="step-badge step-badge--blue">Step 3 &mdash; Average Shear Stress</span>
             <div class="step-body" id="step3Body"></div>
           </div>
 
           <div class="step-card">
-            <span class="step-badge step-badge--yellow">$\text{Step 4} \text{---} \text{State of Stress on Material Elements}$</span>
+            <span class="step-badge step-badge--yellow">Step 4 &mdash; State of Stress on Material Elements</span>
             <div class="step-body">
-              <p>$\text{Pure shear elements on planes } a\text{--}a \text{ and } b\text{--}b \text{ with complementary arrows for } \sum M = 0:$</p>
+              <p>Pure shear elements on planes $a\text{--}a$ and $b\text{--}b$ with complementary arrows for $\sum M = 0$:</p>
               <div class="elements-row" id="stressElementsRow"></div>
             </div>
           </div>
@@ -786,13 +789,14 @@
                 { left: "$$", right: "$$", display: true },
                 { left: "$", right: "$", display: false }
               ],
-              throwOnError: false
+              throwOnError: false,
+              ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
             });
           } else if (retries > 0) {
             setTimeout(() => attempt(retries - 1), 60);
           }
         };
-        attempt(20);
+        attempt(25);
       }
 
       function fmt(n, d = 3) {
@@ -846,8 +850,7 @@
         el.elementsRow.innerHTML = "";
         el.metrics.innerHTML = "";
         el.svg.innerHTML = "";
-        el.callout.innerHTML = String.raw`$\text{Enter valid inputs to inspect the schematic and results.}$`;
-        renderMathIn(el.callout);
+        el.callout.textContent = "Enter valid inputs to inspect the schematic and results.";
         lastState = null;
       }
 
@@ -1092,15 +1095,15 @@
         const { P, w, wM, La, Lb, F, Aa, Ab, tauA, tauB } = state;
         let html = "";
         if (selectedPart === "planeA") {
-          html = String.raw`$\text{Plane } a\text{--}a: \quad V_a = F = ${fmt(F, 2)}\text{ kN}, \quad A_a = (${fmt(La, 3)})(${fmt(wM, 3)}) = ${fmt(Aa, 5)}\text{ m}^2, \quad (\tau_a)_{\text{avg}} = ${fmt(tauA, 2)}\text{ kPa}$`;
+          html = String.raw`<strong>Plane $a\text{--}a$:</strong> $V_a = F = ${fmt(F, 2)}\text{ kN}, \quad A_a = (${fmt(La, 3)})(${fmt(wM, 3)}) = ${fmt(Aa, 5)}\text{ m}^2, \quad (\tau_a)_{\text{avg}} = ${fmt(tauA, 2)}\text{ kPa}$`;
         } else if (selectedPart === "planeB") {
-          html = String.raw`$\text{Plane } b\text{--}b: \quad V_b = F = ${fmt(F, 2)}\text{ kN}, \quad A_b = (${fmt(Lb, 3)})(${fmt(wM, 3)}) = ${fmt(Ab, 5)}\text{ m}^2, \quad (\tau_b)_{\text{avg}} = ${fmt(tauB, 2)}\text{ kPa}$`;
+          html = String.raw`<strong>Plane $b\text{--}b$:</strong> $V_b = F = ${fmt(F, 2)}\text{ kN}, \quad A_b = (${fmt(Lb, 3)})(${fmt(wM, 3)}) = ${fmt(Ab, 5)}\text{ m}^2, \quad (\tau_b)_{\text{avg}} = ${fmt(tauB, 2)}\text{ kPa}$`;
         } else if (selectedPart === "innerMember") {
-          html = String.raw`$\text{Inner T-Member}: \quad P = ${fmt(P, 2)}\text{ kN} \leftrightarrow 2F, \quad F = ${fmt(F, 2)}\text{ kN}$`;
+          html = String.raw`<strong>Inner T-Member:</strong> $P = ${fmt(P, 2)}\text{ kN} \leftrightarrow 2F, \quad F = ${fmt(F, 2)}\text{ kN}$`;
         } else if (selectedPart === "outerMember") {
-          html = String.raw`$\text{Outer Member}: \quad w = ${fmt(w, 0)}\text{ mm} = ${fmt(wM, 3)}\text{ m}, \quad P = ${fmt(P, 2)}\text{ kN}$`;
+          html = String.raw`<strong>Outer Member:</strong> $w = ${fmt(w, 0)}\text{ mm} = ${fmt(wM, 3)}\text{ m}, \quad P = ${fmt(P, 2)}\text{ kN}$`;
         } else {
-          html = String.raw`$\text{Applied Load}: \quad P = ${fmt(P, 2)}\text{ kN}$`;
+          html = String.raw`<strong>Applied Load:</strong> $P = ${fmt(P, 2)}\text{ kN}$`;
         }
         el.callout.innerHTML = html;
         renderMathIn(el.callout);
@@ -1179,7 +1182,7 @@
 
         const errs = validate(P, w, La, Lb);
         if (errs.length > 0) {
-          el.alert.innerHTML = errs.join(String.raw` \quad `);
+          el.alert.innerHTML = errs.join(" &nbsp;&bull;&nbsp; ");
           el.alert.classList.add("is-visible");
           renderMathIn(el.alert);
           clearResults();
@@ -1206,48 +1209,51 @@
         updateCallout(state);
 
         el.step1.innerHTML = String.raw`
-          <p>$\text{FBD of inner T-member:}$</p>
+          <p>Free-body diagram (FBD) of the inner T-member:</p>
           $$\xrightarrow{+} \sum F_x = 0: \quad ${fmt(P, 2)}\text{ kN} - 2F = 0 \implies F = \dfrac{${fmt(P, 2)}}{2} = ${fmt(F, 2)}\text{ kN}$$
         `;
 
         el.step2.innerHTML = String.raw`
-          <p>$\text{Shear equilibrium on planes } a\text{--}a \text{ and } b\text{--}b:$</p>
+          <p>Shear equilibrium on planes $a\text{--}a$ and $b\text{--}b$:</p>
           $$\xrightarrow{+} \sum F_x = 0: \quad V_a - ${fmt(F, 2)}\text{ kN} = 0 \implies V_a = ${fmt(Va, 2)}\text{ kN} \; (\rightarrow)$$
           $$\xrightarrow{+} \sum F_x = 0: \quad ${fmt(F, 2)}\text{ kN} - V_b = 0 \implies V_b = ${fmt(Vb, 2)}\text{ kN} \; (\leftarrow)$$
         `;
 
         el.step3.innerHTML = String.raw`
-          <p>$w = ${fmt(w, 0)}\text{ mm} = ${fmt(wM, 3)}\text{ m}:$</p>
+          <p>With $w = ${fmt(w, 0)}\text{ mm} = ${fmt(wM, 3)}\text{ m}$:</p>
           $$(\tau_a)_{\text{avg}} = \dfrac{V_a}{A_a} = \dfrac{${fmt(Va, 2)}(10^3)\text{ N}}{(${fmt(La, 3)}\text{ m})(${fmt(wM, 3)}\text{ m})} = ${fmt(tauA, 2)}\text{ kPa}$$
           $$(\tau_b)_{\text{avg}} = \dfrac{V_b}{A_b} = \dfrac{${fmt(Vb, 2)}(10^3)\text{ N}}{(${fmt(Lb, 3)}\text{ m})(${fmt(wM, 3)}\text{ m})} = ${fmt(tauB, 2)}\text{ kPa}$$
         `;
 
         buildStressElements(state);
 
-        el.metrics.innerHTML = `
+        el.metrics.innerHTML = String.raw`
           <div class="metric-card">
-            <div class="metric-label">$F$</div>
+            <div class="metric-label">Shoulder Force, $F$</div>
             <div class="metric-value">$${fmt(F, 2)}\text{ kN}$</div>
-            <div class="metric-sub">$\leftarrow \text{shoulder}$</div>
+            <div class="metric-sub">$\leftarrow$ per shoulder</div>
           </div>
           <div class="metric-card">
-            <div class="metric-label">$V_a = V_b$</div>
+            <div class="metric-label">Shear Forces, $V_a = V_b$</div>
             <div class="metric-value">$${fmt(Va, 2)}\text{ kN}$</div>
-            <div class="metric-sub">$V_a \rightarrow \bullet V_b \leftarrow$</div>
+            <div class="metric-sub">$V_a \rightarrow$ &bull; $V_b \leftarrow$</div>
           </div>
           <div class="metric-card">
-            <div class="metric-label">$(\tau_a)_{\text{avg}}$</div>
+            <div class="metric-label">Plane $a\text{--}a$, $(\tau_a)_{\text{avg}}$</div>
             <div class="metric-value">$${fmt(tauA, 2)}\text{ kPa}$</div>
             <div class="metric-sub">$A_a = ${fmt(Aa * 1e6, 0)}\text{ mm}^2$</div>
           </div>
           <div class="metric-card">
-            <div class="metric-label">$(\tau_b)_{\text{avg}}$</div>
+            <div class="metric-label">Plane $b\text{--}b$, $(\tau_b)_{\text{avg}}$</div>
             <div class="metric-value">$${fmt(tauB, 2)}\text{ kPa}$</div>
             <div class="metric-sub">$A_b = ${fmt(Ab * 1e6, 0)}\text{ mm}^2$</div>
           </div>
         `;
 
-        renderMathIn(document.body);
+        renderMathIn(el.step1);
+        renderMathIn(el.step2);
+        renderMathIn(el.step3);
+        renderMathIn(el.metrics);
       }
 
       [el.inputP, el.inputW, el.inputLa, el.inputLb].forEach((inp) => {
@@ -1278,8 +1284,10 @@
         }
       });
 
+      renderMathIn(document.body);
       calculate();
     })();
   </script>
 </body>
 </html>
+```[cite: 2]
