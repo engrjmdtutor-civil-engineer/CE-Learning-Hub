@@ -244,50 +244,48 @@
 
   <script>
     (function () {
-      var nav = document.querySelector('.main-nav');
-      if (nav) {
-        var syncNavPressed = function () {
-          var buttons = nav.querySelectorAll('.nav-btn');
-          for (var i = 0; i < buttons.length; i++) {
-            buttons[i].setAttribute(
-              'aria-pressed',
-              buttons[i].classList.contains('active') ? 'true' : 'false'
-            );
-          }
-        };
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-        syncNavPressed();
+      var observers = [];
 
-        if (window.MutationObserver) {
-          var navObserver = new MutationObserver(syncNavPressed);
-          var navButtons = nav.querySelectorAll('.nav-btn');
-          for (var b = 0; b < navButtons.length; b++) {
-            navObserver.observe(navButtons[b], { attributes: true, attributeFilter: ['class'] });
-          }
+      function observeClassChanges(elements, callback) {
+        callback();
+        if (!window.MutationObserver || !elements.length) return;
+        var observer = new MutationObserver(callback);
+        for (var i = 0; i < elements.length; i++) {
+          observer.observe(elements[i], { attributes: true, attributeFilter: ['class'] });
         }
+        observers.push(observer);
       }
 
-      var year = document.getElementById('year');
-      if (year) year.textContent = new Date().getFullYear();
+      var nav = document.querySelector('.main-nav');
+      if (nav) {
+        var navButtons = nav.querySelectorAll('.nav-btn');
+        observeClassChanges(navButtons, function () {
+          for (var i = 0; i < navButtons.length; i++) {
+            navButtons[i].setAttribute(
+              'aria-pressed',
+              navButtons[i].classList.contains('active') ? 'true' : 'false'
+            );
+          }
+        });
+      }
 
       var controlsBar = document.querySelector('.controls-bar');
       if (controlsBar) {
-        var syncControlsBar = function () {
-          var isHome = !!document.querySelector('#view-home.active');
-          var isSolvers = !!document.querySelector('#view-calculators.active');
-          controlsBar.hidden = isHome || isSolvers;
-        };
-
-        syncControlsBar();
-
-        if (window.MutationObserver) {
-          var observer = new MutationObserver(syncControlsBar);
-          var sections = document.querySelectorAll('.view-section');
-          for (var j = 0; j < sections.length; j++) {
-            observer.observe(sections[j], { attributes: true, attributeFilter: ['class'] });
-          }
-        }
+        var sections = document.querySelectorAll('.view-section');
+        observeClassChanges(sections, function () {
+          controlsBar.hidden = !!document.querySelector('#view-home.active, #view-calculators.active');
+        });
       }
+
+      window.addEventListener('pagehide', function () {
+        for (var i = 0; i < observers.length; i++) {
+          observers[i].disconnect();
+        }
+        observers.length = 0;
+      });
     })();
   </script>
 </body>
