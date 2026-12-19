@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const FORMULA_INITIAL_BATCH = 24;
   const FORMULA_CHUNK_SIZE = 24;
-  const LARGE_PRINT_THRESHOLD = 150;
+  const LARGE_PRINT_THRESHOLD = 40;
 
   let selectedCourse = "all";
   let searchQuery = "";
@@ -507,7 +507,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 6. Render Companion Formula Sheets (Chunked + Cached)
-  function ensureFormulaSheets(filtered) {
+  function ensureFormulaSheets(filtered, { renderAllNow = false } = {}) {
     if (!formulaSheetsContainer) return;
 
     const currentKey = getFilterSignature();
@@ -524,6 +524,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (formulaEmptyEl) formulaEmptyEl.hidden = true;
+
+    if (renderAllNow) {
+      flushAllFormulaSheets(filtered);
+      return;
+    }
 
     if (formulaCacheKey === currentKey && formulaRenderedCount > 0) {
       const cards = formulaSheetsContainer.querySelectorAll(".formula-card");
@@ -585,13 +590,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if (printFormulasBtn) {
     printFormulasBtn.addEventListener("click", () => {
       const filtered = getFilteredModules();
-      if (filtered.length > LARGE_PRINT_THRESHOLD) {
+      if (selectedCourse === "all" && filtered.length > LARGE_PRINT_THRESHOLD) {
         const ok = window.confirm(
-          `This view has ${filtered.length} formula sheets. Rendering all of them for PDF export may take a few seconds. Continue?`
+          `You are about to print ${filtered.length} modules across all courses. Continue?`
         );
         if (!ok) return;
       }
-      flushAllFormulaSheets(filtered);
+      // Ensure all cards are rendered and math is typeset (flush any lazy/batched queue)
+      ensureFormulaSheets(filtered, { renderAllNow: true });
       window.print();
     });
   }
