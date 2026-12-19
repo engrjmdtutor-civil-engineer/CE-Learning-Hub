@@ -804,7 +804,7 @@
             >
               <line id="svgLoadLine" x1="212" y1="32" x2="212" y2="66" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
               <polygon id="svgLoadHead" points="212,74 206.5,63 217.5,63" fill="#dc2626" />
-              <text id="svgLoadText" x="220" y="51" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="start">P = 360 kN</text>
+              <text id="svgLoadText" x="220" y="51" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="start">P = 420 kN</text>
               <rect id="svgLoadRing" class="hover-ring" x="198" y="28" width="28" height="49" rx="4" fill="none" stroke="transparent" />
             </g>
 
@@ -814,7 +814,7 @@
               <polygon id="svgDimAArrowR" points="212,58 206,55.5 206,60.5" fill="#0f2942" />
               <line id="svgDimATickL" x1="90" y1="52" x2="90" y2="73" stroke="#0f2942" stroke-width="1.1" />
               <line id="svgDimATickR" x1="212" y1="52" x2="212" y2="73" stroke="#0f2942" stroke-width="1.1" />
-              <text id="svgDimAText" x="151" y="51" font-size="10" font-weight="800" fill="#0a192f" text-anchor="middle">a = 200 mm</text>
+              <text id="svgDimAText" x="151" y="51" font-size="10" font-weight="800" fill="#0a192f" text-anchor="middle">a = 240 mm</text>
             </g>
 
             <g id="svgDimBLayer">
@@ -823,7 +823,7 @@
               <polygon id="svgDimBArrowBot" points="230,186 227.5,180 232.5,180" fill="#0f2942" />
               <line id="svgDimBTickTop" x1="215" y1="76" x2="236" y2="76" stroke="#0f2942" stroke-width="1.1" />
               <line id="svgDimBTickBot" x1="196" y1="186" x2="236" y2="186" stroke="#0f2942" stroke-width="1.1" />
-              <text id="svgDimBText" x="235" y="135" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="start">b = 500</text>
+              <text id="svgDimBText" x="235" y="135" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="start">b = 540</text>
             </g>
 
             <line x1="286" y1="20" x2="286" y2="238" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,4" />
@@ -898,10 +898,10 @@
               <polygon id="svgFrontDimBArrowBot" points="414,186 411.5,180 416.5,180" fill="#0f2942" />
               <line id="svgFrontDimBTickTop" x1="395" y1="76" x2="420" y2="76" stroke="#0f2942" stroke-width="1.1" />
               <line id="svgFrontDimBTickBot" x1="395" y1="186" x2="420" y2="186" stroke="#0f2942" stroke-width="1.1" />
-              <text id="svgFrontDimBText" x="420" y="135" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="start">b = 500 mm</text>
+              <text id="svgFrontDimBText" x="420" y="135" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="start">b = 540 mm</text>
 
               <rect x="296" y="232" width="204" height="20" rx="5" fill="#0a192f" />
-              <text id="svgThroatSummary" x="398" y="245.5" font-size="9.2" font-weight="800" fill="#facc15" text-anchor="middle">PR = 936 N/mm • Part 3: t = 12 mm</text>
+              <text id="svgThroatSummary" x="398" y="245.5" font-size="9.2" font-weight="800" fill="#facc15" text-anchor="middle">PR = 1,100 N/mm • Part 3: t = 11 mm</text>
 
               <rect class="hover-ring" x="294" y="28" width="208" height="226" rx="6" fill="none" stroke="transparent" />
             </g>
@@ -937,7 +937,7 @@
               <label class="field" for="inp-P">
                 <span class="field-label-text">$\text{Applied Load, } P$</span>
                 <span class="input-box">
-                  <input type="number" id="inp-P" inputmode="decimal" value="360" step="5" min="0" max="5000" />
+                  <input type="number" id="inp-P" inputmode="decimal" value="420" step="5" min="0" max="5000" />
                   <span class="unit-tag">$\text{kN}$</span>
                 </span>
               </label>
@@ -945,7 +945,7 @@
               <label class="field" for="inp-a">
                 <span class="field-label-text">$\text{Eccentricity, } a$</span>
                 <span class="input-box">
-                  <input type="number" id="inp-a" inputmode="decimal" value="200" step="10" min="0" max="1500" />
+                  <input type="number" id="inp-a" inputmode="decimal" value="240" step="10" min="0" max="1500" />
                   <span class="unit-tag">$\text{mm}$</span>
                 </span>
               </label>
@@ -953,7 +953,7 @@
               <label class="field" for="inp-b">
                 <span class="field-label-text">$\text{Weld Length, } b$</span>
                 <span class="input-box">
-                  <input type="number" id="inp-b" inputmode="decimal" value="500" step="10" min="50" max="2000" />
+                  <input type="number" id="inp-b" inputmode="decimal" value="540" step="10" min="50" max="2000" />
                   <span class="unit-tag">$\text{mm}$</span>
                 </span>
               </label>
@@ -961,7 +961,7 @@
               <label class="field" for="inp-Fv">
                 <span class="field-label-text">$\text{Allowable Stress, } F_v$</span>
                 <span class="input-box">
-                  <input type="number" id="inp-Fv" inputmode="decimal" value="93" step="1" min="10" max="400" />
+                  <input type="number" id="inp-Fv" inputmode="decimal" value="110" step="1" min="10" max="400" />
                   <span class="unit-tag">$\text{MPa}$</span>
                 </span>
               </label>
@@ -969,7 +969,7 @@
               <label class="field" for="inp-PR3" style="grid-column: 1 / -1;">
                 <span class="field-label-text">$\text{Part 3 Resultant Force, } P_{R,3}$</span>
                 <span class="input-box">
-                  <input type="number" id="inp-PR3" inputmode="decimal" value="750" step="10" min="0" max="10000" />
+                  <input type="number" id="inp-PR3" inputmode="decimal" value="820" step="10" min="0" max="10000" />
                   <span class="unit-tag">$\text{N/mm}$</span>
                 </span>
               </label>
@@ -1020,9 +1020,9 @@
       const EPS = 1e-9;
 
       const PRESETS = {
-        default:    { P: 360, a: 200, b: 500, Fv: 93,  PR3: 750 },
-        concentric: { P: 360, a: 0,   b: 500, Fv: 93,  PR3: 750 },
-        e70xx:      { P: 360, a: 200, b: 500, Fv: 145, PR3: 750 }
+        default:    { P: 420, a: 240, b: 540, Fv: 110, PR3: 820 },
+        concentric: { P: 420, a: 0,   b: 540, Fv: 110, PR3: 820 },
+        e70xx:      { P: 420, a: 240, b: 540, Fv: 145, PR3: 820 }
       };
 
       const INPUT_IDS = ["inp-P", "inp-a", "inp-b", "inp-Fv", "inp-PR3"];
