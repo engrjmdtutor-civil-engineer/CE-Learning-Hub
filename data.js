@@ -199,21 +199,17 @@ function buildDataIndexes(modules, solvers) {
   const solverSearchIndex = new Map();
 
   function addItems(items, kind) {
-    const byId = kind === "module" ? modulesById : solversById;
-    const byCourse = kind === "module" ? modulesByCourse : solversByCourse;
-    const searchIndex =
-      kind === "module" ? moduleSearchIndex : solverSearchIndex;
+    const isModule = kind === "module";
+    const byId = isModule ? modulesById : solversById;
+    const byCourse = isModule ? modulesByCourse : solversByCourse;
+    const searchIndex = isModule ? moduleSearchIndex : solverSearchIndex;
 
     items.forEach((item, index) => {
       if (!item || typeof item.id !== "string" || !item.id.trim()) {
-        throw new Error(
-          `${kind} at index ${index} must have a non-empty string id.`
-        );
+        throw new Error(`${kind} at index ${index} must have a non-empty string id.`);
       }
       if (allById.has(item.id)) {
-        throw new Error(
-          `Duplicate data id "${item.id}" across modules and solvers.`
-        );
+        throw new Error(`Duplicate data id "${item.id}" across modules and solvers.`);
       }
       if (
         typeof item.course !== "string" ||
@@ -226,21 +222,25 @@ function buildDataIndexes(modules, solvers) {
       allById.set(item.id, item);
       byId.set(item.id, item);
 
-      if (!byCourse.has(item.course)) byCourse.set(item.course, []);
-      byCourse.get(item.course).push(item);
+      let courseBucket = byCourse.get(item.course);
+      if (!courseBucket) {
+        courseBucket = [];
+        byCourse.set(item.course, courseBucket);
+      }
+      courseBucket.push(item);
 
       const courseText = `${item.course} ${COURSES[item.course]}`;
-      const formulaFields = Array.isArray(item.formulas)
-        ? item.formulas.filter(Boolean).flatMap((formula) => [
-            formula.name,
-            formula.equation,
-            formula.note
-          ])
-        : [];
-      const searchableFields =
-        kind === "module"
-          ? [item.title, item.moduleNumber, item.description, courseText, ...formulaFields]
-          : [item.title, item.summary, courseText];
+      const searchableFields = isModule
+        ? [
+            item.title,
+            item.moduleNumber,
+            item.description,
+            courseText,
+            ...(Array.isArray(item.formulas)
+              ? item.formulas.filter(Boolean).flatMap((f) => [f.name, f.equation, f.note])
+              : [])
+          ]
+        : [item.title, item.summary, courseText];
 
       searchIndex.set(
         item.id,
@@ -281,28 +281,31 @@ function refreshHubDataIndexes() {
 
   MODULES_DATA = groups.flat();
   DATA_INDEXES = buildDataIndexes(MODULES_DATA, SOLVERS_DATA);
-  DATA_BY_ID = DATA_INDEXES.allById;
-  MODULES_BY_ID = DATA_INDEXES.modulesById;
-  SOLVERS_BY_ID = DATA_INDEXES.solversById;
-  MODULES_BY_COURSE = DATA_INDEXES.modulesByCourse;
-  SOLVERS_BY_COURSE = DATA_INDEXES.solversByCourse;
-  MODULE_SEARCH_INDEX = DATA_INDEXES.moduleSearchIndex;
-  SOLVER_SEARCH_INDEX = DATA_INDEXES.solverSearchIndex;
 
-  window.MODULES_DATA = MODULES_DATA;
-  window.DATA_INDEXES = DATA_INDEXES;
-  window.DATA_BY_ID = DATA_BY_ID;
-  window.MODULES_BY_ID = MODULES_BY_ID;
-  window.SOLVERS_BY_ID = SOLVERS_BY_ID;
-  window.MODULES_BY_COURSE = MODULES_BY_COURSE;
-  window.SOLVERS_BY_COURSE = SOLVERS_BY_COURSE;
-  window.MODULE_SEARCH_INDEX = MODULE_SEARCH_INDEX;
-  window.SOLVER_SEARCH_INDEX = SOLVER_SEARCH_INDEX;
+  const exported = {
+    MODULES_DATA,
+    DATA_INDEXES,
+    DATA_BY_ID: DATA_INDEXES.allById,
+    MODULES_BY_ID: DATA_INDEXES.modulesById,
+    SOLVERS_BY_ID: DATA_INDEXES.solversById,
+    MODULES_BY_COURSE: DATA_INDEXES.modulesByCourse,
+    SOLVERS_BY_COURSE: DATA_INDEXES.solversByCourse,
+    MODULE_SEARCH_INDEX: DATA_INDEXES.moduleSearchIndex,
+    SOLVER_SEARCH_INDEX: DATA_INDEXES.solverSearchIndex
+  };
 
+  DATA_BY_ID = exported.DATA_BY_ID;
+  MODULES_BY_ID = exported.MODULES_BY_ID;
+  SOLVERS_BY_ID = exported.SOLVERS_BY_ID;
+  MODULES_BY_COURSE = exported.MODULES_BY_COURSE;
+  SOLVERS_BY_COURSE = exported.SOLVERS_BY_COURSE;
+  MODULE_SEARCH_INDEX = exported.MODULE_SEARCH_INDEX;
+  SOLVER_SEARCH_INDEX = exported.SOLVER_SEARCH_INDEX;
+
+  Object.assign(window, exported);
   return DATA_INDEXES;
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   refreshHubDataIndexes();
 });
-
