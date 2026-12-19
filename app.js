@@ -1,4 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const FORMULA_INITIAL_BATCH = 24;
+  const FORMULA_CHUNK_SIZE = 24;
+  const LARGE_PRINT_THRESHOLD = 150;
+
   let selectedCourse = "all";
   let searchQuery = "";
 
@@ -21,9 +25,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const modules = Array.isArray(MODULES_DATA) ? MODULES_DATA : [];
   let activeModuleId = null;
 
-  // Cache state for Formula Sheets
+  // Cache & chunked-render state for Formula Sheets
   let formulaCacheKey = null;
-  let formulaMathRendered = false;
+  let formulaRenderedCount = 0;
+  let formulaTotalCount = 0;
+  let formulaBatchFrameId = null;
+  let formulaBatchToken = 0;
+  let formulaAutoContinue = true;
 
   // DOM Elements
   const navButtons = document.querySelectorAll(".nav-btn");
@@ -44,6 +52,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const formulaSheetsContainer = document.getElementById("formulaSheetsContainer");
   const formulaEmptyEl = document.getElementById("formulaEmpty");
   const printFormulasBtn = document.getElementById("printFormulasBtn");
+
+  // Batching bar created inside #view-formulas (no HTML edit required)
+  const formulasSectionEl = document.getElementById("view-formulas");
+  let formulaBatchBarEl = null;
+  let formulaStatusEl = null;
+  let formulaLoadMoreBtn = null;
+
+  if (formulasSectionEl && formulaSheetsContainer) {
+    formulaBatchBarEl = document.createElement("div");
+    formulaBatchBarEl.className = "formula-batch-bar no-print";
+    formulaBatchBarEl.hidden = true;
+
+    formulaStatusEl = document.createElement("span");
+    formulaStatusEl.className = "formula-status";
+    formulaStatusEl.setAttribute("aria-live", "polite");
+
+    formulaLoadMoreBtn = document.createElement("button");
+    formulaLoadMoreBtn.type = "button";
+    formulaLoadMoreBtn.className = "btn-secondary";
+    formulaLoadMoreBtn.textContent = "Load Remaining Formula Sheets";
+
+    formulaBatchBarEl.append(formulaStatusEl, formulaLoadMoreBtn);
+    formulaSheetsContainer.insertAdjacentElement("afterend", formulaBatchBarEl);
+  }
 
   const axialResult = document.getElementById("axialResult");
   const steelResult = document.getElementById("steelResult");
@@ -67,11 +99,26 @@ document.addEventListener("DOMContentLoaded", () => {
       ? SOLVERS_DATA
       : [];
   const solvers = getSolvers();
-  const moduleById = MODULES_BY_ID;
-  const modulesByCourse = MODULES_BY_COURSE;
-  const moduleSearchIndex = MODULE_SEARCH_INDEX;
-  const solversByCourse = SOLVERS_BY_COURSE;
-  const solverSearchIndex = SOLVER_SEARCH_INDEX;
+  const moduleById =
+    typeof MODULES_BY_ID !== "undefined" && MODULES_BY_ID instanceof Map
+      ? MODULES_BY_ID
+      : new Map(modules.map((m) => [String(m.id), m]));
+  const modulesByCourse =
+    typeof MODULES_BY_COURSE !== "undefined" && MODULES_BY_COURSE instanceof Map
+      ? MODULES_BY_COURSE
+      : null;
+  const moduleSearchIndex =
+    typeof MODULE_SEARCH_INDEX !== "undefined" && MODULE_SEARCH_INDEX instanceof Map
+      ? MODULE_SEARCH_INDEX
+      : null;
+  const solversByCourse =
+    typeof SOLVERS_BY_COURSE !== "undefined" && SOLVERS_BY_COURSE instanceof Map
+      ? SOLVERS_BY_COURSE
+      : null;
+  const solverSearchIndex =
+    typeof SOLVER_SEARCH_INDEX !== "undefined" && SOLVER_SEARCH_INDEX instanceof Map
+      ? SOLVER_SEARCH_INDEX
+      : null;
 
   function getSafeSolverUrl(value) {
     const raw = String(value || "").trim();
@@ -113,46 +160,177 @@ document.addEventListener("DOMContentLoaded", () => {
     const candidates =
       selectedCourse === "all"
         ? modules
-        : modulesByCourse.get(selectedCourse) || [];
+        : modulesByCourse?.get(selectedCourse) ||
+          modules.filter((m) => m.course === selectedCourse);
+
     if (!searchQuery) return candidates;
 
-    return candidates.filter((module) =>
-      (moduleSearchIndex.get(String(module.id)) || []).some((field) =>
-        field.includes(searchQuery)
-      )
-    );
+    return candidates.filter((module) => {
+      const indexed = moduleSearchIndex?.get(String(module.id));
+      if (indexed) {
+        return indexed.some((field) => field.includes(searchQuery));
+      }
+      const hay = [
+        module.title,
+        module.description,
+        module.moduleNumber,
+        module.course,
+        courseLabels[module.course],
+        ...getModuleFormulas(module).flatMap((f) => [f.name, f.equation, f.note])
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(searchQuery);
+    });
+  }
+
+  function cancelFormulaBatch() {
+    formulaBatchToken += 1;
+    if (formulaBatchFrameId !== null) {
+      cancelAnimationFrame(formulaBatchFrameId);
+      formulaBatchFrameId = null;
+    }
+  }
+
+  function updateFormulaBatchBar() {
+    if (!formulaBatchBarEl || !formulaStatusEl || !formulaLoadMoreBtn) return;
+
+    if (formulaTotalCount === 0) {
+      formulaBatchBarEl.hidden = true;
+      return;
+    }
+
+    formulaBatchBarEl.hidden = false;
+    const remaining = Math.max(0, formulaTotalCount - formulaRenderedCount);
+
+    if (remaining === 0) {
+      formulaStatusEl.textContent = `Showing all ${formulaTotalCount} formula sheets.`;
+      formulaLoadMoreBtn.hidden = true;
+    } else {
+      formulaStatusEl.textContent = `Showing ${formulaRenderedCount} of ${formulaTotalCount} formula sheets (rendering remaining in background).`;
+      formulaLoadMoreBtn.hidden = false;
+      formulaLoadMoreBtn.textContent = `Render Remaining (${remaining})`;
+    }
+  }
+
+  function buildFormulaCardHtml(mod) {
+    return `
+      <article class="formula-card">
+        <div class="meta-tags">
+          <span class="badge badge-blue">${esc(
+            courseLabels[mod.course] || mod.course || "—"
+          )}</span>
+          <span class="badge badge-yellow">${esc(mod.moduleNumber || "")}</span>
+        </div>
+        <h3>${esc(mod.title || "")}</h3>
+        ${getModuleFormulas(mod)
+          .map(
+            (f) => `
+            <div class="equation-block">
+              <div class="equation-math">${esc(f.name)}: ${esc(f.equation)}</div>
+              <div class="equation-note">${esc(f.note)}</div>
+            </div>
+          `
+          )
+          .join("")}
+      </article>
+    `;
+  }
+
+  function appendFormulaBatch(filtered, startIdx, count, token) {
+    if (token !== formulaBatchToken || !formulaSheetsContainer) return;
+
+    const endIdx = Math.min(filtered.length, startIdx + count);
+    if (startIdx >= endIdx) {
+      formulaBatchFrameId = null;
+      updateFormulaBatchBar();
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    const wrapper = document.createElement("div");
+    wrapper.innerHTML = filtered
+      .slice(startIdx, endIdx)
+      .map(buildFormulaCardHtml)
+      .join("");
+
+    while (wrapper.firstElementChild) {
+      fragment.appendChild(wrapper.firstElementChild);
+    }
+
+    formulaSheetsContainer.appendChild(fragment);
+    formulaRenderedCount = endIdx;
+
+    // Typeset only the newly added cards (only while Formulas view is active or printing).
+    if (activeView === "formulas") {
+      const cards = formulaSheetsContainer.querySelectorAll(".formula-card");
+      for (let i = startIdx; i < endIdx; i += 1) {
+        renderMath(cards[i]);
+      }
+    }
+
+    updateFormulaBatchBar();
+
+    if (formulaRenderedCount < filtered.length && formulaAutoContinue && activeView === "formulas") {
+      formulaBatchFrameId = requestAnimationFrame(() => {
+        appendFormulaBatch(filtered, formulaRenderedCount, FORMULA_CHUNK_SIZE, token);
+      });
+    } else {
+      formulaBatchFrameId = null;
+    }
   }
 
   // 1. Top View Switcher
-  navButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetView = btn.dataset.view;
-      if (!targetView) return;
-      const targetSection = document.getElementById(`view-${targetView}`);
-      if (!targetSection) return;
+  function activateViewByName(targetView, { scrollToTop = false } = {}) {
+    const targetSection = document.getElementById(`view-${targetView}`);
+    if (!targetSection) return false;
 
-      activeView = targetView;
+    activeView = targetView;
 
-      navButtons.forEach((b) => {
-        const isCurrent = b === btn;
-        b.classList.toggle("active", isCurrent);
-        b.setAttribute("aria-pressed", String(isCurrent));
-      });
+    navButtons.forEach((b) => {
+      const isMatch = b.dataset.view === targetView;
+      b.classList.toggle("active", isMatch);
+      b.setAttribute("aria-pressed", String(isMatch));
+    });
 
-      viewSections.forEach((section) => {
-        section.classList.toggle("active", section === targetSection);
-      });
+    viewSections.forEach((section) => {
+      section.classList.toggle("active", section === targetSection);
+    });
 
-      if (targetView === "formulas") {
-        ensureFormulaSheets(getFilteredModules());
-      } else if (targetView === "calculators") {
+    if (targetView === "formulas") {
+      formulaAutoContinue = true;
+      ensureFormulaSheets(getFilteredModules());
+    } else {
+      cancelFormulaBatch();
+      if (targetView === "calculators") {
         renderSolverSubjectTabs();
         renderSolverCards();
         renderMath(targetSection);
       } else if (targetView === "home") {
         renderMath(targetSection);
       }
+    }
+
+    if (scrollToTop) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    return true;
+  }
+
+  navButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetView = btn.dataset.view;
+      if (!targetView) return;
+      activateViewByName(targetView);
     });
+  });
+
+  window.addEventListener("hashchange", () => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (hash.startsWith("view-")) {
+      activateViewByName(hash.slice(5), { scrollToTop: true });
+    }
   });
 
   // 2. Course Filter Tabs
@@ -211,6 +389,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   window.addEventListener("pagehide", () => {
     clearTimeout(searchTimer);
+    cancelFormulaBatch();
   });
 
   // 4. Render Active Video & Details
@@ -318,7 +497,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const item = e.target.closest(".module-item");
         if (!item || !moduleListEl.contains(item)) return;
 
-        const chosen = moduleById.get(item.dataset.id);
+        const chosen = moduleById.get(String(item.dataset.id));
         if (!chosen) return;
 
         setActiveModuleItem(item);
@@ -327,62 +506,77 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 6. Render Companion Formula Sheets (Lazy + Cached)
+  // 6. Render Companion Formula Sheets (Chunked + Cached)
   function ensureFormulaSheets(filtered) {
     if (!formulaSheetsContainer) return;
 
     const currentKey = getFilterSignature();
-    if (formulaCacheKey === currentKey && formulaMathRendered) {
-      return;
-    }
+    formulaTotalCount = filtered.length;
 
     if (filtered.length === 0) {
+      cancelFormulaBatch();
       formulaSheetsContainer.innerHTML = "";
       if (formulaEmptyEl) formulaEmptyEl.hidden = false;
+      updateFormulaBatchBar();
       formulaCacheKey = currentKey;
-      formulaMathRendered = true;
+      formulaRenderedCount = 0;
       return;
     }
 
     if (formulaEmptyEl) formulaEmptyEl.hidden = true;
 
-    formulaSheetsContainer.innerHTML = filtered
-      .map(
-        (mod) => `
-        <article class="formula-card">
-          <div class="meta-tags">
-            <span class="badge badge-blue">${esc(
-              courseLabels[mod.course] || mod.course || "—"
-            )}</span>
-            <span class="badge badge-yellow">${esc(mod.moduleNumber || "")}</span>
-          </div>
-          <h3>${esc(mod.title || "")}</h3>
-          ${getModuleFormulas(mod)
-            .map(
-              (f) => `
-              <div class="equation-block">
-                <div class="equation-math">${esc(f.name)}: ${esc(f.equation)}</div>
-                <div class="equation-note">${esc(f.note)}</div>
-              </div>
-            `
-            )
-            .join("")}
-        </article>
-      `
-      )
-      .join("");
+    if (formulaCacheKey === currentKey && formulaRenderedCount > 0) {
+      const cards = formulaSheetsContainer.querySelectorAll(".formula-card");
+      for (let i = 0; i < cards.length; i += 1) {
+        if (!cards[i].querySelector(".katex")) {
+          renderMath(cards[i]);
+        }
+      }
+      updateFormulaBatchBar();
+      if (formulaRenderedCount < filtered.length && formulaAutoContinue && formulaBatchFrameId === null) {
+        const token = formulaBatchToken;
+        formulaBatchFrameId = requestAnimationFrame(() => {
+          appendFormulaBatch(filtered, formulaRenderedCount, FORMULA_CHUNK_SIZE, token);
+        });
+      }
+      return;
+    }
 
-    renderMath(formulaSheetsContainer);
+    cancelFormulaBatch();
     formulaCacheKey = currentKey;
-    formulaMathRendered = true;
+    formulaRenderedCount = 0;
+    formulaSheetsContainer.innerHTML = "";
+
+    const token = formulaBatchToken;
+    appendFormulaBatch(filtered, 0, FORMULA_INITIAL_BATCH, token);
+  }
+
+  function flushAllFormulaSheets(filtered) {
+    if (!formulaSheetsContainer) return;
+    cancelFormulaBatch();
+    formulaCacheKey = getFilterSignature();
+    formulaTotalCount = filtered.length;
+    formulaSheetsContainer.innerHTML = filtered.map(buildFormulaCardHtml).join("");
+    formulaRenderedCount = filtered.length;
+    renderMath(formulaSheetsContainer);
+    updateFormulaBatchBar();
+  }
+
+  if (formulaLoadMoreBtn) {
+    formulaLoadMoreBtn.addEventListener("click", () => {
+      const filtered = getFilteredModules();
+      formulaAutoContinue = true;
+      flushAllFormulaSheets(filtered);
+    });
   }
 
   function renderForFilterChange() {
     const filtered = getFilteredModules();
     renderModuleList(filtered);
 
+    cancelFormulaBatch();
     formulaCacheKey = null;
-    formulaMathRendered = false;
+    formulaRenderedCount = 0;
     if (activeView === "formulas") {
       ensureFormulaSheets(filtered);
     }
@@ -390,8 +584,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (printFormulasBtn) {
     printFormulasBtn.addEventListener("click", () => {
-      ensureFormulaSheets(getFilteredModules());
-      renderMath(formulaSheetsContainer);
+      const filtered = getFilteredModules();
+      if (filtered.length > LARGE_PRINT_THRESHOLD) {
+        const ok = window.confirm(
+          `This view has ${filtered.length} formula sheets. Rendering all of them for PDF export may take a few seconds. Continue?`
+        );
+        if (!ok) return;
+      }
+      flushAllFormulaSheets(filtered);
       window.print();
     });
   }
@@ -497,7 +697,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let selectedSolverCourse = "all";
   let solverSearchQuery = "";
 
-  // Solver search box (debounced, same pattern as the main searchInput)
   let solverSearchTimer = null;
   if (solverSearchInputEl) {
     solverSearchInputEl.addEventListener("input", () => {
@@ -564,13 +763,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const candidates =
       selectedSolverCourse === "all"
         ? solvers
-        : solversByCourse.get(selectedSolverCourse) || [];
+        : solversByCourse?.get(selectedSolverCourse) ||
+          solvers.filter((s) => s.course === selectedSolverCourse);
+
     const matching = solverSearchQuery
-      ? candidates.filter((solver) =>
-          (solverSearchIndex.get(String(solver.id)) || []).some((field) =>
-            field.includes(solverSearchQuery)
-          )
-        )
+      ? candidates.filter((solver) => {
+          const indexed = solverSearchIndex?.get(String(solver.id));
+          if (indexed) {
+            return indexed.some((field) => field.includes(solverSearchQuery));
+          }
+          const hay = [solver.title, solver.summary, solver.course, courseLabels[solver.course]]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(solverSearchQuery);
+        })
       : candidates;
 
     if (matching.length === 0) {
@@ -619,9 +826,11 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSolverSubjectTabs();
   renderSolverCards();
 
-  // FIX: populate formula sheets when the page loads with the Formulas view
-  // already active (derived from the DOM at the top of this file).
-  if (activeView === "formulas") {
+  // Support direct #view-* hash links on initial load
+  const initialHash = window.location.hash.replace(/^#/, "");
+  if (initialHash.startsWith("view-")) {
+    activateViewByName(initialHash.slice(5), { scrollToTop: true });
+  } else if (activeView === "formulas") {
     ensureFormulaSheets(initialFiltered);
   }
 
