@@ -69,10 +69,19 @@ a:focus-visible {
    HEADER & TOP NAVIGATION
    ========================================================================== */
 .site-header {
+  position: relative;
   background-color: var(--navy-dark);
+  background-image:
+    radial-gradient(640px 180px at 88% 0%, rgba(250, 204, 21, 0.14), transparent 65%),
+    radial-gradient(520px 220px at 10% 100%, rgba(29, 53, 87, 0.65), transparent 70%),
+    linear-gradient(180deg, #061120 0%, var(--navy-dark) 52%, var(--navy-mid) 100%);
   color: var(--white);
   border-bottom: 4px solid var(--yellow-accent);
   padding: 20px 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 24px rgba(10, 25, 47, 0.22),
+    0 2px 6px rgba(10, 25, 47, 0.16);
 }
 
 .header-inner {
@@ -90,7 +99,7 @@ a:focus-visible {
 }
 
 .brand-badge {
-  background-color: var(--yellow-accent);
+  background: linear-gradient(180deg, var(--yellow-accent) 0%, var(--yellow-hover) 100%);
   color: var(--navy-dark);
   font-weight: 800;
   font-size: 1.05rem;
@@ -98,12 +107,16 @@ a:focus-visible {
   border-radius: var(--radius);
   letter-spacing: 0.5px;
   white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 6px rgba(6, 17, 32, 0.35);
 }
 
 .brand h1 {
   font-size: 1.35rem;
   font-weight: 700;
   line-height: 1.25;
+  text-shadow: 0 1px 2px rgba(6, 17, 32, 0.45);
 }
 
 .subtitle {
@@ -118,25 +131,30 @@ a:focus-visible {
 }
 
 .nav-btn {
-  background: var(--navy-mid);
+  background: rgba(17, 34, 64, 0.9);
   color: var(--white);
-  border: 1px solid #334155;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   padding: 10px 16px;
   border-radius: var(--radius);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .nav-btn:hover {
   border-color: var(--yellow-accent);
   background: var(--navy-light);
+  box-shadow: 0 2px 8px rgba(6, 17, 32, 0.35);
 }
 
 .nav-btn.active {
-  background-color: var(--yellow-accent);
+  background: linear-gradient(180deg, var(--yellow-accent) 0%, var(--yellow-hover) 100%);
   color: var(--navy-dark);
   border-color: var(--yellow-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 8px rgba(6, 17, 32, 0.3);
 }
 
 /* ==========================================================================
@@ -961,6 +979,8 @@ a:focus-visible {
 
   .site-header {
     background: #ffffff !important;
+    background-image: none !important;
+    box-shadow: none !important;
     color: #000000 !important;
     border-bottom: 2px solid #000000;
     padding: 10px 0;
@@ -972,6 +992,7 @@ a:focus-visible {
 
   .brand-badge {
     background: #ffffff !important;
+    box-shadow: none !important;
     color: #000000 !important;
     border: 1px solid #000000;
   }
