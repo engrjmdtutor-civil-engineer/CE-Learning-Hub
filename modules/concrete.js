@@ -9,7 +9,7 @@ MODULE_GROUPS.concrete = [
     title: "Design of Singly Reinforced Beams",
     youtubeId: "D5NzOWUxazA",
     description:
-      "Covers strain and stress conditions for tension-controlled, transition-zone, and compression-controlled singly reinforced concrete beams, load combinations, and step-by-step flexural design and maximum reinforcement ratio calculations under NSCP provisions. Video created by Reignite Review Center (Reignite Review); credited to the original creator for educational reference.",
+      "Covers tension-, transition-, and compression-controlled singly reinforced beams, load combinations, flexural design, and maximum reinforcement ratios under NSCP provisions. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
@@ -46,7 +46,7 @@ MODULE_GROUPS.concrete = [
     title: "How to Analyze Singly-Reinforced Beams (Part 1 of 2)",
     youtubeId: "v61REXxiZ6Y",
     description:
-      "Demonstrates flexural capacity analysis of singly reinforced rectangular concrete beams with single and multiple reinforcement layers, covering equilibrium ($C = T$), neutral axis depth, steel stress checks, strength reduction factors, and design moment calculation under NSCP provisions. Video created by Reignite Review Center (Reignite Review); credited to the original creator for educational reference.",
+      "Demonstrates flexural capacity analysis for singly reinforced rectangular beams with single or multiple steel layers, covering $C = T$ equilibrium, neutral axis depth, steel stress checks, $\\phi$ factors, and design moment under NSCP provisions. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
@@ -83,7 +83,7 @@ MODULE_GROUPS.concrete = [
     title: "How to Analyze Singly-Reinforced Beams (Part 2 of 2)",
     youtubeId: "6i0RvCpdmug",
     description:
-      "Works through additional singly reinforced beam analysis problems covering tension-controlled, transition-zone, and compression-controlled cases for single and multiple rebar layers, including non-yielding steel recomputation, service and factored loads, and flexural strength checks under NSCP provisions. Video created by Reignite Review Center (Reignite Review); credited to the original creator for educational reference.",
+      "Works through additional singly reinforced beam problems across tension-, transition-, and compression-controlled cases, including non-yielding steel recomputation, service and factored loads, and flexural checks under NSCP provisions. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
@@ -115,7 +115,7 @@ MODULE_GROUPS.concrete = [
     title: "Design of Doubly Reinforced Beams",
     youtubeId: "nML7Te9tj9w",
     description:
-      "Presents the design of doubly reinforced concrete beams when applied moment exceeds singly reinforced capacity or beam depth is restricted, covering excess moment ($M_{n2}$), tension and compression steel areas ($A_s$ and $A'_s$), displaced concrete consideration, and bar spacing checks under NSCP provisions. Video created by Reignite Review Center (Reignite Review); credited to the original creator for educational reference.",
+      "Covers doubly reinforced beam design when moment demand exceeds singly reinforced capacity or depth is limited, including $M_{n2}$, $A_s$ and $A'_s$, displaced concrete, and bar spacing checks under NSCP provisions. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
@@ -147,7 +147,7 @@ MODULE_GROUPS.concrete = [
     title: "How to Analyze Doubly Reinforced Beams (Part 1)",
     youtubeId: "bphaZIu2Wy8",
     description:
-      "Walks through analysis of a doubly reinforced rectangular concrete beam with two layers of tension steel, covering force equilibrium, compression and tension steel stress checks, neutral axis recomputation, transition strength reduction factor, and ultimate moment capacity under NSCP provisions. Video created by Reignite Review Center (Reignite Review); credited to the original creator for educational reference.",
+      "Analyzes a doubly reinforced rectangular beam with two tension layers, covering force equilibrium, steel stress checks, neutral axis recomputation, transition $\\phi$, and ultimate moment under NSCP provisions. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
@@ -176,10 +176,10 @@ MODULE_GROUPS.concrete = [
     id: "rcd-06",
     course: "concrete",
     moduleNumber: "Module 06",
-    title: "HHow to Analyze Doubly Reinforced Beams (Part 2)",
+    title: "How to Analyze Doubly Reinforced Beams (Part 2)",
     youtubeId: "BsexgjTpW3E",
     description:
-      "Reinforces analysis of doubly reinforced concrete beams with multiple reinforcement layers and partial yielding checks, demonstrating how to solve for neutral axis depth $c$, evaluate $\\varepsilon_t$ and $\\phi$, and compute nominal and ultimate flexural strength under NSCP provisions. Video created by Reignite Review Center (Reignite Review); credited to the original creator for educational reference.",
+      "Covers doubly reinforced beam analysis with multiple steel layers and partial yielding, solving for $c$, $\\varepsilon_t$, and $\\phi$ to compute nominal and ultimate flexural strength under NSCP provisions. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
@@ -206,7 +206,7 @@ MODULE_GROUPS.concrete = [
     title: "How to Analyze Doubly Reinforced Beams (Part 3)",
     youtubeId: "9La6-1JM7FY",
     description:
-      "Solves a doubly reinforced simply supported beam problem with two layers of tension reinforcement and non-yielding tension steel, covering $d_t$ geometry, force equilibrium, stress checks, transition $\\phi$ factor, nominal moments ($M_{n1}$ and $M_{n2}$), ultimate moment capacity, and maximum concentrated live load under NSCP provisions. Video created by Reignite Review Center (Reignite Review); credited to the original creator for educational reference.",
+      "Solves a doubly reinforced simply supported beam with two tension layers and non-yielding tension steel, covering $d_t$ geometry, equilibrium, stress checks, transition $\\phi$, $M_{n1}$/$M_{n2}$, and max concentrated live load under NSCP provisions. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
@@ -238,7 +238,7 @@ MODULE_GROUPS.concrete = [
     title: "Analysis of Doubly Reinforced Triangular Beam",
     youtubeId: "CY-4IzfPYS8",
     description:
-      "Demonstrates flexural capacity analysis of a doubly reinforced triangular concrete beam, using section geometry and similar triangles to relate compression block width and depth ($a$), checking compression and tension steel yielding, and computing centroid moment arms and nominal moment capacity under NSCP provisions. Video created by Reignite Review Center (Reignite Review); credited to the original creator for educational reference.",
+      "Demonstrates flexural capacity analysis for a doubly reinforced triangular beam using similar triangles for $a$, steel yielding checks, centroid moment arms, and nominal moment under NSCP provisions. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
@@ -269,7 +269,8 @@ MODULE_GROUPS.concrete = [
     moduleNumber: "Module 09",
     title: "How to Analyze Doubly Reinforced Beams (Part 4)",
     youtubeId: "YixEI1PdjvY",
-    description: "Walks through analyzing a doubly reinforced concrete beam with a triangular cross section to determine its nominal moment capacity using SI units and NSCP strength design principles. Created by Reignite Review Center (Reignite Review on YouTube); video credit to Reignite Review Center for educational reference.",
+    description:
+      "Walks through nominal moment capacity analysis for a doubly reinforced triangular beam in SI units using NSCP strength design principles. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
@@ -285,7 +286,7 @@ MODULE_GROUPS.concrete = [
       {
         name: "Nominal Moment Capacity",
         equation: "$M_n = M_{n1} + M_{n2} = C_c(d - \\bar{y}) + A_s' f_s'(d - d')$",
-        note: "Combines concrete moment contribution $M_{n1}$ and compression steel couple $M_{n2}$ to find nominal moment $M_n$ (in $\\text{N\\cdot mm}$ or $\\text{kN\\cdot m}$), where $d$ and $d'$ are in $\\text{mm}$, $A_s'$ is in $\\text{mm}^2$, and $f_s'$ is in $\\text{MPa}$."
+        note: "Combines concrete moment contribution $M_{n1}$ and compression steel couple $M_{n2}$ to find nominal moment $M_n$ (in $\\text{N}\\cdot\\text{mm}$ or $\\text{kN}\\cdot\\text{m}$), where $d$ and $d'$ are in $\\text{mm}$, $A_s'$ is in $\\text{mm}^2$, and $f_s'$ is in $\\text{MPa}$."
       }
     ]
   },
@@ -295,7 +296,8 @@ MODULE_GROUPS.concrete = [
     moduleNumber: "Module 10",
     title: "Design and Analysis of One-Way Slab (Part 1)",
     youtubeId: "OBqglSn6mLI",
-    description: "Introduces reinforced concrete slabs, one-way versus two-way span classification, and minimum one-way slab thickness requirements per NSCP 2015 with worked examples. Created by Reignite Review Center (Reignite Review on YouTube); video credit to Reignite Review Center for educational reference.",
+    description:
+      "Introduces reinforced concrete slabs, one-way vs. two-way span classification, and minimum one-way slab thickness requirements per NSCP 2015 with worked examples. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
@@ -316,7 +318,8 @@ MODULE_GROUPS.concrete = [
     moduleNumber: "Module 11",
     title: "Design and Analysis of One-Way Slabs (Part 2)",
     youtubeId: "SgZa8-AfP-E",
-    description: "Covers NSCP 2015 approximate moment coefficient conditions, span and support face terminology, and positive and negative design moment equations for continuous one-way slabs. Created by Reignite Review Center (Reignite Review on YouTube); video credit to Reignite Review Center for educational reference.",
+    description:
+      "Covers NSCP 2015 approximate moment coefficient rules, span and support face terms, and positive and negative design moment equations for continuous one-way slabs. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
@@ -332,7 +335,7 @@ MODULE_GROUPS.concrete = [
       {
         name: "Approximate Design Moment",
         equation: "$M_u = \\frac{w_u \\ell_n^2}{c}$",
-        note: "Computes factored moment $M_u$ (in $\\text{kN\\cdot m}$ per $\\text{m}$ width) from factored load $w_u$ (in $\\text{kN/m}$), clear span $\\ell_n$ (in $\\text{m}$), and NSCP moment denominator $c$."
+        note: "Computes factored moment $M_u$ (in $\\text{kN}\\cdot\\text{m}$ per $\\text{m}$ width) from factored load $w_u$ (in $\\text{kN/m}$), clear span $\\ell_n$ (in $\\text{m}$), and NSCP moment denominator $c$."
       }
     ]
   },
@@ -342,7 +345,8 @@ MODULE_GROUPS.concrete = [
     moduleNumber: "Module 12",
     title: "Design and Analysis of One-Way Slabs (Part 3)",
     youtubeId: "QYI_C-zPoJI",
-    description: "Demonstrates how to compute factored loads on a 1 m design strip, determine clear spans, and evaluate ultimate bending moments at supports and midspans for continuous one-way slabs. Created by Reignite Review Center (Reignite Review on YouTube); video credit to Reignite Review Center for educational reference.",
+    description:
+      "Shows how to compute factored loads on a 1 m design strip, find clear spans, and evaluate support and midspan moments for continuous one-way slabs. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
@@ -363,13 +367,14 @@ MODULE_GROUPS.concrete = [
     moduleNumber: "Module 13",
     title: "Design and Analysis One-Way Slab (Part 4)",
     youtubeId: "4mfpoCHUZIo",
-    description: "Explains flexural reinforcement design, bar spacing calculations, maximum spacing checks, and shrinkage and temperature reinforcement detailing for one-way slabs per NSCP 2015. Created by Reignite Review Center (Reignite Review on YouTube); video credit to Reignite Review Center for educational reference.",
+    description:
+      "Covers flexural reinforcement design, bar spacing, maximum spacing limits, and shrinkage and temperature detailing for one-way slabs per NSCP 2015. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
         name: "Flexural Resistance Coefficient",
         equation: "$R_n = \\frac{M_u}{\\phi b d^2}$",
-        note: "Computes nominal resistance factor $R_n$ (in $\\text{MPa}$) using factored moment $M_u$ (in $\\text{N\\cdot mm}$), strength reduction factor $\\phi$, strip width $b = 1000\\text{ mm}$, and effective depth $d$ (in $\\text{mm}$)."
+        note: "Computes nominal resistance factor $R_n$ (in $\\text{MPa}$) using factored moment $M_u$ (in $\\text{N}\\cdot\\text{mm}$), strength reduction factor $\\phi$, strip width $b = 1000\\text{ mm}$, and effective depth $d$ (in $\\text{mm}$)."
       },
       {
         name: "Reinforcement Spacing for 1 m Strip",
@@ -389,7 +394,8 @@ MODULE_GROUPS.concrete = [
     moduleNumber: "Module 14",
     title: "Shear Strength in Reinforced Concrete Beams Part 1",
     youtubeId: "jM_Ry1Ko_ZI",
-    description: "Presents NSCP 2015 one-way beam shear design principles, critical shear sections, concrete and stirrup shear capacities, axial force modifiers, and stirrup spacing limits. Created by Reignite Review Center (Reignite Review on YouTube); video credit to Reignite Review Center for educational reference.",
+    description:
+      "Presents NSCP 2015 one-way beam shear design, critical sections, concrete and stirrup shear capacities, axial force modifiers, and stirrup spacing limits. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
@@ -415,7 +421,8 @@ MODULE_GROUPS.concrete = [
     moduleNumber: "Module 15",
     title: "Shear Strength in Reinforced Concrete Beams Part 2",
     youtubeId: "XdpsYDAEWlc",
-    description: "Solves a complete reinforced concrete beam shear problem in SI units, covering self-weight and factored shear at critical section d, section adequacy, stirrup spacing, and distance where stirrups are no longer required. Created by Reignite Review Center (Reignite Review on YouTube); video credit to Reignite Review Center for educational reference.",
+    description:
+      "Solves a complete reinforced concrete beam shear problem in SI units, covering self-weight, factored shear at critical section $d$, section adequacy, stirrup spacing, and cutoff distance. Video by Reignite Review Center (Reignite Review) on YouTube; credited for educational reference.",
     credits: "Video credit: Reignite Review Center (Reignite Review) via YouTube. Shared for educational reference.",
     formulas: [
       {
