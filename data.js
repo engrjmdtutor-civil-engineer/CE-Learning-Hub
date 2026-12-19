@@ -171,6 +171,14 @@ const SOLVERS_DATA = [
     summary: "Calculate the average shear stress developed along specified shear planes.",
     url: "solvers/pssom-05.html",
     openInNewTab: false
+  },
+  {
+    id: "pssom-06",
+    course: "strength",
+    title: "Stress P1: Stresses in a wood block",
+    summary: "Calculate the average compressive abd shear stress developed along specified planes.",
+    url: "solvers/pssom-06.html",
+    openInNewTab: false
   }
 ];
 
