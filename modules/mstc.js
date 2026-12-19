@@ -8,7 +8,7 @@ MODULE_GROUPS.mstc = [
     moduleNumber: "Part 1",
     title: "CE Past Board Exams (MSTC) | Looks Familiar Problems (Part 1)",
     youtubeId: "2EUtTR5qo6E",
-    description: "Reviews 15 civil engineering licensure board exam refresher problems across applied mathematics, surveying, transportation and highway engineering, and construction management, covering geometry and trigonometry, probability, circular curves, benefit-cost ratio, equipment production, total resistance, tape corrections, horizontal distance from zenith angles, and queueing delays.",
+    description: "Reviews 15 civil engineering licensure board exam refresher problems across applied mathematics, surveying, transportation and highway engineering, and construction management, covering geometry and trigonometry, probability, circular curves, benefit-cost ratio, equipment production, total resistance, tape corrections, horizontal distance from zenith angles, and queueing delays. Credits to Engr. JM for this video.",
     formulas: [
       {
         name: "Horizontal Distance from Slope & Zenith Angle",
