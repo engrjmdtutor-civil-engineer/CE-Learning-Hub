@@ -812,7 +812,7 @@
               <line id="svgDimSpanLine" x1="58" y1="186" x2="304" y2="186" stroke="#334155" stroke-width="1.3" />
               <line id="svgDimTickLeft" x1="58" y1="156" x2="58" y2="192" stroke="#334155" stroke-width="1.2" />
               <line id="svgDimTickRight" x1="304" y1="156" x2="304" y2="192" stroke="#334155" stroke-width="1.2" />
-              <text id="svgDimSpanText" x="181" y="201" font-size="11" font-weight="800" fill="#0a192f" text-anchor="middle">L = 3.00 m</text>
+              <text id="svgDimSpanText" x="181" y="201" font-size="11" font-weight="800" fill="#0a192f" text-anchor="middle">L = 3.60 m</text>
             </g>
 
             <!-- Divider between Elevation and Cross Section -->
@@ -845,9 +845,9 @@
               <text id="svgSecDText" x="482" y="123" font-size="9.5" font-weight="800" fill="#b91c1c" text-anchor="start">d</text>
 
               <!-- Width b and Depth H labels -->
-              <text id="svgSecBText" x="424" y="194" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="middle">b = 250 mm</text>
-              <text id="svgSecHText" x="424" y="210" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">H = 400 mm</text>
-              <text id="svgSecLayerBadge" x="424" y="232" font-size="10" font-weight="800" fill="#15803d" text-anchor="middle">Best: 3-28 mm</text>
+              <text id="svgSecBText" x="424" y="194" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="middle">b = 300 mm</text>
+              <text id="svgSecHText" x="424" y="210" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">H = 500 mm</text>
+              <text id="svgSecLayerBadge" x="424" y="232" font-size="10" font-weight="800" fill="#15803d" text-anchor="middle">Best: 5-20 mm</text>
               <rect id="svgSecRing" class="hover-ring" x="378" y="38" width="92" height="142" rx="5" fill="none" stroke="transparent" />
             </g>
           </svg>
@@ -874,7 +874,7 @@
                 Lighter Live Load (SRB)
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="deep">
-                Deeper Section (H = 450 mm)
+                Deeper Section (H = 550 mm)
               </button>
             </div>
 
@@ -882,7 +882,7 @@
               <label class="field" for="inp-L">
                 <span class="field-label-text">Cantilever Span, $L$</span>
                 <span class="input-box">
-                  <input type="number" id="inp-L" inputmode="decimal" value="3" step="0.1" min="0.5" max="15" />
+                  <input type="number" id="inp-L" inputmode="decimal" value="3.6" step="0.1" min="0.5" max="15" />
                   <span class="unit-tag">m</span>
                 </span>
               </label>
@@ -890,7 +890,7 @@
               <label class="field" for="inp-b">
                 <span class="field-label-text">Beam Width, $b$</span>
                 <span class="input-box">
-                  <input type="number" id="inp-b" inputmode="decimal" value="250" step="10" min="150" max="1000" />
+                  <input type="number" id="inp-b" inputmode="decimal" value="300" step="10" min="150" max="1000" />
                   <span class="unit-tag">mm</span>
                 </span>
               </label>
@@ -898,7 +898,7 @@
               <label class="field" for="inp-H">
                 <span class="field-label-text">Total Beam Depth, $H$</span>
                 <span class="input-box">
-                  <input type="number" id="inp-H" inputmode="decimal" value="400" step="10" min="200" max="1500" />
+                  <input type="number" id="inp-H" inputmode="decimal" value="500" step="10" min="200" max="1500" />
                   <span class="unit-tag">mm</span>
                 </span>
               </label>
@@ -906,7 +906,7 @@
               <label class="field" for="inp-dprime">
                 <span class="field-label-text">Effective Cover, $d'$</span>
                 <span class="input-box">
-                  <input type="number" id="inp-dprime" inputmode="decimal" value="70" step="5" min="40" max="200" />
+                  <input type="number" id="inp-dprime" inputmode="decimal" value="65" step="5" min="40" max="200" />
                   <span class="unit-tag">mm</span>
                 </span>
               </label>
@@ -914,7 +914,7 @@
               <label class="field" for="inp-fc">
                 <span class="field-label-text">Concrete Strength, $f'_c$</span>
                 <span class="input-box">
-                  <input type="number" id="inp-fc" inputmode="decimal" value="28" step="1" min="17" max="70" />
+                  <input type="number" id="inp-fc" inputmode="decimal" value="21" step="1" min="17" max="70" />
                   <span class="unit-tag">MPa</span>
                 </span>
               </label>
@@ -922,7 +922,7 @@
               <label class="field" for="inp-fy">
                 <span class="field-label-text">Longitudinal Steel, $f_{yl}$</span>
                 <span class="input-box">
-                  <input type="number" id="inp-fy" inputmode="decimal" value="420" step="10" min="230" max="550" />
+                  <input type="number" id="inp-fy" inputmode="decimal" value="415" step="10" min="230" max="550" />
                   <span class="unit-tag">MPa</span>
                 </span>
               </label>
@@ -930,7 +930,7 @@
               <label class="field" for="inp-wD">
                 <span class="field-label-text">Dead Load (incl. wt.), $w_D$</span>
                 <span class="input-box">
-                  <input type="number" id="inp-wD" inputmode="decimal" value="8" step="0.5" min="0" max="200" />
+                  <input type="number" id="inp-wD" inputmode="decimal" value="12" step="0.5" min="0" max="200" />
                   <span class="unit-tag">kN/m</span>
                 </span>
               </label>
@@ -938,7 +938,7 @@
               <label class="field" for="inp-PL">
                 <span class="field-label-text">Tip Live Load, $P_L$</span>
                 <span class="input-box">
-                  <input type="number" id="inp-PL" inputmode="decimal" value="24.5" step="0.5" min="0" max="500" />
+                  <input type="number" id="inp-PL" inputmode="decimal" value="28" step="0.5" min="0" max="500" />
                   <span class="unit-tag">kN</span>
                 </span>
               </label>
@@ -1007,9 +1007,9 @@
       const PHI_M = 0.90;
 
       const PRESETS = {
-        default: { L: 3, b: 250, H: 400, dprime: 70, fc: 28, fy: 420, wD: 8, PL: 24.5, cc: 40, ds: 10 },
-        srb:     { L: 3, b: 250, H: 400, dprime: 70, fc: 28, fy: 420, wD: 8, PL: 16.0, cc: 40, ds: 10 },
-        deep:    { L: 3, b: 250, H: 450, dprime: 70, fc: 28, fy: 420, wD: 8, PL: 24.5, cc: 40, ds: 10 }
+        default: { L: 3.6, b: 300, H: 500, dprime: 65, fc: 21, fy: 415, wD: 12, PL: 28, cc: 40, ds: 10 },
+        srb:     { L: 3.6, b: 300, H: 500, dprime: 65, fc: 21, fy: 415, wD: 12, PL: 18, cc: 40, ds: 10 },
+        deep:    { L: 3.6, b: 300, H: 550, dprime: 65, fc: 21, fy: 415, wD: 12, PL: 28, cc: 40, ds: 10 }
       };
 
       const BAR_CANDIDATES = [
