@@ -311,7 +311,7 @@
     .svg-interactive[data-selected="true"] .hover-ring {
       stroke: #facc15;
       stroke-width: 2.8;
-      opacity: 1;
+      opacity: 0.95;
     }
 
     .svg-interactive[data-selected="true"] .select-glow {
@@ -323,10 +323,12 @@
       color: #f8fafc;
       border-left: 4px solid var(--accent);
       border-radius: var(--radius-sm);
-      padding: 0.58rem 0.8rem;
-      font-size: 0.81rem;
-      line-height: 1.5;
-      min-height: 2.85rem;
+      padding: 0.62rem 0.85rem;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      min-height: 3.1rem;
+      display: flex;
+      align-items: center;
     }
 
     .callout-strip .katex {
@@ -335,11 +337,11 @@
     }
 
     .diagram-caption {
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       color: var(--muted);
       padding-top: 0.55rem;
       border-top: 1px dashed var(--border);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     /* Right Column: Controls & Inputs */
@@ -376,9 +378,9 @@
       color: var(--navy-deep);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.28rem 0.72rem;
+      padding: 0.3rem 0.76rem;
       font-family: inherit;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -416,7 +418,7 @@
     }
 
     .field-label-text {
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       font-weight: 700;
       color: var(--navy-deep);
       white-space: nowrap;
@@ -432,7 +434,7 @@
 
     input[type="number"] {
       width: 100%;
-      padding: 0.52rem 3.35rem 0.52rem 0.72rem;
+      padding: 0.52rem 3.55rem 0.52rem 0.72rem;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       font-size: 0.92rem;
@@ -471,7 +473,7 @@
       border-radius: var(--radius-sm);
       padding: 0.6rem 0.8rem;
       font-weight: 700;
-      font-size: 0.81rem;
+      font-size: 0.82rem;
       display: none;
     }
 
@@ -481,14 +483,14 @@
 
     .summary-callout {
       margin: 0;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: #334155;
       background: var(--card);
       border: 1px solid var(--border-soft);
       border-left: 4px solid var(--accent-dark);
       border-radius: var(--radius-sm);
-      padding: 0.65rem 0.85rem;
-      line-height: 1.55;
+      padding: 0.68rem 0.88rem;
+      line-height: 1.6;
     }
 
     /* Lower Results Panel */
@@ -527,10 +529,10 @@
       background: var(--card);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-sm);
-      padding: 0.75rem 0.95rem;
+      padding: 0.78rem 0.98rem;
       overflow-wrap: anywhere;
       user-select: text;
-      line-height: 1.65;
+      line-height: 1.72;
     }
 
     .step-badge {
@@ -539,7 +541,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 0.16rem 0.58rem;
+      padding: 0.18rem 0.62rem;
       border-radius: 999px;
       margin-right: 0.55rem;
       vertical-align: middle;
@@ -585,17 +587,17 @@
     .final-card {
       background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
       color: #ffffff;
-      padding: 0.9rem 1.05rem;
+      padding: 0.92rem 1.08rem;
       border-radius: var(--radius-md);
       border-bottom: 3px solid var(--accent);
       box-shadow: var(--shadow-box);
       display: flex;
       flex-direction: column;
-      gap: 0.24rem;
+      gap: 0.25rem;
     }
 
     .final-label {
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       color: #cbd5e1;
       font-weight: 600;
     }
@@ -610,7 +612,7 @@
     }
 
     .final-sub {
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       color: #94a3b8;
       font-weight: 600;
     }
@@ -665,7 +667,7 @@
         <figure class="schematic-card">
           <div class="schematic-head">
             <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
-            <span class="schematic-hint">Click or focus any joint, rod, or load</span>
+            <span class="schematic-hint">Click or focus any rod, joint, or lamp</span>
           </div>
 
           <svg
@@ -676,44 +678,36 @@
             aria-label="Suspended lamp at joint B supported by inclined steel rods AB at angle theta and BC at slope h to v, with free-body diagram of joint B on the right."
           >
             <defs>
-              <!-- Wall / Masonry Hatch -->
               <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                 <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.4" />
               </pattern>
-              <!-- Concrete Anchor Wall Gradient -->
               <linearGradient id="anchorWallGrad" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stop-color="#cbd5e1" />
                 <stop offset="100%" stop-color="#94a3b8" />
               </linearGradient>
-              <!-- Cylindrical Steel Rod Gradient -->
               <linearGradient id="steelRodGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#f1f5f9" />
                 <stop offset="45%" stop-color="#94a3b8" />
                 <stop offset="100%" stop-color="#475569" />
               </linearGradient>
-              <!-- Machined Pin / Eye-Bolt Gradient -->
               <radialGradient id="pinMetalGrad" cx="35%" cy="35%" r="65%">
                 <stop offset="0%" stop-color="#f8fafc" />
                 <stop offset="60%" stop-color="#94a3b8" />
                 <stop offset="100%" stop-color="#334155" />
               </radialGradient>
-              <!-- Lamp Housing Metal Gradient -->
               <linearGradient id="lampHoodGrad" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stop-color="#334155" />
                 <stop offset="50%" stop-color="#64748b" />
                 <stop offset="100%" stop-color="#1e293b" />
               </linearGradient>
-              <!-- Warm Lantern Glass Glow -->
               <radialGradient id="lanternGlow" cx="50%" cy="48%" r="52%">
                 <stop offset="0%" stop-color="#fef08a" />
                 <stop offset="65%" stop-color="#fde047" stop-opacity="0.72" />
                 <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.45" />
               </radialGradient>
-              <!-- Subtle Drop Shadow -->
               <filter id="partShadow" x="-15%" y="-15%" width="130%" height="130%">
                 <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0a192f" flood-opacity="0.16" />
               </filter>
-              <!-- Selected Highlight Glow -->
               <filter id="selectedGlow" x="-25%" y="-25%" width="150%" height="150%">
                 <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#facc15" flood-opacity="0.95" />
               </filter>
@@ -724,11 +718,10 @@
             <line x1="322" y1="12" x2="322" y2="256" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="4,4" />
             <text x="416" y="18" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Joint B Free-Body Diagram</text>
 
-            <!-- Left Support Wall A (static fallback matches default solved geometry) -->
+            <!-- Left Support Wall A -->
             <g id="wallASupport">
               <rect x="22" y="28" width="22" height="68" rx="2" fill="url(#anchorWallGrad)" stroke="#0f2942" stroke-width="1.5" />
               <rect x="22" y="28" width="22" height="68" fill="url(#wallHatch)" opacity="0.48" />
-              <!-- Eye-bolt anchor at A -->
               <line id="svgAnchorALine" x1="44" y1="62" x2="58.6" y2="62" stroke="#334155" stroke-width="3.2" stroke-linecap="round" />
               <circle id="svgEyeA" cx="63.6" cy="62" r="5" fill="none" stroke="#1e293b" stroke-width="2.4" />
             </g>
@@ -737,7 +730,6 @@
             <g id="wallCSupport">
               <rect x="282" y="28" width="22" height="68" rx="2" fill="url(#anchorWallGrad)" stroke="#0f2942" stroke-width="1.5" />
               <rect x="282" y="28" width="22" height="68" fill="url(#wallHatch)" opacity="0.48" />
-              <!-- Eye-bolt anchor at C -->
               <line id="svgAnchorCLine" x1="267.4" y1="62" x2="282" y2="62" stroke="#334155" stroke-width="3.2" stroke-linecap="round" />
               <circle id="svgEyeC" cx="262.4" cy="62" r="5" fill="none" stroke="#1e293b" stroke-width="2.4" />
             </g>
@@ -753,11 +745,10 @@
               aria-label="Rod AB inclined at angle theta"
             >
               <line id="svgRodABShadow" x1="63.6" y1="64" x2="123.7" y2="168" stroke="rgba(10,25,47,0.16)" stroke-width="9" stroke-linecap="round" />
-              <line id="svgRodABBody" x1="63.6" y1="62" x2="123.7" y2="166" stroke="url(#steelRodGrad)" stroke-width="7.5" stroke-linecap="round" />
+              <line id="svgRodABBody" class="select-glow" x1="63.6" y1="62" x2="123.7" y2="166" stroke="url(#steelRodGrad)" stroke-width="7.5" stroke-linecap="round" />
               <line id="svgRodABCore" x1="63.6" y1="62" x2="123.7" y2="166" stroke="#0f2942" stroke-width="1.1" stroke-dasharray="6,4" opacity="0.55" />
-              <line id="svgRodABRing" class="hover-ring" x1="63.6" y1="62" x2="123.7" y2="166" stroke="transparent" stroke-width="13" stroke-linecap="round" />
+              <line id="svgRodABRing" class="hover-ring" x1="63.6" y1="62" x2="123.7" y2="166" stroke="transparent" stroke-width="13" stroke-linecap="round" opacity="0" />
 
-              <!-- Angle theta reference arc at B -->
               <line id="svgThetaHoriz" x1="81.7" y1="166" x2="123.7" y2="166" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2" />
               <path id="svgThetaArc" d="M 95.7 166 A 28 28 0 0 1 109.7 141.7" fill="none" stroke="#1e56a0" stroke-width="1.6" />
               <text id="svgThetaLabel" x="90.7" y="158" font-size="10" font-weight="800" fill="#1e56a0" text-anchor="end">60°</text>
@@ -775,11 +766,10 @@
               aria-label="Rod BC with slope triangle h to v"
             >
               <line id="svgRodBCShadow" x1="123.7" y1="168" x2="262.4" y2="64" stroke="rgba(10,25,47,0.16)" stroke-width="7.5" stroke-linecap="round" />
-              <line id="svgRodBCBody" x1="123.7" y1="166" x2="262.4" y2="62" stroke="url(#steelRodGrad)" stroke-width="6" stroke-linecap="round" />
+              <line id="svgRodBCBody" class="select-glow" x1="123.7" y1="166" x2="262.4" y2="62" stroke="url(#steelRodGrad)" stroke-width="6" stroke-linecap="round" />
               <line id="svgRodBCCore" x1="123.7" y1="166" x2="262.4" y2="62" stroke="#0f2942" stroke-width="1" stroke-dasharray="6,4" opacity="0.55" />
-              <line id="svgRodBCRing" class="hover-ring" x1="123.7" y1="166" x2="262.4" y2="62" stroke="transparent" stroke-width="12" stroke-linecap="round" />
+              <line id="svgRodBCRing" class="hover-ring" x1="123.7" y1="166" x2="262.4" y2="62" stroke="transparent" stroke-width="12" stroke-linecap="round" opacity="0" />
 
-              <!-- Slope Triangle on Rod BC -->
               <g id="svgSlopeGroup">
                 <polyline id="svgSlopeLegs" points="182.6,121.8 203.4,121.8 203.4,106.2" fill="none" stroke="#1e56a0" stroke-width="1.4" />
                 <text id="svgSlopeHText" x="193.0" y="131.8" font-size="9.2" font-weight="800" fill="#1e56a0" text-anchor="middle">4</text>
@@ -806,8 +796,8 @@
               data-selected="false"
               aria-label="Concurrent Joint B equilibrium ring"
             >
-              <circle id="svgJointBRing" class="hover-ring" cx="123.7" cy="166" r="13" fill="none" stroke="transparent" />
-              <circle id="svgJointBOuter" cx="123.7" cy="166" r="7.5" fill="url(#pinMetalGrad)" stroke="#0f2942" stroke-width="1.7" />
+              <circle id="svgJointBRing" class="hover-ring" cx="123.7" cy="166" r="13" fill="none" stroke="transparent" opacity="0" />
+              <circle id="svgJointBOuter" class="select-glow" cx="123.7" cy="166" r="7.5" fill="url(#pinMetalGrad)" stroke="#0f2942" stroke-width="1.7" />
               <circle id="svgJointBInner" cx="123.7" cy="166" r="2.6" fill="#facc15" />
               <text id="svgJointBLabel" x="135.7" y="173" font-size="10.5" font-weight="800" fill="#0a192f">B</text>
             </g>
@@ -824,31 +814,24 @@
               filter="url(#partShadow)"
             >
               <g id="svgLampGroup" transform="translate(123.7, 166)">
-                <!-- Suspension Link & Eye -->
                 <line x1="0" y1="7" x2="0" y2="16" stroke="#1e293b" stroke-width="2.6" />
                 <circle cx="0" cy="18" r="3.2" fill="none" stroke="#1e293b" stroke-width="1.8" />
-                <!-- Lantern Cap / Roof -->
                 <polygon points="-24,33 0,20 24,33" fill="url(#lampHoodGrad)" stroke="#0f2942" stroke-width="1.4" />
                 <rect x="-26" y="33" width="52" height="4" rx="1.5" fill="#1e293b" />
-                <!-- Lantern Glass Body -->
                 <polygon points="-20,37 20,37 14,68 -14,68" fill="url(#lanternGlow)" stroke="#334155" stroke-width="1.4" />
                 <line x1="-8" y1="37" x2="-5" y2="68" stroke="#475569" stroke-width="1" />
                 <line x1="8" y1="37" x2="5" y2="68" stroke="#475569" stroke-width="1" />
-                <!-- Bulb Filament -->
                 <circle cx="0" cy="51" r="5" fill="#fef9c3" stroke="#eab308" stroke-width="1" />
-                <!-- Lantern Base -->
                 <polygon points="-16,68 16,68 12,73 -12,73" fill="#1e293b" />
-                <!-- Weight Vector Arrow -->
                 <line x1="0" y1="73" x2="0" y2="91" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" />
                 <polygon points="0,95 -4,88 4,88" fill="#dc2626" />
                 <text id="svgLampMassText" x="7" y="88" font-size="9.6" font-weight="800" fill="#dc2626" text-anchor="start">m = 80 kg</text>
-                <rect class="hover-ring" x="-29" y="15" width="58" height="82" rx="6" fill="none" stroke="transparent" />
+                <rect class="hover-ring" x="-29" y="15" width="58" height="82" rx="6" fill="none" stroke="transparent" opacity="0" />
               </g>
             </g>
 
             <!-- Right Panel: Joint B Free-Body Diagram -->
             <g id="fbdLayer">
-              <!-- Axes x and y -->
               <line x1="340" y1="142" x2="494" y2="142" stroke="#64748b" stroke-width="1.3" />
               <polygon points="497,142 490,139 490,145" fill="#64748b" />
               <text x="494" y="135" font-size="10" font-weight="800" fill="#475569" text-anchor="end">x</text>
@@ -857,14 +840,12 @@
               <polygon points="414,34 411,41 417,41" fill="#64748b" />
               <text x="421" y="42" font-size="10" font-weight="800" fill="#475569">y</text>
 
-              <!-- FBA Force Vector (Up-Left) -->
               <line id="fbdFBAArrow" x1="414" y1="142" x2="374" y2="73" stroke="#1e56a0" stroke-width="2.6" stroke-linecap="round" />
               <polygon id="fbdFBAHead" points="371,68 372,77 379,73" fill="#1e56a0" />
               <path id="fbdThetaArc" d="M 386 142 A 28 28 0 0 1 400 118" fill="none" stroke="#1e56a0" stroke-width="1.4" />
               <text id="fbdThetaText" x="379" y="128" font-size="9.5" font-weight="800" fill="#1e56a0" text-anchor="end">60°</text>
               <text id="fbdFBAText" x="366" y="64" font-size="10" font-weight="800" fill="#1e56a0" text-anchor="middle">FBA</text>
 
-              <!-- FBC Force Vector (Up-Right) -->
               <line id="fbdFBCArrow" x1="414" y1="142" x2="478" y2="94" stroke="#0f2942" stroke-width="2.6" stroke-linecap="round" />
               <polygon id="fbdFBCHead" points="483,90 474,92 479,98" fill="#0f2942" />
               <polyline id="fbdSlopeLegs" points="444,120 462,120 462,106" fill="none" stroke="#0f2942" stroke-width="1.3" />
@@ -873,23 +854,21 @@
               <text id="fbdSlopeR" x="449" y="108" font-size="8.8" font-weight="800" fill="#0f2942" text-anchor="end">5</text>
               <text id="fbdFBCText" x="480" y="83" font-size="10" font-weight="800" fill="#0f2942" text-anchor="middle">FBC</text>
 
-              <!-- Downward Weight W -->
               <line x1="414" y1="142" x2="414" y2="216" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round" />
               <polygon points="414,222 410,213 418,213" fill="#dc2626" />
               <text id="fbdWText" x="414" y="236" font-size="9.6" font-weight="800" fill="#dc2626" text-anchor="middle">W = 784.8 N</text>
 
-              <!-- Joint B Center Dot -->
               <circle cx="414" cy="142" r="4.5" fill="#facc15" stroke="#0a192f" stroke-width="1.5" />
               <text x="422" y="154" font-size="9.5" font-weight="800" fill="#0a192f">B</text>
             </g>
           </svg>
 
           <div id="schematicCallout" class="callout-strip" aria-live="polite">
-            Click any element above to inspect its axial force, cross-sectional area, and average normal stress.
+            $\text{Click any element above to inspect its axial force, cross-sectional area, and average normal stress.}$
           </div>
 
           <figcaption class="diagram-caption">
-            Concurrent force equilibrium at ring $B$ determines the tensile axial forces $F_{BA}$ and $F_{BC}$. Average normal stress is $\sigma = F / A$, where $A = \frac{\pi}{4}d^2$. Schematic updates dynamically as angle $\theta$, slope ($h:v$), and rod diameters change.
+            $\text{Concurrent force equilibrium at ring } B \text{ determines the tensile axial forces } F_{BA} \text{ and } F_{BC}\text{. Average normal stress is } \sigma = F/A\text{, where } A = \dfrac{\pi}{4}d^2\text{.}$
           </figcaption>
         </figure>
 
@@ -906,7 +885,7 @@
                 Heavy Fixture (120 kg)
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="symmetric">
-                Symmetric 45&deg; / 1:1
+                Symmetric $45^\circ$ / 1:1
               </button>
             </div>
 
@@ -923,7 +902,7 @@
                 <span class="field-label-text">Gravity Acceleration, $g$</span>
                 <span class="input-box">
                   <input type="number" id="inp-g" inputmode="decimal" value="9.81" step="0.01" min="1" max="25" />
-                  <span class="unit-tag">m/s&sup2;</span>
+                  <span class="unit-tag">$\text{m/s}^2$</span>
                 </span>
               </label>
 
@@ -972,7 +951,7 @@
           <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
 
           <p class="summary-callout">
-            <strong>Mechanics Basis:</strong> By Newton's third law, outward pulls $F_{BA}$ and $F_{BC}$ on ring $B$ subject both rods to uniform <strong>tension (T)</strong> throughout their lengths, producing $\sigma = F / A$ in $\text{MPa}$ ($1\,\text{MPa} = 1\,\text{N/mm}^2 = 10^6\,\text{N/m}^2$).
+            <strong>Mechanics Basis:</strong> Outward pulls $F_{BA}$ and $F_{BC}$ on ring $B$ subject both rods to uniform <strong>tension (T)</strong>, giving $\sigma = F/A$ in $\text{MPa}$ ($1\,\text{MPa} = 1\,\text{N/mm}^2$).
           </p>
         </div>
       </div>
@@ -985,23 +964,23 @@
         <div class="final-grid">
           <div class="final-card">
             <span class="final-label">Axial Force in Rod $AB$ ($F_{BA}$)</span>
-            <strong id="outFBA" class="final-value">&mdash;</strong>
-            <span id="outFBASub" class="final-sub">&mdash;</span>
+            <strong id="outFBA" class="final-value">$\text{—}$</strong>
+            <span id="outFBASub" class="final-sub">$\text{—}$</span>
           </div>
           <div class="final-card">
             <span class="final-label">Axial Force in Rod $BC$ ($F_{BC}$)</span>
-            <strong id="outFBC" class="final-value">&mdash;</strong>
-            <span id="outFBCSub" class="final-sub">&mdash;</span>
+            <strong id="outFBC" class="final-value">$\text{—}$</strong>
+            <span id="outFBCSub" class="final-sub">$\text{—}$</span>
           </div>
           <div class="final-card">
             <span class="final-label">Average Normal Stress ($\sigma_{BA}$)</span>
-            <strong id="outSigBA" class="final-value">&mdash;</strong>
-            <span id="outSigBASub" class="final-sub">&mdash;</span>
+            <strong id="outSigBA" class="final-value">$\text{—}$</strong>
+            <span id="outSigBASub" class="final-sub">$\text{—}$</span>
           </div>
           <div class="final-card">
             <span class="final-label">Average Normal Stress ($\sigma_{BC}$)</span>
-            <strong id="outSigBC" class="final-value">&mdash;</strong>
-            <span id="outSigBCSub" class="final-sub">&mdash;</span>
+            <strong id="outSigBC" class="final-value">$\text{—}$</strong>
+            <span id="outSigBCSub" class="final-sub">$\text{—}$</span>
           </div>
         </div>
       </div>
@@ -1072,10 +1051,10 @@
             return String.raw`$\text{Please enter valid numeric values in all input fields.}$`;
           }
         }
-        if (v.mass < 0) return String.raw`$\text{Lamp mass } m \text{ must be } \ge 0\,\text{kg}.$`;
+        if (v.mass < 0) return String.raw`$\text{Lamp mass } m \text{ must be } \ge 0\,\text{kg.}$`;
         if (v.g <= 0) return String.raw`$\text{Gravitational acceleration } g \text{ must be } > 0\,\text{m/s}^2.$`;
         if (v.dAB <= 0 || v.dBC <= 0) {
-          return String.raw`$\text{Rod diameters } d_{AB} \text{ and } d_{BC} \text{ must be greater than } 0\,\text{mm}.$`;
+          return String.raw`$\text{Rod diameters } d_{AB} \text{ and } d_{BC} \text{ must be greater than } 0\,\text{mm.}$`;
         }
         if (v.theta <= 0 || v.theta >= 90) {
           return String.raw`$\text{Inclination angle } \theta \text{ must be strictly between } 0^\circ \text{ and } 90^\circ.$`;
@@ -1126,11 +1105,12 @@
           return;
         }
         const s = latestState;
+        const rText = Number.isInteger(s.slopeR) ? fmt(s.slopeR, 0) : fmt(s.slopeR, 2);
         const map = {
-          partRodAB: String.raw`$\textbf{Rod AB: }d_{AB} = ${fmt(s.dAB, 1)}\,\text{mm}\;(r_{AB} = ${fmt(s.rAB, 2)}\,\text{mm}),\; A_{AB} = ${fmt(s.AAB, 2)}\,\text{mm}^2,\; F_{BA} = ${fmt(s.FBA, 1)}\,\text{N (T)},\; \sigma_{BA} = ${fmt(s.sigBA, 2)}\,\text{MPa}.$`,
-          partRodBC: String.raw`$\textbf{Rod BC: }d_{BC} = ${fmt(s.dBC, 1)}\,\text{mm}\;(r_{BC} = ${fmt(s.rBC, 2)}\,\text{mm}),\; A_{BC} = ${fmt(s.ABC, 2)}\,\text{mm}^2,\; F_{BC} = ${fmt(s.FBC, 1)}\,\text{N (T)},\; \sigma_{BC} = ${fmt(s.sigBC, 2)}\,\text{MPa}.$`,
-          partJointB: String.raw`$\textbf{Concurrent Ring B: }\sum F_x = 0 \Rightarrow F_{BC}\left(\frac{${fmt(s.slopeH, 0)}}{${fmt(s.slopeR, 2)}}\right) - F_{BA}\cos ${fmt(s.theta, 1)}^\circ = 0;\quad \sum F_y = 0 \Rightarrow F_{BC}\left(\frac{${fmt(s.slopeV, 0)}}{${fmt(s.slopeR, 2)}}\right) + F_{BA}\sin ${fmt(s.theta, 1)}^\circ = ${fmt(s.W, 1)}\,\text{N}.$`,
-          partLamp: String.raw`$\textbf{Suspended Lamp: }m = ${fmt(s.mass, 1)}\,\text{kg},\; g = ${fmt(s.g, 2)}\,\text{m/s}^2 \Rightarrow W = m g = ${fmt(s.W, 1)}\,\text{N}\;(\downarrow).$`
+          partRodAB: String.raw`$\textbf{Rod AB: } d_{AB} = ${fmt(s.dAB, 1)}\,\text{mm},\; A_{AB} = ${fmt(s.AAB, 2)}\,\text{mm}^2,\; F_{BA} = ${fmtComma(s.FBA, 1)}\,\text{N (T)},\; \sigma_{BA} = ${fmt(s.sigBA, 2)}\,\text{MPa}.$`,
+          partRodBC: String.raw`$\textbf{Rod BC: } d_{BC} = ${fmt(s.dBC, 1)}\,\text{mm},\; A_{BC} = ${fmt(s.ABC, 2)}\,\text{mm}^2,\; F_{BC} = ${fmtComma(s.FBC, 1)}\,\text{N (T)},\; \sigma_{BC} = ${fmt(s.sigBC, 2)}\,\text{MPa}.$`,
+          partJointB: String.raw`$\textbf{Ring B: } \sum F_x = 0 \Rightarrow F_{BC}\!\left(\frac{${fmt(s.slopeH, 0)}}{${rText}}\right) = F_{BA}\cos ${fmt(s.theta, 1)}^\circ;\; \sum F_y = 0 \Rightarrow F_{BC}\!\left(\frac{${fmt(s.slopeV, 0)}}{${rText}}\right) + F_{BA}\sin ${fmt(s.theta, 1)}^\circ = ${fmt(s.W, 1)}\,\text{N}.$`,
+          partLamp: String.raw`$\textbf{Lamp: } m = ${fmt(s.mass, 1)}\,\text{kg},\; g = ${fmt(s.g, 2)}\,\text{m/s}^2 \Rightarrow W = ${fmt(s.W, 1)}\,\text{N}\downarrow.$`
         };
         box.textContent = map[selectedPart] || map.partRodAB;
         renderMath(box);
@@ -1147,15 +1127,10 @@
       function updateDiagram(state) {
         if (!state) return;
 
-        // Physical assembly geometry.
-        // True triangle: A and C at elevation yTop, span0 apart; rod AB at angle theta,
-        // rod BC at slope v/h. B is their intersection. If the triangle is too tall for
-        // the panel, scale the ENTIRE triangle uniformly about the midpoint of A-C so
-        // that BOTH drawn slopes (tan theta and v/h) are preserved exactly.
         const xA0 = 58;
         const xC0 = 268;
         const yTop = 62;
-        const span0 = xC0 - xA0; // 210 px
+        const span0 = xC0 - xA0;
 
         const tanA = Math.tan(state.thetaRad);
         const tanC = state.slopeV / state.slopeH;
@@ -1172,7 +1147,6 @@
         const xB = xA + dxA;
         const yB = yTop + dy;
 
-        // Move anchor eyes, eye-bolt links, pins and labels with the triangle
         byId("svgEyeA").setAttribute("cx", xA.toFixed(1));
         byId("svgAnchorALine").setAttribute("x2", (xA - 5).toFixed(1));
         byId("svgPinA").setAttribute("cx", xA.toFixed(1));
@@ -1183,11 +1157,9 @@
         byId("svgPinC").setAttribute("cx", xC.toFixed(1));
         byId("svgLabelC").setAttribute("x", (xC - 12).toFixed(1));
 
-        // Rod thickness scales smoothly with diameter
         const strokeAB = Math.max(4.5, Math.min(11, (state.dAB / 10) * 7.2));
         const strokeBC = Math.max(4.0, Math.min(10.5, (state.dBC / 8) * 5.8));
 
-        // Update Rod AB
         ["svgRodABShadow", "svgRodABBody", "svgRodABCore", "svgRodABRing"].forEach((id) => {
           const el = byId(id);
           const off = id === "svgRodABShadow" ? 2 : 0;
@@ -1200,7 +1172,6 @@
         byId("svgRodABBody").setAttribute("stroke-width", strokeAB);
         byId("svgRodABRing").setAttribute("stroke-width", strokeAB + 6);
 
-        // Angle arc at B for Rod AB
         const arcR = 28;
         const axStart = xB - arcR;
         const ayStart = yB;
@@ -1218,7 +1189,6 @@
         byId("svgRodABLabel").setAttribute("x", ((xA + xB) / 2 - 10).toFixed(1));
         byId("svgRodABLabel").setAttribute("y", ((yTop + yB) / 2 - 4).toFixed(1));
 
-        // Update Rod BC
         ["svgRodBCShadow", "svgRodBCBody", "svgRodBCCore", "svgRodBCRing"].forEach((id) => {
           const el = byId(id);
           const off = id === "svgRodBCShadow" ? 2 : 0;
@@ -1231,12 +1201,11 @@
         byId("svgRodBCBody").setAttribute("stroke-width", strokeBC);
         byId("svgRodBCRing").setAttribute("stroke-width", strokeBC + 6);
 
-        // Slope triangle on Rod BC (drawn along the actual rod -> ratio is exact)
         const midBCx = (xB + xC) / 2;
         const midBCy = (yB + yTop) / 2;
-        const bcLen = Math.hypot(xC - xB, yTop - yB);
+        const bcLen = Math.hypot(xC - xB, yTop - yB) || 1;
         const bcUx = (xC - xB) / bcLen;
-        const bcUy = (yTop - yB) / bcLen; // negative (upward)
+        const bcUy = (yTop - yB) / bcLen;
         const triHyp = 26;
         const p1x = midBCx - bcUx * (triHyp / 2);
         const p1y = midBCy - bcUy * (triHyp / 2);
@@ -1259,7 +1228,6 @@
         byId("svgRodBCLabel").setAttribute("x", (midBCx - 8).toFixed(1));
         byId("svgRodBCLabel").setAttribute("y", (midBCy - 18).toFixed(1));
 
-        // Update Joint B & Lamp position
         byId("svgJointBRing").setAttribute("cx", xB.toFixed(1));
         byId("svgJointBRing").setAttribute("cy", yB.toFixed(1));
         byId("svgJointBOuter").setAttribute("cx", xB.toFixed(1));
@@ -1272,11 +1240,9 @@
         byId("svgLampGroup").setAttribute("transform", `translate(${xB.toFixed(1)}, ${yB.toFixed(1)})`);
         byId("svgLampMassText").textContent = `m = ${fmt(state.mass, 0)} kg`;
 
-        // Right Panel: Free-Body Diagram of Joint B
         const ox = 414;
         const oy = 142;
 
-        // FBA vector (up-left at theta)
         const fbaLen = 74;
         const uBAx = -Math.cos(state.thetaRad);
         const uBAy = -Math.sin(state.thetaRad);
@@ -1298,7 +1264,6 @@
         byId("fbdThetaText").setAttribute("y", (oy - 7).toFixed(1));
         byId("fbdThetaText").textContent = `${fmt(state.theta, 0)}°`;
 
-        // FBC vector (up-right at slope h:v)
         const fbcLen = 76;
         const uBCx = state.slopeH / state.slopeR;
         const uBCy = -state.slopeV / state.slopeR;
@@ -1310,7 +1275,6 @@
         byId("fbdFBCText").setAttribute("x", (tipBCx + 4).toFixed(1));
         byId("fbdFBCText").setAttribute("y", (tipBCy - 8).toFixed(1));
 
-        // Slope triangle on FBD FBC arrow
         const fMidX = ox + uBCx * 42;
         const fMidY = oy + uBCy * 42;
         const fHyp = 22;
@@ -1349,19 +1313,19 @@
           updateCallout();
 
           ["outFBA", "outFBC", "outSigBA", "outSigBC"].forEach((id) => {
-            byId(id).textContent = "$\\text{—}$";
+            byId(id).textContent = String.raw`$\text{—}$`;
           });
           ["outFBASub", "outFBCSub", "outSigBASub", "outSigBCSub"].forEach((id) => {
-            byId(id).textContent = "Check input values";
+            byId(id).textContent = String.raw`$\text{Check input values}$`;
           });
-          renderMath(document.querySelector(".final-grid"));
+          renderMath(document.querySelector(".results-panel"));
           return;
         }
 
         errBox.classList.remove("is-visible");
 
-        // Governing Calculations
-        const W = v.mass * v.g; // N
+        // Governing Calculations (unchanged)
+        const W = v.mass * v.g;
         const thetaRad = (v.theta * Math.PI) / 180;
         const slopeR = Math.hypot(v.slopeH, v.slopeV);
         const cosBC = v.slopeH / slopeR;
@@ -1369,14 +1333,10 @@
         const cosAB = Math.cos(thetaRad);
         const sinAB = Math.sin(thetaRad);
 
-        // Concurrent Joint B Equilibrium:
-        // ΣFx = 0: FBC * cosBC - FBA * cosAB = 0  =>  FBC = FBA * (cosAB / cosBC)
-        // ΣFy = 0: FBC * sinBC + FBA * sinAB - W = 0
         const denom = sinAB + cosAB * (sinBC / cosBC);
         const FBA = W / denom;
         const FBC = FBA * (cosAB / cosBC);
 
-        // Cross-sectional areas (mm^2) and radii (m & mm)
         const rAB = v.dAB / 2;
         const rBC = v.dBC / 2;
         const rAB_m = rAB / 1000;
@@ -1384,7 +1344,6 @@
         const AAB = Math.PI * rAB * rAB;
         const ABC = Math.PI * rBC * rBC;
 
-        // Average Normal Stress in MPa (N / mm^2)
         const sigBA = FBA / AAB;
         const sigBC = FBC / ABC;
 
@@ -1414,54 +1373,47 @@
 
         const steps = [
           buildStepLi(
-            "Step 1 — Weight of Suspended Lamp",
+            "Step 1 — Weight",
             "blue",
-            String.raw`$W = m\,g = (${fmt(v.mass, 1)}\,\text{kg})(${fmt(v.g, 2)}\,\text{m/s}^2) = ${fmt(W, 1)}\,\text{N}\;(\downarrow)$`
+            String.raw`$W = m\,g = (${fmt(v.mass, 1)}\,\text{kg})(${fmt(v.g, 2)}\,\text{m/s}^2) = ${fmt(W, 1)}\,\text{N}\downarrow$`
           ),
           buildStepLi(
-            "Step 2 — Horizontal Force Equilibrium at Joint B",
+            "Step 2 — $\\sum F_x = 0$",
             "yellow",
-            String.raw`$\xrightarrow{+}\sum F_x = 0:\qquad F_{BC}\left(\dfrac{${fmt(v.slopeH, 0)}}{${rText}}\right) - F_{BA}\cos ${fmt(v.theta, 1)}^\circ = 0$<br/>` +
-              String.raw`$F_{BC} = F_{BA}\left(\dfrac{\cos ${fmt(v.theta, 1)}^\circ}{${fmt(v.slopeH, 0)}/${rText}}\right) = ${ratio.toFixed(4)}\,F_{BA}$`
+            String.raw`$F_{BC}\!\left(\dfrac{${fmt(v.slopeH, 0)}}{${rText}}\right) - F_{BA}\cos ${fmt(v.theta, 1)}^\circ = 0 \implies F_{BC} = ${ratio.toFixed(4)}\,F_{BA}$`
           ),
           buildStepLi(
-            "Step 3 — Vertical Force Equilibrium & Axial Rod Forces",
+            "Step 3 — $\\sum F_y = 0$",
             "blue",
-            String.raw`$+\uparrow\sum F_y = 0:\qquad F_{BC}\left(\dfrac{${fmt(v.slopeV, 0)}}{${rText}}\right) + F_{BA}\sin ${fmt(v.theta, 1)}^\circ - ${fmt(W, 1)}\,\text{N} = 0$<br/>` +
-              String.raw`$\text{Substituting } F_{BC} = ${ratio.toFixed(4)}\,F_{BA}\text{ and solving simultaneously:}$<br/>` +
-              String.raw`$F_{BA} = ${fmt(FBA, 1)}\,\text{N}\;\text{(T)}, \qquad F_{BC} = ${fmt(FBC, 1)}\,\text{N}\;\text{(T)}$`
+            String.raw`$F_{BC}\!\left(\dfrac{${fmt(v.slopeV, 0)}}{${rText}}\right) + F_{BA}\sin ${fmt(v.theta, 1)}^\circ - ${fmt(W, 1)} = 0 \implies F_{BA} = ${fmtComma(FBA, 1)}\,\text{N (T)},\quad F_{BC} = ${fmtComma(FBC, 1)}\,\text{N (T)}$`
           ),
           buildStepLi(
-            "Step 4 — Cross-Sectional Areas of Rods AB and BC",
+            "Step 4 — Areas",
             "yellow",
-            String.raw`$r_{AB} = \dfrac{d_{AB}}{2} = \dfrac{${fmt(v.dAB, 1)}\,\text{mm}}{2} = ${fmt(rAB, 2)}\,\text{mm} = ${rAB_m.toFixed(4)}\,\text{m} \implies A_{AB} = \pi(${rAB_m.toFixed(4)}\,\text{m})^2 = ${fmt(AAB, 2)}\,\text{mm}^2$<br/>` +
-              String.raw`$r_{BC} = \dfrac{d_{BC}}{2} = \dfrac{${fmt(v.dBC, 1)}\,\text{mm}}{2} = ${fmt(rBC, 2)}\,\text{mm} = ${rBC_m.toFixed(4)}\,\text{m} \implies A_{BC} = \pi(${rBC_m.toFixed(4)}\,\text{m})^2 = ${fmt(ABC, 2)}\,\text{mm}^2$`
+            String.raw`$A_{AB} = \pi(${rAB_m.toFixed(4)}\,\text{m})^2 = ${fmt(AAB, 2)}\,\text{mm}^2,\qquad A_{BC} = \pi(${rBC_m.toFixed(4)}\,\text{m})^2 = ${fmt(ABC, 2)}\,\text{mm}^2$`
           ),
           buildStepLi(
-            "Step 5 — Average Normal Stress in Each Rod",
+            "Step 5 — Normal Stress",
             "blue",
-            String.raw`$\sigma_{BC} = \dfrac{F_{BC}}{A_{BC}} = \dfrac{${fmt(FBC, 1)}\,\text{N}}{\pi(${rBC_m.toFixed(4)}\,\text{m})^2} = \dfrac{${fmt(FBC, 1)}\,\text{N}}{${fmt(ABC, 2)}\,\text{mm}^2} = ${fmt(sigBC, 2)}\,\text{MPa}\;\text{(T)}$<br/>` +
-              String.raw`$\sigma_{BA} = \dfrac{F_{BA}}{A_{AB}} = \dfrac{${fmt(FBA, 1)}\,\text{N}}{\pi(${rAB_m.toFixed(4)}\,\text{m})^2} = \dfrac{${fmt(FBA, 1)}\,\text{N}}{${fmt(AAB, 2)}\,\text{mm}^2} = ${fmt(sigBA, 2)}\,\text{MPa}\;\text{(T)}$`
+            String.raw`$\sigma_{BA} = \dfrac{F_{BA}}{A_{AB}} = ${fmt(sigBA, 2)}\,\text{MPa (T)},\qquad \sigma_{BC} = \dfrac{F_{BC}}{A_{BC}} = ${fmt(sigBC, 2)}\,\text{MPa (T)}$`
           )
         ];
 
         stepsList.replaceChildren(...steps);
-        renderMath(stepsList);
 
-        // Update Final Metric Cards
-        byId("outFBA").textContent = String.raw`$${fmtComma(FBA, 1)}\,\text{N}\;\text{(T)}$`;
-        byId("outFBASub").textContent = `Tension in Rod AB (d = ${fmt(v.dAB, 1)} mm)`;
+        byId("outFBA").textContent = String.raw`$${fmtComma(FBA, 1)}\,\text{N (T)}$`;
+        byId("outFBASub").textContent = String.raw`$d_{AB} = ${fmt(v.dAB, 1)}\,\text{mm}$`;
 
-        byId("outFBC").textContent = String.raw`$${fmtComma(FBC, 1)}\,\text{N}\;\text{(T)}$`;
-        byId("outFBCSub").textContent = `Tension in Rod BC (d = ${fmt(v.dBC, 1)} mm)`;
+        byId("outFBC").textContent = String.raw`$${fmtComma(FBC, 1)}\,\text{N (T)}$`;
+        byId("outFBCSub").textContent = String.raw`$d_{BC} = ${fmt(v.dBC, 1)}\,\text{mm}$`;
 
-        byId("outSigBA").textContent = String.raw`$${fmt(sigBA, 2)}\,\text{MPa}\;\text{(T)}$`;
-        byId("outSigBASub").textContent = `AAB = ${fmt(AAB, 2)} mm²`;
+        byId("outSigBA").textContent = String.raw`$${fmt(sigBA, 2)}\,\text{MPa (T)}$`;
+        byId("outSigBASub").textContent = String.raw`$A_{AB} = ${fmt(AAB, 2)}\,\text{mm}^2$`;
 
-        byId("outSigBC").textContent = String.raw`$${fmt(sigBC, 2)}\,\text{MPa}\;\text{(T)}$`;
-        byId("outSigBCSub").textContent = `ABC = ${fmt(ABC, 2)} mm²`;
+        byId("outSigBC").textContent = String.raw`$${fmt(sigBC, 2)}\,\text{MPa (T)}$`;
+        byId("outSigBCSub").textContent = String.raw`$A_{BC} = ${fmt(ABC, 2)}\,\text{mm}^2$`;
 
-        renderMath(document.querySelector(".final-grid"));
+        renderMath(document.querySelector(".results-panel"));
         updateDiagram(latestState);
         updateCallout();
       }
@@ -1531,8 +1483,8 @@
           });
         });
 
+        selectSchematicPart(selectedPart);
         solve();
-        selectSchematicPart("partRodAB");
         renderMath(document.body);
       }
 
