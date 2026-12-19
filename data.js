@@ -155,6 +155,22 @@ const SOLVERS_DATA = [
     summary: "Solve for the location of a load while managing stress in the material",
     url: "solvers/pssom-03.html",
     openInNewTab: false
+  },
+  {
+    id: "pssom-04",
+    course: "strength",
+    title: "P1: Shear Stress",
+    summary: "Determining shear stress in a pin that supports the beam",
+    url: "solvers/pssom-04.html",
+    openInNewTab: false
+  },
+  {
+    id: "pssom-05",
+    course: "strength",
+    title: "P2: Shear Stress",
+    summary: "Determining shear stress developed along the shear planes",
+    url: "solvers/pssom-05.html",
+    openInNewTab: false
   }
 ];
 
