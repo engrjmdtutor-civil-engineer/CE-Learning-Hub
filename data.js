@@ -4,7 +4,8 @@ const COURSES = {
   hydraulics: "Hydraulics",
   statics: "Statics of Rigid Bodies",
   theory: "Theory of Structures",
-  concrete: "Reinforced Concrete Design"
+  concrete: "Reinforced Concrete Design",
+  mstc: "MSTC"
 };
 
 // Course files (e.g., modules/strength.js) assign MODULE_GROUPS.strength = [ ... ];
