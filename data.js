@@ -115,6 +115,14 @@ const SOLVERS_DATA = [
     summary: "Interactive solver for reactions, and internal forces using equilibrium equations",
     url: "solvers/internalforce-07.html",
     openInNewTab: false
+  },
+  {
+    id: "psrcd-01",
+    course: "concrete",
+    title: "CE Past Board: Cantiliver Beam Design",
+    summary: "Interactive solver for Reinforced Concrete Design",
+    url: "solvers/psrcd-01.html",
+    openInNewTab: false
   }
 ];
 
