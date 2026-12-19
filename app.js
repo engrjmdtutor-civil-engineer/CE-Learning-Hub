@@ -26,6 +26,11 @@ document.addEventListener("DOMContentLoaded", () => {
     typeof MODULES_DATA !== "undefined" && Array.isArray(MODULES_DATA)
       ? MODULES_DATA
       : [];
+  const solvers =
+    typeof SOLVERS_DATA !== "undefined" && Array.isArray(SOLVERS_DATA)
+      ? SOLVERS_DATA
+      : [];
+
   let activeModuleId = null;
 
   // Cache & chunked-render state for Formula Sheets
@@ -97,31 +102,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const getModuleFormulas = (moduleObj) =>
     Array.isArray(moduleObj?.formulas) ? moduleObj.formulas : [];
 
-  const getSolvers = () =>
-    Array.isArray(typeof SOLVERS_DATA !== "undefined" ? SOLVERS_DATA : null)
-      ? SOLVERS_DATA
-      : [];
-  const solvers = getSolvers();
+  const asMap = (ref) => (ref instanceof Map ? ref : null);
   const moduleById =
     typeof MODULES_BY_ID !== "undefined" && MODULES_BY_ID instanceof Map
       ? MODULES_BY_ID
       : new Map(modules.map((m) => [String(m.id), m]));
-  const modulesByCourse =
-    typeof MODULES_BY_COURSE !== "undefined" && MODULES_BY_COURSE instanceof Map
-      ? MODULES_BY_COURSE
-      : null;
-  const moduleSearchIndex =
-    typeof MODULE_SEARCH_INDEX !== "undefined" && MODULE_SEARCH_INDEX instanceof Map
-      ? MODULE_SEARCH_INDEX
-      : null;
-  const solversByCourse =
-    typeof SOLVERS_BY_COURSE !== "undefined" && SOLVERS_BY_COURSE instanceof Map
-      ? SOLVERS_BY_COURSE
-      : null;
-  const solverSearchIndex =
-    typeof SOLVER_SEARCH_INDEX !== "undefined" && SOLVER_SEARCH_INDEX instanceof Map
-      ? SOLVER_SEARCH_INDEX
-      : null;
+  const modulesByCourse = asMap(typeof MODULES_BY_COURSE !== "undefined" ? MODULES_BY_COURSE : null);
+  const moduleSearchIndex = asMap(
+    typeof MODULE_SEARCH_INDEX !== "undefined" ? MODULE_SEARCH_INDEX : null
+  );
+  const solversByCourse = asMap(typeof SOLVERS_BY_COURSE !== "undefined" ? SOLVERS_BY_COURSE : null);
+  const solverSearchIndex = asMap(
+    typeof SOLVER_SEARCH_INDEX !== "undefined" ? SOLVER_SEARCH_INDEX : null
+  );
 
   function getSafeSolverUrl(value) {
     const raw = String(value || "").trim();
@@ -140,25 +133,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  const KATEX_DELIMITERS = [
+    { left: "$$", right: "$$", display: true },
+    { left: "$", right: "$", display: false },
+    { left: "\\(", right: "\\)", display: false },
+    { left: "\\[", right: "\\]", display: true }
+  ];
+
   function renderMath(targetEl) {
     if (typeof window.renderMathInElement === "function" && targetEl) {
       window.renderMathInElement(targetEl, {
-        delimiters: [
-          { left: "$$", right: "$$", display: true },
-          { left: "$", right: "$", display: false },
-          { left: "\\(", right: "\\)", display: false },
-          { left: "\\[", right: "\\]", display: true }
-        ],
+        delimiters: KATEX_DELIMITERS,
         throwOnError: false
       });
     }
+  }
+
+  function matchesSearch(query, indexedFields, fallbackParts) {
+    if (indexedFields) {
+      return indexedFields.some((field) => field.includes(query));
+    }
+    return fallbackParts.filter(Boolean).join(" ").toLowerCase().includes(query);
   }
 
   function getFilterSignature() {
     return `${selectedCourse}::${searchQuery}`;
   }
 
-  // Filter Helper
   function getFilteredModules() {
     const candidates =
       selectedCourse === "all"
@@ -168,24 +169,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!searchQuery) return candidates;
 
-    return candidates.filter((module) => {
-      const indexed = moduleSearchIndex?.get(String(module.id));
-      if (indexed) {
-        return indexed.some((field) => field.includes(searchQuery));
-      }
-      const hay = [
+    return candidates.filter((module) =>
+      matchesSearch(searchQuery, moduleSearchIndex?.get(String(module.id)), [
         module.title,
         module.description,
         module.moduleNumber,
         module.course,
         courseLabels[module.course],
         ...getModuleFormulas(module).flatMap((f) => [f.name, f.equation, f.note])
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-      return hay.includes(searchQuery);
-    });
+      ])
+    );
   }
 
   function cancelFormulaBatch() {
@@ -265,7 +258,6 @@ document.addEventListener("DOMContentLoaded", () => {
     formulaSheetsContainer.appendChild(fragment);
     formulaRenderedCount = endIdx;
 
-    // Typeset only the newly added cards (only while Formulas view is active or printing).
     if (activeView === "formulas") {
       const cards = formulaSheetsContainer.querySelectorAll(".formula-card");
       for (let i = startIdx; i < endIdx; i += 1) {
@@ -323,9 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   navButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const targetView = btn.dataset.view;
-      if (!targetView) return;
-      activateViewByName(targetView);
+      if (btn.dataset.view) activateViewByName(btn.dataset.view);
     });
   });
 
@@ -379,6 +369,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 3. Keyword Search (debounced)
   let searchTimer = null;
+  let solverSearchTimer = null;
+
   if (searchInput) {
     searchInput.addEventListener("input", () => {
       clearTimeout(searchTimer);
@@ -390,10 +382,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 150);
     });
   }
-  window.addEventListener("pagehide", () => {
-    clearTimeout(searchTimer);
-    cancelFormulaBatch();
-  });
 
   // 4. Render Active Video & Details
   function loadLesson(moduleObj) {
@@ -416,13 +404,9 @@ document.addEventListener("DOMContentLoaded", () => {
     activeModuleId = nextId;
 
     if (youtubePlayer && !sameModule) {
-      if (moduleObj.youtubeId) {
-        youtubePlayer.src = `https://www.youtube.com/embed/${encodeURIComponent(
-          moduleObj.youtubeId
-        )}?rel=0`;
-      } else {
-        youtubePlayer.src = "about:blank";
-      }
+      youtubePlayer.src = moduleObj.youtubeId
+        ? `https://www.youtube.com/embed/${encodeURIComponent(moduleObj.youtubeId)}?rel=0`
+        : "about:blank";
     }
 
     if (activeCourseBadge) {
@@ -572,9 +556,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (formulaLoadMoreBtn) {
     formulaLoadMoreBtn.addEventListener("click", () => {
-      const filtered = getFilteredModules();
       formulaAutoContinue = true;
-      flushAllFormulaSheets(filtered);
+      flushAllFormulaSheets(getFilteredModules());
     });
   }
 
@@ -599,7 +582,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
         if (!ok) return;
       }
-      // Ensure all cards are rendered and math is typeset (flush any lazy/batched queue)
       ensureFormulaSheets(filtered, { renderAllNow: true });
       window.print();
     });
@@ -706,7 +688,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let selectedSolverCourse = "all";
   let solverSearchQuery = "";
 
-  let solverSearchTimer = null;
   if (solverSearchInputEl) {
     solverSearchInputEl.addEventListener("input", () => {
       clearTimeout(solverSearchTimer);
@@ -718,8 +699,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 150);
     });
   }
+
   window.addEventListener("pagehide", () => {
+    clearTimeout(searchTimer);
     clearTimeout(solverSearchTimer);
+    cancelFormulaBatch();
   });
 
   function renderSolverSubjectTabs() {
@@ -776,17 +760,14 @@ document.addEventListener("DOMContentLoaded", () => {
           solvers.filter((s) => s.course === selectedSolverCourse);
 
     const matching = solverSearchQuery
-      ? candidates.filter((solver) => {
-          const indexed = solverSearchIndex?.get(String(solver.id));
-          if (indexed) {
-            return indexed.some((field) => field.includes(solverSearchQuery));
-          }
-          const hay = [solver.title, solver.summary, solver.course, courseLabels[solver.course]]
-            .filter(Boolean)
-            .join(" ")
-            .toLowerCase();
-          return hay.includes(solverSearchQuery);
-        })
+      ? candidates.filter((solver) =>
+          matchesSearch(solverSearchQuery, solverSearchIndex?.get(String(solver.id)), [
+            solver.title,
+            solver.summary,
+            solver.course,
+            courseLabels[solver.course]
+          ])
+        )
       : candidates;
 
     if (matching.length === 0) {
