@@ -669,40 +669,78 @@
           >
             <defs>
               <pattern id="draftGrid" width="16" height="16" patternUnits="userSpaceOnUse">
-                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#f1f5f9" stroke-width="0.9" />
+                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#eef2f6" stroke-width="0.9" />
               </pattern>
 
-              <pattern id="weldHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <rect width="5" height="5" fill="#fff1f2" />
-                <line x1="0" y1="0" x2="0" y2="5" stroke="#dc2626" stroke-width="1.35" />
+              <!-- Realistic mill-scale fillet weld bead texture -->
+              <pattern id="weldHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <rect width="6" height="6" fill="#fef2f2" />
+                <path d="M 0,3 Q 1.5,0.8 3,3 T 6,3" fill="none" stroke="#dc2626" stroke-width="1.45" />
+                <line x1="0" y1="5.5" x2="6" y2="5.5" stroke="#991b1b" stroke-width="0.6" opacity="0.45" />
               </pattern>
 
+              <!-- Realistic structural W-shape steel gradients (anisotropic lighting) -->
               <linearGradient id="columnSteelGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#2563eb" />
-                <stop offset="30%" stop-color="#3b82f6" />
-                <stop offset="75%" stop-color="#2563eb" />
-                <stop offset="100%" stop-color="#1d4ed8" />
+                <stop offset="0%" stop-color="#1e3a8a" />
+                <stop offset="14%" stop-color="#3b82f6" />
+                <stop offset="32%" stop-color="#60a5fa" />
+                <stop offset="52%" stop-color="#2563eb" />
+                <stop offset="82%" stop-color="#1d4ed8" />
+                <stop offset="100%" stop-color="#0f2942" />
+              </linearGradient>
+
+              <linearGradient id="columnFlangeHighlight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.04" />
+                <stop offset="100%" stop-color="#0a192f" stop-opacity="0.24" />
               </linearGradient>
 
               <linearGradient id="columnFrontGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#1d4ed8" />
-                <stop offset="20%" stop-color="#3b82f6" />
-                <stop offset="80%" stop-color="#3b82f6" />
-                <stop offset="100%" stop-color="#1d4ed8" />
+                <stop offset="0%" stop-color="#0f2942" />
+                <stop offset="12%" stop-color="#2563eb" />
+                <stop offset="28%" stop-color="#60a5fa" />
+                <stop offset="50%" stop-color="#3b82f6" />
+                <stop offset="75%" stop-color="#2563eb" />
+                <stop offset="90%" stop-color="#1e40af" />
+                <stop offset="100%" stop-color="#0f2942" />
               </linearGradient>
 
+              <!-- Realistic rolled steel gusset bracket plate -->
               <linearGradient id="bracketPlateGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#e0f2fe" />
-                <stop offset="55%" stop-color="#dbeafe" />
-                <stop offset="100%" stop-color="#bfdbfe" />
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="35%" stop-color="#dbeafe" />
+                <stop offset="75%" stop-color="#bfdbfe" />
+                <stop offset="100%" stop-color="#93c5fd" />
               </linearGradient>
 
-              <filter id="steelDropShadow" x="-10%" y="-10%" width="125%" height="125%">
-                <feDropShadow dx="1.8" dy="2.5" stdDeviation="1.8" flood-color="#0a192f" flood-opacity="0.18" />
+              <!-- Realistic weld bead gradient for front-view fillets -->
+              <linearGradient id="weldBeadGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#991b1b" />
+                <stop offset="35%" stop-color="#ef4444" />
+                <stop offset="65%" stop-color="#fca5a5" />
+                <stop offset="100%" stop-color="#7f1d1d" />
+              </linearGradient>
+
+              <!-- Subtle concrete footing / datum depth -->
+              <linearGradient id="datumShadow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0a192f" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#0a192f" stop-opacity="0" />
+              </linearGradient>
+
+              <filter id="steelDropShadow" x="-12%" y="-12%" width="132%" height="132%">
+                <feDropShadow dx="2" dy="3.2" stdDeviation="2.1" flood-color="#0a192f" flood-opacity="0.22" />
+              </filter>
+
+              <filter id="weldGlow" x="-25%" y="-10%" width="150%" height="120%">
+                <feDropShadow dx="0" dy="0" stdDeviation="1.2" flood-color="#dc2626" flood-opacity="0.35" />
               </filter>
             </defs>
 
             <rect x="0" y="0" width="510" height="258" fill="url(#draftGrid)" />
+
+            <!-- Grounded datum shadow under column bases -->
+            <ellipse cx="57" cy="229" rx="38" ry="4.5" fill="url(#datumShadow)" />
+            <ellipse cx="354" cy="229" rx="52" ry="4.5" fill="url(#datumShadow)" />
 
             <!-- Coordinate Axes -->
             <line x1="12" y1="28" x2="36" y2="28" stroke="#1e56a0" stroke-width="1.7" />
@@ -727,12 +765,22 @@
                 d="M 24,38 Q 42,32 58,38 T 90,38 L 90,224 Q 74,230 58,224 T 24,224 Z"
                 fill="url(#columnSteelGrad)"
                 stroke="#0f2942"
-                stroke-width="1.5"
+                stroke-width="1.6"
                 filter="url(#steelDropShadow)"
               />
-              <line x1="33" y1="36.2" x2="33" y2="225.8" stroke="#0f2942" stroke-width="1.2" />
-              <line x1="81" y1="36.2" x2="81" y2="225.8" stroke="#0f2942" stroke-width="1.2" />
-              <line x1="83" y1="38" x2="83" y2="224" stroke="#93c5fd" stroke-width="1" opacity="0.65" />
+              <path
+                d="M 24,38 Q 42,32 58,38 T 90,38 L 90,224 Q 74,230 58,224 T 24,224 Z"
+                fill="url(#columnFlangeHighlight)"
+                pointer-events="none"
+              />
+              <!-- Flange-to-web fillet depth lines -->
+              <line x1="33" y1="36.2" x2="33" y2="225.8" stroke="#0f2942" stroke-width="1.25" />
+              <line x1="81" y1="36.2" x2="81" y2="225.8" stroke="#0f2942" stroke-width="1.25" />
+              <line x1="83.5" y1="38" x2="83.5" y2="224" stroke="#bfdbfe" stroke-width="1.15" opacity="0.72" />
+              <!-- Subtle bolted splice / gauge lines for real-life depth -->
+              <line x1="44" y1="46" x2="44" y2="216" stroke="#0f2942" stroke-width="0.7" stroke-dasharray="3,5" opacity="0.45" />
+              <circle cx="44" cy="64" r="1.8" fill="#0f2942" opacity="0.55" />
+              <circle cx="44" cy="198" r="1.8" fill="#0f2942" opacity="0.55" />
 
               <rect class="hover-ring" x="21" y="32" width="72" height="198" rx="4" fill="none" stroke="transparent" />
               <text x="57" y="25" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="middle">Side View</text>
@@ -752,15 +800,19 @@
                 points="90,76 212,76 212,166 192,186 90,186"
                 fill="url(#bracketPlateGrad)"
                 stroke="#0f2942"
-                stroke-width="1.5"
+                stroke-width="1.6"
                 stroke-linejoin="round"
                 filter="url(#steelDropShadow)"
               />
-              <line id="svgBracketTopHighlight" x1="91" y1="77.5" x2="210.5" y2="77.5" stroke="#ffffff" stroke-width="1.2" opacity="0.8" />
-              <line id="svgBracketCrease" x1="104" y1="76" x2="104" y2="186" stroke="#475569" stroke-width="1.1" />
-              <line id="svgCentroidLine" x1="84" y1="131" x2="218" y2="131" stroke="#475569" stroke-width="1" stroke-dasharray="4,3" opacity="0.7" />
-              <circle id="svgCentroidDot" cx="94.5" cy="131" r="3" fill="#0f2942" stroke="#facc15" stroke-width="1.2" />
-              <text id="svgCentroidLabel" x="110" y="127" font-size="8.8" font-weight="800" fill="#334155">CG</text>
+              <!-- Plate edge bevel & stiffener depth -->
+              <line id="svgBracketTopHighlight" x1="91" y1="77.5" x2="210.5" y2="77.5" stroke="#ffffff" stroke-width="1.35" opacity="0.88" />
+              <line id="svgBracketCrease" x1="104" y1="76" x2="104" y2="186" stroke="#475569" stroke-width="1.15" />
+              <!-- Dynamic gusset stiffener rib & load-bearing pad (updated in JS) -->
+              <g id="svgBracketDetails" pointer-events="none"></g>
+
+              <line id="svgCentroidLine" x1="84" y1="131" x2="218" y2="131" stroke="#334155" stroke-width="1.05" stroke-dasharray="4,3" opacity="0.78" />
+              <circle id="svgCentroidDot" cx="94.5" cy="131" r="3.2" fill="#0f2942" stroke="#facc15" stroke-width="1.35" />
+              <text id="svgCentroidLabel" x="110" y="127" font-size="8.8" font-weight="800" fill="#1e293b">CG</text>
 
               <polygon
                 id="svgBracketRing"
@@ -784,13 +836,17 @@
                 id="svgWeldStrip"
                 x="90"
                 y="76"
-                width="9"
+                width="9.5"
                 height="110"
+                rx="1"
                 fill="url(#weldHatch)"
                 stroke="#0f2942"
-                stroke-width="1.2"
+                stroke-width="1.25"
+                filter="url(#weldGlow)"
               />
-              <rect id="svgWeldRing" class="hover-ring" x="87" y="73" width="15" height="116" rx="2" fill="none" stroke="transparent" />
+              <!-- Dynamic weld bead specular highlights (updated in JS) -->
+              <g id="svgWeldBeads" pointer-events="none"></g>
+              <rect id="svgWeldRing" class="hover-ring" x="87" y="73" width="15.5" height="116" rx="2" fill="none" stroke="transparent" />
             </g>
 
             <g
@@ -802,14 +858,14 @@
               data-selected="false"
               aria-label="Applied eccentric vertical load P"
             >
-              <line id="svgLoadLine" x1="212" y1="32" x2="212" y2="66" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
+              <line id="svgLoadLine" x1="212" y1="32" x2="212" y2="66" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
               <polygon id="svgLoadHead" points="212,74 206.5,63 217.5,63" fill="#dc2626" />
               <text id="svgLoadText" x="220" y="51" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="start">P = 420 kN</text>
               <rect id="svgLoadRing" class="hover-ring" x="198" y="28" width="28" height="49" rx="4" fill="none" stroke="transparent" />
             </g>
 
             <g id="svgDimALayer">
-              <line id="svgDimALine" x1="90" y1="58" x2="212" y2="58" stroke="#0f2942" stroke-width="1.2" />
+              <line id="svgDimALine" x1="90" y1="58" x2="212" y2="58" stroke="#0f2942" stroke-width="1.25" />
               <polygon id="svgDimAArrowL" points="90,58 96,55.5 96,60.5" fill="#0f2942" />
               <polygon id="svgDimAArrowR" points="212,58 206,55.5 206,60.5" fill="#0f2942" />
               <line id="svgDimATickL" x1="90" y1="52" x2="90" y2="73" stroke="#0f2942" stroke-width="1.1" />
@@ -818,7 +874,7 @@
             </g>
 
             <g id="svgDimBLayer">
-              <line id="svgDimBLine" x1="230" y1="76" x2="230" y2="186" stroke="#0f2942" stroke-width="1.2" />
+              <line id="svgDimBLine" x1="230" y1="76" x2="230" y2="186" stroke="#0f2942" stroke-width="1.25" />
               <polygon id="svgDimBArrowTop" points="230,76 227.5,82 232.5,82" fill="#0f2942" />
               <polygon id="svgDimBArrowBot" points="230,186 227.5,180 232.5,180" fill="#0f2942" />
               <line id="svgDimBTickTop" x1="215" y1="76" x2="236" y2="76" stroke="#0f2942" stroke-width="1.1" />
@@ -844,9 +900,12 @@
                 d="M 308,38 Q 332,32 354,38 T 400,38 L 400,224 Q 378,230 354,224 T 308,224 Z"
                 fill="url(#columnFrontGrad)"
                 stroke="#0f2942"
-                stroke-width="1.5"
+                stroke-width="1.6"
                 filter="url(#steelDropShadow)"
               />
+              <!-- Front view flange inner faces -->
+              <line x1="316" y1="36.5" x2="316" y2="225.5" stroke="#0f2942" stroke-width="1.1" opacity="0.7" />
+              <line x1="392" y1="36.5" x2="392" y2="225.5" stroke="#0f2942" stroke-width="1.1" opacity="0.7" />
 
               <rect
                 id="svgFrontPlate"
@@ -856,7 +915,7 @@
                 height="110"
                 fill="url(#bracketPlateGrad)"
                 stroke="#0f2942"
-                stroke-width="1.3"
+                stroke-width="1.35"
               />
               <rect
                 id="svgFrontWeldL"
@@ -866,7 +925,7 @@
                 height="110"
                 fill="url(#weldHatch)"
                 stroke="#0f2942"
-                stroke-width="1.2"
+                stroke-width="1.25"
               />
               <rect
                 id="svgFrontWeldR"
@@ -876,7 +935,7 @@
                 height="110"
                 fill="url(#weldHatch)"
                 stroke="#0f2942"
-                stroke-width="1.2"
+                stroke-width="1.25"
               />
               <rect
                 id="svgFrontWeb"
@@ -886,14 +945,16 @@
                 height="110"
                 fill="#dbeafe"
                 stroke="#0f2942"
-                stroke-width="1.2"
+                stroke-width="1.25"
               />
+              <!-- Dynamic fillet weld throat wedges on front view (updated in JS) -->
+              <g id="svgFrontFillets" pointer-events="none"></g>
 
-              <line id="svgFrontLoadLine" x1="354" y1="36" x2="354" y2="66" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
+              <line id="svgFrontLoadLine" x1="354" y1="36" x2="354" y2="66" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
               <polygon id="svgFrontLoadHead" points="354,74 348.5,63 359.5,63" fill="#dc2626" />
               <text id="svgFrontLoadText" x="363" y="54" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="start">P</text>
 
-              <line id="svgFrontDimBLine" x1="414" y1="76" x2="414" y2="186" stroke="#0f2942" stroke-width="1.2" />
+              <line id="svgFrontDimBLine" x1="414" y1="76" x2="414" y2="186" stroke="#0f2942" stroke-width="1.25" />
               <polygon id="svgFrontDimBArrowTop" points="414,76 411.5,82 416.5,82" fill="#0f2942" />
               <polygon id="svgFrontDimBArrowBot" points="414,186 411.5,180 416.5,180" fill="#0f2942" />
               <line id="svgFrontDimBTickTop" x1="395" y1="76" x2="420" y2="76" stroke="#0f2942" stroke-width="1.1" />
@@ -1018,6 +1079,7 @@
       "use strict";
 
       const EPS = 1e-9;
+      const SVG_NS = "http://www.w3.org/2000/svg";
 
       const PRESETS = {
         default:    { P: 420, a: 240, b: 540, Fv: 110, PR3: 820 },
@@ -1054,6 +1116,14 @@
           }
         };
         attempt(15);
+      }
+
+      function svgEl(tag, attrs = {}) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+        return el;
       }
 
       function readInputs() {
@@ -1151,17 +1221,82 @@
         byId("svgBracketTopHighlight").setAttribute("y2", yTop + 1.5);
         byId("svgBracketCrease").setAttribute("y1", yTop);
         byId("svgBracketCrease").setAttribute("y2", yBot);
+        byId("svgCentroidLine").setAttribute("y1", yCenter);
+        byId("svgCentroidLine").setAttribute("y2", yCenter);
         byId("svgCentroidLine").setAttribute("x2", xLoad + 8);
+        byId("svgCentroidDot").setAttribute("cy", yCenter);
+        byId("svgCentroidLabel").setAttribute("y", yCenter - 4);
 
-        byId("svgBracketRing").setAttribute(
-          "points",
-          `${xFace - 2},${yTop - 3} ${xLoad + 3},${yTop - 3} ${xLoad + 3},${yBot - chamfer + 2} ${xLoad - chamfer + 2},${yBot + 3} ${xFace - 2},${yBot + 3}`
+        // Realistic bracket depth details (stiffener rib & bearing pad aligned to plate)
+        const detailsLayer = byId("svgBracketDetails");
+        detailsLayer.replaceChildren();
+        const ribSpan = xLoad - xFace;
+        if (ribSpan > 46 && weldPxH > 54) {
+          const ribStart = xFace + 18;
+          const ribEnd = xLoad - 8;
+          detailsLayer.appendChild(
+            svgEl("line", {
+              x1: ribStart,
+              y1: yTop + 10,
+              x2: ribEnd,
+              y2: yCenter - 8,
+              stroke: "#64748b",
+              "stroke-width": 1.1,
+              opacity: 0.48
+            })
+          );
+          detailsLayer.appendChild(
+            svgEl("line", {
+              x1: ribStart,
+              y1: yBot - 10,
+              x2: ribEnd - chamfer * 0.4,
+              y2: yCenter + 8,
+              stroke: "#64748b",
+              "stroke-width": 1.1,
+              opacity: 0.48
+            })
+          );
+        }
+        detailsLayer.appendChild(
+          svgEl("rect", {
+            x: xLoad - 5,
+            y: yTop - 1,
+            width: 10,
+            height: 7,
+            rx: 1,
+            fill: "#334155",
+            stroke: "#0f2942",
+            "stroke-width": 0.9
+          })
         );
 
         byId("svgWeldStrip").setAttribute("y", yTop);
         byId("svgWeldStrip").setAttribute("height", weldPxH);
         byId("svgWeldRing").setAttribute("y", yTop - 3);
         byId("svgWeldRing").setAttribute("height", weldPxH + 6);
+
+        // Realistic weld bead specular ridges along the vertical fillet
+        const beadsLayer = byId("svgWeldBeads");
+        beadsLayer.replaceChildren();
+        const beadCount = Math.max(5, Math.floor(weldPxH / 12));
+        for (let i = 0; i < beadCount; i++) {
+          const by = yTop + ((i + 0.5) / beadCount) * weldPxH;
+          beadsLayer.appendChild(
+            svgEl("ellipse", {
+              cx: xFace + 4.7,
+              cy: by,
+              rx: 3.1,
+              ry: Math.min(4.6, weldPxH / (beadCount * 2.3)),
+              fill: "url(#weldBeadGrad)",
+              opacity: 0.55
+            })
+          );
+        }
+
+        byId("svgBracketRing").setAttribute(
+          "points",
+          `${xFace - 2},${yTop - 3} ${xLoad + 3},${yTop - 3} ${xLoad + 3},${yBot - chamfer + 2} ${xLoad - chamfer + 2},${yBot + 3} ${xFace - 2},${yBot + 3}`
+        );
 
         const yArrowTip = yTop - 2;
         const yArrowTop = Math.max(24, yArrowTip - 40);
@@ -1213,6 +1348,7 @@
         byId("svgDimBTickBot").setAttribute("y1", yBot);
         byId("svgDimBTickBot").setAttribute("y2", yBot);
         byId("svgDimBText").setAttribute("x", xDimB + 5);
+        byId("svgDimBText").setAttribute("y", yCenter + 4);
         byId("svgDimBText").textContent = `b = ${fmt(state.b, 0)}`;
 
         byId("svgFrontPlate").setAttribute("y", yTop);
@@ -1223,6 +1359,31 @@
         byId("svgFrontWeldR").setAttribute("height", weldPxH);
         byId("svgFrontWeb").setAttribute("y", yTop);
         byId("svgFrontWeb").setAttribute("height", weldPxH);
+
+        // Front-view fillet weld throat triangles aligned to plate top & bottom
+        const filletsLayer = byId("svgFrontFillets");
+        filletsLayer.replaceChildren();
+        const leg = Math.min(7, weldPxH * 0.12);
+        [
+          [325, 317],
+          [383, 391]
+        ].forEach(([plateEdge, weldEdge]) => {
+          const dir = weldEdge < plateEdge ? -1 : 1;
+          filletsLayer.appendChild(
+            svgEl("polygon", {
+              points: `${plateEdge},${yTop} ${plateEdge + dir * leg},${yTop} ${plateEdge},${yTop + leg}`,
+              fill: "#dc2626",
+              opacity: 0.72
+            })
+          );
+          filletsLayer.appendChild(
+            svgEl("polygon", {
+              points: `${plateEdge},${yBot} ${plateEdge + dir * leg},${yBot} ${plateEdge},${yBot - leg}`,
+              fill: "#dc2626",
+              opacity: 0.72
+            })
+          );
+        });
 
         byId("svgFrontLoadLine").setAttribute("y1", yArrowTop + 4);
         byId("svgFrontLoadLine").setAttribute("y2", yArrowTip - 9);
@@ -1240,6 +1401,7 @@
         byId("svgFrontDimBTickTop").setAttribute("y2", yTop);
         byId("svgFrontDimBTickBot").setAttribute("y1", yBot);
         byId("svgFrontDimBTickBot").setAttribute("y2", yBot);
+        byId("svgFrontDimBText").setAttribute("y", yCenter + 4);
         byId("svgFrontDimBText").textContent = `b = ${fmt(state.b, 0)} mm`;
 
         byId("svgThroatSummary").textContent = `PR = ${fmt(state.PR, 2)} N/mm • Part 3: t = ${state.tRounded} mm`;
