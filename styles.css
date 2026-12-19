@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ENGR. JMD — CIVIL ENGINEERING LECTURE & FORMULA HUB STYLESHEET
+   ENGR. JMD — CIVIL ENGINEERING LECTURE & FORMULA HUB
    ========================================================================== */
 
 :root {
@@ -14,7 +14,7 @@
   --bg-light: #f4f7fb;
   --hover-tint: #eff6ff;
   --text-dark: #0f172a;
-  --text-muted: #475569;
+  --text-muted: #334155;
   --border-color: #cbd5e1;
   --surface-subtle: #f8fafc;
   --radius: 8px;
@@ -31,9 +31,12 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
   background-color: var(--bg-light);
   color: var(--text-dark);
-  line-height: 1.6;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 button,
@@ -67,7 +70,7 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   HEADER & TOP NAVIGATION
+   HEADER & NAVIGATION
    ========================================================================== */
 .site-header {
   position: relative;
@@ -80,7 +83,7 @@ a:focus-visible {
     linear-gradient(180deg, rgba(6, 17, 32, 0.92) 0%, rgba(10, 25, 47, 0.9) 52%, rgba(17, 34, 64, 0.94) 100%);
   color: var(--white);
   border-bottom: 4px solid var(--yellow-accent);
-  padding: 20px 0;
+  padding: 22px 0;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 8px 24px rgba(10, 25, 47, 0.22),
@@ -124,7 +127,7 @@ a:focus-visible {
   font-size: 1.05rem;
   padding: 8px 14px;
   border-radius: var(--radius);
-  letter-spacing: 0.5px;
+  letter-spacing: 0.04em;
   white-space: nowrap;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
@@ -132,15 +135,18 @@ a:focus-visible {
 }
 
 .brand h1 {
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 700;
   line-height: 1.25;
+  letter-spacing: -0.015em;
   text-shadow: 0 1px 2px rgba(6, 17, 32, 0.45);
 }
 
 .subtitle {
-  font-size: 0.9rem;
-  color: #e2e8f0;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: #f1f5f9;
+  margin-top: 2px;
 }
 
 .main-nav {
@@ -150,12 +156,14 @@ a:focus-visible {
 }
 
 .nav-btn {
-  background: rgba(17, 34, 64, 0.9);
+  background: rgba(17, 34, 64, 0.92);
   color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   padding: 10px 16px;
   border-radius: var(--radius);
+  font-size: 0.95rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
@@ -171,6 +179,7 @@ a:focus-visible {
   background: linear-gradient(180deg, var(--yellow-accent) 0%, var(--yellow-hover) 100%);
   color: var(--navy-dark);
   border-color: var(--yellow-accent);
+  font-weight: 700;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     0 2px 8px rgba(6, 17, 32, 0.3);
@@ -209,8 +218,9 @@ a:focus-visible {
   background: var(--bg-light);
   color: var(--navy-dark);
   border: 1px solid var(--border-color);
-  padding: 8px 14px;
+  padding: 8px 15px;
   border-radius: var(--radius);
+  font-size: 0.94rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -235,13 +245,19 @@ a:focus-visible {
 .search-box input {
   width: 100%;
   max-width: 100%;
-  padding: 9px 14px;
+  padding: 10px 14px;
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
   font-size: 0.95rem;
   font-weight: 400;
+  line-height: 1.4;
   color: var(--text-dark);
   background: var(--white);
+}
+
+.search-box input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.85;
 }
 
 /* ==========================================================================
@@ -257,7 +273,7 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   HOME VIEW: CREATOR PROFILE, SOCIAL LINKS & QUICK HUB GUIDE
+   HOME VIEW: PROFILE, SOCIAL LINKS & HUB GUIDE
    ========================================================================== */
 #view-home.active {
   position: relative;
@@ -266,25 +282,25 @@ a:focus-visible {
   margin-top: 24px;
   padding: 24px;
   border-radius: calc(var(--radius-lg) + 4px);
-  border: 1px solid rgba(10, 25, 47, 0.16);
+  border: 1px solid rgba(10, 25, 47, 0.18);
   background-color: var(--bg-light);
   background-image:
     radial-gradient(900px 360px at 8% -10%, rgba(10, 25, 47, 0.09), transparent 62%),
     radial-gradient(640px 300px at 94% 4%, rgba(250, 204, 21, 0.16), transparent 58%),
-    linear-gradient(180deg, rgba(10, 25, 47, 0.04) 0%, rgba(244, 247, 251, 0.84) 45%, rgba(232, 238, 247, 0.95) 100%);
+    linear-gradient(180deg, rgba(10, 25, 47, 0.04) 0%, rgba(244, 247, 251, 0.86) 45%, rgba(232, 238, 247, 0.95) 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.88),
     0 14px 32px rgba(10, 25, 47, 0.08);
 }
 
-/* Subtle architectural high-rise skyline & structural framing layer */
+/* Architectural skyline background layer */
 #view-home.active::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.22;
+  opacity: 0.2;
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: cover;
@@ -299,13 +315,13 @@ a:focus-visible {
 }
 
 .home-hero {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.95) 100%);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(203, 213, 225, 0.9);
+  border: 1px solid rgba(203, 213, 225, 0.95);
   border-left: 5px solid var(--yellow-accent);
   border-radius: var(--radius-lg);
-  padding: 22px 24px;
+  padding: 24px 26px;
   margin-bottom: 20px;
   box-shadow:
     inset 0 1px 0 var(--white),
@@ -315,12 +331,12 @@ a:focus-visible {
 .home-eyebrow,
 .home-tag {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--navy-dark);
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
 }
 
@@ -336,18 +352,20 @@ a:focus-visible {
 }
 
 .home-hero h2 {
-  margin-top: 10px;
-  margin-bottom: 6px;
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  margin-top: 12px;
+  margin-bottom: 8px;
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-weight: 800;
   line-height: 1.25;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color: var(--navy-dark);
 }
 
 .home-lead {
   color: var(--text-muted);
-  font-size: 0.98rem;
-  max-width: 72ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 70ch;
 }
 
 .profile-grid {
@@ -360,10 +378,10 @@ a:focus-visible {
 .profile-card {
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(203, 213, 225, 0.92);
+  border: 1px solid rgba(203, 213, 225, 0.95);
   border-top: 3px solid var(--navy-dark);
   border-radius: var(--radius-lg);
   padding: 24px;
@@ -395,9 +413,10 @@ a:focus-visible {
 
 .profile-header h3 {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
   line-height: 1.3;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   color: var(--navy-dark);
 }
 
@@ -427,8 +446,8 @@ a:focus-visible {
 
 .profile-bio p {
   color: var(--text-dark);
-  font-size: 0.96rem;
-  line-height: 1.65;
+  font-size: 0.98rem;
+  line-height: 1.7;
   margin-bottom: 12px;
 }
 
@@ -438,8 +457,8 @@ a:focus-visible {
 
 .profile-intro {
   color: var(--text-muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 0.97rem;
+  line-height: 1.65;
   margin-bottom: 16px;
 }
 
@@ -453,11 +472,11 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 9px 16px;
+  min-height: 42px;
+  padding: 10px 16px;
   border-radius: var(--radius);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   line-height: 1.2;
   text-decoration: none;
   color: var(--white);
@@ -523,27 +542,27 @@ a:focus-visible {
   border: 1px solid var(--border-color);
   border-left: 4px solid var(--navy-dark);
   border-radius: 6px;
-  padding: 14px 16px;
+  padding: 16px 18px;
   box-shadow: inset 0 1px 0 var(--white);
 }
 
 .home-guide-box h3 {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--navy-dark);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .home-guide-list {
   list-style: disc;
-  padding-left: 18px;
+  padding-left: 20px;
 }
 
 .home-guide-list li {
-  font-size: 0.92rem;
-  line-height: 1.55;
+  font-size: 0.95rem;
+  line-height: 1.6;
   color: var(--text-dark);
-  margin-bottom: 7px;
+  margin-bottom: 8px;
 }
 
 .home-guide-list li:last-child {
@@ -551,7 +570,7 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   LECTURES & SYLLABUS LAYOUT
+   LECTURES & SYLLABUS
    ========================================================================== */
 .lecture-layout {
   display: grid;
@@ -586,20 +605,21 @@ a:focus-visible {
 }
 
 .video-details {
-  padding: 20px;
+  padding: 22px;
 }
 
 .meta-tags {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .badge {
   display: inline-block;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
+  letter-spacing: 0.03em;
   padding: 4px 10px;
   border-radius: 4px;
   text-transform: uppercase;
@@ -616,37 +636,47 @@ a:focus-visible {
 }
 
 .video-details h2 {
-  font-size: 1.3rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
   color: var(--navy-dark);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .video-details p {
   color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
   margin-bottom: 16px;
 }
 
 .lesson-formulas-box {
   background: var(--bg-light);
   border-left: 4px solid var(--navy-dark);
-  padding: 14px 16px;
+  padding: 16px 18px;
   border-radius: 4px;
 }
 
 .lesson-formulas-box h3 {
-  font-size: 0.95rem;
-  margin-bottom: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
   color: var(--navy-dark);
 }
 
 .lesson-formulas-box ul {
-  padding-left: 18px;
+  padding-left: 20px;
 }
 
 .lesson-formulas-box li {
-  margin-bottom: 8px;
-  font-size: 0.94rem;
-  line-height: 1.75;
+  margin-bottom: 10px;
+  font-size: 0.96rem;
+  line-height: 1.8;
+}
+
+.lesson-formulas-box li:last-child {
+  margin-bottom: 0;
 }
 
 .sidebar-header {
@@ -660,15 +690,17 @@ a:focus-visible {
 }
 
 .sidebar-header h2 {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .count-pill {
   background: var(--yellow-accent);
   color: var(--navy-dark);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 99px;
   white-space: nowrap;
 }
@@ -685,7 +717,7 @@ a:focus-visible {
   border: none;
   border-left: 5px solid transparent;
   border-bottom: 1px solid var(--border-color);
-  padding: 14px 18px;
+  padding: 15px 18px;
   cursor: pointer;
   display: block;
   transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -704,20 +736,21 @@ a:focus-visible {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  color: var(--navy-light);
+  color: var(--navy-mid);
   margin-bottom: 4px;
 }
 
 .module-item-title {
   font-weight: 700;
   font-size: 0.98rem;
+  line-height: 1.4;
   color: var(--text-dark);
 }
 
 /* ==========================================================================
-   FORMULA SHEETS & SOLVER / CALCULATOR GRIDS
+   FORMULA SHEETS & CALCULATORS
    ========================================================================== */
 .section-toolbar {
   display: flex;
@@ -736,6 +769,7 @@ a:focus-visible {
   text-decoration: none;
   padding: 10px 18px;
   border-radius: var(--radius);
+  font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -776,7 +810,7 @@ a:focus-visible {
   border: 1px solid var(--border-color);
   border-top: 4px solid var(--navy-dark);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 20px;
   min-width: 0;
   content-visibility: auto;
   contain-intrinsic-size: auto 280px;
@@ -786,8 +820,11 @@ a:focus-visible {
 
 .formula-card h3 {
   color: var(--navy-dark);
-  margin: 8px 0 12px;
-  font-size: 1.1rem;
+  margin: 10px 0 14px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .formula-batch-bar {
@@ -804,7 +841,7 @@ a:focus-visible {
 }
 
 .formula-status {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--text-muted);
   font-weight: 600;
 }
@@ -812,9 +849,9 @@ a:focus-visible {
 .equation-block {
   background: var(--bg-light);
   border: 1px solid var(--border-color);
-  padding: 12px 14px;
+  padding: 14px 16px;
   border-radius: 6px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   overflow-x: auto;
 }
 
@@ -824,20 +861,21 @@ a:focus-visible {
 
 .equation-math {
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.02rem;
   color: var(--navy-dark);
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
 .equation-note {
-  font-size: 0.86rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--text-muted);
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
-/* KaTeX Spacing & Overflow Polish */
+/* KaTeX spacing & overflow */
 .katex {
-  font-size: 1.05em;
+  font-size: 1.06em;
 }
 
 .katex-display {
@@ -846,7 +884,7 @@ a:focus-visible {
   overflow-y: hidden;
 }
 
-/* Calculators & Problem Solver Cards */
+/* Calculators & problem solver cards */
 .calc-grid {
   gap: 24px;
 }
@@ -856,54 +894,61 @@ a:focus-visible {
   border: 1px solid var(--border-color);
   border-top: 4px solid var(--yellow-accent);
   border-radius: var(--radius);
-  padding: 22px;
+  padding: 24px;
   min-width: 0;
 }
 
 .calc-header h3 {
-  margin: 8px 0 4px;
+  margin: 10px 0 6px;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: var(--navy-dark);
 }
 
 .formula-ref {
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   color: var(--text-muted);
-  margin-bottom: 16px;
+  margin-bottom: 18px;
   line-height: 1.75;
 }
 
 .calc-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .calc-form label {
   display: flex;
   flex-direction: column;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 600;
-  gap: 4px;
+  color: var(--text-dark);
+  gap: 6px;
 }
 
 .calc-form input {
-  padding: 9px 12px;
+  padding: 10px 12px;
   border: 1px solid var(--border-color);
   border-radius: 6px;
   font-size: 1rem;
   font-weight: 400;
+  line-height: 1.4;
   color: var(--text-dark);
   background: var(--white);
 }
 
 .calc-result {
   margin-top: 16px;
-  padding: 14px;
+  padding: 14px 16px;
   background: var(--yellow-soft);
   border-left: 4px solid var(--navy-dark);
   border-radius: 4px;
-  font-size: 0.95rem;
-  line-height: 1.75;
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: var(--text-dark);
   display: none;
 }
 
@@ -914,7 +959,8 @@ a:focus-visible {
 .empty-state {
   grid-column: 1 / -1;
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 0.96rem;
+  line-height: 1.6;
 }
 
 /* ==========================================================================
@@ -922,11 +968,12 @@ a:focus-visible {
    ========================================================================== */
 .site-footer {
   background: var(--navy-dark);
-  color: #e2e8f0;
+  color: #f1f5f9;
   text-align: center;
-  padding: 18px 0;
+  padding: 20px 0;
   margin-top: 40px;
-  font-size: 0.9rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
   border-top: 3px solid var(--yellow-accent);
 }
 
@@ -988,7 +1035,7 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   PRINT STYLES FOR CLEAN PDF FORMULA SHEETS
+   PRINT STYLES (FORMULA SHEETS)
    ========================================================================== */
 @media print {
   @page {
@@ -1084,3 +1131,4 @@ a:focus-visible {
     display: none !important;
   }
 }
+```[cite: 1]
