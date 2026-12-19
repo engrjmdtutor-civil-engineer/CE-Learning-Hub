@@ -380,6 +380,7 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
+    .input-box input[type="number"]:hover,
     .field input[type="number"]:hover {
       border-color: var(--navy-dark);
     }
@@ -551,24 +552,56 @@
             aria-label="Crane boom AB supported by pin A and two-force strut CD with suspended engine load at B and section E along AB."
           >
             <defs>
+              <linearGradient id="studioStageGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f1f5f9" />
+                <stop offset="72%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+              <radialGradient id="studioLightGlow" cx="35%" cy="22%" r="65%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </radialGradient>
               <pattern id="colHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                 <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.35" />
               </pattern>
-              <linearGradient id="boomSteelGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f59e0b" />
-                <stop offset="55%" stop-color="#d97706" />
-                <stop offset="100%" stop-color="#92400e" />
+              <linearGradient id="concreteColumnGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#cbd5e1" />
+                <stop offset="45%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#64748b" />
               </linearGradient>
+              <linearGradient id="boomSteelGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbbf24" />
+                <stop offset="28%" stop-color="#f59e0b" />
+                <stop offset="72%" stop-color="#b45309" />
+                <stop offset="100%" stop-color="#78350f" />
+              </linearGradient>
+              <pattern id="boomGrain" width="28" height="12" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="3" x2="28" y2="3" stroke="#78350f" stroke-width="0.6" stroke-opacity="0.22" />
+                <line x1="0" y1="8.5" x2="28" y2="8.5" stroke="#fef3c7" stroke-width="0.5" stroke-opacity="0.25" />
+              </pattern>
               <linearGradient id="strutSteelGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#60a5fa" />
+                <stop offset="0%" stop-color="#93c5fd" />
+                <stop offset="45%" stop-color="#2563eb" />
                 <stop offset="100%" stop-color="#1e3a8a" />
               </linearGradient>
               <radialGradient id="pinGoldGrad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#fef08a" />
-                <stop offset="65%" stop-color="#facc15" />
-                <stop offset="100%" stop-color="#ca8a04" />
+                <stop offset="0%" stop-color="#fef9c3" />
+                <stop offset="55%" stop-color="#facc15" />
+                <stop offset="100%" stop-color="#a16207" />
               </radialGradient>
+              <radialGradient id="groundContactShadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0f172a" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+              </radialGradient>
+              <filter id="memberElevation" x="-10%" y="-15%" width="125%" height="145%">
+                <feDropShadow dx="1.2" dy="2.5" stdDeviation="1.8" flood-color="#09172a" flood-opacity="0.2" />
+              </filter>
             </defs>
+
+            <!-- Studio Stage & Datum Baseline -->
+            <rect x="0" y="0" width="460" height="250" rx="6" fill="url(#studioStageGrad)" />
+            <rect x="0" y="0" width="460" height="250" rx="6" fill="url(#studioLightGlow)" />
+            <line x1="58" y1="212" x2="438" y2="212" stroke="#cbd5e1" stroke-width="1.2" />
 
             <!-- Coordinate Axes -->
             <line x1="22" y1="36" x2="54" y2="36" stroke="#15417c" stroke-width="2" />
@@ -580,41 +613,54 @@
             <text x="27" y="13" font-size="11.5" font-weight="800" fill="#15417c">+y</text>
 
             <!-- Column Support (Anchored Datum) -->
-            <g id="part-columnA" class="interactive-part" tabindex="0" role="button" aria-label="Column support A">
-              <ellipse cx="80" cy="215" rx="18" ry="3.2" fill="#0f172a" opacity="0.16" />
-              <rect x="74" y="42" width="12" height="170" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5" />
-              <rect x="64" y="42" width="10" height="170" fill="url(#colHatch)" opacity="0.85" />
+            <g id="part-columnA" class="interactive-part" tabindex="0" role="button" aria-label="Column support A" filter="url(#memberElevation)">
+              <ellipse cx="80" cy="215" rx="24" ry="4" fill="url(#groundContactShadow)" />
+              <rect x="74" y="42" width="12" height="170" fill="url(#concreteColumnGrad)" stroke="#0f172a" stroke-width="1.5" />
+              <rect x="64" y="42" width="10" height="170" fill="url(#colHatch)" opacity="0.88" />
+              <!-- Base anchor plate & bolts -->
+              <rect x="61" y="207" width="28" height="5" rx="1" fill="#475569" stroke="#0f172a" stroke-width="1.1" />
+              <circle cx="66" cy="209.5" r="1.3" fill="#facc15" />
+              <circle cx="84" cy="209.5" r="1.3" fill="#facc15" />
+              <!-- Collar around boom root -->
+              <rect x="72" y="145" width="16" height="18" rx="1.5" fill="#334155" stroke="#0f172a" stroke-width="1.1" />
             </g>
 
             <!-- Strut DC -->
-            <g id="part-strutDC" class="interactive-part" tabindex="0" role="button" aria-label="Two-force strut DC">
-              <line id="strutShadow" x1="88" y1="76" x2="278" y2="150" stroke="#0f172a" stroke-opacity="0.14" stroke-width="4.5" stroke-linecap="round" />
-              <line id="strutLine" x1="86" y1="74" x2="276" y2="148" stroke="url(#strutSteelGrad)" stroke-width="4" stroke-linecap="round" />
-              <circle id="pinD" cx="86" cy="74" r="4.5" fill="url(#pinGoldGrad)" stroke="#09172a" stroke-width="1.4" />
-              <text id="labelD" x="93" y="69" font-size="11.5" font-weight="800" fill="#09172a">D</text>
-              <circle id="pinC" cx="276" cy="148" r="4.5" fill="url(#pinGoldGrad)" stroke="#09172a" stroke-width="1.4" />
-              <text id="labelC" x="276" y="139" font-size="11.5" font-weight="800" fill="#09172a" text-anchor="middle">C</text>
+            <g id="part-strutDC" class="interactive-part" tabindex="0" role="button" aria-label="Two-force strut DC" filter="url(#memberElevation)">
+              <line id="strutShadow" x1="88" y1="76" x2="278" y2="150" stroke="#0f172a" stroke-opacity="0.16" stroke-width="6.5" stroke-linecap="round" />
+              <line id="strutLine" x1="86" y1="74" x2="276" y2="148" stroke="url(#strutSteelGrad)" stroke-width="4.8" stroke-linecap="round" />
+              <line id="strutHighlight" x1="86" y1="73.2" x2="276" y2="147.2" stroke="#e0f2fe" stroke-width="1.1" stroke-linecap="round" opacity="0.65" />
+              <circle id="pinDPlate" cx="86" cy="74" r="6.2" fill="#475569" stroke="#09172a" stroke-width="1.1" />
+              <circle id="pinD" cx="86" cy="74" r="4.2" fill="url(#pinGoldGrad)" stroke="#09172a" stroke-width="1.4" />
+              <text id="labelD" x="94" y="69" font-size="11.5" font-weight="800" fill="#09172a">D</text>
+              <circle id="pinCPlate" cx="276" cy="148" r="6.2" fill="#475569" stroke="#09172a" stroke-width="1.1" />
+              <circle id="pinC" cx="276" cy="148" r="4.2" fill="url(#pinGoldGrad)" stroke="#09172a" stroke-width="1.4" />
+              <text id="labelC" x="276" y="138" font-size="11.5" font-weight="800" fill="#09172a" text-anchor="middle">C</text>
             </g>
 
             <!-- Boom AB -->
-            <g id="part-boomAB" class="interactive-part" tabindex="0" role="button" aria-label="Crane boom AB">
-              <rect id="boomShadow" x="88" y="161" width="285" height="3.5" rx="1.5" fill="#0f172a" opacity="0.14" />
-              <rect id="boomRect" x="86" y="148" width="285" height="12" fill="url(#boomSteelGrad)" stroke="#0f172a" stroke-width="1.5" />
-              <circle cx="86" cy="154" r="4" fill="#ffffff" stroke="#09172a" stroke-width="1.5" />
-              <text x="94" y="175" font-size="11.5" font-weight="800" fill="#09172a">A</text>
+            <g id="part-boomAB" class="interactive-part" tabindex="0" role="button" aria-label="Crane boom AB" filter="url(#memberElevation)">
+              <ellipse id="boomShadow" cx="228" cy="165" rx="142" ry="3.5" fill="url(#groundContactShadow)" />
+              <rect id="boomRect" x="86" y="148" width="285" height="12" rx="1" fill="url(#boomSteelGrad)" stroke="#0f172a" stroke-width="1.5" />
+              <rect id="boomGrainOverlay" x="86" y="148" width="285" height="12" fill="url(#boomGrain)" pointer-events="none" />
+              <line id="boomHighlight" x1="88" y1="149.4" x2="369" y2="149.4" stroke="#fef9c3" stroke-width="1" opacity="0.65" />
+              <circle cx="86" cy="154" r="4.4" fill="url(#pinGoldGrad)" stroke="#09172a" stroke-width="1.5" />
+              <text x="95" y="176" font-size="11.5" font-weight="800" fill="#09172a">A</text>
             </g>
 
             <!-- Section E -->
             <g id="part-sectionE" class="interactive-part" tabindex="0" role="button" aria-label="Section E along boom AB">
+              <line id="sectionEHalo" x1="181" y1="136" x2="181" y2="174" stroke="#ffffff" stroke-width="3.6" stroke-opacity="0.75" />
               <line id="sectionELine" x1="181" y1="136" x2="181" y2="174" stroke="#0369a1" stroke-width="2" stroke-dasharray="4 2" />
               <text id="sectionELabel" x="181" y="131" font-size="11.5" font-weight="800" fill="#0369a1" text-anchor="middle">E</text>
             </g>
 
             <!-- Load W at B -->
-            <g id="part-loadW" class="interactive-part" tabindex="0" role="button" aria-label="Suspended engine load W at B">
-              <line id="loadStem" x1="362" y1="160" x2="362" y2="188" stroke="#0f172a" stroke-width="2" />
+            <g id="part-loadW" class="interactive-part" tabindex="0" role="button" aria-label="Suspended engine load W at B" filter="url(#memberElevation)">
+              <circle cx="362" cy="154" r="3.4" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.1" />
+              <line id="loadStem" x1="362" y1="158" x2="362" y2="188" stroke="#0f172a" stroke-width="2.1" />
               <polygon id="loadHead" points="362,195 357.5,187 366.5,187" fill="#991b1b" />
-              <text id="labelB" x="362" y="177" font-size="11.5" font-weight="800" fill="#09172a">B</text>
+              <text id="labelB" x="369" y="176" font-size="11.5" font-weight="800" fill="#09172a">B</text>
               <text id="svgWeightText" x="362" y="210" font-size="11" font-weight="800" fill="#991b1b" text-anchor="middle">W</text>
             </g>
 
@@ -791,22 +837,32 @@
         const yD = Math.max(54, 148 - strutPxRise);
 
         const boomRect = byId("boomRect");
+        const boomGrain = byId("boomGrainOverlay");
+        const boomHighlight = byId("boomHighlight");
         const boomShadow = byId("boomShadow");
         const boomWidth = Math.max(20, xB - startX + 9);
-        if (boomRect) {
-          boomRect.setAttribute("width", boomWidth.toFixed(1));
-        }
+        if (boomRect) boomRect.setAttribute("width", boomWidth.toFixed(1));
+        if (boomGrain) boomGrain.setAttribute("width", boomWidth.toFixed(1));
+        if (boomHighlight) boomHighlight.setAttribute("x2", (startX + boomWidth - 2).toFixed(1));
         if (boomShadow) {
-          boomShadow.setAttribute("width", boomWidth.toFixed(1));
+          boomShadow.setAttribute("cx", (startX + boomWidth * 0.5).toFixed(1));
+          boomShadow.setAttribute("rx", (boomWidth * 0.5).toFixed(1));
         }
 
         const strutLine = byId("strutLine");
+        const strutHighlight = byId("strutHighlight");
         const strutShadow = byId("strutShadow");
         if (strutLine) {
           strutLine.setAttribute("x1", String(startX));
           strutLine.setAttribute("y1", yD.toFixed(1));
           strutLine.setAttribute("x2", xC.toFixed(1));
           strutLine.setAttribute("y2", "148");
+        }
+        if (strutHighlight) {
+          strutHighlight.setAttribute("x1", String(startX));
+          strutHighlight.setAttribute("y1", (yD - 0.8).toFixed(1));
+          strutHighlight.setAttribute("x2", xC.toFixed(1));
+          strutHighlight.setAttribute("y2", "147.2");
         }
         if (strutShadow) {
           strutShadow.setAttribute("x1", String(startX + 2));
@@ -816,29 +872,44 @@
         }
 
         const pinD = byId("pinD");
+        const pinDPlate = byId("pinDPlate");
         const labelD = byId("labelD");
         if (pinD) {
           pinD.setAttribute("cx", String(startX));
           pinD.setAttribute("cy", yD.toFixed(1));
         }
+        if (pinDPlate) {
+          pinDPlate.setAttribute("cx", String(startX));
+          pinDPlate.setAttribute("cy", yD.toFixed(1));
+        }
         if (labelD) {
-          labelD.setAttribute("x", String(startX + 7));
+          labelD.setAttribute("x", String(startX + 8));
           labelD.setAttribute("y", (yD - 5).toFixed(1));
         }
 
         const pinC = byId("pinC");
+        const pinCPlate = byId("pinCPlate");
         const labelC = byId("labelC");
         if (pinC) {
           pinC.setAttribute("cx", xC.toFixed(1));
           pinC.setAttribute("cy", "148");
         }
+        if (pinCPlate) {
+          pinCPlate.setAttribute("cx", xC.toFixed(1));
+          pinCPlate.setAttribute("cy", "148");
+        }
         if (labelC) {
           labelC.setAttribute("x", xC.toFixed(1));
-          labelC.setAttribute("y", "139");
+          labelC.setAttribute("y", "138");
         }
 
+        const sectionEHalo = byId("sectionEHalo");
         const sectionELine = byId("sectionELine");
         const sectionELabel = byId("sectionELabel");
+        if (sectionEHalo) {
+          sectionEHalo.setAttribute("x1", xE.toFixed(1));
+          sectionEHalo.setAttribute("x2", xE.toFixed(1));
+        }
         if (sectionELine && sectionELabel) {
           sectionELine.setAttribute("x1", xE.toFixed(1));
           sectionELine.setAttribute("x2", xE.toFixed(1));
@@ -860,7 +931,7 @@
           );
         }
         if (labelB) {
-          labelB.setAttribute("x", xB.toFixed(1));
+          labelB.setAttribute("x", (xB + 7).toFixed(1));
         }
         if (svgWeightText) {
           svgWeightText.setAttribute("x", xB.toFixed(1));
