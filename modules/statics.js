@@ -5,20 +5,26 @@ MODULE_GROUPS.statics = [
   {
     id: "srb-01",
     course: "statics",
-    moduleNumber: "Module 01",
-    title: "Effective Study Methods for Statics & Mechanics",
-    youtubeId: "TjPFZaMe2yw",
-    description: "Applies cognitive science principles from a TED-Ed study guide on active recall, interleaving, and spaced repetition to retaining statics and mechanics of materials problem-solving workflows, equilibrium equations, and design checks in kN, N, mm, and MPa.",
+    moduleNumber: "Chapter 1",
+    title: "Engineering Mechanics Principles of Statics",
+    youtubeId: "s7aYAhDnQyw",
+    description: "Statics of rigid bodies lecture covering core equilibrium principles, force systems, and support reaction concepts in SI metric units. Video credit: CE Box via YouTube. Shared for educational reference.",
+    credits: "Video credit: CE Box via YouTube. Shared for educational reference.",
     formulas: [
       {
-        name: "Static Equilibrium (2D Force & Moment)",
-        equation: "$\\sum F_x = 0, \\quad \\sum F_y = 0, \\quad \\sum M_O = 0$",
-        note: "Forces in $\\text{kN}$ or $\\text{N}$ and moments in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{mm}$ must hold across interleaved problem types during active recall."
+        name: "Force Equilibrium — Horizontal",
+        equation: "$\\sum F_x = 0$",
+        note: "Sum of horizontal force components in $\\text{kN}$ or $\\text{N}$ ($1\\text{ kN} = 1{,}000\\text{ N}$)."
       },
       {
-        name: "Axial Normal Stress",
-        equation: "$\\sigma = \\dfrac{P}{A}$",
-        note: "Normal stress $\\sigma$ in $\\text{MPa}$ ($\\text{N/mm}^2$), axial load $P$ in $\\text{N}$, and cross-sectional area $A$ in $\\text{mm}^2$."
+        name: "Force Equilibrium — Vertical",
+        equation: "$\\sum F_y = 0$",
+        note: "Sum of vertical force components in $\\text{kN}$ or $\\text{N}$."
+      },
+      {
+        name: "Moment Equilibrium",
+        equation: "$\\sum M_O = 0$",
+        note: "Sum of moments about point $O$ in $\\text{kN}\\cdot\\text{m}$ or $\\text{N}\\cdot\\text{mm}$."
       }
     ]
   }
