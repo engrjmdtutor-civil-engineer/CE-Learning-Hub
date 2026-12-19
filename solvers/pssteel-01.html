@@ -668,8 +668,14 @@
             aria-label="Side elevation and front elevation of wide-flange steel column with bottom-clipped gusset bracket attached by two vertical fillet welds of length b, carrying eccentric downward load P at distance a."
           >
             <defs>
+              <linearGradient id="studioBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="84%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#eef2f6" />
+              </linearGradient>
+
               <pattern id="draftGrid" width="16" height="16" patternUnits="userSpaceOnUse">
-                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#eef2f6" stroke-width="0.9" />
+                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#e2e8f0" stroke-width="0.65" opacity="0.65" />
               </pattern>
 
               <!-- Realistic mill-scale fillet weld bead texture -->
@@ -690,9 +696,9 @@
               </linearGradient>
 
               <linearGradient id="columnFlangeHighlight" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
                 <stop offset="50%" stop-color="#ffffff" stop-opacity="0.04" />
-                <stop offset="100%" stop-color="#0a192f" stop-opacity="0.24" />
+                <stop offset="100%" stop-color="#0a192f" stop-opacity="0.26" />
               </linearGradient>
 
               <linearGradient id="columnFrontGrad" x1="0" y1="0" x2="1" y2="0">
@@ -722,10 +728,11 @@
               </linearGradient>
 
               <!-- Subtle concrete footing / datum depth -->
-              <linearGradient id="datumShadow" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0a192f" stop-opacity="0.22" />
+              <radialGradient id="datumShadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0a192f" stop-opacity="0.26" />
+                <stop offset="70%" stop-color="#0a192f" stop-opacity="0.09" />
                 <stop offset="100%" stop-color="#0a192f" stop-opacity="0" />
-              </linearGradient>
+              </radialGradient>
 
               <filter id="steelDropShadow" x="-12%" y="-12%" width="132%" height="132%">
                 <feDropShadow dx="2" dy="3.2" stdDeviation="2.1" flood-color="#0a192f" flood-opacity="0.22" />
@@ -736,11 +743,12 @@
               </filter>
             </defs>
 
+            <rect x="0" y="0" width="510" height="258" fill="url(#studioBg)" />
             <rect x="0" y="0" width="510" height="258" fill="url(#draftGrid)" />
 
             <!-- Grounded datum shadow under column bases -->
-            <ellipse cx="57" cy="229" rx="38" ry="4.5" fill="url(#datumShadow)" />
-            <ellipse cx="354" cy="229" rx="52" ry="4.5" fill="url(#datumShadow)" />
+            <ellipse cx="57" cy="228.5" rx="40" ry="5" fill="url(#datumShadow)" />
+            <ellipse cx="354" cy="228.5" rx="54" ry="5" fill="url(#datumShadow)" />
 
             <!-- Coordinate Axes -->
             <line x1="12" y1="28" x2="36" y2="28" stroke="#1e56a0" stroke-width="1.7" />
@@ -1360,7 +1368,7 @@
         byId("svgFrontWeb").setAttribute("y", yTop);
         byId("svgFrontWeb").setAttribute("height", weldPxH);
 
-        // Front-view fillet weld throat triangles aligned to plate top & bottom
+        // Front-view fillet weld throat wedges aligned to plate top & bottom
         const filletsLayer = byId("svgFrontFillets");
         filletsLayer.replaceChildren();
         const leg = Math.min(7, weldPxH * 0.12);
