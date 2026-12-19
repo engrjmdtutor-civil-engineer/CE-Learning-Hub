@@ -286,7 +286,8 @@
   <!-- KaTeX must load before app.js renders any math -->
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <script defer src="data.js"></script>
+  <script defer src="modules/strength.js"></script> <!-- initializes MODULE_GROUPS if needed -->
+  <script defer src="data.js"></script>             <!-- builds MODULES_DATA & DATA_INDEXES -->
   <script defer src="app.js"></script>
 
   <!-- Small progressive enhancements that don't depend on app.js internals -->
