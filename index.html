@@ -286,8 +286,16 @@
   <!-- KaTeX must load before app.js renders any math -->
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <script defer src="modules/strength.js"></script> <!-- initializes MODULE_GROUPS if needed -->
-  <script defer src="data.js"></script>             <!-- builds MODULES_DATA & DATA_INDEXES -->
+  <!-- 1) data.js defines MODULE_GROUPS and the shared names -->
+  <script defer src="data.js"></script>
+  <!-- 2) course files fill MODULE_GROUPS.<course> -->
+  <script defer src="modules/strength.js"></script>
+  <script defer src="modules/steel.js"></script>
+  <script defer src="modules/hydraulics.js"></script>
+  <script defer src="modules/statics.js"></script>
+  <script defer src="modules/theory.js"></script>
+  <script defer src="modules/concrete.js"></script>
+  <!-- 3) app.js reads the finished indexes -->
   <script defer src="app.js"></script>
 
   <!-- Small progressive enhancements that don't depend on app.js internals -->
