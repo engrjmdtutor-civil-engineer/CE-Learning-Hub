@@ -542,20 +542,89 @@
             aria-label="Cantilever beam fixed at left support A with triangular distributed load peaking at w_A at A, tapering to zero at free end B, and cut section C."
           >
             <defs>
-              <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.4" />
-              </pattern>
-              <linearGradient id="beamSteelGrad" x1="0" y1="0" x2="0" y2="1">
+              <!-- Studio engineering backdrop -->
+              <linearGradient id="studioBackdrop" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#f1f5f9" />
-                <stop offset="50%" stop-color="#cbd5e1" />
+                <stop offset="78%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+
+              <!-- Concrete / masonry wall body -->
+              <linearGradient id="concreteWallGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#94a3b8" />
+                <stop offset="45%" stop-color="#cbd5e1" />
+                <stop offset="85%" stop-color="#e2e8f0" />
                 <stop offset="100%" stop-color="#94a3b8" />
               </linearGradient>
-              <linearGradient id="loadEnvelopeGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="rgba(250, 204, 21, 0.34)" />
-                <stop offset="100%" stop-color="rgba(250, 204, 21, 0.06)" />
+
+              <!-- Brushed structural steel plate -->
+              <linearGradient id="steelPlateGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#475569" />
+                <stop offset="35%" stop-color="#94a3b8" />
+                <stop offset="70%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#1e293b" />
               </linearGradient>
+
+              <!-- Wide-flange / structural steel beam flange shading (lit from top-left) -->
+              <linearGradient id="beamSteelGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="18%" stop-color="#e2e8f0" />
+                <stop offset="50%" stop-color="#cbd5e1" />
+                <stop offset="85%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#64748b" />
+              </linearGradient>
+
+              <!-- Recessed steel web channel -->
+              <linearGradient id="beamWebGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="35%" stop-color="#94a3b8" />
+                <stop offset="85%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+
+              <!-- Top 3D perspective bevel of steel flange -->
+              <linearGradient id="beamTopBevelGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f1f5f9" />
+                <stop offset="50%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+
+              <!-- Distributed load wedge gradient -->
+              <linearGradient id="loadEnvelopeGrad" x1="0" y1="0" x2="1" y2="0.35">
+                <stop offset="0%" stop-color="#facc15" stop-opacity="0.46" />
+                <stop offset="55%" stop-color="#fde047" stop-opacity="0.24" />
+                <stop offset="100%" stop-color="#fef08a" stop-opacity="0.06" />
+              </linearGradient>
+
+              <!-- Ground / ambient contact shadow -->
+              <radialGradient id="ambientGroundShadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0f172a" stop-opacity="0.28" />
+                <stop offset="65%" stop-color="#0f172a" stop-opacity="0.1" />
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+              </radialGradient>
+
+              <!-- Fine architectural wall hatching -->
+              <pattern id="wallHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="7" stroke="#334155" stroke-width="1.2" stroke-opacity="0.55" />
+                <line x1="3.5" y1="0" x2="3.5" y2="7" stroke="#f8fafc" stroke-width="0.6" stroke-opacity="0.35" />
+              </pattern>
+
+              <!-- Subtle 3D elevation drop shadow -->
+              <filter id="beamCastShadow" x="-10%" y="-15%" width="125%" height="145%">
+                <feDropShadow dx="1.5" dy="3" stdDeviation="2.2" flood-color="#0a192f" flood-opacity="0.18" />
+              </filter>
+
+              <filter id="badgeDropShadow" x="-15%" y="-15%" width="130%" height="140%">
+                <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#0a192f" flood-opacity="0.25" />
+              </filter>
             </defs>
 
+            <!-- Studio Backdrop Card -->
+            <rect x="0" y="0" width="460" height="250" rx="8" fill="url(#studioBackdrop)" />
+            <!-- Subtle engineering grid lines -->
+            <line x1="86" y1="180" x2="438" y2="180" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2,3" />
+
+            <!-- Coordinate Axes -->
             <line x1="16" y1="42" x2="46" y2="42" stroke="#164687" stroke-width="2" stroke-linecap="round" />
             <polygon points="50,42 42,38 42,46" fill="#164687" />
             <text x="54" y="46" font-size="11.5" font-weight="800" fill="#164687">+x</text>
@@ -564,13 +633,32 @@
             <polygon points="16,10 12,18 20,18" fill="#164687" />
             <text x="22" y="18" font-size="11.5" font-weight="800" fill="#164687">+y</text>
 
-            <!-- Fixed Support A (Anchored Datum) -->
-            <g id="part-supportA" class="interactive-part" tabindex="0" role="button" aria-label="Fixed support A">
-              <ellipse cx="77" cy="176" rx="18" ry="3.2" fill="#0f172a" opacity="0.16" />
-              <rect x="74" y="76" width="12" height="96" rx="2" fill="#0a192f" />
-              <rect x="76" y="78" width="8" height="92" rx="1" fill="#94a3b8" />
-              <rect x="62" y="76" width="12" height="96" rx="1" fill="url(#wallHatch)" opacity="0.88" />
-              <text x="53" y="128" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
+            <!-- Fixed Support A (3D Extruded Concrete Pier & Steel Embedment Plate) -->
+            <g id="part-supportA" class="interactive-part" tabindex="0" role="button" aria-label="Fixed support A" filter="url(#beamCastShadow)">
+              <!-- Ground contact shadow beneath pier -->
+              <ellipse cx="75" cy="177" rx="24" ry="4" fill="url(#ambientGroundShadow)" />
+              <!-- 3D Top perspective face of concrete pier -->
+              <polygon points="60,76 64,72.5 89,72.5 86,76" fill="#e2e8f0" stroke="#334155" stroke-width="0.9" />
+              <!-- Concrete pier body -->
+              <rect x="60" y="76" width="26" height="96" rx="1.5" fill="url(#concreteWallGrad)" stroke="#1e293b" stroke-width="1.2" />
+              <!-- Diagonal section hatching on wall -->
+              <rect x="60.6" y="76.6" width="14" height="94.8" fill="url(#wallHatch)" />
+              <!-- Specular left highlight on pier -->
+              <line x1="61.2" y1="77" x2="61.2" y2="171" stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.65" />
+              <!-- Heavy steel embedment sleeve / flange collar -->
+              <rect x="74" y="76" width="12" height="96" rx="1" fill="url(#steelPlateGrad)" stroke="#0a192f" stroke-width="1.2" />
+              <!-- Top & bottom anchor bolt plates -->
+              <rect x="76.5" y="83" width="7" height="12" rx="1" fill="#cbd5e1" stroke="#0f172a" stroke-width="0.8" />
+              <circle cx="80" cy="86.5" r="1.2" fill="#0f172a" />
+              <circle cx="80" cy="91.5" r="1.2" fill="#0f172a" />
+              <rect x="76.5" y="153" width="7" height="12" rx="1" fill="#cbd5e1" stroke="#0f172a" stroke-width="0.8" />
+              <circle cx="80" cy="156.5" r="1.2" fill="#0f172a" />
+              <circle cx="80" cy="161.5" r="1.2" fill="#0f172a" />
+              <!-- Gusset collar around beam root -->
+              <rect x="75" y="111" width="11" height="26" rx="1" fill="#475569" stroke="#0a192f" stroke-width="1" />
+              <circle cx="80.5" cy="113.5" r="1.1" fill="#facc15" />
+              <circle cx="80.5" cy="134.5" r="1.1" fill="#facc15" />
+              <text x="51" y="128" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
             </g>
 
             <!-- Dynamic Beam Body, Load Envelope, Arrows, Cut C & Labels -->
@@ -578,6 +666,11 @@
 
             <!-- Dynamic Dimension Lines & Labels -->
             <line id="svg-dim-base" x1="86" y1="196" x2="416" y2="196" stroke="#0a192f" stroke-width="1.4" />
+            <!-- Precision end-ticks along dimension baseline -->
+            <line x1="86" y1="192.5" x2="86" y2="199.5" stroke="#0a192f" stroke-width="1.5" />
+            <line id="svg-dim-c-endtick" x1="196" y1="192.5" x2="196" y2="199.5" stroke="#0a192f" stroke-width="1.5" />
+            <line id="svg-dim-b-endtick" x1="416" y1="192.5" x2="416" y2="199.5" stroke="#0a192f" stroke-width="1.5" />
+
             <line x1="86" y1="176" x2="86" y2="202" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
             <line id="svg-dim-c-tick" x1="196" y1="136" x2="196" y2="202" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
             <line id="svg-dim-b-tick" x1="416" y1="136" x2="416" y2="202" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
@@ -731,45 +824,94 @@
         if (dyn) {
           const frag = document.createDocumentFragment();
 
-          // Ground shadow under beam
+          // Soft projected shadow under cantilever span
           frag.appendChild(
-            createSvg("rect", {
-              x: String(xStart + 2),
-              y: String(yBeamTop + 16),
-              width: beamWidth.toFixed(1),
-              height: "3.5",
-              rx: "1.5",
-              fill: "#0f172a",
-              opacity: "0.14"
+            createSvg("ellipse", {
+              cx: (xStart + beamWidth * 0.5).toFixed(1),
+              cy: "177",
+              rx: (beamWidth * 0.48).toFixed(1),
+              ry: "3.4",
+              fill: "url(#ambientGroundShadow)"
             })
           );
 
-          // Interactive Beam Span AB
+          // Interactive Beam Span AB (3D-beveled wide-flange steel beam)
           const beamGroup = createSvg("g", {
             id: "part-beamAB",
             class: "interactive-part",
             tabindex: "0",
             role: "button",
-            "aria-label": "Cantilever beam AB"
+            "aria-label": "Cantilever beam AB",
+            filter: "url(#beamCastShadow)"
           });
+
+          // Top 3D perspective bevel plane
+          beamGroup.appendChild(
+            createSvg("polygon", {
+              points: `${xStart},${yBeamTop} ${(xStart + 3.5).toFixed(1)},${(yBeamTop - 2.8).toFixed(1)} ${(xEnd + 3.5).toFixed(1)},${(yBeamTop - 2.8).toFixed(1)} ${xEnd.toFixed(1)},${yBeamTop}`,
+              fill: "url(#beamTopBevelGrad)",
+              stroke: "#334155",
+              "stroke-width": "0.8"
+            })
+          );
+
+          // Outer steel body casing
           beamGroup.appendChild(
             createSvg("rect", {
               x: String(xStart),
               y: String(yBeamTop),
               width: beamWidth.toFixed(1),
               height: "16",
-              rx: "2",
-              fill: "#0a192f"
+              rx: "1.5",
+              fill: "url(#beamSteelGrad)",
+              stroke: "#0a192f",
+              "stroke-width": "1.2"
+            })
+          );
+
+          // Recessed I-beam web channel for realistic structural profile
+          beamGroup.appendChild(
+            createSvg("rect", {
+              x: String(xStart + 1),
+              y: String(yBeamTop + 3.4),
+              width: Math.max(4, beamWidth - 2).toFixed(1),
+              height: "9.2",
+              fill: "url(#beamWebGrad)"
+            })
+          );
+
+          // Top & bottom flange inner shadow/highlight lines
+          beamGroup.appendChild(
+            createSvg("line", {
+              x1: String(xStart + 1),
+              y1: String(yBeamTop + 1.2),
+              x2: (xEnd - 1).toFixed(1),
+              y2: String(yBeamTop + 1.2),
+              stroke: "#ffffff",
+              "stroke-width": "0.8",
+              "stroke-opacity": "0.75"
             })
           );
           beamGroup.appendChild(
-            createSvg("rect", {
-              x: String(xStart + 2),
-              y: String(yBeamTop + 2),
-              width: Math.max(4, beamWidth - 4).toFixed(1),
-              height: "12",
-              rx: "1",
-              fill: "url(#beamSteelGrad)"
+            createSvg("line", {
+              x1: String(xStart + 1),
+              y1: String(yBeamTop + 3.4),
+              x2: (xEnd - 1).toFixed(1),
+              y2: String(yBeamTop + 3.4),
+              stroke: "#1e293b",
+              "stroke-width": "0.7",
+              "stroke-opacity": "0.55"
+            })
+          );
+          beamGroup.appendChild(
+            createSvg("line", {
+              x1: String(xStart + 1),
+              y1: String(yBeamTop + 12.6),
+              x2: (xEnd - 1).toFixed(1),
+              y2: String(yBeamTop + 12.6),
+              stroke: "#f8fafc",
+              "stroke-width": "0.7",
+              "stroke-opacity": "0.6"
             })
           );
           frag.appendChild(beamGroup);
@@ -784,12 +926,27 @@
           });
 
           if (hA > 0) {
+            // Load wedge area (anchored 2.8px above top edge so top bevel stays crisp while arrows touch yBeamTop)
             loadGroup.appendChild(
               createSvg("polygon", {
                 points: `${xStart},${yTopA.toFixed(1)} ${xEnd.toFixed(1)},${yBeamTop} ${xStart},${yBeamTop}`,
                 fill: "url(#loadEnvelopeGrad)",
                 stroke: "#164687",
-                "stroke-width": "1.5"
+                "stroke-width": "1.5",
+                "stroke-linejoin": "round"
+              })
+            );
+
+            // Specular highlight along sloped load envelope
+            loadGroup.appendChild(
+              createSvg("line", {
+                x1: String(xStart + 1),
+                y1: (yTopA + 1.2).toFixed(1),
+                x2: (xEnd - 2).toFixed(1),
+                y2: (yBeamTop - 0.8).toFixed(1),
+                stroke: "#fef9c3",
+                "stroke-width": "0.9",
+                "stroke-opacity": "0.8"
               })
             );
 
@@ -800,6 +957,19 @@
               const ayTop = yTopA + t * (yBeamTop - yTopA);
               const ayTip = yBeamTop - 1.5;
               if (ayTip - ayTop >= 2) {
+                // Subtle shadow shaft for dimensional depth
+                loadGroup.appendChild(
+                  createSvg("line", {
+                    x1: (ax + 0.8).toFixed(1),
+                    y1: ayTop.toFixed(1),
+                    x2: (ax + 0.8).toFixed(1),
+                    y2: (ayTip - 2).toFixed(1),
+                    stroke: "#0f172a",
+                    "stroke-width": i === 0 ? "2" : "1.5",
+                    "stroke-opacity": "0.18"
+                  })
+                );
+                // Main crimson force shaft
                 loadGroup.appendChild(
                   createSvg("line", {
                     x1: ax.toFixed(1),
@@ -807,12 +977,14 @@
                     x2: ax.toFixed(1),
                     y2: ayTip.toFixed(1),
                     stroke: "#991b1b",
-                    "stroke-width": i === 0 ? "2" : "1.5"
+                    "stroke-width": i === 0 ? "2.1" : "1.6",
+                    "stroke-linecap": "round"
                   })
                 );
+                // Crisp arrowhead touching top flange
                 loadGroup.appendChild(
                   createSvg("polygon", {
-                    points: `${ax.toFixed(1)},${yBeamTop} ${(ax - 2.6).toFixed(1)},${(yBeamTop - 5).toFixed(1)} ${(ax + 2.6).toFixed(1)},${(yBeamTop - 5).toFixed(1)}`,
+                    points: `${ax.toFixed(1)},${yBeamTop} ${(ax - 2.8).toFixed(1)},${(yBeamTop - 5.4).toFixed(1)} ${(ax + 2.8).toFixed(1)},${(yBeamTop - 5.4).toFixed(1)}`,
                     fill: "#991b1b"
                   })
                 );
@@ -828,7 +1000,10 @@
               width: "102",
               height: "19",
               rx: "5",
-              fill: "#0a192f"
+              fill: "#0a192f",
+              stroke: "#facc15",
+              "stroke-width": "0.8",
+              filter: "url(#badgeDropShadow)"
             })
           );
           const waText = createSvg("text", {
@@ -851,6 +1026,18 @@
             role: "button",
             "aria-label": "Section cut C"
           });
+          // Soft white halo behind dashed cut line for readability over steel web
+          cutGroup.appendChild(
+            createSvg("line", {
+              x1: xC.toFixed(1),
+              y1: (Math.min(yTopC, yBeamTop) - 16).toFixed(1),
+              x2: xC.toFixed(1),
+              y2: "152",
+              stroke: "#ffffff",
+              "stroke-width": "3",
+              "stroke-opacity": "0.7"
+            })
+          );
           cutGroup.appendChild(
             createSvg("line", {
               x1: xC.toFixed(1),
@@ -858,15 +1045,26 @@
               x2: xC.toFixed(1),
               y2: "152",
               stroke: "#991b1b",
-              "stroke-width": "1.6",
+              "stroke-width": "1.7",
               "stroke-dasharray": "4,2"
+            })
+          );
+          // Machined centroid ring & crimson marker at Section C
+          cutGroup.appendChild(
+            createSvg("circle", {
+              cx: xC.toFixed(1),
+              cy: String(yBeamMid),
+              r: "5",
+              fill: "#ffffff",
+              stroke: "#0a192f",
+              "stroke-width": "1"
             })
           );
           cutGroup.appendChild(
             createSvg("circle", {
               cx: xC.toFixed(1),
               cy: String(yBeamMid),
-              r: "3.5",
+              r: "3",
               fill: "#991b1b"
             })
           );
@@ -892,7 +1090,7 @@
           wcLabel.textContent = `w_C = ${fmt(wC, 1)} N/m`;
           frag.appendChild(wcLabel);
 
-          // Interactive Free End B
+          // Interactive Free End B (3D-beveled steel end plate)
           const endGroup = createSvg("g", {
             id: "part-endB",
             class: "interactive-part",
@@ -900,6 +1098,15 @@
             role: "button",
             "aria-label": "Free end B"
           });
+          // 3D depth edge on right tip of beam
+          endGroup.appendChild(
+            createSvg("polygon", {
+              points: `${xEnd.toFixed(1)},${yBeamTop} ${(xEnd + 3.5).toFixed(1)},${(yBeamTop - 2.8).toFixed(1)} ${(xEnd + 3.5).toFixed(1)},${(yBeamTop + 13.2).toFixed(1)} ${xEnd.toFixed(1)},${yBeamTop + 16}`,
+              fill: "#475569",
+              stroke: "#0a192f",
+              "stroke-width": "0.9"
+            })
+          );
           endGroup.appendChild(
             createSvg("rect", {
               x: (xEnd - 2).toFixed(1),
@@ -907,11 +1114,13 @@
               width: "4",
               height: "18",
               rx: "1",
-              fill: "#0a192f"
+              fill: "url(#steelPlateGrad)",
+              stroke: "#0a192f",
+              "stroke-width": "0.9"
             })
           );
           const bLabel = createSvg("text", {
-            x: (xEnd + 6).toFixed(1),
+            x: (xEnd + 7).toFixed(1),
             y: "128",
             "font-size": "11.5",
             "font-weight": "800",
@@ -933,10 +1142,22 @@
           tickC.setAttribute("x2", xC.toFixed(1));
         }
 
+        const endTickC = byId("svg-dim-c-endtick");
+        if (endTickC) {
+          endTickC.setAttribute("x1", xC.toFixed(1));
+          endTickC.setAttribute("x2", xC.toFixed(1));
+        }
+
         const tickB = byId("svg-dim-b-tick");
         if (tickB) {
           tickB.setAttribute("x1", xEnd.toFixed(1));
           tickB.setAttribute("x2", xEnd.toFixed(1));
+        }
+
+        const endTickB = byId("svg-dim-b-endtick");
+        if (endTickB) {
+          endTickB.setAttribute("x1", xEnd.toFixed(1));
+          endTickB.setAttribute("x2", xEnd.toFixed(1));
         }
 
         const aLabel = byId("svg-a-label");
