@@ -179,6 +179,22 @@ const SOLVERS_DATA = [
     summary: "Calculate average compressive and shear stresses along specified planes.",
     url: "solvers/pssom-06.html",
     openInNewTab: false
+  },
+  {
+    id: "pssom-07",
+    course: "strength",
+    title: "Stress P1: Stress in a Pin",
+    summary: "Determining the required diameter of a pin based on allowable stresses",
+    url: "solvers/pssom-07.html",
+    openInNewTab: false
+  },
+  {
+    id: "pssom-08",
+    course: "strength",
+    title: "Stress P1: Stress in a Rod",
+    summary: "Determining the required diameter of a rod based on allowable stresses",
+    url: "solvers/pssom-08.html",
+    openInNewTab: false
   }
 ];
 
