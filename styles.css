@@ -673,8 +673,8 @@ textarea {
 }
 
 .badge-yellow {
-  background: var(--yellow-accent);
-  color: var(--navy-dark);
+  background: var(--navy-dark);
+  color: var(--white);
 }
 
 .video-details h2 {
