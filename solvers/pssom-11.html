@@ -392,6 +392,16 @@
       stroke-linejoin: round;
     }
 
+    .svg-var {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-style: italic;
+    }
+
+    .svg-sub {
+      font-style: normal;
+      font-weight: 700;
+    }
+
     .schematic-tooltip {
       position: absolute;
       z-index: 15;
@@ -878,7 +888,7 @@
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="loadP" aria-label="Applied Axial Load P at End C">
                   <rect id="loadFocusRing" class="focus-ring" x="518" y="103" width="128" height="44" rx="8" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
                   <line id="loadArrow" x1="524" y1="125" x2="604" y2="125" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrowLoad)" />
-                  <text id="loadText" x="572" y="113" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c" class="svg-label-halo">P = 80 kN</text>
+                  <text id="loadText" x="572" y="113" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c" class="svg-label-halo"><tspan class="svg-var">P</tspan><tspan id="loadTextVal"> = 80 kN</tspan></text>
                 </g>
               </g>
 
@@ -888,13 +898,13 @@
                 <line id="dimExtB1" x1="162" y1="93" x2="162" y2="30" stroke="#475569" stroke-width="1.1" />
                 <line x1="402" y1="72" x2="402" y2="30" stroke="#475569" stroke-width="1.1" />
                 <line id="dimLineAB" x1="166" y1="38" x2="398" y2="38" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
-                <text id="dimTextAB" x="282" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="svg-label-halo">L_AB = 400 mm</text>
+                <text id="dimTextAB" x="282" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan><tspan class="svg-sub" dy="3" font-size="9.5">AB</tspan><tspan id="dimTextABVal" dy="-3"> = 400 mm</tspan></text>
 
                 <!-- Rod Length L_BC -->
                 <line id="dimExtB2" x1="162" y1="157" x2="162" y2="218" stroke="#475569" stroke-width="1.1" />
                 <line id="dimExtC2" x1="520" y1="134" x2="520" y2="218" stroke="#475569" stroke-width="1.1" />
                 <line id="dimLineBC" x1="166" y1="210" x2="516" y2="210" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
-                <text id="dimTextBC" x="341" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="svg-label-halo">L_BC = 600 mm</text>
+                <text id="dimTextBC" x="341" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan><tspan class="svg-sub" dy="3" font-size="9.5">BC</tspan><tspan id="dimTextBCVal" dy="-3"> = 600 mm</tspan></text>
               </g>
 
               <!-- Free-Body Diagrams Layer (Fig. 4-6b) -->
@@ -908,7 +918,7 @@
                   <rect x="112" y="280" width="144" height="32" fill="url(#alumGrad)" stroke="#1e40af" stroke-width="1.3" />
                   <line id="fbdTubeLeftArrow" x1="62" y1="296" x2="106" y2="296" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#arrowComp)" />
                   <line id="fbdTubeRightArrow" x1="306" y1="296" x2="262" y2="296" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#arrowComp)" />
-                  <text id="fbdTubeText" x="184" y="330" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">P_AB = -80 kN (Compression)</text>
+                  <text id="fbdTubeText" x="184" y="329" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a"><tspan class="svg-var">P</tspan><tspan class="svg-sub" dy="3" font-size="9">AB</tspan><tspan id="fbdTubeTextVal" dy="-3"> = &minus;80 kN (Compression)</tspan></text>
                   <text id="fbdTubeSub" x="184" y="347" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Tube shortens; B moves right</text>
                 </g>
 
@@ -918,7 +928,7 @@
                   <rect x="412" y="288" width="162" height="15" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="1.3" />
                   <line id="fbdRodLeftArrow" x1="408" y1="295.5" x2="364" y2="295.5" stroke="#b45309" stroke-width="2.6" marker-end="url(#arrowTens)" />
                   <line id="fbdRodRightArrow" x1="578" y1="295.5" x2="622" y2="295.5" stroke="#b45309" stroke-width="2.6" marker-end="url(#arrowTens)" />
-                  <text id="fbdRodText" x="493" y="330" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">P_BC = +80 kN (Tension)</text>
+                  <text id="fbdRodText" x="493" y="329" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e"><tspan class="svg-var">P</tspan><tspan class="svg-sub" dy="3" font-size="9">BC</tspan><tspan id="fbdRodTextVal" dy="-3"> = +80 kN (Tension)</tspan></text>
                   <text id="fbdRodSub" x="493" y="347" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Rod elongates; C moves right rel. to B</text>
                 </g>
               </g>
@@ -1017,7 +1027,7 @@
     </section>
 
     <!-- Lower Results Panel -->
-    <section class="results-panel" aria-labelledby="resultsHeading">
+    <section class="results-panel" id="resultsPanel" aria-labelledby="resultsHeading">
       <div class="results-header">
         <h3 id="resultsHeading">Step-by-Step Engineering Solution</h3>
         <span class="results-sub">Exact SI Unit Consistency ($\text{N}, \text{m}, \text{Pa} \rightarrow \text{mm}$)</span>
@@ -1025,23 +1035,23 @@
 
       <div class="steps-list" id="stepsList"></div>
 
-      <div class="final-grid" aria-label="Final displacement results">
+      <div class="final-grid" id="finalGrid" aria-label="Final displacement results">
         <div class="result-box">
           <span class="result-label">Collar Displacement $\delta_B$</span>
           <span class="result-value" id="resDeltaB">1.143 mm</span>
-          <span class="result-note" id="resDeltaBSub">Tube shortens; moves right (&rarr;)</span>
+          <span class="result-note" id="resDeltaBSub">Tube shortens; moves right ($\rightarrow$)</span>
         </div>
 
         <div class="result-box">
           <span class="result-label">Relative Rod Elongation $\delta_{C/B}$</span>
           <span class="result-value" id="resDeltaCB">3.056 mm</span>
-          <span class="result-note" id="resDeltaCBSub">Rod elongates; moves right (&rarr;)</span>
+          <span class="result-note" id="resDeltaCBSub">Rod elongates; moves right ($\rightarrow$)</span>
         </div>
 
         <div class="result-box">
           <span class="result-label">Total End Displacement $\delta_C$</span>
           <span class="result-value" id="resDeltaC">4.20 mm</span>
-          <span class="result-note" id="resDeltaCSub">0.00420 m to the right (&rarr;)</span>
+          <span class="result-note" id="resDeltaCSub">0.00420 m to the right ($\rightarrow$)</span>
         </div>
       </div>
     </section>
@@ -1073,6 +1083,7 @@
       const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
       const validationBox = document.getElementById("validationBox");
       const stepsList = document.getElementById("stepsList");
+      const finalGrid = document.getElementById("finalGrid");
       const resDeltaB = document.getElementById("resDeltaB");
       const resDeltaBSub = document.getElementById("resDeltaBSub");
       const resDeltaCB = document.getElementById("resDeltaCB");
@@ -1086,11 +1097,13 @@
       let activePartId = null;
 
       function renderMath(root = document.body) {
-        if (typeof window.renderMathInElement === "function") {
+        if (typeof window.renderMathInElement === "function" && root) {
           window.renderMathInElement(root, {
             delimiters: [
               { left: "$$", right: "$$", display: true },
-              { left: "$", right: "$", display: false }
+              { left: "$", right: "$", display: false },
+              { left: "\\(", right: "\\)", display: false },
+              { left: "\\[", right: "\\]", display: true }
             ],
             ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
             throwOnError: false
@@ -1253,27 +1266,27 @@
         const map = {
           supportA: {
             tip: `Fixed Support A: Reaction R_A = ${absP.toFixed(1)} kN`,
-            callout: `<strong>Fixed Support $A$:</strong> Resists the entire axial load $R_A = ${absP.toFixed(2)}\\text{ kN}$ (${s.P >= 0 ? "to the left" : "to the right"}) so $\\delta_A = 0$.`
+            callout: String.raw`<strong>Fixed Support $A$:</strong> Resists the entire axial load $R_A = ${absP.toFixed(2)}\text{ kN}$ (${s.P >= 0 ? "to the left" : "to the right"}) so $\delta_A = 0$.`
           },
           tubeAB: {
             tip: `Aluminum Tube AB: ${tubeMode}, δ_B = ${absDeltaB.toFixed(3)} mm`,
-            callout: `<strong>Aluminum Tube $AB$:</strong> Carries internal axial force $P_{AB} = ${(-s.P).toFixed(2)}\\text{ kN}$ (${tubeMode}). With $A_{\\text{al}} = ${s.Aal}\\text{ mm}^2$ and $E_{\\text{al}} = ${s.Eal}\\text{ GPa}$, collar $B$ moves $${absDeltaB.toFixed(3)}\\text{ mm}$ to the ${dirWord}.`
+            callout: String.raw`<strong>Aluminum Tube $AB$:</strong> Carries internal axial force $P_{AB} = ${(-s.P).toFixed(2)}\text{ kN}$ (${tubeMode}). With $A_{\text{al}} = ${s.Aal}\text{ mm}^2$ and $E_{\text{al}} = ${s.Eal}\text{ GPa}$, collar $B$ moves $${absDeltaB.toFixed(3)}\text{ mm}$ to the ${dirWord}.`
           },
           rodBC: {
             tip: `Steel Rod BC: ${rodMode}, δ_{C/B} = ${Math.abs(s.deltaCB_mm).toFixed(3)} mm`,
-            callout: `<strong>Steel Rod $BC$:</strong> Passes freely inside the tube and carries $P_{BC} = ${s.P.toFixed(2)}\\text{ kN}$ (${rodMode}). With $d_{\\text{st}} = ${s.dst}\\text{ mm}$ ($A_{\\text{st}} = ${s.Ast_mm2.toFixed(2)}\\text{ mm}^2$), end $C$ shifts $${Math.abs(s.deltaCB_mm).toFixed(3)}\\text{ mm}$ to the ${dirWord} relative to $B$.`
+            callout: String.raw`<strong>Steel Rod $BC$:</strong> Passes freely inside the tube and carries $P_{BC} = ${s.P.toFixed(2)}\text{ kN}$ (${rodMode}). With $d_{\text{st}} = ${s.dst}\text{ mm}$ ($A_{\text{st}} = ${s.Ast_mm2.toFixed(2)}\text{ mm}^2$), end $C$ shifts $${Math.abs(s.deltaCB_mm).toFixed(3)}\text{ mm}$ to the ${dirWord} relative to $B$.`
           },
           loadP: {
             tip: `External Load P = ${s.P.toFixed(1)} kN at End C`,
-            callout: `<strong>Applied Load $P = ${s.P.toFixed(2)}\\text{ kN}$:</strong> Applied directly to end $C$ of the steel rod (${s.P > 0 ? "tensile pull to the right" : s.P < 0 ? "compressive push to the left" : "zero load"}).`
+            callout: String.raw`<strong>Applied Load $P = ${s.P.toFixed(2)}\text{ kN}$:</strong> Applied directly to end $C$ of the steel rod (${s.P > 0 ? "tensile pull to the right" : s.P < 0 ? "compressive push to the left" : "zero load"}).`
           },
           fbdTube: {
             tip: `FBD Tube AB: Internal force P_AB = ${(-s.P).toFixed(1)} kN`,
-            callout: `<strong>FBD of Tube $AB$:</strong> Equilibrium of collar $B$ transfers $P_{AB} = ${(-s.P).toFixed(2)}\\text{ kN}$ into the aluminum sleeve, producing $\\delta_B = ${s.deltaB_dir >= 0 ? "+" : ""}${s.deltaB_dir.toFixed(3)}\\text{ mm}$.`
+            callout: String.raw`<strong>FBD of Tube $AB$:</strong> Equilibrium of collar $B$ transfers $P_{AB} = ${(-s.P).toFixed(2)}\text{ kN}$ into the aluminum sleeve, producing $\delta_B = ${s.deltaB_dir >= 0 ? "+" : ""}${s.deltaB_dir.toFixed(3)}\text{ mm}$.`
           },
           fbdRod: {
             tip: `FBD Rod BC: Internal force P_BC = ${s.P.toFixed(1)} kN`,
-            callout: `<strong>FBD of Rod $BC$:</strong> Equilibrium along the steel rod gives $P_{BC} = ${s.P.toFixed(2)}\\text{ kN}$, producing relative deformation $\\delta_{C/B} = ${s.deltaCB_mm >= 0 ? "+" : ""}${s.deltaCB_mm.toFixed(3)}\\text{ mm}$.`
+            callout: String.raw`<strong>FBD of Rod $BC$:</strong> Equilibrium along the steel rod gives $P_{BC} = ${s.P.toFixed(2)}\text{ kN}$, producing relative deformation $\delta_{C/B} = ${s.deltaCB_mm >= 0 ? "+" : ""}${s.deltaCB_mm.toFixed(3)}\text{ mm}$.`
           }
         };
         return map[partId] || map.rodBC;
@@ -1401,14 +1414,14 @@
         document.getElementById("labelC").setAttribute("x", rodRightX);
         document.getElementById("rodLabel").setAttribute("x", (wallX + 28 + rodRightX) / 2);
 
-        // Dimensions
+        // Dimensions (using structured <tspan> subscripts, no raw TeX)
         const dimBX = actualCollarX + 10;
         document.getElementById("dimExtB1").setAttribute("x1", dimBX);
         document.getElementById("dimExtB1").setAttribute("x2", dimBX);
         document.getElementById("dimLineAB").setAttribute("x1", dimBX + 4);
         document.getElementById("dimLineAB").setAttribute("x2", wallX - 4);
         document.getElementById("dimTextAB").setAttribute("x", (dimBX + wallX) / 2);
-        document.getElementById("dimTextAB").textContent = `L_AB = ${state.Lab} mm`;
+        document.getElementById("dimTextABVal").textContent = ` = ${state.Lab} mm`;
 
         document.getElementById("dimExtB2").setAttribute("x1", dimBX);
         document.getElementById("dimExtB2").setAttribute("x2", dimBX);
@@ -1417,11 +1430,11 @@
         document.getElementById("dimLineBC").setAttribute("x1", dimBX + 4);
         document.getElementById("dimLineBC").setAttribute("x2", rodRightX - 4);
         document.getElementById("dimTextBC").setAttribute("x", (dimBX + rodRightX) / 2);
-        document.getElementById("dimTextBC").textContent = `L_BC = ${state.Lbc} mm`;
+        document.getElementById("dimTextBCVal").textContent = ` = ${state.Lbc} mm`;
 
         // Applied load arrow direction & label
         const loadArrow = document.getElementById("loadArrow");
-        const loadText = document.getElementById("loadText");
+        const loadTextVal = document.getElementById("loadTextVal");
         if (state.P >= 0) {
           loadArrow.setAttribute("x1", "528");
           loadArrow.setAttribute("x2", "608");
@@ -1429,9 +1442,9 @@
           loadArrow.setAttribute("x1", "608");
           loadArrow.setAttribute("x2", "528");
         }
-        loadText.textContent = `P = ${Math.abs(state.P)} kN`;
+        loadTextVal.textContent = ` = ${Math.abs(state.P)} kN`;
 
-        // FBD Arrows
+        // FBD Arrows & structured <tspan> labels
         const fbdTubeLeft = document.getElementById("fbdTubeLeftArrow");
         const fbdTubeRight = document.getElementById("fbdTubeRightArrow");
         const fbdRodLeft = document.getElementById("fbdRodLeftArrow");
@@ -1448,15 +1461,15 @@
           fbdRodRight.setAttribute("x1", "578");
           fbdRodRight.setAttribute("x2", "622");
 
-          document.getElementById("fbdTubeText").textContent = state.P === 0
-            ? "P_AB = 0 kN (No Load)"
-            : `P_AB = -${Math.abs(state.P)} kN (Compression)`;
+          document.getElementById("fbdTubeTextVal").textContent = state.P === 0
+            ? " = 0 kN (No Load)"
+            : ` = \u2212${Math.abs(state.P)} kN (Compression)`;
           document.getElementById("fbdTubeSub").textContent = state.P === 0
             ? "Zero load; no shortening"
             : "Tube shortens; B moves right";
-          document.getElementById("fbdRodText").textContent = state.P === 0
-            ? "P_BC = 0 kN (No Load)"
-            : `P_BC = +${Math.abs(state.P)} kN (Tension)`;
+          document.getElementById("fbdRodTextVal").textContent = state.P === 0
+            ? " = 0 kN (No Load)"
+            : ` = +${Math.abs(state.P)} kN (Tension)`;
           document.getElementById("fbdRodSub").textContent = state.P === 0
             ? "Zero load; no elongation"
             : "Rod elongates; C moves right rel. to B";
@@ -1471,9 +1484,9 @@
           fbdRodRight.setAttribute("x1", "622");
           fbdRodRight.setAttribute("x2", "578");
 
-          document.getElementById("fbdTubeText").textContent = `P_AB = +${Math.abs(state.P)} kN (Tension)`;
+          document.getElementById("fbdTubeTextVal").textContent = ` = +${Math.abs(state.P)} kN (Tension)`;
           document.getElementById("fbdTubeSub").textContent = "Tube elongates; B moves left";
-          document.getElementById("fbdRodText").textContent = `P_BC = -${Math.abs(state.P)} kN (Compression)`;
+          document.getElementById("fbdRodTextVal").textContent = ` = \u2212${Math.abs(state.P)} kN (Compression)`;
           document.getElementById("fbdRodSub").textContent = "Rod shortens; C moves left rel. to B";
         }
       }
@@ -1615,23 +1628,26 @@
 
         // Update Final Cards
         resDeltaB.textContent = `${Math.abs(deltaB_dir_mm).toFixed(3)} mm`;
-        resDeltaBSub.textContent = deltaB_dir_mm > 0
-          ? `Tube shortens; moves right (→)`
+        resDeltaBSub.innerHTML = deltaB_dir_mm > 0
+          ? String.raw`Tube shortens; moves right ($\rightarrow$)`
           : deltaB_dir_mm < 0
-            ? `Tube elongates; moves left (←)`
+            ? String.raw`Tube elongates; moves left ($\leftarrow$)`
             : `No displacement`;
 
         resDeltaCB.textContent = `${Math.abs(deltaCB_mm).toFixed(3)} mm`;
-        resDeltaCBSub.textContent = deltaCB_mm > 0
-          ? `Rod elongates; moves right (→)`
+        resDeltaCBSub.innerHTML = deltaCB_mm > 0
+          ? String.raw`Rod elongates; moves right ($\rightarrow$)`
           : deltaCB_mm < 0
-            ? `Rod shortens; moves left (←)`
+            ? String.raw`Rod shortens; moves left ($\leftarrow$)`
             : `No relative elongation`;
 
         resDeltaC.textContent = `${Math.abs(deltaC_mm).toFixed(2)} mm`;
-        resDeltaCSub.textContent = `${Math.abs(deltaC_m).toFixed(5)} m ${dirWord}`;
+        resDeltaCSub.innerHTML = deltaC_mm === 0
+          ? `0.00000 m (stationary)`
+          : String.raw`${Math.abs(deltaC_m).toFixed(5)} m ${dirWord} ($${dirArrow}$)`;
 
         renderMath(stepsList);
+        renderMath(finalGrid);
       }
 
       // Preset Handlers
