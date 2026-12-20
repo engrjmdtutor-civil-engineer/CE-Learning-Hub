@@ -750,6 +750,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  let suppressNextHashChangeView = null;
+
   navButtons.forEach((btn) => {
     const triggerPrefetch = () => scheduleIntentPrefetch(btn, () => prefetchNeighboringViews(btn));
     btn.addEventListener("pointerenter", triggerPrefetch);
@@ -760,23 +762,29 @@ document.addEventListener("DOMContentLoaded", () => {
       applyImmediateNavState(btn.dataset.view);
     });
 
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (e) => {
       if (!btn.dataset.view) return;
+      e.preventDefault();
       const viewName = btn.dataset.view;
       applyImmediateNavState(viewName);
       const nextHash = `#view-${viewName}`;
       if (window.location.hash !== nextHash) {
-        window.location.hash = nextHash;
-      } else {
-        activateViewByName(viewName, { scrollToTop: true, animate: true });
+        suppressNextHashChangeView = viewName;
+        window.history.replaceState(null, "", nextHash);
       }
+      activateViewByName(viewName, { scrollToTop: true, animate: true });
     });
   });
 
   const handleHashChange = () => {
     const hash = window.location.hash.replace(/^#/, "");
     if (hash.startsWith("view-")) {
-      activateViewByName(hash.slice(5), { scrollToTop: true, animate: true });
+      const viewName = hash.slice(5);
+      if (suppressNextHashChangeView === viewName) {
+        suppressNextHashChangeView = null;
+        return;
+      }
+      activateViewByName(viewName, { scrollToTop: true, animate: true });
     }
   };
   window.addEventListener("hashchange", handleHashChange);
