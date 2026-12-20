@@ -24,7 +24,7 @@
       --surface: #ffffff;
       --border: #cbd5e1;
       --text-main: #0f172a;
-      --text-muted: #334155;
+      --text-muted: #475569;
       --danger: #b91c1c;
       --danger-bg: #fef2f2;
       --radius-lg: 12px;
@@ -311,7 +311,7 @@
     }
 
     .layer-pill[aria-pressed="false"] {
-      opacity: 0.72;
+      opacity: 0.58;
     }
 
     .swatch {
@@ -372,7 +372,7 @@
 
     .svg-interactive {
       cursor: pointer;
-      transition: filter 0.15s ease, opacity 0.15s ease;
+      transition: filter 0.15s ease;
     }
 
     .svg-interactive:hover,
@@ -404,7 +404,7 @@
       font-size: 0.79rem;
       font-weight: 600;
       line-height: 1.35;
-      max-width: 260px;
+      max-width: 250px;
       box-shadow: 0 8px 18px rgba(10, 25, 47, 0.25);
       opacity: 0;
       transform: translateY(4px);
@@ -774,16 +774,16 @@
 
         <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
           <div class="layer-pills">
-            <button type="button" class="layer-pill" data-layer="layer-members" aria-controls="layer-members" aria-pressed="true">
+            <button type="button" class="layer-pill" data-layer="layer-members" aria-pressed="true">
               <span class="swatch" style="background:#3b82f6;"></span>Beam &amp; Posts
             </button>
-            <button type="button" class="layer-pill" data-layer="layer-loads" aria-controls="layer-loads" aria-pressed="true">
+            <button type="button" class="layer-pill" data-layer="layer-loads" aria-pressed="true">
               <span class="swatch" style="background:#dc2626;"></span>Applied Load
             </button>
-            <button type="button" class="layer-pill" data-layer="layer-dims" aria-controls="layer-dims" aria-pressed="true">
+            <button type="button" class="layer-pill" data-layer="layer-dims" aria-pressed="true">
               <span class="swatch" style="background:#0f172a;"></span>Dimensions
             </button>
-            <button type="button" class="layer-pill" data-layer="layer-kinematics" aria-controls="layer-kinematics" aria-pressed="true">
+            <button type="button" class="layer-pill" data-layer="layer-kinematics" aria-pressed="true">
               <span class="swatch" style="background:#1e56a0;"></span>Deflection Triangle
             </button>
           </div>
@@ -896,7 +896,7 @@
                 <!-- Post Height L -->
                 <line x1="526" y1="110" x2="574" y2="110" stroke="#475569" stroke-width="1.1" />
                 <line x1="562" y1="236" x2="574" y2="236" stroke="#475569" stroke-width="1.1" />
-                <line id="dimLineL" x1="566" y1="114" x2="566" y2="232" stroke="#0f172a" stroke-width="1.3" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
+                <line x1="566" y1="114" x2="566" y2="232" stroke="#0f172a" stroke-width="1.3" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
                 <text id="dimTextL" x="574" y="177" text-anchor="start" font-size="11.5" font-weight="700" fill="#0f172a" class="svg-label-halo">300 mm</text>
               </g>
 
@@ -950,7 +950,7 @@
           <strong>Assembly Overview:</strong> Because beam $AB$ is rigid, its displaced centerline remains straight between post tops $A'$ and $B'$. Point $F$ translates by $\delta_B$ plus the proportional triangle ordinate $(\delta_A - \delta_B)(b/L_{AB})$.
         </div>
         <p class="diagram-caption">
-          Tip: Scroll wheel zooms around your cursor; drag canvas to pan; double-click empty canvas to reset; toggle layer pills above to isolate the similar-triangle deflection diagram.
+          Tip: Scroll wheel zooms in/out; drag canvas to pan; toggle layer pills above to isolate the similar-triangle deflection diagram.
         </p>
       </div>
 
@@ -1086,7 +1086,7 @@
       const PRESETS = {
         default: { P: 90, L: 300, a: 200, b: 400, dac: 20, dbd: 40, Est: 200, Eal: 70 },
         midspan: { P: 120, L: 350, a: 300, b: 300, dac: 25, dbd: 45, Est: 200, Eal: 70 },
-        equal: { P: 100, L: 300, a: 350, b: 250, dac: 20, dbd: 40, Est: 200, Eal: 70 }
+        equal: { P: 100, L: 300, a: 444.44, b: 155.56, dac: 20, dbd: 40, Est: 200, Eal: 70 }
       };
 
       const inputs = {
@@ -1112,19 +1112,52 @@
       const schematicCallout = document.getElementById("schematicCallout");
       const schematicTooltip = document.getElementById("schematicTooltip");
 
+      const svgRefs = {
+        postACRect: document.getElementById("postACRect"),
+        postACFocus: document.getElementById("postACFocus"),
+        postBDRect: document.getElementById("postBDRect"),
+        postBDFocus: document.getElementById("postBDFocus"),
+        pinF: document.getElementById("pinF"),
+        labelF: document.getElementById("labelF"),
+        loadArrow: document.getElementById("loadArrow"),
+        loadText: document.getElementById("loadText"),
+        loadFocus: document.getElementById("loadFocus"),
+        dimExtF: document.getElementById("dimExtF"),
+        dimLineA: document.getElementById("dimLineA"),
+        dimTextA: document.getElementById("dimTextA"),
+        dimLineB: document.getElementById("dimLineB"),
+        dimTextB: document.getElementById("dimTextB"),
+        dimTextL: document.getElementById("dimTextL"),
+        triExtF: document.getElementById("triExtF"),
+        triDotF: document.getElementById("triDotF"),
+        triLabelF: document.getElementById("triLabelF"),
+        triTotalSpan: document.getElementById("triTotalSpan"),
+        triSpanB: document.getElementById("triSpanB"),
+        rectBand: document.getElementById("rectBand"),
+        shadedTriangle: document.getElementById("shadedTriangle"),
+        tiltedLine: document.getElementById("tiltedLine"),
+        triDeflLineF: document.getElementById("triDeflLineF"),
+        triTextDeltaA: document.getElementById("triTextDeltaA"),
+        triTextDiff: document.getElementById("triTextDiff"),
+        triTextDeltaB: document.getElementById("triTextDeltaB"),
+        triTextDeltaF: document.getElementById("triTextDeltaF")
+      };
+
+      const KATEX_OPTIONS = {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+        throwOnError: false
+      };
+
       let latestState = null;
       let activePartId = null;
 
       function renderMath(root = document.body) {
         if (typeof window.renderMathInElement === "function") {
-          window.renderMathInElement(root, {
-            delimiters: [
-              { left: "$$", right: "$$", display: true },
-              { left: "$", right: "$", display: false }
-            ],
-            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
-            throwOnError: false
-          });
+          window.renderMathInElement(root, KATEX_OPTIONS);
         }
       }
 
@@ -1155,7 +1188,7 @@
         window.location.href = fallback;
       });
 
-      // Layer Toggles (with active-selection sync)
+      // Layer Toggles
       document.querySelectorAll(".layer-pill").forEach((pill) => {
         pill.addEventListener("click", () => {
           const targetId = pill.getAttribute("data-layer");
@@ -1164,18 +1197,6 @@
           pill.setAttribute("aria-pressed", String(nextPressed));
           if (targetEl) {
             targetEl.classList.toggle("layer-hidden", !nextPressed);
-            if (!nextPressed && activePartId) {
-              const activeEl = targetEl.querySelector(`.svg-interactive[data-part="${activePartId}"]`);
-              if (activeEl) {
-                activePartId = null;
-                document.querySelectorAll(".svg-interactive").forEach((el) => {
-                  el.classList.remove("is-active");
-                  el.setAttribute("aria-pressed", "false");
-                });
-                schematicTooltip.classList.remove("is-visible");
-                updateCallout(null);
-              }
-            }
           }
         });
       });
@@ -1196,46 +1217,29 @@
         zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
       }
 
-      function resetViewTransform() {
-        zoomScale = 1;
-        panX = 0;
-        panY = 0;
-        applyTransform();
-      }
-
-      function setZoom(nextScale, anchorX = null, anchorY = null) {
-        const prevScale = zoomScale;
-        const clamped = Math.min(2.4, Math.max(0.65, nextScale));
-        if (Math.abs(clamped - 1) < 0.02) {
-          resetViewTransform();
-          return;
+      function setZoom(nextScale) {
+        zoomScale = Math.min(2.4, Math.max(0.65, nextScale));
+        if (Math.abs(zoomScale - 1) < 0.02) {
+          zoomScale = 1;
+          panX = 0;
+          panY = 0;
         }
-        if (anchorX !== null && anchorY !== null && prevScale !== clamped) {
-          const ratio = clamped / prevScale;
-          panX = anchorX - (anchorX - panX) * ratio;
-          panY = anchorY - (anchorY - panY) * ratio;
-        }
-        zoomScale = clamped;
         applyTransform();
       }
 
       document.getElementById("zoomInBtn").addEventListener("click", () => setZoom(zoomScale + 0.15));
       document.getElementById("zoomOutBtn").addEventListener("click", () => setZoom(zoomScale - 0.15));
-      zoomResetBtn.addEventListener("click", resetViewTransform);
+      zoomResetBtn.addEventListener("click", () => {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        applyTransform();
+      });
 
       svgViewport.addEventListener("wheel", (e) => {
         e.preventDefault();
-        const rect = svgViewport.getBoundingClientRect();
-        const anchorX = e.clientX - rect.left;
-        const anchorY = e.clientY - rect.top;
-        const delta = e.deltaY < 0 ? 0.12 : -0.12;
-        setZoom(zoomScale + delta, anchorX, anchorY);
+        setZoom(zoomScale + (e.deltaY < 0 ? 0.12 : -0.12));
       }, { passive: false });
-
-      svgViewport.addEventListener("dblclick", (e) => {
-        if (e.target.closest(".svg-interactive")) return;
-        resetViewTransform();
-      });
 
       svgViewport.addEventListener("pointerdown", (e) => {
         if (e.target.closest(".svg-interactive")) return;
@@ -1302,49 +1306,39 @@
           renderMath(schematicCallout);
           return;
         }
-        const info = getPartDetails(partId);
-        schematicCallout.innerHTML = info.callout;
+        schematicCallout.innerHTML = getPartDetails(partId).callout;
         renderMath(schematicCallout);
       }
 
-      function positionTooltipAt(clientX, clientY) {
-        const rect = svgViewport.getBoundingClientRect();
-        const tipW = schematicTooltip.offsetWidth || 220;
-        const tipH = schematicTooltip.offsetHeight || 38;
-        const pad = 8;
-        let x = clientX - rect.left + 12;
-        let y = clientY - rect.top - tipH - 8;
-        if (x + tipW + pad > rect.width) x = rect.width - tipW - pad;
-        if (x < pad) x = pad;
-        if (y < pad) y = clientY - rect.top + 14;
-        if (y + tipH + pad > rect.height) y = Math.max(pad, rect.height - tipH - pad);
-        schematicTooltip.style.left = `${x.toFixed(1)}px`;
-        schematicTooltip.style.top = `${y.toFixed(1)}px`;
-      }
-
-      function showTooltipForElement(el, e = null) {
-        const partId = el.getAttribute("data-part");
-        const info = getPartDetails(partId);
-        schematicTooltip.textContent = info.tip;
-        schematicTooltip.classList.add("is-visible");
-        if (e && typeof e.clientX === "number") {
-          positionTooltipAt(e.clientX, e.clientY);
-          return;
-        }
-        const viewRect = svgViewport.getBoundingClientRect();
-        const elRect = el.getBoundingClientRect();
-        positionTooltipAt(elRect.left + elRect.width / 2, elRect.top + Math.min(24, elRect.height / 2));
-        void viewRect;
+      function clearActivePart() {
+        activePartId = null;
+        interactiveEls.forEach((el) => {
+          el.classList.remove("is-active");
+          el.setAttribute("aria-pressed", "false");
+        });
+        updateCallout(null);
       }
 
       function setActivePart(partId) {
-        activePartId = activePartId === partId ? null : partId;
+        if (activePartId === partId) {
+          clearActivePart();
+          return;
+        }
+        activePartId = partId;
         interactiveEls.forEach((el) => {
           const match = el.getAttribute("data-part") === activePartId;
           el.classList.toggle("is-active", match);
           el.setAttribute("aria-pressed", String(match));
         });
         updateCallout(activePartId);
+      }
+
+      function positionTooltip(e) {
+        const rect = svgViewport.getBoundingClientRect();
+        const x = Math.min(rect.width - 260, Math.max(10, e.clientX - rect.left + 12));
+        const y = Math.min(rect.height - 54, Math.max(10, e.clientY - rect.top - 36));
+        schematicTooltip.style.left = `${x}px`;
+        schematicTooltip.style.top = `${y}px`;
       }
 
       interactiveEls.forEach((el) => {
@@ -1356,72 +1350,60 @@
             setActivePart(partId);
           }
         });
-        el.addEventListener("pointerenter", (e) => showTooltipForElement(el, e));
-        el.addEventListener("pointermove", (e) => {
-          if (schematicTooltip.classList.contains("is-visible")) {
-            positionTooltipAt(e.clientX, e.clientY);
-          }
+        el.addEventListener("pointerenter", (e) => {
+          schematicTooltip.textContent = getPartDetails(partId).tip;
+          schematicTooltip.classList.add("is-visible");
+          positionTooltip(e);
         });
+        el.addEventListener("pointermove", positionTooltip);
         el.addEventListener("pointerleave", () => {
-          schematicTooltip.classList.remove("is-visible");
-        });
-        el.addEventListener("focusin", () => showTooltipForElement(el));
-        el.addEventListener("focusout", () => {
           schematicTooltip.classList.remove("is-visible");
         });
       });
 
-      document.getElementById("resetSelectionBtn").addEventListener("click", () => {
-        activePartId = null;
-        interactiveEls.forEach((el) => {
-          el.classList.remove("is-active");
-          el.setAttribute("aria-pressed", "false");
-        });
-        schematicTooltip.classList.remove("is-visible");
-        updateCallout(null);
-      });
+      document.getElementById("resetSelectionBtn").addEventListener("click", clearActivePart);
 
       // Dynamic SVG Geometry & Deflection Profile Updates
       function updateSvgGeometry(state) {
         const xA = 147;
         const xB = 502;
         const spanPx = xB - xA;
-        const fracA = Math.min(1, Math.max(0, state.a / state.span));
+        const fracA = state.a / state.span;
         const xF = xA + fracA * spanPx;
 
         // Post visual widths scaled mildly with diameter
         const wAC = Math.min(26, Math.max(10, state.dac * 0.65));
         const wBD = Math.min(34, Math.max(12, state.dbd * 0.6));
-        document.getElementById("postACRect").setAttribute("x", (xA - wAC / 2).toFixed(1));
-        document.getElementById("postACRect").setAttribute("width", wAC.toFixed(1));
-        document.getElementById("postACFocus").setAttribute("x", (xA - wAC / 2 - 4).toFixed(1));
-        document.getElementById("postACFocus").setAttribute("width", (wAC + 8).toFixed(1));
+        svgRefs.postACRect.setAttribute("x", (xA - wAC / 2).toFixed(1));
+        svgRefs.postACRect.setAttribute("width", wAC.toFixed(1));
+        svgRefs.postACFocus.setAttribute("x", (xA - wAC / 2 - 4).toFixed(1));
+        svgRefs.postACFocus.setAttribute("width", (wAC + 8).toFixed(1));
 
-        document.getElementById("postBDRect").setAttribute("x", (xB - wBD / 2).toFixed(1));
-        document.getElementById("postBDRect").setAttribute("width", wBD.toFixed(1));
-        document.getElementById("postBDFocus").setAttribute("x", (xB - wBD / 2 - 4).toFixed(1));
-        document.getElementById("postBDFocus").setAttribute("width", (wBD + 8).toFixed(1));
+        svgRefs.postBDRect.setAttribute("x", (xB - wBD / 2).toFixed(1));
+        svgRefs.postBDRect.setAttribute("width", wBD.toFixed(1));
+        svgRefs.postBDFocus.setAttribute("x", (xB - wBD / 2 - 4).toFixed(1));
+        svgRefs.postBDFocus.setAttribute("width", (wBD + 8).toFixed(1));
 
         // Load & Point F horizontal position
-        document.getElementById("pinF").setAttribute("cx", xF.toFixed(1));
-        document.getElementById("labelF").setAttribute("x", xF.toFixed(1));
-        document.getElementById("loadArrow").setAttribute("x1", xF.toFixed(1));
-        document.getElementById("loadArrow").setAttribute("x2", xF.toFixed(1));
-        document.getElementById("loadText").setAttribute("x", xF.toFixed(1));
-        document.getElementById("loadText").textContent = `P = ${cleanZero(state.P)} kN`;
-        document.getElementById("loadFocus").setAttribute("x", (xF - 40).toFixed(1));
+        svgRefs.pinF.setAttribute("cx", xF.toFixed(1));
+        svgRefs.labelF.setAttribute("x", xF.toFixed(1));
+        svgRefs.loadArrow.setAttribute("x1", xF.toFixed(1));
+        svgRefs.loadArrow.setAttribute("x2", xF.toFixed(1));
+        svgRefs.loadText.setAttribute("x", xF.toFixed(1));
+        svgRefs.loadText.textContent = `P = ${state.P} kN`;
+        svgRefs.loadFocus.setAttribute("x", (xF - 40).toFixed(1));
 
         // Top dimension lines
-        document.getElementById("dimExtF").setAttribute("x1", xF.toFixed(1));
-        document.getElementById("dimExtF").setAttribute("x2", xF.toFixed(1));
-        document.getElementById("dimLineA").setAttribute("x2", Math.max(xA + 4, xF - 4).toFixed(1));
-        document.getElementById("dimTextA").setAttribute("x", ((xA + xF) / 2).toFixed(1));
-        document.getElementById("dimTextA").textContent = `${state.a} mm`;
+        svgRefs.dimExtF.setAttribute("x1", xF.toFixed(1));
+        svgRefs.dimExtF.setAttribute("x2", xF.toFixed(1));
+        svgRefs.dimLineA.setAttribute("x2", Math.max(xA + 4, xF - 4).toFixed(1));
+        svgRefs.dimTextA.setAttribute("x", ((xA + xF) / 2).toFixed(1));
+        svgRefs.dimTextA.textContent = `${state.a} mm`;
 
-        document.getElementById("dimLineB").setAttribute("x1", Math.min(xB - 4, xF + 4).toFixed(1));
-        document.getElementById("dimTextB").setAttribute("x", ((xF + xB) / 2).toFixed(1));
-        document.getElementById("dimTextB").textContent = `${state.b} mm`;
-        document.getElementById("dimTextL").textContent = `${state.L} mm`;
+        svgRefs.dimLineB.setAttribute("x1", Math.min(xB - 4, xF + 4).toFixed(1));
+        svgRefs.dimTextB.setAttribute("x", ((xF + xB) / 2).toFixed(1));
+        svgRefs.dimTextB.textContent = `${state.b} mm`;
+        svgRefs.dimTextL.textContent = `${state.L} mm`;
 
         // Deflection triangle diagram (scaled visually)
         const baseY = 316;
@@ -1436,33 +1418,31 @@
         const yF = baseY + dropF;
         const minDropY = Math.min(yA, yB);
 
-        document.getElementById("triExtF").setAttribute("x1", xF.toFixed(1));
-        document.getElementById("triExtF").setAttribute("x2", xF.toFixed(1));
-        document.getElementById("triDotF").setAttribute("cx", xF.toFixed(1));
-        document.getElementById("triLabelF").setAttribute("x", (xF - 8).toFixed(1));
-        document.getElementById("triTotalSpan").textContent = `${state.span.toFixed(0)} mm`;
-        document.getElementById("triSpanB").setAttribute("x", ((xF + xB) / 2).toFixed(1));
-        document.getElementById("triSpanB").textContent = `b = ${state.b} mm`;
+        svgRefs.triExtF.setAttribute("x1", xF.toFixed(1));
+        svgRefs.triExtF.setAttribute("x2", xF.toFixed(1));
+        svgRefs.triDotF.setAttribute("cx", xF.toFixed(1));
+        svgRefs.triLabelF.setAttribute("x", (xF - 8).toFixed(1));
+        svgRefs.triTotalSpan.textContent = `${state.span.toFixed(0)} mm`;
+        svgRefs.triSpanB.setAttribute("x", ((xF + xB) / 2).toFixed(1));
+        svgRefs.triSpanB.textContent = `b = ${state.b} mm`;
 
-        document.getElementById("rectBand").setAttribute("points", `${xA},${baseY} ${xB},${baseY} ${xB},${minDropY.toFixed(1)} ${xA},${minDropY.toFixed(1)}`);
-        document.getElementById("shadedTriangle").setAttribute("points", `${xA},${minDropY.toFixed(1)} ${xB},${minDropY.toFixed(1)} ${xB},${yB.toFixed(1)} ${xA},${yA.toFixed(1)}`);
-        document.getElementById("tiltedLine").setAttribute("y1", yA.toFixed(1));
-        document.getElementById("tiltedLine").setAttribute("y2", yB.toFixed(1));
+        svgRefs.rectBand.setAttribute("points", `${xA},${baseY} ${xB},${baseY} ${xB},${minDropY.toFixed(1)} ${xA},${minDropY.toFixed(1)}`);
+        svgRefs.shadedTriangle.setAttribute("points", `${xA},${minDropY.toFixed(1)} ${xB},${minDropY.toFixed(1)} ${xB},${yB.toFixed(1)} ${xA},${yA.toFixed(1)}`);
+        svgRefs.tiltedLine.setAttribute("y1", yA.toFixed(1));
+        svgRefs.tiltedLine.setAttribute("y2", yB.toFixed(1));
 
-        const triLineF = document.getElementById("triDeflLineF");
-        triLineF.setAttribute("x1", xF.toFixed(1));
-        triLineF.setAttribute("x2", xF.toFixed(1));
-        triLineF.setAttribute("y2", Math.max(baseY + 2, yF).toFixed(1));
+        svgRefs.triDeflLineF.setAttribute("x1", xF.toFixed(1));
+        svgRefs.triDeflLineF.setAttribute("x2", xF.toFixed(1));
+        svgRefs.triDeflLineF.setAttribute("y2", Math.max(baseY + 2, yF).toFixed(1));
 
         const diffAbs = Math.abs(state.deltaA_mm - state.deltaB_mm);
-        document.getElementById("triTextDeltaA").innerHTML = `&#948;<tspan dy="2" font-size="8.5">A</tspan><tspan dy="-2"> = ${state.deltaA_mm.toFixed(3)} mm</tspan>`;
-        document.getElementById("triTextDiff").textContent = `Δδ = ${diffAbs.toFixed(3)} mm`;
-        document.getElementById("triTextDeltaB").innerHTML = `&#948;<tspan dy="2" font-size="8.5">B</tspan><tspan dy="-2"> = ${state.deltaB_mm.toFixed(3)} mm</tspan>`;
+        svgRefs.triTextDeltaA.innerHTML = `&#948;<tspan dy="2" font-size="8.5">A</tspan><tspan dy="-2"> = ${state.deltaA_mm.toFixed(3)} mm</tspan>`;
+        svgRefs.triTextDiff.textContent = `Δδ = ${diffAbs.toFixed(3)} mm`;
+        svgRefs.triTextDeltaB.innerHTML = `&#948;<tspan dy="2" font-size="8.5">B</tspan><tspan dy="-2"> = ${state.deltaB_mm.toFixed(3)} mm</tspan>`;
 
-        const triTextF = document.getElementById("triTextDeltaF");
-        triTextF.setAttribute("x", (xF + 8).toFixed(1));
-        triTextF.setAttribute("y", Math.min(396, yF + 18).toFixed(1));
-        triTextF.innerHTML = `&#948;<tspan dy="2" font-size="9">F</tspan><tspan dy="-2"> = ${state.deltaF_mm.toFixed(3)} mm &darr;</tspan>`;
+        svgRefs.triTextDeltaF.setAttribute("x", (xF + 8).toFixed(1));
+        svgRefs.triTextDeltaF.setAttribute("y", Math.min(396, yF + 18).toFixed(1));
+        svgRefs.triTextDeltaF.innerHTML = `&#948;<tspan dy="2" font-size="9">F</tspan><tspan dy="-2"> = ${state.deltaF_mm.toFixed(3)} mm &darr;</tspan>`;
       }
 
       function clearInvalidOutputs() {
@@ -1474,6 +1454,12 @@
         resDeltaBSub.textContent = "Awaiting valid input";
         resDeltaF.textContent = "—";
         resDeltaFSub.textContent = "Awaiting valid input";
+      }
+
+      function failValidation(message) {
+        validationBox.textContent = message;
+        validationBox.classList.add("is-visible");
+        clearInvalidOutputs();
       }
 
       function solve() {
@@ -1488,30 +1474,19 @@
 
         const vals = [P, L, a, b, dac, dbd, Est, Eal];
         if (vals.some((v) => !Number.isFinite(v))) {
-          validationBox.textContent = "Please enter valid numeric values for all fields.";
-          validationBox.classList.add("is-visible");
-          clearInvalidOutputs();
+          failValidation("Please enter valid numeric values for all fields.");
           return;
         }
-
         if (P < 0) {
-          validationBox.textContent = "Applied vertical load P must be non-negative (posts rest in compression without tension anchorage).";
-          validationBox.classList.add("is-visible");
-          clearInvalidOutputs();
+          failValidation("Applied vertical load P must be non-negative (posts rest in compression without tension anchorage).");
           return;
         }
-
         if (a < 0 || b < 0 || a + b <= 0) {
-          validationBox.textContent = "Beam distances a and b must be non-negative with total beam span (a + b) > 0.";
-          validationBox.classList.add("is-visible");
-          clearInvalidOutputs();
+          failValidation("Beam distances a and b must be non-negative with total beam span (a + b) > 0.");
           return;
         }
-
         if (L <= 0 || dac <= 0 || dbd <= 0 || Est <= 0 || Eal <= 0) {
-          validationBox.textContent = "Post length L, diameters d_AC and d_BD, and elastic moduli E_st and E_al must all be strictly greater than zero.";
-          validationBox.classList.add("is-visible");
-          clearInvalidOutputs();
+          failValidation("Post length L, diameters d_AC and d_BD, and elastic moduli E_st and E_al must all be strictly greater than zero.");
           return;
         }
 
@@ -1559,21 +1534,17 @@
           updateCallout(activePartId);
         }
 
-        // Build proportional triangle formula display matching textbook method
-        let proportionHtml = "";
-        if (deltaA_mm >= deltaB_mm) {
-          const diff = cleanZero(deltaA_mm - deltaB_mm);
-          proportionHtml = String.raw`
+        const isADominant = deltaA_mm >= deltaB_mm;
+        const diff = cleanZero(Math.abs(deltaA_mm - deltaB_mm));
+        const proportionHtml = isADominant
+          ? String.raw`
             Since $\delta_A \ge \delta_B$, the differential settlement at $A$ is $\delta_A - \delta_B = ${diff.toFixed(3)}\text{ mm}$. By similar triangles (Fig. 4&ndash;7d):
             $$\delta_F = \delta_B + (\delta_A - \delta_B)\left(\frac{b}{a + b}\right) = ${deltaB_mm.toFixed(3)}\text{ mm} + (${diff.toFixed(3)}\text{ mm})\left(\frac{${b}\text{ mm}}{${span.toFixed(0)}\text{ mm}}\right) = ${deltaF_mm.toFixed(3)}\text{ mm }\downarrow$$
-          `;
-        } else {
-          const diff = cleanZero(deltaB_mm - deltaA_mm);
-          proportionHtml = String.raw`
+          `
+          : String.raw`
             Since $\delta_B > \delta_A$, the differential settlement at $B$ is $\delta_B - \delta_A = ${diff.toFixed(3)}\text{ mm}$. By similar triangles:
             $$\delta_F = \delta_A + (\delta_B - \delta_A)\left(\frac{a}{a + b}\right) = ${deltaA_mm.toFixed(3)}\text{ mm} + (${diff.toFixed(3)}\text{ mm})\left(\frac{${a}\text{ mm}}{${span.toFixed(0)}\text{ mm}}\right) = ${deltaF_mm.toFixed(3)}\text{ mm }\downarrow$$
           `;
-        }
 
         stepsList.innerHTML = String.raw`
           <article class="step-card">
@@ -1625,7 +1596,6 @@
           </article>
         `;
 
-        // Update Final Metric Cards
         resDeltaA.textContent = `${deltaA_mm.toFixed(3)} mm`;
         resDeltaASub.textContent = `Downward (↓) • P_AC = ${Pac_kN.toFixed(2)} kN`;
 
@@ -1641,8 +1611,7 @@
       // Preset Handlers
       presetButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const key = btn.getAttribute("data-preset");
-          const data = PRESETS[key];
+          const data = PRESETS[btn.getAttribute("data-preset")];
           if (!data) return;
 
           Object.keys(data).forEach((k) => {
