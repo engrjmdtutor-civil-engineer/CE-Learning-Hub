@@ -808,7 +808,6 @@
           <div class="schematic-tooltip" id="schematicTooltip" role="tooltip"></div>
           <svg id="assemblySvg" viewBox="0 0 680 390" role="img" aria-label="Interactive engineering diagram of concentric aluminum tube AB and steel rod BC with free-body force diagrams">
             <defs>
-              <!-- Studio lighting & realistic cylindrical metallic gradients -->
               <linearGradient id="bgStageGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stop-color="#f8fafc" />
                 <stop offset="68%" stop-color="#eef3f8" />
@@ -882,24 +881,18 @@
             </defs>
 
             <g id="panZoomGroup">
-              <!-- Subtle backdrop plane & datum centerline -->
               <rect x="20" y="16" width="640" height="206" rx="10" fill="url(#bgStageGrad)" opacity="0.65" />
               <line x1="65" y1="125" x2="625" y2="125" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="10 4 2 4" />
-
-              <!-- Grounded contact shadow beneath the assembly -->
               <ellipse cx="355" cy="176" rx="228" ry="8" fill="url(#contactShadowGrad)" />
 
               <!-- Structural Members Layer -->
               <g id="layer-members" filter="url(#softShadow)">
-                <!-- Fixed Wall Support at A -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="supportA" aria-label="Fixed Wall Support A">
                   <rect class="focus-ring" x="404" y="46" width="44" height="158" rx="6" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
                   <rect x="412" y="54" width="28" height="142" fill="url(#wallGrad)" stroke="#334155" stroke-width="1.5" />
                   <rect x="412" y="54" width="28" height="142" fill="url(#wallHatch)" opacity="0.58" />
-                  <!-- Flange Plate at A -->
                   <rect x="402" y="72" width="10" height="106" rx="2" fill="url(#flangeGrad)" stroke="#1e293b" stroke-width="1.4" />
                   <line x1="404" y1="74" x2="404" y2="176" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1" />
-                  <!-- Anchor Bolts & Specular Caps -->
                   <rect x="394" y="77" width="8" height="12" rx="1.5" fill="url(#collarGrad)" stroke="#334155" stroke-width="1.1" />
                   <circle cx="398" cy="81" r="1.2" fill="#ffffff" opacity="0.7" />
                   <rect x="394" y="161" width="8" height="12" rx="1.5" fill="url(#collarGrad)" stroke="#334155" stroke-width="1.1" />
@@ -907,7 +900,6 @@
                   <text x="387" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#0a192f" class="svg-label-halo">A</text>
                 </g>
 
-                <!-- Aluminum Tube AB -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="tubeAB" aria-label="Aluminum Tube AB">
                   <rect id="tubeFocusRing" class="focus-ring" x="158" y="96" width="248" height="58" rx="5" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
                   <rect id="tubeRect" x="162" y="100" width="240" height="50" fill="url(#alumGrad)" stroke="#1e3a8a" stroke-width="1.5" />
@@ -916,14 +908,11 @@
                   <text id="tubeLabel" x="282" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a" class="svg-label-halo">Aluminum Tube AB</text>
                 </g>
 
-                <!-- Steel Rod BC passing through tube -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="rodBC" aria-label="Steel Rod BC">
                   <rect id="rodFocusRing" class="focus-ring" x="136" y="111" width="388" height="28" rx="5" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <!-- Inner rod segment -->
                   <rect id="rodRect" x="140" y="116" width="380" height="18" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="1.4" />
                   <rect x="140" y="116" width="380" height="18" fill="url(#brushedGrain)" pointer-events="none" />
                   <line x1="141" y1="122" x2="519" y2="122" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1" pointer-events="none" />
-                  <!-- Threaded end & nut + collar at B -->
                   <rect id="collarRect" x="152" y="93" width="10" height="64" rx="2" fill="url(#collarGrad)" stroke="#1e293b" stroke-width="1.4" />
                   <rect id="nutRect" x="142" y="105" width="10" height="40" rx="2" fill="url(#flangeGrad)" stroke="#1e293b" stroke-width="1.3" />
                   <rect x="142" y="105" width="10" height="40" fill="url(#threadGrooves)" pointer-events="none" />
@@ -944,15 +933,13 @@
 
               <!-- Dimensions Layer -->
               <g id="layer-dims">
-                <!-- Tube Length L_AB -->
                 <line id="dimExtB1" x1="162" y1="93" x2="162" y2="30" stroke="#475569" stroke-width="1.1" />
                 <line x1="402" y1="72" x2="402" y2="30" stroke="#475569" stroke-width="1.1" />
                 <line id="dimLineAB" x1="166" y1="38" x2="398" y2="38" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
                 <text id="dimTextAB" x="282" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan><tspan class="svg-sub" dy="3" font-size="9.5">AB</tspan><tspan id="dimTextABVal" dy="-3"> = 400 mm</tspan></text>
 
-                <!-- Rod Length L_BC -->
                 <line id="dimExtB2" x1="162" y1="157" x2="162" y2="218" stroke="#475569" stroke-width="1.1" />
-                <line x1="520" y1="134" x2="520" y2="218" stroke="#475569" stroke-width="1.1" />
+                <line id="dimExtC2" x1="520" y1="134" x2="520" y2="218" stroke="#475569" stroke-width="1.1" />
                 <line id="dimLineBC" x1="166" y1="210" x2="516" y2="210" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
                 <text id="dimTextBC" x="341" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan><tspan class="svg-sub" dy="3" font-size="9.5">BC</tspan><tspan id="dimTextBCVal" dy="-3"> = 600 mm</tspan></text>
               </g>
@@ -962,7 +949,6 @@
                 <rect x="28" y="236" width="624" height="140" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
                 <text x="44" y="256" font-size="11.5" font-weight="800" fill="#0a192f" letter-spacing="0.03em">INTERNAL FORCE FREE-BODY DIAGRAMS</text>
 
-                <!-- FBD Tube AB -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="fbdTube" aria-label="Free Body Diagram of Aluminum Tube AB">
                   <rect class="focus-ring" x="40" y="264" width="290" height="98" rx="7" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
                   <ellipse cx="184" cy="314" rx="78" ry="4" fill="url(#contactShadowGrad)" />
@@ -974,7 +960,6 @@
                   <text id="fbdTubeSub" x="184" y="347" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Tube shortens; B moves right</text>
                 </g>
 
-                <!-- FBD Rod BC -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="fbdRod" aria-label="Free Body Diagram of Steel Rod BC">
                   <rect class="focus-ring" x="346" y="264" width="294" height="98" rx="7" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
                   <ellipse cx="493" cy="306" rx="88" ry="4" fill="url(#contactShadowGrad)" />
@@ -1146,6 +1131,41 @@
       const resDeltaCSub = document.getElementById("resDeltaCSub");
       const schematicCallout = document.getElementById("schematicCallout");
       const schematicTooltip = document.getElementById("schematicTooltip");
+      const svgViewport = document.getElementById("svgViewport");
+      const panZoomGroup = document.getElementById("panZoomGroup");
+      const zoomResetBtn = document.getElementById("zoomResetBtn");
+
+      const svgRefs = {
+        tubeRect: document.getElementById("tubeRect"),
+        tubeFocusRing: document.getElementById("tubeFocusRing"),
+        tubeLabel: document.getElementById("tubeLabel"),
+        rodRect: document.getElementById("rodRect"),
+        collarRect: document.getElementById("collarRect"),
+        nutRect: document.getElementById("nutRect"),
+        rodFocusRing: document.getElementById("rodFocusRing"),
+        labelB: document.getElementById("labelB"),
+        labelC: document.getElementById("labelC"),
+        rodLabel: document.getElementById("rodLabel"),
+        dimExtB1: document.getElementById("dimExtB1"),
+        dimLineAB: document.getElementById("dimLineAB"),
+        dimTextAB: document.getElementById("dimTextAB"),
+        dimTextABVal: document.getElementById("dimTextABVal"),
+        dimExtB2: document.getElementById("dimExtB2"),
+        dimExtC2: document.getElementById("dimExtC2"),
+        dimLineBC: document.getElementById("dimLineBC"),
+        dimTextBC: document.getElementById("dimTextBC"),
+        dimTextBCVal: document.getElementById("dimTextBCVal"),
+        loadArrow: document.getElementById("loadArrow"),
+        loadTextVal: document.getElementById("loadTextVal"),
+        fbdTubeLeft: document.getElementById("fbdTubeLeftArrow"),
+        fbdTubeRight: document.getElementById("fbdTubeRightArrow"),
+        fbdRodLeft: document.getElementById("fbdRodLeftArrow"),
+        fbdRodRight: document.getElementById("fbdRodRightArrow"),
+        fbdTubeTextVal: document.getElementById("fbdTubeTextVal"),
+        fbdTubeSub: document.getElementById("fbdTubeSub"),
+        fbdRodTextVal: document.getElementById("fbdRodTextVal"),
+        fbdRodSub: document.getElementById("fbdRodSub")
+      };
 
       let latestState = null;
       let activePartId = null;
@@ -1186,10 +1206,9 @@
           window.history.back();
           return;
         }
-        const fallback = window.location.pathname.includes("/solvers/")
+        window.location.href = window.location.pathname.includes("/solvers/")
           ? "../index.html#view-calculators"
           : "index.html#view-calculators";
-        window.location.href = fallback;
       });
 
       const interactiveEls = Array.from(document.querySelectorAll(".svg-interactive"));
@@ -1210,22 +1229,18 @@
           const targetEl = document.getElementById(targetId);
           const nextPressed = pill.getAttribute("aria-pressed") !== "true";
           pill.setAttribute("aria-pressed", String(nextPressed));
-          if (targetEl) {
-            targetEl.classList.toggle("layer-hidden", !nextPressed);
-            if (!nextPressed && activePartId) {
-              const activeEl = document.querySelector(`.svg-interactive[data-part="${activePartId}"]`);
-              if (activeEl && targetEl.contains(activeEl)) {
-                clearActiveSelection();
-              }
+          if (!targetEl) return;
+          targetEl.classList.toggle("layer-hidden", !nextPressed);
+          if (!nextPressed && activePartId) {
+            const activeEl = document.querySelector(`.svg-interactive[data-part="${activePartId}"]`);
+            if (activeEl && targetEl.contains(activeEl)) {
+              clearActiveSelection();
             }
           }
         });
       });
 
       // SVG Zoom & Pan
-      const svgViewport = document.getElementById("svgViewport");
-      const panZoomGroup = document.getElementById("panZoomGroup");
-      const zoomResetBtn = document.getElementById("zoomResetBtn");
       let zoomScale = 1;
       let panX = 0;
       let panY = 0;
@@ -1269,14 +1284,12 @@
       zoomResetBtn.addEventListener("click", resetZoomPan);
 
       svgViewport.addEventListener("dblclick", (e) => {
-        if (e.target.closest(".svg-interactive")) return;
-        resetZoomPan();
+        if (!e.target.closest(".svg-interactive")) resetZoomPan();
       });
 
       svgViewport.addEventListener("wheel", (e) => {
         e.preventDefault();
-        const delta = e.deltaY < 0 ? 0.12 : -0.12;
-        setZoom(zoomScale + delta, e.clientX, e.clientY);
+        setZoom(zoomScale + (e.deltaY < 0 ? 0.12 : -0.12), e.clientX, e.clientY);
       }, { passive: false });
 
       svgViewport.addEventListener("pointerdown", (e) => {
@@ -1317,7 +1330,7 @@
         const rodMode = s.P > 0 ? "tension" : s.P < 0 ? "compression" : "zero load";
         const absDeltaB = Math.abs(s.deltaB_dir);
 
-        const map = {
+        const details = {
           supportA: {
             tip: `Fixed Support A: Reaction R_A = ${absP.toFixed(1)} kN`,
             callout: String.raw`<strong>Fixed Support $A$:</strong> Resists the entire axial load $R_A = ${absP.toFixed(2)}\text{ kN}$ (${s.P >= 0 ? "to the left" : "to the right"}) so $\delta_A = 0$.`
@@ -1343,7 +1356,7 @@
             callout: String.raw`<strong>FBD of Rod $BC$:</strong> Equilibrium along the steel rod gives $P_{BC} = ${s.P.toFixed(2)}\text{ kN}$, producing relative deformation $\delta_{C/B} = ${s.deltaCB_mm >= 0 ? "+" : ""}${s.deltaCB_mm.toFixed(3)}\text{ mm}$.`
           }
         };
-        return map[partId] || map.rodBC;
+        return details[partId] || details.rodBC;
       }
 
       function getOverviewHtml() {
@@ -1361,13 +1374,7 @@
       }
 
       function updateCallout(partId) {
-        if (!partId) {
-          schematicCallout.innerHTML = getOverviewHtml();
-          renderMath(schematicCallout);
-          return;
-        }
-        const info = getPartDetails(partId);
-        schematicCallout.innerHTML = info.callout;
+        schematicCallout.innerHTML = partId ? getPartDetails(partId).callout : getOverviewHtml();
         renderMath(schematicCallout);
       }
 
@@ -1381,16 +1388,21 @@
         updateCallout(activePartId);
       }
 
-      function positionTooltip(e) {
+      function placeTooltip(rawX, rawY, fallbackY) {
         const rect = svgViewport.getBoundingClientRect();
         const tipW = schematicTooltip.offsetWidth || 220;
         const tipH = schematicTooltip.offsetHeight || 34;
-        const rawX = e.clientX - rect.left + 12;
-        const rawY = e.clientY - rect.top - tipH - 8;
         const x = Math.min(Math.max(8, rect.width - tipW - 8), Math.max(8, rawX));
-        const y = rawY < 8 ? Math.min(rect.height - tipH - 8, e.clientY - rect.top + 16) : rawY;
+        const y = rawY < 8 ? Math.min(rect.height - tipH - 8, fallbackY) : rawY;
         schematicTooltip.style.left = `${x}px`;
         schematicTooltip.style.top = `${y}px`;
+      }
+
+      function positionTooltip(e) {
+        const rect = svgViewport.getBoundingClientRect();
+        const tipH = schematicTooltip.offsetHeight || 34;
+        const offsetY = e.clientY - rect.top;
+        placeTooltip(e.clientX - rect.left + 12, offsetY - tipH - 8, offsetY + 16);
       }
 
       function positionTooltipForElement(el) {
@@ -1400,10 +1412,7 @@
         const tipH = schematicTooltip.offsetHeight || 34;
         const centerX = elRect.left - rect.left + elRect.width / 2 - tipW / 2;
         const topY = elRect.top - rect.top - tipH - 8;
-        const x = Math.min(Math.max(8, rect.width - tipW - 8), Math.max(8, centerX));
-        const y = topY < 8 ? Math.min(rect.height - tipH - 8, elRect.bottom - rect.top + 8) : topY;
-        schematicTooltip.style.left = `${x}px`;
-        schematicTooltip.style.top = `${y}px`;
+        placeTooltip(centerX, topY, elRect.bottom - rect.top + 8);
       }
 
       interactiveEls.forEach((el) => {
@@ -1416,8 +1425,7 @@
           }
         });
         el.addEventListener("pointerenter", (e) => {
-          const info = getPartDetails(partId);
-          schematicTooltip.textContent = info.tip;
+          schematicTooltip.textContent = getPartDetails(partId).tip;
           schematicTooltip.classList.add("is-visible");
           positionTooltip(e);
         });
@@ -1426,8 +1434,7 @@
           schematicTooltip.classList.remove("is-visible");
         });
         el.addEventListener("focus", () => {
-          const info = getPartDetails(partId);
-          schematicTooltip.textContent = info.tip;
+          schematicTooltip.textContent = getPartDetails(partId).tip;
           schematicTooltip.classList.add("is-visible");
           positionTooltipForElement(el);
         });
@@ -1450,103 +1457,93 @@
         const actualRodLeftX = actualCollarX - 12;
         const actualRodWidth = rodRightX - actualRodLeftX;
 
-        // Tube & focus ring
-        document.getElementById("tubeRect").setAttribute("x", actualCollarX + 10);
-        document.getElementById("tubeRect").setAttribute("width", tubeWidth);
-        document.getElementById("tubeFocusRing").setAttribute("x", actualCollarX + 6);
-        document.getElementById("tubeFocusRing").setAttribute("width", tubeWidth + 8);
-        document.getElementById("tubeLabel").setAttribute("x", actualCollarX + 10 + tubeWidth / 2);
+        svgRefs.tubeRect.setAttribute("x", actualCollarX + 10);
+        svgRefs.tubeRect.setAttribute("width", tubeWidth);
+        svgRefs.tubeFocusRing.setAttribute("x", actualCollarX + 6);
+        svgRefs.tubeFocusRing.setAttribute("width", tubeWidth + 8);
+        svgRefs.tubeLabel.setAttribute("x", actualCollarX + 10 + tubeWidth / 2);
 
-        // Rod, collar, nut & labels
-        document.getElementById("rodRect").setAttribute("x", actualRodLeftX);
-        document.getElementById("rodRect").setAttribute("width", actualRodWidth);
-        document.getElementById("collarRect").setAttribute("x", actualCollarX);
-        document.getElementById("nutRect").setAttribute("x", actualCollarX - 10);
-        document.getElementById("rodFocusRing").setAttribute("x", actualRodLeftX - 4);
-        document.getElementById("rodFocusRing").setAttribute("width", actualRodWidth + 8);
-        document.getElementById("labelB").setAttribute("x", actualCollarX + 5);
-        document.getElementById("labelC").setAttribute("x", rodRightX);
-        document.getElementById("rodLabel").setAttribute("x", (wallX + 28 + rodRightX) / 2);
+        svgRefs.rodRect.setAttribute("x", actualRodLeftX);
+        svgRefs.rodRect.setAttribute("width", actualRodWidth);
+        svgRefs.collarRect.setAttribute("x", actualCollarX);
+        svgRefs.nutRect.setAttribute("x", actualCollarX - 10);
+        svgRefs.rodFocusRing.setAttribute("x", actualRodLeftX - 4);
+        svgRefs.rodFocusRing.setAttribute("width", actualRodWidth + 8);
+        svgRefs.labelB.setAttribute("x", actualCollarX + 5);
+        svgRefs.labelC.setAttribute("x", rodRightX);
+        svgRefs.rodLabel.setAttribute("x", (wallX + 28 + rodRightX) / 2);
 
-        // Dimensions (using structured <tspan> subscripts, no raw TeX)
         const dimBX = actualCollarX + 10;
-        document.getElementById("dimExtB1").setAttribute("x1", dimBX);
-        document.getElementById("dimExtB1").setAttribute("x2", dimBX);
-        document.getElementById("dimLineAB").setAttribute("x1", dimBX + 4);
-        document.getElementById("dimLineAB").setAttribute("x2", wallX - 4);
-        document.getElementById("dimTextAB").setAttribute("x", (dimBX + wallX) / 2);
-        document.getElementById("dimTextABVal").textContent = ` = ${state.Lab} mm`;
+        svgRefs.dimExtB1.setAttribute("x1", dimBX);
+        svgRefs.dimExtB1.setAttribute("x2", dimBX);
+        svgRefs.dimLineAB.setAttribute("x1", dimBX + 4);
+        svgRefs.dimLineAB.setAttribute("x2", wallX - 4);
+        svgRefs.dimTextAB.setAttribute("x", (dimBX + wallX) / 2);
+        svgRefs.dimTextABVal.textContent = ` = ${state.Lab} mm`;
 
-        document.getElementById("dimExtB2").setAttribute("x1", dimBX);
-        document.getElementById("dimExtB2").setAttribute("x2", dimBX);
-        document.getElementById("dimExtC2").setAttribute("x1", rodRightX);
-        document.getElementById("dimExtC2").setAttribute("x2", rodRightX);
-        document.getElementById("dimLineBC").setAttribute("x1", dimBX + 4);
-        document.getElementById("dimLineBC").setAttribute("x2", rodRightX - 4);
-        document.getElementById("dimTextBC").setAttribute("x", (dimBX + rodRightX) / 2);
-        document.getElementById("dimTextBCVal").textContent = ` = ${state.Lbc} mm`;
+        svgRefs.dimExtB2.setAttribute("x1", dimBX);
+        svgRefs.dimExtB2.setAttribute("x2", dimBX);
+        svgRefs.dimExtC2.setAttribute("x1", rodRightX);
+        svgRefs.dimExtC2.setAttribute("x2", rodRightX);
+        svgRefs.dimLineBC.setAttribute("x1", dimBX + 4);
+        svgRefs.dimLineBC.setAttribute("x2", rodRightX - 4);
+        svgRefs.dimTextBC.setAttribute("x", (dimBX + rodRightX) / 2);
+        svgRefs.dimTextBCVal.textContent = ` = ${state.Lbc} mm`;
 
-        // Applied load arrow direction & label
-        const loadArrow = document.getElementById("loadArrow");
-        const loadTextVal = document.getElementById("loadTextVal");
         if (state.P >= 0) {
-          loadArrow.setAttribute("x1", "528");
-          loadArrow.setAttribute("x2", "608");
+          svgRefs.loadArrow.setAttribute("x1", "528");
+          svgRefs.loadArrow.setAttribute("x2", "608");
         } else {
-          loadArrow.setAttribute("x1", "608");
-          loadArrow.setAttribute("x2", "528");
+          svgRefs.loadArrow.setAttribute("x1", "608");
+          svgRefs.loadArrow.setAttribute("x2", "528");
         }
-        loadTextVal.textContent = ` = ${Math.abs(state.P)} kN`;
-
-        // FBD Arrows & structured <tspan> labels
-        const fbdTubeLeft = document.getElementById("fbdTubeLeftArrow");
-        const fbdTubeRight = document.getElementById("fbdTubeRightArrow");
-        const fbdRodLeft = document.getElementById("fbdRodLeftArrow");
-        const fbdRodRight = document.getElementById("fbdRodRightArrow");
+        svgRefs.loadTextVal.textContent = ` = ${Math.abs(state.P)} kN`;
 
         if (state.P >= 0) {
-          fbdTubeLeft.setAttribute("x1", "62");
-          fbdTubeLeft.setAttribute("x2", "106");
-          fbdTubeRight.setAttribute("x1", "306");
-          fbdTubeRight.setAttribute("x2", "262");
+          svgRefs.fbdTubeLeft.setAttribute("x1", "62");
+          svgRefs.fbdTubeLeft.setAttribute("x2", "106");
+          svgRefs.fbdTubeRight.setAttribute("x1", "306");
+          svgRefs.fbdTubeRight.setAttribute("x2", "262");
 
-          fbdRodLeft.setAttribute("x1", "408");
-          fbdRodLeft.setAttribute("x2", "364");
-          fbdRodRight.setAttribute("x1", "578");
-          fbdRodRight.setAttribute("x2", "622");
+          svgRefs.fbdRodLeft.setAttribute("x1", "408");
+          svgRefs.fbdRodLeft.setAttribute("x2", "364");
+          svgRefs.fbdRodRight.setAttribute("x1", "578");
+          svgRefs.fbdRodRight.setAttribute("x2", "622");
 
-          document.getElementById("fbdTubeTextVal").textContent = state.P === 0
+          svgRefs.fbdTubeTextVal.textContent = state.P === 0
             ? " = 0 kN (No Load)"
             : ` = \u2212${Math.abs(state.P)} kN (Compression)`;
-          document.getElementById("fbdTubeSub").textContent = state.P === 0
+          svgRefs.fbdTubeSub.textContent = state.P === 0
             ? "Zero load; no shortening"
             : "Tube shortens; B moves right";
-          document.getElementById("fbdRodTextVal").textContent = state.P === 0
+          svgRefs.fbdRodTextVal.textContent = state.P === 0
             ? " = 0 kN (No Load)"
             : ` = +${Math.abs(state.P)} kN (Tension)`;
-          document.getElementById("fbdRodSub").textContent = state.P === 0
+          svgRefs.fbdRodSub.textContent = state.P === 0
             ? "Zero load; no elongation"
             : "Rod elongates; C moves right rel. to B";
         } else {
-          fbdTubeLeft.setAttribute("x1", "106");
-          fbdTubeLeft.setAttribute("x2", "62");
-          fbdTubeRight.setAttribute("x1", "262");
-          fbdTubeRight.setAttribute("x2", "306");
+          svgRefs.fbdTubeLeft.setAttribute("x1", "106");
+          svgRefs.fbdTubeLeft.setAttribute("x2", "62");
+          svgRefs.fbdTubeRight.setAttribute("x1", "262");
+          svgRefs.fbdTubeRight.setAttribute("x2", "306");
 
-          fbdRodLeft.setAttribute("x1", "364");
-          fbdRodLeft.setAttribute("x2", "408");
-          fbdRodRight.setAttribute("x1", "622");
-          fbdRodRight.setAttribute("x2", "578");
+          svgRefs.fbdRodLeft.setAttribute("x1", "364");
+          svgRefs.fbdRodLeft.setAttribute("x2", "408");
+          svgRefs.fbdRodRight.setAttribute("x1", "622");
+          svgRefs.fbdRodRight.setAttribute("x2", "578");
 
-          document.getElementById("fbdTubeTextVal").textContent = ` = +${Math.abs(state.P)} kN (Tension)`;
-          document.getElementById("fbdTubeSub").textContent = "Tube elongates; B moves left";
-          document.getElementById("fbdRodTextVal").textContent = ` = \u2212${Math.abs(state.P)} kN (Compression)`;
-          document.getElementById("fbdRodSub").textContent = "Rod shortens; C moves left rel. to B";
+          svgRefs.fbdTubeTextVal.textContent = ` = +${Math.abs(state.P)} kN (Tension)`;
+          svgRefs.fbdTubeSub.textContent = "Tube elongates; B moves left";
+          svgRefs.fbdRodTextVal.textContent = ` = \u2212${Math.abs(state.P)} kN (Compression)`;
+          svgRefs.fbdRodSub.textContent = "Rod shortens; C moves left rel. to B";
         }
       }
 
-      function clearInvalidOutputs() {
+      function clearInvalidOutputs(message) {
         latestState = null;
+        validationBox.textContent = message;
+        validationBox.classList.add("is-visible");
         stepsList.innerHTML = "";
         resDeltaB.textContent = "—";
         resDeltaBSub.textContent = "Awaiting valid input";
@@ -1554,6 +1551,7 @@
         resDeltaCBSub.textContent = "Awaiting valid input";
         resDeltaC.textContent = "—";
         resDeltaCSub.textContent = "Awaiting valid input";
+        updateCallout(activePartId);
       }
 
       function solve() {
@@ -1567,18 +1565,12 @@
 
         const vals = [P, Aal, Lab, dst, Lbc, Eal, Est];
         if (vals.some((v) => !Number.isFinite(v))) {
-          validationBox.textContent = "Please fill in all numeric parameters before calculating.";
-          validationBox.classList.add("is-visible");
-          clearInvalidOutputs();
-          updateCallout(activePartId);
+          clearInvalidOutputs("Please fill in all numeric parameters before calculating.");
           return;
         }
 
         if (Aal <= 0 || Lab <= 0 || dst <= 0 || Lbc <= 0 || Eal <= 0 || Est <= 0) {
-          validationBox.textContent = "Cross-sectional area, rod diameter, member lengths, and elastic moduli must all be strictly greater than zero.";
-          validationBox.classList.add("is-visible");
-          clearInvalidOutputs();
-          updateCallout(activePartId);
+          clearInvalidOutputs("Cross-sectional area, rod diameter, member lengths, and elastic moduli must all be strictly greater than zero.");
           return;
         }
 
@@ -1587,8 +1579,8 @@
 
         // SI Base Conversions (N, m, Pa)
         const P_N = cleanZero(P * 1e3);
-        const P_AB_N = cleanZero(-P_N); // Compression when P > 0
-        const P_BC_N = cleanZero(P_N);  // Tension when P > 0
+        const P_AB_N = cleanZero(-P_N);
+        const P_BC_N = cleanZero(P_N);
 
         const Aal_m2 = Aal * 1e-6;
         const Lab_m = Lab * 1e-3;
@@ -1635,7 +1627,7 @@
             </div>
             <div class="step-body">
               $$P = ${P.toFixed(2)}\text{ kN} = ${P_N.toLocaleString("en-US", { maximumFractionDigits: 2 })}\text{ N}$$
-              $$A_{\text{al}} = ${Aal}\text{ mm}^2 = ${(Aal * 1e-6).toExponential(3)}\text{ m}^2, \quad L_{AB} = ${Lab_m.toFixed(3)}\text{ m}, \quad E_{\text{al}} = ${Eal}\times 10^9\text{ N/m}^2$$
+              $$A_{\text{al}} = ${Aal}\text{ mm}^2 = ${Aal_m2.toExponential(3)}\text{ m}^2, \quad L_{AB} = ${Lab_m.toFixed(3)}\text{ m}, \quad E_{\text{al}} = ${Eal}\times 10^9\text{ N/m}^2$$
               $$A_{\text{st}} = \pi\left(${r_st_m.toFixed(4)}\text{ m}\right)^2 = ${Ast_m2.toExponential(4)}\text{ m}^2 \ (${Ast_mm2.toFixed(2)}\text{ mm}^2), \quad L_{BC} = ${Lbc_m.toFixed(3)}\text{ m}, \quad E_{\text{st}} = ${Est}\times 10^9\text{ N/m}^2$$
             </div>
           </article>
@@ -1680,72 +1672,62 @@
           </article>
         `;
 
-        // Update Final Cards
         resDeltaB.textContent = `${Math.abs(deltaB_dir_mm).toFixed(3)} mm`;
         resDeltaBSub.innerHTML = deltaB_dir_mm > 0
           ? String.raw`Tube shortens; moves right ($\rightarrow$)`
           : deltaB_dir_mm < 0
             ? String.raw`Tube elongates; moves left ($\leftarrow$)`
-            : `No displacement`;
+            : "No displacement";
 
         resDeltaCB.textContent = `${Math.abs(deltaCB_mm).toFixed(3)} mm`;
         resDeltaCBSub.innerHTML = deltaCB_mm > 0
           ? String.raw`Rod elongates; moves right ($\rightarrow$)`
           : deltaCB_mm < 0
             ? String.raw`Rod shortens; moves left ($\leftarrow$)`
-            : `No relative elongation`;
+            : "No relative elongation";
 
         resDeltaC.textContent = `${Math.abs(deltaC_mm).toFixed(2)} mm`;
         resDeltaCSub.innerHTML = deltaC_mm === 0
-          ? `0.00000 m (stationary)`
+          ? "0.00000 m (stationary)"
           : String.raw`${Math.abs(deltaC_m).toFixed(5)} m ${dirWord} ($${dirArrow}$)`;
 
         renderMath(stepsList);
         renderMath(finalGrid);
       }
 
-      // Preset Handlers
+      function setPresetActive(activeBtn) {
+        presetButtons.forEach((btn) => {
+          const active = btn === activeBtn;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+      }
+
       presetButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const key = btn.getAttribute("data-preset");
-          const data = PRESETS[key];
+          const data = PRESETS[btn.getAttribute("data-preset")];
           if (!data) return;
 
-          Object.keys(data).forEach((k) => {
-            if (inputs[k]) inputs[k].value = data[k];
+          Object.entries(data).forEach(([key, value]) => {
+            if (inputs[key]) inputs[key].value = value;
           });
 
-          presetButtons.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle("is-active", active);
-            b.setAttribute("aria-pressed", String(active));
-          });
-
+          setPresetActive(btn);
           solve();
         });
       });
 
-      // Clear preset active state on manual input edits
       Object.values(inputs).forEach((inputEl) => {
         const handleInput = () => {
-          presetButtons.forEach((b) => {
-            b.classList.remove("is-active");
-            b.setAttribute("aria-pressed", "false");
-          });
+          setPresetActive(null);
           solve();
         };
         inputEl.addEventListener("input", handleInput);
         inputEl.addEventListener("change", handleInput);
       });
 
-      document.addEventListener("DOMContentLoaded", () => {
-        solve();
-        scheduleMathHydration();
-      });
-
-      window.addEventListener("load", () => {
-        renderMath(document.body);
-      });
+      document.addEventListener("DOMContentLoaded", scheduleMathHydration);
+      window.addEventListener("load", () => renderMath(document.body));
 
       solve();
     })();
