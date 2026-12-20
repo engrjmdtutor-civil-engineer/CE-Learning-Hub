@@ -40,7 +40,7 @@ body {
   font-size: 16px;
   background-color: var(--bg-light);
   color: var(--text-dark);
-  line-height: 1.65;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -87,7 +87,7 @@ body {
   margin: 14px 0;
   color: var(--text-dark);
   font-size: 0.95rem;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 body:has(#view-home.active) .controls-bar,
@@ -226,10 +226,10 @@ button,
     radial-gradient(560px 240px at 38% 55%, rgba(29, 53, 87, 0.36), transparent 70%),
     linear-gradient(
       95deg,
-      rgba(6, 17, 32, 0.88) 0%,
-      rgba(10, 25, 47, 0.72) 46%,
-      rgba(17, 34, 64, 0.78) 80%,
-      rgba(10, 25, 47, 0.88) 100%
+      rgba(6, 17, 32, 0.92) 0%,
+      rgba(6, 17, 32, 0.8) 46%,
+      rgba(10, 25, 47, 0.84) 80%,
+      rgba(6, 17, 32, 0.92) 100%
     );
 }
 
@@ -289,7 +289,7 @@ button,
 }
 
 .brand h1 {
-  font-size: 1.4rem;
+  font-size: 1.45rem;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.015em;
@@ -315,11 +315,11 @@ button,
 }
 
 .subtitle {
-  font-size: 0.94rem;
-  line-height: 1.4;
-  color: #f1f5f9;
-  margin-top: 2px;
-  text-shadow: 0 1px 2px rgba(6, 17, 32, 0.55);
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: var(--white);
+  margin-top: 3px;
+  text-shadow: 0 1px 2px rgba(6, 17, 32, 0.65);
 }
 
 .main-nav {
@@ -329,16 +329,16 @@ button,
 }
 
 .nav-btn {
-  background: rgba(17, 34, 64, 0.88);
+  background: rgba(6, 17, 32, 0.92);
   color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   padding: 10px 16px;
   border-radius: var(--radius);
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition:
     transform 0.12s cubic-bezier(0.2, 0, 0, 1),
     background-color 0.15s ease-out,
@@ -349,7 +349,7 @@ button,
 
 .nav-btn:hover {
   border-color: var(--yellow-accent);
-  background: rgba(29, 53, 87, 0.95);
+  background: rgba(17, 34, 64, 0.98);
   box-shadow: 0 2px 8px rgba(6, 17, 32, 0.35);
 }
 
@@ -449,15 +449,15 @@ button,
   padding: 10px 14px;
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
-  font-size: 0.95rem;
-  line-height: 1.4;
+  font-size: 0.96rem;
+  line-height: 1.45;
   color: var(--text-dark);
   background: var(--white);
 }
 
 .search-box input::placeholder {
   color: var(--text-muted);
-  opacity: 0.85;
+  opacity: 1;
 }
 
 /* ==========================================================================
@@ -549,9 +549,9 @@ button,
 .home-eyebrow,
 .home-tag {
   display: inline-block;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--navy-dark);
   padding: 4px 11px;
@@ -562,12 +562,13 @@ button,
 
 .home-tag--navy {
   background: var(--hover-tint);
-  border-color: var(--border-color);
+  color: var(--navy-dark);
+  border-color: var(--navy-light);
 }
 
 .home-hero h2 {
   margin: 12px 0 8px;
-  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-size: clamp(1.42rem, 2.5vw, 1.82rem);
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -577,8 +578,8 @@ button,
 .home-lead {
   color: var(--text-muted);
   font-size: 1rem;
-  line-height: 1.65;
-  max-width: 70ch;
+  line-height: 1.7;
+  max-width: 72ch;
 }
 
 .profile-grid {
@@ -656,7 +657,8 @@ button,
 .profile-bio p {
   color: var(--text-dark);
   font-size: 0.98rem;
-  line-height: 1.7;
+  line-height: 1.72;
+  max-width: 68ch;
   margin-bottom: 12px;
 }
 
@@ -666,8 +668,9 @@ button,
 
 .profile-intro {
   color: var(--text-muted);
-  font-size: 0.97rem;
-  line-height: 1.65;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  max-width: 68ch;
   margin-bottom: 16px;
 }
 
@@ -754,7 +757,7 @@ button,
 }
 
 .home-guide-box h3 {
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 700;
   color: var(--navy-dark);
   margin-bottom: 10px;
@@ -766,8 +769,8 @@ button,
 }
 
 .home-guide-list li {
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 0.96rem;
+  line-height: 1.65;
   color: var(--text-dark);
   margin-bottom: 8px;
 }
@@ -852,7 +855,7 @@ button,
 
 .badge {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   padding: 4px 10px;
@@ -872,7 +875,7 @@ button,
 }
 
 .video-details h2 {
-  font-size: 1.35rem;
+  font-size: 1.36rem;
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.015em;
@@ -883,7 +886,8 @@ button,
 .video-details p {
   color: var(--text-muted);
   font-size: 0.98rem;
-  line-height: 1.65;
+  line-height: 1.7;
+  max-width: 68ch;
   margin-bottom: 16px;
 }
 
@@ -895,7 +899,7 @@ button,
 }
 
 .lesson-formulas-box h3 {
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 700;
   margin-bottom: 10px;
   color: var(--navy-dark);
@@ -907,8 +911,8 @@ button,
 
 .lesson-formulas-box li {
   margin-bottom: 10px;
-  font-size: 0.96rem;
-  line-height: 1.8;
+  font-size: 0.97rem;
+  line-height: 1.82;
 }
 
 .lesson-formulas-box li:last-child {
@@ -934,7 +938,7 @@ button,
 .count-pill {
   background: var(--yellow-accent);
   color: var(--navy-dark);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
   padding: 3px 9px;
   border-radius: 99px;
@@ -983,7 +987,7 @@ button,
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--navy-mid);
   margin-bottom: 4px;
@@ -993,7 +997,7 @@ button,
 .module-item-title {
   font-weight: 700;
   font-size: 0.98rem;
-  line-height: 1.4;
+  line-height: 1.42;
   color: var(--text-dark);
 }
 
@@ -1130,7 +1134,7 @@ button,
 }
 
 .formula-status {
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -1151,15 +1155,15 @@ button,
 
 .equation-math {
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 1.03rem;
   color: var(--navy-dark);
-  line-height: 1.8;
+  line-height: 1.85;
   font-variant-numeric: tabular-nums;
 }
 
 .equation-note {
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 0.92rem;
+  line-height: 1.55;
   color: var(--text-muted);
   margin-top: 8px;
   font-variant-numeric: tabular-nums;
@@ -1244,7 +1248,7 @@ button,
 }
 
 .formula-ref {
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
   margin-bottom: 18px;
   line-height: 1.65;
@@ -1265,7 +1269,7 @@ button,
 .calc-form label {
   display: flex;
   flex-direction: column;
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-dark);
   gap: 6px;
@@ -1276,7 +1280,7 @@ button,
   border: 1px solid var(--border-color);
   border-radius: 6px;
   font-size: 1rem;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--text-dark);
   background: var(--white);
   font-variant-numeric: tabular-nums;
@@ -1288,8 +1292,8 @@ button,
   background: var(--yellow-soft);
   border-left: 4px solid var(--navy-dark);
   border-radius: 4px;
-  font-size: 0.96rem;
-  line-height: 1.8;
+  font-size: 0.97rem;
+  line-height: 1.82;
   color: var(--text-dark);
   font-variant-numeric: tabular-nums;
   display: none;
@@ -1303,7 +1307,7 @@ button,
   grid-column: 1 / -1;
   color: var(--text-muted);
   font-size: 0.96rem;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 /* ==========================================================================
@@ -1311,12 +1315,12 @@ button,
    ========================================================================== */
 .site-footer {
   background: var(--navy-dark);
-  color: #f1f5f9;
+  color: var(--white);
   text-align: center;
   padding: 20px 0;
   margin-top: 40px;
   font-size: 0.94rem;
-  line-height: 1.5;
+  line-height: 1.55;
   border-top: 3px solid var(--yellow-accent);
   font-variant-numeric: tabular-nums;
 }
@@ -1355,9 +1359,9 @@ button,
       radial-gradient(360px 180px at 85% 95%, rgba(250, 204, 21, 0.1), transparent 72%),
       linear-gradient(
         180deg,
-        rgba(6, 17, 32, 0.88) 0%,
-        rgba(10, 25, 47, 0.78) 55%,
-        rgba(17, 34, 64, 0.88) 100%
+        rgba(6, 17, 32, 0.9) 0%,
+        rgba(10, 25, 47, 0.82) 55%,
+        rgba(6, 17, 32, 0.92) 100%
       );
   }
 
