@@ -29,6 +29,10 @@
   padding: 0;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   position: relative;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -223,9 +227,7 @@ textarea {
   align-items: center;
   gap: 14px;
   margin: 24px 0;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: var(--white);
   padding: 14px 18px;
   border-radius: var(--radius);
   border: 1px solid var(--border-color);
@@ -314,7 +316,6 @@ textarea {
 
 .view-section.active {
   display: block;
-  animation: viewEnter 0.16s ease-out both;
 }
 
 .view-section.active.view-enter {
@@ -364,9 +365,7 @@ textarea {
 }
 
 .home-hero {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.95) 100%);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, var(--white) 0%, var(--surface-subtle) 100%);
   border: 1px solid rgba(203, 213, 225, 0.95);
   border-left: 5px solid var(--yellow-accent);
   border-radius: var(--radius-lg);
@@ -422,9 +421,7 @@ textarea {
 .profile-card {
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: var(--white);
   border: 1px solid rgba(203, 213, 225, 0.95);
   border-top: 3px solid var(--navy-dark);
   border-radius: var(--radius-lg);
@@ -612,9 +609,7 @@ textarea {
 
 .video-stage,
 .syllabus-sidebar {
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: var(--white);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
   overflow: hidden;
@@ -869,9 +864,7 @@ textarea {
 }
 
 .formula-card {
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: var(--white);
   border: 1px solid var(--border-color);
   border-top: 4px solid var(--navy-dark);
   border-radius: var(--radius);
@@ -899,7 +892,7 @@ textarea {
   gap: 12px;
   margin-top: 20px;
   padding: 14px 18px;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--white);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
 }
@@ -960,14 +953,14 @@ textarea {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: var(--white);
   border: 1px solid var(--border-color);
   border-top: 4px solid var(--yellow-accent);
   border-radius: var(--radius);
   padding: 24px;
   min-width: 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
   box-shadow:
     inset 0 1px 0 var(--white),
     0 6px 18px rgba(10, 25, 47, 0.06);
