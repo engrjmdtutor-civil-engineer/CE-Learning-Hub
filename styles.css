@@ -189,7 +189,7 @@ textarea {
   letter-spacing: 0.01em;
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out, box-shadow 0.16s ease-out;
 }
 
 .nav-btn:hover {
@@ -253,7 +253,7 @@ textarea {
   font-size: 0.94rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out, box-shadow 0.16s ease-out;
 }
 
 .course-tab:hover {
@@ -299,7 +299,7 @@ textarea {
 @keyframes viewEnter {
   from {
     opacity: 0;
-    transform: translateY(2px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -314,10 +314,11 @@ textarea {
 
 .view-section.active {
   display: block;
+  animation: viewEnter 0.16s ease-out both;
 }
 
 .view-section.active.view-enter {
-  animation: viewEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: viewEnter 0.16s ease-out both;
 }
 
 /* ==========================================================================
@@ -432,7 +433,7 @@ textarea {
     inset 0 1px 0 var(--white),
     0 8px 22px rgba(10, 25, 47, 0.08),
     0 1px 3px rgba(10, 25, 47, 0.05);
-  transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 0.16s ease-out, box-shadow 0.16s ease-out;
 }
 
 .profile-card:hover {
@@ -524,7 +525,7 @@ textarea {
   background-color: var(--navy-dark);
   border: 2px solid transparent;
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.12);
-  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.16s ease-out, border-color 0.16s ease-out, box-shadow 0.16s ease-out;
 }
 
 .profile-link:hover {
@@ -751,7 +752,7 @@ textarea {
   padding: 15px 18px;
   cursor: pointer;
   display: block;
-  transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.16s ease-out, border-color 0.16s ease-out;
 }
 
 .module-item:hover {
@@ -805,7 +806,7 @@ textarea {
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.1);
-  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out, box-shadow 0.16s ease-out;
 }
 
 .btn-primary {
@@ -970,7 +971,7 @@ textarea {
   box-shadow:
     inset 0 1px 0 var(--white),
     0 6px 18px rgba(10, 25, 47, 0.06);
-  transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-top-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 0.16s ease-out, border-top-color 0.16s ease-out, box-shadow 0.16s ease-out;
 }
 
 .calc-card:hover,
@@ -1133,6 +1134,7 @@ textarea {
    REDUCED MOTION
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
+  html,
   *,
   *::before,
   *::after {
@@ -1141,6 +1143,9 @@ textarea {
     scroll-behavior: auto !important;
   }
 
+  .view-section,
+  .view-section.active,
+  .view-section.active.view-enter,
   .nav-btn:active,
   .nav-btn.active:active,
   .course-tab:active,
