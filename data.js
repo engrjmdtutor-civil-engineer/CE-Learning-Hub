@@ -135,7 +135,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-01",
     course: "strength",
-    title: "Normal Stress P1: Maximum Average Stress in a Bar",
+    title: "SOM1: Normal Stress - Maximum Average Stress in a Bar",
     summary: "Find the maximum average normal stress in an axially loaded bar.",
     url: "solvers/pssom-01.html",
     openInNewTab: false
@@ -143,7 +143,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-02",
     course: "strength",
-    title: "Normal Stress P2: Axially Loaded Rod",
+    title: "SOM2: Normal Stress - Axially Loaded Rod",
     summary: "Find the average normal stress in a rod under axial load.",
     url: "solvers/pssom-02.html",
     openInNewTab: false
@@ -151,7 +151,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-03",
     course: "strength",
-    title: "Normal Stress P3: Load Placement Within Stress Limits",
+    title: "SOM3: Normal Stress - Load Placement Within Stress Limits",
     summary: "Find the allowable load position while keeping normal stress within design limits.",
     url: "solvers/pssom-03.html",
     openInNewTab: false
@@ -159,7 +159,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-04",
     course: "strength",
-    title: "Shear Stress P1: Support Pin in a Beam",
+    title: "SOM4: Shear Stress - Support Pin in a Beam",
     summary: "Find the average shear stress on a pin supporting a loaded beam.",
     url: "solvers/pssom-04.html",
     openInNewTab: false
@@ -167,7 +167,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-05",
     course: "strength",
-    title: "Shear Stress P2: Stress Along Shear Planes",
+    title: "SOM5: Shear Stress - Stress Along Shear Planes",
     summary: "Find the average shear stress along specified shear planes.",
     url: "solvers/pssom-05.html",
     openInNewTab: false
@@ -175,7 +175,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-06",
     course: "strength",
-    title: "Stress P1: Stresses in a Wood Block",
+    title: "SOM6: Stress - Stresses in a Wood Block",
     summary: "Calculate average compressive and shear stresses along specified planes.",
     url: "solvers/pssom-06.html",
     openInNewTab: false
@@ -183,7 +183,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-07",
     course: "strength",
-    title: "Stress P2: Stress in a Pin",
+    title: "SOM7: Stress - Stress in a Pin",
     summary: "Determining the required diameter of a pin based on allowable stresses",
     url: "solvers/pssom-07.html",
     openInNewTab: false
@@ -191,7 +191,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-08",
     course: "strength",
-    title: "Stress P3: Stress in a Rod",
+    title: "SOM8: Stress - Stress in a Rod",
     summary: "Determining the required diameter of a rod based on allowable stresses",
     url: "solvers/pssom-08.html",
     openInNewTab: false
