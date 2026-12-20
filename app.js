@@ -1,4 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Ensure MODULE_GROUPS populated by deferred course scripts are indexed before reading
+  if (typeof refreshHubDataIndexes === "function") {
+    refreshHubDataIndexes();
+  }
+
   const FORMULA_INITIAL_BATCH = 24;
   const FORMULA_CHUNK_SIZE = 24;
   const LARGE_PRINT_THRESHOLD = 40;
@@ -7,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let selectedCourse = "all";
   let searchQuery = "";
 
-  // Derive the initial active view from the DOM, falling back to "lectures".
+  // Derive the initial active view from the DOM, falling back to "home".
   let activeView = (() => {
     const activeNav = document.querySelector(".nav-btn.active");
     if (activeNav && activeNav.dataset.view) return activeNav.dataset.view;
@@ -15,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (activeSection && activeSection.id.startsWith("view-")) {
       return activeSection.id.slice(5);
     }
-    return "lectures";
+    return "home";
   })();
 
   // Safe references
@@ -33,6 +38,8 @@ document.addEventListener("DOMContentLoaded", () => {
       : [];
 
   let activeModuleId = null;
+  let lecturesInitialized = false;
+  let solversInitialized = false;
 
   // Cache & chunked-render state for Formula Sheets
   let formulaCacheKey = null;
@@ -44,6 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // DOM Elements
   const mainEl = document.querySelector("main");
+  const controlsBarEl = document.querySelector(".controls-bar");
   const navButtons = document.querySelectorAll(".nav-btn");
   const viewSections = document.querySelectorAll(".view-section");
   const courseTabsContainer = document.querySelector(".course-tabs");
@@ -63,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const formulaEmptyEl = document.getElementById("formulaEmpty");
   const printFormulasBtn = document.getElementById("printFormulasBtn");
 
-  // Batching bar created inside #view-formulas (no HTML edit required)
+  // Batching bar created inside #view-formulas
   const formulasSectionEl = document.getElementById("view-formulas");
   let formulaBatchBarEl = null;
   let formulaStatusEl = null;
@@ -101,9 +109,11 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
 
-  const prefersReducedMotion = () =>
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotionQuery =
+    typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
+  const prefersReducedMotion = () => Boolean(reducedMotionQuery?.matches);
 
   const getModuleFormulas = (moduleObj) =>
     Array.isArray(moduleObj?.formulas) ? moduleObj.formulas : [];
@@ -309,7 +319,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function triggerViewEntrance(section) {
     if (!section || prefersReducedMotion()) return;
     section.classList.remove("view-enter");
-    // Force reflow so re-entering the same view replays the entrance transition.
     void section.offsetWidth;
     section.classList.add("view-enter");
     window.clearTimeout(section._viewEnterTimer);
@@ -333,6 +342,27 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo({ top: 0, behavior });
   }
 
+  function syncControlsBarVisibility(targetView) {
+    if (!controlsBarEl) return;
+    controlsBarEl.hidden = targetView === "home" || targetView === "calculators";
+  }
+
+  function ensureLecturesViewReady(filtered = getFilteredModules()) {
+    if (lecturesInitialized) return;
+    lecturesInitialized = true;
+    if (filtered.length > 0 && !activeModuleId) {
+      loadLesson(filtered[0]);
+    }
+    renderModuleList(filtered);
+  }
+
+  function ensureSolversViewReady() {
+    if (solversInitialized) return;
+    solversInitialized = true;
+    renderSolverSubjectTabs();
+    renderSolverCards();
+  }
+
   // 1. Top View Switcher
   function activateViewByName(targetView, { scrollToTop = false, animate = false } = {}) {
     const targetSection = document.getElementById(`view-${targetView}`);
@@ -340,6 +370,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const viewChanged = activeView !== targetView;
     activeView = targetView;
+    syncControlsBarVisibility(targetView);
 
     navButtons.forEach((b) => {
       const isMatch = b.dataset.view === targetView;
@@ -350,7 +381,10 @@ document.addEventListener("DOMContentLoaded", () => {
     viewSections.forEach((section) => {
       const isActive = section === targetSection;
       section.classList.toggle("active", isActive);
-      if (!isActive) section.classList.remove("view-enter");
+      if (!isActive) {
+        section.classList.remove("view-enter");
+        window.clearTimeout(section._viewEnterTimer);
+      }
     });
 
     if (animate || viewChanged) {
@@ -362,11 +396,12 @@ document.addEventListener("DOMContentLoaded", () => {
       ensureFormulaSheets(getFilteredModules());
     } else {
       cancelFormulaBatch();
-      if (targetView === "calculators") {
-        renderSolverSubjectTabs();
-        renderSolverCards();
-        renderMath(targetSection);
-      } else if (targetView === "home") {
+      if (targetView === "lectures") {
+        ensureLecturesViewReady();
+      } else if (targetView === "calculators") {
+        ensureSolversViewReady();
+      } else if (targetView === "home" && !targetSection.dataset.mathRendered) {
+        targetSection.dataset.mathRendered = "1";
         renderMath(targetSection);
       }
     }
@@ -390,12 +425,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  window.addEventListener("hashchange", () => {
+  const handleHashChange = () => {
     const hash = window.location.hash.replace(/^#/, "");
     if (hash.startsWith("view-")) {
       activateViewByName(hash.slice(5), { scrollToTop: true, animate: true });
     }
-  });
+  };
+  window.addEventListener("hashchange", handleHashChange);
 
   // 2. Course Filter Tabs
   function renderCourseTabs() {
@@ -634,7 +670,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderForFilterChange() {
     const filtered = getFilteredModules();
-    renderModuleList(filtered);
+    if (activeView === "lectures" || lecturesInitialized) {
+      lecturesInitialized = true;
+      renderModuleList(filtered);
+    }
 
     cancelFormulaBatch();
     formulaCacheKey = null;
@@ -782,11 +821,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  window.addEventListener("pagehide", () => {
-    clearTimeout(searchTimer);
-    clearTimeout(solverSearchTimer);
-    cancelFormulaBatch();
-  });
+  window.addEventListener(
+    "pagehide",
+    () => {
+      clearTimeout(searchTimer);
+      clearTimeout(solverSearchTimer);
+      cancelFormulaBatch();
+      viewSections.forEach((section) => window.clearTimeout(section._viewEnterTimer));
+      window.removeEventListener("hashchange", handleHashChange);
+    },
+    { once: true }
+  );
 
   function renderSolverSubjectTabs() {
     if (!solverSubjectTabsEl) return;
@@ -860,7 +905,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (calculatorEmptyEl) calculatorEmptyEl.hidden = true;
 
-    solverCardsContainerEl.innerHTML = matching
+    const fragment = document.createDocumentFragment();
+    const wrapper = document.createElement("div");
+    wrapper.innerHTML = matching
       .map((solver) => {
         const targetAttr = solver.openInNewTab
           ? ` target="_blank" rel="noopener noreferrer"`
@@ -885,27 +932,34 @@ document.addEventListener("DOMContentLoaded", () => {
       })
       .join("");
 
+    while (wrapper.firstElementChild) {
+      fragment.appendChild(wrapper.firstElementChild);
+    }
+
+    solverCardsContainerEl.replaceChildren(fragment);
     renderMath(solverCardsContainerEl);
   }
 
-  // Initial Load
+  // Initial Load: build course tabs once and only initialize the active view
   renderCourseTabs();
-  const initialFiltered = getFilteredModules();
-  if (initialFiltered.length > 0) {
-    loadLesson(initialFiltered[0]);
-  }
-  renderModuleList(initialFiltered);
-  renderSolverSubjectTabs();
-  renderSolverCards();
+  syncControlsBarVisibility(activeView);
 
-  // Support direct #view-* hash links on initial load
   const initialHash = window.location.hash.replace(/^#/, "");
-  if (initialHash.startsWith("view-")) {
-    activateViewByName(initialHash.slice(5), { scrollToTop: true });
-  } else if (activeView === "formulas") {
-    ensureFormulaSheets(initialFiltered);
+  if (initialHash.startsWith("view-") && activateViewByName(initialHash.slice(5), { scrollToTop: true })) {
+    return;
   }
 
-  // Typeset static HTML math on startup
-  renderMath(document.body);
+  if (activeView === "lectures") {
+    ensureLecturesViewReady();
+  } else if (activeView === "formulas") {
+    ensureFormulaSheets(getFilteredModules());
+  } else if (activeView === "calculators") {
+    ensureSolversViewReady();
+  } else {
+    const homeEl = document.getElementById("view-home");
+    if (homeEl && !homeEl.dataset.mathRendered) {
+      homeEl.dataset.mathRendered = "1";
+      renderMath(homeEl);
+    }
+  }
 });
