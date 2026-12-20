@@ -251,9 +251,7 @@ button,
     0 2px 6px rgba(6, 17, 32, 0.35);
 }
 
-.brand h1,
-.site-header h1,
-.hero-title {
+.brand h1 {
   color: var(--white); /* fallback */
   background: linear-gradient(
     112deg,
@@ -1174,8 +1172,7 @@ button,
   align-items: stretch;
 }
 
-.calc-card,
-.solver-hub-card {
+.calc-card {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -1198,9 +1195,7 @@ button,
 }
 
 .calc-card:hover,
-.calc-card:focus-within,
-.solver-hub-card:hover,
-.solver-hub-card:focus-within {
+.calc-card:focus-within {
   transform: translate3d(0, -2px, 0);
   border-color: var(--navy-light);
   border-top-color: var(--yellow-hover);
@@ -1210,8 +1205,7 @@ button,
     0 2px 6px rgba(10, 25, 47, 0.06);
 }
 
-.calc-card:active,
-.solver-hub-card:active {
+.calc-card:active {
   transform: translate3d(0, 0, 0);
   box-shadow:
     inset 0 1px 0 var(--white),
@@ -1224,8 +1218,7 @@ button,
   flex-direction: column;
 }
 
-.calc-header h3,
-.solver-hub-card h3 {
+.calc-header h3 {
   margin: 10px 0 6px;
   font-size: 1.18rem;
   font-weight: 700;
@@ -1240,54 +1233,6 @@ button,
   margin-bottom: 18px;
   line-height: 1.65;
   min-height: 3.1em;
-}
-
-.calc-form {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  gap: 14px;
-}
-
-.calc-form > :last-child {
-  margin-top: auto;
-}
-
-.calc-form label {
-  display: flex;
-  flex-direction: column;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-dark);
-  gap: 6px;
-}
-
-.calc-form input {
-  padding: 10px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  font-size: 1rem;
-  line-height: 1.45;
-  color: var(--text-dark);
-  background: var(--white);
-  font-variant-numeric: tabular-nums;
-}
-
-.calc-result {
-  margin-top: 16px;
-  padding: 14px 16px;
-  background: var(--yellow-soft);
-  border-left: 4px solid var(--navy-dark);
-  border-radius: 4px;
-  font-size: 0.97rem;
-  line-height: 1.82;
-  color: var(--text-dark);
-  font-variant-numeric: tabular-nums;
-  display: none;
-}
-
-.calc-result.visible {
-  display: block;
 }
 
 .empty-state {
@@ -1391,9 +1336,7 @@ button,
     scroll-behavior: auto !important;
   }
 
-  .brand h1,
-  .site-header h1,
-  .hero-title {
+  .brand h1 {
     animation: none !important;
     background: none !important;
     -webkit-text-fill-color: currentColor !important;
@@ -1417,10 +1360,7 @@ button,
   .profile-card:hover,
   .calc-card:hover,
   .calc-card:focus-within,
-  .calc-card:active,
-  .solver-hub-card:hover,
-  .solver-hub-card:focus-within,
-  .solver-hub-card:active {
+  .calc-card:active {
     transform: none;
   }
 }
@@ -1449,8 +1389,7 @@ button,
   button,
   body::before,
   .site-header::before,
-  .site-header::after,
-  .calc-result {
+  .site-header::after {
     display: none !important;
   }
 
@@ -1462,9 +1401,7 @@ button,
     padding: 10px 0;
   }
 
-  .brand h1,
-  .site-header h1,
-  .hero-title {
+  .brand h1 {
     animation: none !important;
     background: none !important;
     -webkit-text-fill-color: #000000 !important;

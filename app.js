@@ -132,12 +132,6 @@ document.addEventListener("DOMContentLoaded", () => {
     formulaSheetsContainer.insertAdjacentElement("afterend", formulaBatchBarEl);
   }
 
-  const axialResult = document.getElementById("axialResult");
-  const steelResult = document.getElementById("steelResult");
-  [axialResult, steelResult].forEach((el) => {
-    if (el) el.setAttribute("aria-live", "polite");
-  });
-
   const esc = (s) =>
     String(s ?? "")
       .replace(/&/g, "&amp;")
@@ -1152,98 +1146,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 7. Optional Calculator 1: Axial Stress & Elongation
-  const axialCalcForm = document.getElementById("axialCalcForm");
-  if (axialCalcForm && axialResult) {
-    axialCalcForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const P_kN = parseFloat(document.getElementById("axialP")?.value ?? "");
-      const A_mm2 = parseFloat(document.getElementById("axialA")?.value ?? "");
-      const L_m = parseFloat(document.getElementById("axialL")?.value ?? "");
-      const E_GPa = parseFloat(document.getElementById("axialE")?.value ?? "");
-
-      if (
-        !Number.isFinite(P_kN) ||
-        !Number.isFinite(A_mm2) ||
-        !Number.isFinite(L_m) ||
-        !Number.isFinite(E_GPa) ||
-        A_mm2 <= 0 ||
-        E_GPa <= 0 ||
-        L_m <= 0
-      ) {
-        axialResult.innerHTML =
-          "<strong>Error:</strong> Enter valid numbers. Area (A), length (L), and modulus (E) must be greater than zero.";
-        axialResult.classList.add("visible");
-        return;
-      }
-
-      const P_N = P_kN * 1000;
-      const sigma_MPa = P_N / A_mm2;
-      const delta_mm = (P_N * (L_m * 1000)) / (A_mm2 * (E_GPa * 1000));
-
-      axialResult.innerHTML = `
-        <strong>Results:</strong><br/>
-        &bull; Normal Stress ($\\sigma = P / A$): <strong>${sigma_MPa.toFixed(2)} MPa</strong><br/>
-        &bull; Axial Elongation ($\\delta = PL / AE$): <strong>${delta_mm.toFixed(3)} mm</strong>
-      `;
-      axialResult.classList.add("visible");
-      renderMath(axialResult);
-    });
-  }
-
-  // 8. Optional Calculator 2: Steel Tension Net Area & LRFD Yielding
-  const steelCalcForm = document.getElementById("steelCalcForm");
-  if (steelCalcForm && steelResult) {
-    steelCalcForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const Ag = parseFloat(document.getElementById("steelAg")?.value ?? "");
-      const t = parseFloat(document.getElementById("steelT")?.value ?? "");
-      const db = parseFloat(document.getElementById("steelDb")?.value ?? "");
-      const Fy = parseFloat(document.getElementById("steelFy")?.value ?? "");
-
-      const nRaw = (document.getElementById("steelN")?.value ?? "").trim();
-      const nNum = Number(nRaw);
-      const nValid = nRaw !== "" && Number.isInteger(nNum) && nNum >= 0;
-
-      if (
-        !Number.isFinite(Ag) ||
-        !Number.isFinite(t) ||
-        !Number.isFinite(db) ||
-        !Number.isFinite(Fy) ||
-        !nValid ||
-        Ag <= 0 ||
-        t <= 0 ||
-        db <= 0 ||
-        Fy <= 0
-      ) {
-        steelResult.innerHTML =
-          "<strong>Error:</strong> Enter positive numbers for gross area, thickness, bolt diameter, and yield strength, and a non-negative whole number for bolt count.";
-        steelResult.classList.add("visible");
-        return;
-      }
-
-      const dh = db + 2;
-      const An = Ag - nNum * (dh * t);
-      if (An <= 0) {
-        steelResult.innerHTML =
-          "<strong>Error:</strong> Net area must be greater than zero. Check your gross area, hole count, bolt diameter, and thickness.";
-        steelResult.classList.add("visible");
-        return;
-      }
-      const phiPn_kN = (0.9 * Fy * Ag) / 1000;
-
-      steelResult.innerHTML = `
-        <strong>Results:</strong><br/>
-        &bull; Effective Hole Diameter ($d_h = d_b + 2\\text{ mm}$): <strong>${dh.toFixed(1)} mm</strong><br/>
-        &bull; Net Cross-Sectional Area ($A_n$): <strong>${An.toFixed(1)} mm&sup2;</strong><br/>
-        &bull; LRFD Gross Yielding Capacity ($\\phi P_n = 0.90 F_y A_g$): <strong>${phiPn_kN.toFixed(2)} kN</strong>
-      `;
-      steelResult.classList.add("visible");
-      renderMath(steelResult);
-    });
-  }
-
-  // 9. Problem Solvers: Subject Picker -> Open Solver HTML
+  // 7. Problem Solvers: Subject Picker -> Open Solver HTML
   const solverSubjectTabsEl = document.getElementById("solverSubjectTabs");
   const solverCardsContainerEl = document.getElementById("solverCardsContainer");
   const calculatorEmptyEl = document.getElementById("calculatorEmpty");
