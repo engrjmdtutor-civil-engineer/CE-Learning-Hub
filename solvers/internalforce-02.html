@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light" />
   <meta
     name="description"
-    content="ENGR. JMD — Civil Engineering Lecture & Formula Hub: Internal Forces in Beams at Section E of a Crane Boom interactive solver."
+    content="ENGR. JMD — Civil Engineering Learning Hub: Internal Forces in Beams at Section E of a Crane Boom interactive solver."
   />
   <title>Internal Forces in Beams: Section E on Crane Boom — ENGR. JMD</title>
 
@@ -380,7 +380,6 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .input-box input[type="number"]:hover,
     .field input[type="number"]:hover {
       border-color: var(--navy-dark);
     }
@@ -515,7 +514,7 @@
         <span class="brand-badge">ENGR. JMD</span>
         <div class="header-title-group">
           <h1>Internal Forces in Beams: Section E on Crane Boom</h1>
-          <p>Civil Engineering Lecture &amp; Formula Hub &bull; Statics Interactive Solver</p>
+          <p>Civil Engineering Learning Hub &bull; Statics Interactive Solver</p>
         </div>
       </div>
       <div class="header-actions">
@@ -617,11 +616,9 @@
               <ellipse cx="80" cy="215" rx="24" ry="4" fill="url(#groundContactShadow)" />
               <rect x="74" y="42" width="12" height="170" fill="url(#concreteColumnGrad)" stroke="#0f172a" stroke-width="1.5" />
               <rect x="64" y="42" width="10" height="170" fill="url(#colHatch)" opacity="0.88" />
-              <!-- Base anchor plate & bolts -->
               <rect x="61" y="207" width="28" height="5" rx="1" fill="#475569" stroke="#0f172a" stroke-width="1.1" />
               <circle cx="66" cy="209.5" r="1.3" fill="#facc15" />
               <circle cx="84" cy="209.5" r="1.3" fill="#facc15" />
-              <!-- Collar around boom root -->
               <rect x="72" y="145" width="16" height="18" rx="1.5" fill="#334155" stroke="#0f172a" stroke-width="1.1" />
             </g>
 
@@ -768,14 +765,66 @@
       "use strict";
 
       const EPS = 1e-9;
-      const INPUT_IDS = ["inputMass", "inputGravity", "inputLae", "inputLec", "inputLcb", "inputHd"];
 
       const byId = (id) => document.getElementById(id);
       const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
       const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
       const fmt4 = (v) => cleanZero(v).toFixed(4).replace(/\.?0+$/, "");
 
-      let latestReadoutLatex = "";
+      function setAttrs(el, attrs) {
+        if (!el) return;
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+      }
+
+      const dom = {
+        inputMass: byId("inputMass"),
+        inputGravity: byId("inputGravity"),
+        inputLae: byId("inputLae"),
+        inputLec: byId("inputLec"),
+        inputLcb: byId("inputLcb"),
+        inputHd: byId("inputHd"),
+        validationBox: byId("validationBox"),
+        stepsList: byId("stepsList"),
+        resultsPanel: byId("resultsPanel"),
+        outNe: byId("outNe"),
+        outVe: byId("outVe"),
+        outMe: byId("outMe"),
+        readout: byId("diagramReadout"),
+        backButton: byId("backButton"),
+        boomRect: byId("boomRect"),
+        boomGrain: byId("boomGrainOverlay"),
+        boomHighlight: byId("boomHighlight"),
+        boomShadow: byId("boomShadow"),
+        strutLine: byId("strutLine"),
+        strutHighlight: byId("strutHighlight"),
+        strutShadow: byId("strutShadow"),
+        pinD: byId("pinD"),
+        pinDPlate: byId("pinDPlate"),
+        labelD: byId("labelD"),
+        pinC: byId("pinC"),
+        pinCPlate: byId("pinCPlate"),
+        labelC: byId("labelC"),
+        sectionEHalo: byId("sectionEHalo"),
+        sectionELine: byId("sectionELine"),
+        sectionELabel: byId("sectionELabel"),
+        loadStem: byId("loadStem"),
+        loadHead: byId("loadHead"),
+        labelB: byId("labelB"),
+        svgWeightText: byId("svgWeightText"),
+        dimHLine: byId("dimHLine"),
+        svgDimH: byId("svgDimH"),
+        dimSpanLine: byId("dimSpanLine"),
+        dimTickE: byId("dimTickE"),
+        dimTickC: byId("dimTickC"),
+        dimTickB: byId("dimTickB"),
+        svgDimAE: byId("svgDimAE"),
+        svgDimEC: byId("svgDimEC"),
+        svgDimCB: byId("svgDimCB")
+      };
+
+      const interactiveParts = Array.from(document.querySelectorAll(".interactive-part"));
       let partDescriptions = {};
 
       function renderMath(target) {
@@ -796,15 +845,13 @@
       }
 
       function setDiagramReadout(latexStr) {
-        latestReadoutLatex = latexStr;
-        const readout = byId("diagramReadout");
-        if (!readout) return;
-        readout.textContent = latexStr;
-        renderMath(readout);
+        if (!dom.readout) return;
+        dom.readout.textContent = latexStr;
+        renderMath(dom.readout);
       }
 
       function setupBackButton() {
-        const btn = byId("backButton");
+        const btn = dom.backButton;
         if (!btn) return;
         btn.addEventListener("click", () => {
           const sameOriginRef =
@@ -824,8 +871,7 @@
       function updateDiagram({ W, lae, lec, lcb, hd, Fcd, Ax, Ay, Ne, Ve, Me }) {
         const totalSpan = Math.max(lae + lec + lcb, 0.2);
         const startX = 86;
-        const maxEndX = 362;
-        const maxSpanPx = maxEndX - startX;
+        const maxSpanPx = 276;
 
         const xE = startX + (lae / totalSpan) * maxSpanPx;
         const xC = startX + ((lae + lec) / totalSpan) * maxSpanPx;
@@ -836,151 +882,78 @@
         const strutPxRise = Math.min(92, Math.max(36, (dyStrut / dxStrut) * (xC - startX) * 0.72));
         const yD = Math.max(54, 148 - strutPxRise);
 
-        const boomRect = byId("boomRect");
-        const boomGrain = byId("boomGrainOverlay");
-        const boomHighlight = byId("boomHighlight");
-        const boomShadow = byId("boomShadow");
         const boomWidth = Math.max(20, xB - startX + 9);
-        if (boomRect) boomRect.setAttribute("width", boomWidth.toFixed(1));
-        if (boomGrain) boomGrain.setAttribute("width", boomWidth.toFixed(1));
-        if (boomHighlight) boomHighlight.setAttribute("x2", (startX + boomWidth - 2).toFixed(1));
-        if (boomShadow) {
-          boomShadow.setAttribute("cx", (startX + boomWidth * 0.5).toFixed(1));
-          boomShadow.setAttribute("rx", (boomWidth * 0.5).toFixed(1));
+        setAttrs(dom.boomRect, { width: boomWidth.toFixed(1) });
+        setAttrs(dom.boomGrain, { width: boomWidth.toFixed(1) });
+        setAttrs(dom.boomHighlight, { x2: (startX + boomWidth - 2).toFixed(1) });
+        setAttrs(dom.boomShadow, {
+          cx: (startX + boomWidth * 0.5).toFixed(1),
+          rx: (boomWidth * 0.5).toFixed(1)
+        });
+
+        setAttrs(dom.strutLine, {
+          x1: startX,
+          y1: yD.toFixed(1),
+          x2: xC.toFixed(1),
+          y2: 148
+        });
+        setAttrs(dom.strutHighlight, {
+          x1: startX,
+          y1: (yD - 0.8).toFixed(1),
+          x2: xC.toFixed(1),
+          y2: 147.2
+        });
+        setAttrs(dom.strutShadow, {
+          x1: startX + 2,
+          y1: (yD + 2).toFixed(1),
+          x2: (xC + 2).toFixed(1),
+          y2: 150
+        });
+
+        setAttrs(dom.pinD, { cx: startX, cy: yD.toFixed(1) });
+        setAttrs(dom.pinDPlate, { cx: startX, cy: yD.toFixed(1) });
+        setAttrs(dom.labelD, { x: startX + 8, y: (yD - 5).toFixed(1) });
+
+        setAttrs(dom.pinC, { cx: xC.toFixed(1), cy: 148 });
+        setAttrs(dom.pinCPlate, { cx: xC.toFixed(1), cy: 148 });
+        setAttrs(dom.labelC, { x: xC.toFixed(1), y: 138 });
+
+        setAttrs(dom.sectionEHalo, { x1: xE.toFixed(1), x2: xE.toFixed(1) });
+        setAttrs(dom.sectionELine, { x1: xE.toFixed(1), x2: xE.toFixed(1) });
+        setAttrs(dom.sectionELabel, { x: xE.toFixed(1) });
+
+        setAttrs(dom.loadStem, { x1: xB.toFixed(1), x2: xB.toFixed(1) });
+        setAttrs(dom.loadHead, {
+          points: `${xB.toFixed(1)},195 ${(xB - 4.5).toFixed(1)},187 ${(xB + 4.5).toFixed(1)},187`
+        });
+        setAttrs(dom.labelB, { x: (xB + 7).toFixed(1) });
+        if (dom.svgWeightText) {
+          setAttrs(dom.svgWeightText, { x: xB.toFixed(1) });
+          dom.svgWeightText.textContent = `${fmt(W, 1)} N`;
         }
 
-        const strutLine = byId("strutLine");
-        const strutHighlight = byId("strutHighlight");
-        const strutShadow = byId("strutShadow");
-        if (strutLine) {
-          strutLine.setAttribute("x1", String(startX));
-          strutLine.setAttribute("y1", yD.toFixed(1));
-          strutLine.setAttribute("x2", xC.toFixed(1));
-          strutLine.setAttribute("y2", "148");
-        }
-        if (strutHighlight) {
-          strutHighlight.setAttribute("x1", String(startX));
-          strutHighlight.setAttribute("y1", (yD - 0.8).toFixed(1));
-          strutHighlight.setAttribute("x2", xC.toFixed(1));
-          strutHighlight.setAttribute("y2", "147.2");
-        }
-        if (strutShadow) {
-          strutShadow.setAttribute("x1", String(startX + 2));
-          strutShadow.setAttribute("y1", (yD + 2).toFixed(1));
-          strutShadow.setAttribute("x2", (xC + 2).toFixed(1));
-          strutShadow.setAttribute("y2", "150");
+        setAttrs(dom.dimHLine, { y1: yD.toFixed(1), y2: 148 });
+        if (dom.svgDimH) {
+          setAttrs(dom.svgDimH, { y: Math.round((yD + 148) / 2) + 4 });
+          dom.svgDimH.textContent = `${fmt(hd, 2)} m`;
         }
 
-        const pinD = byId("pinD");
-        const pinDPlate = byId("pinDPlate");
-        const labelD = byId("labelD");
-        if (pinD) {
-          pinD.setAttribute("cx", String(startX));
-          pinD.setAttribute("cy", yD.toFixed(1));
-        }
-        if (pinDPlate) {
-          pinDPlate.setAttribute("cx", String(startX));
-          pinDPlate.setAttribute("cy", yD.toFixed(1));
-        }
-        if (labelD) {
-          labelD.setAttribute("x", String(startX + 8));
-          labelD.setAttribute("y", (yD - 5).toFixed(1));
-        }
+        setAttrs(dom.dimSpanLine, { x2: xB.toFixed(1) });
+        setAttrs(dom.dimTickE, { x1: xE.toFixed(1), x2: xE.toFixed(1) });
+        setAttrs(dom.dimTickC, { x1: xC.toFixed(1), x2: xC.toFixed(1) });
+        setAttrs(dom.dimTickB, { x1: xB.toFixed(1), x2: xB.toFixed(1) });
 
-        const pinC = byId("pinC");
-        const pinCPlate = byId("pinCPlate");
-        const labelC = byId("labelC");
-        if (pinC) {
-          pinC.setAttribute("cx", xC.toFixed(1));
-          pinC.setAttribute("cy", "148");
+        if (dom.svgDimAE) {
+          setAttrs(dom.svgDimAE, { x: ((startX + xE) / 2).toFixed(1) });
+          dom.svgDimAE.textContent = `${fmt(lae, 2)} m`;
         }
-        if (pinCPlate) {
-          pinCPlate.setAttribute("cx", xC.toFixed(1));
-          pinCPlate.setAttribute("cy", "148");
+        if (dom.svgDimEC) {
+          setAttrs(dom.svgDimEC, { x: ((xE + xC) / 2).toFixed(1) });
+          dom.svgDimEC.textContent = `${fmt(lec, 2)} m`;
         }
-        if (labelC) {
-          labelC.setAttribute("x", xC.toFixed(1));
-          labelC.setAttribute("y", "138");
-        }
-
-        const sectionEHalo = byId("sectionEHalo");
-        const sectionELine = byId("sectionELine");
-        const sectionELabel = byId("sectionELabel");
-        if (sectionEHalo) {
-          sectionEHalo.setAttribute("x1", xE.toFixed(1));
-          sectionEHalo.setAttribute("x2", xE.toFixed(1));
-        }
-        if (sectionELine && sectionELabel) {
-          sectionELine.setAttribute("x1", xE.toFixed(1));
-          sectionELine.setAttribute("x2", xE.toFixed(1));
-          sectionELabel.setAttribute("x", xE.toFixed(1));
-        }
-
-        const loadStem = byId("loadStem");
-        const loadHead = byId("loadHead");
-        const labelB = byId("labelB");
-        const svgWeightText = byId("svgWeightText");
-        if (loadStem) {
-          loadStem.setAttribute("x1", xB.toFixed(1));
-          loadStem.setAttribute("x2", xB.toFixed(1));
-        }
-        if (loadHead) {
-          loadHead.setAttribute(
-            "points",
-            `${xB.toFixed(1)},195 ${(xB - 4.5).toFixed(1)},187 ${(xB + 4.5).toFixed(1)},187`
-          );
-        }
-        if (labelB) {
-          labelB.setAttribute("x", (xB + 7).toFixed(1));
-        }
-        if (svgWeightText) {
-          svgWeightText.setAttribute("x", xB.toFixed(1));
-          svgWeightText.textContent = `${fmt(W, 1)} N`;
-        }
-
-        const dimHLine = byId("dimHLine");
-        const svgDimH = byId("svgDimH");
-        if (dimHLine) {
-          dimHLine.setAttribute("y1", yD.toFixed(1));
-          dimHLine.setAttribute("y2", "148");
-        }
-        if (svgDimH) {
-          svgDimH.setAttribute("y", String(Math.round((yD + 148) / 2) + 4));
-          svgDimH.textContent = `${fmt(hd, 2)} m`;
-        }
-
-        const dimSpanLine = byId("dimSpanLine");
-        const dimTickE = byId("dimTickE");
-        const dimTickC = byId("dimTickC");
-        const dimTickB = byId("dimTickB");
-        if (dimSpanLine) dimSpanLine.setAttribute("x2", xB.toFixed(1));
-        if (dimTickE) {
-          dimTickE.setAttribute("x1", xE.toFixed(1));
-          dimTickE.setAttribute("x2", xE.toFixed(1));
-        }
-        if (dimTickC) {
-          dimTickC.setAttribute("x1", xC.toFixed(1));
-          dimTickC.setAttribute("x2", xC.toFixed(1));
-        }
-        if (dimTickB) {
-          dimTickB.setAttribute("x1", xB.toFixed(1));
-          dimTickB.setAttribute("x2", xB.toFixed(1));
-        }
-
-        const svgDimAE = byId("svgDimAE");
-        const svgDimEC = byId("svgDimEC");
-        const svgDimCB = byId("svgDimCB");
-        if (svgDimAE) {
-          svgDimAE.setAttribute("x", ((startX + xE) / 2).toFixed(1));
-          svgDimAE.textContent = `${fmt(lae, 2)} m`;
-        }
-        if (svgDimEC) {
-          svgDimEC.setAttribute("x", ((xE + xC) / 2).toFixed(1));
-          svgDimEC.textContent = `${fmt(lec, 2)} m`;
-        }
-        if (svgDimCB) {
-          svgDimCB.setAttribute("x", ((xC + xB) / 2).toFixed(1));
-          svgDimCB.textContent = `${fmt(lcb, 2)} m`;
+        if (dom.svgDimCB) {
+          setAttrs(dom.svgDimCB, { x: ((xC + xB) / 2).toFixed(1) });
+          dom.svgDimCB.textContent = `${fmt(lcb, 2)} m`;
         }
 
         partDescriptions = {
@@ -991,20 +964,16 @@
           "part-loadW": String.raw`$\textbf{Load W:}$ Downward engine weight $W = ${fmt(W, 2)}\,\text{N}$ at overhang ${fmt(lcb, 2)}\,\text{m}$ past $C$.`
         };
 
-        if (latestReadoutLatex) {
-          const activeId = Object.keys(partDescriptions).find(
-            (id) => byId(id)?.dataset.selected === "true"
-          );
-          if (activeId) {
-            setDiagramReadout(partDescriptions[activeId]);
-          }
+        const activePart = interactiveParts.find((el) => el.dataset.selected === "true");
+        if (activePart && partDescriptions[activePart.id]) {
+          setDiagramReadout(partDescriptions[activePart.id]);
         }
       }
 
       function setupDiagramInteractions() {
-        document.querySelectorAll(".interactive-part").forEach((el) => {
+        interactiveParts.forEach((el) => {
           const activate = () => {
-            document.querySelectorAll(".interactive-part").forEach((item) => {
+            interactiveParts.forEach((item) => {
               delete item.dataset.selected;
             });
             el.dataset.selected = "true";
@@ -1025,45 +994,41 @@
         });
       }
 
-      function solve() {
-        const m = Number.parseFloat(byId("inputMass").value);
-        const g = Number.parseFloat(byId("inputGravity").value);
-        const lae = Number.parseFloat(byId("inputLae").value);
-        const lec = Number.parseFloat(byId("inputLec").value);
-        const lcb = Number.parseFloat(byId("inputLcb").value);
-        const hd = Number.parseFloat(byId("inputHd").value);
-
-        const validationBox = byId("validationBox");
-        const stepsList = byId("stepsList");
-        const resultsPanel = byId("resultsPanel");
-
-        let errMsg = "";
+      function validateInputs(m, g, lae, lec, lcb, hd) {
         if (![m, g, lae, lec, lcb, hd].every(Number.isFinite)) {
-          errMsg = "$\\text{Enter valid numbers for all loads and dimensions.}$";
-        } else if (m < 0) {
-          errMsg = "$\\text{Engine mass } m \\text{ must be } 0\\,\\text{kg} \\text{ or greater.}$";
-        } else if (g <= 0) {
-          errMsg = "$\\text{Gravity } g \\text{ must be greater than } 0\\,\\text{m/s}^2.$";
-        } else if (lae <= 0 || lec <= 0) {
-          errMsg = "$\\text{Boom segment lengths } x_E \\text{ and } (x_C - x_E) \\text{ must be greater than } 0\\,\\text{m.}$";
-        } else if (lcb < 0) {
-          errMsg = "$\\text{Overhang distance from } C \\text{ to } B \\text{ must be } 0\\,\\text{m} \\text{ or greater.}$";
-        } else if (hd <= 0) {
-          errMsg = "$\\text{Strut height } h_D \\text{ must be greater than } 0\\,\\text{m.}$";
+          return "$\\text{Enter valid numbers for all loads and dimensions.}$";
         }
+        if (m < 0) return "$\\text{Engine mass } m \\text{ must be } 0\\,\\text{kg} \\text{ or greater.}$";
+        if (g <= 0) return "$\\text{Gravity } g \\text{ must be greater than } 0\\,\\text{m/s}^2.$";
+        if (lae <= 0 || lec <= 0) {
+          return "$\\text{Boom segment lengths } x_E \\text{ and } (x_C - x_E) \\text{ must be greater than } 0\\,\\text{m.}$";
+        }
+        if (lcb < 0) return "$\\text{Overhang distance from } C \\text{ to } B \\text{ must be } 0\\,\\text{m} \\text{ or greater.}$";
+        if (hd <= 0) return "$\\text{Strut height } h_D \\text{ must be greater than } 0\\,\\text{m.}$";
+        return "";
+      }
 
+      function solve() {
+        const m = Number.parseFloat(dom.inputMass.value);
+        const g = Number.parseFloat(dom.inputGravity.value);
+        const lae = Number.parseFloat(dom.inputLae.value);
+        const lec = Number.parseFloat(dom.inputLec.value);
+        const lcb = Number.parseFloat(dom.inputLcb.value);
+        const hd = Number.parseFloat(dom.inputHd.value);
+
+        const errMsg = validateInputs(m, g, lae, lec, lcb, hd);
         if (errMsg) {
-          validationBox.textContent = errMsg;
-          validationBox.classList.add("is-visible");
-          renderMath(validationBox);
-          stepsList.replaceChildren();
-          byId("outNe").textContent = "—";
-          byId("outVe").textContent = "—";
-          byId("outMe").textContent = "—";
+          dom.validationBox.textContent = errMsg;
+          dom.validationBox.classList.add("is-visible");
+          renderMath(dom.validationBox);
+          dom.stepsList.replaceChildren();
+          dom.outNe.textContent = "—";
+          dom.outVe.textContent = "—";
+          dom.outMe.textContent = "—";
           return;
         }
 
-        validationBox.classList.remove("is-visible");
+        dom.validationBox.classList.remove("is-visible");
 
         const W = cleanZero(m * g);
         const xC = cleanZero(lae + lec);
@@ -1093,39 +1058,41 @@
           String.raw`$\circlearrowleft +\sum M_E = 0 \text{ (segment } AE\text{)}: \quad M_E + A_{y,\text{down}}(${fmt(lae, 2)}\,\text{m}) = 0 \implies M_E = ${fmt(Me, 2)}\,\text{N}\cdot\text{m} = ${fmt(Me / 1000, 2)}\,\text{kN}\cdot\text{m}$`
         ];
 
-        const stepItems = stepStrings.map((latex) => {
+        const frag = document.createDocumentFragment();
+        for (const latex of stepStrings) {
           const li = document.createElement("li");
           li.textContent = latex;
-          return li;
-        });
+          frag.append(li);
+        }
+        dom.stepsList.replaceChildren(frag);
 
-        stepsList.replaceChildren(...stepItems);
+        dom.outNe.textContent = `${fmt(Ne, 2)} N (${fmt(Ne / 1000, 2)} kN)`;
+        dom.outVe.textContent = `${fmt(Ve, 2)} N (${fmt(Ve / 1000, 2)} kN)`;
+        dom.outMe.textContent = `${fmt(Me, 2)} N\u00B7m (${fmt(Me / 1000, 2)} kN\u00B7m)`;
 
-        byId("outNe").textContent = `${fmt(Ne, 2)} N (${fmt(Ne / 1000, 2)} kN)`;
-        byId("outVe").textContent = `${fmt(Ve, 2)} N (${fmt(Ve / 1000, 2)} kN)`;
-        byId("outMe").textContent = `${fmt(Me, 2)} N\u00B7m (${fmt(Me / 1000, 2)} kN\u00B7m)`;
-
-        renderMath(resultsPanel);
+        renderMath(dom.resultsPanel);
       }
 
       setupBackButton();
       setupDiagramInteractions();
 
-      INPUT_IDS.forEach((id) => {
-        const el = byId(id);
-        if (!el) return;
-        el.addEventListener("input", solve);
-        el.addEventListener("change", solve);
-      });
+      [dom.inputMass, dom.inputGravity, dom.inputLae, dom.inputLec, dom.inputLcb, dom.inputHd].forEach(
+        (el) => {
+          if (!el) return;
+          el.addEventListener("input", solve);
+          el.addEventListener("change", solve);
+        }
+      );
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => {
-          solve();
-          renderMath(document.body);
-        });
-      } else {
+      const start = () => {
         solve();
         renderMath(document.body);
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+      } else {
+        start();
       }
 
       window.addEventListener("load", () => renderMath(document.body));
