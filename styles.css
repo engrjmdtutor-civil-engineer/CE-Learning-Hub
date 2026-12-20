@@ -206,12 +206,13 @@ button,
 .hero-title {
   color: var(--white); /* fallback */
   background: linear-gradient(
-    115deg,
+    112deg,
     var(--white) 0%,
-    var(--white) 43%,
-    rgba(255, 255, 255, 0.96) 49.5%,
-    rgba(254, 249, 195, 0.92) 51.5%,
-    var(--white) 57%,
+    #e2e8f0 34%,
+    var(--yellow-soft) 47%,
+    var(--yellow-accent) 50%,
+    var(--white) 54%,
+    #e2e8f0 72%,
     var(--white) 100%
   );
   background-size: 260% 100%;
@@ -219,7 +220,8 @@ button,
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  will-change: background-position;
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.22));
+  will-change: background-position, filter;
   animation: header-glass-glimmer 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
@@ -234,12 +236,18 @@ button,
 @keyframes header-glass-glimmer {
   0% {
     background-position: 140% 0;
+    filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.14));
+  }
+  20% {
+    filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.36));
   }
   35% {
     background-position: -140% 0;
+    filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.14));
   }
   100% {
     background-position: -140% 0;
+    filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.14));
   }
 }
 
@@ -1306,6 +1314,7 @@ button,
     animation: none !important;
     background: none !important;
     -webkit-text-fill-color: currentColor !important;
+    filter: none !important;
     will-change: auto;
   }
 
@@ -1377,6 +1386,7 @@ button,
     background: none !important;
     -webkit-text-fill-color: #000000 !important;
     color: #000000 !important;
+    filter: none !important;
     text-shadow: none !important;
   }
 
