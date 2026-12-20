@@ -195,6 +195,22 @@ const SOLVERS_DATA = [
     summary: "Determining the required diameter of a rod based on allowable stresses",
     url: "solvers/pssom-08.html",
     openInNewTab: false
+  },
+  {
+    id: "pssom-09",
+    course: "strength",
+    title: "SOM9: Stress - Stress in a Pin Supports of a Frame",
+    summary: "Determining the required diameter of a pin support based on allowable stresses",
+    url: "solvers/pssom-09.html",
+    openInNewTab: false
+  },
+  {
+    id: "pssom-10",
+    course: "strength",
+    title: "SOM9: Stress - Stress in Base Plates of a Beam",
+    summary: "Determining the required length of base plates supporting a beam based on allowable stresses",
+    url: "solvers/pssom-10.html",
+    openInNewTab: false
   }
 ];
 
