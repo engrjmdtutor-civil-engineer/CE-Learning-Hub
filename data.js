@@ -183,7 +183,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-07",
     course: "strength",
-    title: "Stress P1: Stress in a Pin",
+    title: "Stress P2: Stress in a Pin",
     summary: "Determining the required diameter of a pin based on allowable stresses",
     url: "solvers/pssom-07.html",
     openInNewTab: false
@@ -191,7 +191,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-08",
     course: "strength",
-    title: "Stress P1: Stress in a Rod",
+    title: "Stress P3: Stress in a Rod",
     summary: "Determining the required diameter of a rod based on allowable stresses",
     url: "solvers/pssom-08.html",
     openInNewTab: false
