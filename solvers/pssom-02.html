@@ -42,7 +42,6 @@
       --border: #cbd5e1;
       --border-soft: #e2e8f0;
       --error: #b91c1c;
-      --success: #15803d;
       --radius-xl: 18px;
       --radius-lg: 14px;
       --radius-md: 10px;
@@ -642,7 +641,7 @@
         <span class="brand-badge">ENGR. JMD</span>
         <div class="header-titles">
           <h1>Average Normal Stress in Suspended Rods</h1>
-          <p class="header-subtitle">Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Problem Solver</p>
+          <p class="header-subtitle">Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
       <div class="header-actions">
@@ -663,7 +662,6 @@
       </div>
 
       <div class="upper-grid">
-        <!-- Left Column: Interactive Realistic SVG Schematic -->
         <figure class="schematic-card">
           <div class="schematic-head">
             <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
@@ -737,13 +735,11 @@
               </filter>
             </defs>
 
-            <!-- Subtle Depth Backdrop & Panel Divider -->
             <rect x="328" y="24" width="174" height="236" rx="8" fill="url(#fbdGrid)" />
             <text x="166" y="18" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Physical Assembly</text>
             <line x1="322" y1="12" x2="322" y2="256" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,4" />
             <text x="416" y="18" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Joint B Free-Body Diagram</text>
 
-            <!-- Left Support Wall A (Concrete wall, steel gusset plate, anchor bolts & clevis) -->
             <g id="wallASupport" filter="url(#partShadow)">
               <rect x="18" y="26" width="24" height="74" rx="2.5" fill="url(#anchorWallGrad)" stroke="#0f2942" stroke-width="1.5" />
               <rect x="18" y="26" width="24" height="74" fill="url(#wallHatch)" opacity="0.45" />
@@ -754,7 +750,6 @@
               <circle id="svgEyeA" cx="63.6" cy="62" r="5.6" fill="#e2e8f0" stroke="#0f2942" stroke-width="2.1" />
             </g>
 
-            <!-- Right Support Wall C (Concrete wall, steel gusset plate, anchor bolts & clevis) -->
             <g id="wallCSupport" filter="url(#partShadow)">
               <rect x="284" y="26" width="24" height="74" rx="2.5" fill="url(#anchorWallGrad)" stroke="#0f2942" stroke-width="1.5" />
               <rect x="284" y="26" width="24" height="74" fill="url(#wallHatch)" opacity="0.45" />
@@ -765,7 +760,6 @@
               <circle id="svgEyeC" cx="262.4" cy="62" r="5.6" fill="#e2e8f0" stroke="#0f2942" stroke-width="2.1" />
             </g>
 
-            <!-- Rod AB (Interactive) -->
             <g
               id="partRodAB"
               class="svg-interactive"
@@ -786,7 +780,6 @@
               <text id="svgRodABLabel" x="83.7" y="110" font-size="10" font-weight="800" fill="#0a192f" text-anchor="end">Rod AB</text>
             </g>
 
-            <!-- Rod BC (Interactive) -->
             <g
               id="partRodBC"
               class="svg-interactive"
@@ -810,7 +803,6 @@
               <text id="svgRodBCLabel" x="185.0" y="96" font-size="10" font-weight="800" fill="#0a192f" text-anchor="middle">Rod BC</text>
             </g>
 
-            <!-- Pins A and C with machined bolt bevels -->
             <g id="pinAssemblyA">
               <circle id="svgPinA" cx="63.6" cy="62" r="5.3" fill="url(#pinMetalGrad)" stroke="#0f2942" stroke-width="1.4" />
               <circle cx="62.2" cy="60.6" r="1.4" fill="#ffffff" opacity="0.85" />
@@ -823,7 +815,6 @@
               <text id="svgLabelC" x="250.4" y="54" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="end">C</text>
             </g>
 
-            <!-- Joint B Ring & Pin (Interactive) -->
             <g
               id="partJointB"
               class="svg-interactive"
@@ -839,7 +830,6 @@
               <text id="svgJointBLabel" x="135.7" y="173" font-size="10.5" font-weight="800" fill="#0a192f">B</text>
             </g>
 
-            <!-- Suspended Industrial Pendant Lamp Assembly (Interactive) -->
             <g
               id="partLamp"
               class="svg-interactive"
@@ -851,26 +841,18 @@
               filter="url(#partShadow)"
             >
               <g id="svgLampGroup" transform="translate(123.7, 166)">
-                <!-- Ambient warm glow behind shade -->
                 <circle cx="0" cy="52" r="34" fill="url(#bulbAura)" />
-                <!-- Suspension stem & swivel ring -->
                 <line x1="0" y1="8" x2="0" y2="16.5" stroke="#334155" stroke-width="3" />
                 <circle cx="0" cy="18.5" r="3.4" fill="none" stroke="#0f2942" stroke-width="2" />
-                <!-- Brass/steel collar -->
                 <rect x="-6.5" y="21.5" width="13" height="3.2" rx="1" fill="url(#brassCollarGrad)" stroke="#0f2942" stroke-width="0.7" />
-                <!-- Fluted reflector hood -->
                 <polygon points="-25,34 0,23.5 25,34" fill="url(#lampHoodGrad)" stroke="#0f2942" stroke-width="1.35" stroke-linejoin="round" />
                 <rect x="-27" y="34" width="54" height="4.2" rx="1.5" fill="url(#brassCollarGrad)" stroke="#0f2942" stroke-width="0.9" />
-                <!-- Glass lantern diffuser & protective cage -->
                 <polygon points="-20.5,38.2 20.5,38.2 14.2,68 -14.2,68" fill="url(#lanternGlow)" stroke="#334155" stroke-width="1.35" />
                 <line x1="-10" y1="38.2" x2="-6.5" y2="68" stroke="#334155" stroke-width="1.15" opacity="0.85" />
                 <line x1="10" y1="38.2" x2="6.5" y2="68" stroke="#334155" stroke-width="1.15" opacity="0.85" />
                 <line x1="-16.8" y1="53" x2="16.8" y2="53" stroke="#475569" stroke-width="0.9" stroke-dasharray="3,2" opacity="0.65" />
-                <!-- Filament bulb -->
                 <ellipse cx="0" cy="50" rx="5.2" ry="6.2" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
-                <!-- Bottom cap -->
                 <polygon points="-16,68 16,68 12,73.5 -12,73.5" fill="#1e293b" stroke="#0f172a" stroke-width="1" />
-                <!-- Weight vector -->
                 <line x1="0" y1="73.5" x2="0" y2="90.5" stroke="#dc2626" stroke-width="2.35" stroke-linecap="round" />
                 <polygon points="0,95.5 -4.4,88.2 4.4,88.2" fill="#dc2626" />
                 <text id="svgLampMassText" x="7" y="88" font-size="9.6" font-weight="800" fill="#dc2626" text-anchor="start">m = 80 kg</text>
@@ -878,7 +860,6 @@
               </g>
             </g>
 
-            <!-- Right Panel: Joint B Free-Body Diagram -->
             <g id="fbdLayer">
               <line x1="340" y1="142" x2="494" y2="142" stroke="#64748b" stroke-width="1.35" />
               <polygon points="497,142 490,139 490,145" fill="#64748b" />
@@ -921,7 +902,6 @@
           </figcaption>
         </figure>
 
-        <!-- Right Column: Inputs & Presets -->
         <div class="controls-panel">
           <div>
             <p class="section-kicker">Loads, Geometry &amp; Rod Diameters</p>
@@ -1005,8 +985,7 @@
         </div>
       </div>
 
-      <!-- Lower Results Panel -->
-      <div class="results-panel" aria-live="polite">
+      <div id="resultsPanel" class="results-panel" aria-live="polite">
         <h3>Step-by-Step Equilibrium &amp; Normal Stress Solution</h3>
         <ol id="stepsList" class="steps-list"></ol>
 
@@ -1051,15 +1030,106 @@
         symmetric: { mass: 80,  g: 9.81, dAB: 10, dBC: 10, theta: 45, slopeH: 1, slopeV: 1 }
       };
 
-      const INPUT_IDS = ["inp-mass", "inp-g", "inp-dAB", "inp-dBC", "inp-theta", "inp-slopeH", "inp-slopeV"];
+      const INPUT_KEYS = ["mass", "g", "dAB", "dBC", "theta", "slopeH", "slopeV"];
 
-      const byId = (id) => document.getElementById(id);
-      const fmt = (val, dec = 2) => (Math.abs(val) < EPS ? 0 : val).toFixed(dec);
+      const KATEX_OPTIONS = {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      };
+
+      const getEl = (id) => document.getElementById(id);
+      const cleanZero = (val) => (Math.abs(val) < EPS ? 0 : val);
+      const fmt = (val, dec = 2) => cleanZero(val).toFixed(dec);
       const fmtComma = (val, dec = 2) =>
-        (Math.abs(val) < EPS ? 0 : val).toLocaleString("en-US", {
+        cleanZero(val).toLocaleString("en-US", {
           minimumFractionDigits: dec,
           maximumFractionDigits: dec
         });
+      const fmtSlopeR = (r) => (Number.isInteger(r) ? fmt(r, 0) : fmt(r, 2));
+
+      function setAttrs(el, attrs) {
+        if (!el) return;
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+      }
+
+      const dom = {
+        backBtn: getEl("goBackBtn"),
+        validationBox: getEl("validationBox"),
+        stepsList: getEl("stepsList"),
+        resultsPanel: getEl("resultsPanel"),
+        callout: getEl("schematicCallout"),
+        svgAnchorALine: getEl("svgAnchorALine"),
+        svgEyeA: getEl("svgEyeA"),
+        svgPinA: getEl("svgPinA"),
+        svgLabelA: getEl("svgLabelA"),
+        svgAnchorCLine: getEl("svgAnchorCLine"),
+        svgEyeC: getEl("svgEyeC"),
+        svgPinC: getEl("svgPinC"),
+        svgLabelC: getEl("svgLabelC"),
+        svgRodABShadow: getEl("svgRodABShadow"),
+        svgRodABBody: getEl("svgRodABBody"),
+        svgRodABCore: getEl("svgRodABCore"),
+        svgRodABRing: getEl("svgRodABRing"),
+        svgThetaHoriz: getEl("svgThetaHoriz"),
+        svgThetaArc: getEl("svgThetaArc"),
+        svgThetaLabel: getEl("svgThetaLabel"),
+        svgRodABLabel: getEl("svgRodABLabel"),
+        svgRodBCShadow: getEl("svgRodBCShadow"),
+        svgRodBCBody: getEl("svgRodBCBody"),
+        svgRodBCCore: getEl("svgRodBCCore"),
+        svgRodBCRing: getEl("svgRodBCRing"),
+        svgSlopeLegs: getEl("svgSlopeLegs"),
+        svgSlopeHText: getEl("svgSlopeHText"),
+        svgSlopeVText: getEl("svgSlopeVText"),
+        svgSlopeRText: getEl("svgSlopeRText"),
+        svgRodBCLabel: getEl("svgRodBCLabel"),
+        svgJointBRing: getEl("svgJointBRing"),
+        svgJointBOuter: getEl("svgJointBOuter"),
+        svgJointBInner: getEl("svgJointBInner"),
+        svgJointBLabel: getEl("svgJointBLabel"),
+        svgLampGroup: getEl("svgLampGroup"),
+        svgLampMassText: getEl("svgLampMassText"),
+        fbdFBAArrow: getEl("fbdFBAArrow"),
+        fbdFBAHead: getEl("fbdFBAHead"),
+        fbdThetaArc: getEl("fbdThetaArc"),
+        fbdThetaText: getEl("fbdThetaText"),
+        fbdFBAText: getEl("fbdFBAText"),
+        fbdFBCArrow: getEl("fbdFBCArrow"),
+        fbdFBCHead: getEl("fbdFBCHead"),
+        fbdSlopeLegs: getEl("fbdSlopeLegs"),
+        fbdSlopeH: getEl("fbdSlopeH"),
+        fbdSlopeV: getEl("fbdSlopeV"),
+        fbdSlopeR: getEl("fbdSlopeR"),
+        fbdFBCText: getEl("fbdFBCText"),
+        fbdWText: getEl("fbdWText"),
+        inputs: {
+          mass: getEl("inp-mass"),
+          g: getEl("inp-g"),
+          dAB: getEl("inp-dAB"),
+          dBC: getEl("inp-dBC"),
+          theta: getEl("inp-theta"),
+          slopeH: getEl("inp-slopeH"),
+          slopeV: getEl("inp-slopeV")
+        },
+        outputs: {
+          FBA: getEl("outFBA"),
+          FBASub: getEl("outFBASub"),
+          FBC: getEl("outFBC"),
+          FBCSub: getEl("outFBCSub"),
+          SigBA: getEl("outSigBA"),
+          SigBASub: getEl("outSigBASub"),
+          SigBC: getEl("outSigBC"),
+          SigBCSub: getEl("outSigBCSub")
+        }
+      };
+
+      const interactiveEls = Array.from(document.querySelectorAll(".svg-interactive"));
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
 
       let selectedPart = "partRodAB";
       let latestState = null;
@@ -1068,13 +1138,7 @@
         if (!targetEl) return;
         const attempt = (retriesLeft) => {
           if (typeof window.renderMathInElement === "function") {
-            window.renderMathInElement(targetEl, {
-              delimiters: [
-                { left: "$$", right: "$$", display: true },
-                { left: "$", right: "$", display: false }
-              ],
-              throwOnError: false
-            });
+            window.renderMathInElement(targetEl, KATEX_OPTIONS);
           } else if (retriesLeft > 0) {
             setTimeout(() => attempt(retriesLeft - 1), 60);
           }
@@ -1084,13 +1148,13 @@
 
       function readInputs() {
         return {
-          mass: Number.parseFloat(byId("inp-mass").value),
-          g: Number.parseFloat(byId("inp-g").value),
-          dAB: Number.parseFloat(byId("inp-dAB").value),
-          dBC: Number.parseFloat(byId("inp-dBC").value),
-          theta: Number.parseFloat(byId("inp-theta").value),
-          slopeH: Number.parseFloat(byId("inp-slopeH").value),
-          slopeV: Number.parseFloat(byId("inp-slopeV").value)
+          mass: Number.parseFloat(dom.inputs.mass.value),
+          g: Number.parseFloat(dom.inputs.g.value),
+          dAB: Number.parseFloat(dom.inputs.dAB.value),
+          dBC: Number.parseFloat(dom.inputs.dBC.value),
+          theta: Number.parseFloat(dom.inputs.theta.value),
+          slopeH: Number.parseFloat(dom.inputs.slopeH.value),
+          slopeV: Number.parseFloat(dom.inputs.slopeV.value)
         };
       }
 
@@ -1115,23 +1179,15 @@
       }
 
       function syncPresetButtons(v) {
-        document.querySelectorAll(".preset-btn").forEach((btn) => {
+        for (const btn of presetButtons) {
           const p = PRESETS[btn.dataset.preset];
-          const isMatch =
-            p &&
-            Math.abs(v.mass - p.mass) < EPS &&
-            Math.abs(v.g - p.g) < EPS &&
-            Math.abs(v.dAB - p.dAB) < EPS &&
-            Math.abs(v.dBC - p.dBC) < EPS &&
-            Math.abs(v.theta - p.theta) < EPS &&
-            Math.abs(v.slopeH - p.slopeH) < EPS &&
-            Math.abs(v.slopeV - p.slopeV) < EPS;
-          btn.classList.toggle("is-active", Boolean(isMatch));
-          btn.setAttribute("aria-pressed", String(Boolean(isMatch)));
-        });
+          const isMatch = Boolean(p) && INPUT_KEYS.every((k) => Math.abs(v[k] - p[k]) < EPS);
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-pressed", String(isMatch));
+        }
       }
 
-      function buildStepLi(badgeText, badgeVariant, latexHtml) {
+      function buildStepLi(badgeText, badgeVariant, latexText) {
         const li = document.createElement("li");
         const badge = document.createElement("span");
         badge.className = `step-badge ${badgeVariant === "yellow" ? "step-badge--yellow" : "step-badge--blue"}`;
@@ -1139,30 +1195,29 @@
 
         const body = document.createElement("span");
         body.className = "step-content";
-        body.innerHTML = latexHtml;
+        body.textContent = latexText;
 
         li.append(badge, body);
         return li;
       }
 
       function updateCallout() {
-        const box = byId("schematicCallout");
-        if (!box) return;
+        if (!dom.callout) return;
         if (!latestState) {
-          box.textContent = String.raw`$\text{Enter valid geometry, diameters, and lamp mass to inspect components.}$`;
-          renderMath(box);
+          dom.callout.textContent = String.raw`$\text{Enter valid geometry, diameters, and lamp mass to inspect components.}$`;
+          renderMath(dom.callout);
           return;
         }
         const s = latestState;
-        const rText = Number.isInteger(s.slopeR) ? fmt(s.slopeR, 0) : fmt(s.slopeR, 2);
+        const rText = fmtSlopeR(s.slopeR);
         const map = {
           partRodAB: String.raw`$\textbf{Rod AB: } d_{AB} = ${fmt(s.dAB, 1)}\,\text{mm},\; A_{AB} = ${fmt(s.AAB, 2)}\,\text{mm}^2,\; F_{BA} = ${fmtComma(s.FBA, 1)}\,\text{N (T)},\; \sigma_{BA} = ${fmt(s.sigBA, 2)}\,\text{MPa}.$`,
           partRodBC: String.raw`$\textbf{Rod BC: } d_{BC} = ${fmt(s.dBC, 1)}\,\text{mm},\; A_{BC} = ${fmt(s.ABC, 2)}\,\text{mm}^2,\; F_{BC} = ${fmtComma(s.FBC, 1)}\,\text{N (T)},\; \sigma_{BC} = ${fmt(s.sigBC, 2)}\,\text{MPa}.$`,
           partJointB: String.raw`$\textbf{Ring B: } \sum F_x = 0 \Rightarrow F_{BC}\!\left(\frac{${fmt(s.slopeH, 0)}}{${rText}}\right) = F_{BA}\cos ${fmt(s.theta, 1)}^\circ;\; \sum F_y = 0 \Rightarrow F_{BC}\!\left(\frac{${fmt(s.slopeV, 0)}}{${rText}}\right) + F_{BA}\sin ${fmt(s.theta, 1)}^\circ = ${fmt(s.W, 1)}\,\text{N}.$`,
           partLamp: String.raw`$\textbf{Lamp: } m = ${fmt(s.mass, 1)}\,\text{kg},\; g = ${fmt(s.g, 2)}\,\text{m/s}^2 \Rightarrow W = ${fmt(s.W, 1)}\,\text{N}\downarrow.$`
         };
-        box.textContent = map[selectedPart] || map.partRodAB;
-        renderMath(box);
+        dom.callout.textContent = map[selectedPart] || map.partRodAB;
+        renderMath(dom.callout);
       }
 
       function arrowHeadPoints(xTip, yTip, ux, uy, len = 8.5, halfW = 4.2) {
@@ -1171,6 +1226,22 @@
         const px = -uy * halfW;
         const py = ux * halfW;
         return `${xTip.toFixed(1)},${yTip.toFixed(1)} ${(bx + px).toFixed(1)},${(by + py).toFixed(1)} ${(bx - px).toFixed(1)},${(by - py).toFixed(1)}`;
+      }
+
+      function setRodGeometry(parts, x1, y1, x2, y2, strokeWidth) {
+        const base = { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1) };
+        setAttrs(parts.shadow, { ...base, y1: (y1 + 2.5).toFixed(1), y2: (y2 + 2.5).toFixed(1), "stroke-width": strokeWidth + 2 });
+        setAttrs(parts.body, { ...base, "stroke-width": strokeWidth });
+        setAttrs(parts.core, base);
+        setAttrs(parts.ring, { ...base, "stroke-width": strokeWidth + 6 });
+      }
+
+      function setSlopeTriangle(els, x1, y1, x2, y2, r) {
+        setAttrs(els.legs, { points: `${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}` });
+        setAttrs(els.hText, { x: ((x1 + x2) / 2).toFixed(1), y: (y1 + 10).toFixed(1) });
+        setAttrs(els.vText, { x: (x2 + 4).toFixed(1), y: ((y1 + y2) / 2 + 3).toFixed(1) });
+        setAttrs(els.rText, { x: ((x1 + x2) / 2 - 4).toFixed(1), y: ((y1 + y2) / 2 - 4).toFixed(1) });
+        els.rText.textContent = fmtSlopeR(r);
       }
 
       function updateDiagram(state) {
@@ -1191,189 +1262,135 @@
 
         const xA = xMid - (xMid - xA0) * k;
         const xC = xMid + (xC0 - xMid) * k;
-        const dxA = dxA0 * k;
-        const dy = dy0 * k;
-        const xB = xA + dxA;
-        const yB = yTop + dy;
+        const xB = xA + dxA0 * k;
+        const yB = yTop + dy0 * k;
 
-        byId("svgEyeA").setAttribute("cx", xA.toFixed(1));
-        byId("svgAnchorALine").setAttribute("x2", (xA - 5.2).toFixed(1));
-        byId("svgPinA").setAttribute("cx", xA.toFixed(1));
-        byId("svgLabelA").setAttribute("x", (xA + 10).toFixed(1));
+        setAttrs(dom.svgEyeA, { cx: xA.toFixed(1) });
+        setAttrs(dom.svgAnchorALine, { x2: (xA - 5.2).toFixed(1) });
+        setAttrs(dom.svgPinA, { cx: xA.toFixed(1) });
+        setAttrs(dom.svgLabelA, { x: (xA + 10).toFixed(1) });
 
-        byId("svgEyeC").setAttribute("cx", xC.toFixed(1));
-        byId("svgAnchorCLine").setAttribute("x1", (xC + 5.2).toFixed(1));
-        byId("svgPinC").setAttribute("cx", xC.toFixed(1));
-        byId("svgLabelC").setAttribute("x", (xC - 12).toFixed(1));
+        setAttrs(dom.svgEyeC, { cx: xC.toFixed(1) });
+        setAttrs(dom.svgAnchorCLine, { x1: (xC + 5.2).toFixed(1) });
+        setAttrs(dom.svgPinC, { cx: xC.toFixed(1) });
+        setAttrs(dom.svgLabelC, { x: (xC - 12).toFixed(1) });
 
         const strokeAB = Math.max(4.5, Math.min(11, (state.dAB / 10) * 7.2));
         const strokeBC = Math.max(4.0, Math.min(10.5, (state.dBC / 8) * 5.8));
 
-        ["svgRodABShadow", "svgRodABBody", "svgRodABCore", "svgRodABRing"].forEach((id) => {
-          const el = byId(id);
-          const off = id === "svgRodABShadow" ? 2.5 : 0;
-          el.setAttribute("x1", xA.toFixed(1));
-          el.setAttribute("y1", (yTop + off).toFixed(1));
-          el.setAttribute("x2", xB.toFixed(1));
-          el.setAttribute("y2", (yB + off).toFixed(1));
-        });
-        byId("svgRodABShadow").setAttribute("stroke-width", strokeAB + 2);
-        byId("svgRodABBody").setAttribute("stroke-width", strokeAB);
-        byId("svgRodABRing").setAttribute("stroke-width", strokeAB + 6);
+        setRodGeometry(
+          { shadow: dom.svgRodABShadow, body: dom.svgRodABBody, core: dom.svgRodABCore, ring: dom.svgRodABRing },
+          xA, yTop, xB, yB, strokeAB
+        );
+        setRodGeometry(
+          { shadow: dom.svgRodBCShadow, body: dom.svgRodBCBody, core: dom.svgRodBCCore, ring: dom.svgRodBCRing },
+          xB, yB, xC, yTop, strokeBC
+        );
 
         const arcR = 28;
-        const axStart = xB - arcR;
-        const ayStart = yB;
         const axEnd = xB - arcR * Math.cos(state.thetaRad);
         const ayEnd = yB - arcR * Math.sin(state.thetaRad);
-        byId("svgThetaHoriz").setAttribute("x1", (xB - 42).toFixed(1));
-        byId("svgThetaHoriz").setAttribute("y1", yB.toFixed(1));
-        byId("svgThetaHoriz").setAttribute("x2", xB.toFixed(1));
-        byId("svgThetaHoriz").setAttribute("y2", yB.toFixed(1));
-        byId("svgThetaArc").setAttribute("d", `M ${axStart.toFixed(1)} ${ayStart.toFixed(1)} A ${arcR} ${arcR} 0 0 1 ${axEnd.toFixed(1)} ${ayEnd.toFixed(1)}`);
-        byId("svgThetaLabel").setAttribute("x", (xB - 33).toFixed(1));
-        byId("svgThetaLabel").setAttribute("y", (yB - 8).toFixed(1));
-        byId("svgThetaLabel").textContent = `${fmt(state.theta, 0)}°`;
+        setAttrs(dom.svgThetaHoriz, { x1: (xB - 42).toFixed(1), y1: yB.toFixed(1), x2: xB.toFixed(1), y2: yB.toFixed(1) });
+        setAttrs(dom.svgThetaArc, { d: `M ${(xB - arcR).toFixed(1)} ${yB.toFixed(1)} A ${arcR} ${arcR} 0 0 1 ${axEnd.toFixed(1)} ${ayEnd.toFixed(1)}` });
+        setAttrs(dom.svgThetaLabel, { x: (xB - 33).toFixed(1), y: (yB - 8).toFixed(1) });
+        dom.svgThetaLabel.textContent = `${fmt(state.theta, 0)}°`;
 
-        byId("svgRodABLabel").setAttribute("x", ((xA + xB) / 2 - 10).toFixed(1));
-        byId("svgRodABLabel").setAttribute("y", ((yTop + yB) / 2 - 4).toFixed(1));
-
-        ["svgRodBCShadow", "svgRodBCBody", "svgRodBCCore", "svgRodBCRing"].forEach((id) => {
-          const el = byId(id);
-          const off = id === "svgRodBCShadow" ? 2.5 : 0;
-          el.setAttribute("x1", xB.toFixed(1));
-          el.setAttribute("y1", (yB + off).toFixed(1));
-          el.setAttribute("x2", xC.toFixed(1));
-          el.setAttribute("y2", (yTop + off).toFixed(1));
-        });
-        byId("svgRodBCShadow").setAttribute("stroke-width", strokeBC + 2);
-        byId("svgRodBCBody").setAttribute("stroke-width", strokeBC);
-        byId("svgRodBCRing").setAttribute("stroke-width", strokeBC + 6);
+        setAttrs(dom.svgRodABLabel, { x: ((xA + xB) / 2 - 10).toFixed(1), y: ((yTop + yB) / 2 - 4).toFixed(1) });
 
         const midBCx = (xB + xC) / 2;
         const midBCy = (yB + yTop) / 2;
         const bcLen = Math.hypot(xC - xB, yTop - yB) || 1;
         const bcUx = (xC - xB) / bcLen;
         const bcUy = (yTop - yB) / bcLen;
-        const triHyp = 26;
-        const p1x = midBCx - bcUx * (triHyp / 2);
-        const p1y = midBCy - bcUy * (triHyp / 2);
-        const p2x = midBCx + bcUx * (triHyp / 2);
-        const p2y = midBCy + bcUy * (triHyp / 2);
+        const triHalf = 13;
+        setSlopeTriangle(
+          { legs: dom.svgSlopeLegs, hText: dom.svgSlopeHText, vText: dom.svgSlopeVText, rText: dom.svgSlopeRText },
+          midBCx - bcUx * triHalf, midBCy - bcUy * triHalf,
+          midBCx + bcUx * triHalf, midBCy + bcUy * triHalf,
+          state.slopeR
+        );
+        dom.svgSlopeHText.textContent = fmt(state.slopeH, 0);
+        dom.svgSlopeVText.textContent = fmt(state.slopeV, 0);
 
-        byId("svgSlopeLegs").setAttribute("points", `${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)}`);
-        byId("svgSlopeHText").setAttribute("x", ((p1x + p2x) / 2).toFixed(1));
-        byId("svgSlopeHText").setAttribute("y", (p1y + 10).toFixed(1));
-        byId("svgSlopeHText").textContent = fmt(state.slopeH, 0);
+        setAttrs(dom.svgRodBCLabel, { x: (midBCx - 8).toFixed(1), y: (midBCy - 18).toFixed(1) });
 
-        byId("svgSlopeVText").setAttribute("x", (p2x + 4).toFixed(1));
-        byId("svgSlopeVText").setAttribute("y", ((p1y + p2y) / 2 + 3).toFixed(1));
-        byId("svgSlopeVText").textContent = fmt(state.slopeV, 0);
+        const bCoords = { cx: xB.toFixed(1), cy: yB.toFixed(1) };
+        setAttrs(dom.svgJointBRing, bCoords);
+        setAttrs(dom.svgJointBOuter, bCoords);
+        setAttrs(dom.svgJointBInner, bCoords);
+        setAttrs(dom.svgJointBLabel, { x: (xB + 12).toFixed(1), y: (yB + 7).toFixed(1) });
 
-        byId("svgSlopeRText").setAttribute("x", ((p1x + p2x) / 2 - 4).toFixed(1));
-        byId("svgSlopeRText").setAttribute("y", ((p1y + p2y) / 2 - 4).toFixed(1));
-        byId("svgSlopeRText").textContent = Number.isInteger(state.slopeR) ? fmt(state.slopeR, 0) : fmt(state.slopeR, 2);
-
-        byId("svgRodBCLabel").setAttribute("x", (midBCx - 8).toFixed(1));
-        byId("svgRodBCLabel").setAttribute("y", (midBCy - 18).toFixed(1));
-
-        byId("svgJointBRing").setAttribute("cx", xB.toFixed(1));
-        byId("svgJointBRing").setAttribute("cy", yB.toFixed(1));
-        byId("svgJointBOuter").setAttribute("cx", xB.toFixed(1));
-        byId("svgJointBOuter").setAttribute("cy", yB.toFixed(1));
-        byId("svgJointBInner").setAttribute("cx", xB.toFixed(1));
-        byId("svgJointBInner").setAttribute("cy", yB.toFixed(1));
-        byId("svgJointBLabel").setAttribute("x", (xB + 12).toFixed(1));
-        byId("svgJointBLabel").setAttribute("y", (yB + 7).toFixed(1));
-
-        byId("svgLampGroup").setAttribute("transform", `translate(${xB.toFixed(1)}, ${yB.toFixed(1)})`);
-        byId("svgLampMassText").textContent = `m = ${fmt(state.mass, 0)} kg`;
+        setAttrs(dom.svgLampGroup, { transform: `translate(${xB.toFixed(1)}, ${yB.toFixed(1)})` });
+        dom.svgLampMassText.textContent = `m = ${fmt(state.mass, 0)} kg`;
 
         const ox = 414;
         const oy = 142;
 
-        const fbaLen = 74;
         const uBAx = -Math.cos(state.thetaRad);
         const uBAy = -Math.sin(state.thetaRad);
-        const tipBAx = ox + uBAx * fbaLen;
-        const tipBAy = oy + uBAy * fbaLen;
-        byId("fbdFBAArrow").setAttribute("x2", tipBAx.toFixed(1));
-        byId("fbdFBAArrow").setAttribute("y2", tipBAy.toFixed(1));
-        byId("fbdFBAHead").setAttribute("points", arrowHeadPoints(tipBAx, tipBAy, uBAx, uBAy));
-        byId("fbdFBAText").setAttribute("x", (tipBAx - 6).toFixed(1));
-        byId("fbdFBAText").setAttribute("y", (tipBAy - 7).toFixed(1));
+        const tipBAx = ox + uBAx * 74;
+        const tipBAy = oy + uBAy * 74;
+        setAttrs(dom.fbdFBAArrow, { x2: tipBAx.toFixed(1), y2: tipBAy.toFixed(1) });
+        setAttrs(dom.fbdFBAHead, { points: arrowHeadPoints(tipBAx, tipBAy, uBAx, uBAy) });
+        setAttrs(dom.fbdFBAText, { x: (tipBAx - 6).toFixed(1), y: (tipBAy - 7).toFixed(1) });
 
         const fbdArcR = 26;
-        const fArcX1 = ox - fbdArcR;
-        const fArcY1 = oy;
         const fArcX2 = ox - fbdArcR * Math.cos(state.thetaRad);
         const fArcY2 = oy - fbdArcR * Math.sin(state.thetaRad);
-        byId("fbdThetaArc").setAttribute("d", `M ${fArcX1.toFixed(1)} ${fArcY1.toFixed(1)} A ${fbdArcR} ${fbdArcR} 0 0 1 ${fArcX2.toFixed(1)} ${fArcY2.toFixed(1)}`);
-        byId("fbdThetaText").setAttribute("x", (ox - 31).toFixed(1));
-        byId("fbdThetaText").setAttribute("y", (oy - 7).toFixed(1));
-        byId("fbdThetaText").textContent = `${fmt(state.theta, 0)}°`;
+        setAttrs(dom.fbdThetaArc, { d: `M ${(ox - fbdArcR).toFixed(1)} ${oy.toFixed(1)} A ${fbdArcR} ${fbdArcR} 0 0 1 ${fArcX2.toFixed(1)} ${fArcY2.toFixed(1)}` });
+        setAttrs(dom.fbdThetaText, { x: (ox - 31).toFixed(1), y: (oy - 7).toFixed(1) });
+        dom.fbdThetaText.textContent = `${fmt(state.theta, 0)}°`;
 
-        const fbcLen = 76;
         const uBCx = state.slopeH / state.slopeR;
         const uBCy = -state.slopeV / state.slopeR;
-        const tipBCx = ox + uBCx * fbcLen;
-        const tipBCy = oy + uBCy * fbcLen;
-        byId("fbdFBCArrow").setAttribute("x2", tipBCx.toFixed(1));
-        byId("fbdFBCArrow").setAttribute("y2", tipBCy.toFixed(1));
-        byId("fbdFBCHead").setAttribute("points", arrowHeadPoints(tipBCx, tipBCy, uBCx, uBCy));
-        byId("fbdFBCText").setAttribute("x", (tipBCx + 4).toFixed(1));
-        byId("fbdFBCText").setAttribute("y", (tipBCy - 8).toFixed(1));
+        const tipBCx = ox + uBCx * 76;
+        const tipBCy = oy + uBCy * 76;
+        setAttrs(dom.fbdFBCArrow, { x2: tipBCx.toFixed(1), y2: tipBCy.toFixed(1) });
+        setAttrs(dom.fbdFBCHead, { points: arrowHeadPoints(tipBCx, tipBCy, uBCx, uBCy) });
+        setAttrs(dom.fbdFBCText, { x: (tipBCx + 4).toFixed(1), y: (tipBCy - 8).toFixed(1) });
 
         const fMidX = ox + uBCx * 42;
         const fMidY = oy + uBCy * 42;
-        const fHyp = 22;
-        const fp1x = fMidX - uBCx * (fHyp / 2);
-        const fp1y = fMidY - uBCy * (fHyp / 2);
-        const fp2x = fMidX + uBCx * (fHyp / 2);
-        const fp2y = fMidY + uBCy * (fHyp / 2);
-        byId("fbdSlopeLegs").setAttribute("points", `${fp1x.toFixed(1)},${fp1y.toFixed(1)} ${fp2x.toFixed(1)},${fp1y.toFixed(1)} ${fp2x.toFixed(1)},${fp2y.toFixed(1)}`);
-        byId("fbdSlopeH").setAttribute("x", ((fp1x + fp2x) / 2).toFixed(1));
-        byId("fbdSlopeH").setAttribute("y", (fp1y + 10).toFixed(1));
-        byId("fbdSlopeH").textContent = fmt(state.slopeH, 0);
-        byId("fbdSlopeV").setAttribute("x", (fp2x + 4).toFixed(1));
-        byId("fbdSlopeV").setAttribute("y", ((fp1y + fp2y) / 2 + 3).toFixed(1));
-        byId("fbdSlopeV").textContent = fmt(state.slopeV, 0);
-        byId("fbdSlopeR").setAttribute("x", ((fp1x + fp2x) / 2 - 4).toFixed(1));
-        byId("fbdSlopeR").setAttribute("y", ((fp1y + fp2y) / 2 - 4).toFixed(1));
-        byId("fbdSlopeR").textContent = Number.isInteger(state.slopeR) ? fmt(state.slopeR, 0) : fmt(state.slopeR, 2);
+        const fHalf = 11;
+        setSlopeTriangle(
+          { legs: dom.fbdSlopeLegs, hText: dom.fbdSlopeH, vText: dom.fbdSlopeV, rText: dom.fbdSlopeR },
+          fMidX - uBCx * fHalf, fMidY - uBCy * fHalf,
+          fMidX + uBCx * fHalf, fMidY + uBCy * fHalf,
+          state.slopeR
+        );
+        dom.fbdSlopeH.textContent = fmt(state.slopeH, 0);
+        dom.fbdSlopeV.textContent = fmt(state.slopeV, 0);
 
-        byId("fbdWText").textContent = `W = ${fmt(state.W, 1)} N`;
+        dom.fbdWText.textContent = `W = ${fmt(state.W, 1)} N`;
       }
 
       function solve() {
         const v = readInputs();
         syncPresetButtons(v);
 
-        const errBox = byId("validationBox");
-        const stepsList = byId("stepsList");
         const errLatex = validateInputs(v);
-
         if (errLatex) {
-          errBox.textContent = errLatex;
-          errBox.classList.add("is-visible");
-          renderMath(errBox);
-          stepsList.replaceChildren();
+          dom.validationBox.textContent = errLatex;
+          dom.validationBox.classList.add("is-visible");
+          renderMath(dom.validationBox);
+          dom.stepsList.replaceChildren();
           latestState = null;
           updateCallout();
 
-          ["outFBA", "outFBC", "outSigBA", "outSigBC"].forEach((id) => {
-            byId(id).textContent = String.raw`$\text{—}$`;
-          });
-          ["outFBASub", "outFBCSub", "outSigBASub", "outSigBCSub"].forEach((id) => {
-            byId(id).textContent = String.raw`$\text{Check input values}$`;
-          });
-          renderMath(document.querySelector(".results-panel"));
+          dom.outputs.FBA.textContent = String.raw`$\text{—}$`;
+          dom.outputs.FBC.textContent = String.raw`$\text{—}$`;
+          dom.outputs.SigBA.textContent = String.raw`$\text{—}$`;
+          dom.outputs.SigBC.textContent = String.raw`$\text{—}$`;
+          dom.outputs.FBASub.textContent = String.raw`$\text{Check input values}$`;
+          dom.outputs.FBCSub.textContent = String.raw`$\text{Check input values}$`;
+          dom.outputs.SigBASub.textContent = String.raw`$\text{Check input values}$`;
+          dom.outputs.SigBCSub.textContent = String.raw`$\text{Check input values}$`;
+          renderMath(dom.resultsPanel);
           return;
         }
 
-        errBox.classList.remove("is-visible");
+        dom.validationBox.classList.remove("is-visible");
 
-        // Governing Calculations (unchanged)
         const W = v.mass * v.g;
         const thetaRad = (v.theta * Math.PI) / 180;
         const slopeR = Math.hypot(v.slopeH, v.slopeV);
@@ -1397,88 +1414,76 @@
         const sigBC = FBC / ABC;
 
         latestState = {
-          ...v,
-          W,
-          thetaRad,
-          slopeR,
-          cosBC,
-          sinBC,
-          cosAB,
-          sinAB,
-          FBA,
-          FBC,
-          rAB,
-          rBC,
-          rAB_m,
-          rBC_m,
-          AAB,
-          ABC,
-          sigBA,
-          sigBC
+          ...v, W, thetaRad, slopeR, cosBC, sinBC, cosAB, sinAB,
+          FBA, FBC, rAB, rBC, rAB_m, rBC_m, AAB, ABC, sigBA, sigBC
         };
 
         const rText = Number.isInteger(slopeR) ? fmt(slopeR, 0) : fmt(slopeR, 3);
         const ratio = cosAB / cosBC;
 
         const steps = [
-          buildStepLi(
-            "Step 1 — Weight",
-            "blue",
-            String.raw`$W = m\,g = (${fmt(v.mass, 1)}\,\text{kg})(${fmt(v.g, 2)}\,\text{m/s}^2) = ${fmt(W, 1)}\,\text{N}\downarrow$`
-          ),
-          buildStepLi(
-            "Step 2 — $\\sum F_x = 0$",
-            "yellow",
-            String.raw`$F_{BC}\!\left(\dfrac{${fmt(v.slopeH, 0)}}{${rText}}\right) - F_{BA}\cos ${fmt(v.theta, 1)}^\circ = 0 \implies F_{BC} = ${ratio.toFixed(4)}\,F_{BA}$`
-          ),
-          buildStepLi(
-            "Step 3 — $\\sum F_y = 0$",
-            "blue",
-            String.raw`$F_{BC}\!\left(\dfrac{${fmt(v.slopeV, 0)}}{${rText}}\right) + F_{BA}\sin ${fmt(v.theta, 1)}^\circ - ${fmt(W, 1)} = 0 \implies F_{BA} = ${fmtComma(FBA, 1)}\,\text{N (T)},\quad F_{BC} = ${fmtComma(FBC, 1)}\,\text{N (T)}$`
-          ),
-          buildStepLi(
-            "Step 4 — Areas",
-            "yellow",
-            String.raw`$A_{AB} = \pi(${rAB_m.toFixed(4)}\,\text{m})^2 = ${fmt(AAB, 2)}\,\text{mm}^2,\qquad A_{BC} = \pi(${rBC_m.toFixed(4)}\,\text{m})^2 = ${fmt(ABC, 2)}\,\text{mm}^2$`
-          ),
-          buildStepLi(
-            "Step 5 — Normal Stress",
-            "blue",
-            String.raw`$\sigma_{BA} = \dfrac{F_{BA}}{A_{AB}} = ${fmt(sigBA, 2)}\,\text{MPa (T)},\qquad \sigma_{BC} = \dfrac{F_{BC}}{A_{BC}} = ${fmt(sigBC, 2)}\,\text{MPa (T)}$`
-          )
+          buildStepLi("Step 1 — Weight", "blue", String.raw`$W = m\,g = (${fmt(v.mass, 1)}\,\text{kg})(${fmt(v.g, 2)}\,\text{m/s}^2) = ${fmt(W, 1)}\,\text{N}\downarrow$`),
+          buildStepLi("Step 2 — $\\sum F_x = 0$", "yellow", String.raw`$F_{BC}\!\left(\dfrac{${fmt(v.slopeH, 0)}}{${rText}}\right) - F_{BA}\cos ${fmt(v.theta, 1)}^\circ = 0 \implies F_{BC} = ${ratio.toFixed(4)}\,F_{BA}$`),
+          buildStepLi("Step 3 — $\\sum F_y = 0$", "blue", String.raw`$F_{BC}\!\left(\dfrac{${fmt(v.slopeV, 0)}}{${rText}}\right) + F_{BA}\sin ${fmt(v.theta, 1)}^\circ - ${fmt(W, 1)} = 0 \implies F_{BA} = ${fmtComma(FBA, 1)}\,\text{N (T)},\quad F_{BC} = ${fmtComma(FBC, 1)}\,\text{N (T)}$`),
+          buildStepLi("Step 4 — Areas", "yellow", String.raw`$A_{AB} = \pi(${rAB_m.toFixed(4)}\,\text{m})^2 = ${fmt(AAB, 2)}\,\text{mm}^2,\qquad A_{BC} = \pi(${rBC_m.toFixed(4)}\,\text{m})^2 = ${fmt(ABC, 2)}\,\text{mm}^2$`),
+          buildStepLi("Step 5 — Normal Stress", "blue", String.raw`$\sigma_{BA} = \dfrac{F_{BA}}{A_{AB}} = ${fmt(sigBA, 2)}\,\text{MPa (T)},\qquad \sigma_{BC} = \dfrac{F_{BC}}{A_{BC}} = ${fmt(sigBC, 2)}\,\text{MPa (T)}$`)
         ];
 
-        stepsList.replaceChildren(...steps);
+        dom.stepsList.replaceChildren(...steps);
 
-        byId("outFBA").textContent = String.raw`$${fmtComma(FBA, 1)}\,\text{N (T)}$`;
-        byId("outFBASub").textContent = String.raw`$d_{AB} = ${fmt(v.dAB, 1)}\,\text{mm}$`;
+        dom.outputs.FBA.textContent = String.raw`$${fmtComma(FBA, 1)}\,\text{N (T)}$`;
+        dom.outputs.FBASub.textContent = String.raw`$d_{AB} = ${fmt(v.dAB, 1)}\,\text{mm}$`;
+        dom.outputs.FBC.textContent = String.raw`$${fmtComma(FBC, 1)}\,\text{N (T)}$`;
+        dom.outputs.FBCSub.textContent = String.raw`$d_{BC} = ${fmt(v.dBC, 1)}\,\text{mm}$`;
+        dom.outputs.SigBA.textContent = String.raw`$${fmt(sigBA, 2)}\,\text{MPa (T)}$`;
+        dom.outputs.SigBASub.textContent = String.raw`$A_{AB} = ${fmt(AAB, 2)}\,\text{mm}^2$`;
+        dom.outputs.SigBC.textContent = String.raw`$${fmt(sigBC, 2)}\,\text{MPa (T)}$`;
+        dom.outputs.SigBCSub.textContent = String.raw`$A_{BC} = ${fmt(ABC, 2)}\,\text{mm}^2$`;
 
-        byId("outFBC").textContent = String.raw`$${fmtComma(FBC, 1)}\,\text{N (T)}$`;
-        byId("outFBCSub").textContent = String.raw`$d_{BC} = ${fmt(v.dBC, 1)}\,\text{mm}$`;
-
-        byId("outSigBA").textContent = String.raw`$${fmt(sigBA, 2)}\,\text{MPa (T)}$`;
-        byId("outSigBASub").textContent = String.raw`$A_{AB} = ${fmt(AAB, 2)}\,\text{mm}^2$`;
-
-        byId("outSigBC").textContent = String.raw`$${fmt(sigBC, 2)}\,\text{MPa (T)}$`;
-        byId("outSigBCSub").textContent = String.raw`$A_{BC} = ${fmt(ABC, 2)}\,\text{mm}^2$`;
-
-        renderMath(document.querySelector(".results-panel"));
+        renderMath(dom.resultsPanel);
         updateDiagram(latestState);
         updateCallout();
       }
 
       function selectSchematicPart(partId) {
         selectedPart = partId;
-        document.querySelectorAll(".svg-interactive").forEach((el) => {
+        for (const el of interactiveEls) {
           const active = el.id === partId;
           el.setAttribute("data-selected", String(active));
           el.setAttribute("aria-pressed", String(active));
-        });
+        }
         updateCallout();
       }
 
-      function initInteractiveSvg() {
-        document.querySelectorAll(".svg-interactive").forEach((el) => {
+      function applyPreset(presetKey) {
+        const p = PRESETS[presetKey];
+        if (!p) return;
+        for (const k of INPUT_KEYS) {
+          dom.inputs[k].value = String(p[k]);
+        }
+        solve();
+      }
+
+      function initBackButton() {
+        if (!dom.backBtn) return;
+        dom.backBtn.addEventListener("click", (e) => {
+          if (!document.referrer) return;
+          try {
+            const refUrl = new URL(document.referrer);
+            if (refUrl.origin === window.location.origin && window.history.length > 1) {
+              e.preventDefault();
+              window.history.back();
+            }
+          } catch (_) {
+            // Fall back to href="../index.html#view-calculators"
+          }
+        });
+      }
+
+      function init() {
+        initBackButton();
+
+        for (const el of interactiveEls) {
           el.addEventListener("click", () => selectSchematicPart(el.id));
           el.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
@@ -1486,51 +1491,16 @@
               selectSchematicPart(el.id);
             }
           });
-        });
-      }
+        }
 
-      function initBackButton() {
-        const backBtn = byId("goBackBtn");
-        if (!backBtn) return;
-        backBtn.addEventListener("click", (e) => {
-          if (document.referrer) {
-            try {
-              const refUrl = new URL(document.referrer);
-              if (refUrl.origin === window.location.origin && window.history.length > 1) {
-                e.preventDefault();
-                window.history.back();
-              }
-            } catch (_) {
-              // Fall back to href="../index.html#view-calculators"
-            }
-          }
-        });
-      }
-
-      function init() {
-        initBackButton();
-        initInteractiveSvg();
-
-        INPUT_IDS.forEach((id) => {
-          const el = byId(id);
+        for (const el of Object.values(dom.inputs)) {
           el.addEventListener("input", solve);
           el.addEventListener("change", solve);
-        });
+        }
 
-        document.querySelectorAll(".preset-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const p = PRESETS[btn.dataset.preset];
-            if (!p) return;
-            byId("inp-mass").value = p.mass;
-            byId("inp-g").value = p.g;
-            byId("inp-dAB").value = p.dAB;
-            byId("inp-dBC").value = p.dBC;
-            byId("inp-theta").value = p.theta;
-            byId("inp-slopeH").value = p.slopeH;
-            byId("inp-slopeV").value = p.slopeV;
-            solve();
-          });
-        });
+        for (const btn of presetButtons) {
+          btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+        }
 
         selectSchematicPart(selectedPart);
         solve();
