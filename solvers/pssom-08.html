@@ -8,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Cpath d='M16 46L32 16l16 30H40l-8-15-8 15z' fill='%23facc15'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <style>
     :root {
       --navy-dark: #0a192f;
@@ -197,7 +198,7 @@
     }
 
     .badge-chip {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--navy-dark);
       background: var(--yellow-soft);
@@ -359,7 +360,7 @@
     }
 
     .input-box label {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--navy-dark);
     }
@@ -422,7 +423,7 @@
     }
 
     .notes-line {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       border-top: 1px dashed var(--border);
       padding-top: 10px;
@@ -554,7 +555,7 @@
     <div class="header-inner">
       <div class="brand-group">
         <span class="brand-badge">ENGR. JMD</span>
-        <span class="topic-pill">Strength of Materials • LRFD</span>
+        <span class="topic-pill">Strength of Materials &bull; LRFD</span>
         <h1 class="header-title">LRFD Tension Rod Sizing — Uniform Bar AB</h1>
       </div>
       <a id="backButton" class="back-btn" href="index.html#view-calculators">&larr; Back to Hub</a>
@@ -570,7 +571,7 @@
             <h2 class="card-title">Lecture Example &bull; LRFD Tension Rod Sizing</h2>
             <span class="source-tag">Mechanics of Materials &bull; Factored Equilibrium &amp; Area Design</span>
           </div>
-          <span class="badge-chip">SI Units (kN, m, MPa, mm) &bull; &circlearrowleft; +&Sigma;M<sub>B</sub> = 0</span>
+          <span class="badge-chip">SI Units ($\text{kN}$, $\text{m}$, $\text{MPa}$, $\text{mm}$) &bull; $\circlearrowleft +\sum M_B = 0$</span>
         </div>
 
         <div class="schematic-toolbar">
@@ -687,29 +688,23 @@
 
             <!-- Ceiling Concrete Slab, Anchor Plate & Gusseted Clevis C -->
             <g filter="url(#memberShadow)">
-              <!-- Concrete Soffit Block -->
               <rect x="104" y="10" width="132" height="20" rx="2" fill="url(#concreteGrad)" stroke="#334155" stroke-width="1.4" />
               <rect x="104" y="10" width="132" height="20" rx="2" fill="url(#hatchPattern)" />
               <line x1="100" y1="30" x2="240" y2="30" stroke="#0f172a" stroke-width="2.4" />
-              <!-- Anchor Bolts & Steel Baseplate -->
               <rect x="134" y="25" width="6" height="6" rx="1" fill="#475569" stroke="#0f172a" stroke-width="1" />
               <rect x="200" y="25" width="6" height="6" rx="1" fill="#475569" stroke="#0f172a" stroke-width="1" />
               <rect x="128" y="30" width="84" height="6" rx="1.5" fill="url(#steelPlateGrad)" stroke="#0f172a" stroke-width="1.3" />
-              <!-- Tapered Steel Clevis Lug at C -->
               <path d="M 155 36 L 185 36 L 181 54 C 181 59, 159 59, 159 54 Z" fill="url(#steelPlateGrad)" stroke="#0f172a" stroke-width="1.4" />
               <circle cx="170" cy="48" r="7.5" fill="url(#brassPinGrad)" stroke="#0a192f" stroke-width="1.7" />
               <circle cx="170" cy="48" r="2.6" fill="#0a192f" />
             </g>
             <text x="193" y="53" font-size="15" font-weight="800" fill="#0a192f" class="svg-label-halo">C</text>
 
-            <!-- Interactive Rod AC (Machined Steel Tie-Rod with Clevis Ends & Turnbuckle) -->
+            <!-- Interactive Rod AC -->
             <g id="part-rod" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="rod" filter="url(#memberShadow)">
-              <!-- Upper & Lower Clevis Yokes -->
               <rect x="161" y="55" width="18" height="14" rx="2.5" fill="url(#turnbuckleGrad)" stroke="#0a192f" stroke-width="1.4" />
               <rect x="161" y="198" width="18" height="16" rx="2.5" fill="url(#turnbuckleGrad)" stroke="#0a192f" stroke-width="1.4" />
-              <!-- Cylindrical Steel Shaft -->
               <rect x="163" y="69" width="14" height="129" rx="2" fill="url(#rodGrad)" stroke="#0a192f" stroke-width="1.6" class="hit-highlight" />
-              <!-- Machined Thread Grooves -->
               <g stroke="#0f172a" stroke-width="1" stroke-opacity="0.55">
                 <line x1="163.5" y1="74" x2="176.5" y2="75.5" />
                 <line x1="163.5" y1="78" x2="176.5" y2="79.5" />
@@ -718,18 +713,15 @@
                 <line x1="163.5" y1="190" x2="176.5" y2="191.5" />
                 <line x1="163.5" y1="194" x2="176.5" y2="195.5" />
               </g>
-              <!-- Central Hex Coupler / Turnbuckle Collar -->
               <rect x="159.5" y="128" width="21" height="12" rx="2" fill="url(#turnbuckleGrad)" stroke="#0a192f" stroke-width="1.3" />
               <line x1="166" y1="128" x2="166" y2="140" stroke="#0f172a" stroke-width="1" />
               <line x1="174" y1="128" x2="174" y2="140" stroke="#0f172a" stroke-width="1" />
-              <!-- Axial Tension Force Vector -->
               <line x1="170" y1="184" x2="170" y2="104" stroke="#facc15" stroke-width="3.2" marker-end="url(#arrowGoldUp)" />
               <text x="150" y="114" text-anchor="end" font-size="14" font-weight="800" fill="#1e56a0" class="svg-label-halo" id="svgRodForce">F_AC = 7.15 kN</text>
             </g>
 
             <!-- Distributed Live Load Arrows -->
             <g id="part-live" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="live">
-              <!-- Load Distribution Header Bar -->
               <rect x="170" y="164" width="450" height="5" rx="1.5" fill="url(#liveHeaderGrad)" class="hit-highlight" />
               <line x1="170" y1="169" x2="170" y2="205" stroke="#0a192f" stroke-width="2" marker-end="url(#arrowDown)" />
               <line x1="260" y1="169" x2="260" y2="205" stroke="#0a192f" stroke-width="2" marker-end="url(#arrowDown)" />
@@ -740,31 +732,24 @@
               <text x="395" y="154" text-anchor="middle" font-size="14" font-weight="800" fill="#0a192f" class="svg-label-halo" id="svgLiveLabel">w_L = 3.00 kN/m</text>
             </g>
 
-            <!-- Interactive Uniform Bar AB (3D-Shaded Structural Steel Girder) -->
+            <!-- Interactive Uniform Bar AB -->
             <g id="part-bar" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="bar">
-              <!-- Top Flange Perspective Lip -->
               <polygon points="145,210 645,210 648,214 142,214" fill="url(#barTopFlangeGrad)" stroke="#0a192f" stroke-width="1.3" />
-              <!-- Main Girder Body -->
               <rect x="142" y="214" width="506" height="36" rx="4" fill="url(#barGrad)" stroke="#0a192f" stroke-width="2" filter="url(#softShadow)" class="hit-highlight" />
-              <!-- Brushed Steel Grain & Flange Grooves -->
               <rect x="143" y="215" width="504" height="34" rx="3" fill="url(#steelGrain)" pointer-events="none" />
               <line x1="144" y1="220" x2="646" y2="220" stroke="#eff6ff" stroke-width="1.1" stroke-opacity="0.7" pointer-events="none" />
               <line x1="144" y1="244" x2="646" y2="244" stroke="#0a192f" stroke-width="1.2" stroke-opacity="0.45" pointer-events="none" />
-              <!-- End Stiffener Lines -->
               <line x1="150" y1="215" x2="150" y2="249" stroke="#0a192f" stroke-width="1.1" stroke-opacity="0.35" />
               <line x1="640" y1="215" x2="640" y2="249" stroke="#0a192f" stroke-width="1.1" stroke-opacity="0.35" />
 
-              <!-- Pinned Joint A (Left) -->
               <circle cx="170" cy="232" r="8.5" fill="url(#steelPlateGrad)" stroke="#0a192f" stroke-width="1.4" />
               <circle cx="170" cy="232" r="5" fill="url(#brassPinGrad)" stroke="#0a192f" stroke-width="1.5" />
               <circle cx="170" cy="232" r="1.8" fill="#0a192f" />
 
-              <!-- Roller Joint B (Right) -->
               <circle cx="620" cy="232" r="8.5" fill="url(#steelPlateGrad)" stroke="#0a192f" stroke-width="1.4" />
               <circle cx="620" cy="232" r="5" fill="#ffffff" stroke="#0a192f" stroke-width="1.6" />
               <circle cx="620" cy="232" r="1.8" fill="#0a192f" />
 
-              <!-- Midspan Centroid Marker (L/2) -->
               <circle cx="395" cy="232" r="5.5" fill="#facc15" stroke="#0a192f" stroke-width="1.8" />
               <line x1="395" y1="224" x2="395" y2="240" stroke="#0a192f" stroke-width="1.1" />
               <line x1="387" y1="232" x2="403" y2="232" stroke="#0a192f" stroke-width="1.1" />
@@ -772,28 +757,21 @@
               <text x="122" y="238" font-size="15" font-weight="800" fill="#0a192f" class="svg-label-halo">A</text>
               <text x="656" y="238" font-size="15" font-weight="800" fill="#0a192f" class="svg-label-halo">B</text>
 
-              <!-- Factored Dead Load Resultant Vector -->
               <line x1="395" y1="239" x2="395" y2="282" stroke="#0a192f" stroke-width="2.4" marker-end="url(#arrowDown)" />
               <text x="395" y="300" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0a192f" class="svg-label-halo" id="svgDeadLabel">1.2D = 4.71 kN</text>
             </g>
 
-            <!-- Interactive Roller Support at B (Machined Roller Bearing & Concrete Pedestal) -->
+            <!-- Interactive Roller Support at B -->
             <g id="part-roller" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="roller" filter="url(#memberShadow)">
-              <!-- Ground Contact Shadow -->
               <ellipse cx="620" cy="283" rx="34" ry="4" fill="url(#contactShadowGrad)" />
-              <!-- Upper Bearing Saddle -->
               <rect x="606" y="250" width="28" height="3.5" rx="1" fill="url(#steelPlateGrad)" stroke="#0f172a" stroke-width="1.1" />
-              <!-- Steel Cylinder Roller -->
               <circle cx="620" cy="260.5" r="7.5" fill="url(#steelRollerGrad)" stroke="#0a192f" stroke-width="1.7" class="hit-highlight" />
               <circle cx="620" cy="260.5" r="2.2" fill="#334155" />
-              <!-- Lower Sole Plate & Anchor Bolts -->
               <rect x="596" y="268" width="48" height="4" rx="1" fill="url(#steelPlateGrad)" stroke="#0f172a" stroke-width="1.2" />
               <rect x="601" y="265.5" width="4" height="2.5" fill="#475569" stroke="#0f172a" stroke-width="0.8" />
               <rect x="635" y="265.5" width="4" height="2.5" fill="#475569" stroke="#0f172a" stroke-width="0.8" />
-              <!-- Concrete Support Pier -->
               <rect x="590" y="272" width="60" height="10" rx="2" fill="url(#concreteGrad)" stroke="#334155" stroke-width="1.4" />
               <rect x="590" y="272" width="60" height="10" rx="2" fill="url(#hatchPattern)" />
-              <!-- Vertical Reaction Vector R_B -->
               <line x1="620" y1="305" x2="620" y2="284" stroke="#1e56a0" stroke-width="2.3" marker-end="url(#arrowUp)" />
               <text x="678" y="294" font-size="13.5" font-weight="800" fill="#1e56a0" class="svg-label-halo" id="svgRollerLabel">R_B</text>
             </g>
@@ -811,10 +789,10 @@
         </div>
 
         <div id="schematicCallout" class="schematic-callout" role="status" aria-live="polite">
-          Inspecting <strong>Bar AB</strong>: Uniform dead load acts at midspan (L/2); rod AC takes tension from moment equilibrium about B.
+          Inspecting <strong>Bar AB</strong>: Uniform dead load acts at midspan ($L/2$); rod $AC$ takes tension from moment equilibrium about $B$.
         </div>
         <p class="diagram-caption">
-          Schematic reflects factored LRFD loads: dead load centroid at midspan, live load resultant at midspan, and tension force F<sub>AC</sub> in steel rod AC.
+          Schematic reflects factored LRFD loads: dead load centroid at midspan, live load resultant at midspan, and tension force $F_{AC}$ in steel rod $AC$.
         </p>
       </article>
 
@@ -841,7 +819,7 @@
             <p class="section-kicker">Editable Inputs</p>
             <div class="inputs-grid">
               <div class="input-box">
-                <label for="massBar">Bar Mass (m)</label>
+                <label for="massBar">Bar Mass ($m$)</label>
                 <div class="input-row">
                   <input id="massBar" type="number" step="10" min="1" max="5000" value="400" />
                   <span class="unit-tag">kg</span>
@@ -849,7 +827,7 @@
               </div>
 
               <div class="input-box">
-                <label for="spanLen">Span Length (L)</label>
+                <label for="spanLen">Span Length ($L$)</label>
                 <div class="input-row">
                   <input id="spanLen" type="number" step="0.1" min="0.5" max="20" value="2.0" />
                   <span class="unit-tag">m</span>
@@ -857,7 +835,7 @@
               </div>
 
               <div class="input-box">
-                <label for="liveDist">Live Load (w<sub>L</sub>)</label>
+                <label for="liveDist">Live Load ($w_L$)</label>
                 <div class="input-row">
                   <input id="liveDist" type="number" step="0.5" min="0" max="100" value="3.0" />
                   <span class="unit-tag">kN/m</span>
@@ -865,7 +843,7 @@
               </div>
 
               <div class="input-box">
-                <label for="sigmaFail">Failure Stress (&sigma;<sub>fail</sub>)</label>
+                <label for="sigmaFail">Failure Stress ($\sigma_{\text{fail}}$)</label>
                 <div class="input-row">
                   <input id="sigmaFail" type="number" step="5" min="50" max="1200" value="345" />
                   <span class="unit-tag">MPa</span>
@@ -873,7 +851,7 @@
               </div>
 
               <div class="input-box">
-                <label for="phiFactor">Resistance Factor (&phi;)</label>
+                <label for="phiFactor">Resistance Factor ($\phi$)</label>
                 <div class="input-row">
                   <input id="phiFactor" type="number" step="0.05" min="0.1" max="1.0" value="0.90" />
                   <span class="unit-tag">-</span>
@@ -881,7 +859,7 @@
               </div>
 
               <div class="input-box">
-                <label for="gammaD">Dead Factor (&gamma;<sub>D</sub>)</label>
+                <label for="gammaD">Dead Factor ($\gamma_D$)</label>
                 <div class="input-row">
                   <input id="gammaD" type="number" step="0.05" min="1.0" max="2.5" value="1.20" />
                   <span class="unit-tag">-</span>
@@ -889,7 +867,7 @@
               </div>
 
               <div class="input-box">
-                <label for="gammaL">Live Factor (&gamma;<sub>L</sub>)</label>
+                <label for="gammaL">Live Factor ($\gamma_L$)</label>
                 <div class="input-row">
                   <input id="gammaL" type="number" step="0.05" min="1.0" max="3.0" value="1.60" />
                   <span class="unit-tag">-</span>
@@ -897,10 +875,10 @@
               </div>
 
               <div class="input-box">
-                <label for="gravityG">Gravity (g)</label>
+                <label for="gravityG">Gravity ($g$)</label>
                 <div class="input-row">
                   <input id="gravityG" type="number" step="0.01" min="1" max="20" value="9.81" />
-                  <span class="unit-tag">m/s&sup2;</span>
+                  <span class="unit-tag">$\text{m/s}^2$</span>
                 </div>
               </div>
             </div>
@@ -909,11 +887,11 @@
           <div id="validationBox" class="validation-box" role="alert"></div>
 
           <div id="summaryCallout" class="summary-callout tabular-nums">
-            Factored tension F<sub>AC</sub> = 7.154 kN &rarr; Required area A<sub>AC</sub> = 23.04 mm&sup2; &rarr; Minimum diameter d<sub>AC</sub> = 5.42 mm.
+            Factored tension $F_{AC} = 7.154\,\text{kN} \rightarrow$ Required area $A_{AC} = 23.04\,\text{mm}^2 \rightarrow$ Minimum diameter $d_{AC} = 5.42\,\text{mm}$.
           </div>
 
           <div class="notes-line">
-            Notes: Uniform bar AB is assumed symmetric so both dead-load and live-load resultants act at L/2. Compression in rod AC is flagged if equilibrium reverses.
+            Notes: Uniform bar $AB$ is assumed symmetric so both dead-load and live-load resultants act at $L/2$. Compression in rod $AC$ is flagged if equilibrium reverses.
           </div>
         </div>
       </article>
@@ -924,7 +902,7 @@
       <div class="card-header">
         <div class="card-title-group">
           <h2 class="card-title">Step-by-Step Derivation &amp; Final Sizing</h2>
-          <span class="source-tag">LRFD Load Combination 1.2D + 1.6L &amp; Tension Rupture/Yield Check</span>
+          <span class="source-tag">LRFD Load Combination $1.2D + 1.6L$ &amp; Tension Rupture/Yield Check</span>
         </div>
       </div>
 
@@ -933,19 +911,19 @@
           <div class="result-box">
             <span class="result-label">Factored Rod Tension</span>
             <div id="outForce" class="result-value tabular-nums">7.154 kN</div>
-            <span id="outForceSub" class="result-sub">From &Sigma;M<sub>B</sub> = 0</span>
+            <span id="outForceSub" class="result-sub">From $\sum M_B = 0$</span>
           </div>
 
           <div class="result-box">
             <span class="result-label">Required Area</span>
             <div id="outArea" class="result-value tabular-nums">23.04 mm&sup2;</div>
-            <span id="outAreaSub" class="result-sub">A<sub>AC</sub> = F<sub>AC</sub> / (&phi;&sigma;<sub>fail</sub>)</span>
+            <span id="outAreaSub" class="result-sub">$A_{AC} = F_{AC} / (\phi\sigma_{\text{fail}})$</span>
           </div>
 
           <div class="result-box is-highlight">
             <span class="result-label">Required Diameter</span>
             <div id="outDiameter" class="result-value tabular-nums">5.42 mm</div>
-            <span id="outDiameterSub" class="result-sub">d<sub>AC</sub> = &radic;(4A<sub>AC</sub> / &pi;)</span>
+            <span id="outDiameterSub" class="result-sub">$d_{AC} = \sqrt{4A_{AC} / \pi}$</span>
           </div>
         </div>
 
@@ -964,11 +942,14 @@
         deadOnly:{ massBar: 400, spanLen: 2.0, liveDist: 0.0, sigmaFail: 345, phiFactor: 0.90, gammaD: 1.20, gammaL: 1.60, gravityG: 9.81 }
       };
 
+      const DEFAULT_CALLOUT =
+        "Inspecting <strong>Bar AB</strong>: Uniform dead load acts at midspan ($L/2$); rod $AC$ takes tension from moment equilibrium about $B$.";
+
       const PART_INFO = {
-        rod:    "Inspecting <strong>Steel Rod AC</strong>: Carries factored axial tension F<sub>AC</sub> to satisfy &phi;P<sub>n</sub> &ge; F<sub>AC</sub>.",
-        live:   "Inspecting <strong>Live Distributed Load</strong>: Resultant L = w<sub>L</sub>L acts downward at midspan (L/2) and is factored by &gamma;<sub>L</sub>.",
-        bar:    "Inspecting <strong>Uniform Bar AB</strong>: Dead weight D = mg acts at midspan (L/2) and is factored by &gamma;<sub>D</sub>.",
-        roller: "Inspecting <strong>Roller Support B</strong>: Moment pivot for &circlearrowleft; +&Sigma;M<sub>B</sub> = 0; provides vertical reaction R<sub>B</sub>."
+        rod:    "Inspecting <strong>Steel Rod AC</strong>: Carries factored axial tension $F_{AC}$ to satisfy $\\phi P_n \\ge F_{AC}$.",
+        live:   "Inspecting <strong>Live Distributed Load</strong>: Resultant $L = w_L L$ acts downward at midspan ($L/2$) and is factored by $\\gamma_L$.",
+        bar:    "Inspecting <strong>Uniform Bar AB</strong>: Dead weight $D = mg$ acts at midspan ($L/2$) and is factored by $\\gamma_D$.",
+        roller: "Inspecting <strong>Roller Support B</strong>: Moment pivot for $\\circlearrowleft +\\sum M_B = 0$; provides vertical reaction $R_B$."
       };
 
       const els = {
@@ -1029,18 +1010,43 @@
         });
       }
 
+      function renderMathInNode(node) {
+        if (!node) return;
+        if (typeof window.renderMathInElement === "function") {
+          window.renderMathInElement(node, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
       function renderMath() {
-        if (typeof window.katex === "undefined" || typeof window.katex.render !== "function") return;
-        const nodes = els.stepsList.querySelectorAll("[data-latex]");
-        nodes.forEach(function (node) {
-          const expr = node.getAttribute("data-latex") || "";
-          const displayMode = node.getAttribute("data-display") === "true";
-          try {
-            window.katex.render(expr, node, { displayMode: displayMode, throwOnError: false });
-          } catch (_) {
-            node.textContent = expr;
-          }
-        });
+        if (typeof window.katex !== "undefined" && typeof window.katex.render === "function") {
+          const nodes = els.stepsList.querySelectorAll("[data-latex]");
+          nodes.forEach(function (node) {
+            const expr = node.getAttribute("data-latex") || "";
+            const displayMode = node.getAttribute("data-display") === "true";
+            try {
+              window.katex.render(expr, node, { displayMode: displayMode, throwOnError: false });
+            } catch (_) {
+              node.textContent = expr;
+            }
+          });
+        }
+        [
+          document.querySelector(".site-header"),
+          document.querySelector(".card-header .badge-chip"),
+          document.querySelector(".controls-panel"),
+          els.schematicCallout,
+          els.validationBox,
+          els.summaryCallout,
+          els.outForceSub,
+          els.outAreaSub,
+          els.outDiameterSub
+        ].forEach(renderMathInNode);
       }
 
       function setActivePreset(name) {
@@ -1068,11 +1074,7 @@
           el.classList.toggle("is-active", Boolean(isSelected));
           el.setAttribute("aria-pressed", isSelected ? "true" : "false");
         });
-        if (activePart && PART_INFO[activePart]) {
-          els.schematicCallout.innerHTML = PART_INFO[activePart];
-        } else {
-          els.schematicCallout.innerHTML = "Inspecting <strong>Bar AB</strong>: Uniform dead load acts at midspan (L/2); rod AC takes tension from moment equilibrium about B.";
-        }
+        els.schematicCallout.innerHTML = (activePart && PART_INFO[activePart]) ? PART_INFO[activePart] : DEFAULT_CALLOUT;
         renderMath();
       }
 
@@ -1082,22 +1084,20 @@
         Object.keys(els.inputs).forEach(function (key) {
           const val = parseFloat(els.inputs[key].value);
           raw[key] = val;
-          if (!Number.isFinite(val)) errors.push("Please enter a valid number for " + key + ".");
+          if (!Number.isFinite(val)) errors.push("Please enter a valid number for $" + key + "$.");
         });
 
-        if (raw.massBar <= 0) errors.push("Bar mass (m) must be greater than 0 kg.");
-        if (raw.spanLen <= 0) errors.push("Span length (L) must be greater than 0 m.");
-        if (raw.liveDist < 0) errors.push("Live load (w_L) cannot be negative.");
-        if (raw.sigmaFail <= 0) errors.push("Failure stress (σ_fail) must be greater than 0 MPa.");
-        if (raw.phiFactor <= 0 || raw.phiFactor > 1) errors.push("Resistance factor (φ) must be between 0 and 1.");
-        if (raw.gammaD <= 0 || raw.gammaL < 0) errors.push("Load factors must be non-negative (γ_D > 0).");
-        if (raw.gravityG <= 0) errors.push("Gravity (g) must be greater than 0 m/s².");
+        if (raw.massBar <= 0) errors.push("Bar mass ($m$) must be greater than $0\\,\\text{kg}$.");
+        if (raw.spanLen <= 0) errors.push("Span length ($L$) must be greater than $0\\,\\text{m}$.");
+        if (raw.liveDist < 0) errors.push("Live load ($w_L$) cannot be negative.");
+        if (raw.sigmaFail <= 0) errors.push("Failure stress ($\\sigma_{\\text{fail}}$) must be greater than $0\\,\\text{MPa}$.");
+        if (raw.phiFactor <= 0 || raw.phiFactor > 1) errors.push("Resistance factor ($\\phi$) must be between $0$ and $1$.");
+        if (raw.gammaD <= 0 || raw.gammaL < 0) errors.push("Load factors must be non-negative ($\\gamma_D > 0$).");
+        if (raw.gravityG <= 0) errors.push("Gravity ($g$) must be greater than $0\\,\\text{m/s}^2$.");
 
         return { values: raw, errors: errors };
       }
 
-      // FIX: clear all outputs & SVG labels when inputs become invalid, so the
-      // user never sees results from a previous valid solve.
       function clearOutputs() {
         els.outForce.textContent = "—";
         els.outForceSub.textContent = "Enter valid inputs";
@@ -1146,34 +1146,33 @@
         if (parsed.errors.length > 0) {
           els.validationBox.textContent = parsed.errors.join(" ");
           els.validationBox.classList.add("is-visible");
-          // FIX: clear stale results instead of leaving the previous valid numbers on screen.
           clearOutputs();
+          renderMath();
           return;
         }
         els.validationBox.classList.remove("is-visible");
         els.validationBox.textContent = "";
 
         const v = parsed.values;
-        const D = (v.massBar * v.gravityG) / 1000; // kN
-        const D_u = v.gammaD * D; // kN
-        const L_res = v.liveDist * v.spanLen; // kN
-        const L_u = v.gammaL * L_res; // kN
+        const D = (v.massBar * v.gravityG) / 1000;
+        const D_u = v.gammaD * D;
+        const L_res = v.liveDist * v.spanLen;
+        const L_u = v.gammaL * L_res;
 
-        // Moment about B: (L_u + D_u)*(L/2) - F_AC * L = 0 => F_AC = (L_u + D_u)/2
         const F_AC = cleanZero(0.5 * (L_u + D_u));
         const A_mm2 = cleanZero((F_AC * 1000) / (v.phiFactor * v.sigmaFail));
         const d_mm = cleanZero(Math.sqrt((4 * A_mm2) / Math.PI));
 
         els.outForce.textContent = fmt(F_AC, 3) + " kN";
-        els.outForceSub.textContent = F_AC >= 0 ? "Tension in rod AC (ΣM_B = 0)" : "Compression warning in rod AC";
+        els.outForceSub.textContent = F_AC >= 0 ? "Tension in rod $AC$ ($\\sum M_B = 0$)" : "Compression warning in rod $AC$";
         els.outArea.textContent = fmt(A_mm2, 2) + " mm²";
-        els.outAreaSub.textContent = "A_AC = " + fmt(F_AC * 1000, 0) + " N / (" + fmt(v.phiFactor, 2) + " × " + fmt(v.sigmaFail, 0) + " MPa)";
+        els.outAreaSub.textContent = "$A_{AC} = " + fmt(F_AC * 1000, 0) + "\\,\\text{N} / (" + fmt(v.phiFactor, 2) + " \\times " + fmt(v.sigmaFail, 0) + "\\,\\text{MPa})$";
         els.outDiameter.textContent = fmt(d_mm, 2) + " mm";
         els.outDiameterSub.textContent = "Minimum circular rod diameter";
 
         els.summaryCallout.textContent =
-          "Factored tension F_AC = " + fmt(F_AC, 3) + " kN → Required area A_AC = " +
-          fmt(A_mm2, 2) + " mm² → Minimum diameter d_AC = " + fmt(d_mm, 2) + " mm.";
+          "Factored tension $F_{AC} = " + fmt(F_AC, 3) + "\\,\\text{kN} \\rightarrow$ Required area $A_{AC} = " +
+          fmt(A_mm2, 2) + "\\,\\text{mm}^2 \\rightarrow$ Minimum diameter $d_{AC} = " + fmt(d_mm, 2) + "\\,\\text{mm}$.";
 
         els.svgRodForce.textContent = "F_AC = " + fmt(F_AC, 2) + " kN";
         els.svgLiveLabel.textContent = "w_L = " + fmt(v.liveDist, 2) + " kN/m";
@@ -1237,7 +1236,7 @@
             el.classList.remove("is-active");
             el.setAttribute("aria-pressed", "false");
           });
-          els.schematicCallout.innerHTML = "Inspecting <strong>Bar AB</strong>: Uniform dead load acts at midspan (L/2); rod AC takes tension from moment equilibrium about B.";
+          els.schematicCallout.innerHTML = DEFAULT_CALLOUT;
           renderMath();
         });
 
