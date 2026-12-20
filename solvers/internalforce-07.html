@@ -383,14 +383,14 @@
       position: absolute;
       z-index: 20;
       pointer-events: none;
-      max-width: 265px;
+      max-width: 285px;
       padding: 0.45rem 0.68rem;
       border-radius: var(--radius-sm);
-      background: rgba(10, 25, 47, 0.95);
+      background: rgba(10, 25, 47, 0.96);
       color: #ffffff;
       border: 1px solid rgba(250, 204, 21, 0.75);
-      font-size: 0.79rem;
-      line-height: 1.4;
+      font-size: 0.8rem;
+      line-height: 1.45;
       box-shadow: 0 6px 18px rgba(10, 25, 47, 0.25);
       opacity: 0;
       transform: translate3d(0, 4px, 0);
@@ -405,7 +405,11 @@
     .schematic-tooltip strong {
       display: block;
       color: var(--yellow-accent);
-      margin-bottom: 0.1rem;
+      margin-bottom: 0.12rem;
+    }
+
+    .schematic-tooltip .katex {
+      font-size: 0.95em;
     }
 
     .svg-label-halo {
@@ -413,6 +417,11 @@
       stroke: var(--surface-subtle);
       stroke-width: 3.5px;
       stroke-linejoin: round;
+    }
+
+    .svg-sub {
+      font-size: 0.74em;
+      baseline-shift: -0.28em;
     }
 
     .svg-interactive {
@@ -1085,6 +1094,7 @@
           { left: "$$", right: "$$", display: true },
           { left: "$", right: "$", display: false }
         ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
         throwOnError: false
       };
 
@@ -1111,6 +1121,8 @@
       let panStartY = 0;
       let movedDuringDrag = false;
 
+      let katexRetryTimer = null;
+
       function parseNum(id) {
         const raw = byId(id)?.value?.trim() ?? "";
         return raw === "" ? Number.NaN : Number.parseFloat(raw);
@@ -1123,8 +1135,34 @@
       }
 
       function renderMath(target) {
-        if (!target || typeof window.renderMathInElement !== "function") return;
-        window.renderMathInElement(target, KATEX_OPTIONS);
+        if (!target) return;
+        if (typeof window.renderMathInElement === "function") {
+          window.renderMathInElement(target, KATEX_OPTIONS);
+          return;
+        }
+        if (katexRetryTimer === null) {
+          let attempts = 0;
+          katexRetryTimer = window.setInterval(() => {
+            attempts += 1;
+            if (typeof window.renderMathInElement === "function") {
+              window.clearInterval(katexRetryTimer);
+              katexRetryTimer = null;
+              hydrateMath();
+            } else if (attempts >= 40) {
+              window.clearInterval(katexRetryTimer);
+              katexRetryTimer = null;
+            }
+          }, 100);
+        }
+      }
+
+      function hydrateMath() {
+        renderMath(byId("solverHeading"));
+        renderMath(document.querySelector(".convention-tag"));
+        renderMath(document.querySelector(".controls-panel"));
+        renderMath(byId("schematicCallout"));
+        renderMath(document.querySelector(".diagram-caption"));
+        renderMath(byId("resultsPanel"));
       }
 
       function setupBackButton() {
@@ -1179,17 +1217,17 @@
         if (!s) return null;
         switch (id) {
           case "svgFrame":
-            return { title: "Cast Frame", body: "Anchors pins A and C; resists punching reaction." };
+            return { title: "Cast Frame", body: "Anchors pins $A$ and $C$; resists punching reaction." };
           case "svgLinkBC":
-            return { title: "Link BC (Two-Force)", body: `Compression F_BC = ${fmt(s.Fbc, 2)} N` };
+            return { title: "Link BC (Two-Force)", body: String.raw`Compression $F_{BC} = ${fmt(s.Fbc, 2)}\,\text{N}$` };
           case "svgPinA":
-            return { title: "Pin A", body: `Ax = ${fmt(s.Ax, 2)} N, Ay = ${fmt(s.Ay, 2)} N, FA = ${fmt(s.Fa, 2)} N` };
+            return { title: "Pin A", body: String.raw`$A_x = ${fmt(s.Ax, 2)}\,\text{N},\; A_y = ${fmt(s.Ay, 2)}\,\text{N},\; F_A = ${fmt(s.Fa, 2)}\,\text{N}$` };
           case "svgCutE":
-            return { title: "Section E", body: "50 mm from pin A along the handle arm." };
+            return { title: "Section E", body: String.raw`$50\,\text{mm}$ from pin $A$ along the handle arm.` };
           case "svgCutD":
-            return { title: "Section D", body: `ND = ${fmt(s.Nd, 2)} N · VD = ${fmt(s.Vd, 2)} N · MD = ${fmt(s.Md, 2)} N·m` };
+            return { title: "Section D", body: String.raw`$N_D = ${fmt(s.Nd, 2)}\,\text{N},\; V_D = ${fmt(s.Vd, 2)}\,\text{N},\; M_D = ${fmt(s.Md, 2)}\,\text{N}\cdot\text{m}$` };
           case "svgLoadP":
-            return { title: "Applied Load P", body: `P = ${fmt(s.P, 2)} N at dP = ${fmt(s.dArm, 0)} mm` };
+            return { title: "Applied Load P", body: String.raw`$P = ${fmt(s.P, 2)}\,\text{N}$ at $d_P = ${fmt(s.dArm, 0)}\,\text{mm}$` };
           default:
             return null;
         }
@@ -1202,12 +1240,17 @@
         const info = getTooltipContent(id, latestState);
         if (!info) return;
 
-        tip.innerHTML = `<strong>${info.title}</strong><span>${info.body}</span>`;
+        const strong = document.createElement("strong");
+        strong.textContent = info.title;
+        const span = document.createElement("span");
+        span.textContent = info.body;
+        tip.replaceChildren(strong, span);
+        renderMath(tip);
         tip.classList.add("is-visible");
 
         const rect = stage.getBoundingClientRect();
-        const x = clamp(clientX - rect.left + 12, 8, Math.max(8, rect.width - 240));
-        const y = clamp(clientY - rect.top - 12, 8, Math.max(8, rect.height - 64));
+        const x = clamp(clientX - rect.left + 12, 8, Math.max(8, rect.width - 250));
+        const y = clamp(clientY - rect.top - 12, 8, Math.max(8, rect.height - 68));
         tip.style.left = `${x}px`;
         tip.style.top = `${y}px`;
       }
@@ -1696,8 +1739,13 @@
             fill: "#dc2626"
           })
         );
-        const pLbl = createSvgEl("text", { class: "svg-label-halo", x: clamp(pTail.x - 18, 12, 540).toFixed(1), y: clamp(pTail.y - 8, 18, 355).toFixed(1), "font-size": "13.5", "font-weight": "700", fill: "#991b1b" });
-        pLbl.textContent = `${fmt(P, 0)} N`;
+        const pLbl = createSvgEl("text", { class: "svg-label-halo", x: clamp(pTail.x - 24, 12, 535).toFixed(1), y: clamp(pTail.y - 8, 18, 355).toFixed(1), "font-size": "13.5", "font-weight": "700", fill: "#991b1b" });
+        const pSym = createSvgEl("tspan", { "font-style": "italic" });
+        pSym.textContent = "P";
+        pLbl.appendChild(pSym);
+        const pEq = createSvgEl("tspan");
+        pEq.textContent = ` = ${fmt(P, 0)} N`;
+        pLbl.appendChild(pEq);
         loadG.appendChild(pLbl);
         attachInteractiveHandlers(loadG);
         cutsFrag.appendChild(loadG);
@@ -1789,17 +1837,18 @@
         if (![P, thetaDeg, dArm, Lseg].every(Number.isFinite)) {
           errMsg = "Enter numeric values in every input field.";
         } else if (P < 0) {
-          errMsg = "Handle force P must be 0 N or greater.";
+          errMsg = "Handle force $P$ must be $0\\,\\text{N}$ or greater.";
         } else if (thetaDeg < 0 || thetaDeg > 80) {
-          errMsg = "Arm inclination theta must stay between 0 deg and 80 deg.";
+          errMsg = "Arm inclination $\\theta$ must stay between $0^\\circ$ and $80^\\circ$.";
         } else if (dArm <= 0 || Lseg <= 0) {
-          errMsg = "Moment arm d_P and segment length L_D must be greater than 0 mm.";
+          errMsg = "Moment arm $d_P$ and segment length $L_D$ must be greater than $0\\,\\text{mm}$.";
         }
 
         if (errMsg) {
           if (validationBox) {
             validationBox.textContent = errMsg;
             validationBox.classList.add("is-visible");
+            renderMath(validationBox);
           }
           stepsList?.replaceChildren();
           setFinalOutputs("\u2014", "\u2014", "\u2014");
@@ -1913,12 +1962,6 @@
         el.addEventListener("input", handleChange);
         el.addEventListener("change", handleChange);
       });
-
-      const hydrateMath = () => {
-        renderMath(byId("schematicCallout"));
-        renderMath(document.querySelector(".diagram-caption"));
-        renderMath(byId("resultsPanel"));
-      };
 
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", () => {
