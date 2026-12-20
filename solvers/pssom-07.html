@@ -301,6 +301,8 @@
       height: auto;
       aspect-ratio: 480 / 285;
       user-select: none;
+      border-radius: var(--radius-sm);
+      box-shadow: inset 0 0 0 1px rgba(15, 41, 66, 0.08);
     }
 
     .svg-interactive {
@@ -310,18 +312,18 @@
 
     .svg-interactive:hover,
     .svg-interactive:focus-visible {
-      opacity: 0.92;
+      opacity: 0.94;
       outline: none;
     }
 
     .svg-interactive.is-active {
-      filter: drop-shadow(0 0 6px rgba(30, 86, 160, 0.75));
+      filter: drop-shadow(0 0 6px rgba(30, 86, 160, 0.8));
     }
 
     .svg-label-halo {
       paint-order: stroke fill;
       stroke: #f8fafc;
-      stroke-width: 3px;
+      stroke-width: 3.4px;
       stroke-linejoin: round;
     }
 
@@ -662,54 +664,104 @@
             aria-label="L-shaped steel control arm pinned at support C, held by horizontal tie link AB at top, subjected to vertical downward load at 3 in. right of C and inclined 3-4-5 force at 5 in. right of C."
           >
             <defs>
-              <linearGradient id="backdropGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f1f5f9" />
-                <stop offset="78%" stop-color="#f8fafc" />
-                <stop offset="100%" stop-color="#e2e8f0" />
+              <linearGradient id="backdropGrad" x1="0" y1="0" x2="0.15" y2="1">
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="55%" stop-color="#eef3f8" />
+                <stop offset="100%" stop-color="#dce4ee" />
               </linearGradient>
 
-              <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#334155" stroke-width="1.35" stroke-opacity="0.65" />
+              <radialGradient id="keyLightGlow" cx="0.22" cy="0.16" r="0.65">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </radialGradient>
+
+              <pattern id="draftGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#94a3b8" stroke-width="0.45" stroke-opacity="0.22" />
               </pattern>
 
-              <linearGradient id="wallBlockGrad" x1="0" y1="0" x2="1" y2="0">
+              <pattern id="concreteTexture" width="14" height="14" patternUnits="userSpaceOnUse">
+                <rect width="14" height="14" fill="#94a3b8" />
+                <circle cx="3" cy="4" r="0.8" fill="#64748b" fill-opacity="0.55" />
+                <circle cx="10" cy="3" r="1.0" fill="#cbd5e1" fill-opacity="0.4" />
+                <circle cx="7" cy="10" r="0.7" fill="#475569" fill-opacity="0.6" />
+                <circle cx="12" cy="12" r="0.6" fill="#e2e8f0" fill-opacity="0.35" />
+              </pattern>
+
+              <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#1e293b" stroke-width="1.35" stroke-opacity="0.62" />
+              </pattern>
+
+              <linearGradient id="concreteBlockGrad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#cbd5e1" />
-                <stop offset="60%" stop-color="#94a3b8" />
+                <stop offset="50%" stop-color="#94a3b8" />
                 <stop offset="100%" stop-color="#64748b" />
               </linearGradient>
 
-              <linearGradient id="castSteelArm" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#e2e8f0" />
-                <stop offset="42%" stop-color="#94a3b8" />
-                <stop offset="85%" stop-color="#64748b" />
-                <stop offset="100%" stop-color="#475569" />
+              <linearGradient id="castSteelArm" x1="0.1" y1="0" x2="0.9" y2="1">
+                <stop offset="0%" stop-color="#f1f5f9" />
+                <stop offset="28%" stop-color="#cbd5e1" />
+                <stop offset="68%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+
+              <linearGradient id="castSteelDepth" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#1e293b" />
               </linearGradient>
 
               <linearGradient id="tieRodSteel" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#93c5fd" />
-                <stop offset="50%" stop-color="#1e56a0" />
+                <stop offset="0%" stop-color="#bfdbfe" />
+                <stop offset="28%" stop-color="#3b82f6" />
+                <stop offset="72%" stop-color="#1e56a0" />
                 <stop offset="100%" stop-color="#0a192f" />
               </linearGradient>
 
-              <radialGradient id="pinSingleGrad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="65%" stop-color="#cbd5e1" />
+              <linearGradient id="plateSteel" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="55%" stop-color="#94a3b8" />
                 <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+
+              <radialGradient id="pinSingleGrad" cx="32%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="48%" stop-color="#cbd5e1" />
+                <stop offset="85%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#334155" />
               </radialGradient>
 
-              <radialGradient id="pinDoubleGrad" cx="35%" cy="30%" r="70%">
+              <radialGradient id="pinDoubleGrad" cx="32%" cy="28%" r="72%">
                 <stop offset="0%" stop-color="#fef9c3" />
-                <stop offset="55%" stop-color="#facc15" />
-                <stop offset="100%" stop-color="#854d0e" />
+                <stop offset="42%" stop-color="#facc15" />
+                <stop offset="82%" stop-color="#ca8a04" />
+                <stop offset="100%" stop-color="#713f12" />
               </radialGradient>
 
-              <filter id="partShadow" x="-10%" y="-10%" width="125%" height="125%">
-                <feDropShadow dx="1.5" dy="2.5" stdDeviation="2" flood-color="#0a192f" flood-opacity="0.2" />
+              <radialGradient id="bronzeBushingGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fde68a" />
+                <stop offset="55%" stop-color="#b45309" />
+                <stop offset="100%" stop-color="#451a03" />
+              </radialGradient>
+
+              <linearGradient id="loadArrowGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#334155" />
+                <stop offset="50%" stop-color="#0a192f" />
+                <stop offset="100%" stop-color="#020617" />
+              </linearGradient>
+
+              <filter id="partShadow" x="-14%" y="-14%" width="132%" height="136%">
+                <feDropShadow dx="2" dy="3.2" stdDeviation="2.4" flood-color="#0a192f" flood-opacity="0.26" />
+              </filter>
+
+              <filter id="contactShadow" x="-20%" y="-20%" width="140%" height="150%">
+                <feDropShadow dx="0" dy="4" stdDeviation="3.2" flood-color="#0f172a" flood-opacity="0.22" />
               </filter>
             </defs>
 
-            <!-- Backdrop -->
+            <!-- Backdrop & Drafting Grid -->
             <rect x="0" y="0" width="480" height="285" rx="6" fill="url(#backdropGrad)" />
+            <rect x="0" y="0" width="480" height="285" rx="6" fill="url(#draftGrid)" />
+            <rect x="0" y="0" width="480" height="285" rx="6" fill="url(#keyLightGlow)" />
+            <line x1="0" y1="214" x2="480" y2="214" stroke="#94a3b8" stroke-width="0.9" stroke-opacity="0.45" />
 
             <!-- Coordinate Axes -->
             <line x1="18" y1="32" x2="48" y2="32" stroke="#1e56a0" stroke-width="2" />
@@ -720,58 +772,105 @@
             <polygon points="18,8 14.5,14 21.5,14" fill="#1e56a0" />
             <text x="23" y="14" font-size="11" font-weight="800" fill="#1e56a0" class="svg-label-halo">+y</text>
 
-            <!-- Wall Anchor at B -->
-            <g id="svgWallB">
-              <rect x="56" y="42" width="10" height="36" fill="url(#wallBlockGrad)" stroke="#0a192f" stroke-width="1.4" />
-              <rect x="47" y="42" width="9" height="36" fill="url(#wallHatch)" />
-              <path d="M 66 53 L 78 56 L 78 64 L 66 67 Z" fill="#cbd5e1" stroke="#0a192f" stroke-width="1.2" />
-              <circle cx="74" cy="60" r="3.4" fill="url(#pinSingleGrad)" stroke="#0a192f" stroke-width="1.2" />
-              <text x="74" y="47" font-size="11" font-weight="800" font-style="italic" fill="#0a192f" text-anchor="middle" class="svg-label-halo">B</text>
+            <!-- Wall Anchor at B (Concrete + Backing Plate + Bolted Lug) -->
+            <g id="svgWallB" filter="url(#contactShadow)">
+              <rect x="47" y="40" width="10" height="40" fill="url(#concreteTexture)" stroke="#0a192f" stroke-width="1.2" />
+              <rect x="47" y="40" width="10" height="40" fill="url(#wallHatch)" opacity="0.55" />
+              <line x1="47" y1="53" x2="57" y2="53" stroke="#334155" stroke-width="0.8" />
+              <line x1="47" y1="67" x2="57" y2="67" stroke="#334155" stroke-width="0.8" />
+              <!-- Steel backing plate -->
+              <rect x="57" y="39" width="8" height="42" rx="1" fill="url(#plateSteel)" stroke="#0a192f" stroke-width="1.35" />
+              <!-- Anchor bolts -->
+              <circle cx="61" cy="46" r="1.7" fill="#334155" stroke="#0a192f" stroke-width="0.7" />
+              <circle cx="61" cy="74" r="1.7" fill="#334155" stroke="#0a192f" stroke-width="0.7" />
+              <!-- Clevis ear -->
+              <path d="M 65 52 L 80 55 L 80 65 L 65 68 Z" fill="url(#concreteBlockGrad)" stroke="#0a192f" stroke-width="1.25" />
+              <circle cx="74" cy="60" r="4.4" fill="url(#bronzeBushingGrad)" stroke="#0a192f" stroke-width="1.1" />
+              <circle cx="74" cy="60" r="3.1" fill="url(#pinSingleGrad)" stroke="#0a192f" stroke-width="1.15" />
+              <text x="74" y="46" font-size="11" font-weight="800" font-style="italic" fill="#0a192f" text-anchor="middle" class="svg-label-halo">B</text>
             </g>
 
-            <!-- Horizontal Link AB (Single Shear) -->
+            <!-- Horizontal Link AB (Single Shear with Machined Collars) -->
             <g id="svgLinkAB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Horizontal link AB carrying force FAB" filter="url(#partShadow)">
-              <rect x="74" y="56.5" width="94" height="7" rx="3.5" fill="url(#tieRodSteel)" stroke="#0a192f" stroke-width="1.3" />
-              <text id="svgLabelFAB" x="121" y="49" font-size="10.5" font-weight="800" fill="#1e56a0" text-anchor="middle" class="svg-label-halo">FAB = 3.00 kip</text>
+              <rect x="74" y="55.5" width="94" height="9" rx="4.5" fill="url(#tieRodSteel)" stroke="#0a192f" stroke-width="1.35" />
+              <!-- Specular highlight streak -->
+              <line x1="84" y1="58" x2="158" y2="58" stroke="#eff6ff" stroke-width="1.3" stroke-opacity="0.75" stroke-linecap="round" />
+              <!-- End clevis collars -->
+              <rect x="76" y="54.2" width="7" height="11.6" rx="1.5" fill="url(#plateSteel)" stroke="#0a192f" stroke-width="1.1" />
+              <rect x="159" y="54.2" width="7" height="11.6" rx="1.5" fill="url(#plateSteel)" stroke="#0a192f" stroke-width="1.1" />
+              <text id="svgLabelFAB" x="121" y="47" font-size="10.5" font-weight="800" fill="#1e56a0" text-anchor="middle" class="svg-label-halo">FAB = 3.00 kip</text>
             </g>
 
-            <!-- L-Shaped Cast Steel Control Arm -->
+            <!-- L-Shaped Cast Steel Control Arm (2.5D Oblique Depth + Bevel) -->
             <g id="svgControlArm" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="L-shaped steel control arm" filter="url(#partShadow)">
+              <!-- Oblique rear thickness face -->
+              <path
+                d="M 162 59 C 162 52, 182 52, 182 59 L 184 159 C 184 169, 191 174, 202 174 L 352 176 C 359 176, 359 192, 352 192 L 182 194 C 168 194, 162 187, 162 174 Z"
+                fill="url(#castSteelDepth)"
+                stroke="#0f172a"
+                stroke-width="1.2"
+                opacity="0.78"
+              />
+              <!-- Main front machined face -->
               <path
                 id="svgArmBody"
                 d="M 158 56 C 158 49, 178 49, 178 56 L 180 156 C 180 166, 187 171, 198 171 L 348 173 C 355 173, 355 189, 348 189 L 178 191 C 164 191, 158 184, 158 171 Z"
                 fill="url(#castSteelArm)"
                 stroke="#0a192f"
-                stroke-width="1.6"
+                stroke-width="1.65"
               />
-              <!-- Recessed rib for realistic cast steel depth -->
+              <!-- Recessed rib & upper bevel highlight -->
               <path
                 id="svgArmRib"
-                d="M 165 66 L 166 168 C 166 177, 172 182, 182 182 L 340 183"
+                d="M 165 65 L 166 168 C 166 177, 172 182, 182 182 L 342 183"
                 fill="none"
                 stroke="#f8fafc"
-                stroke-width="1.4"
-                stroke-opacity="0.55"
+                stroke-width="1.6"
+                stroke-opacity="0.65"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 161 58 L 162 171 C 162 182, 168 188, 180 188 L 346 187"
+                fill="none"
+                stroke="#1e293b"
+                stroke-width="1"
+                stroke-opacity="0.45"
               />
             </g>
 
-            <!-- Fixed Clevis Support at C (Double Shear) -->
+            <!-- Fixed Clevis Support at C (Double Shear Concrete Pedestal + Pin) -->
             <g id="svgSupportC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Double-shear clevis support at pin C" filter="url(#partShadow)">
-              <rect x="148" y="196" width="44" height="9" fill="url(#wallBlockGrad)" stroke="#0a192f" stroke-width="1.4" />
-              <rect x="148" y="205" width="44" height="9" fill="url(#wallHatch)" />
-              <path d="M 161 196 L 163 177 L 177 177 L 179 196 Z" fill="#cbd5e1" stroke="#0a192f" stroke-width="1.3" />
-              <circle cx="170" cy="181" r="6.2" fill="url(#pinDoubleGrad)" stroke="#0a192f" stroke-width="1.6" />
-              <circle cx="170" cy="181" r="2.2" fill="#0a192f" />
-              <text x="155" y="176" font-size="11.5" font-weight="800" font-style="italic" fill="#0a192f" text-anchor="end" class="svg-label-halo">C</text>
-              <text x="142" y="190" font-size="9.5" font-weight="800" fill="#854d0e" text-anchor="end" class="svg-label-halo">Double Shear</text>
+              <!-- Pedestal shadow on base -->
+              <ellipse cx="170" cy="215" rx="28" ry="3.5" fill="#0f172a" fill-opacity="0.22" />
+              <!-- Concrete footing -->
+              <rect x="145" y="196" width="50" height="19" rx="1.5" fill="url(#concreteTexture)" stroke="#0a192f" stroke-width="1.35" />
+              <rect x="145" y="205.5" width="50" height="9.5" fill="url(#wallHatch)" opacity="0.58" />
+              <!-- Baseplate & anchor bolts -->
+              <rect x="147" y="194" width="46" height="4.5" rx="1" fill="url(#plateSteel)" stroke="#0a192f" stroke-width="1.15" />
+              <circle cx="153" cy="196.2" r="1.5" fill="#334155" stroke="#0a192f" stroke-width="0.6" />
+              <circle cx="187" cy="196.2" r="1.5" fill="#334155" stroke="#0a192f" stroke-width="0.6" />
+              <!-- Twin clevis cheeks -->
+              <path d="M 159 194 L 162 175 L 178 175 L 181 194 Z" fill="url(#concreteBlockGrad)" stroke="#0a192f" stroke-width="1.3" />
+              <!-- Bronze bushing & double-shear pin -->
+              <circle cx="170" cy="181" r="7.8" fill="url(#bronzeBushingGrad)" stroke="#0a192f" stroke-width="1.2" />
+              <circle cx="170" cy="181" r="6.1" fill="url(#pinDoubleGrad)" stroke="#0a192f" stroke-width="1.6" />
+              <circle cx="170" cy="181" r="2.5" fill="#0a192f" />
+              <circle cx="168.4" cy="179.4" r="1.1" fill="#ffffff" fill-opacity="0.85" />
+              <!-- Crosshair ticks -->
+              <line x1="158" y1="181" x2="162" y2="181" stroke="#0a192f" stroke-width="0.9" stroke-opacity="0.65" />
+              <line x1="178" y1="181" x2="182" y2="181" stroke="#0a192f" stroke-width="0.9" stroke-opacity="0.65" />
+              <text x="155" y="175" font-size="11.5" font-weight="800" font-style="italic" fill="#0a192f" text-anchor="end" class="svg-label-halo">C</text>
+              <text x="140" y="191" font-size="9.5" font-weight="800" fill="#854d0e" text-anchor="end" class="svg-label-halo">Double Shear</text>
             </g>
 
             <!-- Pin at A (Single Shear) -->
             <g id="svgPinA" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Single-shear steel pin at A">
+              <circle cx="168" cy="60" r="7.3" fill="url(#bronzeBushingGrad)" stroke="#0a192f" stroke-width="1.1" />
               <circle cx="168" cy="60" r="5.6" fill="url(#pinSingleGrad)" stroke="#0a192f" stroke-width="1.6" />
-              <circle cx="168" cy="60" r="2" fill="#1e56a0" />
-              <text x="168" y="45" font-size="11.5" font-weight="800" font-style="italic" fill="#0a192f" text-anchor="middle" class="svg-label-halo">A</text>
-              <text x="182" y="63" font-size="9.5" font-weight="800" fill="#1e56a0" text-anchor="start" class="svg-label-halo">Single Shear</text>
+              <circle cx="168" cy="60" r="2.1" fill="#1e56a0" />
+              <circle cx="166.4" cy="58.4" r="1.0" fill="#ffffff" fill-opacity="0.9" />
+              <text x="168" y="44" font-size="11.5" font-weight="800" font-style="italic" fill="#0a192f" text-anchor="middle" class="svg-label-halo">A</text>
+              <text x="183" y="63.5" font-size="9.5" font-weight="800" fill="#1e56a0" text-anchor="start" class="svg-label-halo">Single Shear</text>
             </g>
 
             <!-- Dynamic Load Arrows & Dimension Lines -->
@@ -1158,7 +1257,6 @@
       function updateDiagram({ P1, P2, h, x1, x2, Fab }) {
         const xC = 170;
         const yC = 181;
-        const yA = 60;
         const totalX = Math.max(x1 + x2, 0.5);
         const horizSpanPx = 178;
 
@@ -1182,7 +1280,8 @@
           tabindex: "0",
           role: "button",
           "aria-pressed": "false",
-          "aria-label": "Downward vertical load P1"
+          "aria-label": "Downward vertical load P1",
+          filter: "url(#partShadow)"
         });
         gP1.appendChild(createSvgEl("rect", {
           x: (xP1 - 24).toFixed(1),
@@ -1191,29 +1290,39 @@
           height: "62",
           fill: "transparent"
         }));
-        gP1.appendChild(createSvgEl("circle", {
-          cx: xP1.toFixed(1),
-          cy: String(yC),
-          r: "3.5",
-          fill: "#ffffff",
-          stroke: "#0a192f",
-          "stroke-width": "1.4"
-        }));
         gP1.appendChild(createSvgEl("line", {
           x1: xP1.toFixed(1),
           y1: String(yC + 4),
           x2: xP1.toFixed(1),
-          y2: String(yC + 44),
-          stroke: "#0a192f",
-          "stroke-width": "2.3"
+          y2: String(yC + 43),
+          stroke: "url(#loadArrowGrad)",
+          "stroke-width": "3.1",
+          "stroke-linecap": "round"
+        }));
+        gP1.appendChild(createSvgEl("line", {
+          x1: (xP1 - 0.9).toFixed(1),
+          y1: String(yC + 7),
+          x2: (xP1 - 0.9).toFixed(1),
+          y2: String(yC + 39),
+          stroke: "#94a3b8",
+          "stroke-width": "0.9",
+          "stroke-opacity": "0.65"
         }));
         gP1.appendChild(createSvgEl("polygon", {
-          points: `${xP1.toFixed(1)},${yC + 50} ${(xP1 - 4.2).toFixed(1)},${yC + 42} ${(xP1 + 4.2).toFixed(1)},${yC + 42}`,
+          points: `${xP1.toFixed(1)},${yC + 51} ${(xP1 - 5).toFixed(1)},${yC + 41} ${(xP1 + 5).toFixed(1)},${yC + 41}`,
           fill: "#0a192f"
+        }));
+        gP1.appendChild(createSvgEl("circle", {
+          cx: xP1.toFixed(1),
+          cy: String(yC),
+          r: "4.2",
+          fill: "url(#pinSingleGrad)",
+          stroke: "#0a192f",
+          "stroke-width": "1.35"
         }));
         const lblP1 = createSvgEl("text", {
           x: xP1.toFixed(1),
-          y: String(yC + 63),
+          y: String(yC + 64),
           "font-size": "10.5",
           "font-weight": "800",
           fill: "#0a192f",
@@ -1232,33 +1341,43 @@
           tabindex: "0",
           role: "button",
           "aria-pressed": "false",
-          "aria-label": "Inclined 3-4-5 load P2"
+          "aria-label": "Inclined 3-4-5 load P2",
+          filter: "url(#partShadow)"
         });
         const dx = 44;
         const dy = 33;
         const ex = xP2 + dx;
         const ey = yC + dy;
 
-        gP2.appendChild(createSvgEl("circle", {
-          cx: String(xP2),
-          cy: String(yC),
-          r: "3.5",
-          fill: "#ffffff",
-          stroke: "#0a192f",
-          "stroke-width": "1.4"
-        }));
         gP2.appendChild(createSvgEl("line", {
           x1: String(xP2 + 3),
           y1: String(yC + 2.25),
-          x2: String(ex - 4),
-          y2: String(ey - 3),
-          stroke: "#0a192f",
-          "stroke-width": "2.3"
+          x2: String(ex - 5),
+          y2: String(ey - 3.75),
+          stroke: "url(#loadArrowGrad)",
+          "stroke-width": "3.1",
+          "stroke-linecap": "round"
         }));
-        // Arrowhead aligned with (4, 3) unit vector (0.8, 0.6)
+        gP2.appendChild(createSvgEl("line", {
+          x1: String(xP2 + 4.5),
+          y1: String(yC + 1.2),
+          x2: String(ex - 7),
+          y2: String(ey - 7.4),
+          stroke: "#94a3b8",
+          "stroke-width": "0.9",
+          "stroke-opacity": "0.6"
+        }));
         gP2.appendChild(createSvgEl("polygon", {
-          points: `${ex},${ey} ${ex - 9.2},${ey - 2.4} ${ex - 4.4},${ey - 8.8}`,
+          points: `${ex},${ey} ${ex - 10.6},${ey - 2.6} ${ex - 5.0},${ey - 10.1}`,
           fill: "#0a192f"
+        }));
+        gP2.appendChild(createSvgEl("circle", {
+          cx: String(xP2),
+          cy: String(yC),
+          r: "4.2",
+          fill: "url(#pinSingleGrad)",
+          stroke: "#0a192f",
+          "stroke-width": "1.35"
         }));
 
         // 3-4-5 slope triangle callout
@@ -1268,9 +1387,9 @@
         const triH = 15;
         gP2.appendChild(createSvgEl("polyline", {
           points: `${triX0},${triY0} ${triX0},${triY0 + triH} ${triX0 + triW},${triY0 + triH}`,
-          fill: "none",
+          fill: "rgba(255,255,255,0.45)",
           stroke: "#1e56a0",
-          "stroke-width": "1.25"
+          "stroke-width": "1.3"
         }));
         const t3 = createSvgEl("text", {
           x: String(triX0 - 4),
