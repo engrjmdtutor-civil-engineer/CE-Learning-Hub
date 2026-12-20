@@ -277,6 +277,22 @@
       stroke-linejoin: round;
     }
 
+    .svg-math-sym {
+      font-style: italic;
+      font-weight: 800;
+    }
+
+    .svg-math-sub {
+      font-style: normal;
+      font-size: 72%;
+      font-weight: 800;
+    }
+
+    .svg-math-unit {
+      font-style: normal;
+      font-weight: 700;
+    }
+
     .schematic-callout {
       margin: 0 16px 12px;
       padding: 10px 14px;
@@ -717,7 +733,9 @@
               <line x1="166" y1="128" x2="166" y2="140" stroke="#0f172a" stroke-width="1" />
               <line x1="174" y1="128" x2="174" y2="140" stroke="#0f172a" stroke-width="1" />
               <line x1="170" y1="184" x2="170" y2="104" stroke="#facc15" stroke-width="3.2" marker-end="url(#arrowGoldUp)" />
-              <text x="150" y="114" text-anchor="end" font-size="14" font-weight="800" fill="#1e56a0" class="svg-label-halo" id="svgRodForce">F_AC = 7.15 kN</text>
+              <text x="150" y="114" text-anchor="end" font-size="14" fill="#1e56a0" class="svg-label-halo" id="svgRodForce">
+                <tspan class="svg-math-sym">F</tspan><tspan class="svg-math-sub" dy="3">AC</tspan><tspan class="svg-math-unit" dy="-3"> = 7.15 kN</tspan>
+              </text>
             </g>
 
             <!-- Distributed Live Load Arrows -->
@@ -729,7 +747,9 @@
               <line x1="440" y1="169" x2="440" y2="205" stroke="#0a192f" stroke-width="2" marker-end="url(#arrowDown)" />
               <line x1="530" y1="169" x2="530" y2="205" stroke="#0a192f" stroke-width="2" marker-end="url(#arrowDown)" />
               <line x1="620" y1="169" x2="620" y2="205" stroke="#0a192f" stroke-width="2" marker-end="url(#arrowDown)" />
-              <text x="395" y="154" text-anchor="middle" font-size="14" font-weight="800" fill="#0a192f" class="svg-label-halo" id="svgLiveLabel">w_L = 3.00 kN/m</text>
+              <text x="395" y="154" text-anchor="middle" font-size="14" fill="#0a192f" class="svg-label-halo" id="svgLiveLabel">
+                <tspan class="svg-math-sym">w</tspan><tspan class="svg-math-sub" dy="3">L</tspan><tspan class="svg-math-unit" dy="-3"> = 3.00 kN/m</tspan>
+              </text>
             </g>
 
             <!-- Interactive Uniform Bar AB -->
@@ -758,7 +778,9 @@
               <text x="656" y="238" font-size="15" font-weight="800" fill="#0a192f" class="svg-label-halo">B</text>
 
               <line x1="395" y1="239" x2="395" y2="282" stroke="#0a192f" stroke-width="2.4" marker-end="url(#arrowDown)" />
-              <text x="395" y="300" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0a192f" class="svg-label-halo" id="svgDeadLabel">1.2D = 4.71 kN</text>
+              <text x="395" y="300" text-anchor="middle" font-size="13.5" fill="#0a192f" class="svg-label-halo" id="svgDeadLabel">
+                <tspan class="svg-math-unit">1.20</tspan><tspan class="svg-math-sym">D</tspan><tspan class="svg-math-unit"> = 4.71 kN</tspan>
+              </text>
             </g>
 
             <!-- Interactive Roller Support at B -->
@@ -773,7 +795,9 @@
               <rect x="590" y="272" width="60" height="10" rx="2" fill="url(#concreteGrad)" stroke="#334155" stroke-width="1.4" />
               <rect x="590" y="272" width="60" height="10" rx="2" fill="url(#hatchPattern)" />
               <line x1="620" y1="305" x2="620" y2="284" stroke="#1e56a0" stroke-width="2.3" marker-end="url(#arrowUp)" />
-              <text x="678" y="294" font-size="13.5" font-weight="800" fill="#1e56a0" class="svg-label-halo" id="svgRollerLabel">R_B</text>
+              <text x="678" y="294" font-size="13.5" fill="#1e56a0" class="svg-label-halo" id="svgRollerLabel">
+                <tspan class="svg-math-sym">R</tspan><tspan class="svg-math-sub" dy="3">B</tspan>
+              </text>
             </g>
 
             <!-- Dimension Line L -->
@@ -784,7 +808,9 @@
               <line x1="620" y1="322" x2="620" y2="334" />
               <line x1="170" y1="328" x2="620" y2="328" />
             </g>
-            <text x="395" y="323" text-anchor="middle" font-size="14" font-weight="800" fill="#0a192f" class="svg-label-halo" id="svgSpanLabel">L = 2.00 m</text>
+            <text x="395" y="323" text-anchor="middle" font-size="14" fill="#0a192f" class="svg-label-halo" id="svgSpanLabel">
+              <tspan class="svg-math-sym">L</tspan><tspan class="svg-math-unit"> = 2.00 m</tspan>
+            </text>
           </svg>
         </div>
 
@@ -886,9 +912,7 @@
 
           <div id="validationBox" class="validation-box" role="alert"></div>
 
-          <div id="summaryCallout" class="summary-callout tabular-nums">
-            Factored tension $F_{AC} = 7.154\,\text{kN} \rightarrow$ Required area $A_{AC} = 23.04\,\text{mm}^2 \rightarrow$ Minimum diameter $d_{AC} = 5.42\,\text{mm}$.
-          </div>
+          <div id="summaryCallout" class="summary-callout tabular-nums"></div>
 
           <div class="notes-line">
             Notes: Uniform bar $AB$ is assumed symmetric so both dead-load and live-load resultants act at $L/2$. Compression in rod $AC$ is flagged if equilibrium reverses.
@@ -902,7 +926,7 @@
       <div class="card-header">
         <div class="card-title-group">
           <h2 class="card-title">Step-by-Step Derivation &amp; Final Sizing</h2>
-          <span class="source-tag">LRFD Load Combination $1.2D + 1.6L$ &amp; Tension Rupture/Yield Check</span>
+          <span class="source-tag">LRFD Load Combination $$1.2D + 1.6L$$ &amp; Tension Rupture/Yield Check</span>
         </div>
       </div>
 
@@ -911,19 +935,19 @@
           <div class="result-box">
             <span class="result-label">Factored Rod Tension</span>
             <div id="outForce" class="result-value tabular-nums">7.154 kN</div>
-            <span id="outForceSub" class="result-sub">From $\sum M_B = 0$</span>
+            <span id="outForceSub" class="result-sub"></span>
           </div>
 
           <div class="result-box">
             <span class="result-label">Required Area</span>
             <div id="outArea" class="result-value tabular-nums">23.04 mm&sup2;</div>
-            <span id="outAreaSub" class="result-sub">$A_{AC} = F_{AC} / (\phi\sigma_{\text{fail}})$</span>
+            <span id="outAreaSub" class="result-sub"></span>
           </div>
 
           <div class="result-box is-highlight">
             <span class="result-label">Required Diameter</span>
             <div id="outDiameter" class="result-value tabular-nums">5.42 mm</div>
-            <span id="outDiameterSub" class="result-sub">$d_{AC} = \sqrt{4A_{AC} / \pi}$</span>
+            <span id="outDiameterSub" class="result-sub">Minimum circular rod diameter</span>
           </div>
         </div>
 
@@ -950,6 +974,15 @@
         live:   "Inspecting <strong>Live Distributed Load</strong>: Resultant $L = w_L L$ acts downward at midspan ($L/2$) and is factored by $\\gamma_L$.",
         bar:    "Inspecting <strong>Uniform Bar AB</strong>: Dead weight $D = mg$ acts at midspan ($L/2$) and is factored by $\\gamma_D$.",
         roller: "Inspecting <strong>Roller Support B</strong>: Moment pivot for $\\circlearrowleft +\\sum M_B = 0$; provides vertical reaction $R_B$."
+      };
+
+      const AUTO_RENDER_OPTS = {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+        throwOnError: false
       };
 
       const els = {
@@ -984,6 +1017,7 @@
       };
 
       let activePart = null;
+      let mathRetryTimer = null;
 
       function cleanZero(val) {
         return Math.abs(val) < 1e-12 ? 0 : val;
@@ -992,6 +1026,38 @@
       function fmt(val, decimals) {
         const v = cleanZero(val);
         return Number.isFinite(v) ? v.toFixed(decimals) : "—";
+      }
+
+      function setSvgSubLabel(textEl, prefix, sym, sub, suffix) {
+        if (!textEl) return;
+        const frag = document.createDocumentFragment();
+        if (prefix) {
+          const t = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          t.setAttribute("class", "svg-math-unit");
+          t.textContent = prefix;
+          frag.appendChild(t);
+        }
+        if (sym) {
+          const t = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          t.setAttribute("class", "svg-math-sym");
+          t.textContent = sym;
+          frag.appendChild(t);
+        }
+        if (sub) {
+          const t = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          t.setAttribute("class", "svg-math-sub");
+          t.setAttribute("dy", "3");
+          t.textContent = sub;
+          frag.appendChild(t);
+        }
+        if (suffix) {
+          const t = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          t.setAttribute("class", "svg-math-unit");
+          if (sub) t.setAttribute("dy", "-3");
+          t.textContent = suffix;
+          frag.appendChild(t);
+        }
+        textEl.replaceChildren(frag);
       }
 
       function configureBackButton() {
@@ -1010,43 +1076,58 @@
         });
       }
 
+      function renderTexTarget(el, expr, displayMode) {
+        if (!el) return;
+        if (typeof window.katex !== "undefined" && typeof window.katex.render === "function") {
+          try {
+            window.katex.render(expr, el, { displayMode: Boolean(displayMode), throwOnError: false });
+            return;
+          } catch (_) {
+            // Fallback below
+          }
+        }
+        el.textContent = displayMode ? "$$" + expr + "$$" : "$" + expr + "$";
+      }
+
       function renderMathInNode(node) {
         if (!node) return;
         if (typeof window.renderMathInElement === "function") {
-          window.renderMathInElement(node, {
-            delimiters: [
-              { left: "$$", right: "$$", display: true },
-              { left: "$", right: "$", display: false }
-            ],
-            throwOnError: false
-          });
+          window.renderMathInElement(node, AUTO_RENDER_OPTS);
         }
       }
 
       function renderMath() {
-        if (typeof window.katex !== "undefined" && typeof window.katex.render === "function") {
-          const nodes = els.stepsList.querySelectorAll("[data-latex]");
-          nodes.forEach(function (node) {
-            const expr = node.getAttribute("data-latex") || "";
-            const displayMode = node.getAttribute("data-display") === "true";
-            try {
-              window.katex.render(expr, node, { displayMode: displayMode, throwOnError: false });
-            } catch (_) {
-              node.textContent = expr;
-            }
-          });
-        }
+        const hasKatex = typeof window.katex !== "undefined" && typeof window.katex.render === "function";
+        const hasAutoRender = typeof window.renderMathInElement === "function";
+
+        const nodes = els.stepsList.querySelectorAll("[data-latex]");
+        nodes.forEach(function (node) {
+          const expr = node.getAttribute("data-latex") || "";
+          const displayMode = node.getAttribute("data-display") === "true";
+          renderTexTarget(node, expr, displayMode);
+        });
+
         [
           document.querySelector(".site-header"),
           document.querySelector(".card-header .badge-chip"),
           document.querySelector(".controls-panel"),
+          document.querySelector(".diagram-caption"),
           els.schematicCallout,
-          els.validationBox,
-          els.summaryCallout,
-          els.outForceSub,
-          els.outAreaSub,
-          els.outDiameterSub
+          els.validationBox
         ].forEach(renderMathInNode);
+
+        if ((!hasKatex || !hasAutoRender) && !mathRetryTimer) {
+          let attempts = 0;
+          mathRetryTimer = window.setInterval(function () {
+            attempts += 1;
+            const ready = typeof window.katex !== "undefined" && typeof window.renderMathInElement === "function";
+            if (ready || attempts >= 40) {
+              window.clearInterval(mathRetryTimer);
+              mathRetryTimer = null;
+              if (ready) recalculate();
+            }
+          }, 100);
+        }
       }
 
       function setActivePreset(name) {
@@ -1107,10 +1188,10 @@
         els.outDiameterSub.textContent = "Enter valid inputs";
         els.summaryCallout.textContent = "Enter valid inputs to compute required rod sizing.";
         els.stepsList.innerHTML = "";
-        els.svgRodForce.textContent = "F_AC = —";
-        els.svgLiveLabel.textContent = "w_L = —";
-        els.svgDeadLabel.textContent = "γ_D D = —";
-        els.svgSpanLabel.textContent = "L = —";
+        setSvgSubLabel(els.svgRodForce, null, "F", "AC", " = —");
+        setSvgSubLabel(els.svgLiveLabel, null, "w", "L", " = —");
+        setSvgSubLabel(els.svgDeadLabel, null, "D", null, " = —");
+        setSvgSubLabel(els.svgSpanLabel, null, "L", null, " = —");
       }
 
       function renderSteps(data) {
@@ -1128,17 +1209,31 @@
           { badge: "Step 4", tone: "yellow", title: "Required Cross-Sectional Area & Rod Diameter", tex: step4Tex }
         ];
 
-        els.stepsList.innerHTML = steps.map(function (s) {
-          return (
-            '<div class="step-card">' +
-              '<div class="step-header">' +
-                '<span class="step-badge step-badge--' + s.tone + '">' + s.badge + '</span>' +
-                '<h3 class="step-title">' + s.title + '</h3>' +
-              '</div>' +
-              '<div class="step-math" data-latex="' + s.tex.replace(/"/g, "&quot;") + '" data-display="true"></div>' +
-            '</div>'
-          );
-        }).join("");
+        els.stepsList.replaceChildren();
+        steps.forEach(function (s) {
+          const card = document.createElement("div");
+          card.className = "step-card";
+
+          const header = document.createElement("div");
+          header.className = "step-header";
+
+          const badge = document.createElement("span");
+          badge.className = "step-badge step-badge--" + s.tone;
+          badge.textContent = s.badge;
+
+          const title = document.createElement("h3");
+          title.className = "step-title";
+          title.textContent = s.title;
+
+          const mathDiv = document.createElement("div");
+          mathDiv.className = "step-math";
+          mathDiv.setAttribute("data-latex", s.tex);
+          mathDiv.setAttribute("data-display", "true");
+
+          header.append(badge, title);
+          card.append(header, mathDiv);
+          els.stepsList.appendChild(card);
+        });
       }
 
       function recalculate() {
@@ -1164,20 +1259,32 @@
         const d_mm = cleanZero(Math.sqrt((4 * A_mm2) / Math.PI));
 
         els.outForce.textContent = fmt(F_AC, 3) + " kN";
-        els.outForceSub.textContent = F_AC >= 0 ? "Tension in rod $AC$ ($\\sum M_B = 0$)" : "Compression warning in rod $AC$";
+        renderTexTarget(
+          els.outForceSub,
+          F_AC >= 0 ? String.raw`\text{Tension in rod } AC\;(\sum M_B = 0)` : String.raw`\text{Compression warning in rod } AC`,
+          false
+        );
+
         els.outArea.textContent = fmt(A_mm2, 2) + " mm²";
-        els.outAreaSub.textContent = "$A_{AC} = " + fmt(F_AC * 1000, 0) + "\\,\\text{N} / (" + fmt(v.phiFactor, 2) + " \\times " + fmt(v.sigmaFail, 0) + "\\,\\text{MPa})$";
+        renderTexTarget(
+          els.outAreaSub,
+          String.raw`A_{AC} = ${fmt(F_AC * 1000, 0)}\,\text{N} / (${fmt(v.phiFactor, 2)} \times ${fmt(v.sigmaFail, 0)}\,\text{MPa})`,
+          false
+        );
+
         els.outDiameter.textContent = fmt(d_mm, 2) + " mm";
         els.outDiameterSub.textContent = "Minimum circular rod diameter";
 
-        els.summaryCallout.textContent =
-          "Factored tension $F_{AC} = " + fmt(F_AC, 3) + "\\,\\text{kN} \\rightarrow$ Required area $A_{AC} = " +
-          fmt(A_mm2, 2) + "\\,\\text{mm}^2 \\rightarrow$ Minimum diameter $d_{AC} = " + fmt(d_mm, 2) + "\\,\\text{mm}$.";
+        renderTexTarget(
+          els.summaryCallout,
+          String.raw`\text{Factored tension } F_{AC} = ${fmt(F_AC, 3)}\,\text{kN} \rightarrow \text{Required area } A_{AC} = ${fmt(A_mm2, 2)}\,\text{mm}^2 \rightarrow \text{Minimum diameter } d_{AC} = ${fmt(d_mm, 2)}\,\text{mm}`,
+          false
+        );
 
-        els.svgRodForce.textContent = "F_AC = " + fmt(F_AC, 2) + " kN";
-        els.svgLiveLabel.textContent = "w_L = " + fmt(v.liveDist, 2) + " kN/m";
-        els.svgDeadLabel.textContent = fmt(v.gammaD, 2) + "D = " + fmt(D_u, 2) + " kN";
-        els.svgSpanLabel.textContent = "L = " + fmt(v.spanLen, 2) + " m";
+        setSvgSubLabel(els.svgRodForce, null, "F", "AC", " = " + fmt(F_AC, 2) + " kN");
+        setSvgSubLabel(els.svgLiveLabel, null, "w", "L", " = " + fmt(v.liveDist, 2) + " kN/m");
+        setSvgSubLabel(els.svgDeadLabel, fmt(v.gammaD, 2), "D", null, " = " + fmt(D_u, 2) + " kN");
+        setSvgSubLabel(els.svgSpanLabel, null, "L", null, " = " + fmt(v.spanLen, 2) + " m");
 
         renderSteps({
           m: v.massBar,
@@ -1242,11 +1349,10 @@
 
         document.addEventListener("DOMContentLoaded", function () {
           recalculate();
-          renderMath();
         });
 
         window.addEventListener("load", function () {
-          renderMath();
+          recalculate();
         });
       }
 
