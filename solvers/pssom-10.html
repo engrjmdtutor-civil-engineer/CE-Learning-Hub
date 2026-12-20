@@ -1095,9 +1095,13 @@
       }
 
       function formatQuarterInch(inches) {
+        if (!Number.isFinite(inches) || inches < -EPS) return "N/A";
+        if (Math.abs(inches) < EPS) return "0 in.";
+
         const quarters = Math.ceil((inches - EPS) * 4);
         const whole = Math.floor(quarters / 4);
         const rem = quarters % 4;
+
         if (rem === 0) return `${whole} in.`;
         if (rem === 2) return whole > 0 ? `${whole} 1/2 in.` : "1/2 in.";
         return whole > 0 ? `${whole} ${rem}/4 in.` : `${rem}/4 in.`;
@@ -1179,9 +1183,20 @@
         const w_lb_ft = vals.udl;
         const W_total_lb = w_lb_ft * totalLength;
 
-        // Moment about A: sum(M_A) = 0 => B_y * totalSpan = P * L1 + w * totalLength * (totalLength / 2)
+        // Moment about A: sum(M_A) = 0
+        // B_y * (L1 + L2) = P * L1 + W_total * (totalLength / 2)
         const By_lb = cleanZero((P_lb * vals.spanAtoP + W_total_lb * (totalLength / 2)) / totalSpan);
         const Ay_lb = cleanZero(P_lb + W_total_lb - By_lb);
+
+        if (Ay_lb < -EPS) {
+          errors.push("Support A reaction is uplift (Ay < 0); compressive bearing plate design is not valid. Reduce the overhang or increase L1/L2.");
+          return { ok: false, errors };
+        }
+
+        if (By_lb < -EPS) {
+          errors.push("Support B reaction is uplift (By < 0); compressive bearing plate design is not valid.");
+          return { ok: false, errors };
+        }
 
         const governIsPine = vals.allowPine <= vals.allowBrick;
         const sigmaAllow_ksi = Math.min(vals.allowPine, vals.allowBrick);
@@ -1242,12 +1257,25 @@
         els.dimL3.textContent = `${vals.overhang.toFixed(1)} ft`;
       }
 
+      function clearResultsUi() {
+        state.lastCalc = null;
+        els.stepsList.replaceChildren();
+        els.finalLengthA.textContent = "—";
+        els.subLengthA.textContent = "Exact: —";
+        els.finalLengthB.textContent = "—";
+        els.subLengthB.textContent = "Exact: —";
+        els.finalGoverningStress.textContent = "—";
+        els.subGoverningStress.textContent = "Material: —";
+        els.callout.textContent = "Fix the highlighted input errors above to compute bearing plate lengths.";
+      }
+
       function updateResults(res) {
         if (!res.ok) {
           els.validationBox.textContent = res.errors.join(" ");
           els.validationBox.classList.add("is-visible");
           els.summaryCallout.classList.add("is-warning");
           els.summaryCallout.textContent = "Fix the highlighted input errors above to recompute bearing plate lengths.";
+          clearResultsUi();
           return;
         }
 
@@ -1273,9 +1301,9 @@
           lB_design
         } = res;
 
-        els.summaryCallout.textContent =
-          `Design governed by ${governingMaterial} (σ_allow = ${sigmaAllow_ksi.toFixed(2)} ksi = ${sigmaAllow_psi.toFixed(0)} psi). ` +
-          `Reactions: Ay = ${Ay_lb.toFixed(0)} lb, By = ${By_lb.toFixed(0)} lb.`;
+        els.summaryCallout.innerHTML =
+          `Design governed by ${governingMaterial} ($\\sigma_{\\text{allow}} = ${sigmaAllow_ksi.toFixed(2)}\\text{ ksi} = ${sigmaAllow_psi.toFixed(0)}\\text{ psi}$). ` +
+          `Reactions: $A_y = ${Ay_lb.toFixed(0)}\\text{ lb}$, $B_y = ${By_lb.toFixed(0)}\\text{ lb}$.`;
 
         const steps = [
           {
@@ -1289,7 +1317,7 @@
             badge: "Step 2",
             style: "yellow",
             title: "Total Uniform Load & Support Reactions",
-            detail: "Sum moments about support A over the clear span between A and B, then enforce vertical equilibrium.",
+            detail: "Sum moments about support A over the span between A and B, then enforce vertical equilibrium. The uniform load is taken over the full beam length, including the overhang.",
             formula: String.raw`$$W_{\text{total}} = ${vals.udl.toFixed(0)}(${totalLength.toFixed(2)}) = ${W_total_lb.toFixed(0)}\text{ lb}, \quad B_y = \frac{${P_lb.toFixed(0)}(${vals.spanAtoP.toFixed(2)}) + ${W_total_lb.toFixed(0)}(${(totalLength / 2).toFixed(2)})}{${totalSpan.toFixed(2)}} = ${By_lb.toFixed(0)}\text{ lb}, \quad A_y = ${Ay_lb.toFixed(0)}\text{ lb}$$`
           },
           {
@@ -1384,12 +1412,17 @@
 
       function updateCalloutForSelection() {
         const res = state.lastCalc;
-        if (!res) return;
+        if (!res) {
+          els.callout.textContent = "Fix the highlighted input errors above to inspect bearing demand and plate lengths.";
+          return;
+        }
+
         const part = state.selectedPart;
         if (!part) {
           els.callout.textContent = "Select any element in the diagram to inspect its bearing demand, governing allowable stress, and required plate length.";
           return;
         }
+
         const messages = {
           supportA: `Support A reaction Ay = ${res.Ay_lb.toFixed(0)} lb. Governing allowable stress: ${res.sigmaAllow_ksi.toFixed(2)} ksi (${res.governingMaterial}).`,
           supportB: `Support B reaction By = ${res.By_lb.toFixed(0)} lb. Governing allowable stress: ${res.sigmaAllow_ksi.toFixed(2)} ksi (${res.governingMaterial}).`,
@@ -1398,6 +1431,7 @@
           beam: `Southern pine beam: total length = ${res.totalLength.toFixed(2)} ft, uniform load W = ${res.W_total_lb.toFixed(0)} lb.`,
           pointLoad: `Applied concentrated load P = ${res.vals.pointLoad.toFixed(2)} kip (${res.P_lb.toFixed(0)} lb) at L1 = ${res.vals.spanAtoP.toFixed(2)} ft from A.`
         };
+
         els.callout.textContent = messages[part] || "";
         renderMath(els.callout);
       }
@@ -1415,6 +1449,7 @@
       function showTooltip(evt, part) {
         const res = state.lastCalc;
         if (!res) return;
+
         const map = {
           supportA: ["Support A", `Ay = ${res.Ay_lb.toFixed(0)} lb`],
           supportB: ["Support B", `By = ${res.By_lb.toFixed(0)} lb`],
@@ -1423,6 +1458,7 @@
           beam: ["Pine Beam", `Total L = ${res.totalLength.toFixed(2)} ft`],
           pointLoad: ["Point Load", `P = ${res.vals.pointLoad.toFixed(2)} kip`]
         };
+
         const info = map[part];
         if (!info) return;
 
