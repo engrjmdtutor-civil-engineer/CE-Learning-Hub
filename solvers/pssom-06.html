@@ -592,7 +592,7 @@
         <span class="brand-badge">ENGR. JMD</span>
         <div class="title-block">
           <h1>Average Normal &amp; Shear Stress in Inclined Timber Joint</h1>
-          <p>Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Problem Solver</p>
+          <p>Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
       <div class="header-right">
@@ -613,14 +613,12 @@
       </div>
 
       <div class="upper-grid">
-        <!-- Left Column: Interactive Grounded 3D Isometric Timber Schematic -->
         <figure class="schematic-card">
           <div class="schematic-head">
             <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
             <span class="schematic-hint">Click any plane, strut, or load to inspect</span>
           </div>
 
-          <!-- Quick Element Selector Pills synced with SVG -->
           <div class="part-pills" role="group" aria-label="Inspect Schematic Elements">
             <button type="button" class="part-pill is-selected" aria-pressed="true" data-part="planeAB">Face AB</button>
             <button type="button" class="part-pill" aria-pressed="false" data-part="planeBC">Face BC</button>
@@ -637,7 +635,6 @@
             aria-label="Isometric timber notched joint with an inclined member pressing against vertical bearing face AB, horizontal bearing face BC, and horizontal shear plane DB."
           >
             <defs>
-              <!-- Studio Backdrop & Grounded Contact Shadow -->
               <linearGradient id="studioBg" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#f8fafc" />
                 <stop offset="100%" stop-color="#eef2f6" />
@@ -647,8 +644,6 @@
                 <stop offset="65%" stop-color="#0f172a" stop-opacity="0.08" />
                 <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
               </radialGradient>
-
-              <!-- Realistic Kiln-Dried Douglas Fir / Timber Gradients -->
               <linearGradient id="woodTop" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#e5be91" />
                 <stop offset="55%" stop-color="#cfa06b" />
@@ -680,8 +675,6 @@
                 <stop offset="0%" stop-color="#ef4444" />
                 <stop offset="100%" stop-color="#991b1b" />
               </linearGradient>
-
-              <!-- Layered Wood Fiber & End-Grain Growth Ring Patterns -->
               <pattern id="woodGrain" width="24" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
                 <path d="M0 2.5 Q6 1 12 2.5 T24 2.5" fill="none" stroke="#5d320e" stroke-width="0.65" stroke-opacity="0.28" />
                 <path d="M0 6.2 Q8 8 16 6.2 T24 6.2" fill="none" stroke="#4a2609" stroke-width="0.45" stroke-opacity="0.2" />
@@ -699,11 +692,9 @@
               </filter>
             </defs>
 
-            <!-- Subtle Studio Backdrop & Reference Datum Line -->
             <rect x="0" y="-25" width="500" height="375" fill="url(#studioBg)" />
             <ellipse cx="242" cy="316" rx="188" ry="18" fill="url(#timberFloorShadow)" />
 
-            <!-- Coordinate Axes -->
             <g aria-hidden="true">
               <line x1="22" y1="42" x2="56" y2="42" stroke="#1e56a0" stroke-width="2" />
               <polygon points="56,42 49,38.5 49,45.5" fill="#1e56a0" />
@@ -714,13 +705,8 @@
               <text x="27" y="17" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
             </g>
 
-            <!-- Dynamic Isometric Assembly Layer -->
             <g id="svgAssembly" filter="url(#softShadow)"></g>
-
-            <!-- Interactive Overlay Hotspots -->
             <g id="svgHotspots"></g>
-
-            <!-- Dimension, Internal Force Vector & Annotation Layer -->
             <g id="svgAnnotations"></g>
           </svg>
 
@@ -734,7 +720,6 @@
           </figcaption>
         </figure>
 
-        <!-- Right Column: Inputs & Presets -->
         <div class="controls-panel">
           <p class="section-kicker">Applied Load &amp; Joint Geometry</p>
 
@@ -818,7 +803,6 @@
         </div>
       </div>
 
-      <!-- Lower Results Panel -->
       <div id="resultsPanel" class="results-panel" aria-live="polite">
         <h3>Step-by-Step Equilibrium &amp; Stress Solution</h3>
         <ol id="stepsList" class="steps-list"></ol>
@@ -843,118 +827,101 @@
 
   <script>
     (() => {
+      "use strict";
+
       const PRESETS = {
         default: { P: 600, h: 3, v: 4, b: 1.5, hAB: 1.0, lBC: 2.0, lDB: 3.0 },
-        heavy: { P: 900, h: 3, v: 4, b: 1.5, hAB: 1.0, lBC: 2.0, lDB: 3.0 },
-        wide: { P: 600, h: 3, v: 4, b: 2.0, hAB: 1.25, lBC: 2.5, lDB: 3.5 }
+        heavy:   { P: 900, h: 3, v: 4, b: 1.5, hAB: 1.0, lBC: 2.0, lDB: 3.0 },
+        wide:    { P: 600, h: 3, v: 4, b: 2.0, hAB: 1.25, lBC: 2.5, lDB: 3.5 }
       };
 
-      const inputs = {
-        P: document.getElementById("inputP"),
-        h: document.getElementById("inputSlopeH"),
-        v: document.getElementById("inputSlopeV"),
-        b: document.getElementById("inputWidth"),
-        hAB: document.getElementById("inputLab"),
-        lBC: document.getElementById("inputLbc"),
-        lDB: document.getElementById("inputLdb")
+      const INPUT_KEYS = ["P", "h", "v", "b", "hAB", "lBC", "lDB"];
+
+      const KATEX_OPTIONS = {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      };
+
+      const getEl = (id) => document.getElementById(id);
+
+      const dom = {
+        backLink: getEl("backLink"),
+        validationBox: getEl("validationBox"),
+        stepsList: getEl("stepsList"),
+        resultsPanel: getEl("resultsPanel"),
+        calloutStrip: getEl("schematicCallout"),
+        svgAssembly: getEl("svgAssembly"),
+        svgHotspots: getEl("svgHotspots"),
+        svgAnnotations: getEl("svgAnnotations"),
+        inputs: {
+          P: getEl("inputP"),
+          h: getEl("inputSlopeH"),
+          v: getEl("inputSlopeV"),
+          b: getEl("inputWidth"),
+          hAB: getEl("inputLab"),
+          lBC: getEl("inputLbc"),
+          lDB: getEl("inputLdb")
+        },
+        outputs: {
+          sigmaAB: getEl("outSigmaAB"),
+          sigmaBC: getEl("outSigmaBC"),
+          tauDB: getEl("outTauDB")
+        }
       };
 
       const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
       const partPills = Array.from(document.querySelectorAll(".part-pill"));
-      const validationBox = document.getElementById("validationBox");
-      const stepsList = document.getElementById("stepsList");
-      const outSigmaAB = document.getElementById("outSigmaAB");
-      const outSigmaBC = document.getElementById("outSigmaBC");
-      const outTauDB = document.getElementById("outTauDB");
-      const calloutStrip = document.getElementById("schematicCallout");
-      const svgAssembly = document.getElementById("svgAssembly");
-      const svgHotspots = document.getElementById("svgHotspots");
-      const svgAnnotations = document.getElementById("svgAnnotations");
 
       let selectedPart = "planeAB";
       let latestState = null;
 
-      // Safe Back Button Navigation
-      const backLink = document.getElementById("backLink");
-      if (backLink) {
-        backLink.addEventListener("click", (e) => {
-          if (document.referrer && document.referrer.includes(window.location.host)) {
-            e.preventDefault();
-            window.history.back();
-          }
-        });
-      }
-
-      // Resilient KaTeX Render Helper
       function renderMath(targetEl = document.body) {
         if (typeof window.renderMathInElement === "function" && targetEl) {
-          window.renderMathInElement(targetEl, {
-            delimiters: [
-              { left: "$$", right: "$$", display: true },
-              { left: "$", right: "$", display: false }
-            ],
-            throwOnError: false
-          });
+          window.renderMathInElement(targetEl, KATEX_OPTIONS);
         }
       }
 
-      window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
       window.addEventListener("load", () => renderMath(document.body));
 
-      // Safe formatter: trims trailing zeros ONLY after a decimal point
       function fmt(val, dec = 2) {
         if (!Number.isFinite(val)) return "0";
-        let s = val.toFixed(dec);
-        if (s.indexOf(".") !== -1) {
-          s = s.replace(/0+$/, "").replace(/\.$/, "");
-        }
-        return s;
+        const s = val.toFixed(dec);
+        return s.includes(".") ? s.replace(/0+$/, "").replace(/\.$/, "") : s;
       }
 
       function readInputs() {
-        return {
-          P: parseFloat(inputs.P.value),
-          h: parseFloat(inputs.h.value),
-          v: parseFloat(inputs.v.value),
-          b: parseFloat(inputs.b.value),
-          hAB: parseFloat(inputs.hAB.value),
-          lBC: parseFloat(inputs.lBC.value),
-          lDB: parseFloat(inputs.lDB.value)
-        };
+        const vals = {};
+        for (const k of INPUT_KEYS) {
+          vals[k] = Number.parseFloat(dom.inputs[k].value);
+        }
+        return vals;
       }
 
       function syncPresetButtons(vals) {
-        presetButtons.forEach((btn) => {
-          const preset = PRESETS[btn.dataset.preset];
-          const isMatch =
-            preset &&
-            Math.abs(vals.P - preset.P) < 1e-6 &&
-            Math.abs(vals.h - preset.h) < 1e-6 &&
-            Math.abs(vals.v - preset.v) < 1e-6 &&
-            Math.abs(vals.b - preset.b) < 1e-6 &&
-            Math.abs(vals.hAB - preset.hAB) < 1e-6 &&
-            Math.abs(vals.lBC - preset.lBC) < 1e-6 &&
-            Math.abs(vals.lDB - preset.lDB) < 1e-6;
-          btn.classList.toggle("is-active", Boolean(isMatch));
-          btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
-        });
+        for (const btn of presetButtons) {
+          const p = PRESETS[btn.dataset.preset];
+          const isMatch = Boolean(p) && INPUT_KEYS.every((k) => Math.abs(vals[k] - p[k]) < 1e-6);
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-pressed", String(isMatch));
+        }
       }
 
       function syncPartPills() {
-        partPills.forEach((btn) => {
+        for (const btn of partPills) {
           const active = btn.dataset.part === selectedPart;
           btn.classList.toggle("is-selected", active);
-          btn.setAttribute("aria-pressed", active ? "true" : "false");
-        });
+          btn.setAttribute("aria-pressed", String(active));
+        }
       }
 
       function validate(vals) {
         if (Object.values(vals).some((n) => !Number.isFinite(n))) {
           return "Please enter valid numeric values for all load and geometry fields.";
         }
-        if (vals.P < 0) {
-          return "Compressive force P must be greater than or equal to 0 lb.";
-        }
+        if (vals.P < 0) return "Compressive force P must be greater than or equal to 0 lb.";
         if (vals.h <= 0 || vals.v <= 0) {
           return "Slope components h (run) and v (rise) must both be greater than 0.";
         }
@@ -967,7 +934,7 @@
       function updateCallout() {
         syncPartPills();
         if (!latestState) {
-          calloutStrip.textContent = "Enter valid load and geometry values to inspect the joint.";
+          dom.calloutStrip.textContent = "Enter valid load and geometry values to inspect the joint.";
           return;
         }
         const { P, h, v, r, b, hAB, lBC, lDB, Fab, Fbc, Vdb, Aab, Abc, Adb, sigmaAB, sigmaBC, tauDB } = latestState;
@@ -980,19 +947,60 @@
           planeDB: String.raw`<strong>Horizontal Shear Plane $DB$:</strong> Area $A_{DB} = (${fmt(lDB, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.}) = ${fmt(Adb, 3)}\text{ in.}^2$, resisting direct shear $V = ${fmt(Vdb, 2)}\text{ lb}$ with $\tau_{\text{avg}} = ${fmt(tauDB, 2)}\text{ psi}$.`
         };
 
-        calloutStrip.innerHTML = messages[selectedPart] || messages.planeAB;
-        renderMath(calloutStrip);
+        dom.calloutStrip.innerHTML = messages[selectedPart] || messages.planeAB;
+        renderMath(dom.calloutStrip);
+      }
+
+      function drawArrow(x1, y1, x2, y2, color, width = 2.4) {
+        const a = Math.atan2(y2 - y1, x2 - x1);
+        const h1x = x2 - 8 * Math.cos(a - 0.42);
+        const h1y = y2 - 8 * Math.sin(a - 0.42);
+        const h2x = x2 - 8 * Math.cos(a + 0.42);
+        const h2y = y2 - 8 * Math.sin(a + 0.42);
+        return `
+          <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${width}" stroke-linecap="round" />
+          <polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${h1x.toFixed(1)},${h1y.toFixed(1)} ${h2x.toFixed(1)},${h2y.toFixed(1)}" fill="${color}" />
+        `;
+      }
+
+      function buildForceOverlay(iso, cX, hNotch, depthZ, dX, Fab, Fbc, Vdb) {
+        if (selectedPart === "planeAB") {
+          const midAB = iso(0, hNotch * 0.5, depthZ * 0.5);
+          const endAB = iso(-36, hNotch * 0.5, depthZ * 0.5);
+          return `
+            ${drawArrow(midAB.x, midAB.y, endAB.x, endAB.y, "#1e56a0", 2.6)}
+            <rect x="${(endAB.x - 84).toFixed(1)}" y="${(endAB.y - 16).toFixed(1)}" width="80" height="18" rx="4" fill="#eff6ff" stroke="#1e56a0" stroke-width="1" />
+            <text x="${(endAB.x - 44).toFixed(1)}" y="${(endAB.y - 4).toFixed(1)}" font-size="9.5" font-weight="800" fill="#1e56a0" text-anchor="middle">Fab = ${fmt(Fab, 1)} lb</text>
+          `;
+        }
+        if (selectedPart === "planeBC") {
+          const midBC = iso(cX * 0.5, 0, depthZ * 0.5);
+          const endBC = iso(cX * 0.5, -34, depthZ * 0.5);
+          return `
+            ${drawArrow(midBC.x, midBC.y, endBC.x, endBC.y, "#1e56a0", 2.6)}
+            <rect x="${(endBC.x - 42).toFixed(1)}" y="${(endBC.y + 3).toFixed(1)}" width="84" height="18" rx="4" fill="#eff6ff" stroke="#1e56a0" stroke-width="1" />
+            <text x="${endBC.x.toFixed(1)}" y="${(endBC.y + 15).toFixed(1)}" font-size="9.5" font-weight="800" fill="#1e56a0" text-anchor="middle">Fbc = ${fmt(Fbc, 1)} lb</text>
+          `;
+        }
+        if (selectedPart === "planeDB") {
+          const midDB = iso(-dX * 0.5, 0, depthZ * 0.5);
+          const endDB = iso(-dX * 0.5 + 36, 0, depthZ * 0.5);
+          return `
+            ${drawArrow(midDB.x, midDB.y, endDB.x, endDB.y, "#b45309", 2.6)}
+            <rect x="${(midDB.x - 40).toFixed(1)}" y="${(midDB.y - 24).toFixed(1)}" width="80" height="18" rx="4" fill="#fef9c3" stroke="#eab308" stroke-width="1" />
+            <text x="${midDB.x.toFixed(1)}" y="${(midDB.y - 12).toFixed(1)}" font-size="9.5" font-weight="800" fill="#854d0e" text-anchor="middle">V = ${fmt(Vdb, 1)} lb</text>
+          `;
+        }
+        return "";
       }
 
       function renderSchematic(state, restoreFocusPart = null) {
         if (!state) return;
         const { P, h, v, b, hAB, lBC, lDB, Fab, Fbc, Vdb } = state;
 
-        // Isometric projection helper: X along beam right, Y up, Z depth back-left
         const cos30 = 0.866;
         const sin30 = 0.5;
 
-        // Clamp visual scale so diagram stays crisp and balanced for any valid input
         const pxPerInX = Math.max(24, Math.min(44, 155 / Math.max(lDB + lBC, 3.5)));
         const pxPerInY = Math.max(20, Math.min(34, 44 / Math.max(hAB, 0.8)));
         const pxPerInZ = Math.max(18, Math.min(32, 42 / Math.max(b, 1.0)));
@@ -1004,7 +1012,6 @@
         const hBase = Math.max(24, hNotch * 0.95);
         const depthZ = b * pxPerInZ;
 
-        // Anchor point B (front bottom-left corner of the notch)
         const Bx = 195;
         const By = 216;
 
@@ -1015,7 +1022,6 @@
 
         const ptStr = (pts) => pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
 
-        // Key front-face coordinates (z = 0); D lies at x = -dX, y = 0 (same level as B)
         const pB = iso(0, 0, 0);
         const pA = iso(0, hNotch, 0);
         const pD_front = iso(-dX, 0, 0);
@@ -1026,7 +1032,6 @@
         const pRightTop = iso(cX + stubRight, 0, 0);
         const pRightBot = iso(cX + stubRight, -hBase, 0);
 
-        // Back-face coordinates (z = depthZ)
         const pB_back = iso(0, 0, depthZ);
         const pA_back = iso(0, hNotch, depthZ);
         const pTopLeft_back = iso(-dX, hNotch, depthZ);
@@ -1034,7 +1039,6 @@
         const pC_back = iso(cX, 0, depthZ);
         const pRightTop_back = iso(cX + stubRight, 0, depthZ);
 
-        // Inclined strut geometry rising from AB and BC along slope (h : v)
         const slopeLen = Math.hypot(h, v);
         const ux = h / slopeLen;
         const uy = v / slopeLen;
@@ -1047,7 +1051,6 @@
         const pA_top_back = iso(dxS, hNotch + dyS, depthZ);
         const pC_top_back = iso(cX + dxS, dyS, depthZ);
 
-        // Force arrow P acting down-left strictly along isometric slope vector (-ux, -uy, 0)
         const midTopX = (pA_top.x + pA_top_back.x + pC_top.x + pC_top_back.x) / 4;
         const midTopY = (pA_top.y + pA_top_back.y + pC_top.y + pC_top_back.y) / 4;
         const arrowAxisLen = 48;
@@ -1056,60 +1059,16 @@
         const tailX = tipX + arrowAxisLen * (ux * cos30);
         const tailY = tipY - arrowAxisLen * (uy + ux * sin30);
 
-        // Arrowhead polygon
         const ang = Math.atan2(tipY - tailY, tipX - tailX);
         const ah1x = tipX - 11 * Math.cos(ang - 0.42);
         const ah1y = tipY - 11 * Math.sin(ang - 0.42);
         const ah2x = tipX - 11 * Math.cos(ang + 0.42);
         const ah2y = tipY - 11 * Math.sin(ang + 0.42);
 
-        // Helper for small directional force arrow inside SVG
-        const drawArrow = (x1, y1, x2, y2, color, width = 2.4) => {
-          const a = Math.atan2(y2 - y1, x2 - x1);
-          const h1x = x2 - 8 * Math.cos(a - 0.42);
-          const h1y = y2 - 8 * Math.sin(a - 0.42);
-          const h2x = x2 - 8 * Math.cos(a + 0.42);
-          const h2y = y2 - 8 * Math.sin(a + 0.42);
-          return `
-            <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${width}" stroke-linecap="round" />
-            <polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${h1x.toFixed(1)},${h1y.toFixed(1)} ${h2x.toFixed(1)},${h2y.toFixed(1)}" fill="${color}" />
-          `;
-        };
-
-        // Contextual force overlay when a plane or load is inspected
-        let forceOverlay = "";
-        if (selectedPart === "planeAB") {
-          const midAB = iso(0, hNotch * 0.5, depthZ * 0.5);
-          const endAB = iso(-36, hNotch * 0.5, depthZ * 0.5);
-          forceOverlay = `
-            ${drawArrow(midAB.x, midAB.y, endAB.x, endAB.y, "#1e56a0", 2.6)}
-            <rect x="${(endAB.x - 84).toFixed(1)}" y="${(endAB.y - 16).toFixed(1)}" width="80" height="18" rx="4" fill="#eff6ff" stroke="#1e56a0" stroke-width="1" />
-            <text x="${(endAB.x - 44).toFixed(1)}" y="${(endAB.y - 4).toFixed(1)}" font-size="9.5" font-weight="800" fill="#1e56a0" text-anchor="middle">Fab = ${fmt(Fab, 1)} lb</text>
-          `;
-        } else if (selectedPart === "planeBC") {
-          const midBC = iso(cX * 0.5, 0, depthZ * 0.5);
-          const endBC = iso(cX * 0.5, -34, depthZ * 0.5);
-          forceOverlay = `
-            ${drawArrow(midBC.x, midBC.y, endBC.x, endBC.y, "#1e56a0", 2.6)}
-            <rect x="${(endBC.x - 42).toFixed(1)}" y="${(endBC.y + 3).toFixed(1)}" width="84" height="18" rx="4" fill="#eff6ff" stroke="#1e56a0" stroke-width="1" />
-            <text x="${endBC.x.toFixed(1)}" y="${(endBC.y + 15).toFixed(1)}" font-size="9.5" font-weight="800" fill="#1e56a0" text-anchor="middle">Fbc = ${fmt(Fbc, 1)} lb</text>
-          `;
-        } else if (selectedPart === "planeDB") {
-          const midDB = iso(-dX * 0.5, 0, depthZ * 0.5);
-          const endDB = iso(-dX * 0.5 + 36, 0, depthZ * 0.5);
-          forceOverlay = `
-            ${drawArrow(midDB.x, midDB.y, endDB.x, endDB.y, "#b45309", 2.6)}
-            <rect x="${(midDB.x - 40).toFixed(1)}" y="${(midDB.y - 24).toFixed(1)}" width="80" height="18" rx="4" fill="#fef9c3" stroke="#eab308" stroke-width="1" />
-            <text x="${midDB.x.toFixed(1)}" y="${(midDB.y - 12).toFixed(1)}" font-size="9.5" font-weight="800" fill="#854d0e" text-anchor="middle">V = ${fmt(Vdb, 1)} lb</text>
-          `;
-        }
-
-        // Subtle machined-edge highlights & ambient occlusion along notch seam
+        const forceOverlay = buildForceOverlay(iso, cX, hNotch, depthZ, dX, Fab, Fbc, Vdb);
         const midSeam = iso(0, 0, depthZ * 0.5);
 
-        // Build realistic grounded timber assembly SVG
-        svgAssembly.innerHTML = `
-          <!-- Horizontal Timber Member (Top & End Grain with Growth Rings) -->
+        dom.svgAssembly.innerHTML = `
           <polygon points="${ptStr([pTopLeft, pA, pA_back, pTopLeft_back])}" fill="url(#woodTop)" stroke="#4e290b" stroke-width="1.35" stroke-linejoin="round" />
           <polygon points="${ptStr([pTopLeft, pA, pA_back, pTopLeft_back])}" fill="url(#woodGrain)" />
           <line x1="${pTopLeft.x.toFixed(1)}" y1="${pTopLeft.y.toFixed(1)}" x2="${pA.x.toFixed(1)}" y2="${pA.y.toFixed(1)}" stroke="#fff3de" stroke-width="0.8" stroke-opacity="0.55" />
@@ -1118,21 +1077,16 @@
           <polygon points="${ptStr([pC, pRightTop, pRightTop_back, pC_back])}" fill="url(#woodGrain)" />
           <line x1="${pC.x.toFixed(1)}" y1="${pC.y.toFixed(1)}" x2="${pRightTop.x.toFixed(1)}" y2="${pRightTop.y.toFixed(1)}" stroke="#fff3de" stroke-width="0.8" stroke-opacity="0.5" />
 
-          <!-- Front Face of Horizontal Timber -->
           <polygon points="${ptStr([pTopLeft, pA, pB, pC, pRightTop, pRightBot, pBotB, pBotLeft])}" fill="url(#woodFront)" stroke="#4e290b" stroke-width="1.4" stroke-linejoin="round" />
           <polygon points="${ptStr([pTopLeft, pA, pB, pC, pRightTop, pRightBot, pBotB, pBotLeft])}" fill="url(#woodGrain)" />
 
-          <!-- Left End Grain Face with Concentric Rings -->
           <polygon points="${ptStr([pTopLeft_back, pTopLeft, pBotLeft, pBotLeft_back])}" fill="url(#woodEnd)" stroke="#4e290b" stroke-width="1.35" stroke-linejoin="round" />
           <polygon points="${ptStr([pTopLeft_back, pTopLeft, pBotLeft, pBotLeft_back])}" fill="url(#endGrainRings)" />
 
-          <!-- Contact Occlusion Shadow at Notch Corner B -->
           <ellipse cx="${midSeam.x.toFixed(1)}" cy="${(midSeam.y + 1.5).toFixed(1)}" rx="${Math.max(10, depthZ * 0.45).toFixed(1)}" ry="4" fill="#2c1606" fill-opacity="0.34" />
 
-          <!-- Horizontal Shear Plane DB Dashed Reference Line -->
           <line x1="${pD_front.x.toFixed(1)}" y1="${pD_front.y.toFixed(1)}" x2="${pB.x.toFixed(1)}" y2="${pB.y.toFixed(1)}" stroke="#facc15" stroke-width="2.3" stroke-dasharray="5,3" />
 
-          <!-- Inclined Strut Member (Side, Front, End-Grain Cap & Chamfer Highlights) -->
           <polygon points="${ptStr([pA_back, pA_top_back, pA_top, pA])}" fill="url(#strutSide)" stroke="#4e290b" stroke-width="1.35" stroke-linejoin="round" />
           <polygon points="${ptStr([pA_back, pA_top_back, pA_top, pA])}" fill="url(#woodGrain)" />
           <polygon points="${ptStr([pA, pA_top, pC_top, pC, pB])}" fill="url(#strutFront)" stroke="#4e290b" stroke-width="1.45" stroke-linejoin="round" />
@@ -1141,106 +1095,32 @@
           <polygon points="${ptStr([pA_top_back, pC_top_back, pC_top, pA_top])}" fill="url(#endGrainRings)" />
           <line x1="${pA.x.toFixed(1)}" y1="${pA.y.toFixed(1)}" x2="${pA_top.x.toFixed(1)}" y2="${pA_top.y.toFixed(1)}" stroke="#fff4e3" stroke-width="0.85" stroke-opacity="0.55" />
 
-          <!-- Joint Seam Highlight Lines -->
           <line x1="${pA.x.toFixed(1)}" y1="${pA.y.toFixed(1)}" x2="${pB.x.toFixed(1)}" y2="${pB.y.toFixed(1)}" stroke="#0a192f" stroke-width="2.1" />
           <line x1="${pB.x.toFixed(1)}" y1="${pB.y.toFixed(1)}" x2="${pC.x.toFixed(1)}" y2="${pC.y.toFixed(1)}" stroke="#0a192f" stroke-width="2.1" />
         `;
 
-        // Interactive Clickable Hotspots
         const isSel = (id) => (selectedPart === id ? "true" : "false");
         const strokeFor = (id) => (selectedPart === id ? "#facc15" : "transparent");
         const fillFor = (id, base) => (selectedPart === id ? base : "rgba(255,255,255,0.01)");
 
-        svgHotspots.innerHTML = `
-          <!-- Inclined Strut Hotspot -->
-          <g
-            class="svg-interactive"
-            data-part="strutMember"
-            data-selected="${isSel("strutMember")}"
-            aria-pressed="${isSel("strutMember")}"
-            tabindex="0"
-            role="button"
-            aria-label="Inclined timber strut member"
-          >
+        dom.svgHotspots.innerHTML = `
+          <g class="svg-interactive" data-part="strutMember" data-selected="${isSel("strutMember")}" aria-pressed="${isSel("strutMember")}" tabindex="0" role="button" aria-label="Inclined timber strut member">
             <title>Inclined Timber Strut — Click to inspect equilibrium</title>
-            <polygon
-              points="${ptStr([pA, pA_top, pA_top_back, pC_top_back, pC_top, pC, pB])}"
-              fill="${fillFor("strutMember", "rgba(30,86,160,0.16)")}"
-              stroke="${selectedPart === "strutMember" ? "#1e56a0" : "transparent"}"
-              stroke-width="${selectedPart === "strutMember" ? "2.2" : "0"}"
-            />
+            <polygon points="${ptStr([pA, pA_top, pA_top_back, pC_top_back, pC_top, pC, pB])}" fill="${fillFor("strutMember", "rgba(30,86,160,0.16)")}" stroke="${selectedPart === "strutMember" ? "#1e56a0" : "transparent"}" stroke-width="${selectedPart === "strutMember" ? "2.2" : "0"}" />
           </g>
-
-          <!-- Plane AB Hotspot -->
-          <g
-            class="svg-interactive"
-            data-part="planeAB"
-            data-selected="${isSel("planeAB")}"
-            aria-pressed="${isSel("planeAB")}"
-            tabindex="0"
-            role="button"
-            aria-label="Vertical contact plane AB"
-          >
+          <g class="svg-interactive" data-part="planeAB" data-selected="${isSel("planeAB")}" aria-pressed="${isSel("planeAB")}" tabindex="0" role="button" aria-label="Vertical contact plane AB">
             <title>Vertical Contact Face AB — Click to inspect bearing stress</title>
-            <polygon
-              points="${ptStr([pA, pB, pB_back, pA_back])}"
-              fill="${fillFor("planeAB", "rgba(250,204,21,0.36)")}"
-              stroke="${selectedPart === "planeAB" ? "#eab308" : "#1e56a0"}"
-              stroke-width="${selectedPart === "planeAB" ? "2.4" : "1.2"}"
-              stroke-dasharray="3,2"
-            />
+            <polygon points="${ptStr([pA, pB, pB_back, pA_back])}" fill="${fillFor("planeAB", "rgba(250,204,21,0.36)")}" stroke="${selectedPart === "planeAB" ? "#eab308" : "#1e56a0"}" stroke-width="${selectedPart === "planeAB" ? "2.4" : "1.2"}" stroke-dasharray="3,2" />
           </g>
-
-          <!-- Plane BC Hotspot -->
-          <g
-            class="svg-interactive"
-            data-part="planeBC"
-            data-selected="${isSel("planeBC")}"
-            aria-pressed="${isSel("planeBC")}"
-            tabindex="0"
-            role="button"
-            aria-label="Horizontal contact plane BC"
-          >
+          <g class="svg-interactive" data-part="planeBC" data-selected="${isSel("planeBC")}" aria-pressed="${isSel("planeBC")}" tabindex="0" role="button" aria-label="Horizontal contact plane BC">
             <title>Horizontal Contact Face BC — Click to inspect bearing stress</title>
-            <polygon
-              points="${ptStr([pB, pC, pC_back, pB_back])}"
-              fill="${fillFor("planeBC", "rgba(250,204,21,0.36)")}"
-              stroke="${selectedPart === "planeBC" ? "#eab308" : "#1e56a0"}"
-              stroke-width="${selectedPart === "planeBC" ? "2.4" : "1.2"}"
-              stroke-dasharray="3,2"
-            />
+            <polygon points="${ptStr([pB, pC, pC_back, pB_back])}" fill="${fillFor("planeBC", "rgba(250,204,21,0.36)")}" stroke="${selectedPart === "planeBC" ? "#eab308" : "#1e56a0"}" stroke-width="${selectedPart === "planeBC" ? "2.4" : "1.2"}" stroke-dasharray="3,2" />
           </g>
-
-          <!-- Shear Plane DB Hotspot -->
-          <g
-            class="svg-interactive"
-            data-part="planeDB"
-            data-selected="${isSel("planeDB")}"
-            aria-pressed="${isSel("planeDB")}"
-            tabindex="0"
-            role="button"
-            aria-label="Horizontal shear plane DB"
-          >
+          <g class="svg-interactive" data-part="planeDB" data-selected="${isSel("planeDB")}" aria-pressed="${isSel("planeDB")}" tabindex="0" role="button" aria-label="Horizontal shear plane DB">
             <title>Horizontal Shear Plane DB — Click to inspect shear stress</title>
-            <polygon
-              points="${ptStr([pD_front, pB, pB_back, iso(-dX, 0, depthZ)])}"
-              fill="${selectedPart === "planeDB" ? "url(#shearHatch)" : "rgba(250,204,21,0.12)"}"
-              stroke="${selectedPart === "planeDB" ? "#facc15" : "#eab308"}"
-              stroke-width="${selectedPart === "planeDB" ? "2.2" : "1.1"}"
-              stroke-dasharray="4,2"
-            />
+            <polygon points="${ptStr([pD_front, pB, pB_back, iso(-dX, 0, depthZ)])}" fill="${selectedPart === "planeDB" ? "url(#shearHatch)" : "rgba(250,204,21,0.12)"}" stroke="${selectedPart === "planeDB" ? "#facc15" : "#eab308"}" stroke-width="${selectedPart === "planeDB" ? "2.2" : "1.1"}" stroke-dasharray="4,2" />
           </g>
-
-          <!-- Applied Load P Hotspot -->
-          <g
-            class="svg-interactive"
-            data-part="loadP"
-            data-selected="${isSel("loadP")}"
-            aria-pressed="${isSel("loadP")}"
-            tabindex="0"
-            role="button"
-            aria-label="Applied compressive force P"
-          >
+          <g class="svg-interactive" data-part="loadP" data-selected="${isSel("loadP")}" aria-pressed="${isSel("loadP")}" tabindex="0" role="button" aria-label="Applied compressive force P">
             <title>Compressive Force P — Click to inspect force components</title>
             <line x1="${tailX.toFixed(1)}" y1="${tailY.toFixed(1)}" x2="${tipX.toFixed(1)}" y2="${tipY.toFixed(1)}" stroke="transparent" stroke-width="18" />
             <line x1="${tailX.toFixed(1)}" y1="${tailY.toFixed(1)}" x2="${tipX.toFixed(1)}" y2="${tipY.toFixed(1)}" stroke="#450a0a" stroke-width="5.2" stroke-linecap="round" opacity="0.28" />
@@ -1249,69 +1129,57 @@
           </g>
         `;
 
-        // Slope Triangle positioned safely inside viewport near Load P
         const stBaseX = Math.min(436, tailX + 6);
         const stBaseY = Math.max(34, tailY + 24);
         const stRun = 18;
         const stRise = Math.max(12, Math.min(26, 18 * (v / h)));
 
-        // Dimension Lines & Point Labels
         const dimOffset1 = 16;
         const pD_dim = { x: pBotLeft.x + dimOffset1 * sin30, y: pBotLeft.y + dimOffset1 * cos30 };
         const pB_dim = { x: pBotB.x + dimOffset1 * sin30, y: pBotB.y + dimOffset1 * cos30 };
         const pC_bot = iso(cX, -hBase, 0);
         const pC_dim = { x: pC_bot.x + dimOffset1 * sin30, y: pC_bot.y + dimOffset1 * cos30 };
 
-        // Width b dimension on left end
         const pW1 = { x: pBotLeft.x - 10 * cos30, y: pBotLeft.y + 10 * sin30 };
         const pW2 = { x: pBotLeft_back.x - 10 * cos30, y: pBotLeft_back.y + 10 * sin30 };
 
-        // Notch height hAB dimension on left
         const pH1 = { x: pTopLeft.x - 12, y: pTopLeft.y };
         const pH2 = { x: pD_front.x - 12, y: pD_front.y };
 
-        svgAnnotations.innerHTML = `
-          <!-- Corner Letters -->
+        dom.svgAnnotations.innerHTML = `
           <text x="${(pA.x - 11).toFixed(1)}" y="${(pA.y - 4).toFixed(1)}" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
           <text x="${(pB.x - 12).toFixed(1)}" y="${(pB.y + 12).toFixed(1)}" font-size="11.5" font-weight="800" fill="#0a192f">B</text>
           <text x="${(pC.x + 7).toFixed(1)}" y="${(pC.y + 12).toFixed(1)}" font-size="11.5" font-weight="800" fill="#0a192f">C</text>
           <text x="${(pD_front.x + 6).toFixed(1)}" y="${(pD_front.y + 12).toFixed(1)}" font-size="11.5" font-weight="800" fill="#0a192f">D</text>
 
-          <!-- Contextual Force Vector Overlay -->
           ${forceOverlay}
 
-          <!-- Force P Label & Slope Triangle -->
           <text x="${Math.min(410, tailX + 8).toFixed(1)}" y="${Math.max(12, tailY + 4).toFixed(1)}" font-size="12" font-weight="800" fill="#dc2626">P = ${fmt(P, 0)} lb</text>
           <polyline points="${stBaseX.toFixed(1)},${stBaseY.toFixed(1)} ${(stBaseX + stRun).toFixed(1)},${stBaseY.toFixed(1)} ${(stBaseX + stRun).toFixed(1)},${(stBaseY - stRise).toFixed(1)}" fill="none" stroke="#0f172a" stroke-width="1.2" />
           <text x="${(stBaseX + stRun / 2).toFixed(1)}" y="${(stBaseY + 11).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">${fmt(h, 1)}</text>
           <text x="${(stBaseX + stRun + 4).toFixed(1)}" y="${(stBaseY - stRise / 2 + 3).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f172a">${fmt(v, 1)}</text>
 
-          <!-- Notch Height hAB Dimension -->
           <line x1="${pH1.x.toFixed(1)}" y1="${pH1.y.toFixed(1)}" x2="${pH2.x.toFixed(1)}" y2="${pH2.y.toFixed(1)}" stroke="#334155" stroke-width="1.2" />
           <line x1="${(pH1.x - 4).toFixed(1)}" y1="${pH1.y.toFixed(1)}" x2="${(pH1.x + 8).toFixed(1)}" y2="${pH1.y.toFixed(1)}" stroke="#334155" stroke-width="1.2" />
           <line x1="${(pH2.x - 4).toFixed(1)}" y1="${pH2.y.toFixed(1)}" x2="${(pH2.x + 8).toFixed(1)}" y2="${pH2.y.toFixed(1)}" stroke="#334155" stroke-width="1.2" />
           <text x="${(pH1.x - 7).toFixed(1)}" y="${((pH1.y + pH2.y) / 2 + 4).toFixed(1)}" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="end">${fmt(hAB, 2)} in.</text>
 
-          <!-- Width b Dimension -->
           <line x1="${pW1.x.toFixed(1)}" y1="${pW1.y.toFixed(1)}" x2="${pW2.x.toFixed(1)}" y2="${pW2.y.toFixed(1)}" stroke="#334155" stroke-width="1.2" />
           <line x1="${pBotLeft.x.toFixed(1)}" y1="${pBotLeft.y.toFixed(1)}" x2="${pW1.x.toFixed(1)}" y2="${pW1.y.toFixed(1)}" stroke="#64748b" stroke-width="1" />
           <line x1="${pBotLeft_back.x.toFixed(1)}" y1="${pBotLeft_back.y.toFixed(1)}" x2="${pW2.x.toFixed(1)}" y2="${pW2.y.toFixed(1)}" stroke="#64748b" stroke-width="1" />
           <text x="${((pW1.x + pW2.x) / 2 - 6).toFixed(1)}" y="${((pW1.y + pW2.y) / 2 + 12).toFixed(1)}" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="end">${fmt(b, 2)} in.</text>
 
-          <!-- Length L_DB Dimension -->
           <line x1="${pBotLeft.x.toFixed(1)}" y1="${pBotLeft.y.toFixed(1)}" x2="${pD_dim.x.toFixed(1)}" y2="${pD_dim.y.toFixed(1)}" stroke="#64748b" stroke-width="1" />
           <line x1="${pBotB.x.toFixed(1)}" y1="${pBotB.y.toFixed(1)}" x2="${pB_dim.x.toFixed(1)}" y2="${pB_dim.y.toFixed(1)}" stroke="#64748b" stroke-width="1" />
           <line x1="${pD_dim.x.toFixed(1)}" y1="${pD_dim.y.toFixed(1)}" x2="${pB_dim.x.toFixed(1)}" y2="${pB_dim.y.toFixed(1)}" stroke="#334155" stroke-width="1.2" />
           <text x="${((pD_dim.x + pB_dim.x) / 2 - 2).toFixed(1)}" y="${((pD_dim.y + pB_dim.y) / 2 + 14).toFixed(1)}" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">${fmt(lDB, 2)} in.</text>
 
-          <!-- Length L_BC Dimension -->
           <line x1="${pC_bot.x.toFixed(1)}" y1="${pC_bot.y.toFixed(1)}" x2="${pC_dim.x.toFixed(1)}" y2="${pC_dim.y.toFixed(1)}" stroke="#64748b" stroke-width="1" />
           <line x1="${pB_dim.x.toFixed(1)}" y1="${pB_dim.y.toFixed(1)}" x2="${pC_dim.x.toFixed(1)}" y2="${pC_dim.y.toFixed(1)}" stroke="#334155" stroke-width="1.2" />
           <text x="${((pB_dim.x + pC_dim.x) / 2 + 12).toFixed(1)}" y="${((pB_dim.y + pC_dim.y) / 2 + 14).toFixed(1)}" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="start">${fmt(lBC, 2)} in.</text>
         `;
 
-        // Bind interaction handlers on SVG hotspots
-        svgHotspots.querySelectorAll(".svg-interactive").forEach((el) => {
+        for (const el of dom.svgHotspots.querySelectorAll(".svg-interactive")) {
           const activate = (viaKeyboard = false) => {
             selectedPart = el.dataset.part;
             renderSchematic(state, viaKeyboard ? selectedPart : null);
@@ -1324,10 +1192,10 @@
               activate(true);
             }
           });
-        });
+        }
 
         if (restoreFocusPart) {
-          const targetEl = svgHotspots.querySelector(`[data-part="${restoreFocusPart}"]`);
+          const targetEl = dom.svgHotspots.querySelector(`[data-part="${restoreFocusPart}"]`);
           if (targetEl) targetEl.focus();
         }
       }
@@ -1338,43 +1206,36 @@
 
         const errMsg = validate(vals);
         if (errMsg) {
-          validationBox.textContent = errMsg;
-          validationBox.classList.add("is-visible");
-
-          // Clear stale results so the panel never shows values from a previous valid solve
-          stepsList.replaceChildren();
-          outSigmaAB.textContent = "—";
-          outSigmaBC.textContent = "—";
-          outTauDB.textContent = "—";
+          dom.validationBox.textContent = errMsg;
+          dom.validationBox.classList.add("is-visible");
+          dom.stepsList.replaceChildren();
+          dom.outputs.sigmaAB.textContent = "—";
+          dom.outputs.sigmaBC.textContent = "—";
+          dom.outputs.tauDB.textContent = "—";
           latestState = null;
           updateCallout();
           return;
         }
-        validationBox.classList.remove("is-visible");
+        dom.validationBox.classList.remove("is-visible");
 
         const { P, h, v, b, hAB, lBC, lDB } = vals;
         const r = Math.hypot(h, v);
 
-        // Step 1: Internal Normal Forces on Smooth Planes AB and BC
         const Fab = P * (h / r);
         const Fbc = P * (v / r);
-
-        // Step 2: Direct Shear Force on Horizontal Plane DB
         const Vdb = Fab;
 
-        // Step 3: Contact and Shear Areas
         const Aab = hAB * b;
         const Abc = lBC * b;
         const Adb = lDB * b;
 
-        // Step 4: Average Normal and Shear Stresses
         const sigmaAB = Fab / Aab;
         const sigmaBC = Fbc / Abc;
         const tauDB = Vdb / Adb;
 
         latestState = { P, h, v, r, b, hAB, lBC, lDB, Fab, Fbc, Vdb, Aab, Abc, Adb, sigmaAB, sigmaBC, tauDB };
 
-        stepsList.innerHTML = String.raw`
+        dom.stepsList.innerHTML = String.raw`
           <li class="step-card">
             <span class="step-badge step-badge--blue">Step 1 &mdash; Internal Bearing Forces on Inclined Member</span>
             <div class="step-body">
@@ -1411,52 +1272,52 @@
           </li>
         `;
 
-        outSigmaAB.textContent = `${fmt(sigmaAB, 2)} psi (C)`;
-        outSigmaBC.textContent = `${fmt(sigmaBC, 2)} psi (C)`;
-        outTauDB.textContent = `${fmt(tauDB, 2)} psi (→)`;
+        dom.outputs.sigmaAB.textContent = `${fmt(sigmaAB, 2)} psi (C)`;
+        dom.outputs.sigmaBC.textContent = `${fmt(sigmaBC, 2)} psi (C)`;
+        dom.outputs.tauDB.textContent = `${fmt(tauDB, 2)} psi (→)`;
 
         renderSchematic(latestState);
         updateCallout();
-        renderMath(document.getElementById("resultsPanel"));
+        renderMath(dom.resultsPanel);
       }
 
-      // Attach listeners to schematic element selector pills
-      partPills.forEach((btn) => {
+      function applyPreset(presetKey) {
+        const p = PRESETS[presetKey];
+        if (!p) return;
+        for (const k of INPUT_KEYS) {
+          dom.inputs[k].value = String(p[k]);
+        }
+        solve();
+      }
+
+      if (dom.backLink) {
+        dom.backLink.addEventListener("click", (e) => {
+          if (document.referrer && document.referrer.includes(window.location.host)) {
+            e.preventDefault();
+            window.history.back();
+          }
+        });
+      }
+
+      for (const btn of partPills) {
         btn.addEventListener("click", () => {
           selectedPart = btn.dataset.part;
-          if (latestState) {
-            renderSchematic(latestState);
-          }
+          if (latestState) renderSchematic(latestState);
           updateCallout();
         });
-      });
+      }
 
-      // Attach listeners to inputs
-      Object.values(inputs).forEach((el) => {
+      for (const el of Object.values(dom.inputs)) {
         el.addEventListener("input", solve);
         el.addEventListener("change", solve);
-      });
+      }
 
-      // Attach listeners to presets
-      presetButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const p = PRESETS[btn.dataset.preset];
-          if (!p) return;
-          inputs.P.value = p.P;
-          inputs.h.value = p.h;
-          inputs.v.value = p.v;
-          inputs.b.value = p.b;
-          inputs.hAB.value = p.hAB;
-          inputs.lBC.value = p.lBC;
-          inputs.lDB.value = p.lDB;
-          solve();
-        });
-      });
+      for (const btn of presetButtons) {
+        btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+      }
 
-      // Initial run
       solve();
     })();
   </script>
 </body>
 </html>
-```[cite: 2]
