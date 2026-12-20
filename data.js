@@ -306,13 +306,19 @@ let MODULES_BY_COURSE;
 let SOLVERS_BY_COURSE;
 let MODULE_SEARCH_INDEX;
 let SOLVER_SEARCH_INDEX;
+let _indexedModuleGroupCount = -1;
 
-function refreshHubDataIndexes() {
+function refreshHubDataIndexes(force = false) {
   const groups =
     typeof MODULE_GROUPS === "object" && MODULE_GROUPS !== null
       ? Object.values(MODULE_GROUPS).filter(Array.isArray)
       : [];
 
+  if (!force && DATA_INDEXES && groups.length === _indexedModuleGroupCount) {
+    return DATA_INDEXES;
+  }
+
+  _indexedModuleGroupCount = groups.length;
   MODULES_DATA = groups.flat();
   DATA_INDEXES = buildDataIndexes(MODULES_DATA, SOLVERS_DATA);
 
