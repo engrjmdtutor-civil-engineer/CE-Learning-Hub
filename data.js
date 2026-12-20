@@ -245,6 +245,14 @@ const SOLVERS_DATA = [
     summary: "Determine the required bearing plate length for a timber beam on brickwork using allowable bearing stress.",
     url: "solvers/pssom-10.html",
     openInNewTab: false
+  },
+  {
+    id: "pssom-11",
+    course: "strength",
+    title: "Axial Displacement: Aluminum Tube & Steel Rod Assembly",
+    summary: "Interactive Strength of Materials solver for a concentric aluminum tube and steel rod assembly under axial load, featuring an interactive pan-and-zoom SVG schematic with FBD overlays, presets, SI unit conversions, and step-by-step displacement calculations.",
+    url: "solvers/pssom-11.html",
+    openInNewTab: false
   }
 ];
 
