@@ -581,7 +581,7 @@
         <span class="brand-badge">ENGR. JMD</span>
         <div class="header-titles">
           <h1>Simply Supported Beam Loaded with UDL and Point Load</h1>
-          <p>Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Solver &bull; SI (kN, m)</p>
+          <p>Civil Engineering Learning Hub &bull; Interactive Solver &bull; SI (kN, m)</p>
         </div>
       </div>
       <div class="header-actions">
@@ -656,7 +656,6 @@
               data-info="Beam: Structural steel girder spanning 65 to 355 px (y = 124–138 px) between pin A and roller B."
             >
               <rect x="65" y="124" width="290" height="14" rx="2" fill="url(#beamSteelGrad)" stroke="#0f2336" stroke-width="2" filter="url(#beamDropShadow)" />
-              <!-- Top & bottom flange highlights + rivet/bolt lines -->
               <line x1="67" y1="126.5" x2="353" y2="126.5" stroke="#f8fafc" stroke-width="1.1" stroke-opacity="0.7" />
               <line x1="67" y1="135.5" x2="353" y2="135.5" stroke="#334155" stroke-width="1.1" stroke-opacity="0.65" />
               <line x1="65" y1="131" x2="355" y2="131" stroke="#475569" stroke-width="0.7" stroke-dasharray="6,4" stroke-opacity="0.45" />
@@ -794,6 +793,14 @@
       const BEAM_PX_SPAN = BEAM_X_END - BEAM_X_START;
       const BEAM_TOP_Y = 124;
 
+      const KATEX_OPTIONS = {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      };
+
       const byId = (id) => document.getElementById(id);
       const cleanZero = (value) => (Math.abs(value) < EPS ? 0 : value);
       const fmt = (value, decimals = 2) => cleanZero(value).toFixed(decimals);
@@ -803,31 +810,11 @@
         return value > 0 ? " \\uparrow" : " \\downarrow";
       };
 
-      const rafHandles = new WeakMap();
       let selectedPartId = null;
 
       function renderMath(targetEl) {
-        if (!targetEl) return;
-        const prev = rafHandles.get(targetEl);
-        if (prev) cancelAnimationFrame(prev);
-
-        const run = () => {
-          if (typeof window.renderMathInElement === "function") {
-            window.renderMathInElement(targetEl, {
-              delimiters: [
-                { left: "$$", right: "$$", display: true },
-                { left: "$", right: "$", display: false }
-              ],
-              throwOnError: false
-            });
-          }
-        };
-        run();
-        const handle = requestAnimationFrame(() => {
-          rafHandles.delete(targetEl);
-          run();
-        });
-        rafHandles.set(targetEl, handle);
+        if (!targetEl || typeof window.renderMathInElement !== "function") return;
+        window.renderMathInElement(targetEl, KATEX_OPTIONS);
       }
 
       function svgEl(tag, attrs = {}, textContent = null) {
@@ -886,7 +873,6 @@
           return;
         }
 
-        // Locked span dimension label
         labelL.textContent = `Span L = ${fmt(L)} m`;
 
         const xStart = BEAM_X_START;
@@ -915,7 +901,6 @@
             })
           );
 
-          // Top load-envelope rail with subtle depth
           udlGroup.appendChild(
             svgEl("line", {
               x1: xStart,
@@ -1042,7 +1027,6 @@
 
           udlLayer.append(udlGroup, wrGroup);
 
-          // Locked centroidal dimension line
           const dimY = 195;
           dimLayer.appendChild(
             svgEl("line", {
@@ -1065,19 +1049,18 @@
               "stroke-dasharray": "3,2"
             })
           );
-          const xBarText = svgEl(
-            "text",
-            {
-              x: (xStart + xMid) / 2,
-              y: dimY - 4,
-              "font-size": 10.5,
-              "font-weight": "700",
-              fill: "#991b1b",
-              "text-anchor": "middle"
-            }
+          const xBarText = svgEl("text", {
+            x: (xStart + xMid) / 2,
+            y: dimY - 4,
+            "font-size": 10.5,
+            "font-weight": "700",
+            fill: "#991b1b",
+            "text-anchor": "middle"
+          });
+          xBarText.append(
+            svgEl("tspan", { "text-decoration": "overline" }, "x"),
+            ` = L/2 = ${fmt(xBar)} m`
           );
-          const xSym = svgEl("tspan", { "text-decoration": "overline" }, "x");
-          xBarText.append(xSym, ` = L/2 = ${fmt(xBar)} m`);
           dimLayer.appendChild(xBarText);
         } else {
           udlLayer.appendChild(
@@ -1112,15 +1095,24 @@
         });
       }
 
+      function setReactionOutputs(axText, ayText, byText) {
+        const pairs = [
+          ["out-Ax", axText],
+          ["out-Ay", ayText],
+          ["out-By", byText]
+        ];
+        pairs.forEach(([id, text]) => {
+          const node = byId(id);
+          node.textContent = text;
+          if (text !== "—") renderMath(node.parentElement);
+        });
+      }
+
       function solveUDL() {
         const w = Number.parseFloat(byId("udl-w").value);
         const L = Number.parseFloat(byId("udl-L").value);
-
         const errorBox = byId("udl-error");
         const stepsEl = byId("udl-steps");
-        const outAx = byId("out-Ax");
-        const outAy = byId("out-Ay");
-        const outBy = byId("out-By");
 
         syncPresetHighlight(w, L);
 
@@ -1138,9 +1130,7 @@
           errorBox.classList.add("is-visible");
           renderMath(errorBox);
           stepsEl.replaceChildren();
-          outAx.textContent = "—";
-          outAy.textContent = "—";
-          outBy.textContent = "—";
+          setReactionOutputs("—", "—", "—");
           renderDiagram({ w, L, WR: 0, xBar: 0, isValid: false });
           return;
         }
@@ -1149,7 +1139,6 @@
 
         const WR = cleanZero(w * L);
         const xBar = cleanZero(L / 2);
-
         const Ax = 0;
         const By = cleanZero((WR * xBar) / L);
         const Ay = cleanZero(WR - By);
@@ -1191,11 +1180,11 @@
         stepsEl.replaceChildren(...stepItems);
         renderMath(stepsEl);
 
-        outAx.textContent = String.raw`$${fmt(Ax)}\,\text{kN}$`;
-        outAy.textContent = String.raw`$${ayStr}\,\text{kN}${arrowLatexY(Ay)}$`;
-        outBy.textContent = String.raw`$${byStr}\,\text{kN}${arrowLatexY(By)}$`;
-
-        [outAx, outAy, outBy].forEach((node) => renderMath(node.parentElement));
+        setReactionOutputs(
+          String.raw`$${fmt(Ax)}\,\text{kN}$`,
+          String.raw`$${ayStr}\,\text{kN}${arrowLatexY(Ay)}$`,
+          String.raw`$${byStr}\,\text{kN}${arrowLatexY(By)}$`
+        );
       }
 
       function getFallbackHomeUrl() {
@@ -1212,8 +1201,7 @@
       function hasSafeReferrer() {
         if (!document.referrer) return false;
         try {
-          const refUrl = new URL(document.referrer);
-          return refUrl.origin === window.location.origin;
+          return new URL(document.referrer).origin === window.location.origin;
         } catch (_) {
           return false;
         }
