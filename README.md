@@ -1,6 +1,6 @@
 # Civil Engineering Learning Hub
 
-**Live Site:** https://engrjmdtutor-civil-engineer.github.io/engr-jmd-hub/
+**Live Site:** https://engrjmdtutor-civil-engineer.github.io/CE-Learning-Hub/
 
 A free static learning hub for civil engineering students and board exam reviewees, offering sequential video lectures, print-ready formula sheets, KaTeX equations, and interactive SI problem solvers.
 
