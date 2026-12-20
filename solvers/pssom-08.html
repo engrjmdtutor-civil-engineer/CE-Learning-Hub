@@ -57,85 +57,103 @@
     .site-header {
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
       color: #ffffff;
-      border-bottom: 3px solid var(--yellow-accent);
+      padding: 1.15rem 1.5rem;
+      border-bottom: 4px solid var(--yellow-accent);
+      box-shadow: 0 4px 18px rgba(10, 25, 47, 0.18);
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: var(--shadow-sm);
     }
 
     .header-inner {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 14px 20px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 0.85rem 1.25rem;
     }
 
-    .brand-group {
+    .brand-cluster {
       display: flex;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 0.85rem;
+      min-width: 0;
     }
 
     .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      color: var(--yellow-accent);
-      font-weight: 700;
-      font-size: 0.82rem;
-      letter-spacing: 0.06em;
-      padding: 5px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
+      flex-shrink: 0;
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
     }
 
-    .topic-pill {
-      display: inline-flex;
-      align-items: center;
-      background: rgba(30, 86, 160, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #e2e8f0;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
+    .header-titles {
+      min-width: 0;
     }
 
     .header-title {
       margin: 0;
-      font-size: clamp(1.05rem, 2vw, 1.32rem);
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-size: clamp(1.06rem, 2.05vw, 1.36rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .header-subtitle {
+      margin: 0.22rem 0 0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
     }
 
     .back-btn {
+      appearance: none;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.1);
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--yellow-accent);
+      background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: var(--radius-sm);
-      padding: 7px 13px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
-      text-decoration: none;
-      transition: background-color 0.18s ease, border-color 0.18s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .back-btn:hover {
-      background: rgba(250, 204, 21, 0.18);
-      border-color: var(--yellow-accent);
-      color: var(--yellow-soft);
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+    }
+
+    .topic-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      background: var(--yellow-accent);
+      padding: 0.32rem 0.82rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
 
     /* Main Container */
@@ -569,12 +587,17 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand-group">
+      <div class="brand-cluster">
         <span class="brand-badge">ENGR. JMD</span>
-        <span class="topic-pill">Strength of Materials &bull; LRFD</span>
-        <h1 class="header-title">LRFD Tension Rod Sizing — Uniform Bar AB</h1>
+        <div class="header-titles">
+          <h1 class="header-title">LRFD Tension Rod Sizing — Uniform Bar AB</h1>
+          <p class="header-subtitle">Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
+        </div>
       </div>
-      <a id="backButton" class="back-btn" href="index.html#view-calculators">&larr; Back to Hub</a>
+      <div class="header-actions">
+        <a id="backButton" class="back-btn" href="../index.html#view-calculators" aria-label="Back to Interactive Calculators">&larr; Back</a>
+        <span class="topic-pill">Strength of Materials</span>
+      </div>
     </div>
   </header>
 
