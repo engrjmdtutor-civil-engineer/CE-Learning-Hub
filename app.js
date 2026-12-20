@@ -315,28 +315,22 @@ document.addEventListener("DOMContentLoaded", () => {
     window.clearTimeout(section._viewEnterTimer);
     section._viewEnterTimer = window.setTimeout(() => {
       section.classList.remove("view-enter");
-    }, 260);
+    }, 180);
   }
 
   function scrollToViewAnchor(section) {
-    const behavior = prefersReducedMotion() ? "instant" : "smooth";
-    const controlsBar = section?.querySelector(".controls-bar");
-    const anchor = controlsBar || mainEl;
-
-    if (anchor && anchor !== mainEl) {
-      const rect = anchor.getBoundingClientRect();
-      if (rect.top < 0) {
-        anchor.scrollIntoView({ behavior, block: "nearest" });
-        return;
-      }
-    }
+    const behavior = prefersReducedMotion() ? "auto" : "smooth";
 
     if (mainEl) {
       const mainTop = mainEl.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: Math.max(0, mainTop - 8), behavior });
-    } else {
-      window.scrollTo({ top: 0, behavior });
+      const targetTop = Math.max(0, mainTop - 8);
+      if (window.scrollY > targetTop || (section && section.id === "view-home")) {
+        window.scrollTo({ top: targetTop, behavior });
+      }
+      return;
     }
+
+    window.scrollTo({ top: 0, behavior });
   }
 
   // 1. Top View Switcher
