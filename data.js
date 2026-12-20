@@ -49,200 +49,200 @@ const SOLVERS_DATA = [
   {
     id: "ssb-01",
     course: "statics",
-    title: "Simply Supported Beam: Support Reactions",
-    summary: "Find support reactions and force components using SI equilibrium equations.",
+    title: "Simply Supported Beam: Concentrated Load Reactions",
+    summary: "Calculate support reactions for a simply supported beam carrying a concentrated load using SI equilibrium equations.",
     url: "solvers/ssb-01.html",
     openInNewTab: false
   },
   {
     id: "ssb-02",
     course: "statics",
-    title: "Simply Supported Beam: Uniformly Distributed Load (UDL)",
-    summary: "Find support reactions under a UDL using step-by-step SI equilibrium.",
+    title: "Simply Supported Beam: Full-Span UDL Reactions",
+    summary: "Calculate support reactions for a beam with a full-span uniformly distributed load using step-by-step SI equilibrium.",
     url: "solvers/ssb-02.html",
     openInNewTab: false
   },
   {
     id: "ssb-03",
     course: "statics",
-    title: "Simply Supported Beam: Combined UDL and Point Load",
-    summary: "Find support reactions under combined uniform and point loads using SI equilibrium.",
+    title: "Simply Supported Beam: UDL and Point Load Reactions",
+    summary: "Determine support reactions for a simply supported beam carrying both a uniformly distributed load and a point load.",
     url: "solvers/ssb-03.html",
     openInNewTab: false
   },
   {
     id: "frame-01",
     course: "statics",
-    title: "Frame Analysis: Problem 1",
-    summary: "Calculate external reactions and member forces in a rigid frame using equilibrium.",
+    title: "Frame Analysis: Link DE Force and Pin C Reactions",
+    summary: "Analyze a rigid frame to determine the force in link DE and the horizontal and vertical components of pin C reactions.",
     url: "solvers/frame-01.html",
     openInNewTab: false
   },
   {
     id: "frame-02",
     course: "statics",
-    title: "Frame Analysis: Problem 2",
-    summary: "Calculate support reactions and internal pin forces in a multi-member frame.",
+    title: "Frame Analysis: Member and Support Force Components",
+    summary: "Determine support reactions and individual member force components using free-body equilibrium.",
     url: "solvers/frame-02.html",
     openInNewTab: false
   },
   {
     id: "frame-03",
     course: "statics",
-    title: "Frame Analysis: Problem 3",
-    summary: "Determine support reactions and internal member forces in a structural frame.",
+    title: "Frame Analysis: Support Reactions and Two-Force Links",
+    summary: "Calculate vertical support reactions and forces in two-force vertical members and other frame links.",
     url: "solvers/frame-03.html",
     openInNewTab: false
   },
   {
     id: "internalforce-01",
     course: "statics",
-    title: "IF1: Internal Forces — Cantilever Beam with UVL",
-    summary: "Find internal normal, shear, and bending moment resultants under a uniformly varying load.",
+    title: "Cantilever Beam: Internal Forces at Section C",
+    summary: "Calculate the normal force, shear force, and bending moment at section C of a cantilever beam under a uniformly varying load.",
     url: "solvers/internalforce-01.html",
     openInNewTab: false
   },
   {
     id: "internalforce-02",
     course: "statics",
-    title: "IF2: Internal Forces — Suspended Crane Boom",
-    summary: "Find support reactions and internal resultant forces at a section of a suspended crane boom.",
+    title: "Crane Boom: Internal Forces at Section E",
+    summary: "Determine the resultant normal force, shear force, and bending moment at section E of a suspended crane boom.",
     url: "solvers/internalforce-02.html",
     openInNewTab: false
   },
   {
     id: "internalforce-03",
     course: "statics",
-    title: "IF3: Internal Forces — Beam Section in a Frame",
-    summary: "Find internal normal, shear, and moment resultants at a beam cross section in a frame.",
+    title: "Pin-Connected Beam: Internal Forces at Section G",
+    summary: "Calculate the normal force, shear force, and bending moment at section G of pin-connected beam AE.",
     url: "solvers/internalforce-03.html",
     openInNewTab: false
   },
   {
     id: "internalforce-04",
     course: "statics",
-    title: "IF4: Internal Forces — Beam with Internal Hinge",
-    summary: "Find support reactions and internal resultant forces in a compound beam with an internal hinge.",
+    title: "Compound Beam: Internal Forces at Sections D and E",
+    summary: "Analyze a compound beam to determine resultant internal normal force, shear force, and bending moment at sections D and E.",
     url: "solvers/internalforce-04.html",
     openInNewTab: false
   },
   {
     id: "internalforce-05",
     course: "statics",
-    title: "IF5: Internal Forces — Frame Problem 1",
-    summary: "Find reactions and internal resultant forces at a specified frame cross section.",
+    title: "Pulley Frame: Internal Forces at Section C",
+    summary: "Determine support reactions and the normal force, shear force, and bending moment at section C of a pulley-loaded frame.",
     url: "solvers/internalforce-05.html",
     openInNewTab: false
   },
   {
     id: "internalforce-06",
     course: "statics",
-    title: "IF6: Internal Forces — Frame Problem 2",
-    summary: "Find reactions and internal normal, shear, and moment resultants in a structural frame.",
+    title: "Frame Analysis: Internal Forces at Section D",
+    summary: "Calculate the resultant normal force, shear force, and bending moment at section D of a structural frame.",
     url: "solvers/internalforce-06.html",
     openInNewTab: false
   },
   {
     id: "internalforce-07",
     course: "statics",
-    title: "IF7: Internal Forces — Metal Stud Punch",
-    summary: "Analyze equilibrium and internal resultant forces acting on a metal stud punch.",
+    title: "Metal Stud Punch: Internal Forces at Section D",
+    summary: "Analyze pin A and the short link to determine the internal normal force, shear force, and bending moment at section D.",
     url: "solvers/internalforce-07.html",
     openInNewTab: false
   },
   {
     id: "psrcd-01",
     course: "concrete",
-    title: "CE Past Board: RC Cantilever Beam Design",
-    summary: "Step-by-step reinforced concrete cantilever beam design from a past CE board exam problem.",
+    title: "Cantilever Beam: Flexural Reinforcement Design",
+    summary: "Determine the required tension reinforcement area, bar count, and single-layer spacing for a reinforced concrete cantilever beam.",
     url: "solvers/psrcd-01.html",
     openInNewTab: false
   },
   {
     id: "pssteel-01",
     course: "steel",
-    title: "CE Past Board: Eccentric Welded Connection",
-    summary: "Step-by-step eccentric welded connection design from a past CE board exam problem.",
+    title: "Eccentric Welded Bracket Connection",
+    summary: "Calculate direct shear, flexural weld shear from the eccentric moment, resultant force per unit length, and the required fillet-weld throat thickness.",
     url: "solvers/pssteel-01.html",
     openInNewTab: false
   },
   {
     id: "pssom-01",
     course: "strength",
-    title: "SOM1: Normal Stress - Maximum Average Stress in a Bar",
-    summary: "Find the maximum average normal stress in an axially loaded bar.",
+    title: "Axially Loaded Bar: Maximum Normal Stress",
+    summary: "Determine segment axial forces and the maximum average normal stress in a stepped bar under axial loading.",
     url: "solvers/pssom-01.html",
     openInNewTab: false
   },
   {
     id: "pssom-02",
     course: "strength",
-    title: "SOM2: Normal Stress - Axially Loaded Rod",
-    summary: "Find the average normal stress in a rod under axial load.",
+    title: "Two-Rod Suspension: Average Normal Stress",
+    summary: "Use joint equilibrium and axial force relations to calculate the average tensile normal stress in suspended rods.",
     url: "solvers/pssom-02.html",
     openInNewTab: false
   },
   {
     id: "pssom-03",
     course: "strength",
-    title: "SOM3: Normal Stress - Load Placement Within Stress Limits",
-    summary: "Find the allowable load position while keeping normal stress within design limits.",
+    title: "Load Position: Equal Normal Stress in Member AC",
+    summary: "Find the interior load position at which the average compressive stress at support C equals the tensile stress in tie rod AB.",
     url: "solvers/pssom-03.html",
     openInNewTab: false
   },
   {
     id: "pssom-04",
     course: "strength",
-    title: "SOM4: Shear Stress - Support Pin in a Beam",
-    summary: "Find the average shear stress on a pin supporting a loaded beam.",
+    title: "Beam Pins: Double-Shear and Single-Shear Stress",
+    summary: "Determine beam equilibrium and the average shear stress in double-shear pin A and single-shear pin B.",
     url: "solvers/pssom-04.html",
     openInNewTab: false
   },
   {
     id: "pssom-05",
     course: "strength",
-    title: "SOM5: Shear Stress - Stress Along Shear Planes",
-    summary: "Find the average shear stress along specified shear planes.",
+    title: "Wood Joint: Average Shear Stress",
+    summary: "Calculate direct shear along planes a-a and b-b in a wood joint.",
     url: "solvers/pssom-05.html",
     openInNewTab: false
   },
   {
     id: "pssom-06",
     course: "strength",
-    title: "SOM6: Stresses in a Wood Block",
-    summary: "Calculate average compressive and shear stresses along specified planes.",
+    title: "Inclined Timber Joint: Bearing and Shear Stress",
+    summary: "Calculate axial-force components and the average bearing and shear stresses on the inclined and horizontal faces of a notched timber joint.",
     url: "solvers/pssom-06.html",
     openInNewTab: false
   },
   {
     id: "pssom-07",
     course: "strength",
-    title: "SOM7: Stress in a Pin",
-    summary: "Determine the required pin diameter based on allowable stresses.",
+    title: "Control Arm Pins: Required Diameters",
+    summary: "Calculate the minimum steel pin diameters at single-shear joint A and double-shear support C using allowable shear stress.",
     url: "solvers/pssom-07.html",
     openInNewTab: false
   },
   {
     id: "pssom-08",
     course: "strength",
-    title: "SOM8: Stress in a Rod",
-    summary: "Determine the required rod diameter based on allowable stresses.",
+    title: "LRFD Tension Rod: Required Bar Size",
+    summary: "Size uniform bar AB using LRFD factored equilibrium, allowable tension, and the required cross-sectional area.",
     url: "solvers/pssom-08.html",
     openInNewTab: false
   },
   {
     id: "pssom-09",
     course: "strength",
-    title: "SOM9: Stress in a Pin Supports of a Frame",
-    summary: "Determine the required pin-support diameter based on allowable stresses.",
+    title: "Two-Member Frame: Required Pin Diameters",
+    summary: "Analyze frame-member equilibrium and calculate pin diameters for double shear at C and single shear at D.",
     url: "solvers/pssom-09.html",
     openInNewTab: false
   },
   {
     id: "pssom-10",
     course: "strength",
-    title: "SOM10: Stress in Base Plates of a Beam",
-    summary: "Determine the required length of base plates supporting a beam based on allowable stresses.",
+    title: "Timber Beam: Bearing Plate Length Design",
+    summary: "Determine the required bearing plate length for a timber beam on brickwork using allowable bearing stress.",
     url: "solvers/pssom-10.html",
     openInNewTab: false
   }
