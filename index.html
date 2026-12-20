@@ -40,7 +40,17 @@
     .solver-tabs-wrap{margin-bottom:18px}
   </style>
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  <!-- Non-render-blocking KaTeX CSS; JS executes deterministically via defer before app.js -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    crossorigin="anonymous"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  </noscript>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -56,10 +66,10 @@
         </div>
       </div>
       <nav class="main-nav" aria-label="Primary views">
-        <button type="button" class="nav-btn active" data-view="home" aria-controls="view-home" aria-pressed="true" aria-selected="true">Home</button>
-        <button type="button" class="nav-btn" data-view="lectures" aria-controls="view-lectures" aria-pressed="false" aria-selected="false">Lectures &amp; Modules</button>
-        <button type="button" class="nav-btn" data-view="formulas" aria-controls="view-formulas" aria-pressed="false" aria-selected="false">Formula Sheets</button>
-        <button type="button" class="nav-btn" data-view="calculators" aria-controls="view-calculators" aria-pressed="false" aria-selected="false">Interactive Problem Solvers</button>
+        <button type="button" class="nav-btn active" data-view="home" aria-controls="view-home" aria-pressed="true">Home</button>
+        <button type="button" class="nav-btn" data-view="lectures" aria-controls="view-lectures" aria-pressed="false">Lectures &amp; Modules</button>
+        <button type="button" class="nav-btn" data-view="formulas" aria-controls="view-formulas" aria-pressed="false">Formula Sheets</button>
+        <button type="button" class="nav-btn" data-view="calculators" aria-controls="view-calculators" aria-pressed="false">Interactive Problem Solvers</button>
       </nav>
     </div>
   </header>
@@ -109,7 +119,7 @@
               alt="Portrait of Engr. JMD"
               width="180"
               height="180"
-              loading="eager"
+              fetchpriority="high"
               decoding="async"
             />
           </div>
@@ -227,7 +237,7 @@
     </div>
   </footer>
 
-  <!-- KaTeX must load before app.js renders any math -->
+  <!-- KaTeX must execute before app.js -->
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <!-- 1) data.js defines MODULE_GROUPS and index builder -->
@@ -240,41 +250,12 @@
   <script defer src="modules/theory.js"></script>
   <script defer src="modules/concrete.js"></script>
   <script defer src="modules/mstc.js"></script>
-  <!-- 3) app.js reads the finished indexes -->
+  <!-- 3) app.js builds/reads indexes after all deferred module files execute -->
   <script defer src="app.js"></script>
 
   <script>
-    (function () {
-      var yearEl = document.getElementById('year');
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-      var observers = [];
-
-      function observeClassChanges(elements, callback) {
-        callback();
-        if (!window.MutationObserver || !elements.length) return;
-        var observer = new MutationObserver(callback);
-        for (var i = 0; i < elements.length; i++) {
-          observer.observe(elements[i], { attributes: true, attributeFilter: ['class'] });
-        }
-        observers.push(observer);
-      }
-
-      var controlsBar = document.querySelector('.controls-bar');
-      if (controlsBar) {
-        var sections = document.querySelectorAll('.view-section');
-        observeClassChanges(sections, function () {
-          controlsBar.hidden = !!document.querySelector('#view-home.active, #view-calculators.active');
-        });
-      }
-
-      window.addEventListener('pagehide', function () {
-        for (var i = 0; i < observers.length; i++) {
-          observers[i].disconnect();
-        }
-        observers.length = 0;
-      });
-    })();
+    var yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   </script>
 </body>
 </html>
