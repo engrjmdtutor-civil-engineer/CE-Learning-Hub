@@ -49,9 +49,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let formulaBatchToken = 0;
   let formulaAutoContinue = true;
 
-  // Solver cards cache state
-  let solverCacheKey = null;
-
   // DOM Elements
   const mainEl = document.querySelector("main");
   const controlsBarEl = document.querySelector(".controls-bar");
@@ -64,7 +61,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const moduleListEl = document.getElementById("moduleList");
   const moduleCountEl = document.getElementById("moduleCount");
   const youtubePlayer = document.getElementById("youtubePlayer");
-  const videoWrapperEl = youtubePlayer?.closest(".video-wrapper") || null;
   const activeCourseBadge = document.getElementById("activeCourseBadge");
   const activeModuleNum = document.getElementById("activeModuleNum");
   const activeLessonTitle = document.getElementById("activeLessonTitle");
@@ -184,126 +180,13 @@ document.addEventListener("DOMContentLoaded", () => {
     { left: "\\[", right: "\\]", display: true }
   ];
 
-  const pendingMathTargets = new Set();
-  let mathFrameId = null;
-
-  function flushPendingMath() {
-    mathFrameId = null;
-    if (typeof window.renderMathInElement !== "function") {
-      pendingMathTargets.clear();
-      return;
-    }
-
-    const targets = Array.from(pendingMathTargets);
-    pendingMathTargets.clear();
-
-    for (let i = 0; i < targets.length; i += 1) {
-      const el = targets[i];
-      if (!el || !el.isConnected) continue;
-      if (el.dataset.katexDone === "1") continue;
-      window.renderMathInElement(el, {
+  function renderMath(targetEl) {
+    if (typeof window.renderMathInElement === "function" && targetEl) {
+      window.renderMathInElement(targetEl, {
         delimiters: KATEX_DELIMITERS,
         throwOnError: false
       });
-      el.dataset.katexDone = "1";
     }
-  }
-
-  function scheduleMathRender(targetEl, { force = false } = {}) {
-    if (!targetEl) return;
-    if (force) {
-      delete targetEl.dataset.katexDone;
-    }
-    if (targetEl.dataset.katexDone === "1") return;
-    pendingMathTargets.add(targetEl);
-    if (mathFrameId === null) {
-      mathFrameId = requestAnimationFrame(flushPendingMath);
-    }
-  }
-
-  function renderMath(targetEl, { force = false } = {}) {
-    if (!targetEl) return;
-    if (force) {
-      delete targetEl.dataset.katexDone;
-      if (typeof window.renderMathInElement === "function") {
-        window.renderMathInElement(targetEl, {
-          delimiters: KATEX_DELIMITERS,
-          throwOnError: false
-        });
-        targetEl.dataset.katexDone = "1";
-      }
-      return;
-    }
-    scheduleMathRender(targetEl);
-  }
-
-  // Click-to-load YouTube facade to prevent cold embed stalls on view switch
-  let videoFacadeBtn = null;
-  let pendingYoutubeId = null;
-
-  function mountYoutubeIframe(youtubeId, { autoplay = false } = {}) {
-    if (!youtubePlayer) return;
-    const cleanId = String(youtubeId || "").trim();
-    if (!cleanId) {
-      youtubePlayer.src = "about:blank";
-      return;
-    }
-    const autoplayParam = autoplay ? "&autoplay=1" : "";
-    youtubePlayer.src = `https://www.youtube.com/embed/${encodeURIComponent(cleanId)}?rel=0${autoplayParam}`;
-    youtubePlayer.dataset.loadedVideoId = cleanId;
-  }
-
-  function ensureVideoFacade(moduleObj) {
-    if (!videoWrapperEl || !youtubePlayer) return;
-    const cleanId = String(moduleObj?.youtubeId || "").trim();
-    if (!cleanId) {
-      if (videoFacadeBtn) videoFacadeBtn.hidden = true;
-      youtubePlayer.src = "about:blank";
-      delete youtubePlayer.dataset.loadedVideoId;
-      return;
-    }
-
-    if (youtubePlayer.dataset.loadedVideoId === cleanId) {
-      if (videoFacadeBtn) videoFacadeBtn.hidden = true;
-      return;
-    }
-
-    pendingYoutubeId = cleanId;
-
-    if (!videoFacadeBtn) {
-      videoFacadeBtn = document.createElement("button");
-      videoFacadeBtn.type = "button";
-      videoFacadeBtn.className = "video-facade";
-      videoFacadeBtn.setAttribute("aria-label", "Load and play lecture video");
-
-      const poster = document.createElement("img");
-      poster.className = "video-facade-poster";
-      poster.alt = "";
-      poster.decoding = "async";
-      poster.loading = "lazy";
-
-      const playPill = document.createElement("span");
-      playPill.className = "video-facade-play";
-      playPill.textContent = "Load Lecture Video";
-
-      videoFacadeBtn.append(poster, playPill);
-      videoFacadeBtn.addEventListener("click", () => {
-        if (!pendingYoutubeId) return;
-        mountYoutubeIframe(pendingYoutubeId, { autoplay: true });
-        videoFacadeBtn.hidden = true;
-      });
-      videoWrapperEl.appendChild(videoFacadeBtn);
-    }
-
-    const posterEl = videoFacadeBtn.querySelector(".video-facade-poster");
-    if (posterEl) {
-      posterEl.src = `https://i.ytimg.com/vi/${encodeURIComponent(cleanId)}/hqdefault.jpg`;
-    }
-    videoFacadeBtn.setAttribute(
-      "aria-label",
-      `Load and play ${moduleObj?.title || "lecture video"}`
-    );
-    videoFacadeBtn.hidden = false;
   }
 
   function matchesSearch(query, indexedFields, fallbackParts) {
@@ -418,7 +301,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (activeView === "formulas") {
       const cards = formulaSheetsContainer.querySelectorAll(".formula-card");
       for (let i = startIdx; i < endIdx; i += 1) {
-        scheduleMathRender(cards[i]);
+        renderMath(cards[i]);
       }
     }
 
@@ -436,16 +319,12 @@ document.addEventListener("DOMContentLoaded", () => {
   function triggerViewEntrance(section) {
     if (!section || prefersReducedMotion()) return;
     section.classList.remove("view-enter");
+    void section.offsetWidth;
+    section.classList.add("view-enter");
     window.clearTimeout(section._viewEnterTimer);
-    window.cancelAnimationFrame(section._viewEnterRaf);
-    section._viewEnterRaf = window.requestAnimationFrame(() => {
-      section._viewEnterRaf = null;
-      if (!section.classList.contains("active")) return;
-      section.classList.add("view-enter");
-      section._viewEnterTimer = window.setTimeout(() => {
-        section.classList.remove("view-enter");
-      }, 180);
-    });
+    section._viewEnterTimer = window.setTimeout(() => {
+      section.classList.remove("view-enter");
+    }, 180);
   }
 
   function scrollToViewAnchor(section) {
@@ -505,7 +384,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!isActive) {
         section.classList.remove("view-enter");
         window.clearTimeout(section._viewEnterTimer);
-        window.cancelAnimationFrame(section._viewEnterRaf);
       }
     });
 
@@ -520,13 +398,11 @@ document.addEventListener("DOMContentLoaded", () => {
       cancelFormulaBatch();
       if (targetView === "lectures") {
         ensureLecturesViewReady();
-        scheduleMathRender(activeLessonDesc);
-        scheduleMathRender(activeLessonFormulas);
       } else if (targetView === "calculators") {
         ensureSolversViewReady();
-        scheduleMathRender(targetSection);
-      } else if (targetView === "home") {
-        scheduleMathRender(targetSection);
+      } else if (targetView === "home" && !targetSection.dataset.mathRendered) {
+        targetSection.dataset.mathRendered = "1";
+        renderMath(targetSection);
       }
     }
 
@@ -618,12 +494,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function loadLesson(moduleObj) {
     if (!moduleObj) {
       activeModuleId = null;
-      pendingYoutubeId = null;
-      if (youtubePlayer) {
-        youtubePlayer.src = "about:blank";
-        delete youtubePlayer.dataset.loadedVideoId;
-      }
-      if (videoFacadeBtn) videoFacadeBtn.hidden = true;
+      if (youtubePlayer) youtubePlayer.src = "about:blank";
       if (activeCourseBadge) activeCourseBadge.textContent = "Course";
       if (activeModuleNum) activeModuleNum.textContent = "Module --";
       if (activeLessonTitle) activeLessonTitle.textContent = "No Module Selected";
@@ -639,12 +510,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const sameModule = activeModuleId === nextId;
     activeModuleId = nextId;
 
-    if (!sameModule) {
-      if (youtubePlayer && youtubePlayer.dataset.loadedVideoId) {
-        mountYoutubeIframe(moduleObj.youtubeId);
-      } else {
-        ensureVideoFacade(moduleObj);
-      }
+    if (youtubePlayer && !sameModule) {
+      youtubePlayer.src = moduleObj.youtubeId
+        ? `https://www.youtube.com/embed/${encodeURIComponent(moduleObj.youtubeId)}?rel=0`
+        : "about:blank";
     }
 
     if (activeCourseBadge) {
@@ -653,10 +522,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (activeModuleNum) activeModuleNum.textContent = moduleObj.moduleNumber || "";
     if (activeLessonTitle) activeLessonTitle.textContent = moduleObj.title || "";
-    if (activeLessonDesc) {
-      activeLessonDesc.textContent = moduleObj.description || "";
-      delete activeLessonDesc.dataset.katexDone;
-    }
+    if (activeLessonDesc) activeLessonDesc.textContent = moduleObj.description || "";
 
     if (activeLessonFormulas) {
       activeLessonFormulas.innerHTML = getModuleFormulas(moduleObj)
@@ -667,13 +533,10 @@ document.addEventListener("DOMContentLoaded", () => {
             )}</em></li>`
         )
         .join("");
-      delete activeLessonFormulas.dataset.katexDone;
     }
 
-    if (activeView === "lectures") {
-      scheduleMathRender(activeLessonDesc);
-      scheduleMathRender(activeLessonFormulas);
-    }
+    renderMath(activeLessonDesc);
+    renderMath(activeLessonFormulas);
   }
 
   function setActiveModuleItem(targetItem) {
@@ -764,8 +627,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (formulaCacheKey === currentKey && formulaRenderedCount > 0) {
       const cards = formulaSheetsContainer.querySelectorAll(".formula-card");
       for (let i = 0; i < cards.length; i += 1) {
-        if (cards[i].dataset.katexDone !== "1") {
-          scheduleMathRender(cards[i]);
+        if (!cards[i].querySelector(".katex")) {
+          renderMath(cards[i]);
         }
       }
       updateFormulaBatchBar();
@@ -794,7 +657,7 @@ document.addEventListener("DOMContentLoaded", () => {
     formulaTotalCount = filtered.length;
     formulaSheetsContainer.innerHTML = filtered.map(buildFormulaCardHtml).join("");
     formulaRenderedCount = filtered.length;
-    renderMath(formulaSheetsContainer, { force: true });
+    renderMath(formulaSheetsContainer);
     updateFormulaBatchBar();
   }
 
@@ -872,7 +735,7 @@ document.addEventListener("DOMContentLoaded", () => {
         &bull; Axial Elongation ($\\delta = PL / AE$): <strong>${delta_mm.toFixed(3)} mm</strong>
       `;
       axialResult.classList.add("visible");
-      renderMath(axialResult, { force: true });
+      renderMath(axialResult);
     });
   }
 
@@ -924,7 +787,7 @@ document.addEventListener("DOMContentLoaded", () => {
         &bull; LRFD Gross Yielding Capacity ($\\phi P_n = 0.90 F_y A_g$): <strong>${phiPn_kN.toFixed(2)} kN</strong>
       `;
       steelResult.classList.add("visible");
-      renderMath(steelResult, { force: true });
+      renderMath(steelResult);
     });
   }
 
@@ -964,15 +827,7 @@ document.addEventListener("DOMContentLoaded", () => {
       clearTimeout(searchTimer);
       clearTimeout(solverSearchTimer);
       cancelFormulaBatch();
-      if (mathFrameId !== null) {
-        cancelAnimationFrame(mathFrameId);
-        mathFrameId = null;
-      }
-      pendingMathTargets.clear();
-      viewSections.forEach((section) => {
-        window.clearTimeout(section._viewEnterTimer);
-        window.cancelAnimationFrame(section._viewEnterRaf);
-      });
+      viewSections.forEach((section) => window.clearTimeout(section._viewEnterTimer));
       window.removeEventListener("hashchange", handleHashChange);
     },
     { once: true }
@@ -1025,14 +880,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderSolverCards() {
     if (!solverCardsContainerEl) return;
 
-    const nextKey = `${selectedSolverCourse}::${solverSearchQuery}`;
-    if (solverCacheKey === nextKey && solverCardsContainerEl.childElementCount > 0) {
-      if (solverCardsContainerEl.dataset.katexDone !== "1") {
-        scheduleMathRender(solverCardsContainerEl);
-      }
-      return;
-    }
-
     const candidates =
       selectedSolverCourse === "all"
         ? solvers
@@ -1050,11 +897,8 @@ document.addEventListener("DOMContentLoaded", () => {
         )
       : candidates;
 
-    solverCacheKey = nextKey;
-
     if (matching.length === 0) {
       solverCardsContainerEl.innerHTML = "";
-      delete solverCardsContainerEl.dataset.katexDone;
       if (calculatorEmptyEl) calculatorEmptyEl.hidden = false;
       return;
     }
@@ -1093,8 +937,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     solverCardsContainerEl.replaceChildren(fragment);
-    delete solverCardsContainerEl.dataset.katexDone;
-    scheduleMathRender(solverCardsContainerEl);
+    renderMath(solverCardsContainerEl);
   }
 
   // Initial Load: build course tabs once and only initialize the active view
@@ -1108,15 +951,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (activeView === "lectures") {
     ensureLecturesViewReady();
-    scheduleMathRender(activeLessonDesc);
-    scheduleMathRender(activeLessonFormulas);
   } else if (activeView === "formulas") {
     ensureFormulaSheets(getFilteredModules());
   } else if (activeView === "calculators") {
     ensureSolversViewReady();
-    scheduleMathRender(document.getElementById("view-calculators"));
   } else {
     const homeEl = document.getElementById("view-home");
-    if (homeEl) scheduleMathRender(homeEl);
+    if (homeEl && !homeEl.dataset.mathRendered) {
+      homeEl.dataset.mathRendered = "1";
+      renderMath(homeEl);
+    }
   }
 });
