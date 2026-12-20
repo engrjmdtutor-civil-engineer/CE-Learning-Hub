@@ -35,6 +35,7 @@ html {
 
 body {
   position: relative;
+  isolation: isolate;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 16px;
   background-color: var(--bg-light);
@@ -42,6 +43,68 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  z-index: 9999;
+  padding: 10px 16px;
+  background: var(--navy-dark);
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+  outline: 3px solid var(--yellow-accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.noscript-message {
+  padding: 14px 16px;
+  background: var(--yellow-soft);
+  border: 1px solid var(--yellow-hover);
+  border-radius: var(--radius);
+  margin: 14px 0;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+body:has(#view-home.active) .controls-bar,
+body:has(#view-calculators.active) .controls-bar {
+  display: none;
+}
+
+.controls-bar[hidden] {
+  display: none !important;
+}
+
+.solver-search-wrap {
+  margin-bottom: 16px;
+}
+
+.solver-tabs-wrap {
+  margin-bottom: 18px;
 }
 
 /* Subtle global high-rise silhouette depth across the page */
@@ -747,6 +810,35 @@ button,
   border: 0;
 }
 
+.video-poster-btn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  background: var(--navy-dark) center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-poster-label {
+  background: var(--yellow-accent);
+  color: var(--navy-dark);
+  font-weight: 800;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.module-empty-state {
+  padding: 18px;
+  color: var(--text-muted);
+}
+
 .video-details {
   padding: 22px;
 }
@@ -775,8 +867,8 @@ button,
 }
 
 .badge-yellow {
-  background: var(--navy-dark);
-  color: var(--white);
+  background: var(--yellow-accent);
+  color: var(--navy-dark);
 }
 
 .video-details h2 {

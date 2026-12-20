@@ -923,8 +923,6 @@ document.addEventListener("DOMContentLoaded", () => {
       posterBtn = document.createElement("button");
       posterBtn.type = "button";
       posterBtn.className = "video-poster-btn";
-      posterBtn.style.cssText =
-        "position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;cursor:pointer;background:#0a192f center/cover no-repeat;display:flex;align-items:center;justify-content:center;";
       videoWrapperEl.appendChild(posterBtn);
     }
 
@@ -933,7 +931,7 @@ document.addEventListener("DOMContentLoaded", () => {
     posterBtn.style.backgroundImage = `linear-gradient(rgba(10,25,47,0.28),rgba(10,25,47,0.45)),url("https://i.ytimg.com/vi/${encodeURIComponent(
       videoId
     )}/hqdefault.jpg")`;
-    posterBtn.innerHTML = `<span style="background:#facc15;color:#0a192f;font-weight:800;padding:10px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,0.35);">&#9654; Watch Lecture</span>`;
+    posterBtn.innerHTML = `<span class="video-poster-label">&#9654; Watch Lecture</span>`;
 
     posterBtn.onclick = () => {
       youtubePlayer.dataset.loadedVideoId = videoId;
@@ -1003,7 +1001,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!moduleListEl) return;
 
     if (filtered.length === 0) {
-      moduleListEl.innerHTML = `<p style="padding:18px;color:#334155;">No modules match your search.</p>`;
+      moduleListEl.innerHTML = `<p class="module-empty-state">No modules match your search.</p>`;
       loadLesson(null);
       return;
     }
