@@ -207,7 +207,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-10",
     course: "strength",
-    title: "SOM9: Stress - Stress in Base Plates of a Beam",
+    title: "SOM10: Stress - Stress in Base Plates of a Beam",
     summary: "Determining the required length of base plates supporting a beam based on allowable stresses",
     url: "solvers/pssom-10.html",
     openInNewTab: false
