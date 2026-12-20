@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>LRFD Tension Rod Sizing — Bar AB | ENGR. JMD</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Cpath d='M16 46L32 16l16 30H40l-8-15-8 15z' fill='%23facc15'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --navy-dark: #0a192f;
+      --navy-mid: #0f2942;
+      --blue-accent: #1e56a0;
+      --blue-soft: #eff6ff;
+      --yellow-accent: #facc15;
+      --yellow-alt: #ffc107;
+      --yellow-soft: #fef9c3;
+      --bg-page: #f4f6f9;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --danger-text: #991b1b;
+      --shadow-sm: 0 1px 2px rgba(10, 25, 47, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(10, 25, 47, 0.08), 0 4px 10px -2px rgba(10, 25, 47, 0.04);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--blue-accent);
+      outline-offset: 2px;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--yellow-accent);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: var(--yellow-accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(30, 86, 160, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: clamp(1.05rem, 2vw, 1.32rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 7px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(250, 204, 21, 0.18);
+      border-color: var(--yellow-accent);
+      color: var(--yellow-soft);
+    }
+
+    /* Main Container */
+    .page-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .upper-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .upper-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(to right, #ffffff, #f8fafc);
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .source-tag {
+      font-size: 0.8rem;
+      color: var(--blue-accent);
+      font-weight: 600;
+    }
+
+    .badge-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      background: var(--yellow-soft);
+      border: 1px solid var(--yellow-alt);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Schematic Card */
+    .schematic-toolbar {
+      padding: 10px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--navy-dark);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--blue-accent);
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+    }
+
+    .svg-wrap {
+      padding: 14px 16px 8px;
+      background: #ffffff;
+    }
+
+    svg.schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+    }
+
+    .svg-interactive {
+      cursor: pointer;
+      transition: filter 0.16s ease, opacity 0.16s ease;
+    }
+
+    .svg-interactive:hover { filter: brightness(0.97); }
+
+    .svg-interactive.is-active .hit-highlight {
+      stroke: var(--yellow-accent);
+      stroke-width: 4;
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.85));
+    }
+
+    .svg-label-halo {
+      paint-order: stroke fill;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+
+    .schematic-callout {
+      margin: 0 16px 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue-accent);
+      font-size: 0.88rem;
+      color: var(--navy-dark);
+    }
+
+    .diagram-caption {
+      padding: 0 20px 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Controls Panel */
+    .controls-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      background: #f1f5f9;
+      color: var(--navy-dark);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--blue-accent);
+      background: var(--blue-soft);
+    }
+
+    .preset-btn.is-active {
+      background: var(--navy-dark);
+      color: var(--yellow-accent);
+      border-color: var(--navy-dark);
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .inputs-grid { grid-template-columns: 1fr; }
+    }
+
+    .input-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .input-box label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .input-row input {
+      width: 100%;
+      min-width: 0;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input-row input:focus {
+      outline: none;
+      border-color: var(--blue-accent);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.14);
+    }
+
+    .unit-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #e2e8f0;
+      padding: 5px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .validation-box {
+      display: none;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .validation-box.is-visible { display: block; }
+
+    .summary-callout {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--yellow-soft);
+      border: 1px solid #eab308;
+      color: var(--navy-dark);
+      font-size: 0.88rem;
+    }
+
+    .notes-line {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+
+    /* Results Panel */
+    .results-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .final-grid { grid-template-columns: 1fr; }
+    }
+
+    .result-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue-accent);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .result-box.is-highlight {
+      border-top-color: var(--yellow-alt);
+      background: linear-gradient(180deg, #fffdf2 0%, #fef9c3 100%);
+    }
+
+    .result-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .result-value {
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.15;
+    }
+
+    .result-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-card {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .step-badge--blue {
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+      border: 1px solid #bfdbfe;
+    }
+
+    .step-badge--yellow {
+      background: var(--yellow-soft);
+      color: var(--navy-dark);
+      border: 1px solid var(--yellow-alt);
+    }
+
+    .step-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin: 0;
+    }
+
+    .step-math {
+      overflow-x: auto;
+      padding: 4px 0;
+      color: var(--text-main);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-badge">ENGR. JMD</span>
+        <span class="topic-pill">Strength of Materials • LRFD</span>
+        <h1 class="header-title">LRFD Tension Rod Sizing — Uniform Bar AB</h1>
+      </div>
+      <a id="backButton" class="back-btn" href="index.html#view-calculators">&larr; Back to Hub</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="upper-grid" aria-label="Schematic and Input Controls">
+      <!-- Left: Schematic Card -->
+      <article class="card schematic-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">Lecture Example &bull; LRFD Tension Rod Sizing</h2>
+            <span class="source-tag">Mechanics of Materials &bull; Factored Equilibrium &amp; Area Design</span>
+          </div>
+          <span class="badge-chip">SI Units (kN, m, MPa, mm) &bull; &circlearrowleft; +&Sigma;M<sub>B</sub> = 0</span>
+        </div>
+
+        <div class="schematic-toolbar">
+          <span class="toolbar-hint">Click or press Enter/Space on any member, load, or support to inspect.</span>
+          <button id="resetSelectionBtn" class="btn-ghost" type="button">Clear Highlight</button>
+        </div>
+
+        <div class="svg-wrap">
+          <svg id="schematicSvg" class="schematic-svg" viewBox="0 0 760 360" role="img" aria-label="Interactive free-body and structural schematic of uniform bar AB supported by steel rod AC and roller B">
+            <defs>
+              <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#dbeafe" />
+                <stop offset="55%" stop-color="#93c5fd" />
+                <stop offset="100%" stop-color="#3b82f6" />
+              </linearGradient>
+              <linearGradient id="rodGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0f2942" />
+                <stop offset="50%" stop-color="#1e56a0" />
+                <stop offset="100%" stop-color="#0f2942" />
+              </linearGradient>
+              <pattern id="hatchPattern" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="2" />
+              </pattern>
+              <marker id="arrowDown" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0a192f" />
+              </marker>
+              <marker id="arrowUp" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e56a0" />
+              </marker>
+              <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0a192f" flood-opacity="0.16" />
+              </filter>
+            </defs>
+
+            <!-- Ceiling anchor -->
+            <rect x="115" y="18" width="110" height="16" rx="3" fill="url(#hatchPattern)" stroke="#334155" stroke-width="1.5" />
+            <line x1="115" y1="34" x2="225" y2="34" stroke="#0f172a" stroke-width="2.5" />
+            <circle cx="170" cy="48" r="8" fill="#facc15" stroke="#0a192f" stroke-width="2" />
+            <text x="190" y="53" font-size="15" font-weight="700" fill="#0a192f" class="svg-label-halo">C</text>
+
+            <!-- Interactive Rod AC -->
+            <g id="part-rod" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="rod">
+              <rect x="160" y="56" width="20" height="158" rx="4" fill="url(#rodGrad)" stroke="#0a192f" stroke-width="1.8" class="hit-highlight" />
+              <line x1="170" y1="185" x2="170" y2="112" stroke="#facc15" stroke-width="3" marker-end="url(#arrowUp)" />
+              <text x="108" y="132" font-size="14" font-weight="700" fill="#1e56a0" class="svg-label-halo" id="svgRodForce">F_AC = 7.15 kN</text>
+            </g>
+
+            <!-- Distributed Live Load Arrows -->
+            <g id="part-live" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="live">
+              <line x1="170" y1="168" x2="620" y2="168" stroke="#0a192f" stroke-width="2" class="hit-highlight" />
+              <line x1="170" y1="168" x2="170" y2="206" stroke="#0a192f" stroke-width="2" marker-end="url(#arrowDown)" />
+              <line x1="260" y1="168" x2="260" y2="206" stroke="#0a192f" stroke-width="2" marker-end="url(#arrowDown)" />
+              <line x1="350" y1="168" x2="350" y2="206" stroke="#0a192f" stroke-width="2" marker-end="url(#arrowDown)" />
+              <line x1="440" y1="168" x2="440" y2="206" stroke="#0a192f" stroke-width="2" marker-end="url(#arrowDown)" />
+              <line x1="530" y1="168" x2="530" y2="206" stroke="#0a192f" stroke-width="2" marker-end="url(#arrowDown)" />
+              <line x1="620" y1="168" x2="620" y2="206" stroke="#0a192f" stroke-width="2" marker-end="url(#arrowDown)" />
+              <text x="395" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="#0a192f" class="svg-label-halo" id="svgLiveLabel">w_L = 3.00 kN/m</text>
+            </g>
+
+            <!-- Interactive Uniform Bar AB -->
+            <g id="part-bar" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="bar">
+              <rect x="142" y="214" width="506" height="36" rx="5" fill="url(#barGrad)" stroke="#0a192f" stroke-width="2" filter="url(#softShadow)" class="hit-highlight" />
+              <circle cx="170" cy="232" r="6" fill="#ffffff" stroke="#0a192f" stroke-width="2" />
+              <circle cx="620" cy="232" r="6" fill="#ffffff" stroke="#0a192f" stroke-width="2" />
+              <circle cx="395" cy="232" r="5" fill="#facc15" stroke="#0a192f" stroke-width="1.8" />
+              <text x="122" y="238" font-size="15" font-weight="700" fill="#0a192f" class="svg-label-halo">A</text>
+              <text x="656" y="238" font-size="15" font-weight="700" fill="#0a192f" class="svg-label-halo">B</text>
+              <line x1="395" y1="238" x2="395" y2="282" stroke="#0a192f" stroke-width="2.2" marker-end="url(#arrowDown)" />
+              <text x="395" y="300" text-anchor="middle" font-size="13" font-weight="700" fill="#0a192f" class="svg-label-halo" id="svgDeadLabel">1.2D = 4.71 kN</text>
+            </g>
+
+            <!-- Interactive Roller Support at B -->
+            <g id="part-roller" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="roller">
+              <circle cx="620" cy="259" r="9" fill="#e2e8f0" stroke="#0a192f" stroke-width="2" class="hit-highlight" />
+              <rect x="592" y="268" width="56" height="10" rx="2" fill="url(#hatchPattern)" stroke="#334155" stroke-width="1.5" />
+              <line x1="620" y1="296" x2="620" y2="272" stroke="#1e56a0" stroke-width="2.2" marker-end="url(#arrowUp)" />
+              <text x="678" y="286" font-size="13" font-weight="700" fill="#1e56a0" class="svg-label-halo" id="svgRollerLabel">R_B</text>
+            </g>
+
+            <!-- Dimension Line L -->
+            <g stroke="#334155" stroke-width="1.4">
+              <line x1="170" y1="256" x2="170" y2="338" stroke-dasharray="4 3" />
+              <line x1="620" y1="296" x2="620" y2="338" stroke-dasharray="4 3" />
+              <line x1="170" y1="328" x2="620" y2="328" />
+            </g>
+            <text x="395" y="323" text-anchor="middle" font-size="14" font-weight="700" fill="#0a192f" class="svg-label-halo" id="svgSpanLabel">L = 2.00 m</text>
+          </svg>
+        </div>
+
+        <div id="schematicCallout" class="schematic-callout" role="status" aria-live="polite">
+          Inspecting <strong>Bar AB</strong>: Uniform dead load acts at midspan (L/2); rod AC takes tension from moment equilibrium about B.
+        </div>
+        <p class="diagram-caption">
+          Schematic reflects factored LRFD loads: dead load centroid at midspan, live load resultant at midspan, and tension force F<sub>AC</sub> in steel rod AC.
+        </p>
+      </article>
+
+      <!-- Right: Controls Panel -->
+      <article class="card controls-panel">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">Design Parameters &amp; Presets</h2>
+            <span class="source-tag">Live Recalculation &bull; LRFD Tension Check</span>
+          </div>
+        </div>
+
+        <div class="controls-body">
+          <div>
+            <p class="section-kicker">Quick Presets</p>
+            <div class="preset-row" role="group" aria-label="Quick Presets">
+              <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">Default (Lecture)</button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">Heavy Live Load</button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="deadOnly">Dead Load Only</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="section-kicker">Editable Inputs</p>
+            <div class="inputs-grid">
+              <div class="input-box">
+                <label for="massBar">Bar Mass (m)</label>
+                <div class="input-row">
+                  <input id="massBar" type="number" step="10" min="1" max="5000" value="400" />
+                  <span class="unit-tag">kg</span>
+                </div>
+              </div>
+
+              <div class="input-box">
+                <label for="spanLen">Span Length (L)</label>
+                <div class="input-row">
+                  <input id="spanLen" type="number" step="0.1" min="0.5" max="20" value="2.0" />
+                  <span class="unit-tag">m</span>
+                </div>
+              </div>
+
+              <div class="input-box">
+                <label for="liveDist">Live Load (w<sub>L</sub>)</label>
+                <div class="input-row">
+                  <input id="liveDist" type="number" step="0.5" min="0" max="100" value="3.0" />
+                  <span class="unit-tag">kN/m</span>
+                </div>
+              </div>
+
+              <div class="input-box">
+                <label for="sigmaFail">Failure Stress (&sigma;<sub>fail</sub>)</label>
+                <div class="input-row">
+                  <input id="sigmaFail" type="number" step="5" min="50" max="1200" value="345" />
+                  <span class="unit-tag">MPa</span>
+                </div>
+              </div>
+
+              <div class="input-box">
+                <label for="phiFactor">Resistance Factor (&phi;)</label>
+                <div class="input-row">
+                  <input id="phiFactor" type="number" step="0.05" min="0.1" max="1.0" value="0.90" />
+                  <span class="unit-tag">-</span>
+                </div>
+              </div>
+
+              <div class="input-box">
+                <label for="gammaD">Dead Factor (&gamma;<sub>D</sub>)</label>
+                <div class="input-row">
+                  <input id="gammaD" type="number" step="0.05" min="1.0" max="2.5" value="1.20" />
+                  <span class="unit-tag">-</span>
+                </div>
+              </div>
+
+              <div class="input-box">
+                <label for="gammaL">Live Factor (&gamma;<sub>L</sub>)</label>
+                <div class="input-row">
+                  <input id="gammaL" type="number" step="0.05" min="1.0" max="3.0" value="1.60" />
+                  <span class="unit-tag">-</span>
+                </div>
+              </div>
+
+              <div class="input-box">
+                <label for="gravityG">Gravity (g)</label>
+                <div class="input-row">
+                  <input id="gravityG" type="number" step="0.01" min="1" max="20" value="9.81" />
+                  <span class="unit-tag">m/s&sup2;</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="validationBox" class="validation-box" role="alert"></div>
+
+          <div id="summaryCallout" class="summary-callout tabular-nums">
+            Factored tension F<sub>AC</sub> = 7.154 kN &rarr; Required area A<sub>AC</sub> = 23.04 mm&sup2; &rarr; Minimum diameter d<sub>AC</sub> = 5.42 mm.
+          </div>
+
+          <div class="notes-line">
+            Notes: Uniform bar AB is assumed symmetric so both dead-load and live-load resultants act at L/2. Compression in rod AC is flagged if equilibrium reverses.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Lower Results Panel -->
+    <section class="card results-panel" aria-label="Derivations and Final Results">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2 class="card-title">Step-by-Step Derivation &amp; Final Sizing</h2>
+          <span class="source-tag">LRFD Load Combination 1.2D + 1.6L &amp; Tension Rupture/Yield Check</span>
+        </div>
+      </div>
+
+      <div class="results-body">
+        <div class="final-grid">
+          <div class="result-box">
+            <span class="result-label">Factored Rod Tension</span>
+            <div id="outForce" class="result-value tabular-nums">7.154 kN</div>
+            <span id="outForceSub" class="result-sub">From &Sigma;M<sub>B</sub> = 0</span>
+          </div>
+
+          <div class="result-box">
+            <span class="result-label">Required Area</span>
+            <div id="outArea" class="result-value tabular-nums">23.04 mm&sup2;</div>
+            <span id="outAreaSub" class="result-sub">A<sub>AC</sub> = F<sub>AC</sub> / (&phi;&sigma;<sub>fail</sub>)</span>
+          </div>
+
+          <div class="result-box is-highlight">
+            <span class="result-label">Required Diameter</span>
+            <div id="outDiameter" class="result-value tabular-nums">5.42 mm</div>
+            <span id="outDiameterSub" class="result-sub">d<sub>AC</sub> = &radic;(4A<sub>AC</sub> / &pi;)</span>
+          </div>
+        </div>
+
+        <div id="stepsList" class="steps-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const PRESETS = {
+        default: { massBar: 400, spanLen: 2.0, liveDist: 3.0, sigmaFail: 345, phiFactor: 0.90, gammaD: 1.20, gammaL: 1.60, gravityG: 9.81 },
+        heavy:   { massBar: 600, spanLen: 2.4, liveDist: 6.5, sigmaFail: 345, phiFactor: 0.90, gammaD: 1.20, gammaL: 1.60, gravityG: 9.81 },
+        deadOnly:{ massBar: 400, spanLen: 2.0, liveDist: 0.0, sigmaFail: 345, phiFactor: 0.90, gammaD: 1.20, gammaL: 1.60, gravityG: 9.81 }
+      };
+
+      const PART_INFO = {
+        rod:    "Inspecting <strong>Steel Rod AC</strong>: Carries factored axial tension F<sub>AC</sub> to satisfy &phi;P<sub>n</sub> &ge; F<sub>AC</sub>.",
+        live:   "Inspecting <strong>Live Distributed Load</strong>: Resultant L = w<sub>L</sub>L acts downward at midspan (L/2) and is factored by &gamma;<sub>L</sub>.",
+        bar:    "Inspecting <strong>Uniform Bar AB</strong>: Dead weight D = mg acts at midspan (L/2) and is factored by &gamma;<sub>D</sub>.",
+        roller: "Inspecting <strong>Roller Support B</strong>: Moment pivot for &circlearrowleft; +&Sigma;M<sub>B</sub> = 0; provides vertical reaction R<sub>B</sub>."
+      };
+
+      const els = {
+        backButton: document.getElementById("backButton"),
+        resetSelectionBtn: document.getElementById("resetSelectionBtn"),
+        schematicCallout: document.getElementById("schematicCallout"),
+        validationBox: document.getElementById("validationBox"),
+        summaryCallout: document.getElementById("summaryCallout"),
+        stepsList: document.getElementById("stepsList"),
+        outForce: document.getElementById("outForce"),
+        outForceSub: document.getElementById("outForceSub"),
+        outArea: document.getElementById("outArea"),
+        outAreaSub: document.getElementById("outAreaSub"),
+        outDiameter: document.getElementById("outDiameter"),
+        outDiameterSub: document.getElementById("outDiameterSub"),
+        svgRodForce: document.getElementById("svgRodForce"),
+        svgLiveLabel: document.getElementById("svgLiveLabel"),
+        svgDeadLabel: document.getElementById("svgDeadLabel"),
+        svgSpanLabel: document.getElementById("svgSpanLabel"),
+        inputs: {
+          massBar: document.getElementById("massBar"),
+          spanLen: document.getElementById("spanLen"),
+          liveDist: document.getElementById("liveDist"),
+          sigmaFail: document.getElementById("sigmaFail"),
+          phiFactor: document.getElementById("phiFactor"),
+          gammaD: document.getElementById("gammaD"),
+          gammaL: document.getElementById("gammaL"),
+          gravityG: document.getElementById("gravityG")
+        },
+        presetBtns: Array.from(document.querySelectorAll(".preset-btn")),
+        svgParts: Array.from(document.querySelectorAll(".svg-interactive"))
+      };
+
+      let activePart = null;
+
+      function cleanZero(val) {
+        return Math.abs(val) < 1e-12 ? 0 : val;
+      }
+
+      function fmt(val, decimals) {
+        const v = cleanZero(val);
+        return Number.isFinite(v) ? v.toFixed(decimals) : "—";
+      }
+
+      function configureBackButton() {
+        const path = window.location.pathname || "";
+        const fallback = path.includes("/solvers/") ? "../index.html#view-calculators" : "index.html#view-calculators";
+        els.backButton.setAttribute("href", fallback);
+        els.backButton.addEventListener("click", function (e) {
+          try {
+            if (document.referrer && new URL(document.referrer).origin === window.location.origin && window.history.length > 1) {
+              e.preventDefault();
+              window.history.back();
+            }
+          } catch (_) {
+            // Keep fallback href
+          }
+        });
+      }
+
+      function renderMath() {
+        if (typeof window.katex === "undefined" || typeof window.katex.render !== "function") return;
+        const nodes = els.stepsList.querySelectorAll("[data-latex]");
+        nodes.forEach(function (node) {
+          const expr = node.getAttribute("data-latex") || "";
+          const displayMode = node.getAttribute("data-display") === "true";
+          try {
+            window.katex.render(expr, node, { displayMode: displayMode, throwOnError: false });
+          } catch (_) {
+            node.textContent = expr;
+          }
+        });
+      }
+
+      function setActivePreset(name) {
+        els.presetBtns.forEach(function (btn) {
+          const isMatch = name && btn.getAttribute("data-preset") === name;
+          btn.classList.toggle("is-active", Boolean(isMatch));
+          btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+        });
+      }
+
+      function applyPreset(name) {
+        const preset = PRESETS[name];
+        if (!preset) return;
+        Object.keys(preset).forEach(function (key) {
+          if (els.inputs[key]) els.inputs[key].value = String(preset[key]);
+        });
+        setActivePreset(name);
+        recalculate();
+      }
+
+      function setActivePart(partKey) {
+        activePart = activePart === partKey ? null : partKey;
+        els.svgParts.forEach(function (el) {
+          const isSelected = activePart && el.getAttribute("data-part") === activePart;
+          el.classList.toggle("is-active", Boolean(isSelected));
+          el.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        });
+        if (activePart && PART_INFO[activePart]) {
+          els.schematicCallout.innerHTML = PART_INFO[activePart];
+        } else {
+          els.schematicCallout.innerHTML = "Inspecting <strong>Bar AB</strong>: Uniform dead load acts at midspan (L/2); rod AC takes tension from moment equilibrium about B.";
+        }
+        renderMath();
+      }
+
+      function readInputs() {
+        const raw = {};
+        const errors = [];
+        Object.keys(els.inputs).forEach(function (key) {
+          const val = parseFloat(els.inputs[key].value);
+          raw[key] = val;
+          if (!Number.isFinite(val)) errors.push("Please enter a valid number for " + key + ".");
+        });
+
+        if (raw.massBar <= 0) errors.push("Bar mass (m) must be greater than 0 kg.");
+        if (raw.spanLen <= 0) errors.push("Span length (L) must be greater than 0 m.");
+        if (raw.liveDist < 0) errors.push("Live load (w_L) cannot be negative.");
+        if (raw.sigmaFail <= 0) errors.push("Failure stress (σ_fail) must be greater than 0 MPa.");
+        if (raw.phiFactor <= 0 || raw.phiFactor > 1) errors.push("Resistance factor (φ) must be between 0 and 1.");
+        if (raw.gammaD <= 0 || raw.gammaL < 0) errors.push("Load factors must be non-negative (γ_D > 0).");
+        if (raw.gravityG <= 0) errors.push("Gravity (g) must be greater than 0 m/s².");
+
+        return { values: raw, errors: errors };
+      }
+
+      // FIX: clear all outputs & SVG labels when inputs become invalid, so the
+      // user never sees results from a previous valid solve.
+      function clearOutputs() {
+        els.outForce.textContent = "—";
+        els.outForceSub.textContent = "Enter valid inputs";
+        els.outArea.textContent = "—";
+        els.outAreaSub.textContent = "Enter valid inputs";
+        els.outDiameter.textContent = "—";
+        els.outDiameterSub.textContent = "Enter valid inputs";
+        els.summaryCallout.textContent = "Enter valid inputs to compute required rod sizing.";
+        els.stepsList.innerHTML = "";
+        els.svgRodForce.textContent = "F_AC = —";
+        els.svgLiveLabel.textContent = "w_L = —";
+        els.svgDeadLabel.textContent = "γ_D D = —";
+        els.svgSpanLabel.textContent = "L = —";
+      }
+
+      function renderSteps(data) {
+        const { m, L, wL, sig, phi, gD, gL, g, D, D_u, L_res, L_u, F_AC, A_mm2, d_mm } = data;
+
+        const step1Tex = String.raw`D = m g = ${fmt(m,0)}(${fmt(g,2)})\,\text{N} = ${fmt(D,3)}\,\text{kN}, \quad \gamma_D D = ${fmt(gD,2)}(${fmt(D,3)}) = ${fmt(D_u,3)}\,\text{kN}`;
+        const step2Tex = String.raw`L_{\text{res}} = w_L L = (${fmt(wL,2)}\,\text{kN/m})(${fmt(L,2)}\,\text{m}) = ${fmt(L_res,2)}\,\text{kN}, \quad \gamma_L L_{\text{res}} = ${fmt(gL,2)}(${fmt(L_res,2)}) = ${fmt(L_u,2)}\,\text{kN}`;
+        const step3Tex = String.raw`\circlearrowleft +\sum M_B = 0:\; (\gamma_L L_{\text{res}})\!\left(\frac{L}{2}\right) + (\gamma_D D)\!\left(\frac{L}{2}\right) - F_{AC} L = 0 \implies F_{AC} = ${fmt(F_AC,3)}\,\text{kN}`;
+        const step4Tex = String.raw`\phi P_n \ge F_{AC} \implies A_{AC} = \frac{F_{AC} \times 10^3}{\phi\,\sigma_{\text{fail}}} = \frac{${fmt(F_AC*1000,1)}}{${fmt(phi,2)}(${fmt(sig,0)})} = ${fmt(A_mm2,2)}\,\text{mm}^2, \quad d_{AC} = \sqrt{\frac{4 A_{AC}}{\pi}} = ${fmt(d_mm,2)}\,\text{mm}`;
+
+        const steps = [
+          { badge: "Step 1", tone: "blue", title: "Dead Load & Factored Dead Load", tex: step1Tex },
+          { badge: "Step 2", tone: "yellow", title: "Live Load Resultant & Factored Live Load", tex: step2Tex },
+          { badge: "Step 3", tone: "blue", title: "Moment Equilibrium About Roller B", tex: step3Tex },
+          { badge: "Step 4", tone: "yellow", title: "Required Cross-Sectional Area & Rod Diameter", tex: step4Tex }
+        ];
+
+        els.stepsList.innerHTML = steps.map(function (s) {
+          return (
+            '<div class="step-card">' +
+              '<div class="step-header">' +
+                '<span class="step-badge step-badge--' + s.tone + '">' + s.badge + '</span>' +
+                '<h3 class="step-title">' + s.title + '</h3>' +
+              '</div>' +
+              '<div class="step-math" data-latex="' + s.tex.replace(/"/g, "&quot;") + '" data-display="true"></div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function recalculate() {
+        const parsed = readInputs();
+        if (parsed.errors.length > 0) {
+          els.validationBox.textContent = parsed.errors.join(" ");
+          els.validationBox.classList.add("is-visible");
+          // FIX: clear stale results instead of leaving the previous valid numbers on screen.
+          clearOutputs();
+          return;
+        }
+        els.validationBox.classList.remove("is-visible");
+        els.validationBox.textContent = "";
+
+        const v = parsed.values;
+        const D = (v.massBar * v.gravityG) / 1000; // kN
+        const D_u = v.gammaD * D; // kN
+        const L_res = v.liveDist * v.spanLen; // kN
+        const L_u = v.gammaL * L_res; // kN
+
+        // Moment about B: (L_u + D_u)*(L/2) - F_AC * L = 0 => F_AC = (L_u + D_u)/2
+        const F_AC = cleanZero(0.5 * (L_u + D_u));
+        const A_mm2 = cleanZero((F_AC * 1000) / (v.phiFactor * v.sigmaFail));
+        const d_mm = cleanZero(Math.sqrt((4 * A_mm2) / Math.PI));
+
+        els.outForce.textContent = fmt(F_AC, 3) + " kN";
+        els.outForceSub.textContent = F_AC >= 0 ? "Tension in rod AC (ΣM_B = 0)" : "Compression warning in rod AC";
+        els.outArea.textContent = fmt(A_mm2, 2) + " mm²";
+        els.outAreaSub.textContent = "A_AC = " + fmt(F_AC * 1000, 0) + " N / (" + fmt(v.phiFactor, 2) + " × " + fmt(v.sigmaFail, 0) + " MPa)";
+        els.outDiameter.textContent = fmt(d_mm, 2) + " mm";
+        els.outDiameterSub.textContent = "Minimum circular rod diameter";
+
+        els.summaryCallout.textContent =
+          "Factored tension F_AC = " + fmt(F_AC, 3) + " kN → Required area A_AC = " +
+          fmt(A_mm2, 2) + " mm² → Minimum diameter d_AC = " + fmt(d_mm, 2) + " mm.";
+
+        els.svgRodForce.textContent = "F_AC = " + fmt(F_AC, 2) + " kN";
+        els.svgLiveLabel.textContent = "w_L = " + fmt(v.liveDist, 2) + " kN/m";
+        els.svgDeadLabel.textContent = fmt(v.gammaD, 2) + "D = " + fmt(D_u, 2) + " kN";
+        els.svgSpanLabel.textContent = "L = " + fmt(v.spanLen, 2) + " m";
+
+        renderSteps({
+          m: v.massBar,
+          L: v.spanLen,
+          wL: v.liveDist,
+          sig: v.sigmaFail,
+          phi: v.phiFactor,
+          gD: v.gammaD,
+          gL: v.gammaL,
+          g: v.gravityG,
+          D: D,
+          D_u: D_u,
+          L_res: L_res,
+          L_u: L_u,
+          F_AC: F_AC,
+          A_mm2: A_mm2,
+          d_mm: d_mm
+        });
+
+        renderMath();
+      }
+
+      function bindEvents() {
+        configureBackButton();
+
+        els.presetBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            applyPreset(btn.getAttribute("data-preset"));
+          });
+        });
+
+        Object.keys(els.inputs).forEach(function (key) {
+          const input = els.inputs[key];
+          const handler = function () {
+            setActivePreset(null);
+            recalculate();
+          };
+          input.addEventListener("input", handler);
+          input.addEventListener("change", handler);
+        });
+
+        els.svgParts.forEach(function (part) {
+          const key = part.getAttribute("data-part");
+          part.addEventListener("click", function () { setActivePart(key); });
+          part.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setActivePart(key);
+            }
+          });
+        });
+
+        els.resetSelectionBtn.addEventListener("click", function () {
+          activePart = null;
+          els.svgParts.forEach(function (el) {
+            el.classList.remove("is-active");
+            el.setAttribute("aria-pressed", "false");
+          });
+          els.schematicCallout.innerHTML = "Inspecting <strong>Bar AB</strong>: Uniform dead load acts at midspan (L/2); rod AC takes tension from moment equilibrium about B.";
+          renderMath();
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+          recalculate();
+          renderMath();
+        });
+
+        window.addEventListener("load", function () {
+          renderMath();
+        });
+      }
+
+      bindEvents();
+      recalculate();
+    })();
+  </script>
+</body>
+</html>
