@@ -23,6 +23,7 @@
   <link rel="shortcut icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png" />
 
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
   <!-- Minimal pre-CSS utilities; all visual/component styles live in styles.css -->
@@ -55,10 +56,10 @@
         </div>
       </div>
       <nav class="main-nav" aria-label="Primary views">
-        <button type="button" class="nav-btn active" data-view="home" aria-controls="view-home" aria-pressed="true">Home</button>
-        <button type="button" class="nav-btn" data-view="lectures" aria-controls="view-lectures" aria-pressed="false">Lectures &amp; Modules</button>
-        <button type="button" class="nav-btn" data-view="formulas" aria-controls="view-formulas" aria-pressed="false">Formula Sheets</button>
-        <button type="button" class="nav-btn" data-view="calculators" aria-controls="view-calculators" aria-pressed="false">Interactive Problem Solvers</button>
+        <button type="button" class="nav-btn active" data-view="home" aria-controls="view-home" aria-pressed="true" aria-selected="true">Home</button>
+        <button type="button" class="nav-btn" data-view="lectures" aria-controls="view-lectures" aria-pressed="false" aria-selected="false">Lectures &amp; Modules</button>
+        <button type="button" class="nav-btn" data-view="formulas" aria-controls="view-formulas" aria-pressed="false" aria-selected="false">Formula Sheets</button>
+        <button type="button" class="nav-btn" data-view="calculators" aria-controls="view-calculators" aria-pressed="false" aria-selected="false">Interactive Problem Solvers</button>
       </nav>
     </div>
   </header>
