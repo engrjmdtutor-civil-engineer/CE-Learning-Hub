@@ -67,6 +67,16 @@ textarea {
   font: inherit;
 }
 
+button,
+.nav-btn,
+.course-tab,
+.module-item,
+.btn-primary,
+.btn-secondary,
+.solver-open-btn {
+  touch-action: manipulation;
+}
+
 :is(button, input, select, textarea, a):focus-visible {
   outline: 3px solid var(--navy-dark);
   outline-offset: 2px;
@@ -74,7 +84,7 @@ textarea {
 
 .site-header .nav-btn:focus-visible {
   outline-color: var(--yellow-accent);
-  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.45);
 }
 
 .course-tab:focus-visible,
@@ -83,7 +93,7 @@ textarea {
 .solver-open-btn:focus-visible {
   outline: 3px solid var(--navy-dark);
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.65);
 }
 
 .module-item:focus-visible {
@@ -156,6 +166,7 @@ textarea {
   border-radius: var(--radius);
   letter-spacing: 0.04em;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     0 2px 6px rgba(6, 17, 32, 0.35);
@@ -193,7 +204,12 @@ textarea {
   letter-spacing: 0.01em;
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: background-color 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out, box-shadow 0.16s ease-out;
+  transition:
+    transform 0.12s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out,
+    color 0.15s ease-out,
+    box-shadow 0.15s ease-out;
 }
 
 .nav-btn:hover {
@@ -204,7 +220,9 @@ textarea {
 
 .nav-btn:active,
 .nav-btn.active:active {
+  transform: translateY(1px);
   box-shadow: 0 1px 3px rgba(6, 17, 32, 0.35);
+  transition-duration: 0.04s;
 }
 
 .nav-btn.active {
@@ -231,6 +249,7 @@ textarea {
   padding: 14px 18px;
   border-radius: var(--radius);
   border: 1px solid var(--border-color);
+  contain: layout style;
 }
 
 .course-tabs {
@@ -238,8 +257,12 @@ textarea {
   flex-wrap: nowrap;
   gap: 8px;
   overflow-x: auto;
+  overflow-y: hidden;
   padding-bottom: 4px;
   scrollbar-width: thin;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   max-width: 100%;
   min-width: 0;
 }
@@ -255,7 +278,12 @@ textarea {
   font-size: 0.94rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out, box-shadow 0.16s ease-out;
+  transition:
+    transform 0.12s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out,
+    color 0.15s ease-out,
+    box-shadow 0.15s ease-out;
 }
 
 .course-tab:hover {
@@ -265,7 +293,9 @@ textarea {
 }
 
 .course-tab:active {
+  transform: translateY(1px);
   box-shadow: none;
+  transition-duration: 0.04s;
 }
 
 .course-tab.active {
@@ -301,11 +331,11 @@ textarea {
 @keyframes viewEnter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -314,12 +344,17 @@ textarea {
   margin-bottom: 40px;
 }
 
+.view-section:not(.active) {
+  content-visibility: hidden;
+}
+
 .view-section.active {
   display: block;
+  content-visibility: visible;
 }
 
 .view-section.active.view-enter {
-  animation: viewEnter 0.16s ease-out both;
+  animation: viewEnter 0.16s cubic-bezier(0.2, 0, 0, 1) both;
 }
 
 /* ==========================================================================
@@ -522,11 +557,20 @@ textarea {
   background-color: var(--navy-dark);
   border: 2px solid transparent;
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.12);
-  transition: background-color 0.16s ease-out, border-color 0.16s ease-out, box-shadow 0.16s ease-out;
+  transition:
+    transform 0.12s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.16s ease-out,
+    border-color 0.16s ease-out,
+    box-shadow 0.16s ease-out;
 }
 
 .profile-link:hover {
   box-shadow: 0 3px 8px rgba(10, 25, 47, 0.12);
+}
+
+.profile-link:active {
+  transform: translateY(1px);
+  transition-duration: 0.04s;
 }
 
 .profile-link:focus-visible {
@@ -650,6 +694,7 @@ textarea {
   padding: 4px 10px;
   border-radius: 4px;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
 .badge-blue {
@@ -730,11 +775,14 @@ textarea {
   padding: 3px 9px;
   border-radius: 99px;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .module-list {
   max-height: 620px;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .module-item {
@@ -747,11 +795,19 @@ textarea {
   padding: 15px 18px;
   cursor: pointer;
   display: block;
-  transition: background-color 0.16s ease-out, border-color 0.16s ease-out;
+  transition:
+    transform 0.12s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out;
 }
 
 .module-item:hover {
   background: var(--hover-tint);
+}
+
+.module-item:active {
+  transform: translate3d(2px, 0, 0);
+  transition-duration: 0.04s;
 }
 
 .module-item.active {
@@ -767,6 +823,7 @@ textarea {
   font-weight: 700;
   color: var(--navy-mid);
   margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
 }
 
 .module-item-title {
@@ -801,7 +858,12 @@ textarea {
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.1);
-  transition: background-color 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out, box-shadow 0.16s ease-out;
+  transition:
+    transform 0.12s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out,
+    color 0.15s ease-out,
+    box-shadow 0.15s ease-out;
 }
 
 .btn-primary {
@@ -818,7 +880,9 @@ textarea {
 }
 
 .btn-primary:active {
+  transform: translateY(1px);
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.14);
+  transition-duration: 0.04s;
 }
 
 .btn-secondary {
@@ -833,7 +897,9 @@ textarea {
 }
 
 .btn-secondary:active {
+  transform: translateY(1px);
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.1);
+  transition-duration: 0.04s;
 }
 
 .solver-open-btn {
@@ -852,7 +918,9 @@ textarea {
 }
 
 .solver-open-btn:active {
+  transform: translateY(1px);
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.16);
+  transition-duration: 0.04s;
 }
 
 .formula-grid,
@@ -901,6 +969,7 @@ textarea {
   font-size: 0.94rem;
   color: var(--text-muted);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .equation-block {
@@ -921,6 +990,7 @@ textarea {
   font-size: 1.02rem;
   color: var(--navy-dark);
   line-height: 1.8;
+  font-variant-numeric: tabular-nums;
 }
 
 .equation-note {
@@ -928,6 +998,7 @@ textarea {
   line-height: 1.5;
   color: var(--text-muted);
   margin-top: 8px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* KaTeX spacing & overflow */
@@ -964,26 +1035,33 @@ textarea {
   box-shadow:
     inset 0 1px 0 var(--white),
     0 6px 18px rgba(10, 25, 47, 0.06);
-  transition: border-color 0.16s ease-out, border-top-color 0.16s ease-out, box-shadow 0.16s ease-out;
+  transition:
+    transform 0.16s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.16s ease-out,
+    border-top-color 0.16s ease-out,
+    box-shadow 0.16s ease-out;
 }
 
 .calc-card:hover,
 .calc-card:focus-within,
 .solver-hub-card:hover,
 .solver-hub-card:focus-within {
+  transform: translate3d(0, -2px, 0);
   border-color: var(--navy-light);
   border-top-color: var(--yellow-hover);
   box-shadow:
     inset 0 1px 0 var(--white),
-    0 10px 22px rgba(10, 25, 47, 0.1),
+    0 12px 24px rgba(10, 25, 47, 0.11),
     0 2px 6px rgba(10, 25, 47, 0.06);
 }
 
 .calc-card:active,
 .solver-hub-card:active {
+  transform: translate3d(0, 0, 0);
   box-shadow:
     inset 0 1px 0 var(--white),
     0 5px 12px rgba(10, 25, 47, 0.08);
+  transition-duration: 0.06s;
 }
 
 .calc-header {
@@ -1076,6 +1154,7 @@ textarea {
   font-size: 0.94rem;
   line-height: 1.5;
   border-top: 3px solid var(--yellow-accent);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================
@@ -1142,6 +1221,7 @@ textarea {
   .nav-btn:active,
   .nav-btn.active:active,
   .course-tab:active,
+  .module-item:active,
   .btn-primary:active,
   .btn-secondary:active,
   .solver-open-btn:hover,
@@ -1208,10 +1288,12 @@ textarea {
 
   .view-section {
     display: none !important;
+    content-visibility: visible !important;
   }
 
   #view-formulas {
     display: block !important;
+    content-visibility: visible !important;
   }
 
   .formula-card {
