@@ -337,7 +337,7 @@ textarea {
   background-image:
     radial-gradient(900px 360px at 8% -10%, rgba(10, 25, 47, 0.09), transparent 62%),
     radial-gradient(640px 300px at 94% 4%, rgba(250, 204, 21, 0.16), transparent 58%),
-    linear-gradient(180deg, rgba(10, 25, 47, 0.04) 0%, rgba(244, 247, 251, 0.92) 45%, rgba(232, 238, 247, 0.98) 100%);
+    linear-gradient(180deg, rgba(10, 25, 47, 0.04) 0%, rgba(244, 247, 251, 0.86) 45%, rgba(232, 238, 247, 0.95) 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.88),
     0 14px 32px rgba(10, 25, 47, 0.08);
@@ -629,47 +629,6 @@ textarea {
   width: 100%;
   height: 100%;
   border: 0;
-}
-
-.video-facade {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: var(--navy-deep);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.video-facade-poster {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.72;
-}
-
-.video-facade-play {
-  position: relative;
-  z-index: 1;
-  background: var(--yellow-accent);
-  color: var(--navy-dark);
-  border: 2px solid var(--navy-dark);
-  border-radius: var(--radius);
-  padding: 12px 20px;
-  font-weight: 800;
-  font-size: 0.98rem;
-  box-shadow: 0 6px 18px rgba(6, 17, 32, 0.45);
-}
-
-.video-facade:hover .video-facade-play {
-  background: var(--yellow-hover);
 }
 
 .video-details {
