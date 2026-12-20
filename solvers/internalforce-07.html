@@ -419,11 +419,6 @@
       stroke-linejoin: round;
     }
 
-    .svg-sub {
-      font-size: 0.74em;
-      baseline-shift: -0.28em;
-    }
-
     .svg-interactive {
       cursor: pointer;
       transition: opacity 0.15s ease, filter 0.15s ease;
@@ -1087,7 +1082,8 @@
       const SVG_NS = "http://www.w3.org/2000/svg";
       const EPS = 1e-9;
       const FIXED_D_LINK = 50;
-      const INPUT_IDS = ["inputP", "inputTheta", "inputDarm", "inputLseg"];
+      const SVG_WIDTH = 600;
+      const SVG_HEIGHT = 370;
 
       const KATEX_OPTIONS = {
         delimiters: [
@@ -1109,10 +1105,53 @@
       const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
       const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
+      const dom = {
+        backButton: byId("backButton"),
+        solverHeading: byId("solverHeading"),
+        conventionTag: document.querySelector(".convention-tag"),
+        controlsPanel: document.querySelector(".controls-panel"),
+        diagramCaption: document.querySelector(".diagram-caption"),
+        resetSelectionBtn: byId("resetSelectionBtn"),
+        legendButtons: Array.from(document.querySelectorAll(".legend-btn")),
+        presetButtons: Array.from(document.querySelectorAll(".preset-btn")),
+        zoomInBtn: byId("zoomInBtn"),
+        zoomOutBtn: byId("zoomOutBtn"),
+        zoomResetBtn: byId("zoomResetBtn"),
+        svgStage: byId("svgStage"),
+        schematicTooltip: byId("schematicTooltip"),
+        punchSvg: byId("punchSvg"),
+        svgViewport: byId("svgViewport"),
+        svgFrame: byId("svgFrame"),
+        svgLinkBC: byId("svgLinkBC"),
+        svgLinkAB: byId("svgLinkAB"),
+        svgPinA: byId("svgPinA"),
+        svgAngleB: byId("svgAngleB"),
+        svgDynamicDims: byId("svgDynamicDims"),
+        svgDynamicArm: byId("svgDynamicArm"),
+        svgDynamicCuts: byId("svgDynamicCuts"),
+        layers: {
+          frame: byId("layerFrame"),
+          cuts: byId("layerCuts"),
+          dims: byId("layerDims")
+        },
+        schematicCallout: byId("schematicCallout"),
+        inputP: byId("inputP"),
+        inputTheta: byId("inputTheta"),
+        inputDarm: byId("inputDarm"),
+        inputLseg: byId("inputLseg"),
+        validationBox: byId("validationBox"),
+        resultsPanel: byId("resultsPanel"),
+        stepsList: byId("stepsList"),
+        outNd: byId("outNd"),
+        outVd: byId("outVd"),
+        outMd: byId("outMd")
+      };
+
+      const inputEls = [dom.inputP, dom.inputTheta, dom.inputDarm, dom.inputLseg].filter(Boolean);
+
       let activePartId = null;
       let latestState = null;
 
-      // Zoom/pan state
       let zoomScale = 1;
       let panX = 0;
       let panY = 0;
@@ -1120,18 +1159,38 @@
       let panStartX = 0;
       let panStartY = 0;
       let movedDuringDrag = false;
-
       let katexRetryTimer = null;
 
-      function parseNum(id) {
-        const raw = byId(id)?.value?.trim() ?? "";
+      function parseNum(el) {
+        const raw = el?.value?.trim() ?? "";
         return raw === "" ? Number.NaN : Number.parseFloat(raw);
+      }
+
+      function writeInputs(data) {
+        dom.inputP.value = String(data.P);
+        dom.inputTheta.value = String(data.theta);
+        dom.inputDarm.value = String(data.dArm);
+        dom.inputLseg.value = String(data.Lseg);
       }
 
       function createSvgEl(tag, attrs = {}) {
         const el = document.createElementNS(SVG_NS, tag);
-        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
         return el;
+      }
+
+      function hydrateMath() {
+        const targets = [
+          dom.solverHeading,
+          dom.conventionTag,
+          dom.controlsPanel,
+          dom.schematicCallout,
+          dom.diagramCaption,
+          dom.resultsPanel
+        ].filter(Boolean);
+        targets.forEach(renderMath);
       }
 
       function renderMath(target) {
@@ -1140,35 +1199,23 @@
           window.renderMathInElement(target, KATEX_OPTIONS);
           return;
         }
-        if (katexRetryTimer === null) {
-          let attempts = 0;
-          katexRetryTimer = window.setInterval(() => {
-            attempts += 1;
-            if (typeof window.renderMathInElement === "function") {
-              window.clearInterval(katexRetryTimer);
-              katexRetryTimer = null;
-              hydrateMath();
-            } else if (attempts >= 40) {
-              window.clearInterval(katexRetryTimer);
-              katexRetryTimer = null;
-            }
-          }, 100);
-        }
-      }
-
-      function hydrateMath() {
-        renderMath(byId("solverHeading"));
-        renderMath(document.querySelector(".convention-tag"));
-        renderMath(document.querySelector(".controls-panel"));
-        renderMath(byId("schematicCallout"));
-        renderMath(document.querySelector(".diagram-caption"));
-        renderMath(byId("resultsPanel"));
+        if (katexRetryTimer !== null) return;
+        let attempts = 0;
+        katexRetryTimer = window.setInterval(() => {
+          attempts += 1;
+          if (typeof window.renderMathInElement === "function") {
+            window.clearInterval(katexRetryTimer);
+            katexRetryTimer = null;
+            hydrateMath();
+          } else if (attempts >= 40) {
+            window.clearInterval(katexRetryTimer);
+            katexRetryTimer = null;
+          }
+        }, 100);
       }
 
       function setupBackButton() {
-        const btn = byId("backButton");
-        if (!btn) return;
-        btn.addEventListener("click", () => {
+        dom.backButton?.addEventListener("click", () => {
           const sameOriginRef =
             document.referrer && document.referrer.startsWith(window.location.origin);
           if (window.history.length > 1 && sameOriginRef) {
@@ -1183,10 +1230,9 @@
       }
 
       function setCalloutText(latexStr) {
-        const box = byId("schematicCallout");
-        if (!box) return;
-        box.textContent = latexStr;
-        renderMath(box);
+        if (!dom.schematicCallout) return;
+        dom.schematicCallout.textContent = latexStr;
+        renderMath(dom.schematicCallout);
       }
 
       function getDefaultSummary(s) {
@@ -1234,8 +1280,8 @@
       }
 
       function showTooltip(id, clientX, clientY) {
-        const tip = byId("schematicTooltip");
-        const stage = byId("svgStage");
+        const tip = dom.schematicTooltip;
+        const stage = dom.svgStage;
         if (!tip || !stage) return;
         const info = getTooltipContent(id, latestState);
         if (!info) return;
@@ -1256,8 +1302,7 @@
       }
 
       function hideTooltip() {
-        const tip = byId("schematicTooltip");
-        if (tip) tip.classList.remove("is-visible");
+        dom.schematicTooltip?.classList.remove("is-visible");
       }
 
       function syncInteractiveSelection() {
@@ -1266,16 +1311,28 @@
           node.classList.toggle("is-active", isSelected);
           node.setAttribute("aria-pressed", String(isSelected));
         });
-        const resetBtn = byId("resetSelectionBtn");
-        if (resetBtn) resetBtn.disabled = activePartId === null;
+        if (dom.resetSelectionBtn) {
+          dom.resetSelectionBtn.disabled = activePartId === null;
+        }
+      }
+
+      function resetSelection() {
+        activePartId = null;
+        syncInteractiveSelection();
+        if (latestState) setCalloutText(getDefaultSummary(latestState));
       }
 
       function selectPart(id) {
-        activePartId = activePartId === id ? null : id;
+        if (activePartId === id) {
+          resetSelection();
+          return;
+        }
+        activePartId = id;
         syncInteractiveSelection();
-        if (!latestState) return;
-        const msg = activePartId ? getPartMessage(activePartId, latestState) : getDefaultSummary(latestState);
-        if (msg) setCalloutText(msg);
+        if (latestState) {
+          const msg = getPartMessage(activePartId, latestState);
+          if (msg) setCalloutText(msg);
+        }
       }
 
       function attachInteractiveHandlers(el) {
@@ -1298,21 +1355,24 @@
       }
 
       function applyViewportTransform() {
-        const vp = byId("svgViewport");
-        const label = byId("zoomResetBtn");
-        if (vp) {
-          vp.setAttribute("transform", `translate(${panX.toFixed(1)} ${panY.toFixed(1)}) scale(${zoomScale.toFixed(2)})`);
+        if (dom.svgViewport) {
+          dom.svgViewport.setAttribute(
+            "transform",
+            `translate(${panX.toFixed(1)} ${panY.toFixed(1)}) scale(${zoomScale.toFixed(2)})`
+          );
         }
-        if (label) label.textContent = `${Math.round(zoomScale * 100)}%`;
+        if (dom.zoomResetBtn) {
+          dom.zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+        }
       }
 
       function setZoom(nextScale, anchorClientX, anchorClientY) {
-        const svg = byId("punchSvg");
+        const svg = dom.punchSvg;
         const clamped = clamp(nextScale, 0.85, 2.8);
         if (svg && anchorClientX !== undefined && anchorClientY !== undefined) {
           const rect = svg.getBoundingClientRect();
-          const vx = ((anchorClientX - rect.left) / rect.width) * 600;
-          const vy = ((anchorClientY - rect.top) / rect.height) * 370;
+          const vx = ((anchorClientX - rect.left) / rect.width) * SVG_WIDTH;
+          const vy = ((anchorClientY - rect.top) / rect.height) * SVG_HEIGHT;
           const ratio = clamped / zoomScale;
           panX = vx - ratio * (vx - panX);
           panY = vy - ratio * (vy - panY);
@@ -1322,12 +1382,12 @@
       }
 
       function setupZoomAndPan() {
-        const svg = byId("punchSvg");
+        const svg = dom.punchSvg;
         if (!svg) return;
 
-        byId("zoomInBtn")?.addEventListener("click", () => setZoom(zoomScale * 1.2, 300, 185));
-        byId("zoomOutBtn")?.addEventListener("click", () => setZoom(zoomScale / 1.2, 300, 185));
-        byId("zoomResetBtn")?.addEventListener("click", () => {
+        dom.zoomInBtn?.addEventListener("click", () => setZoom(zoomScale * 1.2, SVG_WIDTH / 2, SVG_HEIGHT / 2));
+        dom.zoomOutBtn?.addEventListener("click", () => setZoom(zoomScale / 1.2, SVG_WIDTH / 2, SVG_HEIGHT / 2));
+        dom.zoomResetBtn?.addEventListener("click", () => {
           zoomScale = 1;
           panX = 0;
           panY = 0;
@@ -1368,43 +1428,26 @@
           if (!isPanning) return;
           isPanning = false;
           svg.classList.remove("is-panning");
-          setTimeout(() => {
+          window.setTimeout(() => {
             movedDuringDrag = false;
           }, 0);
         });
       }
 
       function setupLegendToggles() {
-        const layerMap = {
-          frame: byId("layerFrame"),
-          cuts: byId("layerCuts"),
-          dims: byId("layerDims")
-        };
-
-        document.querySelectorAll(".legend-btn").forEach((btn) => {
+        dom.legendButtons.forEach((btn) => {
           btn.addEventListener("click", () => {
             const key = btn.getAttribute("data-layer");
-            const pressed = btn.getAttribute("aria-pressed") === "true";
-            const next = !pressed;
+            const next = btn.getAttribute("aria-pressed") !== "true";
             btn.setAttribute("aria-pressed", String(next));
-            const target = layerMap[key];
-            if (target) target.classList.toggle("layer-hidden", !next);
+            dom.layers[key]?.classList.toggle("layer-hidden", !next);
           });
         });
       }
 
       function setupStaticSchematic() {
-        ["svgFrame", "svgLinkBC", "svgPinA"].forEach((id) => {
-          attachInteractiveHandlers(byId(id));
-        });
-        const resetBtn = byId("resetSelectionBtn");
-        if (resetBtn) {
-          resetBtn.addEventListener("click", () => {
-            activePartId = null;
-            syncInteractiveSelection();
-            if (latestState) setCalloutText(getDefaultSummary(latestState));
-          });
-        }
+        [dom.svgFrame, dom.svgLinkBC, dom.svgPinA].forEach(attachInteractiveHandlers);
+        dom.resetSelectionBtn?.addEventListener("click", resetSelection);
         setupZoomAndPan();
         setupLegendToggles();
       }
@@ -1439,7 +1482,7 @@
       }
 
       function drawShortLinkBC(xB, yB, xC, yC) {
-        const layer = byId("svgLinkBC");
+        const layer = dom.svgLinkBC;
         if (!layer) return;
 
         const dx = xB - xC;
@@ -1451,7 +1494,6 @@
         const uy = dy / len;
         const nx = -uy;
         const ny = ux;
-
         const rC = 8.2;
         const rB = 7.4;
 
@@ -1514,7 +1556,7 @@
       }
 
       function drawConnectionAB(xB, yB, xA, yA) {
-        const layer = byId("svgLinkAB");
+        const layer = dom.svgLinkAB;
         if (!layer) return;
 
         const dx = xA - xB;
@@ -1562,14 +1604,13 @@
       function updateDiagram(state) {
         latestState = state;
         const { P, thetaDeg, dLink, dArm, Lseg } = state;
-        const armLayer = byId("svgDynamicArm");
-        const cutsLayer = byId("svgDynamicCuts");
-        const dimsLayer = byId("svgDynamicDims");
+        const armLayer = dom.svgDynamicArm;
+        const cutsLayer = dom.svgDynamicCuts;
+        const dimsLayer = dom.svgDynamicDims;
         if (!armLayer || !cutsLayer || !dimsLayer) return;
 
         const linkShiftX = clamp((50 - dLink) * 0.45, -36, 14);
-        const angleBEl = byId("svgAngleB");
-        if (angleBEl) angleBEl.setAttribute("transform", `translate(${linkShiftX.toFixed(1)} 0)`);
+        dom.svgAngleB?.setAttribute("transform", `translate(${linkShiftX.toFixed(1)} 0)`);
 
         const xA = 118;
         const yA = 161;
@@ -1712,10 +1753,10 @@
 
         const cutsFrag = document.createDocumentFragment();
 
-        const buildNode = (id, ariaLabel, cx, cy, r, fill, strokeW, label, lx, ly, labelFill = "#0f172a") => {
+        const buildNode = (id, ariaLabel, cx, cy, r, fill, strokeW, label, lx, ly) => {
           const g = createSvgEl("g", { id, class: "svg-interactive", tabindex: "0", role: "button", "aria-pressed": "false", "aria-label": ariaLabel });
           g.appendChild(createSvgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: String(r), fill, stroke: "#ffffff", "stroke-width": String(strokeW) }));
-          const t = createSvgEl("text", { class: "svg-label-halo", x: clamp(lx, 12, 545).toFixed(1), y: clamp(ly, 18, 355).toFixed(1), "font-size": "13.5", "font-style": "italic", "font-weight": "700", fill: labelFill });
+          const t = createSvgEl("text", { class: "svg-label-halo", x: clamp(lx, 12, 545).toFixed(1), y: clamp(ly, 18, 355).toFixed(1), "font-size": "13.5", "font-style": "italic", "font-weight": "700", fill: "#0f172a" });
           t.textContent = label;
           g.appendChild(t);
           attachInteractiveHandlers(g);
@@ -1742,10 +1783,9 @@
         const pLbl = createSvgEl("text", { class: "svg-label-halo", x: clamp(pTail.x - 24, 12, 535).toFixed(1), y: clamp(pTail.y - 8, 18, 355).toFixed(1), "font-size": "13.5", "font-weight": "700", fill: "#991b1b" });
         const pSym = createSvgEl("tspan", { "font-style": "italic" });
         pSym.textContent = "P";
-        pLbl.appendChild(pSym);
         const pEq = createSvgEl("tspan");
         pEq.textContent = ` = ${fmt(P, 0)} N`;
-        pLbl.appendChild(pEq);
+        pLbl.append(pSym, pEq);
         loadG.appendChild(pLbl);
         attachInteractiveHandlers(loadG);
         cutsFrag.appendChild(loadG);
@@ -1806,32 +1846,21 @@
         });
 
         dimsLayer.replaceChildren(dims);
-
         syncInteractiveSelection();
       }
 
       function setFinalOutputs(ndText, vdText, mdText) {
-        const entries = [
-          ["outNd", ndText],
-          ["outVd", vdText],
-          ["outMd", mdText]
-        ];
-        entries.forEach(([id, value]) => {
-          const node = byId(id);
-          if (node) node.textContent = value;
-        });
+        if (dom.outNd) dom.outNd.textContent = ndText;
+        if (dom.outVd) dom.outVd.textContent = vdText;
+        if (dom.outMd) dom.outMd.textContent = mdText;
       }
 
       function solve() {
-        const P = parseNum("inputP");
-        const thetaDeg = parseNum("inputTheta");
+        const P = parseNum(dom.inputP);
+        const thetaDeg = parseNum(dom.inputTheta);
         const dLink = FIXED_D_LINK;
-        const dArm = parseNum("inputDarm");
-        const Lseg = parseNum("inputLseg");
-
-        const validationBox = byId("validationBox");
-        const stepsList = byId("stepsList");
-        const resultsPanel = byId("resultsPanel");
+        const dArm = parseNum(dom.inputDarm);
+        const Lseg = parseNum(dom.inputLseg);
 
         let errMsg = "";
         if (![P, thetaDeg, dArm, Lseg].every(Number.isFinite)) {
@@ -1845,19 +1874,19 @@
         }
 
         if (errMsg) {
-          if (validationBox) {
-            validationBox.textContent = errMsg;
-            validationBox.classList.add("is-visible");
-            renderMath(validationBox);
+          if (dom.validationBox) {
+            dom.validationBox.textContent = errMsg;
+            dom.validationBox.classList.add("is-visible");
+            renderMath(dom.validationBox);
           }
-          stepsList?.replaceChildren();
+          dom.stepsList?.replaceChildren();
           setFinalOutputs("\u2014", "\u2014", "\u2014");
           return;
         }
 
-        if (validationBox) {
-          validationBox.textContent = "";
-          validationBox.classList.remove("is-visible");
+        if (dom.validationBox) {
+          dom.validationBox.textContent = "";
+          dom.validationBox.classList.remove("is-visible");
         }
 
         const rad = (thetaDeg * Math.PI) / 180;
@@ -1903,7 +1932,7 @@
           }
         ];
 
-        if (stepsList) {
+        if (dom.stepsList) {
           const frag = document.createDocumentFragment();
           steps.forEach((s) => {
             const li = document.createElement("li");
@@ -1916,26 +1945,21 @@
             li.append(badge, body);
             frag.appendChild(li);
           });
-          stepsList.replaceChildren(frag);
+          dom.stepsList.replaceChildren(frag);
         }
 
         setFinalOutputs(`${fmt(Nd, 2)} N`, `${fmt(Vd, 2)} N`, `${fmt(Md, 2)} N\u00B7m`);
-        renderMath(resultsPanel);
+        renderMath(dom.resultsPanel);
       }
 
       function setupPresets() {
-        const buttons = document.querySelectorAll(".preset-btn");
-        buttons.forEach((btn) => {
+        dom.presetButtons.forEach((btn) => {
           btn.addEventListener("click", () => {
             const data = PRESETS[btn.getAttribute("data-preset")];
             if (!data) return;
 
-            byId("inputP").value = String(data.P);
-            byId("inputTheta").value = String(data.theta);
-            byId("inputDarm").value = String(data.dArm);
-            byId("inputLseg").value = String(data.Lseg);
-
-            buttons.forEach((b) => {
+            writeInputs(data);
+            dom.presetButtons.forEach((b) => {
               const active = b === btn;
               b.classList.toggle("is-active", active);
               b.setAttribute("aria-pressed", String(active));
@@ -1949,11 +1973,9 @@
       setupStaticSchematic();
       setupPresets();
 
-      INPUT_IDS.forEach((id) => {
-        const el = byId(id);
-        if (!el) return;
+      inputEls.forEach((el) => {
         const handleChange = () => {
-          document.querySelectorAll(".preset-btn").forEach((b) => {
+          dom.presetButtons.forEach((b) => {
             b.classList.remove("is-active");
             b.setAttribute("aria-pressed", "false");
           });
@@ -1963,14 +1985,15 @@
         el.addEventListener("change", handleChange);
       });
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => {
-          solve();
-          hydrateMath();
-        });
-      } else {
+      const boot = () => {
         solve();
         hydrateMath();
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
       }
 
       window.addEventListener("load", hydrateMath);
