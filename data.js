@@ -209,7 +209,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-06",
     course: "strength",
-    title: "SOM6: Stress - Stresses in a Wood Block",
+    title: "SOM6: Stresses in a Wood Block",
     summary: "Calculate average compressive and shear stresses along specified planes.",
     url: "solvers/pssom-06.html",
     openInNewTab: false
@@ -217,7 +217,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-07",
     course: "strength",
-    title: "SOM7: Stress - Stress in a Pin",
+    title: "SOM7: Stress in a Pin",
     summary: "Determine the required pin diameter based on allowable stresses.",
     url: "solvers/pssom-07.html",
     openInNewTab: false
@@ -225,7 +225,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-08",
     course: "strength",
-    title: "SOM8: Stress - Stress in a Rod",
+    title: "SOM8: Stress in a Rod",
     summary: "Determine the required rod diameter based on allowable stresses.",
     url: "solvers/pssom-08.html",
     openInNewTab: false
@@ -233,7 +233,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-09",
     course: "strength",
-    title: "SOM9: Stress - Stress in a Pin Supports of a Frame",
+    title: "SOM9: Stress in a Pin Supports of a Frame",
     summary: "Determine the required pin-support diameter based on allowable stresses.",
     url: "solvers/pssom-09.html",
     openInNewTab: false
@@ -241,7 +241,7 @@ const SOLVERS_DATA = [
   {
     id: "pssom-10",
     course: "strength",
-    title: "SOM10: Stress - Stress in Base Plates of a Beam",
+    title: "SOM10: Stress in Base Plates of a Beam",
     summary: "Determine the required length of base plates supporting a beam based on allowable stresses.",
     url: "solvers/pssom-10.html",
     openInNewTab: false
