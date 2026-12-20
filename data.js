@@ -253,6 +253,14 @@ const SOLVERS_DATA = [
     summary: "Interactive Strength of Materials solver for a concentric aluminum tube and steel rod assembly under axial load, featuring an interactive pan-and-zoom SVG schematic with FBD overlays, presets, SI unit conversions, and step-by-step displacement calculations.",
     url: "solvers/pssom-11.html",
     openInNewTab: false
+  },
+  {
+    id: "pssom-12",
+    course: "strength",
+    title: "Axial Displacement: Rigid Beam on Two Short Posts",
+    summary: "Interactive Strength of Materials solver calculating post reactions, axial shortening, and point displacement.",
+    url: "solvers/pssom-12.html",
+    openInNewTab: false
   }
 ];
 
