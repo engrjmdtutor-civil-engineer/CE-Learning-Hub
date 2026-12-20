@@ -1,4 +1,4 @@
-# ENGR. JMD — Civil Engineering Lecture & Formula Hub
+# Civil Engineering Learning Hub
 
 **Live Site:** https://engrjmdtutor-civil-engineer.github.io/engr-jmd-hub/
 
