@@ -530,7 +530,7 @@
         <span class="brand-pill">ENGR. JMD</span>
         <div>
           <h1>Simply Supported Beam Loaded with UDL and Point Load</h1>
-          <p class="header-meta">Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Solver</p>
+          <p class="header-meta">Civil Engineering Learning Hub &bull; Interactive Solver</p>
         </div>
       </div>
       <div class="header-actions">
@@ -722,7 +722,7 @@
         <h3>Step-by-Step Equilibrium Solution</h3>
         <ol class="steps-list" id="steps-list"></ol>
 
-        <div class="results-grid">
+        <div class="results-grid" id="results-grid">
           <div class="result-card">
             <span>Horizontal Reaction ($A_x$)</span>
             <strong id="res-Ax">$0.00\,\text{kN}$</strong>
@@ -758,6 +758,24 @@
       const byId = (id) => document.getElementById(id);
       const clean = (val) => (Math.abs(val) < EPS ? 0 : val);
       const fmt = (val, dec = 2) => clean(val).toFixed(dec);
+
+      const dom = {
+        inputW: byId("input-w"),
+        inputP: byId("input-P"),
+        inputA: byId("input-a"),
+        inputL: byId("input-L"),
+        errorEl: byId("error-msg"),
+        stepsEl: byId("steps-list"),
+        summaryEl: byId("load-summary"),
+        resultsGrid: byId("results-grid"),
+        resAx: byId("res-Ax"),
+        resAy: byId("res-Ay"),
+        resBy: byId("res-By"),
+        svgLayer: byId("svg-dynamic-layer"),
+        spanLabel: byId("svg-span-label"),
+        calloutEl: byId("diagram-callout"),
+        backBtn: byId("goBackBtn")
+      };
 
       let activePartId = null;
       let latestState = null;
@@ -812,13 +830,11 @@
       }
 
       function updateCallout(state) {
-        const callout = byId("diagram-callout");
-        if (!callout) return;
+        if (!dom.calloutEl) return;
         const msg = activePartId ? getPartMessage(activePartId, state) : "";
-        callout.textContent =
-          msg ||
-          "Select Pin A, Roller B, beam span, UDL, or load P to inspect reactions.";
-        renderMath(callout);
+        dom.calloutEl.textContent =
+          msg || "Select Pin A, Roller B, beam span, UDL, or load P to inspect reactions.";
+        renderMath(dom.calloutEl);
       }
 
       function attachInteractive(el) {
@@ -843,17 +859,14 @@
         });
       }
 
-      function updateDiagram({ w, P, a, L, WR, xBar, Ay, By, valid }) {
-        const layer = byId("svg-dynamic-layer");
-        const spanLabel = byId("svg-span-label");
-        layer.replaceChildren();
+      function clearDiagram(L) {
+        dom.svgLayer.replaceChildren();
+        dom.spanLabel.textContent = Number.isFinite(L) && L > 0 ? `Span L = ${fmt(L)} m` : "Span L (m)";
+      }
 
-        if (!valid || !Number.isFinite(L) || L <= 0) {
-          spanLabel.textContent = "Span L (m)";
-          return;
-        }
-
-        spanLabel.textContent = `Span L = ${fmt(L)} m`;
+      function updateDiagram({ w, P, a, L, WR, xBar, Ay, By }) {
+        dom.svgLayer.replaceChildren();
+        dom.spanLabel.textContent = `Span L = ${fmt(L)} m`;
 
         const xMid = (X_LEFT + X_RIGHT) / 2;
         const clampedRatio = Math.max(0, Math.min(1, a / L));
@@ -943,7 +956,7 @@
           );
 
           attachInteractive(udlGroup);
-          layer.appendChild(udlGroup);
+          dom.svgLayer.appendChild(udlGroup);
         }
 
         // 2. Concentrated Point Load P at distance a from A
@@ -957,11 +970,10 @@
             "aria-label": "Concentrated point load P"
           });
 
-          const pStartY = 26;
           pGroup.appendChild(
             createSvg("line", {
               x1: xP,
-              y1: pStartY,
+              y1: 26,
               x2: xP,
               y2: tipY - 8,
               stroke: "#b91c1c",
@@ -1003,11 +1015,11 @@
           );
 
           attachInteractive(pGroup);
-          layer.appendChild(pGroup);
+          dom.svgLayer.appendChild(pGroup);
         }
 
         if (w === 0 && P === 0) {
-          layer.appendChild(
+          dom.svgLayer.appendChild(
             createSvg(
               "text",
               {
@@ -1025,7 +1037,7 @@
 
         // 3. Dimension line for distance 'a'
         const dimAY = 198;
-        layer.appendChild(
+        dom.svgLayer.appendChild(
           createSvg("line", {
             x1: X_LEFT,
             y1: dimAY,
@@ -1035,7 +1047,7 @@
             "stroke-width": 1.5
           })
         );
-        layer.appendChild(
+        dom.svgLayer.appendChild(
           createSvg("line", {
             x1: X_LEFT,
             y1: dimAY - 5,
@@ -1045,7 +1057,7 @@
             "stroke-width": 1.5
           })
         );
-        layer.appendChild(
+        dom.svgLayer.appendChild(
           createSvg("line", {
             x1: xP,
             y1: BEAM_TOP + 14,
@@ -1057,7 +1069,7 @@
           })
         );
         if (xP - X_LEFT > 24) {
-          layer.appendChild(
+          dom.svgLayer.appendChild(
             createSvg(
               "text",
               {
@@ -1087,56 +1099,45 @@
         return String.raw`${mag}\,\text{kN}\;${dir}`;
       }
 
-      function solveBeam() {
-        const w = Number.parseFloat(byId("input-w").value);
-        const P = Number.parseFloat(byId("input-P").value);
-        const a = Number.parseFloat(byId("input-a").value);
-        const L = Number.parseFloat(byId("input-L").value);
-
-        const errorEl = byId("error-msg");
-        const stepsEl = byId("steps-list");
-        const summaryEl = byId("load-summary");
-        const resAx = byId("res-Ax");
-        const resAy = byId("res-Ay");
-        const resBy = byId("res-By");
-
-        let err = "";
+      function validateInputs(w, P, a, L) {
         if (!Number.isFinite(w) || !Number.isFinite(P) || !Number.isFinite(a) || !Number.isFinite(L)) {
-          err = "Enter valid numbers for w, P, a, and L.";
-        } else if (L <= 0) {
-          err = "Beam span L must be greater than 0 m.";
-        } else if (w < 0 || P < 0) {
-          err = "Loads w and P must be 0 or greater.";
-        } else if (a < 0 || a > L) {
-          err = "Distance a must be between 0 m and span L.";
+          return "Enter valid numbers for w, P, a, and L.";
         }
+        if (L <= 0) return "Beam span L must be greater than 0 m.";
+        if (w < 0 || P < 0) return "Loads w and P must be 0 or greater.";
+        if (a < 0 || a > L) return "Distance a must be between 0 m and span L.";
+        return "";
+      }
 
+      function solveBeam() {
+        const w = Number.parseFloat(dom.inputW.value);
+        const P = Number.parseFloat(dom.inputP.value);
+        const a = Number.parseFloat(dom.inputA.value);
+        const L = Number.parseFloat(dom.inputL.value);
+
+        const err = validateInputs(w, P, a, L);
         if (err) {
-          errorEl.textContent = err;
-          errorEl.classList.add("is-visible");
-          stepsEl.replaceChildren();
-          resAx.textContent = "—";
-          resAy.textContent = "—";
-          resBy.textContent = "—";
+          dom.errorEl.textContent = err;
+          dom.errorEl.classList.add("is-visible");
+          dom.stepsEl.replaceChildren();
+          dom.resAx.textContent = "—";
+          dom.resAy.textContent = "—";
+          dom.resBy.textContent = "—";
           latestState = { valid: false };
-          updateDiagram({ w, P, a, L, WR: 0, xBar: 0, Ay: 0, By: 0, valid: false });
+          clearDiagram(L);
           return;
         }
 
-        errorEl.classList.remove("is-visible");
+        dom.errorEl.classList.remove("is-visible");
 
         const WR = clean(w * L);
         const xBar = clean(L / 2);
         const momentCW = clean(WR * xBar + P * a);
-        const Ax = 0;
         const By = clean(momentCW / L);
         const Ay = clean(WR + P - By);
         const checkSum = clean(Ay + By - (WR + P));
 
-        updateDiagram({ w, P, a, L, WR, xBar, Ay, By, valid: true });
-
-        summaryEl.innerHTML = String.raw`Resultant UDL: $W_R = wL = ${fmt(WR)}\,\text{kN}$ at $\bar{x} = \dfrac{L}{2} = ${fmt(xBar)}\,\text{m}$ from $A$; Point load: $P = ${fmt(P)}\,\text{kN}$ at $a = ${fmt(a)}\,\text{m}$ from $A$.`;
-        renderMath(summaryEl);
+        updateDiagram({ w, P, a, L, WR, xBar, Ay, By });
 
         const wStr = fmt(w);
         const pStr = fmt(P);
@@ -1152,6 +1153,9 @@
         const byArrow = Math.abs(By) < EPS ? "" : By > 0 ? String.raw`\;\uparrow` : String.raw`\;\downarrow`;
         const ayArrow = Math.abs(Ay) < EPS ? "" : Ay > 0 ? String.raw`\;\uparrow` : String.raw`\;\downarrow`;
 
+        dom.summaryEl.innerHTML = String.raw`Resultant UDL: $W_R = wL = ${wrStr}\,\text{kN}$ at $\bar{x} = \dfrac{L}{2} = ${xBarStr}\,\text{m}$ from $A$; Point load: $P = ${pStr}\,\text{kN}$ at $a = ${aStr}\,\text{m}$ from $A$.`;
+        renderMath(dom.summaryEl);
+
         const steps = [
           String.raw`<span class="step-badge">Step 1</span> Equivalent UDL resultant: $W_R = w L = ${wStr} \times ${lStr} = \mathbf{${wrStr}\,\text{kN}\;\downarrow}$ acting at midspan $\bar{x} = \dfrac{L}{2} = \dfrac{${lStr}}{2} = \mathbf{${xBarStr}\,\text{m}}$ from $A$.`,
           String.raw`<span class="step-badge">Step 2</span> $\sum F_x = 0 \; (\rightarrow +): \quad \mathbf{A_x = 0.00\,\text{kN}}$ (no horizontal applied loads).`,
@@ -1160,16 +1164,13 @@
           String.raw`<span class="step-badge">Check</span> $\sum F_y = A_y + B_y - W_R - P = ${ayStr} + ${byStr} - ${wrStr} - ${pStr} = \mathbf{${chkStr}\,\text{kN}} \approx 0 \;\checkmark$`
         ];
 
-        stepsEl.innerHTML = steps.map((item) => `<li>${item}</li>`).join("");
-        renderMath(stepsEl);
-        requestAnimationFrame(() => renderMath(stepsEl));
+        dom.stepsEl.innerHTML = steps.map((item) => `<li>${item}</li>`).join("");
+        renderMath(dom.stepsEl);
 
-        resAx.innerHTML = `$${String.raw`0.00\,\text{kN}$`}`;
-        resAy.innerHTML = `$${formatReactionWithArrow(Ay)}$`;
-        resBy.innerHTML = `$${formatReactionWithArrow(By)}$`;
-        renderMath(resAx.parentElement);
-        renderMath(resAy.parentElement);
-        renderMath(resBy.parentElement);
+        dom.resAx.innerHTML = String.raw`$0.00\,\text{kN}$`;
+        dom.resAy.innerHTML = `$${formatReactionWithArrow(Ay)}$`;
+        dom.resBy.innerHTML = `$${formatReactionWithArrow(By)}$`;
+        renderMath(dom.resultsGrid);
       }
 
       function getFallbackSolversUrl() {
@@ -1186,18 +1187,15 @@
       function hasSafeReferrer() {
         if (!document.referrer) return false;
         try {
-          const refUrl = new URL(document.referrer);
-          return refUrl.origin === window.location.origin;
+          return new URL(document.referrer).origin === window.location.origin;
         } catch (_) {
           return false;
         }
       }
 
       function initBackButton() {
-        const backBtn = byId("goBackBtn");
-        if (!backBtn) return;
-
-        backBtn.addEventListener("click", () => {
+        if (!dom.backBtn) return;
+        dom.backBtn.addEventListener("click", () => {
           if (hasSafeReferrer() && window.history.length > 1) {
             window.history.back();
           } else {
@@ -1210,8 +1208,7 @@
         initBackButton();
         initStaticDiagram();
 
-        ["input-w", "input-P", "input-a", "input-L"].forEach((id) => {
-          const el = byId(id);
+        [dom.inputW, dom.inputP, dom.inputA, dom.inputL].forEach((el) => {
           el.addEventListener("input", solveBeam);
           el.addEventListener("change", solveBeam);
         });
