@@ -189,18 +189,18 @@ textarea {
   letter-spacing: 0.01em;
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: transform 0.15s ease-out, background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out, box-shadow 0.15s ease-out;
+  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-btn:hover {
   border-color: var(--yellow-accent);
   background: var(--navy-light);
-  box-shadow: 0 2px 8px rgba(6, 17, 32, 0.35);
+  box-shadow: 0 2px 8px rgba(6, 17, 32, 0.32);
 }
 
-.nav-btn:active {
-  transform: translateY(1px);
-  box-shadow: 0 1px 3px rgba(6, 17, 32, 0.4);
+.nav-btn:active,
+.nav-btn.active:active {
+  box-shadow: 0 1px 3px rgba(6, 17, 32, 0.35);
 }
 
 .nav-btn.active {
@@ -210,14 +210,7 @@ textarea {
   font-weight: 700;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 2px 8px rgba(6, 17, 32, 0.3);
-}
-
-.nav-btn.active:active {
-  transform: translateY(1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 1px 3px rgba(6, 17, 32, 0.35);
+    0 2px 8px rgba(6, 17, 32, 0.28);
 }
 
 /* ==========================================================================
@@ -260,7 +253,7 @@ textarea {
   font-size: 0.94rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.15s ease-out, background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out, box-shadow 0.15s ease-out;
+  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .course-tab:hover {
@@ -270,7 +263,6 @@ textarea {
 }
 
 .course-tab:active {
-  transform: translateY(1px);
   box-shadow: none;
 }
 
@@ -307,7 +299,7 @@ textarea {
 @keyframes viewEnter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(2px);
   }
   to {
     opacity: 1;
@@ -322,7 +314,10 @@ textarea {
 
 .view-section.active {
   display: block;
-  animation: viewEnter 0.16s ease-out both;
+}
+
+.view-section.active.view-enter {
+  animation: viewEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* ==========================================================================
@@ -437,16 +432,15 @@ textarea {
     inset 0 1px 0 var(--white),
     0 8px 22px rgba(10, 25, 47, 0.08),
     0 1px 3px rgba(10, 25, 47, 0.05);
-  transition: border-color 0.17s ease-out, box-shadow 0.17s ease-out, transform 0.17s ease-out;
+  transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .profile-card:hover {
   border-color: var(--navy-light);
-  transform: translateY(-2px);
   box-shadow:
     inset 0 1px 0 var(--white),
-    0 16px 32px rgba(10, 25, 47, 0.12),
-    0 3px 8px rgba(10, 25, 47, 0.06);
+    0 12px 24px rgba(10, 25, 47, 0.1),
+    0 3px 8px rgba(10, 25, 47, 0.05);
 }
 
 .profile-header {
@@ -530,16 +524,11 @@ textarea {
   background-color: var(--navy-dark);
   border: 2px solid transparent;
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.12);
-  transition: background-color 0.16s ease-out, border-color 0.16s ease-out, box-shadow 0.16s ease-out, transform 0.16s ease-out;
+  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .profile-link:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(10, 25, 47, 0.14);
-}
-
-.profile-link:active {
-  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(10, 25, 47, 0.12);
 }
 
 .profile-link:focus-visible {
@@ -762,7 +751,7 @@ textarea {
   padding: 15px 18px;
   cursor: pointer;
   display: block;
-  transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+  transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .module-item:hover {
@@ -816,7 +805,7 @@ textarea {
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.1);
-  transition: transform 0.15s ease-out, background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out, box-shadow 0.15s ease-out;
+  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .btn-primary {
@@ -829,12 +818,11 @@ textarea {
   background: var(--yellow-accent);
   border-color: var(--yellow-accent);
   color: var(--navy-dark);
-  box-shadow: 0 4px 10px rgba(10, 25, 47, 0.14);
+  box-shadow: 0 3px 8px rgba(10, 25, 47, 0.12);
 }
 
 .btn-primary:active {
-  transform: translateY(1px);
-  box-shadow: 0 1px 3px rgba(10, 25, 47, 0.18);
+  box-shadow: 0 1px 2px rgba(10, 25, 47, 0.14);
 }
 
 .btn-secondary {
@@ -845,12 +833,11 @@ textarea {
 
 .btn-secondary:hover {
   background: var(--hover-tint);
-  box-shadow: 0 4px 10px rgba(10, 25, 47, 0.1);
+  box-shadow: 0 3px 8px rgba(10, 25, 47, 0.08);
 }
 
 .btn-secondary:active {
-  transform: translateY(1px);
-  box-shadow: 0 1px 2px rgba(10, 25, 47, 0.12);
+  box-shadow: 0 1px 2px rgba(10, 25, 47, 0.1);
 }
 
 .solver-open-btn {
@@ -865,12 +852,11 @@ textarea {
   background: var(--yellow-accent);
   border-color: var(--yellow-accent);
   color: var(--navy-dark);
-  box-shadow: 0 4px 12px rgba(10, 25, 47, 0.16);
+  box-shadow: 0 3px 9px rgba(10, 25, 47, 0.13);
 }
 
 .solver-open-btn:active {
-  transform: translateY(1px);
-  box-shadow: 0 1px 3px rgba(10, 25, 47, 0.2);
+  box-shadow: 0 1px 2px rgba(10, 25, 47, 0.16);
 }
 
 .formula-grid,
@@ -984,7 +970,7 @@ textarea {
   box-shadow:
     inset 0 1px 0 var(--white),
     0 6px 18px rgba(10, 25, 47, 0.06);
-  transition: transform 0.16s ease-out, border-color 0.16s ease-out, border-top-color 0.16s ease-out, box-shadow 0.16s ease-out;
+  transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-top-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .calc-card:hover,
@@ -993,19 +979,17 @@ textarea {
 .solver-hub-card:focus-within {
   border-color: var(--navy-light);
   border-top-color: var(--yellow-hover);
-  transform: translateY(-2px);
   box-shadow:
     inset 0 1px 0 var(--white),
-    0 14px 28px rgba(10, 25, 47, 0.14),
-    0 3px 8px rgba(10, 25, 47, 0.08);
+    0 10px 22px rgba(10, 25, 47, 0.1),
+    0 2px 6px rgba(10, 25, 47, 0.06);
 }
 
 .calc-card:active,
 .solver-hub-card:active {
-  transform: translateY(0);
   box-shadow:
     inset 0 1px 0 var(--white),
-    0 5px 12px rgba(10, 25, 47, 0.1);
+    0 5px 12px rgba(10, 25, 47, 0.08);
 }
 
 .calc-header {
