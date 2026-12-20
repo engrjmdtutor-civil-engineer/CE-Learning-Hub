@@ -596,7 +596,6 @@
               <rect x="65" y="108" width="290" height="16" rx="1.5" fill="url(#steelBeamGrad)" stroke="#0a192f" stroke-width="1.8" />
               <line x1="66" y1="110.5" x2="354" y2="110.5" stroke="#ffffff" stroke-width="1.2" opacity="0.7" />
               <line x1="66" y1="121.5" x2="354" y2="121.5" stroke="#475569" stroke-width="1" opacity="0.55" />
-              <!-- Rivets at supports -->
               <circle cx="71" cy="116" r="1.6" fill="#0a192f" />
               <circle cx="349" cy="116" r="1.6" fill="#0a192f" />
             </g>
@@ -726,9 +725,18 @@
       const BEAM_SPAN = 290;
       const BEAM_Y = 110;
       const LOAD_LEN = 80;
+      const DEG_TO_RAD = Math.PI / 180;
 
-      const byId = (id) => document.getElementById(id);
+      const KATEX_OPTIONS = {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      };
 
+      const dom = {};
+      let activeHotspotKey = null;
       let latestState = {
         P: 20,
         thetaDeg: 60,
@@ -741,17 +749,39 @@
         By: 7.189,
         valid: true
       };
-      let activeHotspotKey = null;
+
+      function cacheDom() {
+        const ids = [
+          "goBackBtn",
+          "inspectorText",
+          "beam-P",
+          "beam-theta",
+          "beam-a",
+          "beam-L",
+          "beam-error",
+          "beam-steps",
+          "out-Ax",
+          "out-Ay",
+          "out-By",
+          "load-line",
+          "load-arrow",
+          "load-anchor",
+          "load-label",
+          "angle-label",
+          "dim-a-line",
+          "dim-a-ext",
+          "dim-a-label"
+        ];
+        ids.forEach((id) => {
+          dom[id] = document.getElementById(id);
+        });
+        dom.resultsPanel = document.querySelector(".results-panel");
+        dom.hotspots = Array.from(document.querySelectorAll(".svg-hotspot"));
+      }
 
       function renderMath(targetEl) {
         if (!targetEl || typeof window.renderMathInElement !== "function") return;
-        window.renderMathInElement(targetEl, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "$", right: "$", display: false }
-          ],
-          throwOnError: false
-        });
+        window.renderMathInElement(targetEl, KATEX_OPTIONS);
       }
 
       function formatHotspotMessage(key) {
@@ -776,18 +806,17 @@
       }
 
       function updateInspector() {
-        const inspectorEl = byId("inspectorText");
-        if (!inspectorEl) return;
-        inspectorEl.textContent = formatHotspotMessage(activeHotspotKey);
+        if (dom.inspectorText) {
+          dom.inspectorText.textContent = formatHotspotMessage(activeHotspotKey);
+        }
       }
 
       function initInteractiveDiagram() {
-        const hotspots = document.querySelectorAll(".svg-hotspot");
-        hotspots.forEach((el) => {
+        dom.hotspots.forEach((el) => {
           const key = el.getAttribute("data-info");
           const activate = () => {
             activeHotspotKey = key;
-            hotspots.forEach((node) => node.classList.toggle("is-active", node === el));
+            dom.hotspots.forEach((node) => node.classList.toggle("is-active", node === el));
             updateInspector();
           };
           el.addEventListener("click", activate);
@@ -806,17 +835,17 @@
         const th = Math.min(Math.max(Number.isFinite(thetaDeg) ? thetaDeg : 60, 0), 90);
 
         const px = BEAM_X0 + BEAM_SPAN * (aSafe / Lsafe);
-        const rad = (th * Math.PI) / 180;
+        const rad = th * DEG_TO_RAD;
         const cos = Math.cos(rad);
         const sin = Math.sin(rad);
 
         const sx = px + LOAD_LEN * cos;
         const sy = BEAM_Y - LOAD_LEN * sin;
 
-        byId("load-line").setAttribute("x1", sx.toFixed(1));
-        byId("load-line").setAttribute("y1", sy.toFixed(1));
-        byId("load-line").setAttribute("x2", px.toFixed(1));
-        byId("load-line").setAttribute("y2", BEAM_Y.toFixed(1));
+        dom["load-line"].setAttribute("x1", sx.toFixed(1));
+        dom["load-line"].setAttribute("y1", sy.toFixed(1));
+        dom["load-line"].setAttribute("x2", px.toFixed(1));
+        dom["load-line"].setAttribute("y2", BEAM_Y.toFixed(1));
 
         const bcx = px + 12 * cos;
         const bcy = BEAM_Y - 12 * sin;
@@ -824,65 +853,79 @@
         const c1y = bcy + 4 * cos;
         const c2x = bcx - 4 * sin;
         const c2y = bcy - 4 * cos;
-        byId("load-arrow").setAttribute(
+        dom["load-arrow"].setAttribute(
           "points",
           `${px.toFixed(1)},${BEAM_Y.toFixed(1)} ${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)}`
         );
 
-        const anchor = byId("load-anchor");
-        if (anchor) {
-          anchor.setAttribute("cx", px.toFixed(1));
-          anchor.setAttribute("cy", BEAM_Y.toFixed(1));
+        if (dom["load-anchor"]) {
+          dom["load-anchor"].setAttribute("cx", px.toFixed(1));
+          dom["load-anchor"].setAttribute("cy", BEAM_Y.toFixed(1));
         }
 
-        byId("load-label").setAttribute("x", (sx + 5).toFixed(1));
-        byId("load-label").setAttribute("y", (sy - 3).toFixed(1));
-        byId("angle-label").textContent = `${th.toFixed(0)}°`;
+        dom["load-label"].setAttribute("x", (sx + 5).toFixed(1));
+        dom["load-label"].setAttribute("y", (sy - 3).toFixed(1));
+        dom["angle-label"].textContent = `${th.toFixed(0)}°`;
 
-        byId("dim-a-line").setAttribute("x2", px.toFixed(1));
-        byId("dim-a-ext").setAttribute("x1", px.toFixed(1));
-        byId("dim-a-ext").setAttribute("x2", px.toFixed(1));
-        byId("dim-a-label").setAttribute("x", ((BEAM_X0 + px) / 2 - 14).toFixed(1));
+        dom["dim-a-line"].setAttribute("x2", px.toFixed(1));
+        dom["dim-a-ext"].setAttribute("x1", px.toFixed(1));
+        dom["dim-a-ext"].setAttribute("x2", px.toFixed(1));
+        dom["dim-a-label"].setAttribute("x", ((BEAM_X0 + px) / 2 - 14).toFixed(1));
+      }
+
+      function readInputs() {
+        const P = Number.parseFloat(dom["beam-P"].value);
+        const thetaDeg = Number.parseFloat(dom["beam-theta"].value);
+        const a = Number.parseFloat(dom["beam-a"].value);
+        const L = Number.parseFloat(dom["beam-L"].value);
+
+        const valid =
+          Number.isFinite(P) &&
+          Number.isFinite(thetaDeg) &&
+          Number.isFinite(a) &&
+          Number.isFinite(L) &&
+          P >= 0 &&
+          thetaDeg >= 0 &&
+          thetaDeg <= 90 &&
+          L > 0 &&
+          a >= 0 &&
+          a <= L;
+
+        return { P, thetaDeg, a, L, valid };
+      }
+
+      function setFinalReactions(Ax, Ay, By) {
+        const entries = [
+          ["out-Ax", Ax, Ax >= 0 ? "\\rightarrow" : "\\leftarrow"],
+          ["out-Ay", Ay, Ay >= 0 ? "\\uparrow" : "\\downarrow"],
+          ["out-By", By, By >= 0 ? "\\uparrow" : "\\downarrow"]
+        ];
+        entries.forEach(([id, val, arrow]) => {
+          dom[id].textContent =
+            val === null ? "—" : String.raw`$${Math.abs(val).toFixed(2)}\,\mathrm{kN}\;${arrow}$`;
+        });
       }
 
       function solveBeam() {
-        const P = Number.parseFloat(byId("beam-P").value);
-        const thetaDeg = Number.parseFloat(byId("beam-theta").value);
-        const a = Number.parseFloat(byId("beam-a").value);
-        const L = Number.parseFloat(byId("beam-L").value);
-        const errorBox = byId("beam-error");
-        const stepsList = byId("beam-steps");
-        const resultsPanel = document.querySelector(".results-panel");
+        const { P, thetaDeg, a, L, valid } = readInputs();
+        const errorBox = dom["beam-error"];
+        const stepsList = dom["beam-steps"];
 
-        if (
-          !Number.isFinite(P) ||
-          !Number.isFinite(thetaDeg) ||
-          !Number.isFinite(a) ||
-          !Number.isFinite(L) ||
-          P < 0 ||
-          thetaDeg < 0 ||
-          thetaDeg > 90 ||
-          L <= 0 ||
-          a < 0 ||
-          a > L
-        ) {
+        if (!valid) {
           latestState.valid = false;
           updateInspector();
           errorBox.classList.add("is-visible");
           renderMath(errorBox);
           stepsList.replaceChildren();
-          byId("out-Ax").textContent = "—";
-          byId("out-Ay").textContent = "—";
-          byId("out-By").textContent = "—";
+          setFinalReactions(null, null, null);
           return;
         }
 
         errorBox.classList.remove("is-visible");
 
-        const thetaRad = thetaDeg * (Math.PI / 180);
+        const thetaRad = thetaDeg * DEG_TO_RAD;
         const Px = P * Math.cos(thetaRad);
         const Py = P * Math.sin(thetaRad);
-
         const Ax = Px;
         const momentPyAboutA = Py * a;
         const By = momentPyAboutA / L;
@@ -918,15 +961,8 @@
         });
         stepsList.replaceChildren(...items);
 
-        const axArrow = Ax >= 0 ? "\\rightarrow" : "\\leftarrow";
-        const ayArrow = Ay >= 0 ? "\\uparrow" : "\\downarrow";
-        const byArrow = By >= 0 ? "\\uparrow" : "\\downarrow";
-
-        byId("out-Ax").textContent = String.raw`$${Math.abs(Ax).toFixed(2)}\,\mathrm{kN}\;${axArrow}$`;
-        byId("out-Ay").textContent = String.raw`$${Math.abs(Ay).toFixed(2)}\,\mathrm{kN}\;${ayArrow}$`;
-        byId("out-By").textContent = String.raw`$${Math.abs(By).toFixed(2)}\,\mathrm{kN}\;${byArrow}$`;
-
-        renderMath(resultsPanel);
+        setFinalReactions(Ax, Ay, By);
+        renderMath(dom.resultsPanel);
         updateDiagram(a, L, thetaDeg);
       }
 
@@ -941,7 +977,7 @@
       }
 
       function initBackButton() {
-        const backBtn = byId("goBackBtn");
+        const backBtn = dom.goBackBtn;
         if (!backBtn) return;
 
         backBtn.addEventListener("click", () => {
@@ -958,11 +994,12 @@
       }
 
       function init() {
+        cacheDom();
         initBackButton();
         initInteractiveDiagram();
 
         ["beam-P", "beam-theta", "beam-a", "beam-L"].forEach((id) => {
-          const el = byId(id);
+          const el = dom[id];
           el.addEventListener("input", solveBeam);
           el.addEventListener("change", solveBeam);
         });
