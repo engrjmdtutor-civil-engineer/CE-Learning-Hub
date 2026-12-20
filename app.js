@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     typeof COURSES === "object" && COURSES !== null && !Array.isArray(COURSES)
       ? COURSES
       : {};
-  const modules =
+  let modules =
     typeof MODULES_DATA !== "undefined" && Array.isArray(MODULES_DATA)
       ? MODULES_DATA
       : [];
@@ -39,14 +39,14 @@ document.addEventListener("DOMContentLoaded", () => {
       : [];
 
   const asMap = (ref) => (ref instanceof Map ? ref : null);
-  const moduleById =
+  let moduleById =
     typeof MODULES_BY_ID !== "undefined" && MODULES_BY_ID instanceof Map
       ? MODULES_BY_ID
       : new Map(modules.map((m) => [String(m.id), m]));
-  const modulesByCourse = asMap(
+  let modulesByCourse = asMap(
     typeof MODULES_BY_COURSE !== "undefined" ? MODULES_BY_COURSE : null
   );
-  const moduleSearchIndex = asMap(
+  let moduleSearchIndex = asMap(
     typeof MODULE_SEARCH_INDEX !== "undefined" ? MODULE_SEARCH_INDEX : null
   );
   const solversByCourse = asMap(
@@ -159,14 +159,20 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof refreshHubDataIndexes === "function") {
       refreshHubDataIndexes();
     }
-    if (typeof MODULES_DATA !== "undefined" && Array.isArray(MODULES_DATA)) {
-      for (let i = 0; i < MODULES_DATA.length; i += 1) {
-        const mod = MODULES_DATA[i];
-        if (mod && mod.id != null) {
-          moduleById.set(String(mod.id), mod);
-        }
-      }
-    }
+    modules =
+      typeof MODULES_DATA !== "undefined" && Array.isArray(MODULES_DATA)
+        ? MODULES_DATA
+        : [];
+    moduleById =
+      typeof MODULES_BY_ID !== "undefined" && MODULES_BY_ID instanceof Map
+        ? MODULES_BY_ID
+        : new Map(modules.map((module) => [String(module.id), module]));
+    modulesByCourse = asMap(
+      typeof MODULES_BY_COURSE !== "undefined" ? MODULES_BY_COURSE : null
+    );
+    moduleSearchIndex = asMap(
+      typeof MODULE_SEARCH_INDEX !== "undefined" ? MODULE_SEARCH_INDEX : null
+    );
   }
 
   // Deduplicated promise-cached loader/prefetcher for modules/<course>/ scripts
@@ -239,6 +245,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     externalModuleCache.set(key, promise);
     return promise;
+  }
+
+  function ensureCourseModulesLoaded() {
+    return Promise.all(
+      Object.keys(courseLabels).map((courseKey) => ensureCourseModuleLoaded(courseKey))
+    ).then(() => {
+      syncPrecomputedIndexes();
+    });
   }
 
   function getSafeSolverUrl(value) {
@@ -330,6 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { left: "\\(", right: "\\)", display: false },
     { left: "\\[", right: "\\]", display: true }
   ];
+  let katexAssetsPromise = null;
 
   function renderMath(targetEl) {
     if (typeof window.renderMathInElement === "function" && targetEl) {
@@ -338,6 +353,52 @@ document.addEventListener("DOMContentLoaded", () => {
         throwOnError: false
       });
     }
+  }
+
+  function ensureMathAssetsLoaded() {
+    if (typeof window.renderMathInElement === "function") {
+      return Promise.resolve(true);
+    }
+    if (katexAssetsPromise) return katexAssetsPromise;
+
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = "https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css";
+    stylesheet.crossOrigin = "anonymous";
+    const stylesheetPromise = new Promise((resolve) => {
+      stylesheet.onload = () => resolve(true);
+      stylesheet.onerror = () => {
+        console.error("Unable to load KaTeX styles.");
+        resolve(false);
+      };
+      document.head.appendChild(stylesheet);
+    });
+
+    const loadScript = (src) =>
+      new Promise((resolve) => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.crossOrigin = "anonymous";
+        script.onload = () => resolve(true);
+        script.onerror = () => {
+          console.error("Unable to load KaTeX script:", src);
+          resolve(false);
+        };
+        document.head.appendChild(script);
+      });
+
+    katexAssetsPromise = Promise.all([
+      stylesheetPromise,
+      loadScript("https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js")
+    ])
+      .then(() =>
+        loadScript(
+          "https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        )
+      )
+      .then(() => typeof window.renderMathInElement === "function");
+
+    return katexAssetsPromise;
   }
 
   // Render & cache KaTeX HTML per formula/module key so repeat switches avoid re-typesetting
@@ -687,13 +748,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (targetView === "formulas") {
       formulaAutoContinue = true;
-      ensureFormulaSheets(getFilteredModules());
+      Promise.all([ensureCourseModulesLoaded(), ensureMathAssetsLoaded()]).then(() => {
+        if (activeView === "formulas") {
+          ensureFormulaSheets(getFilteredModules());
+        }
+      });
     } else {
       cancelFormulaBatch();
       if (targetView === "lectures") {
-        ensureLecturesViewReady();
+        Promise.all([ensureCourseModulesLoaded(), ensureMathAssetsLoaded()]).then(() => {
+          if (activeView === "lectures") {
+            ensureLecturesViewReady();
+          }
+        });
       } else if (targetView === "calculators") {
-        ensureSolversViewReady();
+        ensureMathAssetsLoaded().then(() => {
+          if (activeView === "calculators") ensureSolversViewReady();
+        });
       } else if (targetView === "home" && !targetSection.dataset.mathRendered) {
         targetSection.dataset.mathRendered = "1";
         renderMath(targetSection);
@@ -1420,11 +1491,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (activeView === "lectures") {
-    ensureLecturesViewReady();
+    Promise.all([ensureCourseModulesLoaded(), ensureMathAssetsLoaded()]).then(() => {
+      if (activeView === "lectures") ensureLecturesViewReady();
+    });
   } else if (activeView === "formulas") {
-    ensureFormulaSheets(getFilteredModules());
+    Promise.all([ensureCourseModulesLoaded(), ensureMathAssetsLoaded()]).then(() => {
+      if (activeView === "formulas") ensureFormulaSheets(getFilteredModules());
+    });
   } else if (activeView === "calculators") {
-    ensureSolversViewReady();
+    ensureMathAssetsLoaded().then(() => {
+      if (activeView === "calculators") ensureSolversViewReady();
+    });
   } else {
     const homeEl = document.getElementById("view-home");
     if (homeEl && !homeEl.dataset.mathRendered) {

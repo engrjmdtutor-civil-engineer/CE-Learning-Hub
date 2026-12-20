@@ -44,14 +44,7 @@
     .solver-tabs-wrap{margin-bottom:18px}
   </style>
 
-  <!-- Non-render-blocking KaTeX CSS; JS executes deterministically via defer before app.js -->
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
-    crossorigin="anonymous"
-    media="print"
-    onload="this.media='all'"
-  />
+  <!-- KaTeX assets are loaded only when a view needs rendered equations. -->
   <noscript>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
   </noscript>
@@ -244,20 +237,9 @@
     </div>
   </footer>
 
-  <!-- KaTeX must execute before app.js -->
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <!-- 1) data.js defines MODULE_GROUPS and index builder -->
   <script defer src="data.js"></script>
-  <!-- 2) course files populate MODULE_GROUPS.<course> -->
-  <script defer src="modules/strength.js"></script>
-  <script defer src="modules/steel.js"></script>
-  <script defer src="modules/hydraulics.js"></script>
-  <script defer src="modules/statics.js"></script>
-  <script defer src="modules/theory.js"></script>
-  <script defer src="modules/concrete.js"></script>
-  <script defer src="modules/mstc.js"></script>
-  <!-- 3) app.js builds/reads indexes after all deferred module files execute -->
+  <!-- 2) app.js loads course data on demand via loadCourseModuleGroup() -->
   <script defer src="app.js"></script>
 
   <script>

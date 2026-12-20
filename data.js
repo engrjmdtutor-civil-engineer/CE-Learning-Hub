@@ -489,7 +489,10 @@ function loadCourseModuleGroup(courseKey) {
     document.querySelector(`script[src$="/${fallbackSrc}"]`);
 
   const promise = new Promise((resolve) => {
-    const finish = () => {
+    const finish = (event) => {
+      if (event?.type === "error") {
+        console.error(`Unable to load course module data for "${key}" from ${fallbackSrc}.`);
+      }
       refreshHubDataIndexes();
       resolve(Array.isArray(MODULE_GROUPS[key]) ? MODULE_GROUPS[key] : []);
     };
