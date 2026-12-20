@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const FORMULA_INITIAL_BATCH = 24;
   const FORMULA_CHUNK_SIZE = 24;
   const LARGE_PRINT_THRESHOLD = 40;
+  const SEARCH_DEBOUNCE_MS = 100;
 
   let selectedCourse = "all";
   let searchQuery = "";
@@ -42,6 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let formulaAutoContinue = true;
 
   // DOM Elements
+  const mainEl = document.querySelector("main");
   const navButtons = document.querySelectorAll(".nav-btn");
   const viewSections = document.querySelectorAll(".view-section");
   const courseTabsContainer = document.querySelector(".course-tabs");
@@ -99,6 +101,10 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
 
+  const prefersReducedMotion = () =>
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const getModuleFormulas = (moduleObj) =>
     Array.isArray(moduleObj?.formulas) ? moduleObj.formulas : [];
 
@@ -130,6 +136,30 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (error) {
       console.error("Ignoring invalid problem solver URL:", raw, error);
       return "#";
+    }
+  }
+
+  // Deduplicated same-origin solver route prefetching
+  const prefetchedSolverUrls = new Set();
+
+  function prefetchSolverUrl(rawHref) {
+    if (!rawHref || rawHref === "#") return;
+    try {
+      const targetUrl = new URL(rawHref, window.location.href);
+      if (targetUrl.origin !== window.location.origin) return;
+      if (!/\.html?$/i.test(targetUrl.pathname)) return;
+
+      const key = targetUrl.href;
+      if (prefetchedSolverUrls.has(key)) return;
+      prefetchedSolverUrls.add(key);
+
+      const link = document.createElement("link");
+      link.rel = "prefetch";
+      link.href = key;
+      link.as = "document";
+      document.head.appendChild(link);
+    } catch {
+      // Ignore malformed URLs
     }
   }
 
@@ -276,11 +306,45 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  function triggerViewEntrance(section) {
+    if (!section || prefersReducedMotion()) return;
+    section.classList.remove("view-enter");
+    // Force reflow so re-entering the same view replays the entrance transition.
+    void section.offsetWidth;
+    section.classList.add("view-enter");
+    window.clearTimeout(section._viewEnterTimer);
+    section._viewEnterTimer = window.setTimeout(() => {
+      section.classList.remove("view-enter");
+    }, 260);
+  }
+
+  function scrollToViewAnchor(section) {
+    const behavior = prefersReducedMotion() ? "instant" : "smooth";
+    const controlsBar = section?.querySelector(".controls-bar");
+    const anchor = controlsBar || mainEl;
+
+    if (anchor && anchor !== mainEl) {
+      const rect = anchor.getBoundingClientRect();
+      if (rect.top < 0) {
+        anchor.scrollIntoView({ behavior, block: "nearest" });
+        return;
+      }
+    }
+
+    if (mainEl) {
+      const mainTop = mainEl.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: Math.max(0, mainTop - 8), behavior });
+    } else {
+      window.scrollTo({ top: 0, behavior });
+    }
+  }
+
   // 1. Top View Switcher
-  function activateViewByName(targetView, { scrollToTop = false } = {}) {
+  function activateViewByName(targetView, { scrollToTop = false, animate = false } = {}) {
     const targetSection = document.getElementById(`view-${targetView}`);
     if (!targetSection) return false;
 
+    const viewChanged = activeView !== targetView;
     activeView = targetView;
 
     navButtons.forEach((b) => {
@@ -290,8 +354,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     viewSections.forEach((section) => {
-      section.classList.toggle("active", section === targetSection);
+      const isActive = section === targetSection;
+      section.classList.toggle("active", isActive);
+      if (!isActive) section.classList.remove("view-enter");
     });
+
+    if (animate || viewChanged) {
+      triggerViewEntrance(targetSection);
+    }
 
     if (targetView === "formulas") {
       formulaAutoContinue = true;
@@ -308,7 +378,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (scrollToTop) {
-      window.scrollTo({ top: 0, behavior: "instant" });
+      scrollToViewAnchor(targetSection);
     }
     return true;
   }
@@ -316,11 +386,12 @@ document.addEventListener("DOMContentLoaded", () => {
   navButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       if (!btn.dataset.view) return;
-      const nextHash = `#view-${btn.dataset.view}`;
+      const viewName = btn.dataset.view;
+      const nextHash = `#view-${viewName}`;
       if (window.location.hash !== nextHash) {
-        window.location.hash = `view-${btn.dataset.view}`;
+        window.location.hash = nextHash;
       } else {
-        activateViewByName(btn.dataset.view);
+        activateViewByName(viewName, { scrollToTop: true, animate: true });
       }
     });
   });
@@ -328,7 +399,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("hashchange", () => {
     const hash = window.location.hash.replace(/^#/, "");
     if (hash.startsWith("view-")) {
-      activateViewByName(hash.slice(5), { scrollToTop: true });
+      activateViewByName(hash.slice(5), { scrollToTop: true, animate: true });
     }
   });
 
@@ -373,7 +444,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. Keyword Search (debounced)
+  // 3. Keyword Search (lightly debounced)
   let searchTimer = null;
   let solverSearchTimer = null;
 
@@ -385,7 +456,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (nextQuery === searchQuery) return;
         searchQuery = nextQuery;
         renderForFilterChange();
-      }, 150);
+      }, SEARCH_DEBOUNCE_MS);
     });
   }
 
@@ -694,6 +765,17 @@ document.addEventListener("DOMContentLoaded", () => {
   let selectedSolverCourse = "all";
   let solverSearchQuery = "";
 
+  if (solverCardsContainerEl && !solverCardsContainerEl.dataset.prefetchBound) {
+    solverCardsContainerEl.dataset.prefetchBound = "1";
+    const handleSolverPrefetch = (event) => {
+      const target = event.target?.closest?.(".calc-card a[href], a.solver-open-btn[href]");
+      if (!target || !solverCardsContainerEl.contains(target)) return;
+      prefetchSolverUrl(target.getAttribute("href"));
+    };
+    solverCardsContainerEl.addEventListener("pointerenter", handleSolverPrefetch, true);
+    solverCardsContainerEl.addEventListener("focusin", handleSolverPrefetch);
+  }
+
   if (solverSearchInputEl) {
     solverSearchInputEl.addEventListener("input", () => {
       clearTimeout(solverSearchTimer);
@@ -702,7 +784,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (next === solverSearchQuery) return;
         solverSearchQuery = next;
         renderSolverCards();
-      }, 150);
+      }, SEARCH_DEBOUNCE_MS);
     });
   }
 
@@ -803,7 +885,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
             <a href="${esc(
               getSafeSolverUrl(solver.url)
-            )}" class="btn-primary"${targetAttr}>Open Solver</a>
+            )}" class="btn-primary solver-open-btn"${targetAttr}>Open Solver</a>
           </article>
         `;
       })
