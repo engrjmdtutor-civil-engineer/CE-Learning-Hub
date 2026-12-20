@@ -341,6 +341,3 @@ function refreshHubDataIndexes() {
 document.addEventListener("DOMContentLoaded", () => {
   refreshHubDataIndexes();
 });
-```[cite: 1]
-
-If you'd like the typography and contrast pass applied to the actual UI, paste your CSS/HTML (or add it as a notebook source) and I'll update it directly.
