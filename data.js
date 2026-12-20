@@ -8,8 +8,42 @@ const COURSES = {
   mstc: "MSTC"
 };
 
-// Course files (e.g., modules/strength.js) assign MODULE_GROUPS.strength = [ ... ];
+// Canonical directory pointers for modules/<course>/ payloads (preserved alongside legacy script fallbacks)
+const COURSE_MODULE_PATHS = Object.freeze({
+  strength: "modules/strength-of-materials/",
+  steel: "modules/steel-design/",
+  hydraulics: "modules/hydraulics/",
+  statics: "modules/statics/",
+  theory: "modules/theory-of-structures/",
+  concrete: "modules/reinforced-concrete/",
+  mstc: "modules/mstc/"
+});
+
+const COURSE_SCRIPT_FALLBACKS = Object.freeze({
+  strength: "modules/strength.js",
+  steel: "modules/steel.js",
+  hydraulics: "modules/hydraulics.js",
+  statics: "modules/statics.js",
+  theory: "modules/theory.js",
+  concrete: "modules/concrete.js",
+  mstc: "modules/mstc.js"
+});
+
+// Course files (e.g., modules/strength.js or modules/strength-of-materials/) assign MODULE_GROUPS.strength = [ ... ];
 const MODULE_GROUPS = {};
+
+// Deduplicated promise/cache hooks shared with app.js
+const COURSE_MODULE_PROMISES = new Map();
+const SOLVER_ROUTE_PROMISES = new Map();
+const COURSE_PAYLOAD_CACHE = new Map();
+
+const COURSES_BY_ID = new Map(Object.entries(COURSES));
+const COURSE_SEARCH_INDEX = new Map(
+  Object.entries(COURSES).map(([id, label]) => [
+    id,
+    `${id} ${label}`.toLowerCase()
+  ])
+);
 
 const SOLVERS_DATA = [
   {
@@ -307,31 +341,119 @@ let SOLVERS_BY_COURSE;
 let MODULE_SEARCH_INDEX;
 let SOLVER_SEARCH_INDEX;
 let _indexedModuleGroupCount = -1;
+let _indexedModuleGroupSignature = "";
+
+function getModuleGroupsSignature(groupsObj) {
+  if (typeof groupsObj !== "object" || groupsObj === null) return "";
+  const keys = Object.keys(groupsObj).sort();
+  return keys
+    .map((key) => {
+      const arr = groupsObj[key];
+      return `${key}:${Array.isArray(arr) ? arr.length : 0}`;
+    })
+    .join("|");
+}
+
+function getCourseCacheKey(courseKey) {
+  const key = String(courseKey || "all").trim() || "all";
+  const dir = COURSE_MODULE_PATHS[key] || `modules/${key}/`;
+  const list = Array.isArray(MODULE_GROUPS?.[key]) ? MODULE_GROUPS[key] : null;
+  const count = list ? list.length : 0;
+  return `${key}::${dir}::${count}`;
+}
+
+function getModuleCacheKey(moduleObjOrId) {
+  const mod =
+    typeof moduleObjOrId === "object" && moduleObjOrId !== null
+      ? moduleObjOrId
+      : MODULES_BY_ID?.get(String(moduleObjOrId ?? ""));
+  if (!mod) return `module::${String(moduleObjOrId ?? "")}`;
+  const formulaCount = Array.isArray(mod.formulas) ? mod.formulas.length : 0;
+  return `module::${mod.course || ""}::${mod.id}::${mod.youtubeId || ""}::${formulaCount}`;
+}
+
+function getSolverCacheKey(solverOrId) {
+  const solver =
+    typeof solverOrId === "object" && solverOrId !== null
+      ? solverOrId
+      : SOLVERS_BY_ID?.get(String(solverOrId ?? ""));
+  if (!solver) return `solver::${String(solverOrId ?? "")}`;
+  return `solver::${solver.course || ""}::${solver.id}::${solver.url || ""}`;
+}
+
+function getCourseById(courseId) {
+  const key = String(courseId ?? "").trim();
+  return COURSES_BY_ID.get(key) || null;
+}
+
+function getModuleById(moduleId) {
+  const key = String(moduleId ?? "").trim();
+  return MODULES_BY_ID?.get(key) || null;
+}
+
+function getModulesByCourse(courseKey) {
+  const key = String(courseKey ?? "all").trim();
+  if (!key || key === "all") return MODULES_DATA;
+  return MODULES_BY_COURSE?.get(key) || [];
+}
+
+function getSolversByCourse(courseKey) {
+  const key = String(courseKey ?? "all").trim();
+  if (!key || key === "all") return SOLVERS_DATA;
+  return SOLVERS_BY_COURSE?.get(key) || [];
+}
 
 function refreshHubDataIndexes(force = false) {
-  const groups =
-    typeof MODULE_GROUPS === "object" && MODULE_GROUPS !== null
-      ? Object.values(MODULE_GROUPS).filter(Array.isArray)
-      : [];
+  const groupsObj =
+    typeof MODULE_GROUPS === "object" && MODULE_GROUPS !== null ? MODULE_GROUPS : {};
+  const groups = Object.values(groupsObj).filter(Array.isArray);
+  const signature = getModuleGroupsSignature(groupsObj);
 
-  if (!force && DATA_INDEXES && groups.length === _indexedModuleGroupCount) {
+  if (
+    !force &&
+    DATA_INDEXES &&
+    groups.length === _indexedModuleGroupCount &&
+    signature === _indexedModuleGroupSignature
+  ) {
     return DATA_INDEXES;
   }
 
   _indexedModuleGroupCount = groups.length;
+  _indexedModuleGroupSignature = signature;
   MODULES_DATA = groups.flat();
   DATA_INDEXES = buildDataIndexes(MODULES_DATA, SOLVERS_DATA);
+
+  Object.keys(groupsObj).forEach((courseKey) => {
+    if (Array.isArray(groupsObj[courseKey])) {
+      COURSE_PAYLOAD_CACHE.set(getCourseCacheKey(courseKey), groupsObj[courseKey]);
+    }
+  });
 
   const exported = {
     MODULES_DATA,
     DATA_INDEXES,
+    COURSES_BY_ID,
+    COURSE_SEARCH_INDEX,
+    COURSE_MODULE_PATHS,
+    COURSE_MODULE_PROMISES,
+    SOLVER_ROUTE_PROMISES,
+    COURSE_PAYLOAD_CACHE,
     DATA_BY_ID: DATA_INDEXES.allById,
     MODULES_BY_ID: DATA_INDEXES.modulesById,
     SOLVERS_BY_ID: DATA_INDEXES.solversById,
     MODULES_BY_COURSE: DATA_INDEXES.modulesByCourse,
     SOLVERS_BY_COURSE: DATA_INDEXES.solversByCourse,
     MODULE_SEARCH_INDEX: DATA_INDEXES.moduleSearchIndex,
-    SOLVER_SEARCH_INDEX: DATA_INDEXES.solverSearchIndex
+    SOLVER_SEARCH_INDEX: DATA_INDEXES.solverSearchIndex,
+    getCourseById,
+    getModuleById,
+    getModulesByCourse,
+    getSolversByCourse,
+    getCourseCacheKey,
+    getModuleCacheKey,
+    getSolverCacheKey,
+    loadCourseModuleGroup,
+    prefetchSolverEntry
   };
 
   DATA_BY_ID = exported.DATA_BY_ID;
@@ -344,6 +466,72 @@ function refreshHubDataIndexes(force = false) {
 
   Object.assign(window, exported);
   return DATA_INDEXES;
+}
+
+function loadCourseModuleGroup(courseKey) {
+  const key = String(courseKey ?? "").trim();
+  if (!key || key === "all" || !Object.prototype.hasOwnProperty.call(COURSES, key)) {
+    return Promise.resolve([]);
+  }
+
+  if (Array.isArray(MODULE_GROUPS[key])) {
+    refreshHubDataIndexes();
+    return Promise.resolve(MODULE_GROUPS[key]);
+  }
+
+  if (COURSE_MODULE_PROMISES.has(key)) {
+    return COURSE_MODULE_PROMISES.get(key);
+  }
+
+  const fallbackSrc = COURSE_SCRIPT_FALLBACKS[key] || `modules/${encodeURIComponent(key)}.js`;
+  const existingScript =
+    document.querySelector(`script[src="${fallbackSrc}"]`) ||
+    document.querySelector(`script[src$="/${fallbackSrc}"]`);
+
+  const promise = new Promise((resolve) => {
+    const finish = () => {
+      refreshHubDataIndexes();
+      resolve(Array.isArray(MODULE_GROUPS[key]) ? MODULE_GROUPS[key] : []);
+    };
+
+    if (existingScript) {
+      if (Array.isArray(MODULE_GROUPS[key])) {
+        finish();
+        return;
+      }
+      existingScript.addEventListener("load", finish, { once: true });
+      existingScript.addEventListener("error", finish, { once: true });
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = fallbackSrc;
+    script.defer = true;
+    script.dataset.moduleDir = COURSE_MODULE_PATHS[key] || `modules/${key}/`;
+    script.onload = finish;
+    script.onerror = finish;
+    document.head.appendChild(script);
+  });
+
+  COURSE_MODULE_PROMISES.set(key, promise);
+  return promise;
+}
+
+function prefetchSolverEntry(solverOrId) {
+  const solver =
+    typeof solverOrId === "object" && solverOrId !== null
+      ? solverOrId
+      : SOLVERS_BY_ID?.get(String(solverOrId ?? ""));
+  if (!solver || !solver.url) return Promise.resolve(null);
+
+  const key = getSolverCacheKey(solver);
+  if (SOLVER_ROUTE_PROMISES.has(key)) {
+    return SOLVER_ROUTE_PROMISES.get(key);
+  }
+
+  const promise = Promise.resolve(solver);
+  SOLVER_ROUTE_PROMISES.set(key, promise);
+  return promise;
 }
 
 document.addEventListener("DOMContentLoaded", () => {
