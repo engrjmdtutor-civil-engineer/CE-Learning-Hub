@@ -17,7 +17,6 @@
   <style>
     :root {
       --navy: #0a192f;
-      --navy-light: #112240;
       --yellow: #facc15;
       --yellow-soft: #fef9c3;
       --yellow-border: #eab308;
@@ -473,8 +472,6 @@
       border-radius: 10px;
       padding: 0.85rem 1.05rem;
       background: #ffffff;
-      position: static;
-      transform: none;
       overflow-wrap: anywhere;
       user-select: text;
     }
@@ -617,7 +614,7 @@
         <span class="brand-badge">ENGR. JMD</span>
         <div>
           <h1 class="brand-title">Average Shear Stress in a Wood Joint</h1>
-          <p class="brand-subtitle">Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Problem Solver</p>
+          <p class="brand-subtitle">Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
       <div class="header-actions">
@@ -714,7 +711,7 @@
         </div>
       </section>
 
-      <section class="results-section">
+      <section class="results-section" id="resultsSection">
         <h3 class="results-heading">Step-by-Step Equilibrium &amp; Shear Stress Solution</h3>
 
         <div class="steps-stack">
@@ -753,10 +750,20 @@
     (function () {
       "use strict";
 
+      const EPS = 1e-6;
       const PRESETS = {
         default: { P: 6, w: 150, La: 0.1, Lb: 0.125 },
         high: { P: 12, w: 150, La: 0.1, Lb: 0.125 },
         equal: { P: 6, w: 150, La: 0.12, Lb: 0.12 }
+      };
+
+      const KATEX_OPTS = {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false,
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
       };
 
       const el = {
@@ -767,6 +774,7 @@
         alert: document.getElementById("validationAlert"),
         svg: document.getElementById("jointSvg"),
         callout: document.getElementById("selectionCallout"),
+        resultsSection: document.getElementById("resultsSection"),
         step1: document.getElementById("step1Body"),
         step2: document.getElementById("step2Body"),
         step3: document.getElementById("step3Body"),
@@ -784,14 +792,7 @@
         if (!node) return;
         const attempt = (retries) => {
           if (typeof window.renderMathInElement === "function") {
-            window.renderMathInElement(node, {
-              delimiters: [
-                { left: "$$", right: "$$", display: true },
-                { left: "$", right: "$", display: false }
-              ],
-              throwOnError: false,
-              ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
-            });
+            window.renderMathInElement(node, KATEX_OPTS);
           } else if (retries > 0) {
             setTimeout(() => attempt(retries - 1), 60);
           }
@@ -802,19 +803,22 @@
       function fmt(n, d = 3) {
         const num = Number(n);
         if (!Number.isFinite(num)) return "—";
-        const s = num.toFixed(d);
-        return s.replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "");
+        return num.toFixed(d).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "");
+      }
+
+      function matchesPreset(preset, P, w, La, Lb) {
+        return Boolean(
+          preset &&
+          Math.abs(preset.P - P) < EPS &&
+          Math.abs(preset.w - w) < EPS &&
+          Math.abs(preset.La - La) < EPS &&
+          Math.abs(preset.Lb - Lb) < EPS
+        );
       }
 
       function syncPresetButtons(P, w, La, Lb) {
         el.presetBtns.forEach((btn) => {
-          const p = PRESETS[btn.dataset.preset];
-          const match =
-            p &&
-            Math.abs(p.P - P) < 1e-6 &&
-            Math.abs(p.w - w) < 1e-6 &&
-            Math.abs(p.La - La) < 1e-6 &&
-            Math.abs(p.Lb - Lb) < 1e-6;
+          const match = matchesPreset(PRESETS[btn.dataset.preset], P, w, La, Lb);
           btn.classList.toggle("is-active", match);
           btn.setAttribute("aria-pressed", match ? "true" : "false");
         });
@@ -826,20 +830,25 @@
         });
       }
 
+      function bindActivation(nodes, onActivate) {
+        nodes.forEach((node) => {
+          const run = () => onActivate(node.dataset.part);
+          node.addEventListener("click", run);
+          node.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              run();
+            }
+          });
+        });
+      }
+
       function validate(P, w, La, Lb) {
         const errs = [];
-        if (!Number.isFinite(P) || P < 0.1 || P > 500) {
-          errs.push(String.raw`$0.1 \le P \le 500\text{ kN}$`);
-        }
-        if (!Number.isFinite(w) || w < 10 || w > 1000) {
-          errs.push(String.raw`$10 \le w \le 1000\text{ mm}$`);
-        }
-        if (!Number.isFinite(La) || La < 0.02 || La > 0.5) {
-          errs.push(String.raw`$0.02 \le L_a \le 0.50\text{ m}$`);
-        }
-        if (!Number.isFinite(Lb) || Lb < 0.02 || Lb > 0.5) {
-          errs.push(String.raw`$0.02 \le L_b \le 0.50\text{ m}$`);
-        }
+        if (!Number.isFinite(P) || P < 0.1 || P > 500) errs.push(String.raw`$0.1 \le P \le 500\text{ kN}$`);
+        if (!Number.isFinite(w) || w < 10 || w > 1000) errs.push(String.raw`$10 \le w \le 1000\text{ mm}$`);
+        if (!Number.isFinite(La) || La < 0.02 || La > 0.5) errs.push(String.raw`$0.02 \le L_a \le 0.50\text{ m}$`);
+        if (!Number.isFinite(Lb) || Lb < 0.02 || Lb > 0.5) errs.push(String.raw`$0.02 \le L_b \le 0.50\text{ m}$`);
         return errs;
       }
 
@@ -864,7 +873,6 @@
       }
 
       function buildSchematic(state) {
-        if (!state) return;
         const { P, w, La, Lb, F, tauA, tauB } = state;
 
         const scale = 680;
@@ -1078,98 +1086,59 @@
           <text x="624" y="26" font-size="11.5" font-weight="600" fill="#475569" text-anchor="end">F = ${fmt(F, 2)} kN per shoulder</text>
         `;
 
-        el.svg.querySelectorAll(".interactive-el").forEach((node) => {
-          const activate = () => selectPart(node.dataset.part);
-          node.addEventListener("click", activate);
-          node.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              activate();
-            }
-          });
-        });
+        bindActivation(el.svg.querySelectorAll(".interactive-el"), selectPart);
       }
 
       function updateCallout(state) {
-        if (!state) return;
         const { P, w, wM, La, Lb, F, Aa, Ab, tauA, tauB } = state;
-        let html = "";
-        if (selectedPart === "planeA") {
-          html = String.raw`<strong>Plane $a\text{--}a$:</strong> $V_a = F = ${fmt(F, 2)}\text{ kN}, \quad A_a = (${fmt(La, 3)})(${fmt(wM, 3)}) = ${fmt(Aa, 5)}\text{ m}^2, \quad (\tau_a)_{\text{avg}} = ${fmt(tauA, 2)}\text{ kPa}$`;
-        } else if (selectedPart === "planeB") {
-          html = String.raw`<strong>Plane $b\text{--}b$:</strong> $V_b = F = ${fmt(F, 2)}\text{ kN}, \quad A_b = (${fmt(Lb, 3)})(${fmt(wM, 3)}) = ${fmt(Ab, 5)}\text{ m}^2, \quad (\tau_b)_{\text{avg}} = ${fmt(tauB, 2)}\text{ kPa}$`;
-        } else if (selectedPart === "innerMember") {
-          html = String.raw`<strong>Inner T-Member:</strong> $P = ${fmt(P, 2)}\text{ kN} \leftrightarrow 2F, \quad F = ${fmt(F, 2)}\text{ kN}$`;
-        } else if (selectedPart === "outerMember") {
-          html = String.raw`<strong>Outer Member:</strong> $w = ${fmt(w, 0)}\text{ mm} = ${fmt(wM, 3)}\text{ m}, \quad P = ${fmt(P, 2)}\text{ kN}$`;
-        } else {
-          html = String.raw`<strong>Applied Load:</strong> $P = ${fmt(P, 2)}\text{ kN}$`;
-        }
-        el.callout.innerHTML = html;
+        const callouts = {
+          planeA: String.raw`<strong>Plane $a\text{--}a$:</strong> $V_a = F = ${fmt(F, 2)}\text{ kN}, \quad A_a = (${fmt(La, 3)})(${fmt(wM, 3)}) = ${fmt(Aa, 5)}\text{ m}^2, \quad (\tau_a)_{\text{avg}} = ${fmt(tauA, 2)}\text{ kPa}$`,
+          planeB: String.raw`<strong>Plane $b\text{--}b$:</strong> $V_b = F = ${fmt(F, 2)}\text{ kN}, \quad A_b = (${fmt(Lb, 3)})(${fmt(wM, 3)}) = ${fmt(Ab, 5)}\text{ m}^2, \quad (\tau_b)_{\text{avg}} = ${fmt(tauB, 2)}\text{ kPa}$`,
+          innerMember: String.raw`<strong>Inner T-Member:</strong> $P = ${fmt(P, 2)}\text{ kN} \leftrightarrow 2F, \quad F = ${fmt(F, 2)}\text{ kN}$`,
+          outerMember: String.raw`<strong>Outer Member:</strong> $w = ${fmt(w, 0)}\text{ mm} = ${fmt(wM, 3)}\text{ m}, \quad P = ${fmt(P, 2)}\text{ kN}$`,
+          loadP: String.raw`<strong>Applied Load:</strong> $P = ${fmt(P, 2)}\text{ kN}$`
+        };
+        el.callout.innerHTML = callouts[selectedPart] || callouts.loadP;
         renderMathIn(el.callout);
       }
 
-      function buildStressElements(state) {
-        if (!state) return;
-        const { tauA, tauB } = state;
-        const aSel = selectedPart === "planeA" ? " is-selected" : "";
-        const bSel = selectedPart === "planeB" ? " is-selected" : "";
+      function renderStressElementBox(planeKey, label, color, tauValue, arrowCoords) {
+        const isSel = selectedPart === planeKey ? " is-selected" : "";
+        const gradId = planeKey === "planeA" ? "elemWoodA" : "elemWoodB";
+        const markerId = planeKey === "planeA" ? "stArrA" : "stArrB";
+        const [top, bot, left, right] = arrowCoords;
 
-        el.elementsRow.innerHTML = `
-          <div class="element-box${aSel}" data-part="planeA" role="button" tabindex="0" aria-label="Inspect plane a-a stress element">
+        return `
+          <div class="element-box${isSel}" data-part="${planeKey}" role="button" tabindex="0" aria-label="Inspect ${label.toLowerCase()} stress element">
             <svg viewBox="0 0 180 120">
               <defs>
-                <linearGradient id="elemWoodA" x1="0" y1="0" x2="1" y2="1">
+                <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#e3cfa9"/>
                   <stop offset="100%" stop-color="#b9996b"/>
                 </linearGradient>
-                <marker id="stArrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <marker id="${markerId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                   <path d="M0 1 L10 5 L0 9 z" fill="#0a192f"/>
                 </marker>
               </defs>
               <rect x="67" y="38" width="50" height="50" rx="2" fill="rgba(15,23,42,0.14)"/>
-              <rect x="65" y="34" width="50" height="50" fill="url(#elemWoodA)" stroke="#3f4635" stroke-width="2"/>
+              <rect x="65" y="34" width="50" height="50" fill="url(#${gradId})" stroke="#3f4635" stroke-width="2"/>
               <line x1="67" y1="36" x2="113" y2="36" stroke="#fff7e6" stroke-width="1.4" opacity="0.65"/>
-              <line x1="112" y1="25" x2="68" y2="25" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrA)"/>
-              <line x1="68" y1="93" x2="112" y2="93" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrA)"/>
-              <line x1="56" y1="81" x2="56" y2="37" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrA)"/>
-              <line x1="124" y1="37" x2="124" y2="81" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrA)"/>
-              <text x="90" y="114" font-size="11.5" font-weight="700" fill="#0369a1" text-anchor="middle">Plane a-a: ${fmt(tauA, 2)} kPa</text>
-            </svg>
-          </div>
-          <div class="element-box${bSel}" data-part="planeB" role="button" tabindex="0" aria-label="Inspect plane b-b stress element">
-            <svg viewBox="0 0 180 120">
-              <defs>
-                <linearGradient id="elemWoodB" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#e3cfa9"/>
-                  <stop offset="100%" stop-color="#b9996b"/>
-                </linearGradient>
-                <marker id="stArrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0 1 L10 5 L0 9 z" fill="#0a192f"/>
-                </marker>
-              </defs>
-              <rect x="67" y="38" width="50" height="50" rx="2" fill="rgba(15,23,42,0.14)"/>
-              <rect x="65" y="34" width="50" height="50" fill="url(#elemWoodB)" stroke="#3f4635" stroke-width="2"/>
-              <line x1="67" y1="36" x2="113" y2="36" stroke="#fff7e6" stroke-width="1.4" opacity="0.65"/>
-              <line x1="68" y1="25" x2="112" y2="25" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrB)"/>
-              <line x1="112" y1="93" x2="68" y2="93" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrB)"/>
-              <line x1="56" y1="37" x2="56" y2="81" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrB)"/>
-              <line x1="124" y1="81" x2="124" y2="37" stroke="#0a192f" stroke-width="2.2" marker-end="url(#stArrB)"/>
-              <text x="90" y="114" font-size="11.5" font-weight="700" fill="#854d0e" text-anchor="middle">Plane b-b: ${fmt(tauB, 2)} kPa</text>
+              <line x1="${top[0]}" y1="25" x2="${top[1]}" y2="25" stroke="#0a192f" stroke-width="2.2" marker-end="url(#${markerId})"/>
+              <line x1="${bot[0]}" y1="93" x2="${bot[1]}" y2="93" stroke="#0a192f" stroke-width="2.2" marker-end="url(#${markerId})"/>
+              <line x1="56" y1="${left[0]}" x2="56" y2="${left[1]}" stroke="#0a192f" stroke-width="2.2" marker-end="url(#${markerId})"/>
+              <line x1="124" y1="${right[0]}" x2="124" y2="${right[1]}" stroke="#0a192f" stroke-width="2.2" marker-end="url(#${markerId})"/>
+              <text x="90" y="114" font-size="11.5" font-weight="700" fill="${color}" text-anchor="middle">${label}: ${fmt(tauValue, 2)} kPa</text>
             </svg>
           </div>
         `;
+      }
 
-        el.elementsRow.querySelectorAll(".element-box").forEach((box) => {
-          const activate = () => selectPart(box.dataset.part);
-          box.addEventListener("click", activate);
-          box.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              activate();
-            }
-          });
-        });
+      function buildStressElements(state) {
+        el.elementsRow.innerHTML =
+          renderStressElementBox("planeA", "Plane a-a", "#0369a1", state.tauA, [[112, 68], [68, 112], [81, 37], [37, 81]]) +
+          renderStressElementBox("planeB", "Plane b-b", "#854d0e", state.tauB, [[68, 112], [112, 68], [37, 81], [81, 37]]);
+
+        bindActivation(el.elementsRow.querySelectorAll(".element-box"), selectPart);
       }
 
       function calculate() {
@@ -1250,10 +1219,7 @@
           </div>
         `;
 
-        renderMathIn(el.step1);
-        renderMathIn(el.step2);
-        renderMathIn(el.step3);
-        renderMathIn(el.metrics);
+        renderMathIn(el.resultsSection);
       }
 
       [el.inputP, el.inputW, el.inputLa, el.inputLb].forEach((inp) => {
@@ -1273,9 +1239,7 @@
         });
       });
 
-      el.partChips.forEach((chip) => {
-        chip.addEventListener("click", () => selectPart(chip.dataset.part));
-      });
+      bindActivation(el.partChips, selectPart);
 
       el.backLink.addEventListener("click", (e) => {
         if (document.referrer && document.referrer.includes(window.location.host)) {
@@ -1290,4 +1254,3 @@
   </script>
 </body>
 </html>
-```[cite: 2]
