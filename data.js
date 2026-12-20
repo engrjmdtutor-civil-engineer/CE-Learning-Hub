@@ -184,7 +184,7 @@ const SOLVERS_DATA = [
     id: "pssom-07",
     course: "strength",
     title: "SOM7: Stress - Stress in a Pin",
-    summary: "Determining the required diameter of a pin based on allowable stresses",
+    summary: "Determine the required pin diameter based on allowable stresses.",
     url: "solvers/pssom-07.html",
     openInNewTab: false
   },
@@ -192,7 +192,7 @@ const SOLVERS_DATA = [
     id: "pssom-08",
     course: "strength",
     title: "SOM8: Stress - Stress in a Rod",
-    summary: "Determining the required diameter of a rod based on allowable stresses",
+    summary: "Determine the required rod diameter based on allowable stresses.",
     url: "solvers/pssom-08.html",
     openInNewTab: false
   },
@@ -200,7 +200,7 @@ const SOLVERS_DATA = [
     id: "pssom-09",
     course: "strength",
     title: "SOM9: Stress - Stress in a Pin Supports of a Frame",
-    summary: "Determining the required diameter of a pin support based on allowable stresses",
+    summary: "Determine the required pin-support diameter based on allowable stresses.",
     url: "solvers/pssom-09.html",
     openInNewTab: false
   },
@@ -208,7 +208,7 @@ const SOLVERS_DATA = [
     id: "pssom-10",
     course: "strength",
     title: "SOM10: Stress - Stress in Base Plates of a Beam",
-    summary: "Determining the required length of base plates supporting a beam based on allowable stresses",
+    summary: "Determine the required length of base plates supporting a beam based on allowable stresses.",
     url: "solvers/pssom-10.html",
     openInNewTab: false
   }
@@ -341,3 +341,6 @@ function refreshHubDataIndexes() {
 document.addEventListener("DOMContentLoaded", () => {
   refreshHubDataIndexes();
 });
+```[cite: 1]
+
+If you'd like the typography and contrast pass applied to the actual UI, paste your CSS/HTML (or add it as a notebook source) and I'll update it directly.
