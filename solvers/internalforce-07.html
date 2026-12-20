@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light" />
   <meta
     name="description"
-    content="ENGR. JMD — Civil Engineering Lecture & Formula Hub: Interactive solver for internal forces at Section D of a metal stud punch."
+    content="ENGR. JMD — Civil Engineering Learning Hub: Interactive solver for internal forces at Section D of a metal stud punch."
   />
   <title>Internal Forces in Beams: Stud Punch Section D — ENGR. JMD</title>
 
@@ -621,7 +621,7 @@
         <span class="brand-badge">ENGR. JMD</span>
         <div class="header-title-group">
           <h1>Internal Forces in Beams: Stud Punch Section D</h1>
-          <p>Civil Engineering Lecture &amp; Formula Hub &bull; Interactive Problem Solver</p>
+          <p>Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
       <div class="header-actions">
@@ -742,18 +742,15 @@
               </filter>
             </defs>
 
-            <!-- Studio Backdrop -->
             <rect x="0" y="0" width="600" height="342" fill="url(#bgStudio)" />
             <rect x="0" y="0" width="600" height="342" fill="url(#studioGrid)" />
 
-            <!-- Anchored Workbench Surface & Contact Shadow -->
             <rect x="0" y="342" width="600" height="28" fill="url(#benchSurface)" />
             <rect x="0" y="342" width="600" height="28" fill="url(#benchGrain)" />
             <line x1="0" y1="342" x2="600" y2="342" stroke="#334155" stroke-width="1.35" />
             <ellipse cx="144" cy="346.5" rx="138" ry="10.5" fill="url(#groundShade)" />
             <line x1="42" y1="342" x2="262" y2="342" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" />
 
-            <!-- Cast-Iron Punch Frame -->
             <g
               id="svgFrame"
               class="svg-interactive"
@@ -787,7 +784,6 @@
                 stroke="url(#frameRim)"
                 stroke-width="1.65"
               />
-              <!-- Mounting bolts & boss rivets -->
               <circle cx="88" cy="331" r="3.2" fill="url(#collarSteel)" stroke="#0f172a" stroke-width="1" />
               <circle cx="88" cy="331" r="1.3" fill="#1e293b" />
               <circle cx="187" cy="331" r="3.2" fill="url(#collarSteel)" stroke="#0f172a" stroke-width="1" />
@@ -795,7 +791,6 @@
               <circle cx="179" cy="233" r="3.4" fill="url(#collarSteel)" stroke="#0f172a" stroke-width="1" />
               <circle cx="179" cy="233" r="1.4" fill="#1e293b" />
 
-              <!-- Recessed punch jaw throat opening -->
               <path
                 d="M74 271 L155 271 L155 308 L78 308"
                 fill="#e2e8f0"
@@ -805,22 +800,18 @@
               <rect x="75" y="272" width="79" height="6" fill="#0f172a" fill-opacity="0.2" />
               <rect x="78" y="303" width="76" height="4" fill="#0f172a" fill-opacity="0.12" />
 
-              <!-- Hardened steel punch plunger & die anvil -->
               <rect x="106" y="158" width="19" height="154" fill="url(#plungerSteel)" stroke="#0f172a" stroke-width="1.4" />
               <line x1="115.5" y1="160" x2="115.5" y2="306" stroke="#ffffff" stroke-width="0.8" stroke-opacity="0.55" />
               <rect x="101" y="306" width="29" height="7" rx="1" fill="#334155" stroke="#0f172a" stroke-width="1.2" />
-              <!-- Metal stud sheet clamped in jaw -->
               <rect x="33" y="297" width="93" height="8" rx="1" fill="url(#sheetMetal)" stroke="#0f172a" stroke-width="1.4" />
               <line x1="34" y1="298.5" x2="125" y2="298.5" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.9" />
               <line x1="36" y1="303.5" x2="124" y2="303.5" stroke="#334155" stroke-width="0.7" stroke-opacity="0.45" />
-              <!-- Upper bushing guide & linkage boss -->
               <rect x="100" y="151" width="31" height="9" rx="2" fill="#4f7366" stroke="#0f172a" stroke-width="1.3" />
               <line x1="102" y1="152.5" x2="129" y2="152.5" stroke="#dcfce7" stroke-width="0.8" stroke-opacity="0.55" />
               <rect x="85" y="202" width="18" height="44" rx="4" fill="#62897b" stroke="#0f172a" stroke-width="1.4" />
               <rect x="85" y="202" width="18" height="44" rx="4" fill="url(#castTexture)" pointer-events="none" />
             </g>
 
-            <!-- Short Link BC (dynamically articulated around fixed pin C on frame boss) -->
             <g
               id="svgLinkBC"
               class="svg-interactive"
@@ -833,10 +824,8 @@
               <title>Short link BC — two-force member (select to inspect)</title>
             </g>
 
-            <!-- Dynamic Machined Clevis Bracket Connecting Pin B to Pin A -->
             <g id="svgLinkAB" filter="url(#castShadow)"></g>
 
-            <!-- Pin A (Support & Pivot Cap) -->
             <g
               id="svgPinA"
               class="svg-interactive"
@@ -855,7 +844,6 @@
               <text class="svg-label-halo" x="131" y="181" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">A</text>
             </g>
 
-            <!-- Angle Callout at B (60 deg from vertical) -->
             <g id="svgAngleB">
               <line x1="94.5" y1="146" x2="94.5" y2="62" stroke="#0f172a" stroke-width="1.15" stroke-dasharray="4,3" />
               <line x1="94.5" y1="146" x2="140" y2="90" stroke="#0f172a" stroke-width="1.15" />
@@ -864,7 +852,6 @@
               <text class="svg-label-halo" x="70" y="84" font-size="13" font-weight="700" fill="#0f172a">60°</text>
             </g>
 
-            <!-- Stepped Offset Handle Arm, E, D, Grip, Hand & Orthogonal Dimensions -->
             <g id="svgDynamicLayer"></g>
           </svg>
           <div id="schematicCallout" class="callout-strip" role="status" aria-live="polite">
@@ -973,6 +960,14 @@
       const FIXED_D_LINK = 50;
       const INPUT_IDS = ["inputP", "inputTheta", "inputDarm", "inputLseg"];
 
+      const KATEX_OPTIONS = {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      };
+
       const PRESETS = {
         default: { P: 120, theta: 30, dArm: 500, Lseg: 300 },
         heavy:   { P: 180, theta: 30, dArm: 500, Lseg: 300 },
@@ -988,8 +983,7 @@
       let latestState = null;
 
       function parseNum(id) {
-        const el = byId(id);
-        const raw = el?.value?.trim() ?? "";
+        const raw = byId(id)?.value?.trim() ?? "";
         return raw === "" ? Number.NaN : Number.parseFloat(raw);
       }
 
@@ -1007,13 +1001,7 @@
 
       function renderMath(target) {
         if (!target || typeof window.renderMathInElement !== "function") return;
-        window.renderMathInElement(target, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "$", right: "$", display: false }
-          ],
-          throwOnError: false
-        });
+        window.renderMathInElement(target, KATEX_OPTIONS);
       }
 
       function setupBackButton() {
@@ -1154,22 +1142,12 @@
         const rC = 8.2;
         const rB = 7.4;
 
-        const pC1x = xC + nx * rC;
-        const pC1y = yC + ny * rC;
-        const pC2x = xC - nx * rC;
-        const pC2y = yC - ny * rC;
-
-        const pB1x = xB + nx * rB;
-        const pB1y = yB + ny * rB;
-        const pB2x = xB - nx * rB;
-        const pB2y = yB - ny * rB;
-
         const dOuter = [
-          `M ${pC1x.toFixed(1)} ${pC1y.toFixed(1)}`,
-          `L ${pB1x.toFixed(1)} ${pB1y.toFixed(1)}`,
-          `A ${rB} ${rB} 0 0 1 ${pB2x.toFixed(1)} ${pB2y.toFixed(1)}`,
-          `L ${pC2x.toFixed(1)} ${pC2y.toFixed(1)}`,
-          `A ${rC} ${rC} 0 0 1 ${pC1x.toFixed(1)} ${pC1y.toFixed(1)}`,
+          `M ${(xC + nx * rC).toFixed(1)} ${(yC + ny * rC).toFixed(1)}`,
+          `L ${(xB + nx * rB).toFixed(1)} ${(yB + ny * rB).toFixed(1)}`,
+          `A ${rB} ${rB} 0 0 1 ${(xB - nx * rB).toFixed(1)} ${(yB - ny * rB).toFixed(1)}`,
+          `L ${(xC - nx * rC).toFixed(1)} ${(yC - ny * rC).toFixed(1)}`,
+          `A ${rC} ${rC} 0 0 1 ${(xC + nx * rC).toFixed(1)} ${(yC + ny * rC).toFixed(1)}`,
           "Z"
         ].join(" ");
 
@@ -1178,128 +1156,48 @@
 
         frag.appendChild(
           createSvgEl("circle", {
-            cx: xC.toFixed(1),
-            cy: yC.toFixed(1),
-            r: "10.6",
-            fill: "url(#frameBevelSide)",
-            stroke: "#0f172a",
-            "stroke-width": "1.2"
+            cx: xC.toFixed(1), cy: yC.toFixed(1), r: "10.6",
+            fill: "url(#frameBevelSide)", stroke: "#0f172a", "stroke-width": "1.2"
           })
         );
-
-        frag.appendChild(
-          createSvgEl("path", {
-            d: dOuter,
-            fill: "url(#frameBevelSide)",
-            transform: "translate(1.5, 2)"
-          })
-        );
-
-        frag.appendChild(
-          createSvgEl("path", {
-            d: dOuter,
-            fill: "url(#frameGreen)",
-            stroke: "#0f172a",
-            "stroke-width": "1.6",
-            "stroke-linejoin": "round"
-          })
-        );
-
-        frag.appendChild(
-          createSvgEl("path", {
-            d: dOuter,
-            fill: "url(#castTexture)",
-            "pointer-events": "none"
-          })
-        );
-
+        frag.appendChild(createSvgEl("path", { d: dOuter, fill: "url(#frameBevelSide)", transform: "translate(1.5, 2)" }));
+        frag.appendChild(createSvgEl("path", { d: dOuter, fill: "url(#frameGreen)", stroke: "#0f172a", "stroke-width": "1.6", "stroke-linejoin": "round" }));
+        frag.appendChild(createSvgEl("path", { d: dOuter, fill: "url(#castTexture)", "pointer-events": "none" }));
         frag.appendChild(
           createSvgEl("line", {
-            x1: (xC + ux * 11).toFixed(1),
-            y1: (yC + uy * 11).toFixed(1),
-            x2: (xB - ux * 10).toFixed(1),
-            y2: (yB - uy * 10).toFixed(1),
-            stroke: "#1f352e",
-            "stroke-width": "4.2",
-            "stroke-linecap": "round",
-            "stroke-opacity": "0.52"
+            x1: (xC + ux * 11).toFixed(1), y1: (yC + uy * 11).toFixed(1),
+            x2: (xB - ux * 10).toFixed(1), y2: (yB - uy * 10).toFixed(1),
+            stroke: "#1f352e", "stroke-width": "4.2", "stroke-linecap": "round", "stroke-opacity": "0.52"
           })
         );
-
         frag.appendChild(
           createSvgEl("line", {
-            x1: (xC + ux * 8 + nx * 3.8).toFixed(1),
-            y1: (yC + uy * 8 + ny * 3.8).toFixed(1),
-            x2: (xB - ux * 8 + nx * 3.4).toFixed(1),
-            y2: (yB - uy * 8 + ny * 3.4).toFixed(1),
-            stroke: "#ecfdf5",
-            "stroke-width": "1.3",
-            "stroke-linecap": "round",
-            "stroke-opacity": "0.66"
+            x1: (xC + ux * 8 + nx * 3.8).toFixed(1), y1: (yC + uy * 8 + ny * 3.8).toFixed(1),
+            x2: (xB - ux * 8 + nx * 3.4).toFixed(1), y2: (yB - uy * 8 + ny * 3.4).toFixed(1),
+            stroke: "#ecfdf5", "stroke-width": "1.3", "stroke-linecap": "round", "stroke-opacity": "0.66"
           })
         );
 
-        frag.appendChild(
-          createSvgEl("circle", {
-            cx: xC.toFixed(1),
-            cy: yC.toFixed(1),
-            r: "5.2",
-            fill: "url(#collarSteel)",
-            stroke: "#0f172a",
-            "stroke-width": "1.5"
-          })
-        );
-        frag.appendChild(
-          createSvgEl("circle", {
-            cx: xC.toFixed(1),
-            cy: yC.toFixed(1),
-            r: "2.0",
-            fill: "#334155"
-          })
-        );
-
-        frag.appendChild(
-          createSvgEl("circle", {
-            cx: xB.toFixed(1),
-            cy: yB.toFixed(1),
-            r: "5.0",
-            fill: "url(#collarSteel)",
-            stroke: "#0f172a",
-            "stroke-width": "1.5"
-          })
-        );
-        frag.appendChild(
-          createSvgEl("circle", {
-            cx: xB.toFixed(1),
-            cy: yB.toFixed(1),
-            r: "1.9",
-            fill: "#334155"
-          })
-        );
-
-        const lblB = createSvgEl("text", {
-          class: "svg-label-halo",
-          x: (xB - 22.5).toFixed(1),
-          y: (yB + 4).toFixed(1),
-          "font-size": "14",
-          "font-style": "italic",
-          "font-weight": "700",
-          fill: "#0f172a"
+        [
+          [xC, yC, 5.2, 2.0],
+          [xB, yB, 5.0, 1.9]
+        ].forEach(([cx, cy, rOuter, rInner]) => {
+          frag.appendChild(createSvgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: String(rOuter), fill: "url(#collarSteel)", stroke: "#0f172a", "stroke-width": "1.5" }));
+          frag.appendChild(createSvgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: String(rInner), fill: "#334155" }));
         });
-        lblB.textContent = "B";
-        frag.appendChild(lblB);
 
-        const lblC = createSvgEl("text", {
-          class: "svg-label-halo",
-          x: (xC - 23.5).toFixed(1),
-          y: (yC + 4).toFixed(1),
-          "font-size": "14",
-          "font-style": "italic",
-          "font-weight": "700",
-          fill: "#0f172a"
+        [
+          ["B", xB - 22.5, yB + 4],
+          ["C", xC - 23.5, yC + 4]
+        ].forEach(([label, x, y]) => {
+          const el = createSvgEl("text", {
+            class: "svg-label-halo",
+            x: x.toFixed(1), y: y.toFixed(1),
+            "font-size": "14", "font-style": "italic", "font-weight": "700", fill: "#0f172a"
+          });
+          el.textContent = label;
+          frag.appendChild(el);
         });
-        lblC.textContent = "C";
-        frag.appendChild(lblC);
 
         layer.replaceChildren(frag);
       }
@@ -1313,105 +1211,39 @@
         const len = Math.hypot(dx, dy);
         if (len < 1e-3) return;
 
-        const ux = dx / len;
-        const uy = dy / len;
-        const nx = -uy;
-        const ny = ux;
-
+        const nx = -dy / len;
+        const ny = dx / len;
         const rB = 8.5;
         const rA = 11.5;
 
-        const pB1x = xB + nx * rB;
-        const pB1y = yB + ny * rB;
-        const pB2x = xB - nx * rB;
-        const pB2y = yB - ny * rB;
-
-        const pA1x = xA + nx * rA;
-        const pA1y = yA + ny * rA;
-        const pA2x = xA - nx * rA;
-        const pA2y = yA - ny * rA;
-
         const dOuter = [
-          `M ${pB1x.toFixed(1)} ${pB1y.toFixed(1)}`,
-          `L ${pA1x.toFixed(1)} ${pA1y.toFixed(1)}`,
-          `A ${rA} ${rA} 0 0 1 ${pA2x.toFixed(1)} ${pA2y.toFixed(1)}`,
-          `L ${pB2x.toFixed(1)} ${pB2y.toFixed(1)}`,
-          `A ${rB} ${rB} 0 0 1 ${pB1x.toFixed(1)} ${pB1y.toFixed(1)}`,
+          `M ${(xB + nx * rB).toFixed(1)} ${(yB + ny * rB).toFixed(1)}`,
+          `L ${(xA + nx * rA).toFixed(1)} ${(yA + ny * rA).toFixed(1)}`,
+          `A ${rA} ${rA} 0 0 1 ${(xA - nx * rA).toFixed(1)} ${(yA - ny * rA).toFixed(1)}`,
+          `L ${(xB - nx * rB).toFixed(1)} ${(yB - ny * rB).toFixed(1)}`,
+          `A ${rB} ${rB} 0 0 1 ${(xB + nx * rB).toFixed(1)} ${(yB + ny * rB).toFixed(1)}`,
           "Z"
         ].join(" ");
 
         const frag = document.createDocumentFragment();
-
-        frag.appendChild(
-          createSvgEl("path", {
-            d: dOuter,
-            fill: "url(#frameBevelSide)",
-            transform: "translate(1.5, 2)"
-          })
-        );
-
-        frag.appendChild(
-          createSvgEl("path", {
-            d: dOuter,
-            fill: "url(#frameGreen)",
-            stroke: "#0f172a",
-            "stroke-width": "1.6",
-            "stroke-linejoin": "round"
-          })
-        );
-
-        frag.appendChild(
-          createSvgEl("path", {
-            d: dOuter,
-            fill: "url(#castTexture)",
-            "pointer-events": "none"
-          })
-        );
-
+        frag.appendChild(createSvgEl("path", { d: dOuter, fill: "url(#frameBevelSide)", transform: "translate(1.5, 2)" }));
+        frag.appendChild(createSvgEl("path", { d: dOuter, fill: "url(#frameGreen)", stroke: "#0f172a", "stroke-width": "1.6", "stroke-linejoin": "round" }));
+        frag.appendChild(createSvgEl("path", { d: dOuter, fill: "url(#castTexture)", "pointer-events": "none" }));
         frag.appendChild(
           createSvgEl("line", {
-            x1: xB.toFixed(1),
-            y1: yB.toFixed(1),
-            x2: xA.toFixed(1),
-            y2: yA.toFixed(1),
-            stroke: "#1f352e",
-            "stroke-width": "5.2",
-            "stroke-linecap": "round",
-            "stroke-opacity": "0.55"
+            x1: xB.toFixed(1), y1: yB.toFixed(1), x2: xA.toFixed(1), y2: yA.toFixed(1),
+            stroke: "#1f352e", "stroke-width": "5.2", "stroke-linecap": "round", "stroke-opacity": "0.55"
           })
         );
-
         frag.appendChild(
           createSvgEl("line", {
-            x1: (xB + nx * 4.5).toFixed(1),
-            y1: (yB + ny * 4.5).toFixed(1),
-            x2: (xA + nx * 6.0).toFixed(1),
-            y2: (yA + ny * 6.0).toFixed(1),
-            stroke: "#ecfdf5",
-            "stroke-width": "1.35",
-            "stroke-linecap": "round",
-            "stroke-opacity": "0.65"
+            x1: (xB + nx * 4.5).toFixed(1), y1: (yB + ny * 4.5).toFixed(1),
+            x2: (xA + nx * 6.0).toFixed(1), y2: (yA + ny * 6.0).toFixed(1),
+            stroke: "#ecfdf5", "stroke-width": "1.35", "stroke-linecap": "round", "stroke-opacity": "0.65"
           })
         );
-
-        frag.appendChild(
-          createSvgEl("circle", {
-            cx: xB.toFixed(1),
-            cy: yB.toFixed(1),
-            r: "5.2",
-            fill: "url(#collarSteel)",
-            stroke: "#0f172a",
-            "stroke-width": "1.5"
-          })
-        );
-        frag.appendChild(
-          createSvgEl("circle", {
-            cx: xB.toFixed(1),
-            cy: yB.toFixed(1),
-            r: "2.0",
-            fill: "#334155"
-          })
-        );
+        frag.appendChild(createSvgEl("circle", { cx: xB.toFixed(1), cy: yB.toFixed(1), r: "5.2", fill: "url(#collarSteel)", stroke: "#0f172a", "stroke-width": "1.5" }));
+        frag.appendChild(createSvgEl("circle", { cx: xB.toFixed(1), cy: yB.toFixed(1), r: "2.0", fill: "#334155" }));
 
         layer.replaceChildren(frag);
       }
@@ -1483,188 +1315,72 @@
 
         const frag = document.createDocumentFragment();
 
-        frag.appendChild(
-          createSvgEl("path", {
+        [
+          ["#0f172a", "17.5", "translate(2.5 5.5)", "0.16"],
+          ["#0f172a", "16.5", null, null],
+          ["url(#steelTube)", "11.8", null, null],
+          ["#ffffff", "2.1", `translate(${(2.4 * nx).toFixed(2)} ${(2.4 * ny).toFixed(2)})`, "0.58"]
+        ].forEach(([stroke, width, transform, opacity]) => {
+          const attrs = {
             d: dArmPath,
             fill: "none",
-            stroke: "#0f172a",
-            "stroke-opacity": "0.16",
-            "stroke-width": "17.5",
-            "stroke-linecap": "round",
-            "stroke-linejoin": "round",
-            transform: "translate(2.5 5.5)"
-          })
-        );
-
-        frag.appendChild(
-          createSvgEl("path", {
-            d: dArmPath,
-            fill: "none",
-            stroke: "#0f172a",
-            "stroke-width": "16.5",
+            stroke,
+            "stroke-width": width,
             "stroke-linecap": "round",
             "stroke-linejoin": "round"
-          })
-        );
-        frag.appendChild(
-          createSvgEl("path", {
-            d: dArmPath,
-            fill: "none",
-            stroke: "url(#steelTube)",
-            "stroke-width": "11.8",
-            "stroke-linecap": "round",
-            "stroke-linejoin": "round"
-          })
-        );
-        frag.appendChild(
-          createSvgEl("path", {
-            d: dArmPath,
-            fill: "none",
-            stroke: "#ffffff",
-            "stroke-opacity": "0.58",
-            "stroke-width": "2.1",
-            "stroke-linecap": "round",
-            "stroke-linejoin": "round",
-            transform: `translate(${(2.4 * nx).toFixed(2)} ${(2.4 * ny).toFixed(2)})`
-          })
-        );
+          };
+          if (transform) attrs.transform = transform;
+          if (opacity) attrs["stroke-opacity"] = opacity;
+          frag.appendChild(createSvgEl("path", attrs));
+        });
 
         const arcR = 46;
         const arcEnd = pt(arcR, 0);
-        frag.appendChild(
-          createSvgEl("line", {
-            x1: xA, y1: yA, x2: xA + 74, y2: yA,
-            stroke: "#0f172a", "stroke-width": "1.1"
-          })
-        );
+        frag.appendChild(createSvgEl("line", { x1: xA, y1: yA, x2: xA + 74, y2: yA, stroke: "#0f172a", "stroke-width": "1.1" }));
         if (thetaDeg > 1) {
           frag.appendChild(
             createSvgEl("path", {
               d: `M ${(xA + arcR).toFixed(1)} ${yA.toFixed(1)} A ${arcR} ${arcR} 0 0 0 ${arcEnd.x.toFixed(1)} ${arcEnd.y.toFixed(1)}`,
-              fill: "none",
-              stroke: "#0f172a",
-              "stroke-width": "1.2"
+              fill: "none", stroke: "#0f172a", "stroke-width": "1.2"
             })
           );
           const thetaLbl = createSvgEl("text", {
-            class: "svg-label-halo",
-            x: (xA + 52).toFixed(1),
-            y: (yA - 6).toFixed(1),
-            "font-size": "12.5",
-            "font-weight": "700",
-            fill: "#0f172a"
+            class: "svg-label-halo", x: (xA + 52).toFixed(1), y: (yA - 6).toFixed(1),
+            "font-size": "12.5", "font-weight": "700", fill: "#0f172a"
           });
           thetaLbl.textContent = `${fmt(thetaDeg, 0)}°`;
           frag.appendChild(thetaLbl);
         }
 
+        const armTransform = `translate(${pGripStart.x.toFixed(1)} ${pGripStart.y.toFixed(1)}) rotate(${(-thetaDeg).toFixed(1)})`;
+
         frag.appendChild(
           createSvgEl("rect", {
-            x: (pGripStart.x - 5).toFixed(1),
-            y: (pGripStart.y - 11.5).toFixed(1),
-            width: "10",
-            height: "23",
-            rx: "2.2",
-            fill: "url(#collarSteel)",
-            stroke: "#0f172a",
-            "stroke-width": "1.25",
+            x: (pGripStart.x - 5).toFixed(1), y: (pGripStart.y - 11.5).toFixed(1),
+            width: "10", height: "23", rx: "2.2",
+            fill: "url(#collarSteel)", stroke: "#0f172a", "stroke-width": "1.25",
             transform: `rotate(${(-thetaDeg).toFixed(1)} ${pGripStart.x.toFixed(1)} ${pGripStart.y.toFixed(1)})`
           })
         );
 
-        const gripGroup = createSvgEl("g", {
-          transform: `translate(${pGripStart.x.toFixed(1)} ${pGripStart.y.toFixed(1)}) rotate(${(-thetaDeg).toFixed(1)})`
-        });
-        gripGroup.appendChild(
-          createSvgEl("rect", {
-            x: "0",
-            y: "-10.5",
-            width: gripLen.toFixed(1),
-            height: "21",
-            rx: "9",
-            fill: "url(#gripRubber)",
-            stroke: "#0f172a",
-            "stroke-width": "1.2"
-          })
-        );
-        gripGroup.appendChild(
-          createSvgEl("line", {
-            x1: "8",
-            y1: "-8.2",
-            x2: (gripLen - 8).toFixed(1),
-            y2: "-8.2",
-            stroke: "#94a3b8",
-            "stroke-width": "0.75",
-            "stroke-opacity": "0.42"
-          })
-        );
+        const gripGroup = createSvgEl("g", { transform: armTransform });
+        gripGroup.appendChild(createSvgEl("rect", { x: "0", y: "-10.5", width: gripLen.toFixed(1), height: "21", rx: "9", fill: "url(#gripRubber)", stroke: "#0f172a", "stroke-width": "1.2" }));
+        gripGroup.appendChild(createSvgEl("line", { x1: "8", y1: "-8.2", x2: (gripLen - 8).toFixed(1), y2: "-8.2", stroke: "#94a3b8", "stroke-width": "0.75", "stroke-opacity": "0.42" }));
         for (let rx = 10; rx < gripLen - 6; rx += 6.5) {
-          gripGroup.appendChild(
-            createSvgEl("line", {
-              x1: String(rx),
-              y1: "-8.8",
-              x2: String(rx),
-              y2: "8.8",
-              stroke: "#020617",
-              "stroke-width": "1.25",
-              "stroke-opacity": "0.76"
-            })
-          );
-          gripGroup.appendChild(
-            createSvgEl("line", {
-              x1: String(rx + 1.3),
-              y1: "-8.8",
-              x2: String(rx + 1.3),
-              y2: "8.8",
-              stroke: "#cbd5e1",
-              "stroke-width": "0.55",
-              "stroke-opacity": "0.38"
-            })
-          );
+          gripGroup.appendChild(createSvgEl("line", { x1: String(rx), y1: "-8.8", x2: String(rx), y2: "8.8", stroke: "#020617", "stroke-width": "1.25", "stroke-opacity": "0.76" }));
+          gripGroup.appendChild(createSvgEl("line", { x1: String(rx + 1.3), y1: "-8.8", x2: String(rx + 1.3), y2: "8.8", stroke: "#cbd5e1", "stroke-width": "0.55", "stroke-opacity": "0.38" }));
         }
         frag.appendChild(gripGroup);
 
         const hand = createSvgEl("g", {
-          fill: "url(#handSkin)",
-          stroke: "#6b4735",
-          "stroke-width": "1.1",
-          "stroke-linejoin": "round",
-          "stroke-linecap": "round",
-          filter: "url(#castShadow)",
-          transform: `translate(${pGripStart.x.toFixed(1)} ${pGripStart.y.toFixed(1)}) rotate(${(-thetaDeg).toFixed(1)})`
+          fill: "url(#handSkin)", stroke: "#6b4735", "stroke-width": "1.1",
+          "stroke-linejoin": "round", "stroke-linecap": "round",
+          filter: "url(#castShadow)", transform: armTransform
         });
-        hand.appendChild(
-          createSvgEl("path", {
-            d: "M 5 -8 C 8 -23, 18 -34, 34 -35 C 48 -36, 60 -28, 63 -12 C 64 -4, 64 2, 62 7 C 56 12, 12 12, 6 7 C 4 2, 4 -3, 5 -8 Z"
-          })
-        );
-        hand.appendChild(
-          createSvgEl("path", {
-            d: "M 18 -29 C 30 -34, 46 -33, 56 -22",
-            fill: "none",
-            stroke: "#fff7ed",
-            "stroke-width": "1.7",
-            "stroke-opacity": "0.68"
-          })
-        );
-        hand.appendChild(
-          createSvgEl("path", {
-            d: "M 9 -4 Q 35 -10 59 -3",
-            fill: "none",
-            stroke: "#9a6b54",
-            "stroke-width": "1.1",
-            "stroke-opacity": "0.48"
-          })
-        );
-        hand.appendChild(
-          createSvgEl("path", {
-            d: "M 22 -24 Q 25 -15 24 -7 M 35 -25 Q 37 -16 37 -7 M 48 -23 Q 50 -14 50 -6",
-            fill: "none",
-            stroke: "#9a6b54",
-            "stroke-width": "0.9",
-            "stroke-opacity": "0.48"
-          })
-        );
+        hand.appendChild(createSvgEl("path", { d: "M 5 -8 C 8 -23, 18 -34, 34 -35 C 48 -36, 60 -28, 63 -12 C 64 -4, 64 2, 62 7 C 56 12, 12 12, 6 7 C 4 2, 4 -3, 5 -8 Z" }));
+        hand.appendChild(createSvgEl("path", { d: "M 18 -29 C 30 -34, 46 -33, 56 -22", fill: "none", stroke: "#fff7ed", "stroke-width": "1.7", "stroke-opacity": "0.68" }));
+        hand.appendChild(createSvgEl("path", { d: "M 9 -4 Q 35 -10 59 -3", fill: "none", stroke: "#9a6b54", "stroke-width": "1.1", "stroke-opacity": "0.48" }));
+        hand.appendChild(createSvgEl("path", { d: "M 22 -24 Q 25 -15 24 -7 M 35 -25 Q 37 -16 37 -7 M 48 -23 Q 50 -14 50 -6", fill: "none", stroke: "#9a6b54", "stroke-width": "0.9", "stroke-opacity": "0.48" }));
         [
           { x: 13.5, w: 11.2, h: 14.5 },
           { x: 26.5, w: 11.6, h: 16.0 },
@@ -1672,175 +1388,52 @@
           { x: 52.6, w: 9.8,  h: 12.8 }
         ].forEach((f) => {
           const cx = f.x + f.w / 2;
-          hand.appendChild(
-            createSvgEl("rect", {
-              x: f.x.toFixed(1),
-              y: "0.5",
-              width: f.w.toFixed(1),
-              height: f.h.toFixed(1),
-              rx: "4.6"
-            })
-          );
-          hand.appendChild(
-            createSvgEl("path", {
-              d: `M ${(f.x + 2.2).toFixed(1)} 5.5 Q ${cx.toFixed(1)} 6.8 ${(f.x + f.w - 2.2).toFixed(1)} 5.5`,
-              fill: "none",
-              stroke: "#9a6b54",
-              "stroke-width": "0.85",
-              "stroke-opacity": "0.55"
-            })
-          );
-          hand.appendChild(
-            createSvgEl("rect", {
-              x: (cx - 2.6).toFixed(1),
-              y: (f.h - 4.4).toFixed(1),
-              width: "5.2",
-              height: "3.4",
-              rx: "1.4",
-              fill: "#fff7ed",
-              "fill-opacity": "0.6",
-              stroke: "#9a6b54",
-              "stroke-width": "0.5",
-              "stroke-opacity": "0.42"
-            })
-          );
+          hand.appendChild(createSvgEl("rect", { x: f.x.toFixed(1), y: "0.5", width: f.w.toFixed(1), height: f.h.toFixed(1), rx: "4.6" }));
+          hand.appendChild(createSvgEl("path", { d: `M ${(f.x + 2.2).toFixed(1)} 5.5 Q ${cx.toFixed(1)} 6.8 ${(f.x + f.w - 2.2).toFixed(1)} 5.5`, fill: "none", stroke: "#9a6b54", "stroke-width": "0.85", "stroke-opacity": "0.55" }));
+          hand.appendChild(createSvgEl("rect", { x: (cx - 2.6).toFixed(1), y: (f.h - 4.4).toFixed(1), width: "5.2", height: "3.4", rx: "1.4", fill: "#fff7ed", "fill-opacity": "0.6", stroke: "#9a6b54", "stroke-width": "0.5", "stroke-opacity": "0.42" }));
         });
-        hand.appendChild(
-          createSvgEl("path", {
-            d: "M 10 -12 C 4 -12, 1 -7, 2 -2 C 3 3, 12 4, 21 2 C 25 1, 26 -5, 22 -8 C 18 -10, 14 -12, 10 -12 Z"
-          })
-        );
-        hand.appendChild(
-          createSvgEl("path", {
-            d: "M 6 -7 Q 10 -8 12 -5",
-            fill: "none",
-            stroke: "#9a6b54",
-            "stroke-width": "0.85",
-            "stroke-opacity": "0.5"
-          })
-        );
+        hand.appendChild(createSvgEl("path", { d: "M 10 -12 C 4 -12, 1 -7, 2 -2 C 3 3, 12 4, 21 2 C 25 1, 26 -5, 22 -8 C 18 -10, 14 -12, 10 -12 Z" }));
+        hand.appendChild(createSvgEl("path", { d: "M 6 -7 Q 10 -8 12 -5", fill: "none", stroke: "#9a6b54", "stroke-width": "0.85", "stroke-opacity": "0.5" }));
         frag.appendChild(hand);
 
-        const cutE = createSvgEl("g", {
-          id: "svgCutE",
-          class: "svg-interactive",
-          tabindex: "0",
-          role: "button",
-          "aria-pressed": String(activePartId === "svgCutE"),
-          "aria-label": "Section E along handle arm"
-        });
-        addSvgTitle(cutE, "Section E — 50 mm from pin A (select to inspect)");
-        cutE.appendChild(
-          createSvgEl("circle", {
-            cx: pE.x.toFixed(1),
-            cy: pE.y.toFixed(1),
-            r: "4.5",
-            fill: "#0f172a",
-            stroke: "#ffffff",
-            "stroke-width": "1.3"
-          })
-        );
-        const eLbl = createSvgEl("text", {
-          class: "svg-label-halo",
-          x: (pE.x - 14).toFixed(1),
-          y: (pE.y - 8).toFixed(1),
-          "font-size": "13.5",
-          "font-style": "italic",
-          "font-weight": "700",
-          fill: "#0f172a"
-        });
-        eLbl.textContent = "E";
-        cutE.appendChild(eLbl);
-        attachInteractiveHandlers(cutE);
-        frag.appendChild(cutE);
+        const buildNode = (id, titleText, ariaLabel, cx, cy, r, fill, strokeW, label, lx, ly, labelFill = "#0f172a") => {
+          const g = createSvgEl("g", { id, class: "svg-interactive", tabindex: "0", role: "button", "aria-pressed": "false", "aria-label": ariaLabel });
+          addSvgTitle(g, titleText);
+          g.appendChild(createSvgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: String(r), fill, stroke: "#ffffff", "stroke-width": String(strokeW) }));
+          const t = createSvgEl("text", { class: "svg-label-halo", x: clamp(lx, 12, 545).toFixed(1), y: clamp(ly, 18, 355).toFixed(1), "font-size": "13.5", "font-style": "italic", "font-weight": "700", fill: labelFill });
+          t.textContent = label;
+          g.appendChild(t);
+          attachInteractiveHandlers(g);
+          frag.appendChild(g);
+        };
+
+        buildNode("svgCutE", "Section E — 50 mm from pin A (select to inspect)", "Section E along handle arm", pE.x, pE.y, 4.5, "#0f172a", 1.3, "E", pE.x - 14, pE.y - 8);
 
         const pD = pt(sDrop, -34);
-        const cutD = createSvgEl("g", {
-          id: "svgCutD",
-          class: "svg-interactive",
-          tabindex: "0",
-          role: "button",
-          "aria-pressed": String(activePartId === "svgCutD"),
-          "aria-label": "Cross section D along handle arm"
-        });
-        addSvgTitle(cutD, "Cross section D — internal N_D, V_D, M_D (select to inspect)");
-        cutD.appendChild(
-          createSvgEl("circle", {
-            cx: pD.x.toFixed(1),
-            cy: pD.y.toFixed(1),
-            r: "5.8",
-            fill: "#0284c7",
-            stroke: "#ffffff",
-            "stroke-width": "1.6"
-          })
-        );
-        const dLbl = createSvgEl("text", {
-          class: "svg-label-halo",
-          x: (pD.x - 20).toFixed(1),
-          y: (pD.y + 6).toFixed(1),
-          "font-size": "14",
-          "font-style": "italic",
-          "font-weight": "700",
-          fill: "#0f172a"
-        });
-        dLbl.textContent = "D";
-        cutD.appendChild(dLbl);
-        attachInteractiveHandlers(cutD);
-        frag.appendChild(cutD);
+        buildNode("svgCutD", "Cross section D — internal N_D, V_D, M_D (select to inspect)", "Cross section D along handle arm", pD.x, pD.y, 5.8, "#0284c7", 1.6, "D", pD.x - 20, pD.y + 6);
 
         const pTip = pt(sMidGrip, drop + 14);
         const pTail = pt(sMidGrip, drop + 68);
-        const loadG = createSvgEl("g", {
-          id: "svgLoadP",
-          class: "svg-interactive",
-          tabindex: "0",
-          role: "button",
-          "aria-pressed": String(activePartId === "svgLoadP"),
-          "aria-label": "Applied handle force P"
-        });
+        const loadG = createSvgEl("g", { id: "svgLoadP", class: "svg-interactive", tabindex: "0", role: "button", "aria-pressed": "false", "aria-label": "Applied handle force P" });
         addSvgTitle(loadG, `Applied handle force P = ${fmt(P, 2)} N (select to inspect)`);
-        loadG.appendChild(
-          createSvgEl("line", {
-            x1: pTail.x.toFixed(1),
-            y1: pTail.y.toFixed(1),
-            x2: pTip.x.toFixed(1),
-            y2: pTip.y.toFixed(1),
-            stroke: "#dc2626",
-            "stroke-width": "2.8"
-          })
-        );
+        loadG.appendChild(createSvgEl("line", { x1: pTail.x.toFixed(1), y1: pTail.y.toFixed(1), x2: pTip.x.toFixed(1), y2: pTip.y.toFixed(1), stroke: "#dc2626", "stroke-width": "2.8" }));
         const ang = Math.atan2(pTip.y - pTail.y, pTip.x - pTail.x);
         const hs = 9.5;
-        const hx1 = pTip.x - hs * Math.cos(ang - Math.PI / 7);
-        const hy1 = pTip.y - hs * Math.sin(ang - Math.PI / 7);
-        const hx2 = pTip.x - hs * Math.cos(ang + Math.PI / 7);
-        const hy2 = pTip.y - hs * Math.sin(ang + Math.PI / 7);
         loadG.appendChild(
           createSvgEl("polygon", {
-            points: `${pTip.x.toFixed(1)},${pTip.y.toFixed(1)} ${hx1.toFixed(1)},${hy1.toFixed(1)} ${hx2.toFixed(1)},${hy2.toFixed(1)}`,
+            points: `${pTip.x.toFixed(1)},${pTip.y.toFixed(1)} ${(pTip.x - hs * Math.cos(ang - Math.PI / 7)).toFixed(1)},${(pTip.y - hs * Math.sin(ang - Math.PI / 7)).toFixed(1)} ${(pTip.x - hs * Math.cos(ang + Math.PI / 7)).toFixed(1)},${(pTip.y - hs * Math.sin(ang + Math.PI / 7)).toFixed(1)}`,
             fill: "#dc2626"
           })
         );
-        const pLbl = createSvgEl("text", {
-          class: "svg-label-halo",
-          x: clamp(pTail.x - 18, 12, 540).toFixed(1),
-          y: clamp(pTail.y - 8, 18, 355).toFixed(1),
-          "font-size": "13.5",
-          "font-weight": "700",
-          fill: "#991b1b"
-        });
+        const pLbl = createSvgEl("text", { class: "svg-label-halo", x: clamp(pTail.x - 18, 12, 540).toFixed(1), y: clamp(pTail.y - 8, 18, 355).toFixed(1), "font-size": "13.5", "font-weight": "700", fill: "#991b1b" });
         pLbl.textContent = `${fmt(P, 0)} N`;
         loadG.appendChild(pLbl);
         attachInteractiveHandlers(loadG);
         frag.appendChild(loadG);
 
-        const dims = createSvgEl("g", {
-          stroke: "#475569",
-          "stroke-width": "0.95",
-          fill: "#0f172a",
-          "font-size": "12",
-          "font-weight": "600"
-        });
+        const dims = createSvgEl("g", { stroke: "#475569", "stroke-width": "0.95", fill: "#0f172a", "font-size": "12", "font-weight": "600" });
+        const dArmMm = fmt(Math.max(0, dArm - Lseg), 0);
+        const lSegMm = fmt(Lseg, 0);
 
         const dTopA1 = pt(0, 6);
         const dTopA2 = pt(0, 56);
@@ -1848,17 +1441,9 @@
         const dTopB2 = pt(sDrop, 56);
         dims.appendChild(createSvgEl("line", { x1: dTopA1.x.toFixed(1), y1: dTopA1.y.toFixed(1), x2: dTopA2.x.toFixed(1), y2: dTopA2.y.toFixed(1) }));
         dims.appendChild(createSvgEl("line", { x1: dTopB1.x.toFixed(1), y1: dTopB1.y.toFixed(1), x2: dTopB2.x.toFixed(1), y2: dTopB2.y.toFixed(1) }));
-        const dTopM1 = pt(0, 48);
-        const dTopM2 = pt(sDrop, 48);
-        addArrowLine(dims, dTopM1.x, dTopM1.y, dTopM2.x, dTopM2.y, "#475569", 5.5);
-        const tTop = pt(sDrop * 0.45, 58);
-        const elTop = createSvgEl("text", {
-          class: "svg-label-halo",
-          x: clamp(tTop.x - 16, 10, 540).toFixed(1),
-          y: clamp(tTop.y, 16, 355).toFixed(1),
-          stroke: "none"
-        });
-        elTop.textContent = `${fmt(Math.max(0, dArm - Lseg), 0)} mm`;
+        addArrowLine(dims, pt(0, 48).x, pt(0, 48).y, pt(sDrop, 48).x, pt(sDrop, 48).y, "#475569", 5.5);
+        const elTop = createSvgEl("text", { class: "svg-label-halo", x: clamp(pt(sDrop * 0.45, 58).x - 16, 10, 540).toFixed(1), y: clamp(pt(sDrop * 0.45, 58).y, 16, 355).toFixed(1), stroke: "none" });
+        elTop.textContent = `${dArmMm} mm`;
         dims.appendChild(elTop);
 
         const drTop = pt(sDrop, 0);
@@ -1870,68 +1455,52 @@
         dims.appendChild(createSvgEl("line", { x1: drTop.x.toFixed(1), y1: drTop.y.toFixed(1), x2: drTopExt.x.toFixed(1), y2: drTopExt.y.toFixed(1) }));
         dims.appendChild(createSvgEl("line", { x1: drD.x.toFixed(1), y1: drD.y.toFixed(1), x2: drDExt.x.toFixed(1), y2: drDExt.y.toFixed(1) }));
         dims.appendChild(createSvgEl("line", { x1: drBot.x.toFixed(1), y1: drBot.y.toFixed(1), x2: drBotExt.x.toFixed(1), y2: drBotExt.y.toFixed(1) }));
-        const dr50a = pt(sDrop + 36, 0);
-        const dr50b = pt(sDrop + 36, -34);
-        const dr100b = pt(sDrop + 36, drop);
-        addArrowLine(dims, dr50a.x, dr50a.y, dr50b.x, dr50b.y, "#475569", 5);
-        addArrowLine(dims, dr50b.x, dr50b.y, dr100b.x, dr100b.y, "#475569", 5);
-        const t50 = pt(sDrop + 48, -14);
-        const el50 = createSvgEl("text", {
-          class: "svg-label-halo",
-          x: clamp(t50.x, 10, 545).toFixed(1),
-          y: clamp(t50.y, 16, 355).toFixed(1),
-          stroke: "none"
+        addArrowLine(dims, pt(sDrop + 36, 0).x, pt(sDrop + 36, 0).y, pt(sDrop + 36, -34).x, pt(sDrop + 36, -34).y, "#475569", 5);
+        addArrowLine(dims, pt(sDrop + 36, -34).x, pt(sDrop + 36, -34).y, pt(sDrop + 36, drop).x, pt(sDrop + 36, drop).y, "#475569", 5);
+
+        [
+          ["50 mm", -14],
+          ["100 mm", -64]
+        ].forEach(([txt, nOff]) => {
+          const p = pt(sDrop + 48, nOff);
+          const el = createSvgEl("text", { class: "svg-label-halo", x: clamp(p.x, 10, 545).toFixed(1), y: clamp(p.y, 16, 355).toFixed(1), stroke: "none" });
+          el.textContent = txt;
+          dims.appendChild(el);
         });
-        el50.textContent = "50 mm";
-        dims.appendChild(el50);
-        const t100Side = pt(sDrop + 48, -64);
-        const el100Side = createSvgEl("text", {
-          class: "svg-label-halo",
-          x: clamp(t100Side.x, 10, 545).toFixed(1),
-          y: clamp(t100Side.y, 16, 355).toFixed(1),
-          stroke: "none"
-        });
-        el100Side.textContent = "100 mm";
-        dims.appendChild(el100Side);
 
         const nDimBot = -152;
-        const bA1 = pt(0, -10);
-        const bA2 = pt(0, nDimBot - 8);
-        const bD1 = pt(sDrop, drop - 8);
-        const bD2 = pt(sDrop, nDimBot - 8);
-        const bP1 = pt(sMidGrip, drop - 10);
-        const bP2 = pt(sMidGrip, nDimBot - 8);
-        dims.appendChild(createSvgEl("line", { x1: bA1.x.toFixed(1), y1: bA1.y.toFixed(1), x2: bA2.x.toFixed(1), y2: bA2.y.toFixed(1), "stroke-dasharray": "3,2" }));
-        dims.appendChild(createSvgEl("line", { x1: bD1.x.toFixed(1), y1: bD1.y.toFixed(1), x2: bD2.x.toFixed(1), y2: bD2.y.toFixed(1) }));
-        dims.appendChild(createSvgEl("line", { x1: bP1.x.toFixed(1), y1: bP1.y.toFixed(1), x2: bP2.x.toFixed(1), y2: bP2.y.toFixed(1) }));
-        const lA = pt(0, nDimBot);
-        const lD = pt(sDrop, nDimBot);
-        const lP = pt(sMidGrip, nDimBot);
-        addArrowLine(dims, lA.x, lA.y, lD.x, lD.y, "#475569", 5.5);
-        addArrowLine(dims, lD.x, lD.y, lP.x, lP.y, "#475569", 5.5);
-        const tLeft = pt(sDrop * 0.5, nDimBot - 12);
-        const elLeft = createSvgEl("text", {
-          class: "svg-label-halo",
-          x: clamp(tLeft.x - 18, 12, 540).toFixed(1),
-          y: clamp(tLeft.y, 16, 355).toFixed(1),
-          stroke: "none"
+        dims.appendChild(createSvgEl("line", { x1: pt(0, -10).x.toFixed(1), y1: pt(0, -10).y.toFixed(1), x2: pt(0, nDimBot - 8).x.toFixed(1), y2: pt(0, nDimBot - 8).y.toFixed(1), "stroke-dasharray": "3,2" }));
+        dims.appendChild(createSvgEl("line", { x1: pt(sDrop, drop - 8).x.toFixed(1), y1: pt(sDrop, drop - 8).y.toFixed(1), x2: pt(sDrop, nDimBot - 8).x.toFixed(1), y2: pt(sDrop, nDimBot - 8).y.toFixed(1) }));
+        dims.appendChild(createSvgEl("line", { x1: pt(sMidGrip, drop - 10).x.toFixed(1), y1: pt(sMidGrip, drop - 10).y.toFixed(1), x2: pt(sMidGrip, nDimBot - 8).x.toFixed(1), y2: pt(sMidGrip, nDimBot - 8).y.toFixed(1) }));
+        addArrowLine(dims, pt(0, nDimBot).x, pt(0, nDimBot).y, pt(sDrop, nDimBot).x, pt(sDrop, nDimBot).y, "#475569", 5.5);
+        addArrowLine(dims, pt(sDrop, nDimBot).x, pt(sDrop, nDimBot).y, pt(sMidGrip, nDimBot).x, pt(sMidGrip, nDimBot).y, "#475569", 5.5);
+
+        [
+          [`${dArmMm} mm`, sDrop * 0.5],
+          [`${lSegMm} mm`, (sDrop + sMidGrip) * 0.5]
+        ].forEach(([txt, sPos]) => {
+          const p = pt(sPos, nDimBot - 12);
+          const el = createSvgEl("text", { class: "svg-label-halo", x: clamp(p.x - 18, 12, 540).toFixed(1), y: clamp(p.y, 16, 355).toFixed(1), stroke: "none" });
+          el.textContent = txt;
+          dims.appendChild(el);
         });
-        elLeft.textContent = `${fmt(Math.max(0, dArm - Lseg), 0)} mm`;
-        dims.appendChild(elLeft);
-        const tRight = pt((sDrop + sMidGrip) * 0.5, nDimBot - 12);
-        const elRight = createSvgEl("text", {
-          class: "svg-label-halo",
-          x: clamp(tRight.x - 18, 12, 540).toFixed(1),
-          y: clamp(tRight.y, 16, 355).toFixed(1),
-          stroke: "none"
-        });
-        elRight.textContent = `${fmt(Lseg, 0)} mm`;
-        dims.appendChild(elRight);
 
         frag.appendChild(dims);
         dyn.replaceChildren(frag);
 
         syncInteractiveSelection();
+      }
+
+      function setFinalOutputs(ndText, vdText, mdText) {
+        const entries = [
+          ["outNd", ndText],
+          ["outVd", vdText],
+          ["outMd", mdText]
+        ];
+        entries.forEach(([id, value]) => {
+          const node = byId(id);
+          if (node) node.textContent = value;
+        });
       }
 
       function solve() {
@@ -1962,10 +1531,7 @@
             validationBox.classList.add("is-visible");
           }
           stepsList?.replaceChildren();
-          ["outNd", "outVd", "outMd"].forEach((id) => {
-            const node = byId(id);
-            if (node) node.textContent = "\u2014";
-          });
+          setFinalOutputs("\u2014", "\u2014", "\u2014");
           return;
         }
 
@@ -2033,13 +1599,7 @@
           stepsList.replaceChildren(frag);
         }
 
-        const outNd = byId("outNd");
-        const outVd = byId("outVd");
-        const outMd = byId("outMd");
-        if (outNd) outNd.textContent = `${fmt(Nd, 2)} N`;
-        if (outVd) outVd.textContent = `${fmt(Vd, 2)} N`;
-        if (outMd) outMd.textContent = `${fmt(Md, 2)} N\u00B7m`;
-
+        setFinalOutputs(`${fmt(Nd, 2)} N`, `${fmt(Vd, 2)} N`, `${fmt(Md, 2)} N\u00B7m`);
         renderMath(resultsPanel);
       }
 
@@ -2047,8 +1607,7 @@
         const buttons = document.querySelectorAll(".preset-btn");
         buttons.forEach((btn) => {
           btn.addEventListener("click", () => {
-            const key = btn.getAttribute("data-preset");
-            const data = PRESETS[key];
+            const data = PRESETS[btn.getAttribute("data-preset")];
             if (!data) return;
 
             byId("inputP").value = String(data.P);
@@ -2057,11 +1616,10 @@
             byId("inputLseg").value = String(data.Lseg);
 
             buttons.forEach((b) => {
-              b.classList.remove("is-active");
-              b.setAttribute("aria-pressed", "false");
+              const active = b === btn;
+              b.classList.toggle("is-active", active);
+              b.setAttribute("aria-pressed", String(active));
             });
-            btn.classList.add("is-active");
-            btn.setAttribute("aria-pressed", "true");
             solve();
           });
         });
