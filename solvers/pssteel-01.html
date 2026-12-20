@@ -423,6 +423,10 @@
       text-overflow: ellipsis;
     }
 
+    .field--full {
+      grid-column: 1 / -1;
+    }
+
     .input-box {
       position: relative;
       display: flex;
@@ -632,7 +636,7 @@
         <span class="brand-badge">$\text{ENGR. JMD}$</span>
         <div class="header-titles">
           <h1>$\text{Eccentric Welded Connection}$</h1>
-          <p class="header-subtitle">$\text{Civil Engineering Lecture \&amp; Formula Hub} \bullet \text{Interactive Problem Solver}$</p>
+          <p class="header-subtitle">$\text{Civil Engineering Learning Hub} \bullet \text{Interactive Problem Solver}$</p>
         </div>
       </div>
       <div class="header-actions">
@@ -836,8 +840,8 @@
               class="svg-interactive"
               tabindex="0"
               role="button"
-              aria-pressed="false"
-              data-selected="false"
+              aria-pressed="true"
+              data-selected="true"
               aria-label="Two vertical fillet welds of length b on opposite sides of bracket"
             >
               <rect
@@ -1035,7 +1039,7 @@
                 </span>
               </label>
 
-              <label class="field" for="inp-PR3" style="grid-column: 1 / -1;">
+              <label class="field field--full" for="inp-PR3">
                 <span class="field-label-text">$\text{Part 3 Resultant Force, } P_{R,3}$</span>
                 <span class="input-box">
                   <input type="number" id="inp-PR3" inputmode="decimal" value="820" step="10" min="0" max="10000" />
@@ -1058,7 +1062,7 @@
         <h3>$\text{Step-by-Step Elastic Weld Analysis}$</h3>
         <ol id="stepsList" class="steps-list"></ol>
 
-        <div class="final-grid">
+        <div class="final-grid" id="finalGrid">
           <div class="final-card">
             <span class="final-label">$\text{1. Direct Shear } (a = 0)$</span>
             <strong id="outPdy" class="final-value">$\text{—}$</strong>
@@ -1087,6 +1091,7 @@
       "use strict";
 
       const EPS = 1e-9;
+      const FILLET_FACTOR = 0.707;
       const SVG_NS = "http://www.w3.org/2000/svg";
 
       const PRESETS = {
@@ -1095,35 +1100,92 @@
         e70xx:      { P: 420, a: 240, b: 540, Fv: 145, PR3: 820 }
       };
 
-      const INPUT_IDS = ["inp-P", "inp-a", "inp-b", "inp-Fv", "inp-PR3"];
-
       const byId = (id) => document.getElementById(id);
-      const fmt = (val, dec = 2) => (Math.abs(val) < EPS ? 0 : val).toFixed(dec);
+      const clean = (val) => (Math.abs(val) < EPS ? 0 : val);
+      const fmt = (val, dec = 2) => clean(val).toFixed(dec);
       const fmtComma = (val, dec = 0) =>
-        (Math.abs(val) < EPS ? 0 : val).toLocaleString("en-US", {
+        clean(val).toLocaleString("en-US", {
           minimumFractionDigits: dec,
           maximumFractionDigits: dec
         });
+
+      const dom = {
+        inpP: byId("inp-P"),
+        inpA: byId("inp-a"),
+        inpB: byId("inp-b"),
+        inpFv: byId("inp-Fv"),
+        inpPR3: byId("inp-PR3"),
+        errBox: byId("validationBox"),
+        stepsList: byId("stepsList"),
+        finalGrid: byId("finalGrid"),
+        outPdy: byId("outPdy"),
+        outPdySub: byId("outPdySub"),
+        outPR: byId("outPR"),
+        outPRSub: byId("outPRSub"),
+        outThick: byId("outThick"),
+        outThickSub: byId("outThickSub"),
+        callout: byId("schematicCallout"),
+        bracketPoly: byId("svgBracketPoly"),
+        bracketTopHighlight: byId("svgBracketTopHighlight"),
+        bracketCrease: byId("svgBracketCrease"),
+        bracketDetails: byId("svgBracketDetails"),
+        centroidLine: byId("svgCentroidLine"),
+        centroidDot: byId("svgCentroidDot"),
+        centroidLabel: byId("svgCentroidLabel"),
+        bracketRing: byId("svgBracketRing"),
+        weldStrip: byId("svgWeldStrip"),
+        weldBeads: byId("svgWeldBeads"),
+        weldRing: byId("svgWeldRing"),
+        loadLine: byId("svgLoadLine"),
+        loadHead: byId("svgLoadHead"),
+        loadText: byId("svgLoadText"),
+        loadRing: byId("svgLoadRing"),
+        dimALine: byId("svgDimALine"),
+        dimAArrowL: byId("svgDimAArrowL"),
+        dimAArrowR: byId("svgDimAArrowR"),
+        dimATickL: byId("svgDimATickL"),
+        dimATickR: byId("svgDimATickR"),
+        dimAText: byId("svgDimAText"),
+        dimBLine: byId("svgDimBLine"),
+        dimBArrowTop: byId("svgDimBArrowTop"),
+        dimBArrowBot: byId("svgDimBArrowBot"),
+        dimBTickTop: byId("svgDimBTickTop"),
+        dimBTickBot: byId("svgDimBTickBot"),
+        dimBText: byId("svgDimBText"),
+        frontPlate: byId("svgFrontPlate"),
+        frontWeldL: byId("svgFrontWeldL"),
+        frontWeldR: byId("svgFrontWeldR"),
+        frontWeb: byId("svgFrontWeb"),
+        frontFillets: byId("svgFrontFillets"),
+        frontLoadLine: byId("svgFrontLoadLine"),
+        frontLoadHead: byId("svgFrontLoadHead"),
+        frontLoadText: byId("svgFrontLoadText"),
+        frontDimBLine: byId("svgFrontDimBLine"),
+        frontDimBArrowTop: byId("svgFrontDimBArrowTop"),
+        frontDimBArrowBot: byId("svgFrontDimBArrowBot"),
+        frontDimBTickTop: byId("svgFrontDimBTickTop"),
+        frontDimBTickBot: byId("svgFrontDimBTickBot"),
+        frontDimBText: byId("svgFrontDimBText"),
+        throatSummary: byId("svgThroatSummary"),
+        backBtn: byId("goBackBtn")
+      };
+
+      const interactiveEls = Array.from(document.querySelectorAll(".svg-interactive"));
+      const presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
 
       let selectedPart = "partWelds";
       let latestState = null;
 
       function renderMath(targetEl) {
-        if (!targetEl) return;
-        const attempt = (retriesLeft) => {
-          if (typeof window.renderMathInElement === "function") {
-            window.renderMathInElement(targetEl, {
-              delimiters: [
-                { left: "$$", right: "$$", display: true },
-                { left: "$", right: "$", display: false }
-              ],
-              throwOnError: false
-            });
-          } else if (retriesLeft > 0) {
-            setTimeout(() => attempt(retriesLeft - 1), 60);
-          }
-        };
-        attempt(15);
+        if (targetEl && typeof window.renderMathInElement === "function") {
+          window.renderMathInElement(targetEl, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
       }
 
       function svgEl(tag, attrs = {}) {
@@ -1136,19 +1198,17 @@
 
       function readInputs() {
         return {
-          P: Number.parseFloat(byId("inp-P").value),
-          a: Number.parseFloat(byId("inp-a").value),
-          b: Number.parseFloat(byId("inp-b").value),
-          Fv: Number.parseFloat(byId("inp-Fv").value),
-          PR3: Number.parseFloat(byId("inp-PR3").value)
+          P: Number.parseFloat(dom.inpP.value),
+          a: Number.parseFloat(dom.inpA.value),
+          b: Number.parseFloat(dom.inpB.value),
+          Fv: Number.parseFloat(dom.inpFv.value),
+          PR3: Number.parseFloat(dom.inpPR3.value)
         };
       }
 
       function validateInputs(v) {
-        for (const val of Object.values(v)) {
-          if (!Number.isFinite(val)) {
-            return String.raw`$\text{Error: enter valid numeric values in all fields.}$`;
-          }
+        if (!Number.isFinite(v.P) || !Number.isFinite(v.a) || !Number.isFinite(v.b) || !Number.isFinite(v.Fv) || !Number.isFinite(v.PR3)) {
+          return String.raw`$\text{Error: enter valid numeric values in all fields.}$`;
         }
         if (v.P < 0) return String.raw`$\text{Error: } P \ge 0\,\text{kN}.$`;
         if (v.a < 0) return String.raw`$\text{Error: } a \ge 0\,\text{mm}.$`;
@@ -1159,7 +1219,7 @@
       }
 
       function syncPresetButtons(v) {
-        document.querySelectorAll(".preset-btn").forEach((btn) => {
+        presetBtns.forEach((btn) => {
           const p = PRESETS[btn.dataset.preset];
           const isMatch =
             p &&
@@ -1173,11 +1233,11 @@
         });
       }
 
-      function buildStepLi(badgeLatex, badgeVariant, latexHtml) {
+      function buildStepLi(badgeText, badgeVariant, latexHtml) {
         const li = document.createElement("li");
         const badge = document.createElement("span");
         badge.className = `step-badge ${badgeVariant === "yellow" ? "step-badge--yellow" : "step-badge--blue"}`;
-        badge.textContent = badgeLatex;
+        badge.textContent = badgeText;
 
         const body = document.createElement("span");
         body.className = "step-content";
@@ -1188,23 +1248,22 @@
       }
 
       function updateCallout() {
-        const box = byId("schematicCallout");
-        if (!box) return;
+        if (!dom.callout) return;
         if (!latestState) {
-          box.textContent = String.raw`$\text{Enter valid weld parameters and loads to inspect schematic elements.}$`;
-          renderMath(box);
+          dom.callout.textContent = String.raw`$\text{Enter valid weld parameters and loads to inspect schematic elements.}$`;
+          renderMath(dom.callout);
           return;
         }
         const s = latestState;
-        const map = {
+        const messages = {
           partColumn: String.raw`$\text{Column: } P = ${fmt(s.P, 1)}\,\text{kN},\; M = P\cdot a = ${fmtComma(s.M, 0)}\,\text{N}\cdot\text{mm}.$`,
           partBracket: String.raw`$\text{Bracket: } a = ${fmt(s.a, 0)}\,\text{mm},\; b = ${fmt(s.b, 0)}\,\text{mm}.$`,
           partWelds: String.raw`$\text{Welds: } L_{\text{total}} = 2b = ${fmt(2 * s.b, 0)}\,\text{mm},\; I = ${fmtComma(s.I, 0)}\,\text{mm}^3,\; c = ${fmt(s.c, 0)}\,\text{mm}.$`,
           partLoad: String.raw`$\text{Load: } P = ${fmt(s.P, 1)}\,\text{kN} = ${fmtComma(s.PN, 0)}\,\text{N}\downarrow,\; a = ${fmt(s.a, 0)}\,\text{mm}.$`,
           partVectors: String.raw`$\text{Fiber: } P_{dx} = 0,\; P_{dy} = ${fmt(s.Pdy, 2)}\,\text{N/mm}\downarrow,\; P_{mx} = ${fmt(s.Pmx, 2)}\,\text{N/mm}\rightarrow \implies P_R = ${fmt(s.PR, 2)}\,\text{N/mm}.$`
         };
-        box.textContent = map[selectedPart] || map.partWelds;
-        renderMath(box);
+        dom.callout.textContent = messages[selectedPart] || messages.partWelds;
+        renderMath(dom.callout);
       }
 
       function updateDiagram(state) {
@@ -1220,29 +1279,28 @@
         const xLoad = xFace + eccPx;
         const chamfer = Math.min(20, eccPx * 0.45, weldPxH * 0.25);
 
-        byId("svgBracketPoly").setAttribute(
+        dom.bracketPoly.setAttribute(
           "points",
           `${xFace},${yTop} ${xLoad},${yTop} ${xLoad},${yBot - chamfer} ${xLoad - chamfer},${yBot} ${xFace},${yBot}`
         );
-        byId("svgBracketTopHighlight").setAttribute("y1", yTop + 1.5);
-        byId("svgBracketTopHighlight").setAttribute("x2", xLoad - 1.5);
-        byId("svgBracketTopHighlight").setAttribute("y2", yTop + 1.5);
-        byId("svgBracketCrease").setAttribute("y1", yTop);
-        byId("svgBracketCrease").setAttribute("y2", yBot);
-        byId("svgCentroidLine").setAttribute("y1", yCenter);
-        byId("svgCentroidLine").setAttribute("y2", yCenter);
-        byId("svgCentroidLine").setAttribute("x2", xLoad + 8);
-        byId("svgCentroidDot").setAttribute("cy", yCenter);
-        byId("svgCentroidLabel").setAttribute("y", yCenter - 4);
+        dom.bracketTopHighlight.setAttribute("y1", yTop + 1.5);
+        dom.bracketTopHighlight.setAttribute("x2", xLoad - 1.5);
+        dom.bracketTopHighlight.setAttribute("y2", yTop + 1.5);
+        dom.bracketCrease.setAttribute("y1", yTop);
+        dom.bracketCrease.setAttribute("y2", yBot);
+        dom.centroidLine.setAttribute("y1", yCenter);
+        dom.centroidLine.setAttribute("y2", yCenter);
+        dom.centroidLine.setAttribute("x2", xLoad + 8);
+        dom.centroidDot.setAttribute("cy", yCenter);
+        dom.centroidLabel.setAttribute("y", yCenter - 4);
 
-        // Realistic bracket depth details (stiffener rib & bearing pad aligned to plate)
-        const detailsLayer = byId("svgBracketDetails");
-        detailsLayer.replaceChildren();
+        // Dynamic gusset stiffener rib & bearing pad
+        const detailsFrag = document.createDocumentFragment();
         const ribSpan = xLoad - xFace;
         if (ribSpan > 46 && weldPxH > 54) {
           const ribStart = xFace + 18;
           const ribEnd = xLoad - 8;
-          detailsLayer.appendChild(
+          detailsFrag.append(
             svgEl("line", {
               x1: ribStart,
               y1: yTop + 10,
@@ -1251,9 +1309,7 @@
               stroke: "#64748b",
               "stroke-width": 1.1,
               opacity: 0.48
-            })
-          );
-          detailsLayer.appendChild(
+            }),
             svgEl("line", {
               x1: ribStart,
               y1: yBot - 10,
@@ -1265,7 +1321,7 @@
             })
           );
         }
-        detailsLayer.appendChild(
+        detailsFrag.append(
           svgEl("rect", {
             x: xLoad - 5,
             y: yTop - 1,
@@ -1277,172 +1333,166 @@
             "stroke-width": 0.9
           })
         );
+        dom.bracketDetails.replaceChildren(detailsFrag);
 
-        byId("svgWeldStrip").setAttribute("y", yTop);
-        byId("svgWeldStrip").setAttribute("height", weldPxH);
-        byId("svgWeldRing").setAttribute("y", yTop - 3);
-        byId("svgWeldRing").setAttribute("height", weldPxH + 6);
+        dom.weldStrip.setAttribute("y", yTop);
+        dom.weldStrip.setAttribute("height", weldPxH);
+        dom.weldRing.setAttribute("y", yTop - 3);
+        dom.weldRing.setAttribute("height", weldPxH + 6);
 
-        // Realistic weld bead specular ridges along the vertical fillet
-        const beadsLayer = byId("svgWeldBeads");
-        beadsLayer.replaceChildren();
+        // Dynamic weld bead specular ridges
         const beadCount = Math.max(5, Math.floor(weldPxH / 12));
+        const beadRy = Math.min(4.6, weldPxH / (beadCount * 2.3));
+        const beadsFrag = document.createDocumentFragment();
         for (let i = 0; i < beadCount; i++) {
-          const by = yTop + ((i + 0.5) / beadCount) * weldPxH;
-          beadsLayer.appendChild(
+          beadsFrag.append(
             svgEl("ellipse", {
               cx: xFace + 4.7,
-              cy: by,
+              cy: yTop + ((i + 0.5) / beadCount) * weldPxH,
               rx: 3.1,
-              ry: Math.min(4.6, weldPxH / (beadCount * 2.3)),
+              ry: beadRy,
               fill: "url(#weldBeadGrad)",
               opacity: 0.55
             })
           );
         }
+        dom.weldBeads.replaceChildren(beadsFrag);
 
-        byId("svgBracketRing").setAttribute(
+        dom.bracketRing.setAttribute(
           "points",
           `${xFace - 2},${yTop - 3} ${xLoad + 3},${yTop - 3} ${xLoad + 3},${yBot - chamfer + 2} ${xLoad - chamfer + 2},${yBot + 3} ${xFace - 2},${yBot + 3}`
         );
 
         const yArrowTip = yTop - 2;
         const yArrowTop = Math.max(24, yArrowTip - 40);
-        byId("svgLoadLine").setAttribute("x1", xLoad);
-        byId("svgLoadLine").setAttribute("x2", xLoad);
-        byId("svgLoadLine").setAttribute("y1", yArrowTop);
-        byId("svgLoadLine").setAttribute("y2", yArrowTip - 9);
-        byId("svgLoadHead").setAttribute(
+        dom.loadLine.setAttribute("x1", xLoad);
+        dom.loadLine.setAttribute("x2", xLoad);
+        dom.loadLine.setAttribute("y1", yArrowTop);
+        dom.loadLine.setAttribute("y2", yArrowTip - 9);
+        dom.loadHead.setAttribute(
           "points",
           `${xLoad},${yArrowTip} ${xLoad - 5.5},${yArrowTip - 11} ${xLoad + 5.5},${yArrowTip - 11}`
         );
-        byId("svgLoadText").setAttribute("x", xLoad + 7);
-        byId("svgLoadText").setAttribute("y", yArrowTop + 18);
-        byId("svgLoadText").textContent = `P = ${fmt(state.P, 0)} kN`;
+        dom.loadText.setAttribute("x", xLoad + 7);
+        dom.loadText.setAttribute("y", yArrowTop + 18);
+        dom.loadText.textContent = `P = ${fmt(state.P, 0)} kN`;
 
-        byId("svgLoadRing").setAttribute("x", xLoad - 14);
-        byId("svgLoadRing").setAttribute("y", yArrowTop - 4);
-        byId("svgLoadRing").setAttribute("height", yArrowTip - yArrowTop + 7);
+        dom.loadRing.setAttribute("x", xLoad - 14);
+        dom.loadRing.setAttribute("y", yArrowTop - 4);
+        dom.loadRing.setAttribute("height", yArrowTip - yArrowTop + 7);
 
         const yDimA = yTop - 18;
-        byId("svgDimALine").setAttribute("x2", xLoad);
-        byId("svgDimALine").setAttribute("y1", yDimA);
-        byId("svgDimALine").setAttribute("y2", yDimA);
-        byId("svgDimAArrowL").setAttribute("points", `${xFace},${yDimA} ${xFace + 6},${yDimA - 2.5} ${xFace + 6},${yDimA + 2.5}`);
-        byId("svgDimAArrowR").setAttribute("points", `${xLoad},${yDimA} ${xLoad - 6},${yDimA - 2.5} ${xLoad - 6},${yDimA + 2.5}`);
-        byId("svgDimATickL").setAttribute("y1", yDimA - 6);
-        byId("svgDimATickL").setAttribute("y2", yTop - 3);
-        byId("svgDimATickR").setAttribute("x1", xLoad);
-        byId("svgDimATickR").setAttribute("x2", xLoad);
-        byId("svgDimATickR").setAttribute("y1", yDimA - 6);
-        byId("svgDimATickR").setAttribute("y2", yTop - 3);
-        byId("svgDimAText").setAttribute("x", (xFace + xLoad) / 2);
-        byId("svgDimAText").setAttribute("y", yDimA - 6);
-        byId("svgDimAText").textContent = `a = ${fmt(state.a, 0)} mm`;
+        dom.dimALine.setAttribute("x2", xLoad);
+        dom.dimALine.setAttribute("y1", yDimA);
+        dom.dimALine.setAttribute("y2", yDimA);
+        dom.dimAArrowL.setAttribute("points", `${xFace},${yDimA} ${xFace + 6},${yDimA - 2.5} ${xFace + 6},${yDimA + 2.5}`);
+        dom.dimAArrowR.setAttribute("points", `${xLoad},${yDimA} ${xLoad - 6},${yDimA - 2.5} ${xLoad - 6},${yDimA + 2.5}`);
+        dom.dimATickL.setAttribute("y1", yDimA - 6);
+        dom.dimATickL.setAttribute("y2", yTop - 3);
+        dom.dimATickR.setAttribute("x1", xLoad);
+        dom.dimATickR.setAttribute("x2", xLoad);
+        dom.dimATickR.setAttribute("y1", yDimA - 6);
+        dom.dimATickR.setAttribute("y2", yTop - 3);
+        dom.dimAText.setAttribute("x", (xFace + xLoad) / 2);
+        dom.dimAText.setAttribute("y", yDimA - 6);
+        dom.dimAText.textContent = `a = ${fmt(state.a, 0)} mm`;
 
         const xDimB = xLoad + 18;
-        byId("svgDimBLine").setAttribute("x1", xDimB);
-        byId("svgDimBLine").setAttribute("x2", xDimB);
-        byId("svgDimBLine").setAttribute("y1", yTop);
-        byId("svgDimBLine").setAttribute("y2", yBot);
-        byId("svgDimBArrowTop").setAttribute("points", `${xDimB},${yTop} ${xDimB - 2.5},${yTop + 6} ${xDimB + 2.5},${yTop + 6}`);
-        byId("svgDimBArrowBot").setAttribute("points", `${xDimB},${yBot} ${xDimB - 2.5},${yBot - 6} ${xDimB + 2.5},${yBot - 6}`);
-        byId("svgDimBTickTop").setAttribute("x1", xLoad + 3);
-        byId("svgDimBTickTop").setAttribute("x2", xDimB + 6);
-        byId("svgDimBTickTop").setAttribute("y1", yTop);
-        byId("svgDimBTickTop").setAttribute("y2", yTop);
-        byId("svgDimBTickBot").setAttribute("x1", xLoad - chamfer + 4);
-        byId("svgDimBTickBot").setAttribute("x2", xDimB + 6);
-        byId("svgDimBTickBot").setAttribute("y1", yBot);
-        byId("svgDimBTickBot").setAttribute("y2", yBot);
-        byId("svgDimBText").setAttribute("x", xDimB + 5);
-        byId("svgDimBText").setAttribute("y", yCenter + 4);
-        byId("svgDimBText").textContent = `b = ${fmt(state.b, 0)}`;
+        dom.dimBLine.setAttribute("x1", xDimB);
+        dom.dimBLine.setAttribute("x2", xDimB);
+        dom.dimBLine.setAttribute("y1", yTop);
+        dom.dimBLine.setAttribute("y2", yBot);
+        dom.dimBArrowTop.setAttribute("points", `${xDimB},${yTop} ${xDimB - 2.5},${yTop + 6} ${xDimB + 2.5},${yTop + 6}`);
+        dom.dimBArrowBot.setAttribute("points", `${xDimB},${yBot} ${xDimB - 2.5},${yBot - 6} ${xDimB + 2.5},${yBot - 6}`);
+        dom.dimBTickTop.setAttribute("x1", xLoad + 3);
+        dom.dimBTickTop.setAttribute("x2", xDimB + 6);
+        dom.dimBTickTop.setAttribute("y1", yTop);
+        dom.dimBTickTop.setAttribute("y2", yTop);
+        dom.dimBTickBot.setAttribute("x1", xLoad - chamfer + 4);
+        dom.dimBTickBot.setAttribute("x2", xDimB + 6);
+        dom.dimBTickBot.setAttribute("y1", yBot);
+        dom.dimBTickBot.setAttribute("y2", yBot);
+        dom.dimBText.setAttribute("x", xDimB + 5);
+        dom.dimBText.setAttribute("y", yCenter + 4);
+        dom.dimBText.textContent = `b = ${fmt(state.b, 0)}`;
 
-        byId("svgFrontPlate").setAttribute("y", yTop);
-        byId("svgFrontPlate").setAttribute("height", weldPxH);
-        byId("svgFrontWeldL").setAttribute("y", yTop);
-        byId("svgFrontWeldL").setAttribute("height", weldPxH);
-        byId("svgFrontWeldR").setAttribute("y", yTop);
-        byId("svgFrontWeldR").setAttribute("height", weldPxH);
-        byId("svgFrontWeb").setAttribute("y", yTop);
-        byId("svgFrontWeb").setAttribute("height", weldPxH);
+        dom.frontPlate.setAttribute("y", yTop);
+        dom.frontPlate.setAttribute("height", weldPxH);
+        dom.frontWeldL.setAttribute("y", yTop);
+        dom.frontWeldL.setAttribute("height", weldPxH);
+        dom.frontWeldR.setAttribute("y", yTop);
+        dom.frontWeldR.setAttribute("height", weldPxH);
+        dom.frontWeb.setAttribute("y", yTop);
+        dom.frontWeb.setAttribute("height", weldPxH);
 
-        // Front-view fillet weld throat wedges aligned to plate top & bottom
-        const filletsLayer = byId("svgFrontFillets");
-        filletsLayer.replaceChildren();
+        // Front-view fillet weld throat wedges
         const leg = Math.min(7, weldPxH * 0.12);
-        [
-          [325, 317],
-          [383, 391]
-        ].forEach(([plateEdge, weldEdge]) => {
-          const dir = weldEdge < plateEdge ? -1 : 1;
-          filletsLayer.appendChild(
+        const filletsFrag = document.createDocumentFragment();
+        for (const [plateEdge, dir] of [[325, -1], [383, 1]]) {
+          filletsFrag.append(
             svgEl("polygon", {
               points: `${plateEdge},${yTop} ${plateEdge + dir * leg},${yTop} ${plateEdge},${yTop + leg}`,
               fill: "#c8813a",
               opacity: 0.72
-            })
-          );
-          filletsLayer.appendChild(
+            }),
             svgEl("polygon", {
               points: `${plateEdge},${yBot} ${plateEdge + dir * leg},${yBot} ${plateEdge},${yBot - leg}`,
               fill: "#c8813a",
               opacity: 0.72
             })
           );
-        });
+        }
+        dom.frontFillets.replaceChildren(filletsFrag);
 
-        byId("svgFrontLoadLine").setAttribute("y1", yArrowTop + 4);
-        byId("svgFrontLoadLine").setAttribute("y2", yArrowTip - 9);
-        byId("svgFrontLoadHead").setAttribute(
+        dom.frontLoadLine.setAttribute("y1", yArrowTop + 4);
+        dom.frontLoadLine.setAttribute("y2", yArrowTip - 9);
+        dom.frontLoadHead.setAttribute(
           "points",
           `354,${yArrowTip} 348.5,${yArrowTip - 11} 359.5,${yArrowTip - 11}`
         );
-        byId("svgFrontLoadText").setAttribute("y", yArrowTop + 21);
+        dom.frontLoadText.setAttribute("y", yArrowTop + 21);
 
-        byId("svgFrontDimBLine").setAttribute("y1", yTop);
-        byId("svgFrontDimBLine").setAttribute("y2", yBot);
-        byId("svgFrontDimBArrowTop").setAttribute("points", `414,${yTop} 411.5,${yTop + 6} 416.5,${yTop + 6}`);
-        byId("svgFrontDimBArrowBot").setAttribute("points", `414,${yBot} 411.5,${yBot - 6} 416.5,${yBot - 6}`);
-        byId("svgFrontDimBTickTop").setAttribute("y1", yTop);
-        byId("svgFrontDimBTickTop").setAttribute("y2", yTop);
-        byId("svgFrontDimBTickBot").setAttribute("y1", yBot);
-        byId("svgFrontDimBTickBot").setAttribute("y2", yBot);
-        byId("svgFrontDimBText").setAttribute("y", yCenter + 4);
-        byId("svgFrontDimBText").textContent = `b = ${fmt(state.b, 0)} mm`;
+        dom.frontDimBLine.setAttribute("y1", yTop);
+        dom.frontDimBLine.setAttribute("y2", yBot);
+        dom.frontDimBArrowTop.setAttribute("points", `414,${yTop} 411.5,${yTop + 6} 416.5,${yTop + 6}`);
+        dom.frontDimBArrowBot.setAttribute("points", `414,${yBot} 411.5,${yBot - 6} 416.5,${yBot - 6}`);
+        dom.frontDimBTickTop.setAttribute("y1", yTop);
+        dom.frontDimBTickTop.setAttribute("y2", yTop);
+        dom.frontDimBTickBot.setAttribute("y1", yBot);
+        dom.frontDimBTickBot.setAttribute("y2", yBot);
+        dom.frontDimBText.setAttribute("y", yCenter + 4);
+        dom.frontDimBText.textContent = `b = ${fmt(state.b, 0)} mm`;
 
-        byId("svgThroatSummary").textContent = `PR = ${fmt(state.PR, 2)} N/mm • Part 3: t = ${state.tRounded} mm`;
+        dom.throatSummary.textContent = `PR = ${fmt(state.PR, 2)} N/mm • Part 3: t = ${state.tRounded} mm`;
+      }
+
+      function setInvalidOutputs() {
+        dom.outPdy.textContent = String.raw`$\text{—}$`;
+        dom.outPdySub.textContent = String.raw`$\text{Check inputs}$`;
+        dom.outPR.textContent = String.raw`$\text{—}$`;
+        dom.outPRSub.textContent = String.raw`$\text{Check inputs}$`;
+        dom.outThick.textContent = String.raw`$\text{—}$`;
+        dom.outThickSub.textContent = String.raw`$\text{Check inputs}$`;
+        renderMath(dom.finalGrid);
       }
 
       function solve() {
         const v = readInputs();
         syncPresetButtons(v);
 
-        const errBox = byId("validationBox");
-        const stepsList = byId("stepsList");
         const errLatex = validateInputs(v);
-
         if (errLatex) {
-          errBox.textContent = errLatex;
-          errBox.classList.add("is-visible");
-          renderMath(errBox);
-          stepsList.replaceChildren();
+          dom.errBox.textContent = errLatex;
+          dom.errBox.classList.add("is-visible");
+          renderMath(dom.errBox);
+          dom.stepsList.replaceChildren();
           latestState = null;
-          updateDiagram(null);
           updateCallout();
-
-          byId("outPdy").textContent = String.raw`$\text{—}$`;
-          byId("outPdySub").textContent = String.raw`$\text{Check inputs}$`;
-          byId("outPR").textContent = String.raw`$\text{—}$`;
-          byId("outPRSub").textContent = String.raw`$\text{Check inputs}$`;
-          byId("outThick").textContent = String.raw`$\text{—}$`;
-          byId("outThickSub").textContent = String.raw`$\text{Check inputs}$`;
-          renderMath(document.querySelector(".final-grid"));
+          setInvalidOutputs();
           return;
         }
 
-        errBox.classList.remove("is-visible");
+        dom.errBox.classList.remove("is-visible");
 
         const PN = v.P * 1000;
         const totalLength = 2 * v.b;
@@ -1456,8 +1506,8 @@
         const Pmy = 0;
         const PR = Math.hypot(Pdx + Pmx, Pdy + Pmy);
 
-        const tExact = v.PR3 / (v.Fv * 0.707);
-        const tRounded = v.PR3 <= EPS ? 0 : Math.ceil(tExact - 1e-9);
+        const tExact = v.PR3 / (v.Fv * FILLET_FACTOR);
+        const tRounded = v.PR3 <= EPS ? 0 : Math.ceil(tExact - EPS);
 
         latestState = {
           ...v,
@@ -1475,63 +1525,65 @@
           tRounded
         };
 
-        const steps = [];
+        const pStr = fmt(v.P, 2);
+        const pnStr = fmtComma(PN, 0);
+        const aStr = fmt(v.a, 0);
+        const bStr = fmt(v.b, 0);
+        const lenStr = fmt(totalLength, 0);
+        const pdyStr = fmt(Pdy, 2);
+        const mStr = fmtComma(M, 0);
+        const cStr = fmt(c, 1);
+        const iStr = fmtComma(I, 2);
+        const pmxStr = fmt(Pmx, 2);
+        const prStr = fmt(PR, 2);
+        const pr3Str = fmt(v.PR3, 2);
+        const fvStr = fmt(v.Fv, 1);
+        const tExactStr = fmt(tExact, 3);
 
-        steps.push(
+        dom.stepsList.replaceChildren(
           buildStepLi(
             "1",
             "blue",
-            String.raw`$P = ${fmt(v.P, 2)}\,\text{kN} = ${fmtComma(PN, 0)}\,\text{N},\quad L_{\text{total}} = 2b = ${fmt(totalLength, 0)}\,\text{mm}$<br/>` +
-              String.raw`$P_{dy} = \dfrac{P}{2b} = \dfrac{${fmtComma(PN, 0)}}{${fmt(v.b, 0)}(2)} = ${fmt(Pdy, 2)}\,\text{N/mm}\downarrow,\quad P_{dx} = 0$`
-          )
-        );
-
-        steps.push(
+            String.raw`$P = ${pStr}\,\text{kN} = ${pnStr}\,\text{N},\quad L_{\text{total}} = 2b = ${lenStr}\,\text{mm}$<br/>` +
+              String.raw`$P_{dy} = \dfrac{P}{2b} = \dfrac{${pnStr}}{${bStr}(2)} = ${pdyStr}\,\text{N/mm}\downarrow,\quad P_{dx} = 0$`
+          ),
           buildStepLi(
             "2",
             "yellow",
-            String.raw`$M = P\cdot a = ${fmtComma(M, 0)}\,\text{N}\cdot\text{mm},\quad c = \dfrac{b}{2} = ${fmt(c, 1)}\,\text{mm},\quad I = 2\!\left(\dfrac{b^3}{12}\right) = ${fmtComma(I, 2)}\,\text{mm}^3$<br/>` +
-              String.raw`$P_{mx} = \dfrac{Mc}{I} = \dfrac{${fmtComma(PN, 0)}(${fmt(v.a, 0)})(${fmt(c, 1)})}{2\!\left(\frac{${fmt(v.b, 0)}^3}{12}\right)} = ${fmt(Pmx, 2)}\,\text{N/mm}\rightarrow,\quad P_{my} = 0$`
-          )
-        );
-
-        steps.push(
+            String.raw`$M = P\cdot a = ${mStr}\,\text{N}\cdot\text{mm},\quad c = \dfrac{b}{2} = ${cStr}\,\text{mm},\quad I = 2\!\left(\dfrac{b^3}{12}\right) = ${iStr}\,\text{mm}^3$<br/>` +
+              String.raw`$P_{mx} = \dfrac{Mc}{I} = \dfrac{${pnStr}(${aStr})(${cStr})}{2\!\left(\frac{${bStr}^3}{12}\right)} = ${pmxStr}\,\text{N/mm}\rightarrow,\quad P_{my} = 0$`
+          ),
           buildStepLi(
             "3",
             "blue",
-            String.raw`$P_R = \sqrt{(P_{dx} + P_{mx})^2 + (P_{dy} + P_{my})^2} = \sqrt{(0 + ${fmt(Pmx, 2)})^2 + (${fmt(Pdy, 2)} + 0)^2} = ${fmt(PR, 2)}\,\text{N/mm}$`
-          )
-        );
-
-        steps.push(
+            String.raw`$P_R = \sqrt{(P_{dx} + P_{mx})^2 + (P_{dy} + P_{my})^2} = \sqrt{(0 + ${pmxStr})^2 + (${pdyStr} + 0)^2} = ${prStr}\,\text{N/mm}$`
+          ),
           buildStepLi(
             "4",
             "yellow",
-            String.raw`$t_e = 0.707\,t,\quad P_{R,3} = ${fmt(v.PR3, 2)}\,\text{N/mm},\quad F_v = ${fmt(v.Fv, 1)}\,\text{MPa}$<br/>` +
-              String.raw`$t = \dfrac{P_{R,3}}{0.707\,F_v} = \dfrac{${fmt(v.PR3, 2)}}{${fmt(v.Fv, 1)}(0.707)} = ${fmt(tExact, 3)}\,\text{mm} \approx ${tRounded}\,\text{mm}$`
+            String.raw`$t_e = 0.707\,t,\quad P_{R,3} = ${pr3Str}\,\text{N/mm},\quad F_v = ${fvStr}\,\text{MPa}$<br/>` +
+              String.raw`$t = \dfrac{P_{R,3}}{0.707\,F_v} = \dfrac{${pr3Str}}{${fvStr}(0.707)} = ${tExactStr}\,\text{mm} \approx ${tRounded}\,\text{mm}$`
           )
         );
+        renderMath(dom.stepsList);
 
-        stepsList.replaceChildren(...steps);
-        renderMath(stepsList);
+        dom.outPdy.textContent = String.raw`$${pdyStr}\,\text{N/mm}\downarrow$`;
+        dom.outPdySub.textContent = String.raw`$2b = ${lenStr}\,\text{mm}$`;
 
-        byId("outPdy").textContent = String.raw`$${fmt(Pdy, 2)}\,\text{N/mm}\downarrow$`;
-        byId("outPdySub").textContent = String.raw`$2b = ${fmt(totalLength, 0)}\,\text{mm}$`;
+        dom.outPR.textContent = String.raw`$${prStr}\,\text{N/mm}$`;
+        dom.outPRSub.textContent = String.raw`$P_{mx} = ${pmxStr}\rightarrow,\; P_{dy} = ${pdyStr}\downarrow$`;
 
-        byId("outPR").textContent = String.raw`$${fmt(PR, 2)}\,\text{N/mm}$`;
-        byId("outPRSub").textContent = String.raw`$P_{mx} = ${fmt(Pmx, 2)}\rightarrow,\; P_{dy} = ${fmt(Pdy, 2)}\downarrow$`;
+        dom.outThick.textContent = String.raw`$${tRounded}\,\text{mm}$`;
+        dom.outThickSub.textContent = String.raw`$t_{\text{exact}} = ${tExactStr}\,\text{mm},\; F_v = ${fmt(v.Fv, 0)}\,\text{MPa}$`;
 
-        byId("outThick").textContent = String.raw`$${tRounded}\,\text{mm}$`;
-        byId("outThickSub").textContent = String.raw`$t_{\text{exact}} = ${fmt(tExact, 3)}\,\text{mm},\; F_v = ${fmt(v.Fv, 0)}\,\text{MPa}$`;
-
-        renderMath(document.querySelector(".final-grid"));
+        renderMath(dom.finalGrid);
         updateDiagram(latestState);
         updateCallout();
       }
 
       function selectSchematicPart(partId) {
         selectedPart = partId;
-        document.querySelectorAll(".svg-interactive").forEach((el) => {
+        interactiveEls.forEach((el) => {
           const active = el.id === partId;
           el.setAttribute("data-selected", String(active));
           el.setAttribute("aria-pressed", String(active));
@@ -1540,7 +1592,7 @@
       }
 
       function initInteractiveSvg() {
-        document.querySelectorAll(".svg-interactive").forEach((el) => {
+        interactiveEls.forEach((el) => {
           el.addEventListener("click", () => selectSchematicPart(el.id));
           el.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
@@ -1552,19 +1604,16 @@
       }
 
       function initBackButton() {
-        const backBtn = byId("goBackBtn");
-        if (!backBtn) return;
-        backBtn.addEventListener("click", (e) => {
-          if (document.referrer) {
-            try {
-              const refUrl = new URL(document.referrer);
-              if (refUrl.origin === window.location.origin && window.history.length > 1) {
-                e.preventDefault();
-                window.history.back();
-              }
-            } catch (_) {
-              // Fall back to href="../index.html#view-calculators"
+        if (!dom.backBtn) return;
+        dom.backBtn.addEventListener("click", (e) => {
+          if (!document.referrer || window.history.length <= 1) return;
+          try {
+            if (new URL(document.referrer).origin === window.location.origin) {
+              e.preventDefault();
+              window.history.back();
             }
+          } catch (_) {
+            // Fall back to href="../index.html#view-calculators"
           }
         });
       }
@@ -1573,21 +1622,20 @@
         initBackButton();
         initInteractiveSvg();
 
-        INPUT_IDS.forEach((id) => {
-          const el = byId(id);
+        [dom.inpP, dom.inpA, dom.inpB, dom.inpFv, dom.inpPR3].forEach((el) => {
           el.addEventListener("input", solve);
           el.addEventListener("change", solve);
         });
 
-        document.querySelectorAll(".preset-btn").forEach((btn) => {
+        presetBtns.forEach((btn) => {
           btn.addEventListener("click", () => {
             const p = PRESETS[btn.dataset.preset];
             if (!p) return;
-            byId("inp-P").value = p.P;
-            byId("inp-a").value = p.a;
-            byId("inp-b").value = p.b;
-            byId("inp-Fv").value = p.Fv;
-            byId("inp-PR3").value = p.PR3;
+            dom.inpP.value = p.P;
+            dom.inpA.value = p.a;
+            dom.inpB.value = p.b;
+            dom.inpFv.value = p.Fv;
+            dom.inpPR3.value = p.PR3;
             solve();
           });
         });
