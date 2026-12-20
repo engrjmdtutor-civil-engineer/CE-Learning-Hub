@@ -240,19 +240,21 @@ function buildDataIndexes(modules, solvers) {
       if (!item || typeof item.id !== "string" || !item.id.trim()) {
         throw new Error(`${kind} at index ${index} must have a non-empty string id.`);
       }
-      if (allById.has(item.id)) {
-        throw new Error(`Duplicate data id "${item.id}" across modules and solvers.`);
+      const normalizedId = item.id.trim();
+      if (normalizedId !== item.id) item.id = normalizedId;
+      if (allById.has(normalizedId)) {
+        throw new Error(`Duplicate data id "${normalizedId}" across modules and solvers.`);
       }
       if (
         typeof item.course !== "string" ||
         item.course === "all" ||
         !Object.prototype.hasOwnProperty.call(COURSES, item.course)
       ) {
-        throw new Error(`${kind} "${item.id}" has an invalid course key.`);
+        throw new Error(`${kind} "${normalizedId}" has an invalid course key.`);
       }
 
-      allById.set(item.id, item);
-      byId.set(item.id, item);
+      allById.set(normalizedId, item);
+      byId.set(normalizedId, item);
 
       let courseBucket = byCourse.get(item.course);
       if (!courseBucket) {

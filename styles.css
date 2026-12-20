@@ -1049,6 +1049,7 @@ textarea {
 
   .profile-avatar {
     width: 148px;
+    max-height: 148px;
   }
 
   .profile-links .profile-link {

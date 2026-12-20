@@ -259,19 +259,6 @@
         observers.push(observer);
       }
 
-      var nav = document.querySelector('.main-nav');
-      if (nav) {
-        var navButtons = nav.querySelectorAll('.nav-btn');
-        observeClassChanges(navButtons, function () {
-          for (var i = 0; i < navButtons.length; i++) {
-            navButtons[i].setAttribute(
-              'aria-pressed',
-              navButtons[i].classList.contains('active') ? 'true' : 'false'
-            );
-          }
-        });
-      }
-
       var controlsBar = document.querySelector('.controls-bar');
       if (controlsBar) {
         var sections = document.querySelectorAll('.view-section');

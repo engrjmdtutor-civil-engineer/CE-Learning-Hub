@@ -315,7 +315,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   navButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (btn.dataset.view) activateViewByName(btn.dataset.view);
+      if (!btn.dataset.view) return;
+      const nextHash = `#view-${btn.dataset.view}`;
+      if (window.location.hash !== nextHash) {
+        window.location.hash = `view-${btn.dataset.view}`;
+      } else {
+        activateViewByName(btn.dataset.view);
+      }
     });
   });
 
@@ -826,7 +832,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Typeset static HTML math on startup
   renderMath(document.body);
-  window.addEventListener("load", () => {
-    renderMath(document.body);
-  });
 });
