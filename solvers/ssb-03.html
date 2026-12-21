@@ -17,14 +17,15 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11.5' fill='none' stroke='%23facc15' stroke-width='2.5'/%3E%3Cline x1='12' y1='15' x2='52' y2='15' stroke='%23facc15' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='18' y1='15' x2='18' y2='24' stroke='%23ffffff' stroke-width='2'/%3E%3Cpolygon points='18,28 14.5,22.5 21.5,22.5' fill='%23ffffff'/%3E%3Cline x1='32' y1='15' x2='32' y2='24' stroke='%23ffffff' stroke-width='2'/%3E%3Cpolygon points='32,28 28.5,22.5 35.5,22.5' fill='%23ffffff'/%3E%3Cline x1='46' y1='15' x2='46' y2='24' stroke='%23ffffff' stroke-width='2'/%3E%3Cpolygon points='46,28 42.5,22.5 49.5,22.5' fill='%23ffffff'/%3E%3Cline x1='38' y1='13' x2='34' y2='28' stroke='%23facc15' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpolygon points='34,30 32.5,24 38.5,25.5' fill='%23facc15'/%3E%3Crect x='10' y='31' width='44' height='6.5' rx='1.5' fill='%23ffffff'/%3E%3Cpolygon points='16,37.5 10,48 22,48' fill='%23facc15'/%3E%3Cpolygon points='48,37.5 42.5,46.5 53.5,46.5' fill='%23facc15'/%3E%3Ccircle cx='48' cy='50' r='2.5' fill='%23ffffff'/%3E%3C/svg%3E"
   />
 
-  <!-- KaTeX Stylesheet -->
+  <!-- KaTeX 0.16.9 -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
     crossorigin="anonymous"
   />
-
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <link rel="stylesheet" href="solverstyles.css" />
 </head>
@@ -32,142 +33,185 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-group">
-        <span class="brand-pill">ENGR. JMD</span>
-        <div>
+        <span class="brand-badge">ENGR. JMD</span>
+        <span class="topic-pill">Statics &bull; Simply Supported Beams</span>
+        <div class="header-titles">
           <h1>Simply Supported Beam Loaded with UDL and Point Load</h1>
-          <p class="header-meta">Civil Engineering Learning Hub &bull; Interactive Solver</p>
         </div>
       </div>
       <div class="header-actions">
-        <button type="button" id="goBackBtn" class="back-btn" aria-label="Go back to previous page">&larr; Back</button>
-        <span class="course-pill">Statics</span>
+        <button type="button" id="goBackBtn" class="back-btn" aria-label="Go back to previous page">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="page-main">
+  <main class="page-shell">
     <section class="solver-card" aria-labelledby="solver-heading">
       <div class="solver-header">
         <div>
           <h2 id="solver-heading">Support Reactions &amp; Equilibrium Analysis</h2>
-          <span class="source-tag">Lecture Example: Simply Supported Beams</span>
+          <span class="source-tag">Lecture Example &bull; Simply Supported Beams</span>
         </div>
-        <div class="convention-note">
-          SI ($\text{kN}, \text{m}, \text{kN}\cdot\text{m}$) &bull; $+x \rightarrow$, $+y \uparrow$, $+M \circlearrowleft$
-        </div>
+        <span class="convention-tag">SI ($\text{kN}, \text{m}, \text{kN}\cdot\text{m}$) &bull; $+x \rightarrow$, $+y \uparrow$, $+M \circlearrowleft$</span>
       </div>
 
-      <div class="upper-grid">
+      <p class="problem-statement">
+        Determine the support reactions at pin $A$ and roller $B$ for a simply supported beam of span $L$ subjected to a full-span uniformly distributed load $w$ and a downward concentrated load $P$ at distance $a$ from $A$.
+      </p>
+
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
         <!-- Free-Body / Schematic Diagram -->
-        <figure class="diagram-panel">
-          <svg
-            id="beam-fbd-svg"
-            viewBox="0 0 440 245"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Simply supported beam AB with pin support A at left, roller support B at right, uniform distributed load w across span L, and downward point load P at distance a from A."
-          >
-            <defs>
-              <linearGradient id="steelBeamGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f1f5f9" />
-                <stop offset="35%" stop-color="#cbd5e1" />
-                <stop offset="82%" stop-color="#64748b" />
-                <stop offset="100%" stop-color="#334155" />
-              </linearGradient>
-              <linearGradient id="supportNavyGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1e3a5f" />
-                <stop offset="100%" stop-color="#0a192f" />
-              </linearGradient>
-              <pattern id="datumHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.2" />
-              </pattern>
-              <radialGradient id="contactShadow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#0f172a" stop-opacity="0.25" />
-                <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
-              </radialGradient>
-            </defs>
+        <figure class="schematic-card">
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Free-Body Diagram &amp; Support Reactions</h3>
+              <p class="diagram-caption">Hover for live values, click or focus a part to lock, drag to pan, scroll to zoom.</p>
+            </div>
+            <button type="button" class="preset-btn" id="clearBeamSelectionBtn">Clear Highlight</button>
+          </div>
 
-            <!-- Ground Datum Reference Strip -->
-            <rect x="34" y="162" width="72" height="10" fill="url(#datumHatch)" opacity="0.65" />
-            <rect x="334" y="167.5" width="72" height="10" fill="url(#datumHatch)" opacity="0.65" />
-            <ellipse cx="70" cy="164" rx="26" ry="4.5" fill="url(#contactShadow)" />
-            <ellipse cx="370" cy="169" rx="28" ry="4.5" fill="url(#contactShadow)" />
+          <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-beam-layer="layer-beam" aria-controls="layer-beam" aria-pressed="true">
+                <span class="swatch swatch-navy"></span>Beam &amp; Supports
+              </button>
+              <button type="button" class="preset-btn is-active" data-beam-layer="layer-loads" aria-controls="layer-loads" aria-pressed="true">
+                <span class="swatch swatch-red"></span>UDL &amp; Point Load
+              </button>
+              <button type="button" class="preset-btn is-active" data-beam-layer="layer-dims" aria-controls="layer-dims" aria-pressed="true">
+                <span class="swatch swatch-amber"></span>Dimensions
+              </button>
+            </div>
+            <div class="zoom-controls">
+              <button type="button" class="preset-btn" id="beamZoomOutBtn" aria-label="Zoom out">&minus;</button>
+              <button type="button" class="preset-btn" id="beamZoomResetBtn" aria-label="Reset zoom">100%</button>
+              <button type="button" class="preset-btn" id="beamZoomInBtn" aria-label="Zoom in">+</button>
+            </div>
+          </div>
 
-            <!-- Coordinate Axes (+x, +y) -->
-            <line x1="20" y1="52" x2="54" y2="52" stroke="#1e56a0" stroke-width="2.2" stroke-linecap="round" />
-            <polygon points="58,52 50,48 50,56" fill="#1e56a0" />
-            <text x="62" y="56" font-size="11.5" font-weight="700" fill="#163f78">+x</text>
-
-            <line x1="20" y1="52" x2="20" y2="18" stroke="#1e56a0" stroke-width="2.2" stroke-linecap="round" />
-            <polygon points="20,14 16,22 24,22" fill="#1e56a0" />
-            <text x="26" y="22" font-size="11.5" font-weight="700" fill="#163f78">+y</text>
-
-            <!-- Dynamic UDL, Point Load P, and Dimension Layer -->
-            <g id="svg-dynamic-layer"></g>
-
-            <!-- Beam Body (Span from x = 70 to x = 370) -->
-            <g
-              id="svg-beam-body"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              aria-label="Steel beam span AB"
+          <div class="svg-viewport" id="schematicViewport">
+            <div class="schematic-tooltip" id="schematicTooltip" role="tooltip" aria-hidden="true"></div>
+            <svg
+              id="beam-fbd-svg"
+              viewBox="0 0 440 245"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Simply supported beam AB with pin support A at left, roller support B at right, uniform distributed load w across span L, and downward point load P at distance a from A."
             >
-              <rect
-                x="70"
-                y="126"
-                width="300"
-                height="14"
-                rx="2"
-                fill="url(#steelBeamGrad)"
-                stroke="#0a192f"
-                stroke-width="2"
-              />
-              <line x1="72" y1="128.5" x2="368" y2="128.5" stroke="#ffffff" stroke-width="1" stroke-opacity="0.6" />
-            </g>
+              <defs>
+                <linearGradient id="steelBeamGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f1f5f9" />
+                  <stop offset="35%" stop-color="#cbd5e1" />
+                  <stop offset="82%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+                <linearGradient id="supportNavyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1e3a5f" />
+                  <stop offset="100%" stop-color="#0a192f" />
+                </linearGradient>
+                <pattern id="datumHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.2" />
+                </pattern>
+                <radialGradient id="contactShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#0f172a" stop-opacity="0.25" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+                </radialGradient>
+              </defs>
 
-            <!-- Pin Support A -->
-            <g
-              id="svg-pin-a"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              aria-label="Pin support A"
-            >
-              <polygon points="70,140 58,162 82,162" fill="url(#supportNavyGrad)" stroke="#0a192f" stroke-width="1.2" />
-              <circle cx="70" cy="144.5" r="3.2" fill="#facc15" stroke="#0a192f" stroke-width="1.2" />
-              <line x1="50" y1="162" x2="90" y2="162" stroke="#0a192f" stroke-width="2.2" stroke-linecap="round" />
-              <text x="70" y="178" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="middle">Pin A</text>
-            </g>
+              <g id="panZoomGroup">
+                <g id="layer-dims">
+                  <!-- Ground Datum Reference Strip -->
+                  <rect x="34" y="162" width="72" height="10" fill="url(#datumHatch)" opacity="0.65" />
+                  <rect x="334" y="167.5" width="72" height="10" fill="url(#datumHatch)" opacity="0.65" />
+                  <ellipse cx="70" cy="164" rx="26" ry="4.5" fill="url(#contactShadow)" />
+                  <ellipse cx="370" cy="169" rx="28" ry="4.5" fill="url(#contactShadow)" />
 
-            <!-- Roller Support B -->
-            <g
-              id="svg-roller-b"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              aria-label="Roller support B"
-            >
-              <polygon points="370,140 358,159 382,159" fill="url(#supportNavyGrad)" stroke="#0a192f" stroke-width="1.2" />
-              <circle cx="370" cy="144.5" r="3" fill="#facc15" stroke="#0a192f" stroke-width="1.1" />
-              <circle cx="364.5" cy="163.5" r="3.8" fill="#0a192f" />
-              <circle cx="375.5" cy="163.5" r="3.8" fill="#0a192f" />
-              <line x1="350" y1="167.5" x2="390" y2="167.5" stroke="#0a192f" stroke-width="2.2" stroke-linecap="round" />
-              <text x="370" y="182" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="middle">Roller B</text>
-            </g>
+                  <!-- Coordinate Axes (+x, +y) -->
+                  <line x1="20" y1="52" x2="54" y2="52" stroke="#1e56a0" stroke-width="2.2" stroke-linecap="round" />
+                  <polygon points="58,52 50,48 50,56" fill="#1e56a0" />
+                  <text x="62" y="56" font-size="11.5" font-weight="700" fill="#163f78">+x</text>
 
-            <!-- Total Span Dimension Line (L) -->
-            <line x1="70" y1="222" x2="370" y2="222" stroke="#0a192f" stroke-width="1.5" />
-            <line x1="70" y1="216" x2="70" y2="228" stroke="#0a192f" stroke-width="1.5" />
-            <line x1="370" y1="216" x2="370" y2="228" stroke="#0a192f" stroke-width="1.5" />
-            <text id="svg-span-label" x="220" y="217" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="middle">
-              Span L = 6.00 m
-            </text>
-          </svg>
-          <div id="diagram-callout" class="diagram-callout" role="status" aria-live="polite">
+                  <line x1="20" y1="52" x2="20" y2="18" stroke="#1e56a0" stroke-width="2.2" stroke-linecap="round" />
+                  <polygon points="20,14 16,22 24,22" fill="#1e56a0" />
+                  <text x="26" y="22" font-size="11.5" font-weight="700" fill="#163f78">+y</text>
+
+                  <!-- Total Span Dimension Line (L) -->
+                  <line x1="70" y1="222" x2="370" y2="222" stroke="#0a192f" stroke-width="1.5" />
+                  <line x1="70" y1="216" x2="70" y2="228" stroke="#0a192f" stroke-width="1.5" />
+                  <line x1="370" y1="216" x2="370" y2="228" stroke="#0a192f" stroke-width="1.5" />
+                  <text id="svg-span-label" x="220" y="217" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="middle">
+                    Span L = 6.00 m
+                  </text>
+                </g>
+
+                <g id="layer-loads">
+                  <!-- Dynamic UDL, Point Load P, and Dimension Layer -->
+                  <g id="svg-dynamic-layer"></g>
+                </g>
+
+                <g id="layer-beam">
+                  <!-- Beam Body (Span from x = 70 to x = 370) -->
+                  <g
+                    id="svg-beam-body"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    aria-label="Steel beam span AB"
+                  >
+                    <rect
+                      x="70"
+                      y="126"
+                      width="300"
+                      height="14"
+                      rx="2"
+                      fill="url(#steelBeamGrad)"
+                      stroke="#0a192f"
+                      stroke-width="2"
+                    />
+                    <line x1="72" y1="128.5" x2="368" y2="128.5" stroke="#ffffff" stroke-width="1" stroke-opacity="0.6" />
+                  </g>
+
+                  <!-- Pin Support A -->
+                  <g
+                    id="svg-pin-a"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    aria-label="Pin support A"
+                  >
+                    <polygon points="70,140 58,162 82,162" fill="url(#supportNavyGrad)" stroke="#0a192f" stroke-width="1.2" />
+                    <circle cx="70" cy="144.5" r="3.2" fill="#facc15" stroke="#0a192f" stroke-width="1.2" />
+                    <line x1="50" y1="162" x2="90" y2="162" stroke="#0a192f" stroke-width="2.2" stroke-linecap="round" />
+                    <text x="70" y="178" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="middle">Pin A</text>
+                  </g>
+
+                  <!-- Roller Support B -->
+                  <g
+                    id="svg-roller-b"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    aria-label="Roller support B"
+                  >
+                    <polygon points="370,140 358,159 382,159" fill="url(#supportNavyGrad)" stroke="#0a192f" stroke-width="1.2" />
+                    <circle cx="370" cy="144.5" r="3" fill="#facc15" stroke="#0a192f" stroke-width="1.1" />
+                    <circle cx="364.5" cy="163.5" r="3.8" fill="#0a192f" />
+                    <circle cx="375.5" cy="163.5" r="3.8" fill="#0a192f" />
+                    <line x1="350" y1="167.5" x2="390" y2="167.5" stroke="#0a192f" stroke-width="2.2" stroke-linecap="round" />
+                    <text x="370" y="182" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="middle">Roller B</text>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div id="diagram-callout" class="schematic-callout" role="status" aria-live="polite">
             Select Pin A, Roller B, beam span, UDL, or load P to inspect reactions.
           </div>
           <figcaption class="diagram-caption">
@@ -176,83 +220,88 @@
         </figure>
 
         <!-- Live Numeric Inputs -->
-        <div class="inputs-panel">
+        <div class="controls-panel" id="controlsPanel">
           <div>
-            <p class="panel-label">Beam &amp; Load Parameters</p>
-            <div class="input-grid">
-              <label class="field" for="input-w">
-                <span>UDL Intensity ($w$)</span>
+            <div class="section-kicker">Beam &amp; Load Parameters</div>
+            <div class="inputs-grid">
+              <div class="field">
+                <label for="input-w">UDL Intensity ($w$)</label>
                 <span class="input-box">
                   <input type="number" id="input-w" value="10" min="0" step="0.5" inputmode="decimal" />
                   <span class="unit-tag">kN/m</span>
                 </span>
-              </label>
+              </div>
 
-              <label class="field" for="input-P">
-                <span>Point Load ($P$)</span>
+              <div class="field">
+                <label for="input-P">Point Load ($P$)</label>
                 <span class="input-box">
                   <input type="number" id="input-P" value="25" min="0" step="0.5" inputmode="decimal" />
                   <span class="unit-tag">kN</span>
                 </span>
-              </label>
+              </div>
 
-              <label class="field" for="input-a">
-                <span>Distance $a$ from Pin $A$</span>
+              <div class="field">
+                <label for="input-a">Distance $a$ from Pin $A$</label>
                 <span class="input-box">
                   <input type="number" id="input-a" value="2.0" min="0" step="0.1" inputmode="decimal" />
                   <span class="unit-tag">m</span>
                 </span>
-              </label>
+              </div>
 
-              <label class="field" for="input-L">
-                <span>Total Beam Span ($L$)</span>
+              <div class="field">
+                <label for="input-L">Total Beam Span ($L$)</label>
                 <span class="input-box">
                   <input type="number" id="input-L" value="6.0" min="0.1" step="0.1" inputmode="decimal" />
                   <span class="unit-tag">m</span>
                 </span>
-              </label>
+              </div>
             </div>
           </div>
 
-          <p class="helper-summary" id="load-summary">
-            Superposition of full-span UDL ($W_R = wL$ at $L/2$) and vertical point load $P$ at $x = a$.
-          </p>
+          <div class="validation-box" id="error-msg" role="alert"></div>
 
-          <p class="error-banner" id="error-msg" role="alert"></p>
+          <div class="summary-callout" id="load-summary">
+            Superposition of full-span UDL ($W_R = wL$ at $L/2$) and vertical point load $P$ at $x = a$.
+          </div>
         </div>
-      </div>
+      </section>
 
       <!-- Step-by-Step Calculation & Final Result Cards -->
-      <div class="results-panel" aria-live="polite">
-        <h3>Step-by-Step Equilibrium Solution</h3>
+      <section class="results-panel" aria-labelledby="resultsHeading" aria-live="polite">
+        <div class="results-header">
+          <h3 id="resultsHeading">Step-by-Step Equilibrium Solution</h3>
+          <span class="results-sub">Equilibrium Equations &amp; Support Reactions</span>
+        </div>
+
         <ol class="steps-list" id="steps-list"></ol>
 
-        <div class="results-grid" id="results-grid">
-          <div class="result-card">
-            <span>Horizontal Reaction ($A_x$)</span>
-            <strong id="res-Ax">$0.00\,\text{kN}$</strong>
+        <div class="final-grid" id="results-grid">
+          <div class="result-box">
+            <span class="result-label">Horizontal Reaction ($A_x$)</span>
+            <strong class="result-value" id="res-Ax">$0.00\,\text{kN}$</strong>
+            <span class="result-note">Pin $A$ horizontal equilibrium</span>
           </div>
-          <div class="result-card">
-            <span>Vertical Reaction at $A$ ($A_y$)</span>
-            <strong id="res-Ay">$0.00\,\text{kN}$</strong>
+          <div class="result-box">
+            <span class="result-label">Vertical Reaction at $A$ ($A_y$)</span>
+            <strong class="result-value" id="res-Ay">$0.00\,\text{kN}$</strong>
+            <span class="result-note">Pin $A$ vertical support</span>
           </div>
-          <div class="result-card">
-            <span>Vertical Reaction at $B$ ($B_y$)</span>
-            <strong id="res-By">$0.00\,\text{kN}$</strong>
+          <div class="result-box">
+            <span class="result-label">Vertical Reaction at $B$ ($B_y$)</span>
+            <strong class="result-value" id="res-By">$0.00\,\text{kN}$</strong>
+            <span class="result-note">Roller $B$ vertical support</span>
           </div>
         </div>
-      </div>
+      </section>
     </section>
   </main>
-
-  <!-- KaTeX Scripts -->
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <script>
     (() => {
       "use strict";
 
+      const SVG_W = 440;
+      const SVG_H = 245;
       const EPS = 1e-9;
       const SVG_NS = "http://www.w3.org/2000/svg";
       const X_LEFT = 70;
@@ -279,6 +328,11 @@
         svgLayer: byId("svg-dynamic-layer"),
         spanLabel: byId("svg-span-label"),
         calloutEl: byId("diagram-callout"),
+        tooltipEl: byId("schematicTooltip"),
+        viewportEl: byId("schematicViewport"),
+        panZoomGroup: byId("panZoomGroup"),
+        zoomResetBtn: byId("beamZoomResetBtn"),
+        clearSelectionBtn: byId("clearBeamSelectionBtn"),
         backBtn: byId("goBackBtn")
       };
 
@@ -292,6 +346,7 @@
               { left: "$$", right: "$$", display: true },
               { left: "$", right: "$", display: false }
             ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
             throwOnError: false
           });
         }
@@ -309,21 +364,64 @@
       }
 
       function getPartMessage(id, s) {
-        if (!s || !s.valid) return "";
+        if (!s || !s.valid) return { callout: "", tip: "Enter valid beam parameters." };
         switch (id) {
           case "svg-pin-a":
-            return String.raw`Pin $A$: $A_x = 0.00\,\text{kN}$, $A_y = ${fmt(s.Ay)}\,\text{kN}\uparrow$.`;
+            return {
+              callout: String.raw`Pin $A$: $A_x = 0.00\,\text{kN}$, $A_y = ${fmt(s.Ay)}\,\text{kN}\uparrow$.`,
+              tip: `Pin A: Ax = 0.00 kN, Ay = ${fmt(s.Ay)} kN`
+            };
           case "svg-roller-b":
-            return String.raw`Roller $B$: vertical reaction $B_y = ${fmt(s.By)}\,\text{kN}\uparrow$.`;
+            return {
+              callout: String.raw`Roller $B$: vertical reaction $B_y = ${fmt(s.By)}\,\text{kN}\uparrow$.`,
+              tip: `Roller B: By = ${fmt(s.By)} kN`
+            };
           case "svg-beam-body":
-            return String.raw`Span $L = ${fmt(s.L)}\,\text{m}$: total downward load $W_R + P = ${fmt(s.WR + s.P)}\,\text{kN}$.`;
+            return {
+              callout: String.raw`Span $L = ${fmt(s.L)}\,\text{m}$: total downward load $W_R + P = ${fmt(s.WR + s.P)}\,\text{kN}$.`,
+              tip: `Span L = ${fmt(s.L)} m, Total Load = ${fmt(s.WR + s.P)} kN`
+            };
           case "svg-udl-zone":
-            return String.raw`UDL: $w = ${fmt(s.w)}\,\text{kN/m}$ $\implies W_R = ${fmt(s.WR)}\,\text{kN}$ at $\bar{x} = ${fmt(s.xBar)}\,\text{m}$.`;
+            return {
+              callout: String.raw`UDL: $w = ${fmt(s.w)}\,\text{kN/m}$ $\implies W_R = ${fmt(s.WR)}\,\text{kN}$ at $\bar{x} = ${fmt(s.xBar)}\,\text{m}$.`,
+              tip: `UDL: w = ${fmt(s.w)} kN/m (WR = ${fmt(s.WR)} kN)`
+            };
           case "svg-load-p":
-            return String.raw`Point load: $P = ${fmt(s.P)}\,\text{kN}$ at $a = ${fmt(s.a)}\,\text{m}$ from Pin $A$.`;
+            return {
+              callout: String.raw`Point load: $P = ${fmt(s.P)}\,\text{kN}$ at $a = ${fmt(s.a)}\,\text{m}$ from Pin $A$.`,
+              tip: `Point load: P = ${fmt(s.P)} kN at a = ${fmt(s.a)} m`
+            };
           default:
-            return "";
+            return { callout: "", tip: "" };
         }
+      }
+
+      function hideTooltip() {
+        if (!dom.tooltipEl) return;
+        dom.tooltipEl.classList.remove("is-visible");
+        dom.tooltipEl.setAttribute("aria-hidden", "true");
+      }
+
+      function positionTooltip(clientX, clientY) {
+        if (!dom.tooltipEl || !dom.viewportEl) return;
+        const rect = dom.viewportEl.getBoundingClientRect();
+        const tipRect = dom.tooltipEl.getBoundingClientRect();
+        const maxW = tipRect.width || 220;
+        const maxH = tipRect.height || 36;
+        const x = Math.min(Math.max(8, rect.width - maxW - 8), Math.max(8, clientX - rect.left + 12));
+        const y = Math.min(Math.max(8, rect.height - maxH - 8), Math.max(8, clientY - rect.top - maxH - 8));
+        dom.tooltipEl.style.left = `${x}px`;
+        dom.tooltipEl.style.top = `${y}px`;
+      }
+
+      function showTooltip(id, clientX, clientY) {
+        if (!dom.tooltipEl) return;
+        const info = getPartMessage(id, latestState);
+        if (!info.tip) return;
+        dom.tooltipEl.textContent = info.tip;
+        dom.tooltipEl.classList.add("is-visible");
+        dom.tooltipEl.setAttribute("aria-hidden", "false");
+        positionTooltip(clientX, clientY);
       }
 
       function syncSelection() {
@@ -336,10 +434,17 @@
 
       function updateCallout(state) {
         if (!dom.calloutEl) return;
-        const msg = activePartId ? getPartMessage(activePartId, state) : "";
+        const msg = activePartId ? getPartMessage(activePartId, state).callout : "";
         dom.calloutEl.textContent =
           msg || "Select Pin A, Roller B, beam span, UDL, or load P to inspect reactions.";
         renderMath(dom.calloutEl);
+      }
+
+      function clearSelection() {
+        activePartId = null;
+        hideTooltip();
+        syncSelection();
+        if (latestState) updateCallout(latestState);
       }
 
       function attachInteractive(el) {
@@ -356,11 +461,123 @@
             select();
           }
         });
+        el.addEventListener("pointerenter", (ev) => showTooltip(el.id, ev.clientX, ev.clientY));
+        el.addEventListener("pointermove", (ev) => positionTooltip(ev.clientX, ev.clientY));
+        el.addEventListener("pointerleave", hideTooltip);
+        el.addEventListener("pointercancel", hideTooltip);
       }
 
       function initStaticDiagram() {
         ["svg-beam-body", "svg-pin-a", "svg-roller-b"].forEach((id) => {
           attachInteractive(byId(id));
+        });
+      }
+
+      function initLayersAndZoom() {
+        document.querySelectorAll(".preset-btn[data-beam-layer]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-beam-layer");
+            const layerEl = byId(targetId);
+            const nextPressed = btn.getAttribute("aria-pressed") !== "true";
+            btn.setAttribute("aria-pressed", String(nextPressed));
+            btn.classList.toggle("is-active", nextPressed);
+            if (layerEl) {
+              layerEl.classList.toggle("layer-hidden", !nextPressed);
+            }
+          });
+        });
+
+        let zoomScale = 1;
+        let panX = 0;
+        let panY = 0;
+        let isPanning = false;
+        let panStartX = 0;
+        let panStartY = 0;
+
+        function applyTransform() {
+          if (!dom.panZoomGroup) return;
+          const marginX = SVG_W * 0.5 * zoomScale;
+          const marginY = SVG_H * 0.5 * zoomScale;
+          panX = Math.min(marginX, Math.max(-marginX, panX));
+          panY = Math.min(marginY, Math.max(-marginY, panY));
+          dom.panZoomGroup.setAttribute(
+            "transform",
+            `translate(${panX.toFixed(1)}, ${panY.toFixed(1)}) scale(${zoomScale.toFixed(3)})`
+          );
+          if (dom.zoomResetBtn) dom.zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+        }
+
+        function resetView() {
+          zoomScale = 1;
+          panX = 0;
+          panY = 0;
+          applyTransform();
+        }
+
+        function setZoom(nextScale, anchorX = SVG_W / 2, anchorY = SVG_H / 2) {
+          const clamped = Math.min(2.2, Math.max(0.75, nextScale));
+          if (Math.abs(clamped - 1) < 0.02) {
+            resetView();
+            return;
+          }
+          const ratio = clamped / zoomScale;
+          panX = anchorX - (anchorX - panX) * ratio;
+          panY = anchorY - (anchorY - panY) * ratio;
+          zoomScale = clamped;
+          applyTransform();
+        }
+
+        byId("beamZoomInBtn")?.addEventListener("click", () => setZoom(zoomScale + 0.15));
+        byId("beamZoomOutBtn")?.addEventListener("click", () => setZoom(zoomScale - 0.15));
+        dom.zoomResetBtn?.addEventListener("click", resetView);
+        dom.clearSelectionBtn?.addEventListener("click", clearSelection);
+
+        dom.viewportEl?.addEventListener(
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            const rect = dom.viewportEl.getBoundingClientRect();
+            const svgX = ((e.clientX - rect.left) / rect.width) * SVG_W;
+            const svgY = ((e.clientY - rect.top) / rect.height) * SVG_H;
+            setZoom(zoomScale + (e.deltaY < 0 ? 0.12 : -0.12), svgX, svgY);
+          },
+          { passive: false }
+        );
+
+        dom.viewportEl?.addEventListener("dblclick", (e) => {
+          if (!e.target.closest(".svg-interactive")) resetView();
+        });
+
+        dom.viewportEl?.addEventListener("pointerdown", (e) => {
+          if (e.target.closest(".svg-interactive")) return;
+          hideTooltip();
+          isPanning = true;
+          const scale = SVG_W / dom.viewportEl.getBoundingClientRect().width;
+          panStartX = e.clientX * scale - panX;
+          panStartY = e.clientY * scale - panY;
+          dom.viewportEl.classList.add("is-panning");
+          dom.viewportEl.setPointerCapture(e.pointerId);
+        });
+
+        dom.viewportEl?.addEventListener("pointermove", (e) => {
+          if (!isPanning) return;
+          const scale = SVG_W / dom.viewportEl.getBoundingClientRect().width;
+          panX = e.clientX * scale - panStartX;
+          panY = e.clientY * scale - panStartY;
+          applyTransform();
+        });
+
+        const stopPan = () => {
+          if (!isPanning) return;
+          isPanning = false;
+          dom.viewportEl?.classList.remove("is-panning");
+        };
+        dom.viewportEl?.addEventListener("pointerup", stopPan);
+        dom.viewportEl?.addEventListener("pointercancel", stopPan);
+        dom.viewportEl?.addEventListener("lostpointercapture", stopPan);
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") clearSelection();
         });
       }
 
@@ -658,18 +875,48 @@
         const byArrow = Math.abs(By) < EPS ? "" : By > 0 ? String.raw`\;\uparrow` : String.raw`\;\downarrow`;
         const ayArrow = Math.abs(Ay) < EPS ? "" : Ay > 0 ? String.raw`\;\uparrow` : String.raw`\;\downarrow`;
 
-        dom.summaryEl.innerHTML = String.raw`Resultant UDL: $W_R = wL = ${wrStr}\,\text{kN}$ at $\bar{x} = \dfrac{L}{2} = ${xBarStr}\,\text{m}$ from $A$; Point load: $P = ${pStr}\,\text{kN}$ at $a = ${aStr}\,\text{m}$ from $A$.`;
+        dom.summaryEl.innerHTML = String.raw`<strong>Resultant Superposition:</strong> $W_R = wL = ${wrStr}\,\text{kN}$ at $\bar{x} = \dfrac{L}{2} = ${xBarStr}\,\text{m}$ from $A$; Point load $P = ${pStr}\,\text{kN}$ at $a = ${aStr}\,\text{m}$ from $A$.`;
         renderMath(dom.summaryEl);
 
         const steps = [
-          String.raw`<span class="step-badge">Step 1</span> Equivalent UDL resultant: $W_R = w L = ${wStr} \times ${lStr} = \mathbf{${wrStr}\,\text{kN}\;\downarrow}$ acting at midspan $\bar{x} = \dfrac{L}{2} = \dfrac{${lStr}}{2} = \mathbf{${xBarStr}\,\text{m}}$ from $A$.`,
-          String.raw`<span class="step-badge">Step 2</span> $\sum F_x = 0 \; (\rightarrow +): \quad \mathbf{A_x = 0.00\,\text{kN}}$ (no horizontal applied loads).`,
-          String.raw`<span class="step-badge">Step 3</span> $\sum M_A = 0 \; (\circlearrowleft +): \quad B_y L - W_R \bar{x} - P a = 0 \Rightarrow B_y = \dfrac{${wrStr}(${xBarStr}) + ${pStr}(${aStr})}{${lStr}} = \dfrac{${mStr}}{${lStr}} = \mathbf{${byStr}\,\text{kN}${byArrow}}$.`,
-          String.raw`<span class="step-badge">Step 4</span> $\sum F_y = 0 \; (\uparrow +): \quad A_y + B_y - W_R - P = 0 \Rightarrow A_y = ${wrStr} + ${pStr} - ${byStr} = \mathbf{${ayStr}\,\text{kN}${ayArrow}}$.`,
-          String.raw`<span class="step-badge">Check</span> $\sum F_y = A_y + B_y - W_R - P = ${ayStr} + ${byStr} - ${wrStr} - ${pStr} = \mathbf{${chkStr}\,\text{kN}} \approx 0 \;\checkmark$`
+          {
+            badge: "Step 1",
+            yellow: false,
+            title: "Equivalent UDL Resultant",
+            body: String.raw`$W_R = w L = ${wStr} \times ${lStr} = \mathbf{${wrStr}\,\text{kN}\;\downarrow}$ at midspan $\bar{x} = \dfrac{L}{2} = \dfrac{${lStr}}{2} = \mathbf{${xBarStr}\,\text{m}}$ from $A$.`
+          },
+          {
+            badge: "Step 2",
+            yellow: true,
+            title: "Horizontal Equilibrium",
+            body: String.raw`$\sum F_x = 0 \; (\rightarrow +): \quad \mathbf{A_x = 0.00\,\text{kN}}$ (no horizontal applied loads).`
+          },
+          {
+            badge: "Step 3",
+            yellow: false,
+            title: "Moment Equilibrium About A",
+            body: String.raw`$\sum M_A = 0 \; (\circlearrowleft +): \quad B_y L - W_R \bar{x} - P a = 0 \Rightarrow B_y = \dfrac{${wrStr}(${xBarStr}) + ${pStr}(${aStr})}{${lStr}} = \dfrac{${mStr}}{${lStr}} = \mathbf{${byStr}\,\text{kN}${byArrow}}$.`
+          },
+          {
+            badge: "Step 4",
+            yellow: true,
+            title: "Vertical Equilibrium & Check",
+            body: String.raw`$\sum F_y = 0 \; (\uparrow +): \quad A_y + B_y - W_R - P = 0 \Rightarrow A_y = ${wrStr} + ${pStr} - ${byStr} = \mathbf{${ayStr}\,\text{kN}${ayArrow}}$.<br/>Check: $\sum F_y = ${ayStr} + ${byStr} - ${wrStr} - ${pStr} = \mathbf{${chkStr}\,\text{kN}} \approx 0 \;\checkmark$`
+          }
         ];
 
-        dom.stepsEl.innerHTML = steps.map((item) => `<li>${item}</li>`).join("");
+        dom.stepsEl.innerHTML = steps
+          .map(
+            (s) => `
+          <li class="step-card">
+            <div class="step-head">
+              <span class="step-badge${s.yellow ? " step-badge--yellow" : ""}">${s.badge}</span>
+              <span class="step-title">${s.title}</span>
+            </div>
+            <div class="step-body">${s.body}</div>
+          </li>`
+          )
+          .join("");
         renderMath(dom.stepsEl);
 
         dom.resAx.innerHTML = String.raw`$0.00\,\text{kN}$`;
@@ -712,6 +959,7 @@
       function init() {
         initBackButton();
         initStaticDiagram();
+        initLayersAndZoom();
 
         [dom.inputW, dom.inputP, dom.inputA, dom.inputL].forEach((el) => {
           el.addEventListener("input", solveBeam);
