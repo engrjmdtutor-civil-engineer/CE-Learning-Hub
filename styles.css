@@ -824,15 +824,76 @@ button,
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: filter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.video-poster-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(6, 17, 32, 0.16) 0%,
+    rgba(6, 17, 32, 0.56) 100%
+  );
+  opacity: 0.72;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.video-poster-btn:hover::before,
+.video-poster-btn:focus-visible::before {
+  opacity: 0.92;
+}
+
+.video-poster-btn:active::before {
+  opacity: 1;
 }
 
 .video-poster-label {
-  background: var(--yellow-accent);
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    var(--yellow-soft) 0%,
+    var(--yellow-accent) 42%,
+    var(--yellow-hover) 100%
+  );
   color: var(--navy-dark);
   font-weight: 800;
-  padding: 10px 18px;
+  padding: 11px 22px;
   border-radius: 999px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(254, 249, 195, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -2px 0 rgba(161, 98, 7, 0.35),
+    0 10px 24px rgba(0, 0, 0, 0.42),
+    0 3px 8px rgba(0, 0, 0, 0.28);
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.2s ease-out;
+}
+
+.video-poster-btn:hover .video-poster-label,
+.video-poster-btn:focus-visible .video-poster-label {
+  transform: translate3d(0, -3px, 0) scale(1.04);
+  filter: brightness(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 0 rgba(161, 98, 7, 0.38),
+    0 16px 32px rgba(0, 0, 0, 0.5),
+    0 0 22px rgba(250, 204, 21, 0.32);
+}
+
+.video-poster-btn:active .video-poster-label {
+  transform: translate3d(0, 2px, 0) scale(0.97);
+  filter: brightness(0.97);
+  box-shadow:
+    inset 0 2px 5px rgba(10, 25, 47, 0.28),
+    0 4px 10px rgba(0, 0, 0, 0.38);
+  transition-duration: 0.08s;
 }
 
 .module-empty-state {
@@ -1398,7 +1459,10 @@ button,
   .profile-card:hover,
   .calc-card:hover,
   .calc-card:focus-within,
-  .calc-card:active {
+  .calc-card:active,
+  .video-poster-btn:hover .video-poster-label,
+  .video-poster-btn:focus-visible .video-poster-label,
+  .video-poster-btn:active .video-poster-label {
     transform: none;
   }
 }
