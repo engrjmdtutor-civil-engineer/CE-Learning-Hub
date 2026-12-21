@@ -22,271 +22,341 @@
     href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
     crossorigin="anonymous"
   />
-
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <link rel="stylesheet" href="solverstyles.css" />
+
+  <style>
+    /* Minimal one-off helpers if not already provided by solverstyles.css */
+    html[data-solver="pssom-02"] .svg-viewport {
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+    }
+    html[data-solver="pssom-02"] .svg-viewport.is-panning {
+      cursor: grabbing;
+    }
+    html[data-solver="pssom-02"] .layer-hidden {
+      display: none;
+    }
+    html[data-solver="pssom-02"] .schematic-tooltip {
+      position: absolute;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+      background: rgba(10, 25, 47, 0.94);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      max-width: 280px;
+      box-shadow: 0 6px 18px rgba(10, 25, 47, 0.25);
+    }
+    html[data-solver="pssom-02"] .schematic-tooltip.is-visible {
+      opacity: 1;
+    }
+  </style>
 </head>
 <body>
-
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand-cluster">
+      <div class="brand-group">
         <span class="brand-badge">ENGR. JMD</span>
+        <span class="topic-pill">Strength of Materials</span>
         <div class="header-titles">
           <h1>Average Normal Stress in Suspended Rods</h1>
-          <p class="header-subtitle">Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
       <div class="header-actions">
-        <a href="../index.html#view-calculators" id="goBackBtn" class="back-btn" aria-label="Back to Interactive Problem Solvers">&larr; Back</a>
-        <span class="course-pill">Strength of Materials</span>
+        <button type="button" class="back-btn" id="backButton" aria-label="Back to Interactive Problem Solvers">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main class="page-shell">
     <section class="solver-card" id="solver-normal-stress-rods" aria-labelledby="card-title">
-      <div class="solver-top-bar">
-        <div class="card-title-wrap">
+      <div class="solver-header">
+        <div>
           <h2 id="card-title">Two-Rod Lamp Suspension &mdash; Axial Force &amp; Normal Stress</h2>
-          <span class="source-tag">Lecture Example &mdash; Average Normal Stress</span>
+          <span class="source-tag">Lecture Example &bull; Average Normal Stress</span>
         </div>
-        <span class="unit-badge">SI Units (N, mm, kg, MPa) &bull; +x &rarr;, +y &uarr;</span>
+        <span class="convention-tag">SI Units (N, mm, kg, MPa) &bull; $+x \rightarrow$, $+y \uparrow$</span>
       </div>
 
-      <div class="upper-grid">
+      <p class="problem-statement">
+        A lamp of mass $m$ is suspended from ring $B$ by inclined rods $AB$ (at angle $\theta$ above the horizontal) and $BC$ (at slope $h:v$). Determine the tensile axial forces $F_{BA}$ and $F_{BC}$ from concurrent equilibrium at $B$ and the average normal stresses $\sigma_{BA}$ and $\sigma_{BC}$ for diameters $d_{AB}$ and $d_{BC}$.
+      </p>
+
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
         <figure class="schematic-card">
-          <div class="schematic-head">
-            <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
-            <span class="schematic-hint">Click or focus any rod, joint, or lamp</span>
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Physical Assembly &amp; Joint B Free-Body Diagram</h3>
+              <p class="diagram-caption">Click or focus any rod, joint, or lamp; drag to pan; scroll to zoom.</p>
+            </div>
+            <button type="button" class="preset-btn" id="resetSelectionBtn">Clear Highlight</button>
           </div>
 
-          <svg
-            id="suspensionSvg"
-            viewBox="0 0 510 268"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Suspended lamp at joint B supported by inclined steel rods AB at angle theta and BC at slope h to v, with free-body diagram of joint B on the right."
-          >
-            <defs>
-              <pattern id="wallHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="7" stroke="#475569" stroke-width="1.35" />
-              </pattern>
-              <pattern id="fbdGrid" width="18" height="18" patternUnits="userSpaceOnUse">
-                <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#e2e8f0" stroke-width="0.65" opacity="0.65" />
-              </pattern>
-              <linearGradient id="anchorWallGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#94a3b8" />
-                <stop offset="55%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#64748b" />
-              </linearGradient>
-              <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f8fafc" />
-                <stop offset="50%" stop-color="#94a3b8" />
-                <stop offset="100%" stop-color="#334155" />
-              </linearGradient>
-              <linearGradient id="steelRodGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f8fafc" />
-                <stop offset="28%" stop-color="#cbd5e1" />
-                <stop offset="65%" stop-color="#64748b" />
-                <stop offset="100%" stop-color="#1e293b" />
-              </linearGradient>
-              <radialGradient id="pinMetalGrad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="48%" stop-color="#cbd5e1" />
-                <stop offset="85%" stop-color="#475569" />
-                <stop offset="100%" stop-color="#0f172a" />
-              </radialGradient>
-              <linearGradient id="brassCollarGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#92400e" />
-                <stop offset="35%" stop-color="#facc15" />
-                <stop offset="70%" stop-color="#ca8a04" />
-                <stop offset="100%" stop-color="#713f12" />
-              </linearGradient>
-              <linearGradient id="lampHoodGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#0f172a" />
-                <stop offset="26%" stop-color="#475569" />
-                <stop offset="52%" stop-color="#94a3b8" />
-                <stop offset="78%" stop-color="#334155" />
-                <stop offset="100%" stop-color="#0f172a" />
-              </linearGradient>
-              <radialGradient id="lanternGlow" cx="50%" cy="42%" r="58%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="32%" stop-color="#fef08a" stop-opacity="0.96" />
-                <stop offset="72%" stop-color="#facc15" stop-opacity="0.62" />
-                <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.48" />
-              </radialGradient>
-              <radialGradient id="bulbAura" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.55" />
-                <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
-              </radialGradient>
-              <filter id="partShadow" x="-22%" y="-18%" width="144%" height="145%">
-                <feDropShadow dx="0" dy="3.5" stdDeviation="3" flood-color="#0a192f" flood-opacity="0.24" />
-              </filter>
-              <filter id="selectedGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="0" dy="0" stdDeviation="3.8" flood-color="#facc15" flood-opacity="0.95" />
-              </filter>
-            </defs>
+          <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-layer="layer-assembly" aria-controls="layer-assembly" aria-pressed="true">
+                <span class="swatch swatch-cyan"></span>Assembly
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="fbdLayer" aria-controls="fbdLayer" aria-pressed="true">
+                <span class="swatch swatch-amber"></span>Joint B FBD
+              </button>
+            </div>
+            <div class="zoom-controls">
+              <button type="button" class="preset-btn" id="zoomOutBtn" aria-label="Zoom out">&minus;</button>
+              <button type="button" class="preset-btn" id="zoomResetBtn" aria-label="Reset zoom">100%</button>
+              <button type="button" class="preset-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+            </div>
+          </div>
 
-            <rect x="328" y="24" width="174" height="236" rx="8" fill="url(#fbdGrid)" />
-            <text x="166" y="18" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Physical Assembly</text>
-            <line x1="322" y1="12" x2="322" y2="256" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,4" />
-            <text x="416" y="18" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Joint B Free-Body Diagram</text>
-
-            <g id="wallASupport" filter="url(#partShadow)">
-              <rect x="18" y="26" width="24" height="74" rx="2.5" fill="url(#anchorWallGrad)" stroke="#0f2942" stroke-width="1.5" />
-              <rect x="18" y="26" width="24" height="74" fill="url(#wallHatch)" opacity="0.45" />
-              <rect x="40" y="37" width="8" height="52" rx="1.5" fill="url(#plateGrad)" stroke="#0f2942" stroke-width="1.3" />
-              <circle cx="44" cy="44" r="1.8" fill="#1e293b" />
-              <circle cx="44" cy="82" r="1.8" fill="#1e293b" />
-              <line id="svgAnchorALine" x1="48" y1="62" x2="58.6" y2="62" stroke="#334155" stroke-width="3.6" stroke-linecap="round" />
-              <circle id="svgEyeA" cx="63.6" cy="62" r="5.6" fill="#e2e8f0" stroke="#0f2942" stroke-width="2.1" />
-            </g>
-
-            <g id="wallCSupport" filter="url(#partShadow)">
-              <rect x="284" y="26" width="24" height="74" rx="2.5" fill="url(#anchorWallGrad)" stroke="#0f2942" stroke-width="1.5" />
-              <rect x="284" y="26" width="24" height="74" fill="url(#wallHatch)" opacity="0.45" />
-              <rect x="278" y="37" width="8" height="52" rx="1.5" fill="url(#plateGrad)" stroke="#0f2942" stroke-width="1.3" />
-              <circle cx="282" cy="44" r="1.8" fill="#1e293b" />
-              <circle cx="282" cy="82" r="1.8" fill="#1e293b" />
-              <line id="svgAnchorCLine" x1="267.4" y1="62" x2="278" y2="62" stroke="#334155" stroke-width="3.6" stroke-linecap="round" />
-              <circle id="svgEyeC" cx="262.4" cy="62" r="5.6" fill="#e2e8f0" stroke="#0f2942" stroke-width="2.1" />
-            </g>
-
-            <g
-              id="partRodAB"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              data-selected="false"
-              aria-label="Rod AB inclined at angle theta"
+          <div class="svg-viewport" id="svgViewport">
+            <div class="schematic-tooltip" id="schematicTooltip" role="tooltip" aria-hidden="true"></div>
+            <svg
+              id="suspensionSvg"
+              viewBox="0 0 510 268"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Suspended lamp at joint B supported by inclined steel rods AB at angle theta and BC at slope h to v, with free-body diagram of joint B on the right."
             >
-              <line id="svgRodABShadow" x1="63.6" y1="64.5" x2="123.7" y2="168.5" stroke="rgba(10,25,47,0.22)" stroke-width="9.5" stroke-linecap="round" />
-              <line id="svgRodABBody" class="select-glow" x1="63.6" y1="62" x2="123.7" y2="166" stroke="url(#steelRodGrad)" stroke-width="7.5" stroke-linecap="round" />
-              <line id="svgRodABCore" x1="63.6" y1="62" x2="123.7" y2="166" stroke="#f8fafc" stroke-width="1.15" stroke-dasharray="10,5" opacity="0.72" />
-              <line id="svgRodABRing" class="hover-ring" x1="63.6" y1="62" x2="123.7" y2="166" stroke="transparent" stroke-width="13" stroke-linecap="round" opacity="0" />
+              <defs>
+                <pattern id="wallHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="7" stroke="#475569" stroke-width="1.35" />
+                </pattern>
+                <pattern id="fbdGrid" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#e2e8f0" stroke-width="0.65" opacity="0.65" />
+                </pattern>
+                <linearGradient id="anchorWallGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#94a3b8" />
+                  <stop offset="55%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+                <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="50%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+                <linearGradient id="steelRodGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="28%" stop-color="#cbd5e1" />
+                  <stop offset="65%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#1e293b" />
+                </linearGradient>
+                <radialGradient id="pinMetalGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="48%" stop-color="#cbd5e1" />
+                  <stop offset="85%" stop-color="#475569" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </radialGradient>
+                <linearGradient id="brassCollarGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#92400e" />
+                  <stop offset="35%" stop-color="#facc15" />
+                  <stop offset="70%" stop-color="#ca8a04" />
+                  <stop offset="100%" stop-color="#713f12" />
+                </linearGradient>
+                <linearGradient id="lampHoodGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#0f172a" />
+                  <stop offset="26%" stop-color="#475569" />
+                  <stop offset="52%" stop-color="#94a3b8" />
+                  <stop offset="78%" stop-color="#334155" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+                <radialGradient id="lanternGlow" cx="50%" cy="42%" r="58%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="32%" stop-color="#fef08a" stop-opacity="0.96" />
+                  <stop offset="72%" stop-color="#facc15" stop-opacity="0.62" />
+                  <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.48" />
+                </radialGradient>
+                <radialGradient id="bulbAura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fef08a" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
+                </radialGradient>
+                <filter id="partShadow" x="-22%" y="-18%" width="144%" height="145%">
+                  <feDropShadow dx="0" dy="3.5" stdDeviation="3" flood-color="#0a192f" flood-opacity="0.24" />
+                </filter>
+                <filter id="selectedGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="3.8" flood-color="#facc15" flood-opacity="0.95" />
+                </filter>
+              </defs>
 
-              <line id="svgThetaHoriz" x1="81.7" y1="166" x2="123.7" y2="166" stroke="#475569" stroke-width="1.25" stroke-dasharray="3,2" />
-              <path id="svgThetaArc" d="M 95.7 166 A 28 28 0 0 1 109.7 141.7" fill="none" stroke="#1e56a0" stroke-width="1.65" />
-              <text id="svgThetaLabel" x="90.7" y="158" font-size="10" font-weight="800" fill="#1e56a0" text-anchor="end">60°</text>
-              <text id="svgRodABLabel" x="83.7" y="110" font-size="10" font-weight="800" fill="#0a192f" text-anchor="end">Rod AB</text>
-            </g>
+              <g id="panZoomGroup">
+                <rect x="328" y="24" width="174" height="236" rx="8" fill="url(#fbdGrid)" />
+                <text x="166" y="18" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Physical Assembly</text>
+                <line x1="322" y1="12" x2="322" y2="256" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,4" />
+                <text x="416" y="18" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Joint B Free-Body Diagram</text>
 
-            <g
-              id="partRodBC"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              data-selected="false"
-              aria-label="Rod BC with slope triangle h to v"
-            >
-              <line id="svgRodBCShadow" x1="123.7" y1="168.5" x2="262.4" y2="64.5" stroke="rgba(10,25,47,0.22)" stroke-width="8" stroke-linecap="round" />
-              <line id="svgRodBCBody" class="select-glow" x1="123.7" y1="166" x2="262.4" y2="62" stroke="url(#steelRodGrad)" stroke-width="6" stroke-linecap="round" />
-              <line id="svgRodBCCore" x1="123.7" y1="166" x2="262.4" y2="62" stroke="#f8fafc" stroke-width="1.05" stroke-dasharray="10,5" opacity="0.72" />
-              <line id="svgRodBCRing" class="hover-ring" x1="123.7" y1="166" x2="262.4" y2="62" stroke="transparent" stroke-width="12" stroke-linecap="round" opacity="0" />
+                <g id="layer-assembly">
+                  <g id="wallASupport" filter="url(#partShadow)">
+                    <rect x="18" y="26" width="24" height="74" rx="2.5" fill="url(#anchorWallGrad)" stroke="#0f2942" stroke-width="1.5" />
+                    <rect x="18" y="26" width="24" height="74" fill="url(#wallHatch)" opacity="0.45" />
+                    <rect x="40" y="37" width="8" height="52" rx="1.5" fill="url(#plateGrad)" stroke="#0f2942" stroke-width="1.3" />
+                    <circle cx="44" cy="44" r="1.8" fill="#1e293b" />
+                    <circle cx="44" cy="82" r="1.8" fill="#1e293b" />
+                    <line id="svgAnchorALine" x1="48" y1="62" x2="58.6" y2="62" stroke="#334155" stroke-width="3.6" stroke-linecap="round" />
+                    <circle id="svgEyeA" cx="63.6" cy="62" r="5.6" fill="#e2e8f0" stroke="#0f2942" stroke-width="2.1" />
+                  </g>
 
-              <g id="svgSlopeGroup">
-                <polyline id="svgSlopeLegs" points="182.6,121.8 203.4,121.8 203.4,106.2" fill="none" stroke="#1e56a0" stroke-width="1.45" />
-                <text id="svgSlopeHText" x="193.0" y="131.8" font-size="9.2" font-weight="800" fill="#1e56a0" text-anchor="middle">4</text>
-                <text id="svgSlopeVText" x="207.4" y="117.0" font-size="9.2" font-weight="800" fill="#1e56a0" text-anchor="start">3</text>
-                <text id="svgSlopeRText" x="189.0" y="110.0" font-size="9.2" font-weight="800" fill="#0f2942" text-anchor="end">5</text>
+                  <g id="wallCSupport" filter="url(#partShadow)">
+                    <rect x="284" y="26" width="24" height="74" rx="2.5" fill="url(#anchorWallGrad)" stroke="#0f2942" stroke-width="1.5" />
+                    <rect x="284" y="26" width="24" height="74" fill="url(#wallHatch)" opacity="0.45" />
+                    <rect x="278" y="37" width="8" height="52" rx="1.5" fill="url(#plateGrad)" stroke="#0f2942" stroke-width="1.3" />
+                    <circle cx="282" cy="44" r="1.8" fill="#1e293b" />
+                    <circle cx="282" cy="82" r="1.8" fill="#1e293b" />
+                    <line id="svgAnchorCLine" x1="267.4" y1="62" x2="278" y2="62" stroke="#334155" stroke-width="3.6" stroke-linecap="round" />
+                    <circle id="svgEyeC" cx="262.4" cy="62" r="5.6" fill="#e2e8f0" stroke="#0f2942" stroke-width="2.1" />
+                  </g>
+
+                  <g
+                    id="partRodAB"
+                    data-part="partRodAB"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-selected="false"
+                    aria-label="Rod AB inclined at angle theta"
+                  >
+                    <line id="svgRodABShadow" x1="63.6" y1="64.5" x2="123.7" y2="168.5" stroke="rgba(10,25,47,0.22)" stroke-width="9.5" stroke-linecap="round" />
+                    <line id="svgRodABBody" class="select-glow" x1="63.6" y1="62" x2="123.7" y2="166" stroke="url(#steelRodGrad)" stroke-width="7.5" stroke-linecap="round" />
+                    <line id="svgRodABCore" x1="63.6" y1="62" x2="123.7" y2="166" stroke="#f8fafc" stroke-width="1.15" stroke-dasharray="10,5" opacity="0.72" />
+                    <line id="svgRodABRing" class="hover-ring" x1="63.6" y1="62" x2="123.7" y2="166" stroke="transparent" stroke-width="13" stroke-linecap="round" opacity="0" />
+
+                    <line id="svgThetaHoriz" x1="81.7" y1="166" x2="123.7" y2="166" stroke="#475569" stroke-width="1.25" stroke-dasharray="3,2" />
+                    <path id="svgThetaArc" d="M 95.7 166 A 28 28 0 0 1 109.7 141.7" fill="none" stroke="#1e56a0" stroke-width="1.65" />
+                    <text id="svgThetaLabel" x="90.7" y="158" font-size="10" font-weight="800" fill="#1e56a0" text-anchor="end">60°</text>
+                    <text id="svgRodABLabel" x="83.7" y="110" font-size="10" font-weight="800" fill="#0a192f" text-anchor="end">Rod AB</text>
+                  </g>
+
+                  <g
+                    id="partRodBC"
+                    data-part="partRodBC"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-selected="false"
+                    aria-label="Rod BC with slope triangle h to v"
+                  >
+                    <line id="svgRodBCShadow" x1="123.7" y1="168.5" x2="262.4" y2="64.5" stroke="rgba(10,25,47,0.22)" stroke-width="8" stroke-linecap="round" />
+                    <line id="svgRodBCBody" class="select-glow" x1="123.7" y1="166" x2="262.4" y2="62" stroke="url(#steelRodGrad)" stroke-width="6" stroke-linecap="round" />
+                    <line id="svgRodBCCore" x1="123.7" y1="166" x2="262.4" y2="62" stroke="#f8fafc" stroke-width="1.05" stroke-dasharray="10,5" opacity="0.72" />
+                    <line id="svgRodBCRing" class="hover-ring" x1="123.7" y1="166" x2="262.4" y2="62" stroke="transparent" stroke-width="12" stroke-linecap="round" opacity="0" />
+
+                    <g id="svgSlopeGroup">
+                      <polyline id="svgSlopeLegs" points="182.6,121.8 203.4,121.8 203.4,106.2" fill="none" stroke="#1e56a0" stroke-width="1.45" />
+                      <text id="svgSlopeHText" x="193.0" y="131.8" font-size="9.2" font-weight="800" fill="#1e56a0" text-anchor="middle">4</text>
+                      <text id="svgSlopeVText" x="207.4" y="117.0" font-size="9.2" font-weight="800" fill="#1e56a0" text-anchor="start">3</text>
+                      <text id="svgSlopeRText" x="189.0" y="110.0" font-size="9.2" font-weight="800" fill="#0f2942" text-anchor="end">5</text>
+                    </g>
+                    <text id="svgRodBCLabel" x="185.0" y="96" font-size="10" font-weight="800" fill="#0a192f" text-anchor="middle">Rod BC</text>
+                  </g>
+
+                  <g id="pinAssemblyA">
+                    <circle id="svgPinA" cx="63.6" cy="62" r="5.3" fill="url(#pinMetalGrad)" stroke="#0f2942" stroke-width="1.4" />
+                    <circle cx="62.2" cy="60.6" r="1.4" fill="#ffffff" opacity="0.85" />
+                    <text id="svgLabelA" x="73.6" y="54" font-size="10.5" font-weight="800" fill="#0a192f">A</text>
+                  </g>
+
+                  <g id="pinAssemblyC">
+                    <circle id="svgPinC" cx="262.4" cy="62" r="5.3" fill="url(#pinMetalGrad)" stroke="#0f2942" stroke-width="1.4" />
+                    <circle cx="261.0" cy="60.6" r="1.4" fill="#ffffff" opacity="0.85" />
+                    <text id="svgLabelC" x="250.4" y="54" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="end">C</text>
+                  </g>
+
+                  <g
+                    id="partJointB"
+                    data-part="partJointB"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-selected="false"
+                    aria-label="Concurrent Joint B equilibrium ring"
+                  >
+                    <circle id="svgJointBRing" class="hover-ring" cx="123.7" cy="166" r="13" fill="none" stroke="transparent" opacity="0" />
+                    <circle id="svgJointBOuter" class="select-glow" cx="123.7" cy="166" r="8" fill="url(#pinMetalGrad)" stroke="#0f2942" stroke-width="1.75" />
+                    <circle id="svgJointBInner" cx="123.7" cy="166" r="3" fill="url(#brassCollarGrad)" stroke="#0f2942" stroke-width="0.7" />
+                    <text id="svgJointBLabel" x="135.7" y="173" font-size="10.5" font-weight="800" fill="#0a192f">B</text>
+                  </g>
+
+                  <g
+                    id="partLamp"
+                    data-part="partLamp"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-selected="false"
+                    aria-label="Suspended lamp mass m"
+                    filter="url(#partShadow)"
+                  >
+                    <g id="svgLampGroup" transform="translate(123.7, 166)">
+                      <circle cx="0" cy="52" r="34" fill="url(#bulbAura)" />
+                      <line x1="0" y1="8" x2="0" y2="16.5" stroke="#334155" stroke-width="3" />
+                      <circle cx="0" cy="18.5" r="3.4" fill="none" stroke="#0f2942" stroke-width="2" />
+                      <rect x="-6.5" y="21.5" width="13" height="3.2" rx="1" fill="url(#brassCollarGrad)" stroke="#0f2942" stroke-width="0.7" />
+                      <polygon points="-25,34 0,23.5 25,34" fill="url(#lampHoodGrad)" stroke="#0f2942" stroke-width="1.35" stroke-linejoin="round" />
+                      <rect x="-27" y="34" width="54" height="4.2" rx="1.5" fill="url(#brassCollarGrad)" stroke="#0f2942" stroke-width="0.9" />
+                      <polygon points="-20.5,38.2 20.5,38.2 14.2,68 -14.2,68" fill="url(#lanternGlow)" stroke="#334155" stroke-width="1.35" />
+                      <line x1="-10" y1="38.2" x2="-6.5" y2="68" stroke="#334155" stroke-width="1.15" opacity="0.85" />
+                      <line x1="10" y1="38.2" x2="6.5" y2="68" stroke="#334155" stroke-width="1.15" opacity="0.85" />
+                      <line x1="-16.8" y1="53" x2="16.8" y2="53" stroke="#475569" stroke-width="0.9" stroke-dasharray="3,2" opacity="0.65" />
+                      <ellipse cx="0" cy="50" rx="5.2" ry="6.2" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
+                      <polygon points="-16,68 16,68 12,73.5 -12,73.5" fill="#1e293b" stroke="#0f172a" stroke-width="1" />
+                      <line x1="0" y1="73.5" x2="0" y2="90.5" stroke="#dc2626" stroke-width="2.35" stroke-linecap="round" />
+                      <polygon points="0,95.5 -4.4,88.2 4.4,88.2" fill="#dc2626" />
+                      <text id="svgLampMassText" x="7" y="88" font-size="9.6" font-weight="800" fill="#dc2626" text-anchor="start">m = 80 kg</text>
+                      <rect class="hover-ring" x="-29" y="15" width="58" height="82" rx="6" fill="none" stroke="transparent" opacity="0" />
+                    </g>
+                  </g>
+                </g>
+
+                <g id="fbdLayer">
+                  <line x1="340" y1="142" x2="494" y2="142" stroke="#64748b" stroke-width="1.35" />
+                  <polygon points="497,142 490,139 490,145" fill="#64748b" />
+                  <text x="494" y="135" font-size="10" font-weight="800" fill="#475569" text-anchor="end">x</text>
+
+                  <line x1="414" y1="196" x2="414" y2="38" stroke="#64748b" stroke-width="1.35" />
+                  <polygon points="414,34 411,41 417,41" fill="#64748b" />
+                  <text x="421" y="42" font-size="10" font-weight="800" fill="#475569">y</text>
+
+                  <line id="fbdFBAArrow" x1="414" y1="142" x2="374" y2="73" stroke="#1e56a0" stroke-width="2.8" stroke-linecap="round" />
+                  <polygon id="fbdFBAHead" points="371,68 372,77 379,73" fill="#1e56a0" />
+                  <path id="fbdThetaArc" d="M 386 142 A 28 28 0 0 1 400 118" fill="none" stroke="#1e56a0" stroke-width="1.45" />
+                  <text id="fbdThetaText" x="379" y="128" font-size="9.5" font-weight="800" fill="#1e56a0" text-anchor="end">60°</text>
+                  <text id="fbdFBAText" x="366" y="64" font-size="10" font-weight="800" fill="#1e56a0" text-anchor="middle">FBA</text>
+
+                  <line id="fbdFBCArrow" x1="414" y1="142" x2="478" y2="94" stroke="#0f2942" stroke-width="2.8" stroke-linecap="round" />
+                  <polygon id="fbdFBCHead" points="483,90 474,92 479,98" fill="#0f2942" />
+                  <polyline id="fbdSlopeLegs" points="444,120 462,120 462,106" fill="none" stroke="#0f2942" stroke-width="1.35" />
+                  <text id="fbdSlopeH" x="453" y="130" font-size="8.8" font-weight="800" fill="#0f2942" text-anchor="middle">4</text>
+                  <text id="fbdSlopeV" x="466" y="116" font-size="8.8" font-weight="800" fill="#0f2942" text-anchor="start">3</text>
+                  <text id="fbdSlopeR" x="449" y="108" font-size="8.8" font-weight="800" fill="#0f2942" text-anchor="end">5</text>
+                  <text id="fbdFBCText" x="480" y="83" font-size="10" font-weight="800" fill="#0f2942" text-anchor="middle">FBC</text>
+
+                  <line x1="414" y1="142" x2="414" y2="216" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" />
+                  <polygon points="414,222 410,213 418,213" fill="#dc2626" />
+                  <text id="fbdWText" x="414" y="236" font-size="9.6" font-weight="800" fill="#dc2626" text-anchor="middle">W = 784.8 N</text>
+
+                  <circle cx="414" cy="142" r="5" fill="url(#pinMetalGrad)" stroke="#0a192f" stroke-width="1.5" />
+                  <circle cx="414" cy="142" r="1.9" fill="#facc15" />
+                  <text x="422" y="154" font-size="9.5" font-weight="800" fill="#0a192f">B</text>
+                </g>
               </g>
-              <text id="svgRodBCLabel" x="185.0" y="96" font-size="10" font-weight="800" fill="#0a192f" text-anchor="middle">Rod BC</text>
-            </g>
+            </svg>
+          </div>
 
-            <g id="pinAssemblyA">
-              <circle id="svgPinA" cx="63.6" cy="62" r="5.3" fill="url(#pinMetalGrad)" stroke="#0f2942" stroke-width="1.4" />
-              <circle cx="62.2" cy="60.6" r="1.4" fill="#ffffff" opacity="0.85" />
-              <text id="svgLabelA" x="73.6" y="54" font-size="10.5" font-weight="800" fill="#0a192f">A</text>
-            </g>
-
-            <g id="pinAssemblyC">
-              <circle id="svgPinC" cx="262.4" cy="62" r="5.3" fill="url(#pinMetalGrad)" stroke="#0f2942" stroke-width="1.4" />
-              <circle cx="261.0" cy="60.6" r="1.4" fill="#ffffff" opacity="0.85" />
-              <text id="svgLabelC" x="250.4" y="54" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="end">C</text>
-            </g>
-
-            <g
-              id="partJointB"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              data-selected="false"
-              aria-label="Concurrent Joint B equilibrium ring"
-            >
-              <circle id="svgJointBRing" class="hover-ring" cx="123.7" cy="166" r="13" fill="none" stroke="transparent" opacity="0" />
-              <circle id="svgJointBOuter" class="select-glow" cx="123.7" cy="166" r="8" fill="url(#pinMetalGrad)" stroke="#0f2942" stroke-width="1.75" />
-              <circle id="svgJointBInner" cx="123.7" cy="166" r="3" fill="url(#brassCollarGrad)" stroke="#0f2942" stroke-width="0.7" />
-              <text id="svgJointBLabel" x="135.7" y="173" font-size="10.5" font-weight="800" fill="#0a192f">B</text>
-            </g>
-
-            <g
-              id="partLamp"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              data-selected="false"
-              aria-label="Suspended lamp mass m"
-              filter="url(#partShadow)"
-            >
-              <g id="svgLampGroup" transform="translate(123.7, 166)">
-                <circle cx="0" cy="52" r="34" fill="url(#bulbAura)" />
-                <line x1="0" y1="8" x2="0" y2="16.5" stroke="#334155" stroke-width="3" />
-                <circle cx="0" cy="18.5" r="3.4" fill="none" stroke="#0f2942" stroke-width="2" />
-                <rect x="-6.5" y="21.5" width="13" height="3.2" rx="1" fill="url(#brassCollarGrad)" stroke="#0f2942" stroke-width="0.7" />
-                <polygon points="-25,34 0,23.5 25,34" fill="url(#lampHoodGrad)" stroke="#0f2942" stroke-width="1.35" stroke-linejoin="round" />
-                <rect x="-27" y="34" width="54" height="4.2" rx="1.5" fill="url(#brassCollarGrad)" stroke="#0f2942" stroke-width="0.9" />
-                <polygon points="-20.5,38.2 20.5,38.2 14.2,68 -14.2,68" fill="url(#lanternGlow)" stroke="#334155" stroke-width="1.35" />
-                <line x1="-10" y1="38.2" x2="-6.5" y2="68" stroke="#334155" stroke-width="1.15" opacity="0.85" />
-                <line x1="10" y1="38.2" x2="6.5" y2="68" stroke="#334155" stroke-width="1.15" opacity="0.85" />
-                <line x1="-16.8" y1="53" x2="16.8" y2="53" stroke="#475569" stroke-width="0.9" stroke-dasharray="3,2" opacity="0.65" />
-                <ellipse cx="0" cy="50" rx="5.2" ry="6.2" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
-                <polygon points="-16,68 16,68 12,73.5 -12,73.5" fill="#1e293b" stroke="#0f172a" stroke-width="1" />
-                <line x1="0" y1="73.5" x2="0" y2="90.5" stroke="#dc2626" stroke-width="2.35" stroke-linecap="round" />
-                <polygon points="0,95.5 -4.4,88.2 4.4,88.2" fill="#dc2626" />
-                <text id="svgLampMassText" x="7" y="88" font-size="9.6" font-weight="800" fill="#dc2626" text-anchor="start">m = 80 kg</text>
-                <rect class="hover-ring" x="-29" y="15" width="58" height="82" rx="6" fill="none" stroke="transparent" opacity="0" />
-              </g>
-            </g>
-
-            <g id="fbdLayer">
-              <line x1="340" y1="142" x2="494" y2="142" stroke="#64748b" stroke-width="1.35" />
-              <polygon points="497,142 490,139 490,145" fill="#64748b" />
-              <text x="494" y="135" font-size="10" font-weight="800" fill="#475569" text-anchor="end">x</text>
-
-              <line x1="414" y1="196" x2="414" y2="38" stroke="#64748b" stroke-width="1.35" />
-              <polygon points="414,34 411,41 417,41" fill="#64748b" />
-              <text x="421" y="42" font-size="10" font-weight="800" fill="#475569">y</text>
-
-              <line id="fbdFBAArrow" x1="414" y1="142" x2="374" y2="73" stroke="#1e56a0" stroke-width="2.8" stroke-linecap="round" />
-              <polygon id="fbdFBAHead" points="371,68 372,77 379,73" fill="#1e56a0" />
-              <path id="fbdThetaArc" d="M 386 142 A 28 28 0 0 1 400 118" fill="none" stroke="#1e56a0" stroke-width="1.45" />
-              <text id="fbdThetaText" x="379" y="128" font-size="9.5" font-weight="800" fill="#1e56a0" text-anchor="end">60°</text>
-              <text id="fbdFBAText" x="366" y="64" font-size="10" font-weight="800" fill="#1e56a0" text-anchor="middle">FBA</text>
-
-              <line id="fbdFBCArrow" x1="414" y1="142" x2="478" y2="94" stroke="#0f2942" stroke-width="2.8" stroke-linecap="round" />
-              <polygon id="fbdFBCHead" points="483,90 474,92 479,98" fill="#0f2942" />
-              <polyline id="fbdSlopeLegs" points="444,120 462,120 462,106" fill="none" stroke="#0f2942" stroke-width="1.35" />
-              <text id="fbdSlopeH" x="453" y="130" font-size="8.8" font-weight="800" fill="#0f2942" text-anchor="middle">4</text>
-              <text id="fbdSlopeV" x="466" y="116" font-size="8.8" font-weight="800" fill="#0f2942" text-anchor="start">3</text>
-              <text id="fbdSlopeR" x="449" y="108" font-size="8.8" font-weight="800" fill="#0f2942" text-anchor="end">5</text>
-              <text id="fbdFBCText" x="480" y="83" font-size="10" font-weight="800" fill="#0f2942" text-anchor="middle">FBC</text>
-
-              <line x1="414" y1="142" x2="414" y2="216" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" />
-              <polygon points="414,222 410,213 418,213" fill="#dc2626" />
-              <text id="fbdWText" x="414" y="236" font-size="9.6" font-weight="800" fill="#dc2626" text-anchor="middle">W = 784.8 N</text>
-
-              <circle cx="414" cy="142" r="5" fill="url(#pinMetalGrad)" stroke="#0a192f" stroke-width="1.5" />
-              <circle cx="414" cy="142" r="1.9" fill="#facc15" />
-              <text x="422" y="154" font-size="9.5" font-weight="800" fill="#0a192f">B</text>
-            </g>
-          </svg>
-
-          <div id="schematicCallout" class="callout-strip" aria-live="polite">
+          <div id="schematicCallout" class="schematic-callout callout-strip" role="status" aria-live="polite">
             $\text{Click any element above to inspect its axial force, cross-sectional area, and average normal stress.}$
           </div>
 
@@ -295,9 +365,9 @@
           </figcaption>
         </figure>
 
-        <div class="controls-panel">
+        <div class="controls-panel" id="controlsPanel">
           <div>
-            <p class="section-kicker">Loads, Geometry &amp; Rod Diameters</p>
+            <div class="section-kicker">Loads, Geometry &amp; Rod Diameters</div>
 
             <div class="preset-row" role="group" aria-label="Quick Problem Presets">
               <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
@@ -312,109 +382,112 @@
             </div>
 
             <div class="inputs-grid">
-              <label class="field" for="inp-mass">
-                <span class="field-label-text">Lamp Mass, $m$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-mass">Lamp Mass, $m$</label>
+                <div class="input-box">
                   <input type="number" id="inp-mass" inputmode="decimal" value="80" step="1" min="0" max="5000" />
                   <span class="unit-tag">kg</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-g">
-                <span class="field-label-text">Gravity Acceleration, $g$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-g">Gravity Acceleration, $g$</label>
+                <div class="input-box">
                   <input type="number" id="inp-g" inputmode="decimal" value="9.81" step="0.01" min="1" max="25" />
                   <span class="unit-tag">$\text{m/s}^2$</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-dAB">
-                <span class="field-label-text">Rod $AB$ Diameter, $d_{AB}$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-dAB">Rod $AB$ Diameter, $d_{AB}$</label>
+                <div class="input-box">
                   <input type="number" id="inp-dAB" inputmode="decimal" value="10" step="0.5" min="1" max="200" />
                   <span class="unit-tag">mm</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-dBC">
-                <span class="field-label-text">Rod $BC$ Diameter, $d_{BC}$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-dBC">Rod $BC$ Diameter, $d_{BC}$</label>
+                <div class="input-box">
                   <input type="number" id="inp-dBC" inputmode="decimal" value="8" step="0.5" min="1" max="200" />
                   <span class="unit-tag">mm</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-theta">
-                <span class="field-label-text">Rod $AB$ Angle, $\theta$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-theta">Rod $AB$ Angle, $\theta$</label>
+                <div class="input-box">
                   <input type="number" id="inp-theta" inputmode="decimal" value="60" step="1" min="5" max="85" />
                   <span class="unit-tag">deg</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-slopeH">
-                <span class="field-label-text">Rod $BC$ Horizontal Run, $h$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-slopeH">Rod $BC$ Horizontal Run, $h$</label>
+                <div class="input-box">
                   <input type="number" id="inp-slopeH" inputmode="decimal" value="4" step="1" min="1" max="100" />
                   <span class="unit-tag">run</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-slopeV">
-                <span class="field-label-text">Rod $BC$ Vertical Rise, $v$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-slopeV">Rod $BC$ Vertical Rise, $v$</label>
+                <div class="input-box">
                   <input type="number" id="inp-slopeV" inputmode="decimal" value="3" step="1" min="1" max="100" />
                   <span class="unit-tag">rise</span>
-                </span>
-              </label>
+                </div>
+              </div>
             </div>
           </div>
 
           <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
 
-          <p class="summary-callout">
+          <div class="summary-callout">
             <strong>Mechanics Basis:</strong> Outward pulls $F_{BA}$ and $F_{BC}$ on ring $B$ subject both rods to uniform <strong>tension (T)</strong>, giving $\sigma = F/A$ in $\text{MPa}$ ($1\,\text{MPa} = 1\,\text{N/mm}^2$).
-          </p>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div id="resultsPanel" class="results-panel" aria-live="polite">
-        <h3>Step-by-Step Equilibrium &amp; Normal Stress Solution</h3>
+      <section id="resultsPanel" class="results-panel" aria-live="polite">
+        <div class="results-header">
+          <h3>Step-by-Step Equilibrium &amp; Normal Stress Solution</h3>
+          <span class="results-sub">Concurrent Equilibrium, Areas &amp; Average Normal Stress</span>
+        </div>
+
         <ol id="stepsList" class="steps-list"></ol>
 
         <div class="final-grid">
-          <div class="final-card">
-            <span class="final-label">Axial Force in Rod $AB$ ($F_{BA}$)</span>
-            <strong id="outFBA" class="final-value">$\text{—}$</strong>
-            <span id="outFBASub" class="final-sub">$\text{—}$</span>
+          <div class="final-card result-box">
+            <span class="final-label result-label">Axial Force in Rod $AB$ ($F_{BA}$)</span>
+            <strong id="outFBA" class="final-value result-value">$\text{—}$</strong>
+            <span id="outFBASub" class="final-sub result-note">$\text{—}$</span>
           </div>
-          <div class="final-card">
-            <span class="final-label">Axial Force in Rod $BC$ ($F_{BC}$)</span>
-            <strong id="outFBC" class="final-value">$\text{—}$</strong>
-            <span id="outFBCSub" class="final-sub">$\text{—}$</span>
+          <div class="final-card result-box">
+            <span class="final-label result-label">Axial Force in Rod $BC$ ($F_{BC}$)</span>
+            <strong id="outFBC" class="final-value result-value">$\text{—}$</strong>
+            <span id="outFBCSub" class="final-sub result-note">$\text{—}$</span>
           </div>
-          <div class="final-card">
-            <span class="final-label">Average Normal Stress ($\sigma_{BA}$)</span>
-            <strong id="outSigBA" class="final-value">$\text{—}$</strong>
-            <span id="outSigBASub" class="final-sub">$\text{—}$</span>
+          <div class="final-card result-box">
+            <span class="final-label result-label">Average Normal Stress ($\sigma_{BA}$)</span>
+            <strong id="outSigBA" class="final-value result-value">$\text{—}$</strong>
+            <span id="outSigBASub" class="final-sub result-note">$\text{—}$</span>
           </div>
-          <div class="final-card">
-            <span class="final-label">Average Normal Stress ($\sigma_{BC}$)</span>
-            <strong id="outSigBC" class="final-value">$\text{—}$</strong>
-            <span id="outSigBCSub" class="final-sub">$\text{—}$</span>
+          <div class="final-card result-box">
+            <span class="final-label result-label">Average Normal Stress ($\sigma_{BC}$)</span>
+            <strong id="outSigBC" class="final-value result-value">$\text{—}$</strong>
+            <span id="outSigBCSub" class="final-sub result-note">$\text{—}$</span>
           </div>
         </div>
-      </div>
+      </section>
     </section>
   </main>
-
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <script>
     (() => {
       "use strict";
 
+      const SVG_W = 510;
+      const SVG_H = 268;
       const EPS = 1e-9;
 
       const PRESETS = {
@@ -430,6 +503,7 @@
           { left: "$$", right: "$$", display: true },
           { left: "$", right: "$", display: false }
         ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
         throwOnError: false
       };
 
@@ -451,11 +525,16 @@
       }
 
       const dom = {
-        backBtn: getEl("goBackBtn"),
+        backBtn: getEl("backButton"),
         validationBox: getEl("validationBox"),
         stepsList: getEl("stepsList"),
         resultsPanel: getEl("resultsPanel"),
         callout: getEl("schematicCallout"),
+        tooltip: getEl("schematicTooltip"),
+        svgViewport: getEl("svgViewport"),
+        panZoomGroup: getEl("panZoomGroup"),
+        zoomResetBtn: getEl("zoomResetBtn"),
+        resetSelectionBtn: getEl("resetSelectionBtn"),
         svgAnchorALine: getEl("svgAnchorALine"),
         svgEyeA: getEl("svgEyeA"),
         svgPinA: getEl("svgPinA"),
@@ -522,7 +601,11 @@
       };
 
       const interactiveEls = Array.from(document.querySelectorAll(".svg-interactive"));
-      const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn[data-preset]"));
+      const layerButtons = Array.from(document.querySelectorAll(".preset-btn[data-layer]"));
+      const layerElements = new Map(
+        layerButtons.map((btn) => [btn.dataset.layer, getEl(btn.dataset.layer)])
+      );
 
       let selectedPart = "partRodAB";
       let latestState = null;
@@ -536,7 +619,7 @@
             setTimeout(() => attempt(retriesLeft - 1), 60);
           }
         };
-        attempt(15);
+        attempt(20);
       }
 
       function readInputs() {
@@ -582,12 +665,14 @@
 
       function buildStepLi(badgeText, badgeVariant, latexText) {
         const li = document.createElement("li");
+        li.className = "step-card";
+
         const badge = document.createElement("span");
         badge.className = `step-badge ${badgeVariant === "yellow" ? "step-badge--yellow" : "step-badge--blue"}`;
         badge.textContent = badgeText;
 
         const body = document.createElement("span");
-        body.className = "step-content";
+        body.className = "step-content step-body";
         body.textContent = latexText;
 
         li.append(badge, body);
@@ -609,8 +694,46 @@
           partJointB: String.raw`$\textbf{Ring B: } \sum F_x = 0 \Rightarrow F_{BC}\!\left(\frac{${fmt(s.slopeH, 0)}}{${rText}}\right) = F_{BA}\cos ${fmt(s.theta, 1)}^\circ;\; \sum F_y = 0 \Rightarrow F_{BC}\!\left(\frac{${fmt(s.slopeV, 0)}}{${rText}}\right) + F_{BA}\sin ${fmt(s.theta, 1)}^\circ = ${fmt(s.W, 1)}\,\text{N}.$`,
           partLamp: String.raw`$\textbf{Lamp: } m = ${fmt(s.mass, 1)}\,\text{kg},\; g = ${fmt(s.g, 2)}\,\text{m/s}^2 \Rightarrow W = ${fmt(s.W, 1)}\,\text{N}\downarrow.$`
         };
-        dom.callout.textContent = map[selectedPart] || map.partRodAB;
+        dom.callout.textContent = selectedPart ? (map[selectedPart] || map.partRodAB) : String.raw`$\text{Click any element above to inspect its axial force, cross-sectional area, and average normal stress.}$`;
         renderMath(dom.callout);
+      }
+
+      function getTooltipText(partId) {
+        if (!latestState) return "Enter valid geometry, diameters, and lamp mass.";
+        const s = latestState;
+        const tips = {
+          partRodAB: `Rod AB: F_BA = ${fmtComma(s.FBA, 1)} N (T), σ_BA = ${fmt(s.sigBA, 2)} MPa`,
+          partRodBC: `Rod BC: F_BC = ${fmtComma(s.FBC, 1)} N (T), σ_BC = ${fmt(s.sigBC, 2)} MPa`,
+          partJointB: `Joint B: F_BA = ${fmtComma(s.FBA, 1)} N, F_BC = ${fmtComma(s.FBC, 1)} N`,
+          partLamp: `Lamp: m = ${fmt(s.mass, 1)} kg, W = ${fmt(s.W, 1)} N`
+        };
+        return tips[partId] || tips.partRodAB;
+      }
+
+      function hideTooltip() {
+        if (!dom.tooltip) return;
+        dom.tooltip.classList.remove("is-visible");
+        dom.tooltip.setAttribute("aria-hidden", "true");
+      }
+
+      function positionTooltip(clientX, clientY) {
+        if (!dom.tooltip || !dom.svgViewport) return;
+        const rect = dom.svgViewport.getBoundingClientRect();
+        const tipRect = dom.tooltip.getBoundingClientRect();
+        const maxW = tipRect.width || 240;
+        const maxH = tipRect.height || 36;
+        const x = Math.min(Math.max(8, rect.width - maxW - 8), Math.max(8, clientX - rect.left + 12));
+        const y = Math.min(Math.max(8, rect.height - maxH - 8), Math.max(8, clientY - rect.top - maxH - 8));
+        dom.tooltip.style.left = `${x}px`;
+        dom.tooltip.style.top = `${y}px`;
+      }
+
+      function showTooltip(partId, clientX, clientY) {
+        if (!dom.tooltip) return;
+        dom.tooltip.textContent = getTooltipText(partId);
+        dom.tooltip.classList.add("is-visible");
+        dom.tooltip.setAttribute("aria-hidden", "false");
+        positionTooltip(clientX, clientY);
       }
 
       function arrowHeadPoints(xTip, yTip, ux, uy, len = 8.5, halfW = 4.2) {
@@ -841,7 +964,8 @@
       function selectSchematicPart(partId) {
         selectedPart = partId;
         for (const el of interactiveEls) {
-          const active = el.id === partId;
+          const active = Boolean(partId) && el.id === partId;
+          el.classList.toggle("is-active", active);
           el.setAttribute("data-selected", String(active));
           el.setAttribute("aria-pressed", String(active));
         }
@@ -859,32 +983,139 @@
 
       function initBackButton() {
         if (!dom.backBtn) return;
-        dom.backBtn.addEventListener("click", (e) => {
-          if (!document.referrer) return;
-          try {
-            const refUrl = new URL(document.referrer);
-            if (refUrl.origin === window.location.origin && window.history.length > 1) {
-              e.preventDefault();
-              window.history.back();
-            }
-          } catch (_) {
-            // Fall back to href="../index.html#view-calculators"
+        dom.backBtn.addEventListener("click", () => {
+          if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+            window.history.back();
+            return;
           }
+          window.location.href = "../index.html#view-calculators";
         });
+      }
+
+      function initZoomPan() {
+        if (!dom.svgViewport || !dom.panZoomGroup) return;
+        let zoomScale = 1, panX = 0, panY = 0, isPanning = false, panStartX = 0, panStartY = 0;
+
+        const applyTransform = () => {
+          const marginX = SVG_W * 0.65 * zoomScale;
+          const marginY = SVG_H * 0.65 * zoomScale;
+          panX = Math.min(marginX, Math.max(-marginX, panX));
+          panY = Math.min(marginY, Math.max(-marginY, panY));
+          dom.panZoomGroup.setAttribute("transform", `translate(${panX.toFixed(1)}, ${panY.toFixed(1)}) scale(${zoomScale.toFixed(3)})`);
+          if (dom.zoomResetBtn) dom.zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+        };
+
+        const resetView = () => {
+          zoomScale = 1;
+          panX = 0;
+          panY = 0;
+          applyTransform();
+        };
+
+        const setZoom = (nextScale, anchorX = SVG_W / 2, anchorY = SVG_H / 2) => {
+          const clamped = Math.min(2.4, Math.max(0.65, nextScale));
+          if (Math.abs(clamped - 1) < 0.02) {
+            resetView();
+            return;
+          }
+          const ratio = clamped / zoomScale;
+          panX = anchorX - (anchorX - panX) * ratio;
+          panY = anchorY - (anchorY - panY) * ratio;
+          zoomScale = clamped;
+          applyTransform();
+        };
+
+        getEl("zoomInBtn")?.addEventListener("click", () => setZoom(zoomScale + 0.15));
+        getEl("zoomOutBtn")?.addEventListener("click", () => setZoom(zoomScale - 0.15));
+        dom.zoomResetBtn?.addEventListener("click", resetView);
+
+        dom.svgViewport.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          const rect = dom.svgViewport.getBoundingClientRect();
+          const svgX = ((e.clientX - rect.left) / rect.width) * SVG_W;
+          const svgY = ((e.clientY - rect.top) / rect.height) * SVG_H;
+          setZoom(zoomScale + (e.deltaY < 0 ? 0.12 : -0.12), svgX, svgY);
+        }, { passive: false });
+
+        dom.svgViewport.addEventListener("dblclick", (e) => {
+          if (!e.target.closest(".svg-interactive")) resetView();
+        });
+
+        dom.svgViewport.addEventListener("pointerdown", (e) => {
+          if (e.target.closest(".svg-interactive")) return;
+          hideTooltip();
+          isPanning = true;
+          const scale = SVG_W / dom.svgViewport.getBoundingClientRect().width;
+          panStartX = e.clientX * scale - panX;
+          panStartY = e.clientY * scale - panY;
+          dom.svgViewport.classList.add("is-panning");
+          dom.svgViewport.setPointerCapture(e.pointerId);
+        });
+
+        dom.svgViewport.addEventListener("pointermove", (e) => {
+          if (!isPanning) return;
+          const scale = SVG_W / dom.svgViewport.getBoundingClientRect().width;
+          panX = e.clientX * scale - panStartX;
+          panY = e.clientY * scale - panStartY;
+          applyTransform();
+        });
+
+        const stopPan = () => {
+          if (!isPanning) return;
+          isPanning = false;
+          dom.svgViewport.classList.remove("is-panning");
+        };
+        dom.svgViewport.addEventListener("pointerup", stopPan);
+        dom.svgViewport.addEventListener("pointercancel", stopPan);
+        dom.svgViewport.addEventListener("lostpointercapture", stopPan);
+      }
+
+      function initLayers() {
+        for (const btn of layerButtons) {
+          btn.addEventListener("click", () => {
+            const targetId = btn.dataset.layer;
+            const targetEl = layerElements.get(targetId);
+            const nextPressed = btn.getAttribute("aria-pressed") !== "true";
+            btn.setAttribute("aria-pressed", String(nextPressed));
+            btn.classList.toggle("is-active", nextPressed);
+            if (targetEl) {
+              targetEl.classList.toggle("layer-hidden", !nextPressed);
+              if (!nextPressed && selectedPart) {
+                const activeEl = getEl(selectedPart);
+                if (activeEl && targetEl.contains(activeEl)) {
+                  selectSchematicPart(null);
+                }
+              }
+            }
+          });
+        }
       }
 
       function init() {
         initBackButton();
+        initZoomPan();
+        initLayers();
 
         for (const el of interactiveEls) {
-          el.addEventListener("click", () => selectSchematicPart(el.id));
+          el.addEventListener("click", () => {
+            selectSchematicPart(selectedPart === el.id ? null : el.id);
+          });
           el.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              selectSchematicPart(el.id);
+              selectSchematicPart(selectedPart === el.id ? null : el.id);
             }
           });
+          el.addEventListener("pointerenter", (e) => showTooltip(el.id, e.clientX, e.clientY));
+          el.addEventListener("pointermove", (e) => positionTooltip(e.clientX, e.clientY));
+          el.addEventListener("pointerleave", hideTooltip);
+          el.addEventListener("pointercancel", hideTooltip);
         }
+
+        dom.resetSelectionBtn?.addEventListener("click", () => selectSchematicPart(null));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") selectSchematicPart(null);
+        });
 
         for (const el of Object.values(dom.inputs)) {
           el.addEventListener("input", solve);
