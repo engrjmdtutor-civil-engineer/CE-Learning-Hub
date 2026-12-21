@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Bearing Stress &amp; Base Plate Design: Timber Beam on Brickwork — ENGR. JMD</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Cpath d='M16 44V20h8l10 14 10-14h8v24h-7V31l-9 12-9-12v13z' fill='%23facc15'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <style>
+    :root {
+      --navy-dark: #0a192f;
+      --navy-mid: #0f2942;
+      --blue-accent: #1e56a0;
+      --yellow-accent: #facc15;
+      --yellow-alt: #ffc107;
+      --yellow-soft: #fef9c3;
+      --bg-page: #f4f6f9;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --shadow-sm: 0 2px 8px rgba(10, 25, 47, 0.06);
+      --shadow-md: 0 10px 28px rgba(10, 25, 47, 0.12);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: light;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--yellow-accent);
+      outline-offset: 2px;
+    }
+
+    /* Header — matched to reference bar */
+    .site-header {
+      background: linear-gradient(135deg, #071324 0%, var(--navy-dark) 55%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--yellow-accent);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--yellow-accent);
+      background: rgba(10, 25, 47, 0.7);
+      color: var(--yellow-accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .back-btn:hover {
+      background: rgba(250, 204, 21, 0.16);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      padding: 7px 12px;
+      border-radius: 9px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: clamp(1.08rem, 2vw, 1.42rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .header-subtitle {
+      margin: 3px 0 0;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--yellow-accent);
+      border: 1.5px solid var(--yellow-accent);
+      color: var(--navy-dark);
+      font-size: 0.85rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Layout */
+    .page-shell {
+      max-width: 1280px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .upper-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.98fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .upper-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(to right, #ffffff, var(--surface-muted));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .source-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--blue-accent);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .convention-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy-mid);
+      background: var(--yellow-soft);
+      border: 1px solid #fde047;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Schematic Card */
+    .schematic-toolbar {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: #f1f5f9;
+      border-color: var(--border-strong);
+    }
+
+    .tool-btn[aria-pressed="true"] {
+      background: var(--navy-dark);
+      color: var(--yellow-accent);
+      border-color: var(--navy-dark);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      min-width: 46px;
+      text-align: center;
+    }
+
+    .layer-bar {
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .layer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .layer-chip[aria-pressed="true"] {
+      background: #eff6ff;
+      border-color: var(--blue-accent);
+      color: var(--navy-dark);
+    }
+
+    .layer-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .viewport-wrap {
+      position: relative;
+      background: #f5f7fa;
+      overflow: hidden;
+      height: 410px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .viewport-wrap.is-panning {
+      cursor: grabbing;
+    }
+
+    #schematicSvg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .svg-label-halo {
+      paint-order: stroke fill;
+      stroke: rgba(255, 255, 255, 0.95);
+      stroke-width: 4.2px;
+      stroke-linejoin: round;
+    }
+
+    .svg-interactive {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .svg-interactive:hover {
+      filter: brightness(0.96);
+    }
+
+    .svg-interactive.is-active {
+      filter: drop-shadow(0 0 6px rgba(30, 86, 160, 0.65));
+    }
+
+    .schematic-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      background: var(--navy-dark);
+      color: #ffffff;
+      border: 1px solid var(--yellow-accent);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      box-shadow: var(--shadow-md);
+      max-width: 280px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .schematic-tooltip.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tooltip-title {
+      font-weight: 700;
+      color: var(--yellow-accent);
+      margin-bottom: 2px;
+    }
+
+    .schematic-callout {
+      margin: 12px 16px 0;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border-left: 4px solid var(--blue-accent);
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .diagram-caption {
+      padding: 10px 16px 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Controls Panel */
+    .controls-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 6px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--navy-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--blue-accent);
+      background: #eff6ff;
+    }
+
+    .preset-btn.is-active {
+      background: var(--navy-dark);
+      color: var(--yellow-accent);
+      border-color: var(--navy-dark);
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .inputs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .input-box label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+
+    .unit-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--blue-accent);
+      background: #e0f2fe;
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .input-box input:focus {
+      border-color: var(--blue-accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.14);
+    }
+
+    .validation-box {
+      display: none;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .validation-box.is-visible {
+      display: block;
+    }
+
+    .summary-callout {
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--yellow-soft);
+      border: 1px solid #eab308;
+      color: var(--navy-dark);
+      font-size: 0.88rem;
+    }
+
+    .summary-callout.is-warning {
+      background: #fff7ed;
+      border-color: #ea580c;
+      color: #7c2d12;
+    }
+
+    /* Results Panel */
+    .results-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--surface-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .step-badge--blue {
+      background: var(--blue-accent);
+      color: #ffffff;
+    }
+
+    .step-badge--yellow {
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+    }
+
+    .step-title {
+      font-weight: 700;
+      color: var(--navy-dark);
+      font-size: 0.94rem;
+    }
+
+    .step-detail {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .step-formula {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      overflow-x: auto;
+      font-size: 0.94rem;
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .final-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .result-box {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy-dark);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--surface-muted) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .result-box:nth-child(2) {
+      border-top-color: var(--blue-accent);
+    }
+
+    .result-box:nth-child(3) {
+      border-top-color: var(--yellow-alt);
+    }
+
+    .result-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .result-value {
+      font-family: var(--font-mono);
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .result-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="brand-badge">ENGR. JMD</span>
+        <div class="title-group">
+          <h1>Bearing Stress &amp; Base Plate Design: Timber Beam on Brickwork</h1>
+          <p class="header-subtitle">Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="backButton" type="button" class="back-btn" aria-label="Go back to calculators">
+          <span aria-hidden="true">&#8592;</span> Back
+        </button>
+        <span class="topic-pill">Strength of Materials</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="upper-grid">
+      <!-- Left: Interactive Schematic -->
+      <section class="card schematic-card" aria-label="Interactive Beam and Base Plate Schematic">
+        <div class="card-header">
+          <h2>Beam &amp; Bearing Plate Free-Body Schematic</h2>
+          <div class="meta-tags">
+            <span class="source-tag">Worked Example &bull; Bearing Stress</span>
+            <span class="convention-tag">US Customary (kip, lb, ft, in.) &bull; &sigma; = P/A</span>
+          </div>
+        </div>
+
+        <div class="schematic-toolbar">
+          <span class="toolbar-hint">Click or press Enter/Space on a support, plate, or load to inspect; drag to pan.</span>
+          <div class="toolbar-actions">
+            <button id="resetSelectionBtn" type="button" class="tool-btn">Clear Highlight</button>
+            <button id="zoomOutBtn" type="button" class="tool-btn" aria-label="Zoom out">&minus;</button>
+            <span id="zoomReadout" class="zoom-readout tabular-nums">100%</span>
+            <button id="zoomInBtn" type="button" class="tool-btn" aria-label="Zoom in">+</button>
+            <button id="zoomResetBtn" type="button" class="tool-btn">Reset View</button>
+          </div>
+        </div>
+
+        <div class="layer-bar" role="group" aria-label="Schematic layers">
+          <button type="button" class="layer-chip" data-layer="loads" aria-pressed="true">
+            <span class="layer-dot" style="background:#dc2626;"></span>Loads
+          </button>
+          <button type="button" class="layer-chip" data-layer="reactions" aria-pressed="true">
+            <span class="layer-dot" style="background:#1e56a0;"></span>Reactions
+          </button>
+          <button type="button" class="layer-chip" data-layer="dimensions" aria-pressed="true">
+            <span class="layer-dot" style="background:#0f172a;"></span>Dimensions
+          </button>
+        </div>
+
+        <div id="schematicViewport" class="viewport-wrap">
+          <svg
+            id="schematicSvg"
+            viewBox="0 0 820 390"
+            role="img"
+            aria-label="Simply supported southern pine beam with uniform load, point load, and bearing plates at A and B"
+          >
+            <defs>
+              <pattern id="draftGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7" />
+                <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#cbd5e1" stroke-width="1" />
+              </pattern>
+              <radialGradient id="keyLightWash" cx="0.22" cy="0.16" r="0.78">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
+                <stop offset="60%" stop-color="#f8fafc" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.48" />
+              </radialGradient>
+              <linearGradient id="groundPlaneGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.92" />
+              </linearGradient>
+
+              <linearGradient id="pineGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ecc59b" />
+                <stop offset="18%" stop-color="#ddb082" />
+                <stop offset="56%" stop-color="#c89567" />
+                <stop offset="88%" stop-color="#b17d50" />
+                <stop offset="100%" stop-color="#96653b" />
+              </linearGradient>
+              <linearGradient id="pineEndGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b68356" />
+                <stop offset="50%" stop-color="#d7ab7e" />
+                <stop offset="100%" stop-color="#9f6d43" />
+              </linearGradient>
+
+              <linearGradient id="plateGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f1f5f9" />
+                <stop offset="28%" stop-color="#cbd5e1" />
+                <stop offset="72%" stop-color="#7c8b9e" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+
+              <linearGradient id="brickFaceTone" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#df735c" stop-opacity="0.22" />
+                <stop offset="55%" stop-color="#991b1b" stop-opacity="0.06" />
+                <stop offset="100%" stop-color="#450a0a" stop-opacity="0.34" />
+              </linearGradient>
+              <pattern id="brickPattern" width="38" height="19" patternUnits="userSpaceOnUse">
+                <rect width="38" height="19" fill="#d8e0e8" />
+                <rect x="1.2" y="1.2" width="17.2" height="7.1" rx="0.8" fill="#c95b46" />
+                <rect x="20" y="1.2" width="16.8" height="7.1" rx="0.8" fill="#bd513d" />
+                <rect x="1.2" y="10.5" width="7.8" height="7.2" rx="0.8" fill="#b94f3b" />
+                <rect x="10.6" y="10.5" width="17.2" height="7.2" rx="0.8" fill="#cf624d" />
+                <rect x="29.4" y="10.5" width="7.4" height="7.2" rx="0.8" fill="#c15540" />
+                <line x1="1.2" y1="1.5" x2="18.4" y2="1.5" stroke="#eba08d" stroke-width="0.7" opacity="0.55" />
+                <line x1="20" y1="1.5" x2="36.8" y2="1.5" stroke="#e5937e" stroke-width="0.7" opacity="0.5" />
+                <line x1="10.6" y1="10.8" x2="27.8" y2="10.8" stroke="#eda493" stroke-width="0.7" opacity="0.55" />
+              </pattern>
+
+              <filter id="softDropShadow" x="-12%" y="-15%" width="124%" height="145%">
+                <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#0f172a" flood-opacity="0.22" />
+              </filter>
+              <filter id="pierShadow" x="-15%" y="-10%" width="130%" height="130%">
+                <feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.25" />
+              </filter>
+
+              <linearGradient id="loadShaftGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ef4444" />
+                <stop offset="50%" stop-color="#b91c1c" />
+                <stop offset="100%" stop-color="#7f1d1d" />
+              </linearGradient>
+              <linearGradient id="reactShaftGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#3b82f6" />
+                <stop offset="50%" stop-color="#1e56a0" />
+                <stop offset="100%" stop-color="#0f2942" />
+              </linearGradient>
+
+              <marker id="arrowLoad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+              </marker>
+              <marker id="arrowReact" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e56a0" />
+              </marker>
+              <marker id="dimArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 2 L 10 5 L 0 8 z" fill="#0f172a" />
+              </marker>
+            </defs>
+
+            <g id="panZoomGroup" transform="translate(0 0) scale(1)">
+              <rect x="0" y="0" width="820" height="390" fill="#f8fafc" />
+              <rect x="0" y="0" width="820" height="390" fill="url(#draftGrid)" />
+              <rect x="0" y="0" width="820" height="390" fill="url(#keyLightWash)" />
+
+              <rect x="64" y="322" width="692" height="10" rx="2" fill="url(#groundPlaneGrad)" />
+              <line x1="64" y1="322" x2="756" y2="322" stroke="#64748b" stroke-width="1.5" />
+
+              <g id="pierA" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="supportA" filter="url(#pierShadow)">
+                <rect x="125" y="218" width="76" height="106" rx="3" fill="url(#brickPattern)" stroke="#7f1d1d" stroke-width="2" />
+                <rect x="125" y="218" width="76" height="106" rx="3" fill="url(#brickFaceTone)" pointer-events="none" />
+                <rect x="124" y="216" width="78" height="4" rx="1" fill="#cbd5e1" stroke="#475569" stroke-width="0.8" />
+                <line x1="125" y1="218" x2="125" y2="324" stroke="#0a192f" stroke-width="2.5" />
+                <line x1="199" y1="219" x2="199" y2="323" stroke="#450a0a" stroke-width="1.2" opacity="0.45" />
+                <text x="163" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#0a192f" class="svg-label-halo">BRICK A</text>
+              </g>
+
+              <g id="pierB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="supportB" filter="url(#pierShadow)">
+                <rect x="555" y="218" width="76" height="106" rx="3" fill="url(#brickPattern)" stroke="#7f1d1d" stroke-width="2" />
+                <rect x="555" y="218" width="76" height="106" rx="3" fill="url(#brickFaceTone)" pointer-events="none" />
+                <rect x="554" y="216" width="78" height="4" rx="1" fill="#cbd5e1" stroke="#475569" stroke-width="0.8" />
+                <line x1="631" y1="218" x2="631" y2="324" stroke="#0a192f" stroke-width="2.5" />
+                <line x1="557" y1="219" x2="557" y2="323" stroke="#ffffff" stroke-width="1.2" opacity="0.35" />
+                <text x="593" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#0a192f" class="svg-label-halo">BRICK B</text>
+              </g>
+
+              <g id="plateA" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="plateA">
+                <rect x="130" y="204" width="66" height="14" rx="2" fill="url(#plateGrad)" stroke="#0f172a" stroke-width="1.8" />
+                <line x1="132" y1="205.5" x2="194" y2="205.5" stroke="#ffffff" stroke-width="1" opacity="0.8" />
+                <line x1="131" y1="216.5" x2="195" y2="216.5" stroke="#334155" stroke-width="1.2" opacity="0.65" />
+              </g>
+              <g id="plateB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="plateB">
+                <rect x="560" y="204" width="66" height="14" rx="2" fill="url(#plateGrad)" stroke="#0f172a" stroke-width="1.8" />
+                <line x1="562" y1="205.5" x2="624" y2="205.5" stroke="#ffffff" stroke-width="1" opacity="0.8" />
+                <line x1="561" y1="216.5" x2="625" y2="216.5" stroke="#334155" stroke-width="1.2" opacity="0.65" />
+              </g>
+
+              <g id="beamBody" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="beam" filter="url(#softDropShadow)">
+                <rect x="125" y="162" width="590" height="42" rx="2" fill="url(#pineGrad)" stroke="#451a03" stroke-width="2.2" />
+                <line x1="127" y1="164" x2="713" y2="164" stroke="#fde6c4" stroke-width="1.4" opacity="0.72" />
+                <path d="M 130 172 Q 280 170 420 173 T 710 172" fill="none" stroke="#7c4a24" stroke-width="0.9" opacity="0.38" />
+                <path d="M 130 181 Q 260 184 440 180 T 710 182" fill="none" stroke="#5c3314" stroke-width="1" opacity="0.34" />
+                <path d="M 130 190 Q 320 188 490 191 T 710 189" fill="none" stroke="#7c4a24" stroke-width="0.85" opacity="0.35" />
+                <path d="M 130 198 Q 360 201 530 197 T 710 199" fill="none" stroke="#451a03" stroke-width="0.95" opacity="0.32" />
+                <rect x="125" y="162" width="8" height="42" rx="1" fill="url(#pineEndGrad)" opacity="0.45" />
+                <rect x="707" y="162" width="8" height="42" rx="1" fill="url(#pineEndGrad)" opacity="0.55" />
+              </g>
+              <text x="108" y="188" text-anchor="end" font-size="16" font-weight="800" fill="#0a192f" class="svg-label-halo">A</text>
+              <text x="650" y="238" text-anchor="start" font-size="16" font-weight="800" fill="#0a192f" class="svg-label-halo">B</text>
+
+              <g id="layer-loads">
+                <line x1="125" y1="112" x2="715" y2="112" stroke="url(#loadShaftGrad)" stroke-width="2.4" />
+                <rect x="125" y="112" width="590" height="44" fill="#dc2626" opacity="0.045" pointer-events="none" />
+                <g id="udlArrows"></g>
+                <text id="udlLabel" x="635" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b" class="svg-label-halo">200 lb/ft</text>
+
+                <g id="pointLoadGroup" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="pointLoad">
+                  <line id="pointLoadLine" x1="420" y1="54" x2="420" y2="156" stroke="url(#loadShaftGrad)" stroke-width="4" marker-end="url(#arrowLoad)" />
+                  <line x1="418.7" y1="55" x2="418.7" y2="148" stroke="#fca5a5" stroke-width="1" opacity="0.65" />
+                  <text id="pointLoadLabel" x="420" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#7f1d1d" class="svg-label-halo">6.00 kip</text>
+                </g>
+              </g>
+
+              <g id="layer-reactions">
+                <line id="reactionAArrow" x1="163" y1="366" x2="163" y2="224" stroke="url(#reactShaftGrad)" stroke-width="3.4" marker-end="url(#arrowReact)" />
+                <text id="reactionALabel" x="163" y="382" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e56a0" class="svg-label-halo">Ay = 3.91 kip</text>
+
+                <line id="reactionBArrow" x1="593" y1="366" x2="593" y2="224" stroke="url(#reactShaftGrad)" stroke-width="3.4" marker-end="url(#arrowReact)" />
+                <text id="reactionBLabel" x="593" y="382" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e56a0" class="svg-label-halo">By = 4.69 kip</text>
+              </g>
+
+              <g id="layer-dimensions">
+                <line x1="163" y1="204" x2="163" y2="342" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" />
+                <line x1="420" y1="162" x2="420" y2="342" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" />
+                <line x1="593" y1="204" x2="593" y2="342" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" />
+                <line x1="715" y1="204" x2="715" y2="342" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" />
+
+                <line x1="169" y1="334" x2="414" y2="334" stroke="#0f172a" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
+                <text id="dimL1" x="291.5" y="327" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" class="svg-label-halo">5.0 ft</text>
+
+                <line x1="426" y1="334" x2="587" y2="334" stroke="#0f172a" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
+                <text id="dimL2" x="506.5" y="327" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" class="svg-label-halo">5.0 ft</text>
+
+                <line x1="599" y1="334" x2="709" y2="334" stroke="#0f172a" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
+                <text id="dimL3" x="654" y="327" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" class="svg-label-halo">3.0 ft</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div id="schematicCallout" class="schematic-callout" role="status" aria-live="polite">
+          Select any element in the diagram to inspect its bearing demand, governing allowable stress, and required plate length.
+        </div>
+        <div class="diagram-caption">
+          Southern pine beam supported on bearing plates of width $b = 3\text{ in.}$ over brickwork piers at $A$ and $B$. Governing stress is the smaller of $(\sigma_{\text{pine}})_{\text{allow}}$ and $(\sigma_{\text{brick}})_{\text{allow}}$.
+        </div>
+      </section>
+
+      <!-- Right: Controls Panel -->
+      <section class="card controls-panel" aria-label="Input Parameters and Presets">
+        <div class="card-header">
+          <h2>Design Inputs &amp; Presets</h2>
+          <div class="meta-tags">
+            <span class="source-tag">Live Solver</span>
+          </div>
+        </div>
+
+        <div class="controls-body">
+          <div>
+            <div class="section-kicker">Quick Presets</div>
+            <div class="preset-row" role="group" aria-label="Problem presets">
+              <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
+                Default (6 kip, 200 lb/ft)
+              </button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">
+                Heavy Load (10 kip, 350 lb/ft)
+              </button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="brickGov">
+                Brick-Governed (2.0 ksi Brick)
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-kicker">Loads, Geometry &amp; Allowable Stresses</div>
+            <div class="inputs-grid">
+              <div class="input-box">
+                <div class="input-top">
+                  <label for="pointLoad">Point Load $P$</label>
+                  <span class="unit-tag">kip</span>
+                </div>
+                <input id="pointLoad" type="number" step="0.1" min="0" max="500" value="6" />
+              </div>
+
+              <div class="input-box">
+                <div class="input-top">
+                  <label for="udl">Uniform Load $w$</label>
+                  <span class="unit-tag">lb/ft</span>
+                </div>
+                <input id="udl" type="number" step="10" min="0" max="5000" value="200" />
+              </div>
+
+              <div class="input-box">
+                <div class="input-top">
+                  <label for="spanAtoP">Span $A$ to $P$ ($L_1$)</label>
+                  <span class="unit-tag">ft</span>
+                </div>
+                <input id="spanAtoP" type="number" step="0.5" min="0.5" max="100" value="5" />
+              </div>
+
+              <div class="input-box">
+                <div class="input-top">
+                  <label for="spanPtoB">Span $P$ to $B$ ($L_2$)</label>
+                  <span class="unit-tag">ft</span>
+                </div>
+                <input id="spanPtoB" type="number" step="0.5" min="0.5" max="100" value="5" />
+              </div>
+
+              <div class="input-box">
+                <div class="input-top">
+                  <label for="overhang">Overhang Past $B$ ($L_3$)</label>
+                  <span class="unit-tag">ft</span>
+                </div>
+                <input id="overhang" type="number" step="0.5" min="0" max="50" value="3" />
+              </div>
+
+              <div class="input-box">
+                <div class="input-top">
+                  <label for="plateWidth">Plate Width $b$</label>
+                  <span class="unit-tag">in.</span>
+                </div>
+                <input id="plateWidth" type="number" step="0.25" min="0.5" max="48" value="3" />
+              </div>
+
+              <div class="input-box">
+                <div class="input-top">
+                  <label for="allowPine">Pine $(\sigma_{\text{pine}})_{\text{allow}}$</label>
+                  <span class="unit-tag">ksi</span>
+                </div>
+                <input id="allowPine" type="number" step="0.05" min="0.1" max="20" value="2.81" />
+              </div>
+
+              <div class="input-box">
+                <div class="input-top">
+                  <label for="allowBrick">Brick $(\sigma_{\text{brick}})_{\text{allow}}$</label>
+                  <span class="unit-tag">ksi</span>
+                </div>
+                <input id="allowBrick" type="number" step="0.05" min="0.1" max="20" value="6.70" />
+              </div>
+            </div>
+          </div>
+
+          <div id="validationBox" class="validation-box" role="alert"></div>
+
+          <div id="summaryCallout" class="summary-callout">
+            Design governed by southern pine allowable bearing stress $\sigma_{\text{allow}} = 2.81\text{ ksi}$ ($2810\text{ psi}$).
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Lower: Step-by-Step Derivation & Final Cards -->
+    <section class="card results-panel" aria-label="Step-by-Step Solution and Final Results">
+      <div class="card-header">
+        <h2>Step-by-Step Equilibrium &amp; Bearing Plate Derivation</h2>
+        <div class="meta-tags">
+          <span class="convention-tag">Rounded to nearest $1/4\text{ in.}$</span>
+        </div>
+      </div>
+
+      <div class="results-body">
+        <div id="stepsList" class="steps-list"></div>
+
+        <div class="final-grid">
+          <div class="result-box">
+            <div class="result-label">Required Plate Length at A</div>
+            <div id="finalLengthA" class="result-value tabular-nums">&mdash;</div>
+            <div id="subLengthA" class="result-sub tabular-nums">Exact: &mdash;</div>
+          </div>
+
+          <div class="result-box">
+            <div class="result-label">Required Plate Length at B</div>
+            <div id="finalLengthB" class="result-value tabular-nums">&mdash;</div>
+            <div id="subLengthB" class="result-sub tabular-nums">Exact: &mdash;</div>
+          </div>
+
+          <div class="result-box">
+            <div class="result-label">Governing Allowable Stress</div>
+            <div id="finalGoverningStress" class="result-value tabular-nums">&mdash;</div>
+            <div id="subGoverningStress" class="result-sub tabular-nums">Material: &mdash;</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="schematicTooltip" class="schematic-tooltip" role="tooltip"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const EPS = 1e-9;
+      const BASE_PRESET = {
+        pointLoad: 6,
+        udl: 200,
+        spanAtoP: 5,
+        spanPtoB: 5,
+        overhang: 3,
+        plateWidth: 3,
+        allowPine: 2.81,
+        allowBrick: 6.70
+      };
+
+      const PRESETS = {
+        default: BASE_PRESET,
+        heavy: { ...BASE_PRESET, pointLoad: 10, udl: 350 },
+        brickGov: { ...BASE_PRESET, allowBrick: 2.00 }
+      };
+
+      const INPUT_IDS = Object.keys(BASE_PRESET);
+
+      const PART_META = {
+        supportA: {
+          title: "Support A",
+          tooltip: (r) => `Ay = ${r.Ay_lb.toFixed(0)} lb`,
+          callout: (r) =>
+            `Support A reaction Ay = ${r.Ay_lb.toFixed(0)} lb. Governing allowable stress: ${r.sigmaAllow_ksi.toFixed(2)} ksi (${r.governingMaterial}).`
+        },
+        supportB: {
+          title: "Support B",
+          tooltip: (r) => `By = ${r.By_lb.toFixed(0)} lb`,
+          callout: (r) =>
+            `Support B reaction By = ${r.By_lb.toFixed(0)} lb. Governing allowable stress: ${r.sigmaAllow_ksi.toFixed(2)} ksi (${r.governingMaterial}).`
+        },
+        plateA: {
+          title: "Bearing Plate A",
+          tooltip: (r) => `Exact ${r.lA_exact.toFixed(3)} in. -> ${r.lA_design}`,
+          callout: (r) =>
+            `Plate A (${r.vals.plateWidth.toFixed(2)} in. wide): exact lA = ${r.lA_exact.toFixed(3)} in., use ${r.lA_design}.`
+        },
+        plateB: {
+          title: "Bearing Plate B",
+          tooltip: (r) => `Exact ${r.lB_exact.toFixed(3)} in. -> ${r.lB_design}`,
+          callout: (r) =>
+            `Plate B (${r.vals.plateWidth.toFixed(2)} in. wide): exact lB = ${r.lB_exact.toFixed(3)} in., use ${r.lB_design}.`
+        },
+        beam: {
+          title: "Pine Beam",
+          tooltip: (r) => `Total L = ${r.totalLength.toFixed(2)} ft`,
+          callout: (r) =>
+            `Southern pine beam: total length = ${r.totalLength.toFixed(2)} ft, uniform load W = ${r.W_total_lb.toFixed(0)} lb.`
+        },
+        pointLoad: {
+          title: "Point Load",
+          tooltip: (r) => `P = ${r.vals.pointLoad.toFixed(2)} kip`,
+          callout: (r) =>
+            `Applied concentrated load P = ${r.vals.pointLoad.toFixed(2)} kip (${r.P_lb.toFixed(0)} lb) at L1 = ${r.vals.spanAtoP.toFixed(2)} ft from A.`
+        }
+      };
+
+      const els = {
+        backButton: document.getElementById("backButton"),
+        resetSelectionBtn: document.getElementById("resetSelectionBtn"),
+        zoomOutBtn: document.getElementById("zoomOutBtn"),
+        zoomInBtn: document.getElementById("zoomInBtn"),
+        zoomResetBtn: document.getElementById("zoomResetBtn"),
+        zoomReadout: document.getElementById("zoomReadout"),
+        viewport: document.getElementById("schematicViewport"),
+        panZoomGroup: document.getElementById("panZoomGroup"),
+        udlArrows: document.getElementById("udlArrows"),
+        udlLabel: document.getElementById("udlLabel"),
+        pointLoadLabel: document.getElementById("pointLoadLabel"),
+        reactionALabel: document.getElementById("reactionALabel"),
+        reactionBLabel: document.getElementById("reactionBLabel"),
+        dimL1: document.getElementById("dimL1"),
+        dimL2: document.getElementById("dimL2"),
+        dimL3: document.getElementById("dimL3"),
+        callout: document.getElementById("schematicCallout"),
+        tooltip: document.getElementById("schematicTooltip"),
+        validationBox: document.getElementById("validationBox"),
+        summaryCallout: document.getElementById("summaryCallout"),
+        stepsList: document.getElementById("stepsList"),
+        finalLengthA: document.getElementById("finalLengthA"),
+        subLengthA: document.getElementById("subLengthA"),
+        finalLengthB: document.getElementById("finalLengthB"),
+        subLengthB: document.getElementById("subLengthB"),
+        finalGoverningStress: document.getElementById("finalGoverningStress"),
+        subGoverningStress: document.getElementById("subGoverningStress")
+      };
+
+      const inputs = Object.fromEntries(INPUT_IDS.map((id) => [id, document.getElementById(id)]));
+      const interactiveParts = Array.from(document.querySelectorAll(".svg-interactive"));
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
+
+      const state = {
+        selectedPart: null,
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        isPanning: false,
+        dragMoved: false,
+        panStartX: 0,
+        panStartY: 0,
+        lastCalc: null
+      };
+
+      const cleanZero = (val) => (Math.abs(val) < EPS ? 0 : val);
+
+      function formatQuarterInch(inches) {
+        if (!Number.isFinite(inches) || inches < -EPS) return "N/A";
+        if (Math.abs(inches) < EPS) return "0 in.";
+
+        const quarters = Math.ceil((inches - EPS) * 4);
+        const whole = Math.floor(quarters / 4);
+        const rem = quarters % 4;
+
+        if (rem === 0) return `${whole} in.`;
+        if (rem === 2) return whole > 0 ? `${whole} 1/2 in.` : "1/2 in.";
+        return whole > 0 ? `${whole} ${rem}/4 in.` : `${rem}/4 in.`;
+      }
+
+      function renderMath(container) {
+        const target = container || document.body;
+        const run = () => {
+          if (typeof window.renderMathInElement !== "function") return false;
+          window.renderMathInElement(target, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+            throwOnError: false
+          });
+          return true;
+        };
+        if (run()) return;
+        let attempts = 0;
+        const timer = window.setInterval(() => {
+          attempts += 1;
+          if (run() || attempts >= 25) window.clearInterval(timer);
+        }, 80);
+      }
+
+      function configureBackButton() {
+        els.backButton.addEventListener("click", () => {
+          try {
+            if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
+              window.history.back();
+              return;
+            }
+          } catch (_) {
+            // Ignore malformed referrer
+          }
+          const inSolvers = window.location.pathname.includes("/solvers/");
+          window.location.href = inSolvers ? "../index.html#view-calculators" : "index.html#view-calculators";
+        });
+      }
+
+      function readAndValidate() {
+        const errors = [];
+        const vals = {};
+
+        for (const id of INPUT_IDS) {
+          const raw = Number(inputs[id].value);
+          if (!Number.isFinite(raw)) errors.push(`${id} must be a valid number.`);
+          vals[id] = raw;
+        }
+
+        if (vals.pointLoad < 0) errors.push("Point load P cannot be negative.");
+        if (vals.udl < 0) errors.push("Uniform load w cannot be negative.");
+        if (!(vals.spanAtoP > 0)) errors.push("Span L1 (A to P) must be greater than 0 ft.");
+        if (!(vals.spanPtoB > 0)) errors.push("Span L2 (P to B) must be greater than 0 ft.");
+        if (vals.overhang < 0) errors.push("Overhang L3 cannot be negative.");
+        if (!(vals.plateWidth > 0)) errors.push("Plate width b must be greater than 0 in.");
+        if (!(vals.allowPine > 0)) errors.push("Allowable pine stress must be greater than 0 ksi.");
+        if (!(vals.allowBrick > 0)) errors.push("Allowable brick stress must be greater than 0 ksi.");
+
+        const totalSpan = vals.spanAtoP + vals.spanPtoB;
+        const totalLength = totalSpan + vals.overhang;
+
+        if (errors.length > 0) return { ok: false, errors };
+
+        const P_lb = vals.pointLoad * 1000;
+        const W_total_lb = vals.udl * totalLength;
+
+        const By_lb = cleanZero((P_lb * vals.spanAtoP + W_total_lb * (totalLength / 2)) / totalSpan);
+        const Ay_lb = cleanZero(P_lb + W_total_lb - By_lb);
+
+        if (Ay_lb < -EPS) {
+          return {
+            ok: false,
+            errors: ["Support A reaction is uplift (Ay < 0); compressive bearing plate design is not valid. Reduce the overhang or increase L1/L2."]
+          };
+        }
+        if (By_lb < -EPS) {
+          return {
+            ok: false,
+            errors: ["Support B reaction is uplift (By < 0); compressive bearing plate design is not valid."]
+          };
+        }
+
+        const governIsPine = vals.allowPine <= vals.allowBrick;
+        const sigmaAllow_ksi = Math.min(vals.allowPine, vals.allowBrick);
+        const sigmaAllow_psi = sigmaAllow_ksi * 1000;
+
+        const lA_exact = Ay_lb / (sigmaAllow_psi * vals.plateWidth);
+        const lB_exact = By_lb / (sigmaAllow_psi * vals.plateWidth);
+
+        return {
+          ok: true,
+          vals,
+          totalSpan,
+          totalLength,
+          P_lb,
+          W_total_lb,
+          Ay_lb,
+          By_lb,
+          governIsPine,
+          governingMaterial: governIsPine ? "Southern Pine" : "Brickwork",
+          sigmaAllow_ksi,
+          sigmaAllow_psi,
+          lA_exact,
+          lB_exact,
+          lA_design: formatQuarterInch(lA_exact),
+          lB_design: formatQuarterInch(lB_exact)
+        };
+      }
+
+      function buildUdlArrows() {
+        const frag = document.createDocumentFragment();
+        const startX = 132;
+        const endX = 708;
+        const count = 16;
+        for (let i = 0; i < count; i += 1) {
+          const x = startX + ((endX - startX) * i) / (count - 1);
+          const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          line.setAttribute("x1", x.toFixed(1));
+          line.setAttribute("y1", "112");
+          line.setAttribute("x2", x.toFixed(1));
+          line.setAttribute("y2", "156");
+          line.setAttribute("stroke", "url(#loadShaftGrad)");
+          line.setAttribute("stroke-width", "1.9");
+          line.setAttribute("marker-end", "url(#arrowLoad)");
+          frag.appendChild(line);
+        }
+        els.udlArrows.replaceChildren(frag);
+      }
+
+      function updateSvg(res) {
+        if (!res.ok) return;
+        const { vals, Ay_lb, By_lb } = res;
+        els.udlLabel.textContent = `${vals.udl.toFixed(0)} lb/ft`;
+        els.pointLoadLabel.textContent = `${vals.pointLoad.toFixed(2)} kip`;
+        els.reactionALabel.textContent = `Ay = ${(Ay_lb / 1000).toFixed(2)} kip`;
+        els.reactionBLabel.textContent = `By = ${(By_lb / 1000).toFixed(2)} kip`;
+        els.dimL1.textContent = `${vals.spanAtoP.toFixed(1)} ft`;
+        els.dimL2.textContent = `${vals.spanPtoB.toFixed(1)} ft`;
+        els.dimL3.textContent = `${vals.overhang.toFixed(1)} ft`;
+      }
+
+      function clearResultsUi() {
+        state.lastCalc = null;
+        els.stepsList.replaceChildren();
+        els.finalLengthA.textContent = "—";
+        els.subLengthA.textContent = "Exact: —";
+        els.finalLengthB.textContent = "—";
+        els.subLengthB.textContent = "Exact: —";
+        els.finalGoverningStress.textContent = "—";
+        els.subGoverningStress.textContent = "Material: —";
+        els.callout.textContent = "Fix the highlighted input errors above to compute bearing plate lengths.";
+      }
+
+      function updateResults(res) {
+        if (!res.ok) {
+          els.validationBox.textContent = res.errors.join(" ");
+          els.validationBox.classList.add("is-visible");
+          els.summaryCallout.classList.add("is-warning");
+          els.summaryCallout.textContent = "Fix the highlighted input errors above to recompute bearing plate lengths.";
+          clearResultsUi();
+          return;
+        }
+
+        state.lastCalc = res;
+        els.validationBox.classList.remove("is-visible");
+        els.summaryCallout.classList.remove("is-warning");
+
+        const {
+          vals, totalSpan, totalLength, P_lb, W_total_lb, Ay_lb, By_lb,
+          governIsPine, governingMaterial, sigmaAllow_ksi, sigmaAllow_psi,
+          lA_exact, lB_exact, lA_design, lB_design
+        } = res;
+
+        els.summaryCallout.innerHTML =
+          `Design governed by ${governingMaterial} ($\\sigma_{\\text{allow}} = ${sigmaAllow_ksi.toFixed(2)}\\text{ ksi} = ${sigmaAllow_psi.toFixed(0)}\\text{ psi}$). ` +
+          `Reactions: $A_y = ${Ay_lb.toFixed(0)}\\text{ lb}$, $B_y = ${By_lb.toFixed(0)}\\text{ lb}$.`;
+
+        const steps = [
+          {
+            badge: "Step 1",
+            style: "blue",
+            title: "Governing Allowable Bearing Stress",
+            detail: "Compare the allowable bearing stresses of the southern pine beam and the supporting brickwork.",
+            formula: String.raw`$$(\sigma_{\text{allow}})_{\text{gov}} = \min\!\left(${vals.allowPine.toFixed(2)},\; ${vals.allowBrick.toFixed(2)}\right) = ${sigmaAllow_ksi.toFixed(2)}\text{ ksi} = ${sigmaAllow_psi.toFixed(0)}\text{ psi}$$`
+          },
+          {
+            badge: "Step 2",
+            style: "yellow",
+            title: "Total Uniform Load & Support Reactions",
+            detail: "Sum moments about support A over the span between A and B, then enforce vertical equilibrium. The uniform load is taken over the full beam length, including the overhang.",
+            formula: String.raw`$$W_{\text{total}} = ${vals.udl.toFixed(0)}(${totalLength.toFixed(2)}) = ${W_total_lb.toFixed(0)}\text{ lb}, \quad B_y = \frac{${P_lb.toFixed(0)}(${vals.spanAtoP.toFixed(2)}) + ${W_total_lb.toFixed(0)}(${(totalLength / 2).toFixed(2)})}{${totalSpan.toFixed(2)}} = ${By_lb.toFixed(0)}\text{ lb}, \quad A_y = ${Ay_lb.toFixed(0)}\text{ lb}$$`
+          },
+          {
+            badge: "Step 3",
+            style: "blue",
+            title: "Required Bearing Plate Length at A",
+            detail: "Apply bearing stress formula A = P / σ_allow with plate width b and round up to the nearest 1/4 in.",
+            formula: String.raw`$$l_A = \frac{A_y}{\sigma_{\text{gov}}\,b} = \frac{${Ay_lb.toFixed(0)}}{${sigmaAllow_psi.toFixed(0)}(${vals.plateWidth.toFixed(2)})} = ${lA_exact.toFixed(3)}\text{ in.} \;\Rightarrow\; \text{Use } ${lA_design}$$`
+          },
+          {
+            badge: "Step 4",
+            style: "yellow",
+            title: "Required Bearing Plate Length at B",
+            detail: "Apply bearing stress formula at support B using reaction By and round up to the nearest 1/4 in.",
+            formula: String.raw`$$l_B = \frac{B_y}{\sigma_{\text{gov}}\,b} = \frac{${By_lb.toFixed(0)}}{${sigmaAllow_psi.toFixed(0)}(${vals.plateWidth.toFixed(2)})} = ${lB_exact.toFixed(3)}\text{ in.} \;\Rightarrow\; \text{Use } ${lB_design}$$`
+          }
+        ];
+
+        const frag = document.createDocumentFragment();
+        for (const st of steps) {
+          const card = document.createElement("article");
+          card.className = "step-card";
+
+          const header = document.createElement("div");
+          header.className = "step-header";
+
+          const badge = document.createElement("span");
+          badge.className = `step-badge step-badge--${st.style}`;
+          badge.textContent = st.badge;
+
+          const title = document.createElement("span");
+          title.className = "step-title";
+          title.textContent = st.title;
+
+          const detail = document.createElement("div");
+          detail.className = "step-detail";
+          detail.textContent = st.detail;
+
+          const formula = document.createElement("div");
+          formula.className = "step-formula";
+          formula.textContent = st.formula;
+
+          header.append(badge, title);
+          card.append(header, detail, formula);
+          frag.appendChild(card);
+        }
+        els.stepsList.replaceChildren(frag);
+
+        els.finalLengthA.textContent = lA_design;
+        els.subLengthA.textContent = `Exact: ${lA_exact.toFixed(3)} in. (Ay = ${Ay_lb.toFixed(0)} lb)`;
+
+        els.finalLengthB.textContent = lB_design;
+        els.subLengthB.textContent = `Exact: ${lB_exact.toFixed(3)} in. (By = ${By_lb.toFixed(0)} lb)`;
+
+        els.finalGoverningStress.textContent = `${sigmaAllow_ksi.toFixed(2)} ksi`;
+        els.subGoverningStress.textContent = governIsPine ? "Governed by southern pine" : "Governed by brickwork";
+
+        renderMath(els.summaryCallout);
+        renderMath(els.stepsList);
+      }
+
+      function recalculate() {
+        const res = readAndValidate();
+        updateSvg(res);
+        updateResults(res);
+        updateCalloutForSelection();
+      }
+
+      function setPreset(name) {
+        const preset = PRESETS[name];
+        if (!preset) return;
+        for (const id of INPUT_IDS) inputs[id].value = preset[id];
+        for (const btn of presetButtons) {
+          const active = btn.dataset.preset === name;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        }
+        recalculate();
+      }
+
+      function clearPresetActive() {
+        for (const btn of presetButtons) {
+          btn.classList.remove("is-active");
+          btn.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      function syncSelectionClasses() {
+        for (const el of interactiveParts) {
+          const active = el.dataset.part === state.selectedPart;
+          el.classList.toggle("is-active", active);
+          el.setAttribute("aria-pressed", String(active));
+        }
+      }
+
+      function updateCalloutForSelection() {
+        const res = state.lastCalc;
+        if (!res) {
+          els.callout.textContent = "Fix the highlighted input errors above to inspect bearing demand and plate lengths.";
+          return;
+        }
+        const meta = PART_META[state.selectedPart];
+        els.callout.textContent = meta
+          ? meta.callout(res)
+          : "Select any element in the diagram to inspect its bearing demand, governing allowable stress, and required plate length.";
+        renderMath(els.callout);
+      }
+
+      function setSelectedPart(part) {
+        state.selectedPart = state.selectedPart === part ? null : part;
+        syncSelectionClasses();
+        updateCalloutForSelection();
+      }
+
+      function showTooltip(evt, part) {
+        const res = state.lastCalc;
+        const meta = PART_META[part];
+        if (!res || !meta) return;
+
+        const title = document.createElement("div");
+        title.className = "tooltip-title";
+        title.textContent = meta.title;
+
+        const body = document.createElement("div");
+        body.textContent = meta.tooltip(res);
+
+        els.tooltip.replaceChildren(title, body);
+        els.tooltip.style.left = `${Math.min(window.innerWidth - 290, evt.clientX + 14)}px`;
+        els.tooltip.style.top = `${Math.min(window.innerHeight - 90, evt.clientY + 14)}px`;
+        els.tooltip.classList.add("is-visible");
+      }
+
+      function hideTooltip() {
+        els.tooltip.classList.remove("is-visible");
+      }
+
+      function applyPanZoom() {
+        els.panZoomGroup.setAttribute(
+          "transform",
+          `translate(${state.panX.toFixed(1)} ${state.panY.toFixed(1)}) scale(${state.zoom.toFixed(2)})`
+        );
+        els.zoomReadout.textContent = `${Math.round(state.zoom * 100)}%`;
+      }
+
+      function setZoom(nextZoom) {
+        state.zoom = Math.min(2.2, Math.max(0.65, nextZoom));
+        applyPanZoom();
+      }
+
+      function initInteractions() {
+        for (const btn of presetButtons) {
+          btn.addEventListener("click", () => setPreset(btn.dataset.preset));
+        }
+
+        for (const id of INPUT_IDS) {
+          const handler = () => {
+            clearPresetActive();
+            recalculate();
+          };
+          inputs[id].addEventListener("input", handler);
+          inputs[id].addEventListener("change", handler);
+        }
+
+        for (const chip of document.querySelectorAll(".layer-chip")) {
+          chip.addEventListener("click", () => {
+            const next = chip.getAttribute("aria-pressed") !== "true";
+            chip.setAttribute("aria-pressed", String(next));
+            const layerGroup = document.getElementById(`layer-${chip.dataset.layer}`);
+            if (layerGroup) layerGroup.style.display = next ? "" : "none";
+          });
+        }
+
+        for (const el of interactiveParts) {
+          const part = el.dataset.part;
+          el.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (!state.dragMoved) setSelectedPart(part);
+          });
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setSelectedPart(part);
+            }
+          });
+          el.addEventListener("mousemove", (e) => showTooltip(e, part));
+          el.addEventListener("mouseleave", hideTooltip);
+        }
+
+        els.resetSelectionBtn.addEventListener("click", () => {
+          state.selectedPart = null;
+          syncSelectionClasses();
+          updateCalloutForSelection();
+        });
+
+        els.zoomInBtn.addEventListener("click", () => setZoom(state.zoom + 0.15));
+        els.zoomOutBtn.addEventListener("click", () => setZoom(state.zoom - 0.15));
+        els.zoomResetBtn.addEventListener("click", () => {
+          state.zoom = 1;
+          state.panX = 0;
+          state.panY = 0;
+          applyPanZoom();
+        });
+
+        els.viewport.addEventListener(
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            setZoom(state.zoom + (e.deltaY < 0 ? 0.12 : -0.12));
+          },
+          { passive: false }
+        );
+
+        els.viewport.addEventListener("pointerdown", (e) => {
+          state.isPanning = true;
+          state.dragMoved = false;
+          state.panStartX = e.clientX - state.panX;
+          state.panStartY = e.clientY - state.panY;
+          els.viewport.classList.add("is-panning");
+          els.viewport.setPointerCapture(e.pointerId);
+        });
+
+        els.viewport.addEventListener("pointermove", (e) => {
+          if (!state.isPanning) return;
+          const nextX = e.clientX - state.panStartX;
+          const nextY = e.clientY - state.panStartY;
+          if (Math.hypot(nextX - state.panX, nextY - state.panY) > 3) state.dragMoved = true;
+          state.panX = nextX;
+          state.panY = nextY;
+          applyPanZoom();
+        });
+
+        const endPan = () => {
+          state.isPanning = false;
+          els.viewport.classList.remove("is-panning");
+          window.setTimeout(() => {
+            state.dragMoved = false;
+          }, 0);
+        };
+
+        els.viewport.addEventListener("pointerup", endPan);
+        els.viewport.addEventListener("pointercancel", endPan);
+      }
+
+      configureBackButton();
+      buildUdlArrows();
+      initInteractions();
+      recalculate();
+
+      document.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>

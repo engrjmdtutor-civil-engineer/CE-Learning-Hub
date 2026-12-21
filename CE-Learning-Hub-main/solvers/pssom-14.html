@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Composite Aluminum Post with Brass Core — ENGR. JMD</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-weight='800' font-size='26' fill='%23facc15'%3EJMD%3C/text%3E%3C/svg%3E" />
+
+  <!-- KaTeX 0.16.9 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --navy-dark: #0a192f;
+      --navy-mid: #0f2942;
+      --blue-accent: #1e56a0;
+      --yellow-accent: #facc15;
+      --yellow-alt: #ffc107;
+      --yellow-soft: #fef9c3;
+      --bg-page: #f4f6f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --shadow-card: 0 10px 25px -5px rgba(10, 25, 47, 0.08), 0 4px 10px -2px rgba(10, 25, 47, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :is(button, input, a, [tabindex]):focus-visible {
+      outline: 3px solid var(--yellow-accent);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow-accent);
+      padding: 16px 24px;
+      box-shadow: 0 4px 14px rgba(10, 25, 47, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      position: relative;
+      background: linear-gradient(
+        115deg,
+        #ca8a04 0%,
+        #facc15 28%,
+        #fef9c3 48%,
+        #facc15 62%,
+        #eab308 100%
+      );
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      border: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      padding: 6px 4px;
+      white-space: nowrap;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+      animation: jmdLightSweep 4.2s ease-in-out infinite;
+    }
+
+    @keyframes jmdLightSweep {
+      0%, 100% {
+        background-position: 100% 50%;
+      }
+      50% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .topic-pill {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--yellow-accent);
+      border: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .site-header h1 {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      border: none;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      transition: background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  text-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .back-btn:hover {
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 3px rgba(10, 25, 47, 0.22);
+    }
+
+    .back-btn:active {
+      transform: translateY(1px) scale(0.985);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      text-shadow: 0 1px 1px rgba(10, 25, 47, 0.3);
+    }
+
+    /* Layout */
+    .page-shell {
+      max-width: 1280px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .problem-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy-dark);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .problem-banner h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--navy-dark);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .source-tag,
+    .convention-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .source-tag {
+      background: var(--yellow-soft);
+      color: var(--navy-dark);
+      border: 1px solid var(--yellow-alt);
+    }
+
+    .convention-tag {
+      background: #eff6ff;
+      color: var(--blue-accent);
+      border: 1px solid #bfdbfe;
+    }
+
+    .problem-statement {
+      margin: 0;
+      color: var(--text-main);
+      font-size: 0.97rem;
+      line-height: 1.65;
+    }
+
+    .upper-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.96fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .schematic-card,
+    .controls-panel,
+    .results-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .schematic-card {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .schematic-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .schematic-title-group h3 {
+      margin: 0;
+      font-size: 1.04rem;
+      color: var(--navy-dark);
+    }
+
+    .schematic-hint {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .btn-clear {
+      background: #f8fafc;
+      color: var(--navy-dark);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-clear:hover {
+      background: var(--yellow-soft);
+      border-color: var(--yellow-alt);
+    }
+
+    .legend-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .layer-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .layer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: var(--navy-dark);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .layer-pill[aria-pressed="true"] {
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-color: var(--navy-dark);
+    }
+
+    .layer-pill[aria-pressed="false"] {
+      opacity: 0.65;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .zoom-btn {
+      background: #ffffff;
+      color: var(--navy-dark);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+
+    .zoom-btn:hover {
+      background: #eff6ff;
+      border-color: var(--blue-accent);
+    }
+
+    .svg-viewport {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .svg-viewport.is-panning {
+      cursor: grabbing;
+    }
+
+    .svg-viewport svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .layer-hidden {
+      display: none !important;
+    }
+
+    .svg-interactive {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .svg-interactive:hover,
+    .svg-interactive:focus-visible,
+    .svg-interactive.is-active {
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.95));
+    }
+
+    .svg-interactive:hover .focus-ring,
+    .svg-interactive:focus-visible .focus-ring,
+    .svg-interactive.is-active .focus-ring {
+      opacity: 1 !important;
+    }
+
+    .svg-label-halo {
+      paint-order: stroke fill;
+      stroke: #ffffff;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+
+    .svg-var {
+      font-family: "Times New Roman", Georgia, Cambria, serif;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .svg-sub {
+      font-style: normal;
+      font-weight: 700;
+      font-size: 0.78em;
+    }
+
+    .schematic-tooltip {
+      position: absolute;
+      z-index: 15;
+      pointer-events: none;
+      background: var(--navy-dark);
+      color: #ffffff;
+      border: 1px solid var(--yellow-accent);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      line-height: 1.35;
+      max-width: 270px;
+      box-shadow: 0 8px 18px rgba(10, 25, 47, 0.25);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .schematic-tooltip.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .schematic-callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--blue-accent);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      color: var(--navy-dark);
+      min-height: 44px;
+    }
+
+    .diagram-caption {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Controls */
+    .controls-panel {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 6px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      flex: 1 1 auto;
+      background: #f8fafc;
+      color: var(--navy-dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--navy-dark);
+      background: #eff6ff;
+    }
+
+    .preset-btn.is-active {
+      background: var(--navy-dark);
+      color: var(--yellow-accent);
+      border-color: var(--navy-dark);
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .input-box {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--blue-accent);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.14);
+    }
+
+    .input-box input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      padding: 9px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+      background: transparent;
+    }
+
+    .input-box input:focus {
+      outline: none;
+    }
+
+    .unit-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 10px;
+      background: #f1f5f9;
+      border-left: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .validation-box {
+      display: none;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .validation-box.is-visible {
+      display: block;
+    }
+
+    .summary-callout {
+      background: var(--yellow-soft);
+      border: 1px solid #fde047;
+      border-left: 4px solid var(--yellow-alt);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--navy-dark);
+      line-height: 1.55;
+    }
+
+    .summary-callout strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+    }
+
+    /* Results */
+    .results-panel {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .results-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    .results-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--navy-dark);
+    }
+
+    .results-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .steps-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .step-badge--blue {
+      background: var(--navy-dark);
+      color: #ffffff;
+    }
+
+    .step-badge--yellow {
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--navy-dark);
+    }
+
+    .step-body {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .result-box {
+      background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border: 1px solid #1e3a5f;
+      border-top: 4px solid var(--yellow-accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(10, 25, 47, 0.16);
+    }
+
+    .result-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .result-value {
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      font-weight: 800;
+      color: var(--yellow-accent);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .result-note {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 960px) {
+      .upper-grid,
+      .steps-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .inputs-grid,
+      .final-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge">ENGR. JMD</div>
+        <div>
+          <span class="topic-pill">Strength of Materials • Composite Axial Members</span>
+          <h1>Composite Aluminum Post with Brass Core</h1>
+        </div>
+      </div>
+      <button type="button" class="back-btn" id="backButton">
+        <span aria-hidden="true">&larr;</span>
+        <span>Back to Calculators</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="problem-banner" aria-labelledby="problemHeading">
+      <div class="banner-top">
+        <h2 id="problemHeading">Average Normal Stress in Aluminum Shell &amp; Brass Core</h2>
+        <div class="tag-row">
+          <span class="source-tag">Worked Example • Statically Indeterminate Post</span>
+          <span class="convention-tag">US Customary (kip, in., ft, ksi) • $+\!\uparrow \sum F_y = 0$</span>
+        </div>
+      </div>
+      <p class="problem-statement">
+        An aluminum post ($E_{\text{al}} = 10 \times 10^3\text{ ksi}$) is reinforced with a concentric brass core ($E_{\text{br}} = 15 \times 10^3\text{ ksi}$) and supports an axial compressive load $P = 9\text{ kip}$ applied through a rigid cap. Given outer radius $r_{\text{o}} = 2\text{ in.}$, core radius $r_{\text{i}} = 1\text{ in.}$, and height $L = 1.5\text{ ft}$, determine the average normal stress in the aluminum and the brass.
+      </p>
+    </section>
+
+    <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
+      <!-- Left Schematic -->
+      <div class="schematic-card">
+        <div class="schematic-header">
+          <div class="schematic-title-group">
+            <h3>Composite Post Elevation, Cross-Section &amp; Base Reactions</h3>
+            <p class="schematic-hint">Hover for live stresses, click or focus a part to lock, drag to pan, scroll to zoom.</p>
+          </div>
+          <button type="button" class="btn-clear" id="resetSelectionBtn">Clear Highlight</button>
+        </div>
+
+        <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
+          <div class="layer-pills">
+            <button type="button" class="layer-pill" data-layer="layer-post" aria-controls="layer-post" aria-pressed="true">
+              <span class="swatch" style="background:#38bdf8;"></span>Aluminum &amp; Brass
+            </button>
+            <button type="button" class="layer-pill" data-layer="layer-loads" aria-controls="layer-loads" aria-pressed="true">
+              <span class="swatch" style="background:#dc2626;"></span>Load &amp; Reactions
+            </button>
+            <button type="button" class="layer-pill" data-layer="layer-dims" aria-controls="layer-dims" aria-pressed="true">
+              <span class="swatch" style="background:#0f172a;"></span>Dimensions
+            </button>
+            <button type="button" class="layer-pill" data-layer="layer-section" aria-controls="layer-section" aria-pressed="true">
+              <span class="swatch" style="background:#d97706;"></span>Cross-Section
+            </button>
+          </div>
+          <div class="zoom-controls">
+            <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="zoom-btn" id="zoomResetBtn" aria-label="Reset zoom">100%</button>
+            <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+
+        <div class="svg-viewport" id="svgViewport">
+          <div class="schematic-tooltip" id="schematicTooltip" role="tooltip" aria-hidden="true"></div>
+          <svg id="postSvg" viewBox="0 0 680 410" role="img" aria-label="Composite aluminum post with brass core showing axial load, base reactions, height dimension, and concentric cross-section">
+            <defs>
+              <linearGradient id="panelBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#f8fafc" />
+              </linearGradient>
+              <linearGradient id="aluGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#475569" />
+                <stop offset="16%" stop-color="#cbd5e1" />
+                <stop offset="34%" stop-color="#f1f5f9" />
+                <stop offset="56%" stop-color="#94a3b8" />
+                <stop offset="84%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+              <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#78350f" />
+                <stop offset="22%" stop-color="#d97706" />
+                <stop offset="46%" stop-color="#fef08a" />
+                <stop offset="74%" stop-color="#b45309" />
+                <stop offset="100%" stop-color="#451a03" />
+              </linearGradient>
+              <linearGradient id="capGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#334155" />
+                <stop offset="30%" stop-color="#0f2942" />
+                <stop offset="100%" stop-color="#061220" />
+              </linearGradient>
+              <linearGradient id="foundationRimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+              <pattern id="aluGrain" width="4" height="24" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="24" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1" />
+                <line x1="2.5" y1="0" x2="2.5" y2="24" stroke="#0f172a" stroke-opacity="0.08" stroke-width="0.7" />
+              </pattern>
+              <pattern id="brassGrain" width="3.5" height="20" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="20" stroke="#fef9c3" stroke-opacity="0.12" stroke-width="0.8" />
+                <line x1="2" y1="0" x2="2" y2="20" stroke="#451a03" stroke-opacity="0.09" stroke-width="0.7" />
+              </pattern>
+              <pattern id="baseHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="8" height="8" fill="#e2e8f0" />
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.8" />
+              </pattern>
+              <filter id="softShadow" x="-12%" y="-12%" width="124%" height="124%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0a192f" flood-opacity="0.22" />
+              </filter>
+              <filter id="vectorShadow" x="-25%" y="-25%" width="150%" height="150%">
+                <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0a192f" flood-opacity="0.22" />
+              </filter>
+              <marker id="arrowDown" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626" />
+              </marker>
+              <marker id="arrowUp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1e40af" />
+              </marker>
+              <marker id="arrowDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f172a" />
+              </marker>
+            </defs>
+
+            <g id="panZoomGroup">
+              <!-- Elevation Frame -->
+              <rect x="20" y="16" width="380" height="378" rx="10" fill="url(#panelBgGrad)" stroke="#cbd5e1" stroke-width="1.2" />
+              <line x1="20" y1="48" x2="400" y2="48" stroke="#e2e8f0" stroke-width="1" />
+              <text x="36" y="38" font-size="11" font-weight="800" fill="#0a192f" letter-spacing="0.04em">ELEVATION &amp; BASE REACTIONS</text>
+
+              <!-- Post Layer -->
+              <g id="layer-post" filter="url(#softShadow)">
+                <ellipse cx="200" cy="314" rx="94" ry="4" fill="#0a192f" opacity="0.24" />
+
+                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="aluShell" aria-label="Aluminum Shell">
+                  <rect class="focus-ring" x="112" y="114" width="176" height="206" rx="8" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                  <rect x="118" y="120" width="164" height="194" rx="4" fill="url(#aluGrad)" stroke="#0f2942" stroke-width="1.4" />
+                  <rect x="118" y="120" width="164" height="194" rx="4" fill="url(#aluGrain)" pointer-events="none" />
+                  <line x1="121" y1="122" x2="121" y2="312" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.2" pointer-events="none" />
+                  <text x="148" y="222" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" class="svg-label-halo">Al Shell</text>
+                </g>
+
+                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="brassCore" aria-label="Brass Core">
+                  <rect class="focus-ring" x="160" y="114" width="80" height="206" rx="6" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                  <rect x="166" y="120" width="68" height="194" fill="url(#brassGrad)" stroke="#78350f" stroke-width="1.3" />
+                  <rect x="166" y="120" width="68" height="194" fill="url(#brassGrain)" pointer-events="none" />
+                  <line x1="168" y1="122" x2="168" y2="312" stroke="#fef9c3" stroke-opacity="0.45" stroke-width="1.1" pointer-events="none" />
+                  <text x="200" y="222" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" class="svg-label-halo">Brass</text>
+                </g>
+
+                <!-- Rigid Steel Cap with Bevel & Fasteners -->
+                <rect x="112" y="106" width="176" height="16" rx="3" fill="url(#capGrad)" stroke="#061220" stroke-width="1.1" />
+                <line x1="115" y1="108" x2="285" y2="108" stroke="#94a3b8" stroke-opacity="0.65" stroke-width="1.1" />
+                <circle cx="126" cy="114" r="2.6" fill="#94a3b8" stroke="#0f172a" stroke-width="0.7" />
+                <circle cx="274" cy="114" r="2.6" fill="#94a3b8" stroke="#0f172a" stroke-width="0.7" />
+
+                <!-- Fixed Base -->
+                <rect x="96" y="313" width="208" height="4" fill="url(#foundationRimGrad)" />
+                <rect x="96" y="316" width="208" height="17" fill="url(#baseHatch)" stroke="#0f172a" stroke-width="1.5" />
+              </g>
+
+              <!-- Loads & Reactions Layer -->
+              <g id="layer-loads" filter="url(#vectorShadow)">
+                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="loadP" aria-label="Applied Compressive Load P">
+                  <rect class="focus-ring" x="176" y="48" width="48" height="62" rx="6" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
+                  <line id="loadArrow" x1="200" y1="54" x2="200" y2="100" stroke="#dc2626" stroke-width="3.6" marker-end="url(#arrowDown)" />
+                  <text id="loadLabel" x="214" y="76" font-size="12.5" font-weight="800" fill="#b91c1c" class="svg-label-halo"><tspan class="svg-var">P</tspan> = 9.0 kip</text>
+                </g>
+
+                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="reactions" aria-label="Base Reactions F_al and F_br">
+                  <rect class="focus-ring" x="108" y="328" width="184" height="58" rx="6" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
+                  <line x1="138" y1="376" x2="138" y2="336" stroke="#1e40af" stroke-width="2.8" marker-end="url(#arrowUp)" />
+                  <line x1="262" y1="376" x2="262" y2="336" stroke="#1e40af" stroke-width="2.8" marker-end="url(#arrowUp)" />
+                  <line x1="200" y1="376" x2="200" y2="336" stroke="#1e40af" stroke-width="2.8" marker-end="url(#arrowUp)" />
+                  <text id="reactAlText" x="138" y="390" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="2.5">al</tspan><tspan dy="-2.5"> = 6.00 kip</tspan></text>
+                  <text id="reactBrText" x="234" y="352" text-anchor="start" font-size="10.5" font-weight="800" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="2.5">br</tspan><tspan dy="-2.5"> = 3.00 kip</tspan></text>
+                </g>
+              </g>
+
+              <!-- Dimensions Layer -->
+              <g id="layer-dims">
+                <line x1="308" y1="114" x2="348" y2="114" stroke="#475569" stroke-width="1.1" stroke-dasharray="2 2" />
+                <line x1="308" y1="314" x2="348" y2="314" stroke="#475569" stroke-width="1.1" stroke-dasharray="2 2" />
+                <line x1="336" y1="118" x2="336" y2="310" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
+                <text id="dimHeightText" x="346" y="218" font-size="12" font-weight="800" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan> = 1.50 ft</text>
+              </g>
+
+              <!-- Cross-Section Panel -->
+              <g id="layer-section">
+                <rect x="416" y="16" width="244" height="378" rx="10" fill="url(#panelBgGrad)" stroke="#cbd5e1" stroke-width="1.2" />
+                <line x1="416" y1="48" x2="660" y2="48" stroke="#e2e8f0" stroke-width="1" />
+                <text x="432" y="38" font-size="11" font-weight="800" fill="#0a192f" letter-spacing="0.04em">CROSS-SECTION &amp; STRESSES</text>
+
+                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="crossSection" aria-label="Concentric Cross-Section" filter="url(#softShadow)">
+                  <circle class="focus-ring" cx="538" cy="172" r="88" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                  <circle id="outerCircle" cx="538" cy="172" r="80" fill="url(#aluGrad)" stroke="#0f2942" stroke-width="1.8" />
+                  <circle cx="538" cy="172" r="76" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1" pointer-events="none" />
+                  <circle id="innerCircle" cx="538" cy="172" r="40" fill="url(#brassGrad)" stroke="#78350f" stroke-width="1.6" />
+                  <circle cx="538" cy="172" r="3" fill="#0f172a" pointer-events="none" />
+                  <line x1="528" y1="172" x2="548" y2="172" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.55" pointer-events="none" />
+                  <line x1="538" y1="162" x2="538" y2="182" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.55" pointer-events="none" />
+                  <line x1="538" y1="172" x2="618" y2="172" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="3 2" />
+                  <text id="outerRadLabel" x="578" y="165" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">r</tspan><tspan class="svg-sub" dy="2.5">o</tspan><tspan dy="-2.5"> = 2.0 in.</tspan></text>
+                  <line x1="538" y1="172" x2="498" y2="172" stroke="#0f172a" stroke-width="1.3" />
+                  <text id="innerRadLabel" x="518" y="188" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">r</tspan><tspan class="svg-sub" dy="2.5">i</tspan><tspan dy="-2.5"> = 1.0 in.</tspan></text>
+                </g>
+
+                <rect x="436" y="276" width="204" height="98" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+                <text id="svgSigmaAl" x="448" y="304" font-size="12.5" font-weight="800" fill="#0f2942"><tspan class="svg-var">&#963;</tspan><tspan class="svg-sub" dy="2.5">al</tspan><tspan dy="-2.5"> = 0.637 ksi</tspan></text>
+                <text id="svgSigmaBr" x="448" y="330" font-size="12.5" font-weight="800" fill="#b45309"><tspan class="svg-var">&#963;</tspan><tspan class="svg-sub" dy="2.5">br</tspan><tspan dy="-2.5"> = 0.955 ksi</tspan></text>
+                <text id="svgDelta" x="448" y="356" font-size="12" font-weight="700" fill="#1e40af"><tspan class="svg-var">&#948;</tspan> = 0.001146 in.</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="schematic-callout" id="schematicCallout" role="status" aria-live="polite">
+          <strong>Compatibility Summary:</strong> Because the rigid cap enforces equal axial shortening ($\delta_{\text{al}} = \delta_{\text{br}}$), load sharing depends on both stiffness ratio $E A / L$ and area geometry.
+        </div>
+        <p class="diagram-caption">
+          Tip: Scroll to zoom around cursor; drag to pan; double-click empty canvas or press Esc to reset; toggle layer pills to inspect geometry or stress readouts.
+        </p>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="controls-panel" id="controlsPanel">
+        <div>
+          <div class="section-kicker">Load Presets</div>
+          <div class="preset-row" role="group" aria-label="Problem presets">
+            <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">Default (9 kip)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset="high">High Load (15 kip)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset="low">Light Load (4.5 kip)</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-kicker">Editable Parameters</div>
+          <div class="inputs-grid">
+            <div class="field">
+              <label for="inputP">Compressive Load $P$</label>
+              <div class="input-box">
+                <input type="number" id="inputP" value="9" step="0.5" min="0" max="500" />
+                <span class="unit-tag">kip</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inputL">Post Length $L$</label>
+              <div class="input-box">
+                <input type="number" id="inputL" value="1.5" step="0.1" min="0.1" max="50" />
+                <span class="unit-tag">ft</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inputRo">Outer Radius $r_{\text{o}}$</label>
+              <div class="input-box">
+                <input type="number" id="inputRo" value="2" step="0.25" min="0.25" max="24" />
+                <span class="unit-tag">in.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inputRi">Core Radius $r_{\text{i}}$</label>
+              <div class="input-box">
+                <input type="number" id="inputRi" value="1" step="0.25" min="0.1" max="20" />
+                <span class="unit-tag">in.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inputEal">Aluminum Modulus $E_{\text{al}}$</label>
+              <div class="input-box">
+                <input type="number" id="inputEal" value="10000" step="500" min="100" max="100000" />
+                <span class="unit-tag">ksi</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inputEbr">Brass Modulus $E_{\text{br}}$</label>
+              <div class="input-box">
+                <input type="number" id="inputEbr" value="15000" step="500" min="100" max="100000" />
+                <span class="unit-tag">ksi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="validation-box" id="validationBox" role="alert"></div>
+
+        <div class="summary-callout">
+          <strong>Governing Compatibility &amp; Equilibrium:</strong>
+          $$+\!\uparrow \sum F_y = 0: \quad F_{\text{al}} + F_{\text{br}} - P = 0 \qquad (1)$$
+          $$\delta_{\text{al}} = \delta_{\text{br}} \implies \frac{F_{\text{al}} L}{A_{\text{al}} E_{\text{al}}} = \frac{F_{\text{br}} L}{A_{\text{br}} E_{\text{br}}} \qquad (2)$$
+        </div>
+      </div>
+    </section>
+
+    <!-- Lower Results -->
+    <section class="results-panel" aria-labelledby="resultsHeading">
+      <div class="results-header">
+        <h3 id="resultsHeading">Step-by-Step Solution</h3>
+        <span class="results-sub">Equilibrium, Compatibility &amp; Average Normal Stress</span>
+      </div>
+
+      <div class="steps-list" id="stepsList"></div>
+
+      <div class="final-grid" aria-label="Primary stress and shortening outputs">
+        <div class="result-box">
+          <span class="result-label">Aluminum Stress ($\sigma_{\text{al}}$)</span>
+          <span class="result-value" id="resSigmaAl">0.637 ksi</span>
+          <span class="result-note" id="resFalNote">$F_{\text{al}} = 6.00\text{ kip}$ (Compression)</span>
+        </div>
+
+        <div class="result-box">
+          <span class="result-label">Brass Core Stress ($\sigma_{\text{br}}$)</span>
+          <span class="result-value" id="resSigmaBr">0.955 ksi</span>
+          <span class="result-note" id="resFbrNote">$F_{\text{br}} = 3.00\text{ kip}$ (Compression)</span>
+        </div>
+
+        <div class="result-box">
+          <span class="result-label">Axial Shortening ($\delta$)</span>
+          <span class="result-value" id="resDelta">0.001146 in.</span>
+          <span class="result-note" id="resRatioNote">$F_{\text{al}} / F_{\text{br}} = 2.00$</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const SVG_W = 680;
+      const SVG_H = 410;
+      const EPS = 1e-9;
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
+
+      const PRESETS = {
+        default: { P: 9, L: 1.5, ro: 2, ri: 1, Eal: 10000, Ebr: 15000 },
+        high: { P: 15, L: 1.5, ro: 2, ri: 1, Eal: 10000, Ebr: 15000 },
+        low: { P: 4.5, L: 1.5, ro: 2, ri: 1, Eal: 10000, Ebr: 15000 }
+      };
+
+      const inputs = {
+        P: document.getElementById("inputP"),
+        L: document.getElementById("inputL"),
+        ro: document.getElementById("inputRo"),
+        ri: document.getElementById("inputRi"),
+        Eal: document.getElementById("inputEal"),
+        Ebr: document.getElementById("inputEbr")
+      };
+
+      const controlsPanel = document.getElementById("controlsPanel");
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
+      const validationBox = document.getElementById("validationBox");
+      const stepsList = document.getElementById("stepsList");
+      const schematicCallout = document.getElementById("schematicCallout");
+      const schematicTooltip = document.getElementById("schematicTooltip");
+
+      const resSigmaAl = document.getElementById("resSigmaAl");
+      const resFalNote = document.getElementById("resFalNote");
+      const resSigmaBr = document.getElementById("resSigmaBr");
+      const resFbrNote = document.getElementById("resFbrNote");
+      const resDelta = document.getElementById("resDelta");
+      const resRatioNote = document.getElementById("resRatioNote");
+
+      const svgRefs = {
+        loadLabel: document.getElementById("loadLabel"),
+        reactAlText: document.getElementById("reactAlText"),
+        reactBrText: document.getElementById("reactBrText"),
+        dimHeightText: document.getElementById("dimHeightText"),
+        outerCircle: document.getElementById("outerCircle"),
+        innerCircle: document.getElementById("innerCircle"),
+        outerRadLabel: document.getElementById("outerRadLabel"),
+        innerRadLabel: document.getElementById("innerRadLabel"),
+        svgSigmaAl: document.getElementById("svgSigmaAl"),
+        svgSigmaBr: document.getElementById("svgSigmaBr"),
+        svgDelta: document.getElementById("svgDelta")
+      };
+
+      const layerElements = new Map(
+        Array.from(document.querySelectorAll(".layer-pill")).map((pill) => {
+          const id = pill.getAttribute("data-layer");
+          return [id, document.getElementById(id)];
+        })
+      );
+
+      const KATEX_OPTIONS = {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+        throwOnError: false
+      };
+
+      let latestState = null;
+      let activePartId = null;
+
+      function renderMath(root = document.body) {
+        if (typeof window.renderMathInElement === "function" && root) {
+          window.renderMathInElement(root, KATEX_OPTIONS);
+        }
+      }
+
+      function renderMathBatch(elements) {
+        elements.forEach((el) => renderMath(el));
+      }
+
+      function scheduleMathHydration() {
+        let attempts = 0;
+        const tick = () => {
+          if (typeof window.renderMathInElement === "function") {
+            renderMath(document.body);
+            return;
+          }
+          if (attempts < 25) {
+            attempts += 1;
+            window.setTimeout(tick, 80);
+          }
+        };
+        tick();
+      }
+
+      // Smart Back Navigation
+      document.getElementById("backButton").addEventListener("click", () => {
+        if (document.referrer && document.referrer.startsWith(window.location.origin)) {
+          window.history.back();
+          return;
+        }
+        const fallback = window.location.pathname.includes("/solvers/")
+          ? "../index.html#view-calculators"
+          : "index.html#view-calculators";
+        window.location.href = fallback;
+      });
+
+      // Layer Toggles
+      document.querySelectorAll(".layer-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const targetId = pill.getAttribute("data-layer");
+          const targetEl = layerElements.get(targetId);
+          const nextPressed = pill.getAttribute("aria-pressed") !== "true";
+          pill.setAttribute("aria-pressed", String(nextPressed));
+          if (targetEl) {
+            targetEl.classList.toggle("layer-hidden", !nextPressed);
+            if (!nextPressed && activePartId) {
+              const activeEl = document.querySelector(`.svg-interactive[data-part="${activePartId}"]`);
+              if (activeEl && targetEl.contains(activeEl)) {
+                clearActivePart();
+              }
+            }
+          }
+        });
+      });
+
+      // Zoom & Pan
+      const svgViewport = document.getElementById("svgViewport");
+      const panZoomGroup = document.getElementById("panZoomGroup");
+      const zoomResetBtn = document.getElementById("zoomResetBtn");
+      let zoomScale = 1, panX = 0, panY = 0, isPanning = false, panStartX = 0, panStartY = 0;
+
+      function applyTransform() {
+        const marginX = SVG_W * 0.65 * zoomScale;
+        const marginY = SVG_H * 0.65 * zoomScale;
+        panX = Math.min(marginX, Math.max(-marginX, panX));
+        panY = Math.min(marginY, Math.max(-marginY, panY));
+        panZoomGroup.setAttribute("transform", `translate(${panX.toFixed(1)}, ${panY.toFixed(1)}) scale(${zoomScale.toFixed(3)})`);
+        zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+      }
+
+      function resetView() {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        applyTransform();
+      }
+
+      function setZoom(nextScale, anchorX = SVG_W / 2, anchorY = SVG_H / 2) {
+        const clamped = Math.min(2.4, Math.max(0.65, nextScale));
+        if (Math.abs(clamped - 1) < 0.02) {
+          resetView();
+          return;
+        }
+        const ratio = clamped / zoomScale;
+        panX = anchorX - (anchorX - panX) * ratio;
+        panY = anchorY - (anchorY - panY) * ratio;
+        zoomScale = clamped;
+        applyTransform();
+      }
+
+      document.getElementById("zoomInBtn").addEventListener("click", () => setZoom(zoomScale + 0.15));
+      document.getElementById("zoomOutBtn").addEventListener("click", () => setZoom(zoomScale - 0.15));
+      zoomResetBtn.addEventListener("click", resetView);
+
+      svgViewport.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const rect = svgViewport.getBoundingClientRect();
+        const svgX = ((e.clientX - rect.left) / rect.width) * SVG_W;
+        const svgY = ((e.clientY - rect.top) / rect.height) * SVG_H;
+        setZoom(zoomScale + (e.deltaY < 0 ? 0.12 : -0.12), svgX, svgY);
+      }, { passive: false });
+
+      svgViewport.addEventListener("dblclick", (e) => {
+        if (!e.target.closest(".svg-interactive")) resetView();
+      });
+
+      svgViewport.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".svg-interactive")) return;
+        hideTooltip();
+        isPanning = true;
+        const scale = SVG_W / svgViewport.getBoundingClientRect().width;
+        panStartX = e.clientX * scale - panX;
+        panStartY = e.clientY * scale - panY;
+        svgViewport.classList.add("is-panning");
+        svgViewport.setPointerCapture(e.pointerId);
+      });
+
+      svgViewport.addEventListener("pointermove", (e) => {
+        if (!isPanning) return;
+        const scale = SVG_W / svgViewport.getBoundingClientRect().width;
+        panX = e.clientX * scale - panStartX;
+        panY = e.clientY * scale - panStartY;
+        applyTransform();
+      });
+
+      const stopPan = () => {
+        if (!isPanning) return;
+        isPanning = false;
+        svgViewport.classList.remove("is-panning");
+      };
+      svgViewport.addEventListener("pointerup", stopPan);
+      svgViewport.addEventListener("pointercancel", stopPan);
+      svgViewport.addEventListener("lostpointercapture", stopPan);
+
+      // Interactive SVG Details
+      function getPartDetails(partId) {
+        if (!latestState) {
+          return {
+            tip: "Enter valid positive geometry and moduli.",
+            callout: "<strong>Invalid Input:</strong> Check validation message above."
+          };
+        }
+        const s = latestState;
+        const details = {
+          aluShell: {
+            tip: `Aluminum Shell: A_al = ${s.Aal.toFixed(2)} in², F_al = ${s.Fal.toFixed(2)} kip, σ_al = ${s.sigmaAl.toFixed(3)} ksi`,
+            callout: `<strong>Aluminum Shell:</strong> $A_{\\text{al}} = ${s.Aal.toFixed(2)}\\text{ in}^2$, $F_{\\text{al}} = ${s.Fal.toFixed(2)}\\text{ kip}$, $\\sigma_{\\text{al}} = ${s.sigmaAl.toFixed(3)}\\text{ ksi}$ (compression).`
+          },
+          brassCore: {
+            tip: `Brass Core: A_br = ${s.Abr.toFixed(2)} in², F_br = ${s.Fbr.toFixed(2)} kip, σ_br = ${s.sigmaBr.toFixed(3)} ksi`,
+            callout: `<strong>Brass Core:</strong> $A_{\\text{br}} = ${s.Abr.toFixed(2)}\\text{ in}^2$, $F_{\\text{br}} = ${s.Fbr.toFixed(2)}\\text{ kip}$, $\\sigma_{\\text{br}} = ${s.sigmaBr.toFixed(3)}\\text{ ksi}$ (compression).`
+          },
+          loadP: {
+            tip: `Applied Load P = ${s.P.toFixed(2)} kip (downward on rigid cap)`,
+            callout: `<strong>Rigid Cap Load:</strong> $P = ${s.P.toFixed(2)}\\text{ kip}$ distributes into $F_{\\text{al}} = ${s.Fal.toFixed(2)}\\text{ kip}$ and $F_{\\text{br}} = ${s.Fbr.toFixed(2)}\\text{ kip}$ with equal shortening $\\delta = ${s.delta.toFixed(6)}\\text{ in.}$.`
+          },
+          reactions: {
+            tip: `Base Reactions: F_al = ${s.Fal.toFixed(2)} kip, F_br = ${s.Fbr.toFixed(2)} kip`,
+            callout: `<strong>Base Equilibrium:</strong> $F_{\\text{al}} + F_{\\text{br}} = ${s.Fal.toFixed(2)} + ${s.Fbr.toFixed(2)} = ${s.P.toFixed(2)}\\text{ kip}$.`
+          },
+          crossSection: {
+            tip: `Stiffness ratio = ${s.ratio.toFixed(2)} | δ = ${s.delta.toFixed(6)} in.`,
+            callout: `<strong>Compatibility Ratio:</strong> $\\dfrac{A_{\\text{al}} E_{\\text{al}}}{A_{\\text{br}} E_{\\text{br}}} = ${s.ratio.toFixed(2)}$${s.forceRatio !== null ? `, so $F_{\\text{al}} / F_{\\text{br}} = ${s.forceRatio.toFixed(2)}$` : " (no applied load)"}.`
+          }
+        };
+        return details[partId] || details.crossSection;
+      }
+
+      const interactiveEls = Array.from(document.querySelectorAll(".svg-interactive"));
+
+      function updateCallout(partId) {
+        schematicCallout.innerHTML = partId
+          ? getPartDetails(partId).callout
+          : "<strong>Compatibility Summary:</strong> Because the rigid cap enforces equal axial shortening ($\\delta_{\\text{al}} = \\delta_{\\text{br}}$), load sharing depends on both stiffness ratio $EA/L$ and area geometry.";
+        renderMath(schematicCallout);
+      }
+
+      function hideTooltip() {
+        schematicTooltip.classList.remove("is-visible");
+        schematicTooltip.setAttribute("aria-hidden", "true");
+      }
+
+      function clearActivePart() {
+        activePartId = null;
+        interactiveEls.forEach((el) => { el.classList.remove("is-active"); el.setAttribute("aria-pressed", "false"); });
+        hideTooltip();
+        updateCallout(null);
+      }
+
+      function positionTooltip(clientX, clientY) {
+        const rect = svgViewport.getBoundingClientRect();
+        const tipRect = schematicTooltip.getBoundingClientRect();
+        const maxW = tipRect.width || 250;
+        const maxH = tipRect.height || 42;
+        const x = Math.min(Math.max(8, rect.width - maxW - 8), Math.max(8, clientX - rect.left + 12));
+        const y = Math.min(Math.max(8, rect.height - maxH - 8), Math.max(8, clientY - rect.top - maxH - 8));
+        schematicTooltip.style.left = `${x}px`;
+        schematicTooltip.style.top = `${y}px`;
+      }
+
+      function showPartTooltip(partId, clientX, clientY) {
+        schematicTooltip.textContent = getPartDetails(partId).tip;
+        schematicTooltip.classList.add("is-visible");
+        schematicTooltip.setAttribute("aria-hidden", "false");
+        positionTooltip(clientX, clientY);
+      }
+
+      interactiveEls.forEach((el) => {
+        const partId = el.getAttribute("data-part");
+        el.addEventListener("click", () => {
+          if (activePartId === partId) { clearActivePart(); return; }
+          activePartId = partId;
+          interactiveEls.forEach((item) => {
+            const match = item.getAttribute("data-part") === partId;
+            item.classList.toggle("is-active", match);
+            item.setAttribute("aria-pressed", String(match));
+          });
+          updateCallout(partId);
+        });
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); }
+        });
+        el.addEventListener("pointerenter", (e) => showPartTooltip(partId, e.clientX, e.clientY));
+        el.addEventListener("pointermove", (e) => positionTooltip(e.clientX, e.clientY));
+        el.addEventListener("pointerleave", hideTooltip);
+        el.addEventListener("pointercancel", hideTooltip);
+        el.addEventListener("focusin", () => {
+          const box = el.getBoundingClientRect();
+          const vRect = svgViewport.getBoundingClientRect();
+          const clampedX = Math.min(vRect.right - 16, Math.max(vRect.left + 16, box.left + box.width / 2));
+          const clampedY = Math.min(vRect.bottom - 12, Math.max(vRect.top + 12, box.top));
+          showPartTooltip(partId, clampedX, clampedY);
+        });
+        el.addEventListener("focusout", hideTooltip);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") clearActivePart();
+      });
+
+      document.getElementById("resetSelectionBtn").addEventListener("click", clearActivePart);
+
+      function setSvgText(el, symbol, valueText, sub = null) {
+        if (!el) return;
+        const tVar = document.createElementNS(SVG_NS, "tspan");
+        tVar.setAttribute("class", "svg-var");
+        tVar.textContent = symbol;
+
+        const nodes = [tVar];
+        if (sub !== null) {
+          const tSub = document.createElementNS(SVG_NS, "tspan");
+          tSub.setAttribute("class", "svg-sub");
+          tSub.setAttribute("dy", "2.5");
+          tSub.textContent = sub;
+
+          const tVal = document.createElementNS(SVG_NS, "tspan");
+          tVal.setAttribute("dy", "-2.5");
+          tVal.textContent = ` ${valueText}`;
+          nodes.push(tSub, tVal);
+        } else {
+          nodes.push(document.createTextNode(` = ${valueText}`));
+        }
+        el.replaceChildren(...nodes);
+      }
+
+      function updateSvg(state) {
+        const rOuterPx = Math.min(82, Math.max(46, state.ro * 40));
+        const rInnerPx = Math.min(rOuterPx - 12, Math.max(14, (state.ri / state.ro) * rOuterPx));
+
+        svgRefs.outerCircle.setAttribute("r", rOuterPx.toFixed(1));
+        svgRefs.innerCircle.setAttribute("r", rInnerPx.toFixed(1));
+        svgRefs.outerRadLabel.setAttribute("x", (538 + rOuterPx / 2).toFixed(1));
+        setSvgText(svgRefs.outerRadLabel, "r", `= ${state.ro.toFixed(2)} in.`, "o");
+        svgRefs.innerRadLabel.setAttribute("x", (538 - rInnerPx / 2).toFixed(1));
+        setSvgText(svgRefs.innerRadLabel, "r", `= ${state.ri.toFixed(2)} in.`, "i");
+
+        setSvgText(svgRefs.loadLabel, "P", `${state.P.toFixed(1)} kip`);
+        setSvgText(svgRefs.reactAlText, "F", `= ${state.Fal.toFixed(2)} kip`, "al");
+        setSvgText(svgRefs.reactBrText, "F", `= ${state.Fbr.toFixed(2)} kip`, "br");
+        setSvgText(svgRefs.dimHeightText, "L", `${state.L.toFixed(2)} ft`);
+
+        setSvgText(svgRefs.svgSigmaAl, "\u03c3", `= ${state.sigmaAl.toFixed(3)} ksi`, "al");
+        setSvgText(svgRefs.svgSigmaBr, "\u03c3", `= ${state.sigmaBr.toFixed(3)} ksi`, "br");
+        setSvgText(svgRefs.svgDelta, "\u03b4", `${state.delta.toFixed(6)} in.`);
+      }
+
+      function failValidation(msg) {
+        validationBox.textContent = msg;
+        validationBox.classList.add("is-visible");
+        renderMath(validationBox);
+        latestState = null;
+        stepsList.innerHTML = "";
+        resSigmaAl.textContent = "—";
+        resFalNote.textContent = "Awaiting valid input";
+        resSigmaBr.textContent = "—";
+        resFbrNote.textContent = "Awaiting valid input";
+        resDelta.textContent = "—";
+        resRatioNote.textContent = "Awaiting valid input";
+        updateCallout(activePartId);
+      }
+
+      function solve() {
+        const P = parseFloat(inputs.P.value);
+        const L = parseFloat(inputs.L.value);
+        const ro = parseFloat(inputs.ro.value);
+        const ri = parseFloat(inputs.ri.value);
+        const Eal = parseFloat(inputs.Eal.value);
+        const Ebr = parseFloat(inputs.Ebr.value);
+
+        if ([P, L, ro, ri, Eal, Ebr].some((v) => !Number.isFinite(v))) {
+          failValidation("Enter valid numeric values for all parameters.");
+          return;
+        }
+        if (P < 0 || L <= 0 || ro <= 0 || ri <= 0 || Eal <= 0 || Ebr <= 0) {
+          failValidation("Load P must be non-negative; lengths, radii, and elastic moduli must be positive.");
+          return;
+        }
+        if (ri >= ro) {
+          failValidation("Core radius $r_{\\text{i}}$ must be strictly less than outer radius $r_{\\text{o}}$.");
+          return;
+        }
+
+        validationBox.classList.remove("is-visible");
+        validationBox.textContent = "";
+
+        const L_in = L * 12;
+        const Aal = Math.PI * (ro * ro - ri * ri);
+        const Abr = Math.PI * (ri * ri);
+        const kAl = (Aal * Eal) / L_in;
+        const kBr = (Abr * Ebr) / L_in;
+        const kTot = kAl + kBr;
+
+        const Fal = cleanZero(P * (kAl / kTot));
+        const Fbr = cleanZero(P * (kBr / kTot));
+        const stiffRatio = cleanZero((Aal * Eal) / (Abr * Ebr));
+        const forceRatio = Fbr > EPS ? cleanZero(Fal / Fbr) : null;
+
+        const sigmaAl = cleanZero(Fal / Aal);
+        const sigmaBr = cleanZero(Fbr / Abr);
+        const delta = cleanZero((Fal * L_in) / (Aal * Eal));
+
+        latestState = {
+          P, L, L_in, ro, ri, Eal, Ebr, Aal, Abr,
+          Fal, Fbr,
+          ratio: stiffRatio,
+          forceRatio,
+          sigmaAl, sigmaBr, delta
+        };
+        updateSvg(latestState);
+        if (activePartId) updateCallout(activePartId);
+
+        const compatLine = `$$\\delta_{\\text{al}} = \\delta_{\\text{br}} \\implies ${P > EPS ? "\\frac{F_{\\text{al}}}{F_{\\text{br}}} = " : ""}\\frac{A_{\\text{al}} E_{\\text{al}}}{A_{\\text{br}} E_{\\text{br}}} = ${stiffRatio.toFixed(3)}$$`;
+
+        stepsList.innerHTML = String.raw`
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--blue">Step 1</span>
+              <span class="step-title">Areas &amp; Unit Conversions</span>
+            </div>
+            <div class="step-body">
+              $$L = ${L}\text{ ft}(12\text{ in./ft}) = ${L_in.toFixed(1)}\text{ in.}$$
+              $$A_{\text{al}} = \pi((${ro})^2 - (${ri})^2) = ${Aal.toFixed(3)}\text{ in}^2$$
+              $$A_{\text{br}} = \pi((${ri})^2) = ${Abr.toFixed(3)}\text{ in}^2$$
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--yellow">Step 2</span>
+              <span class="step-title">Equilibrium &amp; Compatibility</span>
+            </div>
+            <div class="step-body">
+              $$+\!\uparrow \sum F_y = 0 \implies F_{\text{al}} + F_{\text{br}} = ${P.toFixed(2)}\text{ kip}$$
+              ${compatLine}
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--blue">Step 3</span>
+              <span class="step-title">Force Sharing &amp; Average Stresses</span>
+            </div>
+            <div class="step-body">
+              $$F_{\text{al}} = ${Fal.toFixed(3)}\text{ kip}, \qquad F_{\text{br}} = ${Fbr.toFixed(3)}\text{ kip}$$
+              $$\sigma_{\text{al}} = \frac{F_{\text{al}}}{A_{\text{al}}} = ${sigmaAl.toFixed(3)}\text{ ksi}, \qquad \sigma_{\text{br}} = \frac{F_{\text{br}}}{A_{\text{br}}} = ${sigmaBr.toFixed(3)}\text{ ksi}$$
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--yellow">Step 4</span>
+              <span class="step-title">Sign &amp; Equilibrium Verification</span>
+            </div>
+            <div class="step-body">
+              $$F_{\text{al}} + F_{\text{br}} - P = ${Fal.toFixed(3)} + ${Fbr.toFixed(3)} - ${P.toFixed(3)} = 0\text{ kip}$$
+              $$\delta_{\text{al}} = \delta_{\text{br}} = ${delta.toFixed(6)}\text{ in. (Compressive)}$$
+            </div>
+          </article>
+        `;
+
+        resSigmaAl.textContent = `${sigmaAl.toFixed(3)} ksi`;
+        resFalNote.innerHTML = `$F_{\\text{al}} = ${Fal.toFixed(2)}\\text{ kip}$ (Compression)`;
+
+        resSigmaBr.textContent = `${sigmaBr.toFixed(3)} ksi`;
+        resFbrNote.innerHTML = `$F_{\\text{br}} = ${Fbr.toFixed(2)}\\text{ kip}$ (Compression)`;
+
+        resDelta.textContent = `${delta.toFixed(6)} in.`;
+        resRatioNote.innerHTML = forceRatio !== null
+          ? `$F_{\\text{al}} / F_{\\text{br}} = ${forceRatio.toFixed(2)}$`
+          : `No applied load: $F_{\\text{al}} = F_{\\text{br}} = 0$`;
+
+        renderMathBatch([stepsList, resFalNote, resFbrNote, resRatioNote, controlsPanel]);
+      }
+
+      presetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const preset = PRESETS[btn.getAttribute("data-preset")];
+          if (!preset) return;
+          Object.keys(preset).forEach((k) => { if (inputs[k]) inputs[k].value = preset[k]; });
+          presetButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+          solve();
+        });
+      });
+
+      Object.values(inputs).forEach((el) => {
+        const onEdit = () => {
+          presetButtons.forEach((b) => { b.classList.remove("is-active"); b.setAttribute("aria-pressed", "false"); });
+          solve();
+        };
+        el.addEventListener("input", onEdit);
+        el.addEventListener("change", onEdit);
+      });
+
+      let initialized = false;
+      const init = () => {
+        if (initialized) return;
+        initialized = true;
+        solve();
+        scheduleMathHydration();
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init, { once: true });
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
