@@ -422,6 +422,15 @@ html[data-solver] .svg-label-halo {
   stroke-linejoin: round;
 }
 
+html[data-solver] svg text .svg-math-var {
+  font-style: italic;
+}
+
+html[data-solver] svg text .svg-math-sub {
+  font-style: normal;
+  font-size: 0.78em;
+}
+
 html[data-solver] :is(.diagram-readout, .callout-strip, .schematic-callout, .inspector-bar) {
   background: var(--blue-soft);
   border: 1.5px solid var(--blue-border);
@@ -725,10 +734,24 @@ html[data-solver] .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
   padding-block: 0.2rem;
+  margin: 0.45rem 0;
 }
 
 html[data-solver] .katex {
   font-size: 1.02em;
+  max-width: 100%;
+}
+
+html[data-solver] :is(.result-card, .result-box, .final-card, .final-box, .metric-card) .katex {
+  color: inherit;
+  font-size: 0.98em;
+}
+
+html[data-solver] .katex-error {
+  color: var(--error-text);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  white-space: pre-wrap;
 }
 
 html[data-solver] .layer-hidden {
