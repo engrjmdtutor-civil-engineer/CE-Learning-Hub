@@ -82,22 +82,43 @@
     }
 
     .brand-badge {
-      background: var(--yellow-accent);
-      color: var(--navy-dark);
+      position: relative;
+      background: linear-gradient(
+        115deg,
+        #ca8a04 0%,
+        #facc15 28%,
+        #fef9c3 48%,
+        #facc15 62%,
+        #eab308 100%
+      );
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      border: none;
       font-weight: 800;
-      font-size: 0.95rem;
-      letter-spacing: 0.04em;
-      padding: 7px 13px;
-      border-radius: 8px;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      padding: 6px 4px;
       white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+      animation: jmdLightSweep 4.2s ease-in-out infinite;
+    }
+
+    @keyframes jmdLightSweep {
+      0%, 100% {
+        background-position: 100% 50%;
+      }
+      50% {
+        background-position: 0% 50%;
+      }
     }
 
     .topic-pill {
       display: inline-block;
       background: rgba(250, 204, 21, 0.16);
       color: var(--yellow-accent);
-      border: 1px solid rgba(250, 204, 21, 0.45);
+      border: none;
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.05em;
@@ -113,6 +134,7 @@
       font-weight: 700;
       line-height: 1.25;
       color: #ffffff;
+      border: none;
     }
 
     .back-btn {
@@ -121,24 +143,33 @@
       gap: 7px;
       background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: none;
       padding: 9px 15px;
       border-radius: 8px;
       font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.18);
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      transition: background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  text-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .back-btn:hover {
       background: var(--yellow-accent);
-      border-color: var(--yellow-accent);
       color: var(--navy-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 3px rgba(10, 25, 47, 0.22);
     }
 
     .back-btn:active {
-      transform: translateY(1px);
+      transform: translateY(1px) scale(0.985);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      text-shadow: 0 1px 1px rgba(10, 25, 47, 0.3);
     }
 
     /* Layout */
