@@ -3,56 +3,180 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
   <title>Average Shear Stress in a Wood Joint — ENGR. JMD</title>
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Cpath d='M12 46h40v6H12z' fill='%23facc15'/%3E%3Cpath d='M18 46V24l14-10 14 10v22' fill='none' stroke='%23facc15' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M18 32h28M32 14v32' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-weight='800' font-size='26' fill='%23facc15'%3EJMD%3C/text%3E%3C/svg%3E"
   />
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
     crossorigin="anonymous"
   />
-
   <link rel="stylesheet" href="solverstyles.css" />
+  <style>
+    /* Minimal one-off rules for pssom-05 wood-joint schematic & stress elements */
+    .svg-viewport {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      touch-action: none;
+    }
+    .svg-viewport.is-panning {
+      cursor: grabbing;
+    }
+    .svg-viewport svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .schematic-tooltip {
+      position: absolute;
+      z-index: 10;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+      background: rgba(10, 25, 47, 0.94);
+      color: #f8fafc;
+      font-size: 12px;
+      line-height: 1.35;
+      padding: 6px 10px;
+      border-radius: 6px;
+      max-width: 280px;
+      box-shadow: 0 6px 18px rgba(10, 25, 47, 0.25);
+    }
+    .schematic-tooltip.is-visible {
+      opacity: 1;
+    }
+    .layer-hidden {
+      display: none;
+    }
+    .interactive-el {
+      cursor: pointer;
+      outline: none;
+    }
+    .interactive-el[data-selected="true"] {
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.85));
+    }
+    .part-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .part-chip {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .part-chip[aria-pressed="true"] {
+      background: #0a192f;
+      color: #facc15;
+      border-color: #0a192f;
+    }
+    .elements-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .element-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .element-box.is-selected {
+      border-color: #eab308;
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.45);
+    }
+    .element-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
 </head>
 <body>
-  <header class="hub-header">
-    <div class="hub-header-inner">
+  <header class="site-header">
+    <div class="header-inner">
       <div class="brand-group">
         <span class="brand-badge">ENGR. JMD</span>
-        <div>
-          <h1 class="brand-title">Average Shear Stress in a Wood Joint</h1>
-          <p class="brand-subtitle">Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
+        <span class="topic-pill">Strength of Materials</span>
+        <div class="header-titles">
+          <h1>Average Shear Stress in a Wood Joint</h1>
         </div>
       </div>
       <div class="header-actions">
-        <a href="../index.html#view-calculators" class="back-btn" id="backLink">&larr; Back</a>
-        <span class="subject-pill">Strength of Materials</span>
+        <a href="../index.html#view-calculators" class="back-btn" id="backLink">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <main class="page-wrap">
-    <article class="solver-card">
-      <div class="card-topbar">
-        <div class="card-title-group">
-          <h2 class="card-title">Direct Shear Along Planes $a\text{--}a$ and $b\text{--}b$</h2>
-          <span class="source-pill">Lecture Example &mdash; Wood Joint Shear Stress</span>
-        </div>
-        <span class="unit-badge">SI Units (kN, m, mm, kPa) &bull; $+x \rightarrow,\; +y \uparrow$</span>
-      </div>
-
-      <section class="upper-grid">
-        <!-- Left Column: Interactive Schematic -->
+  <main class="page-shell">
+    <section class="solver-card" aria-labelledby="problemHeading">
+      <div class="solver-header">
         <div>
+          <h2 id="problemHeading">Direct Shear Along Planes $a\text{--}a$ and $b\text{--}b$</h2>
+          <span class="source-tag">Lecture Example &bull; Wood Joint Shear Stress</span>
+        </div>
+        <span class="convention-tag">SI Units (kN, m, mm, kPa) &bull; $+x \rightarrow,\; +y \uparrow$</span>
+      </div>
+      <p class="problem-statement">
+        An axial load $P$ acts on a wood joint with outer width $w$, inner shear plane length $L_a$ (plane $a\text{--}a$), and outer shear plane length $L_b$ (plane $b\text{--}b$). Determine the shoulder force, shear forces, and average shear stresses on planes $a\text{--}a$ and $b\text{--}b$.
+      </p>
+
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
+        <!-- Left Schematic -->
+        <figure class="schematic-card">
           <div class="schematic-header">
-            <span class="section-kicker">Interactive Schematic (Scales with Geometry)</span>
-            <span class="schematic-hint">Click or focus any member, plane, or load</span>
+            <div class="schematic-title-group">
+              <h3>Interactive Schematic (Scales with Geometry)</h3>
+              <p class="diagram-caption">Click or focus any member, plane, or load; drag to pan, scroll to zoom.</p>
+            </div>
+            <button type="button" class="preset-btn" id="resetSelectionBtn">Reset View</button>
           </div>
 
-          <div class="svg-frame">
+          <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-layer="layer-members" aria-controls="layer-members" aria-pressed="true">
+                <span class="swatch swatch-amber"></span>Members
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-planes" aria-controls="layer-planes" aria-pressed="true">
+                <span class="swatch swatch-cyan"></span>Shear Planes
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-loads" aria-controls="layer-loads" aria-pressed="true">
+                <span class="swatch swatch-red"></span>Loads
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-dims" aria-controls="layer-dims" aria-pressed="true">
+                <span class="swatch swatch-navy"></span>Dimensions
+              </button>
+            </div>
+            <div class="zoom-controls">
+              <button type="button" class="preset-btn" id="zoomOutBtn" aria-label="Zoom out">&minus;</button>
+              <button type="button" class="preset-btn" id="zoomResetBtn" aria-label="Reset zoom">100%</button>
+              <button type="button" class="preset-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+
+          <div class="svg-viewport" id="svgViewport">
+            <div class="schematic-tooltip" id="schematicTooltip" role="tooltip" aria-hidden="true"></div>
             <svg id="jointSvg" viewBox="0 0 640 310" role="img" aria-label="Interactive wood joint shear schematic"></svg>
           </div>
 
@@ -64,94 +188,116 @@
             <button type="button" class="part-chip" data-part="loadP" aria-pressed="false">Load $P$</button>
           </div>
 
-          <div class="callout-strip" id="selectionCallout" aria-live="polite">
+          <div class="schematic-callout" id="selectionCallout" aria-live="polite">
             Select a shear plane, wood member, or applied load to inspect equilibrium.
           </div>
-        </div>
+          <figcaption class="diagram-caption">
+            Tip: Scroll to zoom around cursor; drag to pan; double-click empty canvas or press Esc to reset view.
+          </figcaption>
+        </figure>
 
-        <!-- Right Column: Inputs & Presets -->
-        <div>
-          <span class="section-kicker">Loads &amp; Geometry</span>
-
-          <div class="presets-row" role="group" aria-label="Quick presets">
-            <button type="button" class="preset-btn is-active" data-preset="default" aria-pressed="true">Default ($6\text{ kN}$)</button>
-            <button type="button" class="preset-btn" data-preset="high" aria-pressed="false">High Load ($12\text{ kN}$)</button>
-            <button type="button" class="preset-btn" data-preset="equal" aria-pressed="false">Equal Planes ($0.12\text{ m}$)</button>
-          </div>
-
-          <div class="inputs-grid">
-            <div class="field">
-              <label for="inputP">Applied Axial Load, $P$</label>
-              <div class="input-wrap">
-                <input id="inputP" type="number" inputmode="decimal" step="0.5" min="0.1" max="500" value="6" />
-                <span class="unit-tag">kN</span>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="inputW">Joint Width (Depth), $w$</label>
-              <div class="input-wrap">
-                <input id="inputW" type="number" inputmode="decimal" step="5" min="10" max="1000" value="150" />
-                <span class="unit-tag">mm</span>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="inputLa">Plane $a\text{--}a$ Length, $L_a$</label>
-              <div class="input-wrap">
-                <input id="inputLa" type="number" inputmode="decimal" step="0.005" min="0.02" max="0.5" value="0.1" />
-                <span class="unit-tag">m</span>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="inputLb">Plane $b\text{--}b$ Length, $L_b$</label>
-              <div class="input-wrap">
-                <input id="inputLb" type="number" inputmode="decimal" step="0.005" min="0.02" max="0.5" value="0.125" />
-                <span class="unit-tag">m</span>
-              </div>
+        <!-- Right Controls -->
+        <div class="controls-panel" id="controlsPanel">
+          <div>
+            <div class="section-kicker">Loads &amp; Geometry Presets</div>
+            <div class="preset-row" role="group" aria-label="Quick presets">
+              <button type="button" class="preset-btn is-active" data-preset="default" aria-pressed="true">Default ($6\text{ kN}$)</button>
+              <button type="button" class="preset-btn" data-preset="high" aria-pressed="false">High Load ($12\text{ kN}$)</button>
+              <button type="button" class="preset-btn" data-preset="equal" aria-pressed="false">Equal Planes ($0.12\text{ m}$)</button>
             </div>
           </div>
 
-          <div id="validationAlert" class="alert-box" role="alert" aria-live="assertive"></div>
+          <div>
+            <div class="section-kicker">Editable Parameters</div>
+            <div class="inputs-grid">
+              <div class="field">
+                <label for="inputP">Applied Axial Load, $P$</label>
+                <div class="input-box">
+                  <input id="inputP" type="number" inputmode="decimal" step="0.5" min="0.1" max="500" value="6" />
+                  <span class="unit-tag">kN</span>
+                </div>
+              </div>
 
-          <div class="summary-note" id="summaryNote">
+              <div class="field">
+                <label for="inputW">Joint Width (Depth), $w$</label>
+                <div class="input-box">
+                  <input id="inputW" type="number" inputmode="decimal" step="5" min="10" max="1000" value="150" />
+                  <span class="unit-tag">mm</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inputLa">Plane $a\text{--}a$ Length, $L_a$</label>
+                <div class="input-box">
+                  <input id="inputLa" type="number" inputmode="decimal" step="0.005" min="0.02" max="0.5" value="0.1" />
+                  <span class="unit-tag">m</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inputLb">Plane $b\text{--}b$ Length, $L_b$</label>
+                <div class="input-box">
+                  <input id="inputLb" type="number" inputmode="decimal" step="0.005" min="0.02" max="0.5" value="0.125" />
+                  <span class="unit-tag">m</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="validationAlert" class="validation-box" role="alert" aria-live="assertive"></div>
+
+          <div class="summary-callout" id="summaryNote">
             <strong>Key Insight:</strong> $\sum F_x = 0 \implies F = \dfrac{P}{2}, \quad V_a = V_b = F, \quad \tau_{\text{avg}} = \dfrac{V}{A}$
           </div>
         </div>
       </section>
 
-      <section class="results-section" id="resultsSection">
-        <h3 class="results-heading">Step-by-Step Equilibrium &amp; Shear Stress Solution</h3>
+      <section class="results-panel" id="resultsSection" aria-labelledby="resultsHeading">
+        <div class="results-header">
+          <h3 id="resultsHeading">Step-by-Step Equilibrium &amp; Shear Stress Solution</h3>
+          <span class="results-sub">Internal Loadings, Shear Equilibrium &amp; Average Shear Stress</span>
+        </div>
 
-        <div class="steps-stack">
-          <div class="step-card">
-            <span class="step-badge step-badge--blue">Step 1 &mdash; Internal Loadings</span>
+        <ul class="steps-list" id="stepsList">
+          <li class="step-card">
+            <div class="step-head">
+              <span class="step-badge">Step 1</span>
+              <span class="step-title">Internal Loadings</span>
+            </div>
             <div class="step-body" id="step1Body"></div>
-          </div>
+          </li>
 
-          <div class="step-card">
-            <span class="step-badge step-badge--yellow">Step 2 &mdash; Shear Force Equilibrium</span>
+          <li class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--yellow">Step 2</span>
+              <span class="step-title">Shear Force Equilibrium</span>
+            </div>
             <div class="step-body" id="step2Body"></div>
-          </div>
+          </li>
 
-          <div class="step-card">
-            <span class="step-badge step-badge--blue">Step 3 &mdash; Average Shear Stress</span>
+          <li class="step-card">
+            <div class="step-head">
+              <span class="step-badge">Step 3</span>
+              <span class="step-title">Average Shear Stress</span>
+            </div>
             <div class="step-body" id="step3Body"></div>
-          </div>
+          </li>
 
-          <div class="step-card">
-            <span class="step-badge step-badge--yellow">Step 4 &mdash; State of Stress on Material Elements</span>
+          <li class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--yellow">Step 4</span>
+              <span class="step-title">State of Stress on Material Elements</span>
+            </div>
             <div class="step-body">
               <p>Pure shear elements on planes $a\text{--}a$ and $b\text{--}b$ with complementary arrows for $\sum M = 0$:</p>
               <div class="elements-row" id="stressElementsRow"></div>
             </div>
-          </div>
-        </div>
+          </li>
+        </ul>
 
-        <div class="metrics-grid" id="metricsGrid"></div>
+        <div class="final-grid" id="metricsGrid" aria-label="Summary shear force and stress outputs"></div>
       </section>
-    </article>
+    </section>
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -160,6 +306,8 @@
     (function () {
       "use strict";
 
+      const SVG_W = 640;
+      const SVG_H = 310;
       const EPS = 1e-6;
       const PRESETS = {
         default: { P: 6, w: 150, La: 0.1, Lb: 0.125 },
@@ -183,6 +331,8 @@
         inputLb: document.getElementById("inputLb"),
         alert: document.getElementById("validationAlert"),
         svg: document.getElementById("jointSvg"),
+        viewport: document.getElementById("svgViewport"),
+        tooltip: document.getElementById("schematicTooltip"),
         callout: document.getElementById("selectionCallout"),
         resultsSection: document.getElementById("resultsSection"),
         step1: document.getElementById("step1Body"),
@@ -190,13 +340,19 @@
         step3: document.getElementById("step3Body"),
         elementsRow: document.getElementById("stressElementsRow"),
         metrics: document.getElementById("metricsGrid"),
-        presetBtns: Array.from(document.querySelectorAll(".preset-btn")),
+        presetBtns: Array.from(document.querySelectorAll(".preset-btn[data-preset]")),
+        layerBtns: Array.from(document.querySelectorAll(".preset-btn[data-layer]")),
         partChips: Array.from(document.querySelectorAll(".part-chip")),
-        backLink: document.getElementById("backLink")
+        backLink: document.getElementById("backLink"),
+        resetSelectionBtn: document.getElementById("resetSelectionBtn"),
+        zoomInBtn: document.getElementById("zoomInBtn"),
+        zoomOutBtn: document.getElementById("zoomOutBtn"),
+        zoomResetBtn: document.getElementById("zoomResetBtn")
       };
 
       let selectedPart = "planeA";
       let lastState = null;
+      let zoomScale = 1, panX = 0, panY = 0, isPanning = false, panStartX = 0, panStartY = 0;
 
       function renderMathIn(node) {
         if (!node) return;
@@ -280,6 +436,73 @@
         buildSchematic(lastState);
         updateCallout(lastState);
         buildStressElements(lastState);
+      }
+
+      function applyTransform() {
+        const group = el.svg.querySelector("#panZoomGroup");
+        if (!group) return;
+        const marginX = SVG_W * 0.65 * zoomScale;
+        const marginY = SVG_H * 0.65 * zoomScale;
+        panX = Math.min(marginX, Math.max(-marginX, panX));
+        panY = Math.min(marginY, Math.max(-marginY, panY));
+        group.setAttribute("transform", `translate(${panX.toFixed(1)}, ${panY.toFixed(1)}) scale(${zoomScale.toFixed(3)})`);
+        el.zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+      }
+
+      function resetView() {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        applyTransform();
+      }
+
+      function setZoom(nextScale, anchorX = SVG_W / 2, anchorY = SVG_H / 2) {
+        const clamped = Math.min(2.4, Math.max(0.65, nextScale));
+        if (Math.abs(clamped - 1) < 0.02) {
+          resetView();
+          return;
+        }
+        const ratio = clamped / zoomScale;
+        panX = anchorX - (anchorX - panX) * ratio;
+        panY = anchorY - (anchorY - panY) * ratio;
+        zoomScale = clamped;
+        applyTransform();
+      }
+
+      function hideTooltip() {
+        el.tooltip.classList.remove("is-visible");
+        el.tooltip.setAttribute("aria-hidden", "true");
+      }
+
+      function positionTooltip(clientX, clientY) {
+        const rect = el.viewport.getBoundingClientRect();
+        const tipRect = el.tooltip.getBoundingClientRect();
+        const maxW = tipRect.width || 240;
+        const maxH = tipRect.height || 36;
+        const x = Math.min(Math.max(8, rect.width - maxW - 8), Math.max(8, clientX - rect.left + 12));
+        const y = Math.min(Math.max(8, rect.height - maxH - 8), Math.max(8, clientY - rect.top - maxH - 8));
+        el.tooltip.style.left = `${x}px`;
+        el.tooltip.style.top = `${y}px`;
+      }
+
+      function getPartTip(partId, state) {
+        const tips = {
+          planeA: `Plane a-a: V_a = ${fmt(state.Va, 2)} kN, tau_avg = ${fmt(state.tauA, 2)} kPa`,
+          planeB: `Plane b-b: V_b = ${fmt(state.Vb, 2)} kN, tau_avg = ${fmt(state.tauB, 2)} kPa`,
+          innerMember: `Inner T-Member: P = ${fmt(state.P, 2)} kN, F = ${fmt(state.F, 2)} kN/shoulder`,
+          outerMember: `Outer Member: w = ${fmt(state.w, 0)} mm`,
+          loadP: `Applied Load: P = ${fmt(state.P, 2)} kN`
+        };
+        return tips[partId] || tips.loadP;
+      }
+
+      function syncLayers() {
+        el.layerBtns.forEach((btn) => {
+          const id = btn.dataset.layer;
+          const layer = el.svg.querySelector(`#${id}`);
+          const active = btn.getAttribute("aria-pressed") === "true";
+          if (layer) layer.classList.toggle("layer-hidden", !active);
+        });
       }
 
       function buildSchematic(state) {
@@ -377,126 +600,152 @@
             </marker>
           </defs>
 
-          <rect x="0" y="0" width="640" height="310" fill="url(#benchSurface)" opacity="0.35"/>
-          <ellipse cx="${(xOuterLeft + xInnerEnd) / 2}" cy="${yBot + 14}" rx="${(xInnerEnd - xOuterLeft) * 0.54}" ry="11" fill="url(#floorShadow)"/>
-          <rect x="${xCavityLeft}" y="${yCavityTop}" width="${xHeadRight - xCavityLeft + 2}" height="${yCavityBot - yCavityTop}" fill="url(#cavityShade)" rx="2"/>
+          <g id="panZoomGroup">
+            <rect x="0" y="0" width="640" height="310" fill="url(#benchSurface)" opacity="0.35"/>
+            <ellipse cx="${(xOuterLeft + xInnerEnd) / 2}" cy="${yBot + 14}" rx="${(xInnerEnd - xOuterLeft) * 0.54}" ry="11" fill="url(#floorShadow)"/>
+            <rect x="${xCavityLeft}" y="${yCavityTop}" width="${xHeadRight - xCavityLeft + 2}" height="${yCavityBot - yCavityTop}" fill="url(#cavityShade)" rx="2"/>
 
-          <g class="interactive-el" role="button" tabindex="0" data-part="outerMember" ${sel("outerMember")} filter="url(#timberDepth)">
-            <path d="
-              M ${xOuterLeft} ${yTop}
-              L ${xOuterRight} ${yTop}
-              L ${xOuterRight} ${yStemTop - 6}
-              L ${xHeadRight + 2} ${yStemTop - 6}
-              L ${xHeadRight + 2} ${yCavityTop}
-              L ${xCavityLeft} ${yCavityTop}
-              L ${xCavityLeft} ${yCavityBot}
-              L ${xHeadRight + 2} ${yCavityBot}
-              L ${xHeadRight + 2} ${yStemBot + 6}
-              L ${xOuterRight} ${yStemBot + 6}
-              L ${xOuterRight} ${yBot}
-              L ${xOuterLeft} ${yBot}
-              Z"
-              fill="url(#timberOuterFace)" stroke="#382c1e" stroke-width="2" stroke-linejoin="round"/>
-            <path d="
-              M ${xOuterLeft} ${yTop}
-              L ${xOuterRight} ${yTop}
-              L ${xOuterRight} ${yTop + bevel}
-              L ${xOuterLeft + bevel} ${yTop + bevel}
-              L ${xOuterLeft + bevel} ${yBot - bevel}
-              L ${xOuterLeft} ${yBot}
-              Z"
-              fill="url(#timberOuterBevel)" opacity="0.45"/>
-            <path d="
-              M ${xOuterLeft} ${yTop}
-              L ${xOuterRight} ${yTop}
-              L ${xOuterRight} ${yStemTop - 6}
-              L ${xHeadRight + 2} ${yStemTop - 6}
-              L ${xHeadRight + 2} ${yCavityTop}
-              L ${xCavityLeft} ${yCavityTop}
-              L ${xCavityLeft} ${yCavityBot}
-              L ${xHeadRight + 2} ${yCavityBot}
-              L ${xHeadRight + 2} ${yStemBot + 6}
-              L ${xOuterRight} ${yStemBot + 6}
-              L ${xOuterRight} ${yBot}
-              L ${xOuterLeft} ${yBot}
-              Z"
-              fill="url(#outerGrain)"/>
-            <rect x="${xOuterLeft}" y="${yTop}" width="10" height="${yBot - yTop}" fill="url(#endGrainRings)" opacity="0.65"/>
-            <line x1="${xOuterLeft + 1}" y1="${yBot - 2}" x2="${xOuterRight - 1}" y2="${yBot - 2}" stroke="#2b2015" stroke-width="3" opacity="0.45"/>
+            <g id="layer-members">
+              <g class="interactive-el" role="button" tabindex="0" data-part="outerMember" ${sel("outerMember")} filter="url(#timberDepth)">
+                <path d="
+                  M ${xOuterLeft} ${yTop}
+                  L ${xOuterRight} ${yTop}
+                  L ${xOuterRight} ${yStemTop - 6}
+                  L ${xHeadRight + 2} ${yStemTop - 6}
+                  L ${xHeadRight + 2} ${yCavityTop}
+                  L ${xCavityLeft} ${yCavityTop}
+                  L ${xCavityLeft} ${yCavityBot}
+                  L ${xHeadRight + 2} ${yCavityBot}
+                  L ${xHeadRight + 2} ${yStemBot + 6}
+                  L ${xOuterRight} ${yStemBot + 6}
+                  L ${xOuterRight} ${yBot}
+                  L ${xOuterLeft} ${yBot}
+                  Z"
+                  fill="url(#timberOuterFace)" stroke="#382c1e" stroke-width="2" stroke-linejoin="round"/>
+                <path d="
+                  M ${xOuterLeft} ${yTop}
+                  L ${xOuterRight} ${yTop}
+                  L ${xOuterRight} ${yTop + bevel}
+                  L ${xOuterLeft + bevel} ${yTop + bevel}
+                  L ${xOuterLeft + bevel} ${yBot - bevel}
+                  L ${xOuterLeft} ${yBot}
+                  Z"
+                  fill="url(#timberOuterBevel)" opacity="0.45"/>
+                <path d="
+                  M ${xOuterLeft} ${yTop}
+                  L ${xOuterRight} ${yTop}
+                  L ${xOuterRight} ${yStemTop - 6}
+                  L ${xHeadRight + 2} ${yStemTop - 6}
+                  L ${xHeadRight + 2} ${yCavityTop}
+                  L ${xCavityLeft} ${yCavityTop}
+                  L ${xCavityLeft} ${yCavityBot}
+                  L ${xHeadRight + 2} ${yCavityBot}
+                  L ${xHeadRight + 2} ${yStemBot + 6}
+                  L ${xOuterRight} ${yStemBot + 6}
+                  L ${xOuterRight} ${yBot}
+                  L ${xOuterLeft} ${yBot}
+                  Z"
+                  fill="url(#outerGrain)"/>
+                <rect x="${xOuterLeft}" y="${yTop}" width="10" height="${yBot - yTop}" fill="url(#endGrainRings)" opacity="0.65"/>
+                <line x1="${xOuterLeft + 1}" y1="${yBot - 2}" x2="${xOuterRight - 1}" y2="${yBot - 2}" stroke="#2b2015" stroke-width="3" opacity="0.45"/>
+              </g>
+
+              <g class="interactive-el" role="button" tabindex="0" data-part="innerMember" ${sel("innerMember")} filter="url(#timberDepth)">
+                <path d="
+                  M ${xHeadLeft} ${yHeadTop}
+                  L ${xHeadRight} ${yHeadTop}
+                  L ${xHeadRight} ${yStemTop}
+                  L ${xInnerEnd} ${yStemTop}
+                  L ${xInnerEnd} ${yStemBot}
+                  L ${xHeadRight} ${yStemBot}
+                  L ${xHeadRight} ${yHeadBot}
+                  L ${xHeadLeft} ${yHeadBot}
+                  Z"
+                  fill="url(#timberInnerFace)" stroke="#443524" stroke-width="2" stroke-linejoin="round"/>
+                <path d="
+                  M ${xHeadLeft} ${yHeadTop}
+                  L ${xHeadRight} ${yHeadTop}
+                  L ${xHeadRight} ${yStemTop}
+                  L ${xInnerEnd} ${yStemTop}
+                  L ${xInnerEnd} ${yStemBot}
+                  L ${xHeadRight} ${yStemBot}
+                  L ${xHeadRight} ${yHeadBot}
+                  L ${xHeadLeft} ${yHeadBot}
+                  Z"
+                  fill="url(#innerGrain)"/>
+                <line x1="${xHeadLeft + 2}" y1="${yHeadTop + 2}" x2="${xHeadRight - 2}" y2="${yHeadTop + 2}" stroke="#fff6e5" stroke-width="2" opacity="0.55"/>
+                <line x1="${xHeadRight}" y1="${yStemTop + 2}" x2="${xInnerEnd - 2}" y2="${yStemTop + 2}" stroke="#fff6e5" stroke-width="1.8" opacity="0.48"/>
+                <rect x="${xInnerEnd - 8}" y="${yStemTop}" width="8" height="${yStemBot - yStemTop}" fill="url(#endGrainRings)" opacity="0.6"/>
+              </g>
+
+              <line x1="${xHeadLeft + 2}" y1="${yHeadTop}" x2="${xHeadRight - 2}" y2="${yHeadTop}" stroke="#facc15" stroke-width="2.4" opacity="0.7" filter="url(#bearingGlow)"/>
+              <line x1="${xHeadLeft + 2}" y1="${yHeadBot}" x2="${xHeadRight - 2}" y2="${yHeadBot}" stroke="#facc15" stroke-width="2.4" opacity="0.7" filter="url(#bearingGlow)"/>
+            </g>
+
+            <g id="layer-planes">
+              <g class="interactive-el" role="button" tabindex="0" data-part="planeA" ${sel("planeA")}>
+                <line x1="${xHeadLeft - 10}" y1="${yStemTop}" x2="${xHeadRight + 10}" y2="${yStemTop}" stroke="transparent" stroke-width="14"/>
+                <line x1="${xHeadLeft - 8}" y1="${yStemTop}" x2="${xHeadRight + 6}" y2="${yStemTop}" stroke="#0284c7" stroke-width="3.2" stroke-dasharray="6 3"/>
+                <text x="${xHeadLeft - 16}" y="${yStemTop + 4}" font-size="13" font-weight="700" font-style="italic" fill="#0369a1" text-anchor="end">a</text>
+                <text x="${xHeadRight + 12}" y="${yStemTop + 4}" font-size="13" font-weight="700" font-style="italic" fill="#0369a1" text-anchor="start">a</text>
+                <text x="${(xHeadLeft + xHeadRight) / 2}" y="${yStemTop - 8}" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">${fmt(tauA, 1)} kPa</text>
+              </g>
+
+              <g class="interactive-el" role="button" tabindex="0" data-part="planeB" ${sel("planeB")}>
+                <line x1="${xHeadRight - 8}" y1="${yStemBot + 6}" x2="${xOuterRight + 12}" y2="${yStemBot + 6}" stroke="transparent" stroke-width="14"/>
+                <line x1="${xHeadRight - 4}" y1="${yStemBot + 6}" x2="${xOuterRight + 8}" y2="${yStemBot + 6}" stroke="#eab308" stroke-width="3.2" stroke-dasharray="6 3"/>
+                <text x="${xHeadRight - 8}" y="${yStemBot + 22}" font-size="13" font-weight="700" font-style="italic" fill="#854d0e" text-anchor="end">b</text>
+                <text x="${xOuterRight + 12}" y="${yStemBot + 10}" font-size="13" font-weight="700" font-style="italic" fill="#854d0e" text-anchor="start">b</text>
+                <text x="${(xHeadRight + xOuterRight) / 2}" y="${yStemBot + 24}" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">${fmt(tauB, 1)} kPa</text>
+              </g>
+            </g>
+
+            <g id="layer-loads">
+              <g class="interactive-el" role="button" tabindex="0" data-part="loadP" ${sel("loadP")}>
+                <line x1="${xOuterLeft - 4}" y1="${yMid}" x2="${xOuterLeft - 62}" y2="${yMid}" stroke="url(#forceShaftGrad)" stroke-width="3.4" marker-end="url(#arrowNavy)"/>
+                <text x="${xOuterLeft - 36}" y="${yMid - 12}" font-size="14" font-weight="800" fill="#0a192f" text-anchor="middle">${fmt(P, 2)} kN</text>
+                <line x1="${xInnerEnd + 4}" y1="${yMid}" x2="${xInnerEnd + 62}" y2="${yMid}" stroke="url(#forceShaftGrad)" stroke-width="3.4" marker-end="url(#arrowNavy)"/>
+                <text x="${xInnerEnd + 36}" y="${yMid - 12}" font-size="14" font-weight="800" fill="#0a192f" text-anchor="middle">${fmt(P, 2)} kN</text>
+              </g>
+            </g>
+
+            <g id="layer-dims">
+              <rect x="${xOuterRight - 88}" y="${yTop + 6}" width="80" height="17" rx="4" fill="rgba(10, 25, 47, 0.72)"/>
+              <text x="${xOuterRight - 14}" y="${yTop + 18}" font-size="10.5" font-weight="700" fill="#f8fafc" text-anchor="end">w = ${fmt(w, 0)} mm</text>
+
+              <line x1="${xHeadLeft}" y1="${yHeadBot + 6}" x2="${xHeadLeft}" y2="${dimY + 12}" stroke="#475569" stroke-width="1.2"/>
+              <line x1="${xHeadRight}" y1="${yHeadBot + 6}" x2="${xHeadRight}" y2="${dimY + 12}" stroke="#475569" stroke-width="1.2"/>
+              <line x1="${xOuterRight}" y1="${yBot + 6}" x2="${xOuterRight}" y2="${dimY + 12}" stroke="#475569" stroke-width="1.2"/>
+
+              <line x1="${xHeadLeft + 3}" y1="${dimY}" x2="${xHeadRight - 3}" y2="${dimY}" stroke="#0284c7" stroke-width="1.6" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+              <text x="${(xHeadLeft + xHeadRight) / 2}" y="${dimY + 18}" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">${fmt(La, 3)} m</text>
+
+              <line x1="${xHeadRight + 3}" y1="${dimY}" x2="${xOuterRight - 3}" y2="${dimY}" stroke="#0284c7" stroke-width="1.6" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+              <text x="${(xHeadRight + xOuterRight) / 2}" y="${dimY + 18}" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">${fmt(Lb, 3)} m</text>
+
+              <text x="16" y="26" font-size="12" font-weight="700" fill="#334155">Plan View &bull; Internal Shear Planes</text>
+              <text x="624" y="26" font-size="11.5" font-weight="600" fill="#475569" text-anchor="end">F = ${fmt(F, 2)} kN per shoulder</text>
+            </g>
           </g>
-
-          <g class="interactive-el" role="button" tabindex="0" data-part="innerMember" ${sel("innerMember")} filter="url(#timberDepth)">
-            <path d="
-              M ${xHeadLeft} ${yHeadTop}
-              L ${xHeadRight} ${yHeadTop}
-              L ${xHeadRight} ${yStemTop}
-              L ${xInnerEnd} ${yStemTop}
-              L ${xInnerEnd} ${yStemBot}
-              L ${xHeadRight} ${yStemBot}
-              L ${xHeadRight} ${yHeadBot}
-              L ${xHeadLeft} ${yHeadBot}
-              Z"
-              fill="url(#timberInnerFace)" stroke="#443524" stroke-width="2" stroke-linejoin="round"/>
-            <path d="
-              M ${xHeadLeft} ${yHeadTop}
-              L ${xHeadRight} ${yHeadTop}
-              L ${xHeadRight} ${yStemTop}
-              L ${xInnerEnd} ${yStemTop}
-              L ${xInnerEnd} ${yStemBot}
-              L ${xHeadRight} ${yStemBot}
-              L ${xHeadRight} ${yHeadBot}
-              L ${xHeadLeft} ${yHeadBot}
-              Z"
-              fill="url(#innerGrain)"/>
-            <line x1="${xHeadLeft + 2}" y1="${yHeadTop + 2}" x2="${xHeadRight - 2}" y2="${yHeadTop + 2}" stroke="#fff6e5" stroke-width="2" opacity="0.55"/>
-            <line x1="${xHeadRight}" y1="${yStemTop + 2}" x2="${xInnerEnd - 2}" y2="${yStemTop + 2}" stroke="#fff6e5" stroke-width="1.8" opacity="0.48"/>
-            <rect x="${xInnerEnd - 8}" y="${yStemTop}" width="8" height="${yStemBot - yStemTop}" fill="url(#endGrainRings)" opacity="0.6"/>
-          </g>
-
-          <line x1="${xHeadLeft + 2}" y1="${yHeadTop}" x2="${xHeadRight - 2}" y2="${yHeadTop}" stroke="#facc15" stroke-width="2.4" opacity="0.7" filter="url(#bearingGlow)"/>
-          <line x1="${xHeadLeft + 2}" y1="${yHeadBot}" x2="${xHeadRight - 2}" y2="${yHeadBot}" stroke="#facc15" stroke-width="2.4" opacity="0.7" filter="url(#bearingGlow)"/>
-
-          <g class="interactive-el" role="button" tabindex="0" data-part="planeA" ${sel("planeA")}>
-            <line x1="${xHeadLeft - 10}" y1="${yStemTop}" x2="${xHeadRight + 10}" y2="${yStemTop}" stroke="transparent" stroke-width="14"/>
-            <line x1="${xHeadLeft - 8}" y1="${yStemTop}" x2="${xHeadRight + 6}" y2="${yStemTop}" stroke="#0284c7" stroke-width="3.2" stroke-dasharray="6 3"/>
-            <text x="${xHeadLeft - 16}" y="${yStemTop + 4}" font-size="13" font-weight="700" font-style="italic" fill="#0369a1" text-anchor="end">a</text>
-            <text x="${xHeadRight + 12}" y="${yStemTop + 4}" font-size="13" font-weight="700" font-style="italic" fill="#0369a1" text-anchor="start">a</text>
-            <text x="${(xHeadLeft + xHeadRight) / 2}" y="${yStemTop - 8}" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">${fmt(tauA, 1)} kPa</text>
-          </g>
-
-          <g class="interactive-el" role="button" tabindex="0" data-part="planeB" ${sel("planeB")}>
-            <line x1="${xHeadRight - 8}" y1="${yStemBot + 6}" x2="${xOuterRight + 12}" y2="${yStemBot + 6}" stroke="transparent" stroke-width="14"/>
-            <line x1="${xHeadRight - 4}" y1="${yStemBot + 6}" x2="${xOuterRight + 8}" y2="${yStemBot + 6}" stroke="#eab308" stroke-width="3.2" stroke-dasharray="6 3"/>
-            <text x="${xHeadRight - 8}" y="${yStemBot + 22}" font-size="13" font-weight="700" font-style="italic" fill="#854d0e" text-anchor="end">b</text>
-            <text x="${xOuterRight + 12}" y="${yStemBot + 10}" font-size="13" font-weight="700" font-style="italic" fill="#854d0e" text-anchor="start">b</text>
-            <text x="${(xHeadRight + xOuterRight) / 2}" y="${yStemBot + 24}" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">${fmt(tauB, 1)} kPa</text>
-          </g>
-
-          <g class="interactive-el" role="button" tabindex="0" data-part="loadP" ${sel("loadP")}>
-            <line x1="${xOuterLeft - 4}" y1="${yMid}" x2="${xOuterLeft - 62}" y2="${yMid}" stroke="url(#forceShaftGrad)" stroke-width="3.4" marker-end="url(#arrowNavy)"/>
-            <text x="${xOuterLeft - 36}" y="${yMid - 12}" font-size="14" font-weight="800" fill="#0a192f" text-anchor="middle">${fmt(P, 2)} kN</text>
-            <line x1="${xInnerEnd + 4}" y1="${yMid}" x2="${xInnerEnd + 62}" y2="${yMid}" stroke="url(#forceShaftGrad)" stroke-width="3.4" marker-end="url(#arrowNavy)"/>
-            <text x="${xInnerEnd + 36}" y="${yMid - 12}" font-size="14" font-weight="800" fill="#0a192f" text-anchor="middle">${fmt(P, 2)} kN</text>
-          </g>
-
-          <rect x="${xOuterRight - 88}" y="${yTop + 6}" width="80" height="17" rx="4" fill="rgba(10, 25, 47, 0.72)"/>
-          <text x="${xOuterRight - 14}" y="${yTop + 18}" font-size="10.5" font-weight="700" fill="#f8fafc" text-anchor="end">w = ${fmt(w, 0)} mm</text>
-
-          <line x1="${xHeadLeft}" y1="${yHeadBot + 6}" x2="${xHeadLeft}" y2="${dimY + 12}" stroke="#475569" stroke-width="1.2"/>
-          <line x1="${xHeadRight}" y1="${yHeadBot + 6}" x2="${xHeadRight}" y2="${dimY + 12}" stroke="#475569" stroke-width="1.2"/>
-          <line x1="${xOuterRight}" y1="${yBot + 6}" x2="${xOuterRight}" y2="${dimY + 12}" stroke="#475569" stroke-width="1.2"/>
-
-          <line x1="${xHeadLeft + 3}" y1="${dimY}" x2="${xHeadRight - 3}" y2="${dimY}" stroke="#0284c7" stroke-width="1.6" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
-          <text x="${(xHeadLeft + xHeadRight) / 2}" y="${dimY + 18}" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">${fmt(La, 3)} m</text>
-
-          <line x1="${xHeadRight + 3}" y1="${dimY}" x2="${xOuterRight - 3}" y2="${dimY}" stroke="#0284c7" stroke-width="1.6" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
-          <text x="${(xHeadRight + xOuterRight) / 2}" y="${dimY + 18}" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">${fmt(Lb, 3)} m</text>
-
-          <text x="16" y="26" font-size="12" font-weight="700" fill="#334155">Plan View • Internal Shear Planes</text>
-          <text x="624" y="26" font-size="11.5" font-weight="600" fill="#475569" text-anchor="end">F = ${fmt(F, 2)} kN per shoulder</text>
         `;
 
-        bindActivation(el.svg.querySelectorAll(".interactive-el"), selectPart);
+        applyTransform();
+        syncLayers();
+
+        const parts = el.svg.querySelectorAll(".interactive-el");
+        bindActivation(parts, selectPart);
+        parts.forEach((node) => {
+          const partId = node.dataset.part;
+          node.addEventListener("pointerenter", (e) => {
+            el.tooltip.textContent = getPartTip(partId, state);
+            el.tooltip.classList.add("is-visible");
+            el.tooltip.setAttribute("aria-hidden", "false");
+            positionTooltip(e.clientX, e.clientY);
+          });
+          node.addEventListener("pointermove", (e) => positionTooltip(e.clientX, e.clientY));
+          node.addEventListener("pointerleave", hideTooltip);
+          node.addEventListener("pointercancel", hideTooltip);
+        });
       }
 
       function updateCallout(state) {
@@ -607,25 +856,25 @@
         buildStressElements(state);
 
         el.metrics.innerHTML = String.raw`
-          <div class="metric-card">
-            <div class="metric-label">Shoulder Force, $F$</div>
-            <div class="metric-value">$${fmt(F, 2)}\text{ kN}$</div>
-            <div class="metric-sub">$\leftarrow$ per shoulder</div>
+          <div class="result-box">
+            <span class="result-label">Shoulder Force, $F$</span>
+            <strong class="result-value">$${fmt(F, 2)}\text{ kN}$</strong>
+            <span class="result-note">$\leftarrow$ per shoulder</span>
           </div>
-          <div class="metric-card">
-            <div class="metric-label">Shear Forces, $V_a = V_b$</div>
-            <div class="metric-value">$${fmt(Va, 2)}\text{ kN}$</div>
-            <div class="metric-sub">$V_a \rightarrow$ &bull; $V_b \leftarrow$</div>
+          <div class="result-box">
+            <span class="result-label">Shear Forces, $V_a = V_b$</span>
+            <strong class="result-value">$${fmt(Va, 2)}\text{ kN}$</strong>
+            <span class="result-note">$V_a \rightarrow$ &bull; $V_b \leftarrow$</span>
           </div>
-          <div class="metric-card">
-            <div class="metric-label">Plane $a\text{--}a$, $(\tau_a)_{\text{avg}}$</div>
-            <div class="metric-value">$${fmt(tauA, 2)}\text{ kPa}$</div>
-            <div class="metric-sub">$A_a = ${fmt(Aa * 1e6, 0)}\text{ mm}^2$</div>
+          <div class="result-box">
+            <span class="result-label">Plane $a\text{--}a$, $(\tau_a)_{\text{avg}}$</span>
+            <strong class="result-value">$${fmt(tauA, 2)}\text{ kPa}$</strong>
+            <span class="result-note">$A_a = ${fmt(Aa * 1e6, 0)}\text{ mm}^2$</span>
           </div>
-          <div class="metric-card">
-            <div class="metric-label">Plane $b\text{--}b$, $(\tau_b)_{\text{avg}}$</div>
-            <div class="metric-value">$${fmt(tauB, 2)}\text{ kPa}$</div>
-            <div class="metric-sub">$A_b = ${fmt(Ab * 1e6, 0)}\text{ mm}^2$</div>
+          <div class="result-box">
+            <span class="result-label">Plane $b\text{--}b$, $(\tau_b)_{\text{avg}}$</span>
+            <strong class="result-value">$${fmt(tauB, 2)}\text{ kPa}$</strong>
+            <span class="result-note">$A_b = ${fmt(Ab * 1e6, 0)}\text{ mm}^2$</span>
           </div>
         `;
 
@@ -647,6 +896,64 @@
           el.inputLb.value = p.Lb;
           calculate();
         });
+      });
+
+      el.layerBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.getAttribute("aria-pressed") !== "true";
+          btn.setAttribute("aria-pressed", String(next));
+          btn.classList.toggle("is-active", next);
+          syncLayers();
+        });
+      });
+
+      el.zoomInBtn.addEventListener("click", () => setZoom(zoomScale + 0.15));
+      el.zoomOutBtn.addEventListener("click", () => setZoom(zoomScale - 0.15));
+      el.zoomResetBtn.addEventListener("click", resetView);
+      el.resetSelectionBtn.addEventListener("click", resetView);
+
+      el.viewport.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const rect = el.viewport.getBoundingClientRect();
+        const svgX = ((e.clientX - rect.left) / rect.width) * SVG_W;
+        const svgY = ((e.clientY - rect.top) / rect.height) * SVG_H;
+        setZoom(zoomScale + (e.deltaY < 0 ? 0.12 : -0.12), svgX, svgY);
+      }, { passive: false });
+
+      el.viewport.addEventListener("dblclick", (e) => {
+        if (!e.target.closest(".interactive-el")) resetView();
+      });
+
+      el.viewport.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".interactive-el")) return;
+        hideTooltip();
+        isPanning = true;
+        const scale = SVG_W / el.viewport.getBoundingClientRect().width;
+        panStartX = e.clientX * scale - panX;
+        panStartY = e.clientY * scale - panY;
+        el.viewport.classList.add("is-panning");
+        el.viewport.setPointerCapture(e.pointerId);
+      });
+
+      el.viewport.addEventListener("pointermove", (e) => {
+        if (!isPanning) return;
+        const scale = SVG_W / el.viewport.getBoundingClientRect().width;
+        panX = e.clientX * scale - panStartX;
+        panY = e.clientY * scale - panStartY;
+        applyTransform();
+      });
+
+      const stopPan = () => {
+        if (!isPanning) return;
+        isPanning = false;
+        el.viewport.classList.remove("is-panning");
+      };
+      el.viewport.addEventListener("pointerup", stopPan);
+      el.viewport.addEventListener("pointercancel", stopPan);
+      el.viewport.addEventListener("lostpointercapture", stopPan);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") resetView();
       });
 
       bindActivation(el.partChips, selectPart);
