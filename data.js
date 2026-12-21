@@ -269,6 +269,14 @@ const SOLVERS_DATA = [
     summary: "Interactive solver computing support reactions, compatibility, and gap closure for a steel rod fixed at one end.",
     url: "solvers/pssom-13.html",
     openInNewTab: false
+  },
+  {
+    id: "pssom-14",
+    course: "strength",
+    title: "Composite Aluminum Post with Brass Core: Axial Stress & Compatibility Solver",
+    summary: "Interactive solver computing load sharing, axial shortening, and average compressive stresses in concentric aluminum-brass posts with step-by-step derivations.",
+    url: "solvers/pssom-14.html",
+    openInNewTab: false
   }
 ];
 
