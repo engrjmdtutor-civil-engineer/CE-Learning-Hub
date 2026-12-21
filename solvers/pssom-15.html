@@ -361,13 +361,15 @@
       position: relative;
       width: 100%;
       height: 410px;
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(241, 245, 249, 0.85) 65%, rgba(226, 232, 240, 0.95) 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       cursor: grab;
       touch-action: none;
       user-select: none;
+      box-shadow: inset 0 2px 10px rgba(10, 25, 47, 0.05);
     }
 
     .svg-viewport.is-panning {
@@ -391,17 +393,17 @@
 
     .svg-interactive:hover,
     .svg-interactive:focus-visible {
-      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.9));
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.92));
     }
 
     .svg-interactive.is-active {
-      filter: drop-shadow(0 0 8px rgba(30, 86, 160, 0.85));
+      filter: drop-shadow(0 0 8px rgba(30, 86, 160, 0.88));
     }
 
     .svg-label-halo {
       paint-order: stroke fill;
-      stroke: rgba(255, 255, 255, 0.92);
-      stroke-width: 3.5px;
+      stroke: rgba(255, 255, 255, 0.95);
+      stroke-width: 3.6px;
       stroke-linejoin: round;
       font-variant-numeric: tabular-nums;
     }
@@ -831,30 +833,76 @@
           <div class="schematic-tooltip" id="schematicTooltip" role="tooltip"></div>
           <svg id="assemblySvg" viewBox="0 0 640 420" role="img" aria-label="Schematic of three vertical steel bars AB, CD, and EF supporting rigid beam ACE with applied downward load P and kinematic displacement profile A'C'E'">
             <defs>
+              <!-- Concrete ceiling & aggregate texture -->
               <linearGradient id="ceilingGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#64748b" />
-              </linearGradient>
-              <pattern id="ceilingHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="10" stroke="#334155" stroke-width="1.5" opacity="0.45" />
-              </pattern>
-              <linearGradient id="steelBarGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#1e3a5f" />
-                <stop offset="45%" stop-color="#60a5fa" />
-                <stop offset="100%" stop-color="#0f2942" />
-              </linearGradient>
-              <linearGradient id="rigidBeamGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#334155" />
-                <stop offset="35%" stop-color="#94a3b8" />
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="28%" stop-color="#94a3b8" />
+                <stop offset="82%" stop-color="#475569" />
                 <stop offset="100%" stop-color="#1e293b" />
               </linearGradient>
-              <linearGradient id="compatFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.14" />
-                <stop offset="100%" stop-color="#facc15" stop-opacity="0.34" />
+              <pattern id="ceilingHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+                <line x1="0" y1="0" x2="0" y2="12" stroke="#0f172a" stroke-width="1.35" opacity="0.32" />
+                <circle cx="4" cy="6" r="0.8" fill="#f8fafc" opacity="0.35" />
+                <circle cx="9" cy="2" r="0.7" fill="#0f172a" opacity="0.28" />
+              </pattern>
+
+              <!-- Brushed cylindrical A992 steel bar gradients -->
+              <linearGradient id="steelBarGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0b1d33" />
+                <stop offset="22%" stop-color="#3b82f6" />
+                <stop offset="44%" stop-color="#dbeafe" />
+                <stop offset="66%" stop-color="#1e56a0" />
+                <stop offset="100%" stop-color="#071324" />
               </linearGradient>
-              <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="125%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0a192f" flood-opacity="0.18" />
+
+              <!-- Gusset / clevis bracket metallic finish -->
+              <linearGradient id="bracketGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#94a3b8" />
+                <stop offset="45%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+
+              <!-- 3D beveled rigid member ACE -->
+              <linearGradient id="rigidBeamGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="16%" stop-color="#cbd5e1" />
+                <stop offset="32%" stop-color="#475569" />
+                <stop offset="82%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#0a192f" />
+              </linearGradient>
+
+              <!-- Brass / machined pin bushing -->
+              <radialGradient id="pinGrad" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#fef9c3" />
+                <stop offset="55%" stop-color="#facc15" />
+                <stop offset="100%" stop-color="#a16207" />
+              </radialGradient>
+
+              <!-- Crimson tension/load gradient -->
+              <linearGradient id="loadRedGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#991b1b" />
+                <stop offset="45%" stop-color="#ef4444" />
+                <stop offset="100%" stop-color="#7f1d1d" />
+              </linearGradient>
+
+              <!-- Compatibility wedge gradient -->
+              <linearGradient id="compatFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e56a0" stop-opacity="0.16" />
+                <stop offset="65%" stop-color="#60a5fa" stop-opacity="0.12" />
+                <stop offset="100%" stop-color="#facc15" stop-opacity="0.38" />
+              </linearGradient>
+
+              <!-- Depth shadows -->
+              <filter id="dropShadow" x="-12%" y="-12%" width="124%" height="135%">
+                <feDropShadow dx="0" dy="3.5" stdDeviation="2.8" flood-color="#0a192f" flood-opacity="0.24" />
               </filter>
+              <filter id="ceilingShadow" x="-4%" y="-10%" width="108%" height="160%">
+                <feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#0a192f" flood-opacity="0.22" />
+              </filter>
+              <filter id="pinShadow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#0a192f" flood-opacity="0.45" />
+              </filter>
+
               <marker id="arrowLoad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626" />
               </marker>
@@ -869,18 +917,30 @@
             <g id="panZoomGroup">
               <!-- LAYER 1: STRUCTURE & BARS -->
               <g id="layer-structure">
-                <!-- Overhead Fixed Ceiling -->
-                <rect x="65" y="16" width="490" height="16" rx="2" fill="url(#ceilingGrad)" stroke="#334155" stroke-width="1.2" />
-                <rect x="65" y="16" width="490" height="16" rx="2" fill="url(#ceilingHatch)" />
+                <!-- Overhead Fixed Concrete Support -->
+                <g filter="url(#ceilingShadow)">
+                  <rect x="65" y="16" width="490" height="16" rx="2" fill="url(#ceilingGrad)" stroke="#0f172a" stroke-width="1.2" />
+                  <rect x="65" y="16" width="490" height="16" rx="2" fill="url(#ceilingHatch)" />
+                  <line x1="66" y1="17.2" x2="554" y2="17.2" stroke="#f8fafc" stroke-width="1" opacity="0.65" />
+                  <!-- Anchor plates under ceiling -->
+                  <rect x="112" y="31" width="22" height="3.5" rx="1" fill="#334155" />
+                  <rect x="289" y="31" width="22" height="3.5" rx="1" fill="#334155" />
+                  <rect x="466" y="31" width="22" height="3.5" rx="1" fill="#334155" />
+                </g>
 
                 <!-- Bar AB (Left) -->
                 <g id="el-bar-ab" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="barAB">
                   <rect x="115" y="42" width="16" height="148" fill="transparent" />
-                  <polygon points="114,32 132,32 128,46 118,46" fill="#475569" stroke="#0f172a" stroke-width="1" />
-                  <polygon points="118,176 128,176 132,190 114,190" fill="#475569" stroke="#0f172a" stroke-width="1" />
+                  <polygon points="114,32 132,32 128,46 118,46" fill="url(#bracketGrad)" stroke="#0f172a" stroke-width="1" />
+                  <polygon points="118,176 128,176 132,190 114,190" fill="url(#bracketGrad)" stroke="#0f172a" stroke-width="1" />
                   <rect id="barAbRect" x="119" y="45" width="8" height="132" fill="url(#steelBarGrad)" stroke="#0a192f" stroke-width="1" />
-                  <circle cx="123" cy="43" r="2.6" fill="#facc15" stroke="#0a192f" stroke-width="1" />
-                  <circle cx="123" cy="179" r="2.6" fill="#facc15" stroke="#0a192f" stroke-width="1" />
+                  <!-- Subtle collar rings -->
+                  <line x1="118" y1="53" x2="128" y2="53" stroke="#0f172a" stroke-width="0.8" opacity="0.45" />
+                  <line x1="118" y1="169" x2="128" y2="169" stroke="#0f172a" stroke-width="0.8" opacity="0.45" />
+                  <circle cx="123" cy="43" r="3" fill="url(#pinGrad)" stroke="#0a192f" stroke-width="1" filter="url(#pinShadow)" />
+                  <circle cx="123" cy="43" r="1" fill="#0a192f" opacity="0.65" />
+                  <circle cx="123" cy="179" r="3" fill="url(#pinGrad)" stroke="#0a192f" stroke-width="1" filter="url(#pinShadow)" />
+                  <circle cx="123" cy="179" r="1" fill="#0a192f" opacity="0.65" />
                   <text x="108" y="47" text-anchor="end" font-size="12.5" font-weight="800" fill="#0a192f" class="svg-label-halo">B</text>
                   <text x="108" y="183" text-anchor="end" font-size="12.5" font-weight="800" fill="#0a192f" class="svg-label-halo">A</text>
                 </g>
@@ -888,11 +948,15 @@
                 <!-- Bar CD (Center) -->
                 <g id="el-bar-cd" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="barCD">
                   <rect x="292" y="42" width="16" height="148" fill="transparent" />
-                  <polygon points="291,32 309,32 305,46 295,46" fill="#475569" stroke="#0f172a" stroke-width="1" />
-                  <polygon points="295,176 305,176 309,190 291,190" fill="#475569" stroke="#0f172a" stroke-width="1" />
+                  <polygon points="291,32 309,32 305,46 295,46" fill="url(#bracketGrad)" stroke="#0f172a" stroke-width="1" />
+                  <polygon points="295,176 305,176 309,190 291,190" fill="url(#bracketGrad)" stroke="#0f172a" stroke-width="1" />
                   <rect id="barCdRect" x="297" y="45" width="6" height="132" fill="url(#steelBarGrad)" stroke="#0a192f" stroke-width="1" />
-                  <circle cx="300" cy="43" r="2.6" fill="#facc15" stroke="#0a192f" stroke-width="1" />
-                  <circle cx="300" cy="179" r="2.6" fill="#facc15" stroke="#0a192f" stroke-width="1" />
+                  <line x1="296" y1="53" x2="304" y2="53" stroke="#0f172a" stroke-width="0.8" opacity="0.45" />
+                  <line x1="296" y1="169" x2="304" y2="169" stroke="#0f172a" stroke-width="0.8" opacity="0.45" />
+                  <circle cx="300" cy="43" r="3" fill="url(#pinGrad)" stroke="#0a192f" stroke-width="1" filter="url(#pinShadow)" />
+                  <circle cx="300" cy="43" r="1" fill="#0a192f" opacity="0.65" />
+                  <circle cx="300" cy="179" r="3" fill="url(#pinGrad)" stroke="#0a192f" stroke-width="1" filter="url(#pinShadow)" />
+                  <circle cx="300" cy="179" r="1" fill="#0a192f" opacity="0.65" />
                   <text x="285" y="47" text-anchor="end" font-size="12.5" font-weight="800" fill="#0a192f" class="svg-label-halo">D</text>
                   <text x="285" y="183" text-anchor="end" font-size="12.5" font-weight="800" fill="#0a192f" class="svg-label-halo">C</text>
                 </g>
@@ -900,11 +964,15 @@
                 <!-- Bar EF (Right) -->
                 <g id="el-bar-ef" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="barEF">
                   <rect x="469" y="42" width="16" height="148" fill="transparent" />
-                  <polygon points="468,32 486,32 482,46 472,46" fill="#475569" stroke="#0f172a" stroke-width="1" />
-                  <polygon points="472,176 482,176 486,190 468,190" fill="#475569" stroke="#0f172a" stroke-width="1" />
+                  <polygon points="468,32 486,32 482,46 472,46" fill="url(#bracketGrad)" stroke="#0f172a" stroke-width="1" />
+                  <polygon points="472,176 482,176 486,190 468,190" fill="url(#bracketGrad)" stroke="#0f172a" stroke-width="1" />
                   <rect id="barEfRect" x="473" y="45" width="8" height="132" fill="url(#steelBarGrad)" stroke="#0a192f" stroke-width="1" />
-                  <circle cx="477" cy="43" r="2.6" fill="#facc15" stroke="#0a192f" stroke-width="1" />
-                  <circle cx="477" cy="179" r="2.6" fill="#facc15" stroke="#0a192f" stroke-width="1" />
+                  <line x1="472" y1="53" x2="482" y2="53" stroke="#0f172a" stroke-width="0.8" opacity="0.45" />
+                  <line x1="472" y1="169" x2="482" y2="169" stroke="#0f172a" stroke-width="0.8" opacity="0.45" />
+                  <circle cx="477" cy="43" r="3" fill="url(#pinGrad)" stroke="#0a192f" stroke-width="1" filter="url(#pinShadow)" />
+                  <circle cx="477" cy="43" r="1" fill="#0a192f" opacity="0.65" />
+                  <circle cx="477" cy="179" r="3" fill="url(#pinGrad)" stroke="#0a192f" stroke-width="1" filter="url(#pinShadow)" />
+                  <circle cx="477" cy="179" r="1" fill="#0a192f" opacity="0.65" />
                   <text x="462" y="47" text-anchor="end" font-size="12.5" font-weight="800" fill="#0a192f" class="svg-label-halo">F</text>
                   <text x="462" y="183" text-anchor="end" font-size="12.5" font-weight="800" fill="#0a192f" class="svg-label-halo">E</text>
                 </g>
@@ -912,7 +980,13 @@
                 <!-- Rigid Horizontal Member ACE -->
                 <g id="el-rigid-beam" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="rigidBeam" filter="url(#dropShadow)">
                   <rect x="98" y="190" width="404" height="22" rx="3" fill="url(#rigidBeamGrad)" stroke="#0a192f" stroke-width="1.4" />
-                  <line x1="100" y1="194" x2="500" y2="194" stroke="#e2e8f0" stroke-width="1" opacity="0.65" />
+                  <line x1="100" y1="192.2" x2="500" y2="192.2" stroke="#f8fafc" stroke-width="1.2" opacity="0.72" />
+                  <line x1="100" y1="210.4" x2="500" y2="210.4" stroke="#020617" stroke-width="1" opacity="0.55" />
+                  <!-- Machined bolt heads along flange -->
+                  <circle cx="107" cy="201" r="2.2" fill="#94a3b8" stroke="#0a192f" stroke-width="0.7" />
+                  <circle cx="123" cy="201" r="2.2" fill="#94a3b8" stroke="#0a192f" stroke-width="0.7" />
+                  <circle cx="300" cy="201" r="2.2" fill="#94a3b8" stroke="#0a192f" stroke-width="0.7" />
+                  <circle cx="477" cy="201" r="2.2" fill="#94a3b8" stroke="#0a192f" stroke-width="0.7" />
                   <text x="494" y="205" text-anchor="end" font-size="10.5" font-weight="800" fill="#facc15" letter-spacing="0.06em">RIGID MEMBER ACE</text>
                 </g>
               </g>
@@ -920,26 +994,26 @@
               <!-- LAYER 2: APPLIED LOAD & BAR FORCE ARROWS -->
               <g id="layer-loads">
                 <g id="forceTagA">
-                  <line id="forceArrowA" x1="138" y1="126" x2="138" y2="88" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowForceUp)" />
+                  <line id="forceArrowA" x1="138" y1="126" x2="138" y2="88" stroke="#1e56a0" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowForceUp)" />
                   <text id="forceLabelA" x="145" y="110" font-size="11.5" font-weight="800" fill="#1e56a0" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan dy="3" font-size="8.5" class="svg-var">A</tspan><tspan dy="-3"> = 9.52 kN</tspan></text>
                 </g>
                 <g id="forceTagC">
-                  <line id="forceArrowC" x1="315" y1="126" x2="315" y2="88" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowForceUp)" />
+                  <line id="forceArrowC" x1="315" y1="126" x2="315" y2="88" stroke="#1e56a0" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowForceUp)" />
                   <text id="forceLabelC" x="322" y="110" font-size="11.5" font-weight="800" fill="#1e56a0" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan dy="3" font-size="8.5" class="svg-var">C</tspan><tspan dy="-3"> = 3.46 kN</tspan></text>
                 </g>
                 <g id="forceTagE">
-                  <line id="forceArrowE" x1="492" y1="126" x2="492" y2="88" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowForceUp)" />
+                  <line id="forceArrowE" x1="492" y1="126" x2="492" y2="88" stroke="#1e56a0" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowForceUp)" />
                   <text id="forceLabelE" x="499" y="110" font-size="11.5" font-weight="800" fill="#1e56a0" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan dy="3" font-size="8.5" class="svg-var">E</tspan><tspan dy="-3"> = 2.02 kN</tspan></text>
                 </g>
 
                 <!-- Applied Load P Group (Dynamic X Position) -->
-                <g id="el-load-p" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="loadP" transform="translate(211.5, 212)">
+                <g id="el-load-p" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="loadP" transform="translate(211.5, 212)" filter="url(#dropShadow)">
                   <rect x="-24" y="0" width="48" height="72" fill="transparent" />
-                  <polygon points="-7,0 7,0 4,11 -4,11" fill="#475569" stroke="#0f172a" stroke-width="1" />
-                  <circle cx="0" cy="8" r="2.2" fill="#facc15" stroke="#0f172a" stroke-width="0.9" />
-                  <ellipse cx="0" cy="16" rx="3" ry="5" fill="none" stroke="#334155" stroke-width="1.6" />
-                  <ellipse cx="0" cy="23" rx="3" ry="5" fill="none" stroke="#334155" stroke-width="1.6" />
-                  <line id="loadArrowLine" x1="0" y1="28" x2="0" y2="66" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowLoad)" />
+                  <polygon points="-7,0 7,0 4,11 -4,11" fill="url(#bracketGrad)" stroke="#0f172a" stroke-width="1" />
+                  <circle cx="0" cy="8" r="2.4" fill="url(#pinGrad)" stroke="#0a192f" stroke-width="0.9" />
+                  <ellipse cx="0" cy="16" rx="3.3" ry="5.2" fill="none" stroke="#1e293b" stroke-width="2" />
+                  <ellipse cx="0" cy="23" rx="3.3" ry="5.2" fill="none" stroke="#1e293b" stroke-width="2" />
+                  <line id="loadArrowLine" x1="0" y1="28" x2="0" y2="66" stroke="url(#loadRedGrad)" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrowLoad)" />
                   <text id="loadPLabel" x="10" y="55" font-size="12.5" font-weight="800" fill="#dc2626" class="svg-label-halo"><tspan class="svg-var">P</tspan> = 15.00 kN</text>
                 </g>
               </g>
@@ -969,17 +1043,17 @@
                   <rect x="108" y="318" width="386" height="88" fill="transparent" />
                   <text x="123" y="326" font-size="10.5" font-weight="800" fill="#1e56a0" letter-spacing="0.04em">EXAGGERATED RIGID-BODY DISPLACEMENT PROFILE (A'C'E')</text>
                   <polygon id="compatPoly" points="123,336 477,336 477,348 123,392" fill="url(#compatFill)" />
-                  <line x1="123" y1="336" x2="477" y2="336" stroke="#0f172a" stroke-width="1.8" />
-                  <line id="deformedLine" x1="123" y1="392" x2="477" y2="348" stroke="#1e56a0" stroke-width="2.4" />
+                  <line x1="123" y1="336" x2="477" y2="336" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="6,3" opacity="0.7" />
+                  <line id="deformedLine" x1="123" y1="392" x2="477" y2="348" stroke="#1e56a0" stroke-width="2.6" stroke-linecap="round" filter="url(#dropShadow)" />
                   <line id="deltaLineA" x1="123" y1="336" x2="123" y2="392" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2" />
                   <line id="deltaLineC" x1="300" y1="336" x2="300" y2="370" stroke="#1e56a0" stroke-width="1.8" stroke-dasharray="3,2" />
                   <line id="deltaLineE" x1="477" y1="336" x2="477" y2="348" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="3,2" />
                   <circle cx="123" cy="336" r="2.8" fill="#0f172a" />
                   <circle cx="300" cy="336" r="2.8" fill="#0f172a" />
                   <circle cx="477" cy="336" r="2.8" fill="#0f172a" />
-                  <circle id="nodeAp" cx="123" cy="392" r="3.2" fill="#dc2626" />
-                  <circle id="nodeCp" cx="300" cy="370" r="3.2" fill="#1e56a0" />
-                  <circle id="nodeEp" cx="477" cy="348" r="3.2" fill="#0f766e" />
+                  <circle id="nodeAp" cx="123" cy="392" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" />
+                  <circle id="nodeCp" cx="300" cy="370" r="3.6" fill="#1e56a0" stroke="#ffffff" stroke-width="1.2" />
+                  <circle id="nodeEp" cx="477" cy="348" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.2" />
                   <text id="labelDeltaA" x="116" y="372" text-anchor="end" font-size="11" font-weight="800" fill="#dc2626" class="svg-label-halo"><tspan class="svg-var">&delta;</tspan><tspan dy="3" font-size="8.5" class="svg-var">A</tspan><tspan dy="-3"> = 0.476 mm</tspan></text>
                   <text id="labelDeltaC" x="307" y="362" font-size="11" font-weight="800" fill="#1e56a0" class="svg-label-halo"><tspan class="svg-var">&delta;</tspan><tspan dy="3" font-size="8.5" class="svg-var">C</tspan><tspan dy="-3"> = 0.288 mm</tspan></text>
                   <text id="labelDeltaE" x="484" y="347" font-size="11" font-weight="800" fill="#0f766e" class="svg-label-halo"><tspan class="svg-var">&delta;</tspan><tspan dy="3" font-size="8.5" class="svg-var">E</tspan><tspan dy="-3"> = 0.101 mm</tspan></text>
