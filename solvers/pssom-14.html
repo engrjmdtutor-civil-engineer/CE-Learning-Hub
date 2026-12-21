@@ -799,22 +799,51 @@
           <div class="schematic-tooltip" id="schematicTooltip" role="tooltip" aria-hidden="true"></div>
           <svg id="postSvg" viewBox="0 0 680 410" role="img" aria-label="Composite aluminum post with brass core showing axial load, base reactions, height dimension, and concentric cross-section">
             <defs>
+              <linearGradient id="panelBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#f8fafc" />
+              </linearGradient>
               <linearGradient id="aluGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#64748b" />
-                <stop offset="30%" stop-color="#e2e8f0" />
-                <stop offset="72%" stop-color="#94a3b8" />
-                <stop offset="100%" stop-color="#334155" />
+                <stop offset="0%" stop-color="#475569" />
+                <stop offset="16%" stop-color="#cbd5e1" />
+                <stop offset="34%" stop-color="#f1f5f9" />
+                <stop offset="56%" stop-color="#94a3b8" />
+                <stop offset="84%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#1e293b" />
               </linearGradient>
               <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#b45309" />
-                <stop offset="40%" stop-color="#fcd34d" />
-                <stop offset="100%" stop-color="#78350f" />
+                <stop offset="0%" stop-color="#78350f" />
+                <stop offset="22%" stop-color="#d97706" />
+                <stop offset="46%" stop-color="#fef08a" />
+                <stop offset="74%" stop-color="#b45309" />
+                <stop offset="100%" stop-color="#451a03" />
               </linearGradient>
-              <pattern id="baseHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.6" />
+              <linearGradient id="capGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#334155" />
+                <stop offset="30%" stop-color="#0f2942" />
+                <stop offset="100%" stop-color="#061220" />
+              </linearGradient>
+              <linearGradient id="foundationRimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+              <pattern id="aluGrain" width="4" height="24" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="24" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1" />
+                <line x1="2.5" y1="0" x2="2.5" y2="24" stroke="#0f172a" stroke-opacity="0.08" stroke-width="0.7" />
               </pattern>
-              <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0a192f" flood-opacity="0.16" />
+              <pattern id="brassGrain" width="3.5" height="20" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="20" stroke="#fef9c3" stroke-opacity="0.12" stroke-width="0.8" />
+                <line x1="2" y1="0" x2="2" y2="20" stroke="#451a03" stroke-opacity="0.09" stroke-width="0.7" />
+              </pattern>
+              <pattern id="baseHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="8" height="8" fill="#e2e8f0" />
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.8" />
+              </pattern>
+              <filter id="softShadow" x="-12%" y="-12%" width="124%" height="124%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0a192f" flood-opacity="0.22" />
+              </filter>
+              <filter id="vectorShadow" x="-25%" y="-25%" width="150%" height="150%">
+                <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0a192f" flood-opacity="0.22" />
               </filter>
               <marker id="arrowDown" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
                 <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626" />
@@ -829,32 +858,44 @@
 
             <g id="panZoomGroup">
               <!-- Elevation Frame -->
-              <rect x="20" y="16" width="380" height="378" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+              <rect x="20" y="16" width="380" height="378" rx="10" fill="url(#panelBgGrad)" stroke="#cbd5e1" stroke-width="1.2" />
+              <line x1="20" y1="48" x2="400" y2="48" stroke="#e2e8f0" stroke-width="1" />
               <text x="36" y="38" font-size="11" font-weight="800" fill="#0a192f" letter-spacing="0.04em">ELEVATION &amp; BASE REACTIONS</text>
 
               <!-- Post Layer -->
               <g id="layer-post" filter="url(#softShadow)">
+                <!-- Subtle ground contact shadow -->
+                <ellipse cx="200" cy="314" rx="94" ry="4" fill="#0a192f" opacity="0.24" />
+
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="aluShell" aria-label="Aluminum Shell">
                   <rect class="focus-ring" x="112" y="114" width="176" height="206" rx="8" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
                   <rect x="118" y="120" width="164" height="194" rx="4" fill="url(#aluGrad)" stroke="#0f2942" stroke-width="1.4" />
-                  <text x="150" y="222" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" class="svg-label-halo">Al Shell</text>
+                  <rect x="118" y="120" width="164" height="194" rx="4" fill="url(#aluGrain)" pointer-events="none" />
+                  <line x1="121" y1="122" x2="121" y2="312" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.2" pointer-events="none" />
+                  <text x="148" y="222" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" class="svg-label-halo">Al Shell</text>
                 </g>
 
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="brassCore" aria-label="Brass Core">
                   <rect class="focus-ring" x="160" y="114" width="80" height="206" rx="6" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
                   <rect x="166" y="120" width="68" height="194" fill="url(#brassGrad)" stroke="#78350f" stroke-width="1.3" />
+                  <rect x="166" y="120" width="68" height="194" fill="url(#brassGrain)" pointer-events="none" />
+                  <line x1="168" y1="122" x2="168" y2="312" stroke="#fef9c3" stroke-opacity="0.45" stroke-width="1.1" pointer-events="none" />
                   <text x="200" y="222" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" class="svg-label-halo">Brass</text>
                 </g>
 
-                <!-- Rigid Cap -->
-                <rect x="112" y="106" width="176" height="16" rx="3" fill="#0f2942" />
+                <!-- Rigid Steel Cap with Bevel & Fasteners -->
+                <rect x="112" y="106" width="176" height="16" rx="3" fill="url(#capGrad)" stroke="#061220" stroke-width="1.1" />
+                <line x1="115" y1="108" x2="285" y2="108" stroke="#94a3b8" stroke-opacity="0.65" stroke-width="1.1" />
+                <circle cx="126" cy="114" r="2.6" fill="#94a3b8" stroke="#0f172a" stroke-width="0.7" />
+                <circle cx="274" cy="114" r="2.6" fill="#94a3b8" stroke="#0f172a" stroke-width="0.7" />
 
                 <!-- Fixed Base -->
-                <rect x="96" y="314" width="208" height="18" fill="url(#baseHatch)" stroke="#0f172a" stroke-width="1.5" />
+                <rect x="96" y="313" width="208" height="4" fill="url(#foundationRimGrad)" />
+                <rect x="96" y="316" width="208" height="17" fill="url(#baseHatch)" stroke="#0f172a" stroke-width="1.5" />
               </g>
 
               <!-- Loads & Reactions Layer -->
-              <g id="layer-loads">
+              <g id="layer-loads" filter="url(#vectorShadow)">
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="loadP" aria-label="Applied Compressive Load P">
                   <rect class="focus-ring" x="176" y="48" width="48" height="62" rx="6" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
                   <line id="loadArrow" x1="200" y1="54" x2="200" y2="100" stroke="#dc2626" stroke-width="3.6" marker-end="url(#arrowDown)" />
@@ -873,21 +914,26 @@
 
               <!-- Dimensions Layer -->
               <g id="layer-dims">
-                <line x1="308" y1="114" x2="348" y2="114" stroke="#475569" stroke-width="1.1" />
-                <line x1="308" y1="314" x2="348" y2="314" stroke="#475569" stroke-width="1.1" />
+                <line x1="308" y1="114" x2="348" y2="114" stroke="#475569" stroke-width="1.1" stroke-dasharray="2 2" />
+                <line x1="308" y1="314" x2="348" y2="314" stroke="#475569" stroke-width="1.1" stroke-dasharray="2 2" />
                 <line x1="336" y1="118" x2="336" y2="310" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
                 <text id="dimHeightText" x="346" y="218" font-size="12" font-weight="800" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan> = 1.50 ft</text>
               </g>
 
               <!-- Cross-Section Panel -->
               <g id="layer-section">
-                <rect x="416" y="16" width="244" height="378" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+                <rect x="416" y="16" width="244" height="378" rx="10" fill="url(#panelBgGrad)" stroke="#cbd5e1" stroke-width="1.2" />
+                <line x1="416" y1="48" x2="660" y2="48" stroke="#e2e8f0" stroke-width="1" />
                 <text x="432" y="38" font-size="11" font-weight="800" fill="#0a192f" letter-spacing="0.04em">CROSS-SECTION &amp; STRESSES</text>
 
-                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="crossSection" aria-label="Concentric Cross-Section">
+                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="crossSection" aria-label="Concentric Cross-Section" filter="url(#softShadow)">
                   <circle class="focus-ring" cx="538" cy="172" r="88" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <circle id="outerCircle" cx="538" cy="172" r="80" fill="url(#aluGrad)" stroke="#0f2942" stroke-width="1.6" />
-                  <circle id="innerCircle" cx="538" cy="172" r="40" fill="url(#brassGrad)" stroke="#78350f" stroke-width="1.5" />
+                  <circle id="outerCircle" cx="538" cy="172" r="80" fill="url(#aluGrad)" stroke="#0f2942" stroke-width="1.8" />
+                  <circle cx="538" cy="172" r="76" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1" pointer-events="none" />
+                  <circle id="innerCircle" cx="538" cy="172" r="40" fill="url(#brassGrad)" stroke="#78350f" stroke-width="1.6" />
+                  <circle cx="538" cy="172" r="3" fill="#0f172a" pointer-events="none" />
+                  <line x1="528" y1="172" x2="548" y2="172" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.55" pointer-events="none" />
+                  <line x1="538" y1="162" x2="538" y2="182" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.55" pointer-events="none" />
                   <line x1="538" y1="172" x2="618" y2="172" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="3 2" />
                   <text id="outerRadLabel" x="578" y="165" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">r</tspan><tspan class="svg-sub" dy="2.5">o</tspan><tspan dy="-2.5"> = 2.0 in.</tspan></text>
                   <line x1="538" y1="172" x2="498" y2="172" stroke="#0f172a" stroke-width="1.3" />
@@ -1485,7 +1531,7 @@
             </div>
             <div class="step-body">
               $$F_{\text{al}} + F_{\text{br}} - P = ${Fal.toFixed(3)} + ${Fbr.toFixed(3)} - ${P.toFixed(3)} = 0\text{ kip}$$
-              $$\delta_{\text{al}} = \delta_{\\text{br}} = ${delta.toFixed(6)}\text{ in. (Compressive)}$$
+              $$\delta_{\text{al}} = \delta_{\text{br}} = ${delta.toFixed(6)}\text{ in. (Compressive)}$$
             </div>
           </article>
         `;
