@@ -22,365 +22,404 @@
     href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
     crossorigin="anonymous"
   />
-
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <link rel="stylesheet" href="solverstyles.css" />
 </head>
 <body>
-
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand-cluster">
-        <span class="brand-badge">$\text{ENGR. JMD}$</span>
+      <div class="brand-group">
+        <span class="brand-badge">ENGR. JMD</span>
+        <span class="topic-pill">Strength of Materials</span>
         <div class="header-titles">
-          <h1>$\text{Average Shear Stress in Double- \&amp; Single-Shear Pins}$</h1>
-          <p class="header-subtitle">$\text{Civil Engineering Learning Hub} \bullet \text{Interactive Problem Solver}$</p>
+          <h1>Average Shear Stress in Double- &amp; Single-Shear Pins</h1>
         </div>
       </div>
       <div class="header-actions">
-        <a href="../index.html#view-calculators" id="goBackBtn" class="back-btn" aria-label="Back to Interactive Problem Solvers">$\leftarrow \text{Back}$</a>
-        <span class="course-pill">$\text{Strength of Materials}$</span>
+        <button type="button" class="back-btn" id="backButton">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="solver-card" id="solver-pin-shear-stress" aria-labelledby="card-title">
-      <div class="solver-top-bar">
-        <div class="card-title-wrap">
-          <h2 id="card-title">$\text{Beam Equilibrium \&amp; Average Shear Stress in Pins } A \text{ and } B$</h2>
-          <span class="source-tag">$\text{Lecture Example} - \text{Average Shear Stress}$</span>
+  <main class="page-shell">
+    <section class="solver-card" id="solver-pin-shear-stress" aria-labelledby="problemHeading">
+      <div class="solver-header">
+        <div>
+          <h2 id="problemHeading">Beam Equilibrium &amp; Average Shear Stress in Pins $A$ and $B$</h2>
+          <span class="source-tag">Lecture Example &bull; Average Shear Stress</span>
         </div>
-        <span class="unit-badge">$\text{SI Units (kN, N, m, mm, MPa)} \bullet +x \rightarrow,\; +y \uparrow,\; +M \circlearrowleft$</span>
+        <span class="convention-tag">SI Units (kN, N, m, mm, MPa) &bull; $+x \rightarrow,\; +y \uparrow,\; +M \circlearrowleft$</span>
       </div>
 
-      <div class="upper-grid">
+      <p class="problem-statement">
+        A horizontal beam $AB$ is supported by a double-shear pin at $A$ and an inclined cable $BC$ attached to single-shear pin $B$ following a $3\text{–}4\text{–}5$ slope ($\cos\alpha = \tfrac{3}{5}$, $\sin\alpha = \tfrac{4}{5}$). Given vertical load $P = 30\text{ kN}$ at distance $a = 2\text{ m}$ from $A$, span segment $b = 4\text{ m}$, and pin diameters $d_A = 20\text{ mm}$ and $d_B = 30\text{ mm}$, determine the resultant pin reactions and average shear stresses.
+      </p>
+
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
         <figure class="schematic-card">
-          <div class="schematic-head">
-            <span class="schematic-title">$\text{Interactive Schematic (Scales with Geometry)}$</span>
-            <span class="schematic-hint">$\text{Click or focus any pin, cable, or load}$</span>
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Physical Assembly &amp; Free-Body Diagram</h3>
+              <p class="diagram-caption">Hover for live stresses, click or focus a pin/cable/load to lock, drag to pan, scroll to zoom.</p>
+            </div>
+            <button type="button" class="preset-btn" id="resetSelectionBtn">Reset Focus</button>
           </div>
 
-          <svg
-            id="pinShearSvg"
-            viewBox="0 0 548 266"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Horizontal beam AB supported by double-shear pin A and inclined cable BC at pin B with vertical load P at distance a from A, plus free-body diagram on the right."
-          >
-            <defs>
-              <linearGradient id="bgPanel" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f8fafc" />
-                <stop offset="55%" stop-color="#ffffff" />
-                <stop offset="100%" stop-color="#f1f5f9" />
-              </linearGradient>
-              <pattern id="engGrid" width="16" height="16" patternUnits="userSpaceOnUse">
-                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#e2e8f0" stroke-width="0.6" opacity="0.55" />
-              </pattern>
-              <linearGradient id="concreteGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#94a3b8" />
-                <stop offset="35%" stop-color="#cbd5e1" />
-                <stop offset="85%" stop-color="#e2e8f0" />
-                <stop offset="100%" stop-color="#94a3b8" />
-              </linearGradient>
-              <linearGradient id="concreteCeilingGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#94a3b8" />
-                <stop offset="50%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#64748b" />
-              </linearGradient>
-              <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.25" />
-              </pattern>
-              <linearGradient id="steelPlate" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#e2e8f0" />
-                <stop offset="28%" stop-color="#f8fafc" />
-                <stop offset="65%" stop-color="#94a3b8" />
-                <stop offset="100%" stop-color="#475569" />
-              </linearGradient>
-              <linearGradient id="steelPlateDark" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#64748b" />
-                <stop offset="45%" stop-color="#475569" />
-                <stop offset="100%" stop-color="#1e293b" />
-              </linearGradient>
-              <linearGradient id="beamTopFace" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#e3b685" />
-                <stop offset="100%" stop-color="#c28e5c" />
-              </linearGradient>
-              <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#d4a06a" />
-                <stop offset="18%" stop-color="#b87e48" />
-                <stop offset="52%" stop-color="#9a6738" />
-                <stop offset="86%" stop-color="#704521" />
-                <stop offset="100%" stop-color="#4f2f15" />
-              </linearGradient>
-              <pattern id="woodGrain" width="48" height="17" patternUnits="userSpaceOnUse">
-                <path d="M0 3 Q12 1.5 24 3.2 T48 2.8" fill="none" stroke="#5c3618" stroke-width="0.6" opacity="0.28" />
-                <path d="M0 8 Q14 9.5 28 7.5 T48 8.6" fill="none" stroke="#472811" stroke-width="0.7" opacity="0.24" />
-                <path d="M0 13 Q10 11.8 26 13.5 T48 12.6" fill="none" stroke="#e8c39b" stroke-width="0.55" opacity="0.22" />
-              </pattern>
-              <linearGradient id="cableGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#334155" />
-                <stop offset="32%" stop-color="#94a3b8" />
-                <stop offset="54%" stop-color="#f8fafc" />
-                <stop offset="78%" stop-color="#64748b" />
-                <stop offset="100%" stop-color="#1e293b" />
-              </linearGradient>
-              <radialGradient id="pinMetal" cx="32%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="30%" stop-color="#cbd5e1" />
-                <stop offset="68%" stop-color="#64748b" />
-                <stop offset="100%" stop-color="#0f172a" />
-              </radialGradient>
-              <radialGradient id="pinBevel" cx="65%" cy="68%" r="65%">
-                <stop offset="0%" stop-color="#e2e8f0" />
-                <stop offset="55%" stop-color="#475569" />
-                <stop offset="100%" stop-color="#0f172a" />
-              </radialGradient>
-              <linearGradient id="loadRedGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#991b1b" />
-                <stop offset="40%" stop-color="#ef4444" />
-                <stop offset="100%" stop-color="#7f1d1d" />
-              </linearGradient>
-              <filter id="partShadow" x="-15%" y="-15%" width="135%" height="145%">
-                <feDropShadow dx="0" dy="3.2" stdDeviation="2.4" flood-color="#0a192f" flood-opacity="0.22" />
-              </filter>
-              <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
-                <feDropShadow dx="0" dy="1.5" stdDeviation="1.4" flood-color="#0f172a" flood-opacity="0.28" />
-              </filter>
-              <filter id="pinShadow" x="-35%" y="-35%" width="170%" height="170%">
-                <feDropShadow dx="0" dy="1.2" stdDeviation="1.1" flood-color="#0a192f" flood-opacity="0.45" />
-              </filter>
-              <filter id="selectedGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#facc15" flood-opacity="0.95" />
-              </filter>
-            </defs>
+          <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-layer="layer-assembly" aria-controls="layer-assembly" aria-pressed="true">
+                <span class="swatch swatch-cyan"></span>Assembly
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-dims" aria-controls="layer-dims" aria-pressed="true">
+                <span class="swatch swatch-navy"></span>Dimensions
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="fbdLayer" aria-controls="fbdLayer" aria-pressed="true">
+                <span class="swatch swatch-amber"></span>Free-Body Diagram
+              </button>
+            </div>
+            <div class="zoom-controls">
+              <button type="button" class="preset-btn" id="zoomOutBtn" aria-label="Zoom out">&minus;</button>
+              <button type="button" class="preset-btn" id="zoomResetBtn" aria-label="Reset zoom">100%</button>
+              <button type="button" class="preset-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+            </div>
+          </div>
 
-            <rect x="0" y="0" width="548" height="266" fill="url(#bgPanel)" />
-            <rect x="0" y="0" width="340" height="266" fill="url(#engGrid)" />
-
-            <line x1="18" y1="169" x2="322" y2="169" stroke="#e2e8f0" stroke-width="1" opacity="0.7" />
-            <ellipse cx="162" cy="147" rx="112" ry="3.2" fill="#0f172a" opacity="0.06" />
-
-            <text x="170" y="17" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Physical Assembly</text>
-            <line x1="340" y1="10" x2="340" y2="256" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,4" />
-            <text x="444" y="17" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Free-Body Diagram (Beam AB)</text>
-
-            <g filter="url(#softShadow)">
-              <rect x="16" y="96" width="18" height="74" rx="2" fill="url(#concreteGrad)" stroke="#334155" stroke-width="1.3" />
-              <rect x="16" y="96" width="18" height="74" fill="url(#wallHatch)" opacity="0.38" />
-              <circle cx="29" cy="108" r="2.1" fill="url(#pinMetal)" stroke="#0f172a" stroke-width="0.6" />
-              <circle cx="29" cy="158" r="2.1" fill="url(#pinMetal)" stroke="#0f172a" stroke-width="0.6" />
-              <rect x="34" y="102" width="5" height="62" rx="1" fill="url(#steelPlate)" stroke="#0f2942" stroke-width="1.1" />
-              <path d="M39 112 L59 112 Q65 112 65 119 L65 147 Q65 154 59 154 L39 154 Z" fill="url(#steelPlateDark)" stroke="#0f2942" stroke-width="1" />
-            </g>
-
-            <g filter="url(#softShadow)">
-              <rect x="294" y="48" width="44" height="14" rx="1.5" fill="url(#concreteCeilingGrad)" stroke="#334155" stroke-width="1.2" />
-              <rect x="294" y="48" width="44" height="14" fill="url(#wallHatch)" opacity="0.35" />
-              <rect x="303" y="62" width="32" height="4.5" rx="0.8" fill="url(#steelPlate)" stroke="#0f2942" stroke-width="1" />
-              <rect x="306.5" y="66.5" width="3.2" height="2" fill="#334155" />
-              <rect x="328.3" y="66.5" width="3.2" height="2" fill="#334155" />
-              <path d="M311 66.5 L327 66.5 L324.5 74.5 Q319 78 313.5 74.5 Z" fill="url(#steelPlate)" stroke="#0f2942" stroke-width="1.1" />
-              <circle cx="319" cy="69" r="4.5" fill="url(#pinMetal)" stroke="#0f2942" stroke-width="1.2" />
-              <circle cx="319" cy="69" r="1.6" fill="#334155" opacity="0.65" />
-            </g>
-            <text x="327.5" y="75" font-size="10" font-weight="800" fill="#0a192f">C</text>
-
-            <g
-              id="partCableBC"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              data-selected="false"
-              aria-label="Inclined cable BC carrying force FB"
+          <div class="svg-viewport" id="svgViewport">
+            <div class="schematic-tooltip" id="schematicTooltip" role="tooltip" aria-hidden="true"></div>
+            <svg
+              id="pinShearSvg"
+              viewBox="0 0 548 266"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Horizontal beam AB supported by double-shear pin A and inclined cable BC at pin B with vertical load P at distance a from A, plus free-body diagram on the right."
             >
-              <title>Cable BC — Single-shear pin B force FB</title>
-              <line id="svgCableRing" class="hover-ring" x1="319" y1="69" x2="271" y2="133" stroke-width="13" stroke-linecap="round" />
-              <line x1="320.5" y1="70.5" x2="272.5" y2="134.5" stroke="#0f172a" stroke-width="6" stroke-linecap="round" opacity="0.14" />
-              <line id="svgCableLine" class="select-glow" x1="319" y1="69" x2="271" y2="133" stroke="url(#cableGrad)" stroke-width="5.6" stroke-linecap="round" />
-              <line id="svgCableCore" x1="319" y1="69" x2="271" y2="133" stroke="#1e293b" stroke-width="3.2" stroke-dasharray="2.4,2.8" opacity="0.45" />
-              <line x1="318.2" y1="68.6" x2="270.2" y2="132.6" stroke="#ffffff" stroke-width="0.95" stroke-linecap="round" opacity="0.65" />
-              <line x1="312.5" y1="77.7" x2="308.5" y2="83" stroke="#475569" stroke-width="7.2" stroke-linecap="butt" />
-              <line x1="312.5" y1="77.7" x2="308.5" y2="83" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="butt" opacity="0.6" />
-              <line x1="281.5" y1="119" x2="277.5" y2="124.3" stroke="#475569" stroke-width="7.2" stroke-linecap="butt" />
-              <line x1="281.5" y1="119" x2="277.5" y2="124.3" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="butt" opacity="0.6" />
-              <polyline points="295,101 307,101 307,85" fill="none" stroke="#1e56a0" stroke-width="1.3" />
-              <text x="301" y="113" font-size="9" font-weight="800" fill="#1e56a0" text-anchor="middle">3</text>
-              <text x="311" y="95" font-size="9" font-weight="800" fill="#1e56a0" text-anchor="start">4</text>
-              <text x="292" y="90" font-size="9" font-weight="800" fill="#0f2942" text-anchor="end">5</text>
-            </g>
+              <defs>
+                <linearGradient id="bgPanel" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="55%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#f1f5f9" />
+                </linearGradient>
+                <pattern id="engGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#e2e8f0" stroke-width="0.6" opacity="0.55" />
+                </pattern>
+                <linearGradient id="concreteGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#94a3b8" />
+                  <stop offset="35%" stop-color="#cbd5e1" />
+                  <stop offset="85%" stop-color="#e2e8f0" />
+                  <stop offset="100%" stop-color="#94a3b8" />
+                </linearGradient>
+                <linearGradient id="concreteCeilingGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#94a3b8" />
+                  <stop offset="50%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+                <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.25" />
+                </pattern>
+                <linearGradient id="steelPlate" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e2e8f0" />
+                  <stop offset="28%" stop-color="#f8fafc" />
+                  <stop offset="65%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#475569" />
+                </linearGradient>
+                <linearGradient id="steelPlateDark" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#64748b" />
+                  <stop offset="45%" stop-color="#475569" />
+                  <stop offset="100%" stop-color="#1e293b" />
+                </linearGradient>
+                <linearGradient id="beamTopFace" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e3b685" />
+                  <stop offset="100%" stop-color="#c28e5c" />
+                </linearGradient>
+                <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#d4a06a" />
+                  <stop offset="18%" stop-color="#b87e48" />
+                  <stop offset="52%" stop-color="#9a6738" />
+                  <stop offset="86%" stop-color="#704521" />
+                  <stop offset="100%" stop-color="#4f2f15" />
+                </linearGradient>
+                <pattern id="woodGrain" width="48" height="17" patternUnits="userSpaceOnUse">
+                  <path d="M0 3 Q12 1.5 24 3.2 T48 2.8" fill="none" stroke="#5c3618" stroke-width="0.6" opacity="0.28" />
+                  <path d="M0 8 Q14 9.5 28 7.5 T48 8.6" fill="none" stroke="#472811" stroke-width="0.7" opacity="0.24" />
+                  <path d="M0 13 Q10 11.8 26 13.5 T48 12.6" fill="none" stroke="#e8c39b" stroke-width="0.55" opacity="0.22" />
+                </pattern>
+                <linearGradient id="cableGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#334155" />
+                  <stop offset="32%" stop-color="#94a3b8" />
+                  <stop offset="54%" stop-color="#f8fafc" />
+                  <stop offset="78%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#1e293b" />
+                </linearGradient>
+                <radialGradient id="pinMetal" cx="32%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="30%" stop-color="#cbd5e1" />
+                  <stop offset="68%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </radialGradient>
+                <radialGradient id="pinBevel" cx="65%" cy="68%" r="65%">
+                  <stop offset="0%" stop-color="#e2e8f0" />
+                  <stop offset="55%" stop-color="#475569" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </radialGradient>
+                <linearGradient id="loadRedGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#991b1b" />
+                  <stop offset="40%" stop-color="#ef4444" />
+                  <stop offset="100%" stop-color="#7f1d1d" />
+                </linearGradient>
+                <filter id="partShadow" x="-15%" y="-15%" width="135%" height="145%">
+                  <feDropShadow dx="0" dy="3.2" stdDeviation="2.4" flood-color="#0a192f" flood-opacity="0.22" />
+                </filter>
+                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="1.5" stdDeviation="1.4" flood-color="#0f172a" flood-opacity="0.28" />
+                </filter>
+                <filter id="pinShadow" x="-35%" y="-35%" width="170%" height="170%">
+                  <feDropShadow dx="0" dy="1.2" stdDeviation="1.1" flood-color="#0a192f" flood-opacity="0.45" />
+                </filter>
+                <filter id="selectedGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#facc15" flood-opacity="0.95" />
+                </filter>
+              </defs>
 
-            <g filter="url(#partShadow)">
-              <polygon points="52,125 56,121.5 274,121.5 271,125" fill="url(#beamTopFace)" stroke="#5c3618" stroke-width="0.6" />
-              <polygon points="271,125 274,121.5 274,138.5 271,142" fill="#5c3618" stroke="#3b210d" stroke-width="0.6" />
-              <rect x="52" y="125" width="219" height="17" rx="1.5" fill="url(#beamGrad)" stroke="#3b210d" stroke-width="1.3" />
-              <rect x="52" y="125" width="219" height="17" rx="1.5" fill="url(#woodGrain)" pointer-events="none" />
-              <line x1="53" y1="126.2" x2="270" y2="126.2" stroke="#f5d5b0" stroke-width="0.9" opacity="0.55" />
-              <line x1="53" y1="140.8" x2="270" y2="140.8" stroke="#2d1708" stroke-width="0.9" opacity="0.45" />
-            </g>
+              <g id="panZoomGroup">
+                <rect x="0" y="0" width="548" height="266" fill="url(#bgPanel)" />
+                <rect x="0" y="0" width="340" height="266" fill="url(#engGrid)" />
 
-            <path d="M39 116 L56 116 Q63 116 63 123 L63 143 Q63 150 56 150 L39 150 Z" fill="url(#steelPlate)" stroke="#0f2942" stroke-width="1.15" opacity="0.92" />
-            <line x1="40" y1="117.5" x2="57" y2="117.5" stroke="#ffffff" stroke-width="0.8" opacity="0.7" />
-            <rect x="261.5" y="122.5" width="19" height="22" rx="3" fill="url(#steelPlate)" stroke="#0f2942" stroke-width="1.1" opacity="0.95" />
+                <line x1="18" y1="169" x2="322" y2="169" stroke="#e2e8f0" stroke-width="1" opacity="0.7" />
+                <ellipse cx="162" cy="147" rx="112" ry="3.2" fill="#0f172a" opacity="0.06" />
 
-            <g
-              id="partPinA"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="true"
-              data-selected="true"
-              aria-label="Pin A in double shear"
-            >
-              <title>Pin A — Double shear (VA = FA / 2)</title>
-              <circle class="hover-ring" cx="56" cy="133" r="12" fill="none" />
-              <circle class="select-glow" cx="56" cy="133" r="6.8" fill="url(#pinBevel)" stroke="#0f2942" stroke-width="1.35" filter="url(#pinShadow)" />
-              <circle cx="56" cy="133" r="5" fill="url(#pinMetal)" stroke="#334155" stroke-width="0.7" />
-              <circle cx="56" cy="133" r="2.1" fill="#facc15" stroke="#713f12" stroke-width="0.4" />
-              <text x="56" y="159" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">A</text>
-            </g>
+                <text x="170" y="17" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Physical Assembly</text>
+                <line x1="340" y1="10" x2="340" y2="256" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,4" />
+                <text x="444" y="17" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">Free-Body Diagram (Beam AB)</text>
 
-            <g
-              id="partPinB"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              data-selected="false"
-              aria-label="Pin B in single shear"
-            >
-              <title>Pin B — Single shear (VB = FB)</title>
-              <circle class="hover-ring" cx="271" cy="133" r="12" fill="none" />
-              <circle class="select-glow" cx="271" cy="133" r="7.8" fill="url(#pinBevel)" stroke="#0f2942" stroke-width="1.4" filter="url(#pinShadow)" />
-              <circle cx="271" cy="133" r="5.8" fill="url(#pinMetal)" stroke="#334155" stroke-width="0.75" />
-              <circle cx="271" cy="133" r="2.3" fill="#38bdf8" stroke="#0c4a6e" stroke-width="0.4" />
-              <text x="282" y="159" font-size="10.2" font-weight="800" fill="#0a192f">B</text>
-            </g>
+                <g id="layer-assembly">
+                  <g filter="url(#softShadow)">
+                    <rect x="16" y="96" width="18" height="74" rx="2" fill="url(#concreteGrad)" stroke="#334155" stroke-width="1.3" />
+                    <rect x="16" y="96" width="18" height="74" fill="url(#wallHatch)" opacity="0.38" />
+                    <circle cx="29" cy="108" r="2.1" fill="url(#pinMetal)" stroke="#0f172a" stroke-width="0.6" />
+                    <circle cx="29" cy="158" r="2.1" fill="url(#pinMetal)" stroke="#0f172a" stroke-width="0.6" />
+                    <rect x="34" y="102" width="5" height="62" rx="1" fill="url(#steelPlate)" stroke="#0f2942" stroke-width="1.1" />
+                    <path d="M39 112 L59 112 Q65 112 65 119 L65 147 Q65 154 59 154 L39 154 Z" fill="url(#steelPlateDark)" stroke="#0f2942" stroke-width="1" />
+                  </g>
 
-            <g
-              id="partLoadP"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              data-selected="false"
-              aria-label="Applied vertical load P"
-            >
-              <title>Applied Load P — Click to inspect span position</title>
-              <rect id="svgLoadPad" x="116" y="121" width="16" height="4.5" rx="0.8" fill="url(#steelPlate)" stroke="#0f2942" stroke-width="1" />
-              <line id="svgLoadLine" class="select-glow" x1="124" y1="68" x2="124" y2="117" stroke="url(#loadRedGrad)" stroke-width="3.2" stroke-linecap="round" />
-              <polygon id="svgLoadHead" points="124,122 119,112.5 129,112.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.5" />
-              <text id="svgLoadText" x="124" y="61" font-size="9.8" font-weight="800" fill="#dc2626" text-anchor="middle">P = 30 kN</text>
-              <rect id="svgLoadRing" class="hover-ring" x="110" y="48" width="28" height="78" rx="5" fill="none" />
-            </g>
+                  <g filter="url(#softShadow)">
+                    <rect x="294" y="48" width="44" height="14" rx="1.5" fill="url(#concreteCeilingGrad)" stroke="#334155" stroke-width="1.2" />
+                    <rect x="294" y="48" width="44" height="14" fill="url(#wallHatch)" opacity="0.35" />
+                    <rect x="303" y="62" width="32" height="4.5" rx="0.8" fill="url(#steelPlate)" stroke="#0f2942" stroke-width="1" />
+                    <rect x="306.5" y="66.5" width="3.2" height="2" fill="#334155" />
+                    <rect x="328.3" y="66.5" width="3.2" height="2" fill="#334155" />
+                    <path d="M311 66.5 L327 66.5 L324.5 74.5 Q319 78 313.5 74.5 Z" fill="url(#steelPlate)" stroke="#0f2942" stroke-width="1.1" />
+                    <circle cx="319" cy="69" r="4.5" fill="url(#pinMetal)" stroke="#0f2942" stroke-width="1.2" />
+                    <circle cx="319" cy="69" r="1.6" fill="#334155" opacity="0.65" />
+                  </g>
+                  <text x="327.5" y="75" font-size="10" font-weight="800" fill="#0a192f">C</text>
 
-            <line x1="56" y1="145" x2="56" y2="216" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
-            <line id="svgDimPLine" x1="124" y1="145" x2="124" y2="216" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
-            <line x1="271" y1="145" x2="271" y2="216" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+                  <g
+                    id="partCableBC"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-selected="false"
+                    aria-label="Inclined cable BC carrying force FB"
+                  >
+                    <title>Cable BC — Single-shear pin B force FB</title>
+                    <line id="svgCableRing" class="hover-ring" x1="319" y1="69" x2="271" y2="133" stroke-width="13" stroke-linecap="round" />
+                    <line x1="320.5" y1="70.5" x2="272.5" y2="134.5" stroke="#0f172a" stroke-width="6" stroke-linecap="round" opacity="0.14" />
+                    <line id="svgCableLine" class="select-glow" x1="319" y1="69" x2="271" y2="133" stroke="url(#cableGrad)" stroke-width="5.6" stroke-linecap="round" />
+                    <line id="svgCableCore" x1="319" y1="69" x2="271" y2="133" stroke="#1e293b" stroke-width="3.2" stroke-dasharray="2.4,2.8" opacity="0.45" />
+                    <line x1="318.2" y1="68.6" x2="270.2" y2="132.6" stroke="#ffffff" stroke-width="0.95" stroke-linecap="round" opacity="0.65" />
+                    <line x1="312.5" y1="77.7" x2="308.5" y2="83" stroke="#475569" stroke-width="7.2" stroke-linecap="butt" />
+                    <line x1="312.5" y1="77.7" x2="308.5" y2="83" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="butt" opacity="0.6" />
+                    <line x1="281.5" y1="119" x2="277.5" y2="124.3" stroke="#475569" stroke-width="7.2" stroke-linecap="butt" />
+                    <line x1="281.5" y1="119" x2="277.5" y2="124.3" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="butt" opacity="0.6" />
+                    <polyline points="295,101 307,101 307,85" fill="none" stroke="#1e56a0" stroke-width="1.3" />
+                    <text x="301" y="113" font-size="9" font-weight="800" fill="#1e56a0" text-anchor="middle">3</text>
+                    <text x="311" y="95" font-size="9" font-weight="800" fill="#1e56a0" text-anchor="start">4</text>
+                    <text x="292" y="90" font-size="9" font-weight="800" fill="#0f2942" text-anchor="end">5</text>
+                  </g>
 
-            <line id="svgDimALine" x1="56" y1="208" x2="124" y2="208" stroke="#0f2942" stroke-width="1.35" />
-            <circle cx="56" cy="208" r="2" fill="#0f2942" />
-            <text id="svgDimALabel" x="90" y="225" font-size="9.5" font-weight="800" fill="#0f2942" text-anchor="middle">2.0 m</text>
+                  <g filter="url(#partShadow)">
+                    <polygon points="52,125 56,121.5 274,121.5 271,125" fill="url(#beamTopFace)" stroke="#5c3618" stroke-width="0.6" />
+                    <polygon points="271,125 274,121.5 274,138.5 271,142" fill="#5c3618" stroke="#3b210d" stroke-width="0.6" />
+                    <rect x="52" y="125" width="219" height="17" rx="1.5" fill="url(#beamGrad)" stroke="#3b210d" stroke-width="1.3" />
+                    <rect x="52" y="125" width="219" height="17" rx="1.5" fill="url(#woodGrain)" pointer-events="none" />
+                    <line x1="53" y1="126.2" x2="270" y2="126.2" stroke="#f5d5b0" stroke-width="0.9" opacity="0.55" />
+                    <line x1="53" y1="140.8" x2="270" y2="140.8" stroke="#2d1708" stroke-width="0.9" opacity="0.45" />
+                  </g>
 
-            <line id="svgDimBLine" x1="124" y1="208" x2="271" y2="208" stroke="#0f2942" stroke-width="1.35" />
-            <circle cx="271" cy="208" r="2" fill="#0f2942" />
-            <text id="svgDimBLabel" x="198" y="225" font-size="9.5" font-weight="800" fill="#0f2942" text-anchor="middle">4.0 m</text>
+                  <path d="M39 116 L56 116 Q63 116 63 123 L63 143 Q63 150 56 150 L39 150 Z" fill="url(#steelPlate)" stroke="#0f2942" stroke-width="1.15" opacity="0.92" />
+                  <line x1="40" y1="117.5" x2="57" y2="117.5" stroke="#ffffff" stroke-width="0.8" opacity="0.7" />
+                  <rect x="261.5" y="122.5" width="19" height="22" rx="3" fill="url(#steelPlate)" stroke="#0f2942" stroke-width="1.1" opacity="0.95" />
 
-            <g id="fbdLayer">
-              <rect x="366" y="128" width="132" height="12" rx="1.5" fill="url(#steelPlate)" stroke="#0f2942" stroke-width="1.35" filter="url(#softShadow)" />
+                  <g
+                    id="partPinA"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="true"
+                    data-selected="true"
+                    aria-label="Pin A in double shear"
+                  >
+                    <title>Pin A — Double shear (VA = FA / 2)</title>
+                    <circle class="hover-ring" cx="56" cy="133" r="12" fill="none" />
+                    <circle class="select-glow" cx="56" cy="133" r="6.8" fill="url(#pinBevel)" stroke="#0f2942" stroke-width="1.35" filter="url(#pinShadow)" />
+                    <circle cx="56" cy="133" r="5" fill="url(#pinMetal)" stroke="#334155" stroke-width="0.7" />
+                    <circle cx="56" cy="133" r="2.1" fill="#facc15" stroke="#713f12" stroke-width="0.4" />
+                    <text x="56" y="159" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="middle">A</text>
+                  </g>
 
-              <g id="fbdGroupA" class="fbd-highlight is-active">
-                <line x1="366" y1="134" x2="351" y2="134" stroke="#0a192f" stroke-width="2.2" />
-                <polygon points="347,134 354,131 354,137" fill="#0a192f" />
-                <text id="fbdAxText" x="350" y="158" font-size="9.2" font-weight="800" fill="#0a192f">Ax</text>
-                <line x1="366" y1="128" x2="366" y2="96" stroke="#1e56a0" stroke-width="2.2" />
-                <polygon points="366,91 362.5,99 369.5,99" fill="#1e56a0" />
-                <text id="fbdAyText" x="378" y="102" font-size="9.2" font-weight="800" fill="#1e56a0">Ay</text>
+                  <g
+                    id="partPinB"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-selected="false"
+                    aria-label="Pin B in single shear"
+                  >
+                    <title>Pin B — Single shear (VB = FB)</title>
+                    <circle class="hover-ring" cx="271" cy="133" r="12" fill="none" />
+                    <circle class="select-glow" cx="271" cy="133" r="7.8" fill="url(#pinBevel)" stroke="#0f2942" stroke-width="1.4" filter="url(#pinShadow)" />
+                    <circle cx="271" cy="133" r="5.8" fill="url(#pinMetal)" stroke="#334155" stroke-width="0.75" />
+                    <circle cx="271" cy="133" r="2.3" fill="#38bdf8" stroke="#0c4a6e" stroke-width="0.4" />
+                    <text x="282" y="159" font-size="10.2" font-weight="800" fill="#0a192f">B</text>
+                  </g>
+
+                  <g
+                    id="partLoadP"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-selected="false"
+                    aria-label="Applied vertical load P"
+                  >
+                    <title>Applied Load P — Click to inspect span position</title>
+                    <rect id="svgLoadPad" x="116" y="121" width="16" height="4.5" rx="0.8" fill="url(#steelPlate)" stroke="#0f2942" stroke-width="1" />
+                    <line id="svgLoadLine" class="select-glow" x1="124" y1="68" x2="124" y2="117" stroke="url(#loadRedGrad)" stroke-width="3.2" stroke-linecap="round" />
+                    <polygon id="svgLoadHead" points="124,122 119,112.5 129,112.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.5" />
+                    <text id="svgLoadText" x="124" y="61" font-size="9.8" font-weight="800" fill="#dc2626" text-anchor="middle">P = 30 kN</text>
+                    <rect id="svgLoadRing" class="hover-ring" x="110" y="48" width="28" height="78" rx="5" fill="none" />
+                  </g>
+                </g>
+
+                <g id="layer-dims">
+                  <line x1="56" y1="145" x2="56" y2="216" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+                  <line id="svgDimPLine" x1="124" y1="145" x2="124" y2="216" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+                  <line x1="271" y1="145" x2="271" y2="216" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+
+                  <line id="svgDimALine" x1="56" y1="208" x2="124" y2="208" stroke="#0f2942" stroke-width="1.35" />
+                  <circle cx="56" cy="208" r="2" fill="#0f2942" />
+                  <text id="svgDimALabel" x="90" y="225" font-size="9.5" font-weight="800" fill="#0f2942" text-anchor="middle">2.0 m</text>
+
+                  <line id="svgDimBLine" x1="124" y1="208" x2="271" y2="208" stroke="#0f2942" stroke-width="1.35" />
+                  <circle cx="271" cy="208" r="2" fill="#0f2942" />
+                  <text id="svgDimBLabel" x="198" y="225" font-size="9.5" font-weight="800" fill="#0f2942" text-anchor="middle">4.0 m</text>
+                </g>
+
+                <g id="fbdLayer">
+                  <rect x="366" y="128" width="132" height="12" rx="1.5" fill="url(#steelPlate)" stroke="#0f2942" stroke-width="1.35" filter="url(#softShadow)" />
+
+                  <g id="fbdGroupA" class="fbd-highlight is-active">
+                    <line x1="366" y1="134" x2="351" y2="134" stroke="#0a192f" stroke-width="2.2" />
+                    <polygon points="347,134 354,131 354,137" fill="#0a192f" />
+                    <text id="fbdAxText" x="350" y="158" font-size="9.2" font-weight="800" fill="#0a192f">Ax</text>
+                    <line x1="366" y1="128" x2="366" y2="96" stroke="#1e56a0" stroke-width="2.2" />
+                    <polygon points="366,91 362.5,99 369.5,99" fill="#1e56a0" />
+                    <text id="fbdAyText" x="378" y="102" font-size="9.2" font-weight="800" fill="#1e56a0">Ay</text>
+                  </g>
+
+                  <g id="fbdGroupP" class="fbd-highlight">
+                    <line id="fbdPLine" x1="410" y1="74" x2="410" y2="123" stroke="#dc2626" stroke-width="2.3" />
+                    <polygon id="fbdPHead" points="410,127 406.5,119 413.5,119" fill="#dc2626" />
+                    <text id="fbdPText" x="410" y="67" font-size="9.2" font-weight="800" fill="#dc2626" text-anchor="middle">30 kN</text>
+                  </g>
+
+                  <g id="fbdGroupB" class="fbd-highlight">
+                    <line x1="498" y1="128" x2="526" y2="90" stroke="#0f2942" stroke-width="2.3" />
+                    <polygon points="530,84 528.6,91.7 523,87.5" fill="#0f2942" />
+                    <text id="fbdFBText" x="537" y="74" font-size="9.2" font-weight="800" fill="#0f2942" text-anchor="end">FB</text>
+                  </g>
+
+                  <line x1="366" y1="196" x2="410" y2="196" stroke="#64748b" stroke-width="1.1" />
+                  <text id="fbdALabel" x="388" y="211" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">2.0 m</text>
+                  <line x1="410" y1="196" x2="498" y2="196" stroke="#64748b" stroke-width="1.1" />
+                  <text id="fbdBLabel" x="454" y="211" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">4.0 m</text>
+                </g>
               </g>
+            </svg>
+          </div>
 
-              <g id="fbdGroupP" class="fbd-highlight">
-                <line id="fbdPLine" x1="410" y1="74" x2="410" y2="123" stroke="#dc2626" stroke-width="2.3" />
-                <polygon id="fbdPHead" points="410,127 406.5,119 413.5,119" fill="#dc2626" />
-                <text id="fbdPText" x="410" y="67" font-size="9.2" font-weight="800" fill="#dc2626" text-anchor="middle">30 kN</text>
-              </g>
-
-              <g id="fbdGroupB" class="fbd-highlight">
-                <line x1="498" y1="128" x2="526" y2="90" stroke="#0f2942" stroke-width="2.3" />
-                <polygon points="530,84 528.6,91.7 523,87.5" fill="#0f2942" />
-                <text id="fbdFBText" x="537" y="74" font-size="9.2" font-weight="800" fill="#0f2942" text-anchor="end">FB</text>
-              </g>
-
-              <line x1="366" y1="196" x2="410" y2="196" stroke="#64748b" stroke-width="1.1" />
-              <text id="fbdALabel" x="388" y="211" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">2.0 m</text>
-              <line x1="410" y1="196" x2="498" y2="196" stroke="#64748b" stroke-width="1.1" />
-              <text id="fbdBLabel" x="454" y="211" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">4.0 m</text>
-            </g>
-          </svg>
-
-          <div id="schematicCallout" class="callout-strip" aria-live="polite">
-            $\text{Click any pin, cable, or load above to inspect shear planes, resultant force, and average shear stress.}$
+          <div id="schematicCallout" class="schematic-callout" aria-live="polite">
+            Click any pin, cable, or load above to inspect shear planes, resultant force, and average shear stress.
           </div>
 
           <figcaption class="diagram-caption">
-            $\text{Pin } A \text{ carries the resultant reaction } F_A = \sqrt{A_x^2 + A_y^2} \text{ in } \textbf{double shear} \;(V_A = F_A / 2,\; A_A = \frac{\pi}{4}d_A^2).\; \text{Pin } B \text{ carries the cable force } F_B \text{ in } \textbf{single shear} \;(V_B = F_B,\; A_B = \frac{\pi}{4}d_B^2).$
+            Pin $A$ carries the resultant reaction $F_A = \sqrt{A_x^2 + A_y^2}$ in <strong>double shear</strong> ($V_A = F_A / 2,\; A_A = \frac{\pi}{4}d_A^2$). Pin $B$ carries the cable force $F_B$ in <strong>single shear</strong> ($V_B = F_B,\; A_B = \frac{\pi}{4}d_B^2$).
           </figcaption>
         </figure>
 
-        <div class="controls-panel">
+        <div class="controls-panel" id="controlsPanel">
           <div>
-            <p class="section-kicker">$\text{Loads, Span Geometry \&amp; Pin Diameters}$</p>
-
+            <div class="section-kicker">Quick Problem Presets</div>
             <div class="preset-row" role="group" aria-label="Quick Problem Presets">
               <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
-                $\text{Default } (30\,\text{kN},\; 20/30\,\text{mm})$
+                Default ($30\text{ kN},\; 20/30\text{ mm}$)
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="highLoad">
-                $\text{High Load } (50\,\text{kN})$
+                High Load ($50\text{ kN}$)
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="equalPins">
-                $\text{Equal Pins } (25\,\text{mm} / 25\,\text{mm})$
+                Equal Pins ($25\text{ mm} / 25\text{ mm}$)
               </button>
             </div>
+          </div>
 
+          <div>
+            <div class="section-kicker">Loads, Span Geometry &amp; Pin Diameters</div>
             <div class="inputs-grid">
               <label class="field" for="inp-P">
-                <span class="field-label-text">$\text{Vertical Load, } P$</span>
+                <span class="field-label-text">Vertical Load, $P$</span>
                 <span class="input-box">
                   <input type="number" id="inp-P" inputmode="decimal" value="30" step="1" min="0.1" max="5000" />
-                  <span class="unit-tag">$\text{kN}$</span>
+                  <span class="unit-tag">kN</span>
                 </span>
               </label>
 
               <label class="field" for="inp-a">
-                <span class="field-label-text">$\text{Distance } A \text{ to Load, } a$</span>
+                <span class="field-label-text">Distance $A$ to Load, $a$</span>
                 <span class="input-box">
                   <input type="number" id="inp-a" inputmode="decimal" value="2" step="0.5" min="0.2" max="50" />
-                  <span class="unit-tag">$\text{m}$</span>
+                  <span class="unit-tag">m</span>
                 </span>
               </label>
 
               <label class="field" for="inp-b">
-                <span class="field-label-text">$\text{Distance Load to } B,\; b$</span>
+                <span class="field-label-text">Distance Load to $B$, $b$</span>
                 <span class="input-box">
                   <input type="number" id="inp-b" inputmode="decimal" value="4" step="0.5" min="0.2" max="50" />
-                  <span class="unit-tag">$\text{m}$</span>
+                  <span class="unit-tag">m</span>
                 </span>
               </label>
 
               <label class="field" for="inp-dA">
-                <span class="field-label-text">$\text{Pin } A \text{ Diameter, } d_A$</span>
+                <span class="field-label-text">Pin $A$ Diameter, $d_A$</span>
                 <span class="input-box">
                   <input type="number" id="inp-dA" inputmode="decimal" value="20" step="1" min="2" max="300" />
-                  <span class="unit-tag">$\text{mm}$</span>
+                  <span class="unit-tag">mm</span>
                 </span>
               </label>
 
               <label class="field" for="inp-dB">
-                <span class="field-label-text">$\text{Pin } B \text{ Diameter, } d_B$</span>
+                <span class="field-label-text">Pin $B$ Diameter, $d_B$</span>
                 <span class="input-box">
                   <input type="number" id="inp-dB" inputmode="decimal" value="30" step="1" min="2" max="300" />
-                  <span class="unit-tag">$\text{mm}$</span>
+                  <span class="unit-tag">mm</span>
                 </span>
               </label>
             </div>
@@ -388,49 +427,53 @@
 
           <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
 
-          <p class="summary-callout">
-            $\textbf{Shear Convention:}\; \tau_{\text{avg}} = \dfrac{V}{A},\; A = \dfrac{\pi}{4}d^2.\; \text{Cable } BC \text{ follows } 3\text{–}4\text{–}5 \;(\cos\alpha = \tfrac{3}{5},\; \sin\alpha = \tfrac{4}{5}).$
-          </p>
-        </div>
-      </div>
-
-      <div id="resultsPanel" class="results-panel" aria-live="polite">
-        <h3>$\text{Step-by-Step Equilibrium \&amp; Shear Stress Solution}$</h3>
-        <ol id="stepsList" class="steps-list"></ol>
-
-        <div class="final-grid">
-          <div class="final-card">
-            <span class="final-label">$\text{Resultant Pin Force } (F_A)$</span>
-            <strong id="outFA" class="final-value">$\text{—}$</strong>
-            <span id="outFASub" class="final-sub">$\text{—}$</span>
-          </div>
-          <div class="final-card">
-            <span class="final-label">$\text{Cable / Pin } B \text{ Force } (F_B)$</span>
-            <strong id="outFB" class="final-value">$\text{—}$</strong>
-            <span id="outFBSub" class="final-sub">$\text{—}$</span>
-          </div>
-          <div class="final-card">
-            <span class="final-label">$\text{Pin } A \text{ Shear Stress } ((\tau_A)_{\text{avg}})$</span>
-            <strong id="outTauA" class="final-value">$\text{—}$</strong>
-            <span id="outTauASub" class="final-sub">$\text{—}$</span>
-          </div>
-          <div class="final-card">
-            <span class="final-label">$\text{Pin } B \text{ Shear Stress } ((\tau_B)_{\text{avg}})$</span>
-            <strong id="outTauB" class="final-value">$\text{—}$</strong>
-            <span id="outTauBSub" class="final-sub">$\text{—}$</span>
+          <div class="summary-callout">
+            <strong>Shear Convention:</strong>
+            $$\tau_{\text{avg}} = \frac{V}{A}, \qquad A = \frac{\pi}{4}d^2, \qquad BC: 3\text{–}4\text{–}5 \;(\cos\alpha = \tfrac{3}{5},\; \sin\alpha = \tfrac{4}{5})$$
           </div>
         </div>
-      </div>
+      </section>
+
+      <section id="resultsPanel" class="results-panel" aria-labelledby="resultsHeading" aria-live="polite">
+        <div class="results-header">
+          <h3 id="resultsHeading">Step-by-Step Equilibrium &amp; Shear Stress Solution</h3>
+          <span class="results-sub">Statics, Shear Planes &amp; Average Shear Stress</span>
+        </div>
+
+        <ul id="stepsList" class="steps-list"></ul>
+
+        <div class="final-grid" aria-label="Resultant pin forces and shear stresses">
+          <div class="result-box">
+            <span class="result-label">Resultant Pin Force ($F_A$)</span>
+            <strong id="outFA" class="result-value">—</strong>
+            <span id="outFASub" class="result-note">—</span>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Cable / Pin $B$ Force ($F_B$)</span>
+            <strong id="outFB" class="result-value">—</strong>
+            <span id="outFBSub" class="result-note">—</span>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Pin $A$ Shear Stress ($(\tau_A)_{\text{avg}}$)</span>
+            <strong id="outTauA" class="result-value">—</strong>
+            <span id="outTauASub" class="result-note">—</span>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Pin $B$ Shear Stress ($(\tau_B)_{\text{avg}}$)</span>
+            <strong id="outTauB" class="result-value">—</strong>
+            <span id="outTauBSub" class="result-note">—</span>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
-
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <script>
     (() => {
       "use strict";
 
+      const SVG_W = 548;
+      const SVG_H = 266;
       const EPS = 1e-9;
 
       const PRESETS = {
@@ -446,6 +489,7 @@
           { left: "$$", right: "$$", display: true },
           { left: "$", right: "$", display: false }
         ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
         throwOnError: false
       };
 
@@ -469,11 +513,17 @@
       }
 
       const dom = {
-        backBtn: getEl("goBackBtn"),
+        backBtn: getEl("backButton"),
+        controlsPanel: getEl("controlsPanel"),
         validationBox: getEl("validationBox"),
         stepsList: getEl("stepsList"),
         resultsPanel: getEl("resultsPanel"),
         callout: getEl("schematicCallout"),
+        tooltip: getEl("schematicTooltip"),
+        svgViewport: getEl("svgViewport"),
+        panZoomGroup: getEl("panZoomGroup"),
+        zoomResetBtn: getEl("zoomResetBtn"),
+        resetSelectionBtn: getEl("resetSelectionBtn"),
         svgLoadPad: getEl("svgLoadPad"),
         svgLoadLine: getEl("svgLoadLine"),
         svgLoadHead: getEl("svgLoadHead"),
@@ -513,22 +563,48 @@
         }
       };
 
+      const layerElements = new Map(
+        Array.from(document.querySelectorAll(".preset-btn[data-layer]")).map((pill) => {
+          const id = pill.getAttribute("data-layer");
+          return [id, getEl(id)];
+        })
+      );
+
       const interactiveEls = Array.from(document.querySelectorAll(".svg-interactive"));
-      const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn[data-preset]"));
 
       let selectedPart = "partPinA";
       let latestState = null;
+      let zoomScale = 1;
+      let panX = 0;
+      let panY = 0;
+      let isPanning = false;
+      let panStartX = 0;
+      let panStartY = 0;
 
-      function renderMath(targetEl) {
-        if (!targetEl) return;
-        const attempt = (retriesLeft) => {
+      function renderMath(targetEl = document.body) {
+        if (typeof window.renderMathInElement === "function" && targetEl) {
+          window.renderMathInElement(targetEl, KATEX_OPTIONS);
+        }
+      }
+
+      function renderMathBatch(elements) {
+        elements.forEach((el) => renderMath(el));
+      }
+
+      function scheduleMathHydration() {
+        let attempts = 0;
+        const tick = () => {
           if (typeof window.renderMathInElement === "function") {
-            window.renderMathInElement(targetEl, KATEX_OPTIONS);
-          } else if (retriesLeft > 0) {
-            setTimeout(() => attempt(retriesLeft - 1), 60);
+            renderMath(document.body);
+            return;
+          }
+          if (attempts < 25) {
+            attempts += 1;
+            window.setTimeout(tick, 80);
           }
         };
-        attempt(20);
+        tick();
       }
 
       function readInputs() {
@@ -547,12 +623,12 @@
             return String.raw`$\text{Please enter valid numeric values in all input fields.}$`;
           }
         }
-        if (v.P <= 0) return String.raw`$\text{Vertical load } P \text{ must be greater than } 0\,\text{kN}.$`;
+        if (v.P <= 0) return String.raw`$\text{Vertical load } P \text{ must be greater than } 0\text{ kN}.$`;
         if (v.a <= 0 || v.b <= 0) {
-          return String.raw`$\text{Span segments } a \text{ and } b \text{ must both be greater than } 0\,\text{m}.$`;
+          return String.raw`$\text{Span segments } a \text{ and } b \text{ must both be greater than } 0\text{ m}.$`;
         }
         if (v.dA <= 0 || v.dB <= 0) {
-          return String.raw`$\text{Pin diameters } d_A \text{ and } d_B \text{ must be greater than } 0\,\text{mm}.$`;
+          return String.raw`$\text{Pin diameters } d_A \text{ and } d_B \text{ must be greater than } 0\text{ mm}.$`;
         }
         return "";
       }
@@ -566,20 +642,26 @@
         }
       }
 
-      function buildStepLi(badgeLatex, badgeVariant, lines) {
+      function buildStepLi(badgeText, badgeVariant, lines) {
         const li = document.createElement("li");
-        const badge = document.createElement("span");
-        badge.className = `step-badge ${badgeVariant === "yellow" ? "step-badge--yellow" : "step-badge--blue"}`;
-        badge.textContent = badgeLatex;
+        li.className = "step-card";
 
-        const body = document.createElement("span");
-        body.className = "step-content";
+        const head = document.createElement("div");
+        head.className = "step-head";
+
+        const badge = document.createElement("span");
+        badge.className = `step-badge ${badgeVariant === "yellow" ? "step-badge--yellow" : ""}`;
+        badge.textContent = badgeText;
+        head.append(badge);
+
+        const body = document.createElement("div");
+        body.className = "step-body step-content";
         lines.forEach((line, idx) => {
           if (idx > 0) body.append(document.createElement("br"));
           body.append(document.createTextNode(line));
         });
 
-        li.append(badge, body);
+        li.append(head, body);
         return li;
       }
 
@@ -593,22 +675,89 @@
         }
       }
 
+      function getPartTooltip(partId) {
+        if (!latestState) return "Enter valid loads, dimensions, and pin diameters.";
+        const s = latestState;
+        const map = {
+          partPinA: `Pin A (Double Shear): FA = ${fmt(s.FA, 2)} kN, VA = ${fmt(s.VA, 2)} kN, τA = ${fmt(s.tauA, 1)} MPa`,
+          partPinB: `Pin B (Single Shear): FB = ${fmt(s.FB, 2)} kN, VB = ${fmt(s.VB, 2)} kN, τB = ${fmt(s.tauB, 1)} MPa`,
+          partCableBC: `Cable BC (3–4–5): FB = ${fmt(s.FB, 2)} kN (T), τB = ${fmt(s.tauB, 1)} MPa`,
+          partLoadP: `Applied Load: P = ${fmtN(s.P, 2)} kN at a = ${fmt(s.a, 2)} m, b = ${fmt(s.b, 2)} m`
+        };
+        return map[partId] || map.partPinA;
+      }
+
       function updateCallout() {
         if (!dom.callout) return;
         if (!latestState) {
-          dom.callout.textContent = String.raw`$\text{Enter valid loads, dimensions, and pin diameters to inspect.}$`;
-          renderMath(dom.callout);
+          dom.callout.textContent = "Enter valid loads, dimensions, and pin diameters to inspect.";
           return;
         }
         const s = latestState;
         const map = {
-          partPinA: String.raw`$\textbf{Pin } A \text{ (Double Shear): } F_A = ${fmt(s.FA, 2)}\,\text{kN},\; V_A = \frac{F_A}{2} = ${fmt(s.VA, 2)}\,\text{kN},\; A_A = ${fmt(s.AA_mm2, 1)}\,\text{mm}^2,\; (\tau_A)_{\text{avg}} = ${fmt(s.tauA, 1)}\,\text{MPa}.$`,
-          partPinB: String.raw`$\textbf{Pin } B \text{ (Single Shear): } F_B = ${fmt(s.FB, 2)}\,\text{kN},\; V_B = F_B = ${fmt(s.VB, 2)}\,\text{kN},\; A_B = ${fmt(s.AB_mm2, 1)}\,\text{mm}^2,\; (\tau_B)_{\text{avg}} = ${fmt(s.tauB, 1)}\,\text{MPa}.$`,
-          partCableBC: String.raw`$\textbf{Cable } BC\text{: } F_B = ${fmt(s.FB, 2)}\,\text{kN (T)} \text{ at } 3\text{–}4\text{–}5 \text{ slope} \implies \text{Pin } B\; V_B = ${fmt(s.VB, 2)}\,\text{kN},\; (\tau_B)_{\text{avg}} = ${fmt(s.tauB, 1)}\,\text{MPa}.$`,
-          partLoadP: String.raw`$\textbf{Applied Load } P\text{: } P = ${fmtN(s.P, 2)}\,\text{kN}\;(\downarrow) \text{ at } a = ${fmt(s.a, 2)}\,\text{m from } A \text{ and } b = ${fmt(s.b, 2)}\,\text{m from } B.$`
+          partPinA: String.raw`<strong>Pin $A$ (Double Shear):</strong> $F_A = ${fmt(s.FA, 2)}\text{ kN}$, $V_A = \frac{F_A}{2} = ${fmt(s.VA, 2)}\text{ kN}$, $A_A = ${fmt(s.AA_mm2, 1)}\text{ mm}^2$, $(\tau_A)_{\text{avg}} = ${fmt(s.tauA, 1)}\text{ MPa}$.`,
+          partPinB: String.raw`<strong>Pin $B$ (Single Shear):</strong> $F_B = ${fmt(s.FB, 2)}\text{ kN}$, $V_B = F_B = ${fmt(s.VB, 2)}\text{ kN}$, $A_B = ${fmt(s.AB_mm2, 1)}\text{ mm}^2$, $(\tau_B)_{\text{avg}} = ${fmt(s.tauB, 1)}\text{ MPa}$.`,
+          partCableBC: String.raw`<strong>Cable $BC$:</strong> $F_B = ${fmt(s.FB, 2)}\text{ kN}$ (T) at $3\text{–}4\text{–}5$ slope $\implies$ Pin $B$ $V_B = ${fmt(s.VB, 2)}\text{ kN}$, $(\tau_B)_{\text{avg}} = ${fmt(s.tauB, 1)}\text{ MPa}$.`,
+          partLoadP: String.raw`<strong>Applied Load $P$:</strong> $P = ${fmtN(s.P, 2)}\text{ kN}$ ($\downarrow$) at $a = ${fmt(s.a, 2)}\text{ m}$ from $A$ and $b = ${fmt(s.b, 2)}\text{ m}$ from $B$.`
         };
-        dom.callout.textContent = map[selectedPart] || map.partPinA;
+        dom.callout.innerHTML = map[selectedPart] || map.partPinA;
         renderMath(dom.callout);
+      }
+
+      function hideTooltip() {
+        if (!dom.tooltip) return;
+        dom.tooltip.classList.remove("is-visible");
+        dom.tooltip.setAttribute("aria-hidden", "true");
+      }
+
+      function positionTooltip(clientX, clientY) {
+        if (!dom.tooltip || !dom.svgViewport) return;
+        const rect = dom.svgViewport.getBoundingClientRect();
+        const tipRect = dom.tooltip.getBoundingClientRect();
+        const maxW = tipRect.width || 260;
+        const maxH = tipRect.height || 38;
+        const x = Math.min(Math.max(8, rect.width - maxW - 8), Math.max(8, clientX - rect.left + 12));
+        const y = Math.min(Math.max(8, rect.height - maxH - 8), Math.max(8, clientY - rect.top - maxH - 8));
+        dom.tooltip.style.left = `${x}px`;
+        dom.tooltip.style.top = `${y}px`;
+      }
+
+      function showTooltip(partId, clientX, clientY) {
+        if (!dom.tooltip) return;
+        dom.tooltip.textContent = getPartTooltip(partId);
+        dom.tooltip.classList.add("is-visible");
+        dom.tooltip.setAttribute("aria-hidden", "false");
+        positionTooltip(clientX, clientY);
+      }
+
+      function applyTransform() {
+        if (!dom.panZoomGroup || !dom.zoomResetBtn) return;
+        const marginX = SVG_W * 0.65 * zoomScale;
+        const marginY = SVG_H * 0.65 * zoomScale;
+        panX = Math.min(marginX, Math.max(-marginX, panX));
+        panY = Math.min(marginY, Math.max(-marginY, panY));
+        dom.panZoomGroup.setAttribute("transform", `translate(${panX.toFixed(1)}, ${panY.toFixed(1)}) scale(${zoomScale.toFixed(3)})`);
+        dom.zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+      }
+
+      function resetView() {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        applyTransform();
+      }
+
+      function setZoom(nextScale, anchorX = SVG_W / 2, anchorY = SVG_H / 2) {
+        const clamped = Math.min(2.4, Math.max(0.65, nextScale));
+        if (Math.abs(clamped - 1) < 0.02) {
+          resetView();
+          return;
+        }
+        const ratio = clamped / zoomScale;
+        panX = anchorX - (anchorX - panX) * ratio;
+        panY = anchorY - (anchorY - panY) * ratio;
+        zoomScale = clamped;
+        applyTransform();
       }
 
       function updateDiagram(s) {
@@ -662,15 +811,14 @@
           dom.stepsList.replaceChildren();
           latestState = null;
 
-          dom.outputs.FA.textContent = String.raw`$\text{—}$`;
-          dom.outputs.FB.textContent = String.raw`$\text{—}$`;
-          dom.outputs.TauA.textContent = String.raw`$\text{—}$`;
-          dom.outputs.TauB.textContent = String.raw`$\text{—}$`;
-          dom.outputs.FASub.textContent = String.raw`$\text{Check inputs}$`;
-          dom.outputs.FBSub.textContent = String.raw`$\text{Check inputs}$`;
-          dom.outputs.TauASub.textContent = String.raw`$\text{Check inputs}$`;
-          dom.outputs.TauBSub.textContent = String.raw`$\text{Check inputs}$`;
-          renderMath(dom.resultsPanel);
+          dom.outputs.FA.textContent = "—";
+          dom.outputs.FB.textContent = "—";
+          dom.outputs.TauA.textContent = "—";
+          dom.outputs.TauB.textContent = "—";
+          dom.outputs.FASub.textContent = "Check inputs";
+          dom.outputs.FBSub.textContent = "Check inputs";
+          dom.outputs.TauASub.textContent = "Check inputs";
+          dom.outputs.TauBSub.textContent = "Check inputs";
           updateCallout();
           return;
         }
@@ -700,49 +848,56 @@
 
         const steps = [
           buildStepLi(
-            String.raw`$\text{Step 1} - \text{Beam Equilibrium}$`,
+            "Step 1 — Beam Equilibrium",
             "blue",
             [
-              String.raw`$\circlearrowleft+\sum M_A = 0:\quad F_B\left(\dfrac{4}{5}\right)(${fmt(L, 1)}\,\text{m}) - ${fmt(v.P, 1)}\,\text{kN}(${fmt(v.a, 1)}\,\text{m}) = 0 \implies F_B = ${fmt(FB, 2)}\,\text{kN}$`,
-              String.raw`$\xrightarrow{+}\sum F_x = 0:\quad ${fmt(FB, 2)}\left(\dfrac{3}{5}\right) - A_x = 0 \implies A_x = ${fmt(Ax, 2)}\,\text{kN}\;(\leftarrow)$`,
-              String.raw`$+\uparrow\sum F_y = 0:\quad A_y + ${fmt(FB, 2)}\left(\dfrac{4}{5}\right) - ${fmt(v.P, 1)}\,\text{kN} = 0 \implies A_y = ${fmt(Ay, 2)}\,\text{kN}\;(\uparrow)$`
+              String.raw`$\circlearrowleft+\sum M_A = 0:\quad F_B\left(\dfrac{4}{5}\right)(${fmt(L, 1)}\text{ m}) - ${fmt(v.P, 1)}\text{ kN}(${fmt(v.a, 1)}\text{ m}) = 0 \implies F_B = ${fmt(FB, 2)}\text{ kN}$`,
+              String.raw`$\xrightarrow{+}\sum F_x = 0:\quad ${fmt(FB, 2)}\left(\dfrac{3}{5}\right) - A_x = 0 \implies A_x = ${fmt(Ax, 2)}\text{ kN}\;(\leftarrow)$`,
+              String.raw`$+\uparrow\sum F_y = 0:\quad A_y + ${fmt(FB, 2)}\left(\dfrac{4}{5}\right) - ${fmt(v.P, 1)}\text{ kN} = 0 \implies A_y = ${fmt(Ay, 2)}\text{ kN}\;(\uparrow)$`
             ]
           ),
           buildStepLi(
-            String.raw`$\text{Step 2} - \text{Resultant at } A$`,
+            "Step 2 — Resultant at A",
             "yellow",
-            [String.raw`$F_A = \sqrt{A_x^2 + A_y^2} = \sqrt{(${fmt(Ax, 2)}\,\text{kN})^2 + (${fmt(Ay, 2)}\,\text{kN})^2} = ${fmt(FA, 2)}\,\text{kN}$`]
+            [String.raw`$F_A = \sqrt{A_x^2 + A_y^2} = \sqrt{(${fmt(Ax, 2)}\text{ kN})^2 + (${fmt(Ay, 2)}\text{ kN})^2} = ${fmt(FA, 2)}\text{ kN}$`]
           ),
           buildStepLi(
-            String.raw`$\text{Step 3} - \text{Shear Forces } V_A, V_B$`,
+            "Step 3 — Shear Forces V_A, V_B",
             "blue",
             [
-              String.raw`$\text{Double shear at } A:\quad V_A = \dfrac{F_A}{2} = \dfrac{${fmt(FA, 2)}\,\text{kN}}{2} = ${fmt(VA, 2)}\,\text{kN}$`,
-              String.raw`$\text{Single shear at } B:\quad V_B = F_B = ${fmt(VB, 2)}\,\text{kN}$`
+              String.raw`$\text{Double shear at } A:\quad V_A = \dfrac{F_A}{2} = \dfrac{${fmt(FA, 2)}\text{ kN}}{2} = ${fmt(VA, 2)}\text{ kN}$`,
+              String.raw`$\text{Single shear at } B:\quad V_B = F_B = ${fmt(VB, 2)}\text{ kN}$`
             ]
           ),
           buildStepLi(
-            String.raw`$\text{Step 4} - \text{Average Shear Stress}$`,
+            "Step 4 — Average Shear Stress",
             "yellow",
             [
-              String.raw`$(\tau_A)_{\text{avg}} = \dfrac{V_A}{A_A} = \dfrac{${fmt(VA, 2)}(10^3)\,\text{N}}{\dfrac{\pi}{4}(${dA_m.toFixed(3)}\,\text{m})^2} = ${fmt(tauA, 1)}\,\text{MPa}$`,
-              String.raw`$(\tau_B)_{\text{avg}} = \dfrac{V_B}{A_B} = \dfrac{${fmt(VB, 2)}(10^3)\,\text{N}}{\dfrac{\pi}{4}(${dB_m.toFixed(3)}\,\text{m})^2} = ${fmt(tauB, 1)}\,\text{MPa}$`
+              String.raw`$(\tau_A)_{\text{avg}} = \dfrac{V_A}{A_A} = \dfrac{${fmt(VA, 2)}(10^3)\text{ N}}{\dfrac{\pi}{4}(${dA_m.toFixed(3)}\text{ m})^2} = ${fmt(tauA, 1)}\text{ MPa}$`,
+              String.raw`$(\tau_B)_{\text{avg}} = \dfrac{V_B}{A_B} = \dfrac{${fmt(VB, 2)}(10^3)\text{ N}}{\dfrac{\pi}{4}(${dB_m.toFixed(3)}\text{ m})^2} = ${fmt(tauB, 1)}\text{ MPa}$`
             ]
           )
         ];
 
         dom.stepsList.replaceChildren(...steps);
 
-        dom.outputs.FA.textContent = String.raw`$${fmt(FA, 2)}\,\text{kN}$`;
-        dom.outputs.FASub.textContent = String.raw`$\text{Double shear: } V_A = ${fmt(VA, 2)}\,\text{kN}$`;
-        dom.outputs.FB.textContent = String.raw`$${fmt(FB, 2)}\,\text{kN}$`;
-        dom.outputs.FBSub.textContent = String.raw`$\text{Single shear: } V_B = ${fmt(VB, 2)}\,\text{kN}$`;
-        dom.outputs.TauA.textContent = String.raw`$${fmt(tauA, 1)}\,\text{MPa}$`;
-        dom.outputs.TauASub.textContent = String.raw`$d_A = ${fmtN(v.dA, 2)}\,\text{mm}\; (A_A = ${fmt(AA_mm2, 1)}\,\text{mm}^2)$`;
-        dom.outputs.TauB.textContent = String.raw`$${fmt(tauB, 1)}\,\text{MPa}$`;
-        dom.outputs.TauBSub.textContent = String.raw`$d_B = ${fmtN(v.dB, 2)}\,\text{mm}\; (A_B = ${fmt(AB_mm2, 1)}\,\text{mm}^2)$`;
+        dom.outputs.FA.textContent = `${fmt(FA, 2)} kN`;
+        dom.outputs.FASub.innerHTML = String.raw`Double shear: $V_A = ${fmt(VA, 2)}\text{ kN}$`;
+        dom.outputs.FB.textContent = `${fmt(FB, 2)} kN`;
+        dom.outputs.FBSub.innerHTML = String.raw`Single shear: $V_B = ${fmt(VB, 2)}\text{ kN}$`;
+        dom.outputs.TauA.textContent = `${fmt(tauA, 1)} MPa`;
+        dom.outputs.TauASub.innerHTML = String.raw`$d_A = ${fmtN(v.dA, 2)}\text{ mm}$ ($A_A = ${fmt(AA_mm2, 1)}\text{ mm}^2$)`;
+        dom.outputs.TauB.textContent = `${fmt(tauB, 1)} MPa`;
+        dom.outputs.TauBSub.innerHTML = String.raw`$d_B = ${fmtN(v.dB, 2)}\text{ mm}$ ($A_B = ${fmt(AB_mm2, 1)}\text{ mm}^2$)`;
 
-        renderMath(dom.resultsPanel);
+        renderMathBatch([
+          dom.stepsList,
+          dom.outputs.FASub,
+          dom.outputs.FBSub,
+          dom.outputs.TauASub,
+          dom.outputs.TauBSub,
+          dom.controlsPanel
+        ]);
         updateDiagram(latestState);
         updateCallout();
       }
@@ -753,6 +908,7 @@
           const active = el.id === partId;
           el.setAttribute("data-selected", String(active));
           el.setAttribute("aria-pressed", String(active));
+          el.classList.toggle("is-active", active);
         }
         syncFbdHighlight();
         updateCallout();
@@ -769,22 +925,88 @@
 
       function initBackButton() {
         if (!dom.backBtn) return;
-        dom.backBtn.addEventListener("click", (e) => {
-          if (!document.referrer) return;
-          try {
-            const refUrl = new URL(document.referrer);
-            if (refUrl.origin === window.location.origin && window.history.length > 1) {
-              e.preventDefault();
-              window.history.back();
-            }
-          } catch (_) {
-            // Fallback to href
+        dom.backBtn.addEventListener("click", () => {
+          if (document.referrer && document.referrer.startsWith(window.location.origin)) {
+            window.history.back();
+            return;
           }
+          const fallback = window.location.pathname.includes("/solvers/")
+            ? "../index.html#view-calculators"
+            : "index.html#view-calculators";
+          window.location.href = fallback;
         });
       }
 
+      function initViewportControls() {
+        document.querySelectorAll(".preset-btn[data-layer]").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            const targetId = pill.getAttribute("data-layer");
+            const targetEl = layerElements.get(targetId);
+            const nextPressed = pill.getAttribute("aria-pressed") !== "true";
+            pill.setAttribute("aria-pressed", String(nextPressed));
+            pill.classList.toggle("is-active", nextPressed);
+            if (targetEl) targetEl.classList.toggle("layer-hidden", !nextPressed);
+          });
+        });
+
+        getEl("zoomInBtn")?.addEventListener("click", () => setZoom(zoomScale + 0.15));
+        getEl("zoomOutBtn")?.addEventListener("click", () => setZoom(zoomScale - 0.15));
+        dom.zoomResetBtn?.addEventListener("click", resetView);
+        dom.resetSelectionBtn?.addEventListener("click", () => {
+          resetView();
+          selectPart("partPinA");
+        });
+
+        if (!dom.svgViewport) return;
+
+        dom.svgViewport.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          const rect = dom.svgViewport.getBoundingClientRect();
+          const svgX = ((e.clientX - rect.left) / rect.width) * SVG_W;
+          const svgY = ((e.clientY - rect.top) / rect.height) * SVG_H;
+          setZoom(zoomScale + (e.deltaY < 0 ? 0.12 : -0.12), svgX, svgY);
+        }, { passive: false });
+
+        dom.svgViewport.addEventListener("dblclick", (e) => {
+          if (!e.target.closest(".svg-interactive")) resetView();
+        });
+
+        dom.svgViewport.addEventListener("pointerdown", (e) => {
+          if (e.target.closest(".svg-interactive")) return;
+          hideTooltip();
+          isPanning = true;
+          const scale = SVG_W / dom.svgViewport.getBoundingClientRect().width;
+          panStartX = e.clientX * scale - panX;
+          panStartY = e.clientY * scale - panY;
+          dom.svgViewport.classList.add("is-panning");
+          dom.svgViewport.setPointerCapture(e.pointerId);
+        });
+
+        dom.svgViewport.addEventListener("pointermove", (e) => {
+          if (!isPanning) return;
+          const scale = SVG_W / dom.svgViewport.getBoundingClientRect().width;
+          panX = e.clientX * scale - panStartX;
+          panY = e.clientY * scale - panStartY;
+          applyTransform();
+        });
+
+        const stopPan = () => {
+          if (!isPanning) return;
+          isPanning = false;
+          dom.svgViewport.classList.remove("is-panning");
+        };
+        dom.svgViewport.addEventListener("pointerup", stopPan);
+        dom.svgViewport.addEventListener("pointercancel", stopPan);
+        dom.svgViewport.addEventListener("lostpointercapture", stopPan);
+      }
+
+      let initialized = false;
       function init() {
+        if (initialized) return;
+        initialized = true;
+
         initBackButton();
+        initViewportControls();
 
         for (const el of interactiveEls) {
           el.addEventListener("click", () => selectPart(el.id));
@@ -794,7 +1016,18 @@
               selectPart(el.id);
             }
           });
+          el.addEventListener("pointerenter", (e) => showTooltip(el.id, e.clientX, e.clientY));
+          el.addEventListener("pointermove", (e) => positionTooltip(e.clientX, e.clientY));
+          el.addEventListener("pointerleave", hideTooltip);
+          el.addEventListener("pointercancel", hideTooltip);
         }
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            hideTooltip();
+            resetView();
+          }
+        });
 
         for (const el of Object.values(dom.inputs)) {
           el.addEventListener("input", solve);
@@ -807,15 +1040,14 @@
 
         selectPart(selectedPart);
         solve();
-        renderMath(document.body);
+        scheduleMathHydration();
       }
 
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
+        document.addEventListener("DOMContentLoaded", init, { once: true });
       } else {
         init();
       }
-      window.addEventListener("load", () => renderMath(document.body));
     })();
   </script>
 </body>
