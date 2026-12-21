@@ -261,6 +261,14 @@ const SOLVERS_DATA = [
     summary: "Interactive Strength of Materials solver calculating post reactions, axial shortening, and point displacement.",
     url: "solvers/pssom-12.html",
     openInNewTab: false
+  },
+  {
+    id: "pssom-13",
+    course: "strength",
+    title: "Statically Indeterminate Steel Rod with End Gap",
+    summary: "Interactive solver computing support reactions, compatibility, and gap closure for a steel rod fixed at one end.",
+    url: "solvers/pssom-13.html",
+    openInNewTab: false
   }
 ];
 
