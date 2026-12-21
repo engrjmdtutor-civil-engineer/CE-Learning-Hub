@@ -9,10 +9,10 @@
 
   <!-- KaTeX 0.16.9 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script id="katexCoreScript" defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script id="katexAutoRenderScript" defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="solverstyles.css" />
+  <link rel="stylesheet" href="./solverstyles.css" />
 </head>
 <body>
   <header class="site-header">
@@ -474,13 +474,21 @@
       }
 
       function scheduleMathHydration() {
+        if (typeof window.renderMathInElement === "function") {
+          hydrateAllMath();
+          return;
+        }
+        const autoRenderScript = document.getElementById("katexAutoRenderScript");
+        if (autoRenderScript) {
+          autoRenderScript.addEventListener("load", hydrateAllMath, { once: true });
+        }
         let attempts = 0;
         const tick = () => {
           if (typeof window.renderMathInElement === "function") {
             hydrateAllMath();
             return;
           }
-          if (attempts < 25) {
+          if (attempts < 35) {
             attempts += 1;
             window.setTimeout(tick, 80);
           }
@@ -621,7 +629,7 @@
 
         const details = {
           supportA: {
-            tip: `Fixed Support A: Reaction R_A = ${absP.toFixed(1)} kN`,
+            tip: `Fixed Support A: Reaction R\u2090 = ${absP.toFixed(1)} kN`,
             callout: String.raw`<strong>Fixed Support $A$:</strong> Resists the entire axial load $R_A = ${absP.toFixed(2)}\text{ kN}$ (${s.P >= 0 ? "to the left" : "to the right"}) so $\delta_A = 0$.`
           },
           tubeAB: {
@@ -637,11 +645,11 @@
             callout: String.raw`<strong>Applied Load $P = ${s.P.toFixed(2)}\text{ kN}$:</strong> Applied directly to end $C$ of the steel rod (${s.P > 0 ? "tensile pull to the right" : s.P < 0 ? "compressive push to the left" : "zero load"}).`
           },
           fbdTube: {
-            tip: `FBD Tube AB: Internal force P_AB = ${(-s.P).toFixed(1)} kN`,
+            tip: `FBD Tube AB: Internal force P\u2090\u2099 = ${(-s.P).toFixed(1)} kN`,
             callout: String.raw`<strong>FBD of Tube $AB$:</strong> Equilibrium of collar $B$ transfers $P_{AB} = ${(-s.P).toFixed(2)}\text{ kN}$ into the aluminum sleeve, producing $\delta_B = ${s.deltaB_dir >= 0 ? "+" : ""}${s.deltaB_dir.toFixed(3)}\text{ mm}$.`
           },
           fbdRod: {
-            tip: `FBD Rod BC: Internal force P_BC = ${s.P.toFixed(1)} kN`,
+            tip: `FBD Rod BC: Internal force P\u1d62\u209c = ${s.P.toFixed(1)} kN`,
             callout: String.raw`<strong>FBD of Rod $BC$:</strong> Equilibrium along the steel rod gives $P_{BC} = ${s.P.toFixed(2)}\text{ kN}$, producing relative deformation $\delta_{C/B} = ${s.deltaCB_mm >= 0 ? "+" : ""}${s.deltaCB_mm.toFixed(3)}\text{ mm}$.`
           }
         };
