@@ -27,257 +27,267 @@
   ></script>
 
   <link rel="stylesheet" href="solverstyles.css" />
+
+  <style data-solver-overrides="pssom-10">
+    .layer-hidden { display: none; }
+    .svg-interactive.is-active {
+      outline: 2.5px solid #facc15;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <div class="header-left">
+      <div class="brand-group">
         <span class="brand-badge">ENGR. JMD</span>
-        <div class="title-group">
+        <span class="topic-pill">Strength of Materials</span>
+        <div class="header-titles">
           <h1>Bearing Stress &amp; Base Plate Design: Timber Beam on Brickwork</h1>
-          <p class="header-subtitle">Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
-      <div class="header-right">
+      <div class="header-actions">
         <button id="backButton" type="button" class="back-btn" aria-label="Go back to calculators">
-          <span aria-hidden="true">&#8592;</span> Back
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
         </button>
-        <span class="topic-pill">Strength of Materials</span>
       </div>
     </div>
   </header>
 
   <main class="page-shell">
-    <div class="upper-grid">
-      <!-- Left: Interactive Schematic -->
-      <section class="card schematic-card" aria-label="Interactive Beam and Base Plate Schematic">
-        <div class="card-header">
-          <h2>Beam &amp; Bearing Plate Free-Body Schematic</h2>
-          <div class="meta-tags">
-            <span class="source-tag">Worked Example &bull; Bearing Stress</span>
-            <span class="convention-tag">US Customary (kip, lb, ft, in.) &bull; &sigma; = P/A</span>
+    <section class="solver-card" aria-labelledby="problemHeading">
+      <div class="solver-header">
+        <div>
+          <h2 id="problemHeading">Beam &amp; Bearing Plate Free-Body Schematic</h2>
+          <span class="source-tag">Worked Example &bull; Bearing Stress</span>
+        </div>
+        <span class="convention-tag">US Customary (kip, lb, ft, in.) &bull; &sigma; = P/A</span>
+      </div>
+      <p class="problem-statement">
+        A southern pine beam is supported on bearing plates of width $b$ over brickwork piers at $A$ and $B$, carrying a uniform load $w$ over its full length (including overhang) and a concentrated load $P$. Determine the governing allowable bearing stress and required plate lengths rounded up to the nearest $1/4\text{ in.}$.
+      </p>
+
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
+        <!-- Left: Interactive Schematic -->
+        <figure class="schematic-card">
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Elevation, Bearing Plates &amp; Support Reactions</h3>
+              <p class="diagram-caption">Click or press Enter/Space on a support, plate, or load to inspect; drag to pan, scroll to zoom.</p>
+            </div>
+            <button id="resetSelectionBtn" type="button" class="preset-btn">Clear Highlight</button>
           </div>
-        </div>
 
-        <div class="schematic-toolbar">
-          <span class="toolbar-hint">Click or press Enter/Space on a support, plate, or load to inspect; drag to pan.</span>
-          <div class="toolbar-actions">
-            <button id="resetSelectionBtn" type="button" class="tool-btn">Clear Highlight</button>
-            <button id="zoomOutBtn" type="button" class="tool-btn" aria-label="Zoom out">&minus;</button>
-            <span id="zoomReadout" class="zoom-readout tabular-nums">100%</span>
-            <button id="zoomInBtn" type="button" class="tool-btn" aria-label="Zoom in">+</button>
-            <button id="zoomResetBtn" type="button" class="tool-btn">Reset View</button>
+          <div class="legend-toolbar" role="toolbar" aria-label="Schematic layers and zoom controls">
+            <div class="preset-row" role="group" aria-label="Schematic layers">
+              <button type="button" class="preset-btn is-active" data-layer="loads" aria-pressed="true">
+                <span class="swatch swatch-red"></span>Loads
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="reactions" aria-pressed="true">
+                <span class="swatch swatch-cyan"></span>Reactions
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="dimensions" aria-pressed="true">
+                <span class="swatch swatch-navy"></span>Dimensions
+              </button>
+            </div>
+            <div class="zoom-controls">
+              <button id="zoomOutBtn" type="button" class="preset-btn" aria-label="Zoom out">&minus;</button>
+              <button id="zoomResetBtn" type="button" class="preset-btn tabular-nums">100%</button>
+              <button id="zoomInBtn" type="button" class="preset-btn" aria-label="Zoom in">+</button>
+            </div>
           </div>
-        </div>
 
-        <div class="layer-bar" role="group" aria-label="Schematic layers">
-          <button type="button" class="layer-chip" data-layer="loads" aria-pressed="true">
-            <span class="layer-dot swatch-red"></span>Loads
-          </button>
-          <button type="button" class="layer-chip" data-layer="reactions" aria-pressed="true">
-            <span class="layer-dot swatch-blue"></span>Reactions
-          </button>
-          <button type="button" class="layer-chip" data-layer="dimensions" aria-pressed="true">
-            <span class="layer-dot swatch-navy"></span>Dimensions
-          </button>
-        </div>
+          <div id="schematicViewport" class="svg-viewport">
+            <div id="schematicTooltip" class="schematic-tooltip" role="tooltip" aria-hidden="true"></div>
+            <svg
+              id="schematicSvg"
+              viewBox="0 0 820 390"
+              role="img"
+              aria-label="Simply supported southern pine beam with uniform load, point load, and bearing plates at A and B"
+            >
+              <defs>
+                <pattern id="draftGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7" />
+                  <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#cbd5e1" stroke-width="1" />
+                </pattern>
+                <radialGradient id="keyLightWash" cx="0.22" cy="0.16" r="0.78">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
+                  <stop offset="60%" stop-color="#f8fafc" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.48" />
+                </radialGradient>
+                <linearGradient id="groundPlaneGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.92" />
+                </linearGradient>
 
-        <div id="schematicViewport" class="viewport-wrap">
-          <svg
-            id="schematicSvg"
-            viewBox="0 0 820 390"
-            role="img"
-            aria-label="Simply supported southern pine beam with uniform load, point load, and bearing plates at A and B"
-          >
-            <defs>
-              <pattern id="draftGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7" />
-                <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#cbd5e1" stroke-width="1" />
-              </pattern>
-              <radialGradient id="keyLightWash" cx="0.22" cy="0.16" r="0.78">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
-                <stop offset="60%" stop-color="#f8fafc" stop-opacity="0.22" />
-                <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.48" />
-              </radialGradient>
-              <linearGradient id="groundPlaneGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.55" />
-                <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.92" />
-              </linearGradient>
+                <linearGradient id="pineGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ecc59b" />
+                  <stop offset="18%" stop-color="#ddb082" />
+                  <stop offset="56%" stop-color="#c89567" />
+                  <stop offset="88%" stop-color="#b17d50" />
+                  <stop offset="100%" stop-color="#96653b" />
+                </linearGradient>
+                <linearGradient id="pineEndGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#b68356" />
+                  <stop offset="50%" stop-color="#d7ab7e" />
+                  <stop offset="100%" stop-color="#9f6d43" />
+                </linearGradient>
 
-              <linearGradient id="pineGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ecc59b" />
-                <stop offset="18%" stop-color="#ddb082" />
-                <stop offset="56%" stop-color="#c89567" />
-                <stop offset="88%" stop-color="#b17d50" />
-                <stop offset="100%" stop-color="#96653b" />
-              </linearGradient>
-              <linearGradient id="pineEndGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#b68356" />
-                <stop offset="50%" stop-color="#d7ab7e" />
-                <stop offset="100%" stop-color="#9f6d43" />
-              </linearGradient>
+                <linearGradient id="plateGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f1f5f9" />
+                  <stop offset="28%" stop-color="#cbd5e1" />
+                  <stop offset="72%" stop-color="#7c8b9e" />
+                  <stop offset="100%" stop-color="#475569" />
+                </linearGradient>
 
-              <linearGradient id="plateGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f1f5f9" />
-                <stop offset="28%" stop-color="#cbd5e1" />
-                <stop offset="72%" stop-color="#7c8b9e" />
-                <stop offset="100%" stop-color="#475569" />
-              </linearGradient>
+                <linearGradient id="brickFaceTone" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#df735c" stop-opacity="0.22" />
+                  <stop offset="55%" stop-color="#991b1b" stop-opacity="0.06" />
+                  <stop offset="100%" stop-color="#450a0a" stop-opacity="0.34" />
+                </linearGradient>
+                <pattern id="brickPattern" width="38" height="19" patternUnits="userSpaceOnUse">
+                  <rect width="38" height="19" fill="#d8e0e8" />
+                  <rect x="1.2" y="1.2" width="17.2" height="7.1" rx="0.8" fill="#c95b46" />
+                  <rect x="20" y="1.2" width="16.8" height="7.1" rx="0.8" fill="#bd513d" />
+                  <rect x="1.2" y="10.5" width="7.8" height="7.2" rx="0.8" fill="#b94f3b" />
+                  <rect x="10.6" y="10.5" width="17.2" height="7.2" rx="0.8" fill="#cf624d" />
+                  <rect x="29.4" y="10.5" width="7.4" height="7.2" rx="0.8" fill="#c15540" />
+                  <line x1="1.2" y1="1.5" x2="18.4" y2="1.5" stroke="#eba08d" stroke-width="0.7" opacity="0.55" />
+                  <line x1="20" y1="1.5" x2="36.8" y2="1.5" stroke="#e5937e" stroke-width="0.7" opacity="0.5" />
+                  <line x1="10.6" y1="10.8" x2="27.8" y2="10.8" stroke="#eda493" stroke-width="0.7" opacity="0.55" />
+                </pattern>
 
-              <linearGradient id="brickFaceTone" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#df735c" stop-opacity="0.22" />
-                <stop offset="55%" stop-color="#991b1b" stop-opacity="0.06" />
-                <stop offset="100%" stop-color="#450a0a" stop-opacity="0.34" />
-              </linearGradient>
-              <pattern id="brickPattern" width="38" height="19" patternUnits="userSpaceOnUse">
-                <rect width="38" height="19" fill="#d8e0e8" />
-                <rect x="1.2" y="1.2" width="17.2" height="7.1" rx="0.8" fill="#c95b46" />
-                <rect x="20" y="1.2" width="16.8" height="7.1" rx="0.8" fill="#bd513d" />
-                <rect x="1.2" y="10.5" width="7.8" height="7.2" rx="0.8" fill="#b94f3b" />
-                <rect x="10.6" y="10.5" width="17.2" height="7.2" rx="0.8" fill="#cf624d" />
-                <rect x="29.4" y="10.5" width="7.4" height="7.2" rx="0.8" fill="#c15540" />
-                <line x1="1.2" y1="1.5" x2="18.4" y2="1.5" stroke="#eba08d" stroke-width="0.7" opacity="0.55" />
-                <line x1="20" y1="1.5" x2="36.8" y2="1.5" stroke="#e5937e" stroke-width="0.7" opacity="0.5" />
-                <line x1="10.6" y1="10.8" x2="27.8" y2="10.8" stroke="#eda493" stroke-width="0.7" opacity="0.55" />
-              </pattern>
+                <filter id="softDropShadow" x="-12%" y="-15%" width="124%" height="145%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#0f172a" flood-opacity="0.22" />
+                </filter>
+                <filter id="pierShadow" x="-15%" y="-10%" width="130%" height="130%">
+                  <feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.25" />
+                </filter>
 
-              <filter id="softDropShadow" x="-12%" y="-15%" width="124%" height="145%">
-                <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#0f172a" flood-opacity="0.22" />
-              </filter>
-              <filter id="pierShadow" x="-15%" y="-10%" width="130%" height="130%">
-                <feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.25" />
-              </filter>
+                <linearGradient id="loadShaftGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ef4444" />
+                  <stop offset="50%" stop-color="#b91c1c" />
+                  <stop offset="100%" stop-color="#7f1d1d" />
+                </linearGradient>
+                <linearGradient id="reactShaftGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#3b82f6" />
+                  <stop offset="50%" stop-color="#1e56a0" />
+                  <stop offset="100%" stop-color="#0f2942" />
+                </linearGradient>
 
-              <linearGradient id="loadShaftGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#ef4444" />
-                <stop offset="50%" stop-color="#b91c1c" />
-                <stop offset="100%" stop-color="#7f1d1d" />
-              </linearGradient>
-              <linearGradient id="reactShaftGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#3b82f6" />
-                <stop offset="50%" stop-color="#1e56a0" />
-                <stop offset="100%" stop-color="#0f2942" />
-              </linearGradient>
+                <marker id="arrowLoad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+                </marker>
+                <marker id="arrowReact" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e56a0" />
+                </marker>
+                <marker id="dimArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 2 L 10 5 L 0 8 z" fill="#0f172a" />
+                </marker>
+              </defs>
 
-              <marker id="arrowLoad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
-              </marker>
-              <marker id="arrowReact" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e56a0" />
-              </marker>
-              <marker id="dimArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 2 L 10 5 L 0 8 z" fill="#0f172a" />
-              </marker>
-            </defs>
+              <g id="panZoomGroup" transform="translate(0 0) scale(1)">
+                <rect x="0" y="0" width="820" height="390" fill="#f8fafc" />
+                <rect x="0" y="0" width="820" height="390" fill="url(#draftGrid)" />
+                <rect x="0" y="0" width="820" height="390" fill="url(#keyLightWash)" />
 
-            <g id="panZoomGroup" transform="translate(0 0) scale(1)">
-              <rect x="0" y="0" width="820" height="390" fill="#f8fafc" />
-              <rect x="0" y="0" width="820" height="390" fill="url(#draftGrid)" />
-              <rect x="0" y="0" width="820" height="390" fill="url(#keyLightWash)" />
+                <rect x="64" y="322" width="692" height="10" rx="2" fill="url(#groundPlaneGrad)" />
+                <line x1="64" y1="322" x2="756" y2="322" stroke="#64748b" stroke-width="1.5" />
 
-              <rect x="64" y="322" width="692" height="10" rx="2" fill="url(#groundPlaneGrad)" />
-              <line x1="64" y1="322" x2="756" y2="322" stroke="#64748b" stroke-width="1.5" />
+                <g id="pierA" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="supportA" filter="url(#pierShadow)">
+                  <rect x="125" y="218" width="76" height="106" rx="3" fill="url(#brickPattern)" stroke="#7f1d1d" stroke-width="2" />
+                  <rect x="125" y="218" width="76" height="106" rx="3" fill="url(#brickFaceTone)" pointer-events="none" />
+                  <rect x="124" y="216" width="78" height="4" rx="1" fill="#cbd5e1" stroke="#475569" stroke-width="0.8" />
+                  <line x1="125" y1="218" x2="125" y2="324" stroke="#0a192f" stroke-width="2.5" />
+                  <line x1="199" y1="219" x2="199" y2="323" stroke="#450a0a" stroke-width="1.2" opacity="0.45" />
+                  <text x="163" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#0a192f" class="svg-label-halo">BRICK A</text>
+                </g>
 
-              <g id="pierA" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="supportA" filter="url(#pierShadow)">
-                <rect x="125" y="218" width="76" height="106" rx="3" fill="url(#brickPattern)" stroke="#7f1d1d" stroke-width="2" />
-                <rect x="125" y="218" width="76" height="106" rx="3" fill="url(#brickFaceTone)" pointer-events="none" />
-                <rect x="124" y="216" width="78" height="4" rx="1" fill="#cbd5e1" stroke="#475569" stroke-width="0.8" />
-                <line x1="125" y1="218" x2="125" y2="324" stroke="#0a192f" stroke-width="2.5" />
-                <line x1="199" y1="219" x2="199" y2="323" stroke="#450a0a" stroke-width="1.2" opacity="0.45" />
-                <text x="163" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#0a192f" class="svg-label-halo">BRICK A</text>
-              </g>
+                <g id="pierB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="supportB" filter="url(#pierShadow)">
+                  <rect x="555" y="218" width="76" height="106" rx="3" fill="url(#brickPattern)" stroke="#7f1d1d" stroke-width="2" />
+                  <rect x="555" y="218" width="76" height="106" rx="3" fill="url(#brickFaceTone)" pointer-events="none" />
+                  <rect x="554" y="216" width="78" height="4" rx="1" fill="#cbd5e1" stroke="#475569" stroke-width="0.8" />
+                  <line x1="631" y1="218" x2="631" y2="324" stroke="#0a192f" stroke-width="2.5" />
+                  <line x1="557" y1="219" x2="557" y2="323" stroke="#ffffff" stroke-width="1.2" opacity="0.35" />
+                  <text x="593" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#0a192f" class="svg-label-halo">BRICK B</text>
+                </g>
 
-              <g id="pierB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="supportB" filter="url(#pierShadow)">
-                <rect x="555" y="218" width="76" height="106" rx="3" fill="url(#brickPattern)" stroke="#7f1d1d" stroke-width="2" />
-                <rect x="555" y="218" width="76" height="106" rx="3" fill="url(#brickFaceTone)" pointer-events="none" />
-                <rect x="554" y="216" width="78" height="4" rx="1" fill="#cbd5e1" stroke="#475569" stroke-width="0.8" />
-                <line x1="631" y1="218" x2="631" y2="324" stroke="#0a192f" stroke-width="2.5" />
-                <line x1="557" y1="219" x2="557" y2="323" stroke="#ffffff" stroke-width="1.2" opacity="0.35" />
-                <text x="593" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#0a192f" class="svg-label-halo">BRICK B</text>
-              </g>
+                <g id="plateA" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="plateA">
+                  <rect x="130" y="204" width="66" height="14" rx="2" fill="url(#plateGrad)" stroke="#0f172a" stroke-width="1.8" />
+                  <line x1="132" y1="205.5" x2="194" y2="205.5" stroke="#ffffff" stroke-width="1" opacity="0.8" />
+                  <line x1="131" y1="216.5" x2="195" y2="216.5" stroke="#334155" stroke-width="1.2" opacity="0.65" />
+                </g>
+                <g id="plateB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="plateB">
+                  <rect x="560" y="204" width="66" height="14" rx="2" fill="url(#plateGrad)" stroke="#0f172a" stroke-width="1.8" />
+                  <line x1="562" y1="205.5" x2="624" y2="205.5" stroke="#ffffff" stroke-width="1" opacity="0.8" />
+                  <line x1="561" y1="216.5" x2="625" y2="216.5" stroke="#334155" stroke-width="1.2" opacity="0.65" />
+                </g>
 
-              <g id="plateA" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="plateA">
-                <rect x="130" y="204" width="66" height="14" rx="2" fill="url(#plateGrad)" stroke="#0f172a" stroke-width="1.8" />
-                <line x1="132" y1="205.5" x2="194" y2="205.5" stroke="#ffffff" stroke-width="1" opacity="0.8" />
-                <line x1="131" y1="216.5" x2="195" y2="216.5" stroke="#334155" stroke-width="1.2" opacity="0.65" />
-              </g>
-              <g id="plateB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="plateB">
-                <rect x="560" y="204" width="66" height="14" rx="2" fill="url(#plateGrad)" stroke="#0f172a" stroke-width="1.8" />
-                <line x1="562" y1="205.5" x2="624" y2="205.5" stroke="#ffffff" stroke-width="1" opacity="0.8" />
-                <line x1="561" y1="216.5" x2="625" y2="216.5" stroke="#334155" stroke-width="1.2" opacity="0.65" />
-              </g>
+                <g id="beamBody" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="beam" filter="url(#softDropShadow)">
+                  <rect x="125" y="162" width="590" height="42" rx="2" fill="url(#pineGrad)" stroke="#451a03" stroke-width="2.2" />
+                  <line x1="127" y1="164" x2="713" y2="164" stroke="#fde6c4" stroke-width="1.4" opacity="0.72" />
+                  <path d="M 130 172 Q 280 170 420 173 T 710 172" fill="none" stroke="#7c4a24" stroke-width="0.9" opacity="0.38" />
+                  <path d="M 130 181 Q 260 184 440 180 T 710 182" fill="none" stroke="#5c3314" stroke-width="1" opacity="0.34" />
+                  <path d="M 130 190 Q 320 188 490 191 T 710 189" fill="none" stroke="#7c4a24" stroke-width="0.85" opacity="0.35" />
+                  <path d="M 130 198 Q 360 201 530 197 T 710 199" fill="none" stroke="#451a03" stroke-width="0.95" opacity="0.32" />
+                  <rect x="125" y="162" width="8" height="42" rx="1" fill="url(#pineEndGrad)" opacity="0.45" />
+                  <rect x="707" y="162" width="8" height="42" rx="1" fill="url(#pineEndGrad)" opacity="0.55" />
+                </g>
+                <text x="108" y="188" text-anchor="end" font-size="16" font-weight="800" fill="#0a192f" class="svg-label-halo">A</text>
+                <text x="650" y="238" text-anchor="start" font-size="16" font-weight="800" fill="#0a192f" class="svg-label-halo">B</text>
 
-              <g id="beamBody" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="beam" filter="url(#softDropShadow)">
-                <rect x="125" y="162" width="590" height="42" rx="2" fill="url(#pineGrad)" stroke="#451a03" stroke-width="2.2" />
-                <line x1="127" y1="164" x2="713" y2="164" stroke="#fde6c4" stroke-width="1.4" opacity="0.72" />
-                <path d="M 130 172 Q 280 170 420 173 T 710 172" fill="none" stroke="#7c4a24" stroke-width="0.9" opacity="0.38" />
-                <path d="M 130 181 Q 260 184 440 180 T 710 182" fill="none" stroke="#5c3314" stroke-width="1" opacity="0.34" />
-                <path d="M 130 190 Q 320 188 490 191 T 710 189" fill="none" stroke="#7c4a24" stroke-width="0.85" opacity="0.35" />
-                <path d="M 130 198 Q 360 201 530 197 T 710 199" fill="none" stroke="#451a03" stroke-width="0.95" opacity="0.32" />
-                <rect x="125" y="162" width="8" height="42" rx="1" fill="url(#pineEndGrad)" opacity="0.45" />
-                <rect x="707" y="162" width="8" height="42" rx="1" fill="url(#pineEndGrad)" opacity="0.55" />
-              </g>
-              <text x="108" y="188" text-anchor="end" font-size="16" font-weight="800" fill="#0a192f" class="svg-label-halo">A</text>
-              <text x="650" y="238" text-anchor="start" font-size="16" font-weight="800" fill="#0a192f" class="svg-label-halo">B</text>
+                <g id="layer-loads">
+                  <line x1="125" y1="112" x2="715" y2="112" stroke="url(#loadShaftGrad)" stroke-width="2.4" />
+                  <rect x="125" y="112" width="590" height="44" fill="#dc2626" opacity="0.045" pointer-events="none" />
+                  <g id="udlArrows"></g>
+                  <text id="udlLabel" x="635" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b" class="svg-label-halo">200 lb/ft</text>
 
-              <g id="layer-loads">
-                <line x1="125" y1="112" x2="715" y2="112" stroke="url(#loadShaftGrad)" stroke-width="2.4" />
-                <rect x="125" y="112" width="590" height="44" fill="#dc2626" opacity="0.045" pointer-events="none" />
-                <g id="udlArrows"></g>
-                <text id="udlLabel" x="635" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b" class="svg-label-halo">200 lb/ft</text>
+                  <g id="pointLoadGroup" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="pointLoad">
+                    <line id="pointLoadLine" x1="420" y1="54" x2="420" y2="156" stroke="url(#loadShaftGrad)" stroke-width="4" marker-end="url(#arrowLoad)" />
+                    <line x1="418.7" y1="55" x2="418.7" y2="148" stroke="#fca5a5" stroke-width="1" opacity="0.65" />
+                    <text id="pointLoadLabel" x="420" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#7f1d1d" class="svg-label-halo">6.00 kip</text>
+                  </g>
+                </g>
 
-                <g id="pointLoadGroup" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="pointLoad">
-                  <line id="pointLoadLine" x1="420" y1="54" x2="420" y2="156" stroke="url(#loadShaftGrad)" stroke-width="4" marker-end="url(#arrowLoad)" />
-                  <line x1="418.7" y1="55" x2="418.7" y2="148" stroke="#fca5a5" stroke-width="1" opacity="0.65" />
-                  <text id="pointLoadLabel" x="420" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#7f1d1d" class="svg-label-halo">6.00 kip</text>
+                <g id="layer-reactions">
+                  <line id="reactionAArrow" x1="163" y1="366" x2="163" y2="224" stroke="url(#reactShaftGrad)" stroke-width="3.4" marker-end="url(#arrowReact)" />
+                  <text id="reactionALabel" x="163" y="382" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e56a0" class="svg-label-halo">Ay = 3.91 kip</text>
+
+                  <line id="reactionBArrow" x1="593" y1="366" x2="593" y2="224" stroke="url(#reactShaftGrad)" stroke-width="3.4" marker-end="url(#arrowReact)" />
+                  <text id="reactionBLabel" x="593" y="382" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e56a0" class="svg-label-halo">By = 4.69 kip</text>
+                </g>
+
+                <g id="layer-dimensions">
+                  <line x1="163" y1="204" x2="163" y2="342" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" />
+                  <line x1="420" y1="162" x2="420" y2="342" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" />
+                  <line x1="593" y1="204" x2="593" y2="342" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" />
+                  <line x1="715" y1="204" x2="715" y2="342" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" />
+
+                  <line x1="169" y1="334" x2="414" y2="334" stroke="#0f172a" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
+                  <text id="dimL1" x="291.5" y="327" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" class="svg-label-halo">5.0 ft</text>
+
+                  <line x1="426" y1="334" x2="587" y2="334" stroke="#0f172a" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
+                  <text id="dimL2" x="506.5" y="327" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" class="svg-label-halo">5.0 ft</text>
+
+                  <line x1="599" y1="334" x2="709" y2="334" stroke="#0f172a" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
+                  <text id="dimL3" x="654" y="327" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" class="svg-label-halo">3.0 ft</text>
                 </g>
               </g>
-
-              <g id="layer-reactions">
-                <line id="reactionAArrow" x1="163" y1="366" x2="163" y2="224" stroke="url(#reactShaftGrad)" stroke-width="3.4" marker-end="url(#arrowReact)" />
-                <text id="reactionALabel" x="163" y="382" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e56a0" class="svg-label-halo">Ay = 3.91 kip</text>
-
-                <line id="reactionBArrow" x1="593" y1="366" x2="593" y2="224" stroke="url(#reactShaftGrad)" stroke-width="3.4" marker-end="url(#arrowReact)" />
-                <text id="reactionBLabel" x="593" y="382" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e56a0" class="svg-label-halo">By = 4.69 kip</text>
-              </g>
-
-              <g id="layer-dimensions">
-                <line x1="163" y1="204" x2="163" y2="342" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" />
-                <line x1="420" y1="162" x2="420" y2="342" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" />
-                <line x1="593" y1="204" x2="593" y2="342" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" />
-                <line x1="715" y1="204" x2="715" y2="342" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" />
-
-                <line x1="169" y1="334" x2="414" y2="334" stroke="#0f172a" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
-                <text id="dimL1" x="291.5" y="327" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" class="svg-label-halo">5.0 ft</text>
-
-                <line x1="426" y1="334" x2="587" y2="334" stroke="#0f172a" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
-                <text id="dimL2" x="506.5" y="327" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" class="svg-label-halo">5.0 ft</text>
-
-                <line x1="599" y1="334" x2="709" y2="334" stroke="#0f172a" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
-                <text id="dimL3" x="654" y="327" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" class="svg-label-halo">3.0 ft</text>
-              </g>
-            </g>
-          </svg>
-        </div>
-
-        <div id="schematicCallout" class="schematic-callout" role="status" aria-live="polite">
-          Select any element in the diagram to inspect its bearing demand, governing allowable stress, and required plate length.
-        </div>
-        <div class="diagram-caption">
-          Southern pine beam supported on bearing plates of width $b = 3\text{ in.}$ over brickwork piers at $A$ and $B$. Governing stress is the smaller of $(\sigma_{\text{pine}})_{\text{allow}}$ and $(\sigma_{\text{brick}})_{\text{allow}}$.
-        </div>
-      </section>
-
-      <!-- Right: Controls Panel -->
-      <section class="card controls-panel" aria-label="Input Parameters and Presets">
-        <div class="card-header">
-          <h2>Design Inputs &amp; Presets</h2>
-          <div class="meta-tags">
-            <span class="source-tag">Live Solver</span>
+            </svg>
           </div>
-        </div>
 
-        <div class="controls-body">
+          <div id="schematicCallout" class="schematic-callout" role="status" aria-live="polite">
+            Select any element in the diagram to inspect its bearing demand, governing allowable stress, and required plate length.
+          </div>
+          <figcaption class="diagram-caption">
+            Southern pine beam supported on bearing plates of width $b = 3\text{ in.}$ over brickwork piers at $A$ and $B$. Governing stress is the smaller of $(\sigma_{\text{pine}})_{\text{allow}}$ and $(\sigma_{\text{brick}})_{\text{allow}}$.
+          </figcaption>
+        </figure>
+
+        <!-- Right: Controls Panel -->
+        <div class="controls-panel" aria-label="Input Parameters and Presets">
           <div>
             <div class="section-kicker">Quick Presets</div>
             <div class="preset-row" role="group" aria-label="Problem presets">
@@ -296,68 +306,68 @@
           <div>
             <div class="section-kicker">Loads, Geometry &amp; Allowable Stresses</div>
             <div class="inputs-grid">
-              <div class="input-box">
-                <div class="input-top">
-                  <label for="pointLoad">Point Load $P$</label>
+              <div class="field">
+                <label for="pointLoad">Point Load $P$</label>
+                <div class="input-box">
+                  <input id="pointLoad" type="number" step="0.1" min="0" max="500" value="6" />
                   <span class="unit-tag">kip</span>
                 </div>
-                <input id="pointLoad" type="number" step="0.1" min="0" max="500" value="6" />
               </div>
 
-              <div class="input-box">
-                <div class="input-top">
-                  <label for="udl">Uniform Load $w$</label>
+              <div class="field">
+                <label for="udl">Uniform Load $w$</label>
+                <div class="input-box">
+                  <input id="udl" type="number" step="10" min="0" max="5000" value="200" />
                   <span class="unit-tag">lb/ft</span>
                 </div>
-                <input id="udl" type="number" step="10" min="0" max="5000" value="200" />
               </div>
 
-              <div class="input-box">
-                <div class="input-top">
-                  <label for="spanAtoP">Span $A$ to $P$ ($L_1$)</label>
+              <div class="field">
+                <label for="spanAtoP">Span $A$ to $P$ ($L_1$)</label>
+                <div class="input-box">
+                  <input id="spanAtoP" type="number" step="0.5" min="0.5" max="100" value="5" />
                   <span class="unit-tag">ft</span>
                 </div>
-                <input id="spanAtoP" type="number" step="0.5" min="0.5" max="100" value="5" />
               </div>
 
-              <div class="input-box">
-                <div class="input-top">
-                  <label for="spanPtoB">Span $P$ to $B$ ($L_2$)</label>
+              <div class="field">
+                <label for="spanPtoB">Span $P$ to $B$ ($L_2$)</label>
+                <div class="input-box">
+                  <input id="spanPtoB" type="number" step="0.5" min="0.5" max="100" value="5" />
                   <span class="unit-tag">ft</span>
                 </div>
-                <input id="spanPtoB" type="number" step="0.5" min="0.5" max="100" value="5" />
               </div>
 
-              <div class="input-box">
-                <div class="input-top">
-                  <label for="overhang">Overhang Past $B$ ($L_3$)</label>
+              <div class="field">
+                <label for="overhang">Overhang Past $B$ ($L_3$)</label>
+                <div class="input-box">
+                  <input id="overhang" type="number" step="0.5" min="0" max="50" value="3" />
                   <span class="unit-tag">ft</span>
                 </div>
-                <input id="overhang" type="number" step="0.5" min="0" max="50" value="3" />
               </div>
 
-              <div class="input-box">
-                <div class="input-top">
-                  <label for="plateWidth">Plate Width $b$</label>
+              <div class="field">
+                <label for="plateWidth">Plate Width $b$</label>
+                <div class="input-box">
+                  <input id="plateWidth" type="number" step="0.25" min="0.5" max="48" value="3" />
                   <span class="unit-tag">in.</span>
                 </div>
-                <input id="plateWidth" type="number" step="0.25" min="0.5" max="48" value="3" />
               </div>
 
-              <div class="input-box">
-                <div class="input-top">
-                  <label for="allowPine">Pine $(\sigma_{\text{pine}})_{\text{allow}}$</label>
+              <div class="field">
+                <label for="allowPine">Pine $(\sigma_{\text{pine}})_{\text{allow}}$</label>
+                <div class="input-box">
+                  <input id="allowPine" type="number" step="0.05" min="0.1" max="20" value="2.81" />
                   <span class="unit-tag">ksi</span>
                 </div>
-                <input id="allowPine" type="number" step="0.05" min="0.1" max="20" value="2.81" />
               </div>
 
-              <div class="input-box">
-                <div class="input-top">
-                  <label for="allowBrick">Brick $(\sigma_{\text{brick}})_{\text{allow}}$</label>
+              <div class="field">
+                <label for="allowBrick">Brick $(\sigma_{\text{brick}})_{\text{allow}}$</label>
+                <div class="input-box">
+                  <input id="allowBrick" type="number" step="0.05" min="0.1" max="20" value="6.70" />
                   <span class="unit-tag">ksi</span>
                 </div>
-                <input id="allowBrick" type="number" step="0.05" min="0.1" max="20" value="6.70" />
               </div>
             </div>
           </div>
@@ -369,44 +379,38 @@
           </div>
         </div>
       </section>
-    </div>
 
-    <!-- Lower: Step-by-Step Derivation & Final Cards -->
-    <section class="card results-panel" aria-label="Step-by-Step Solution and Final Results">
-      <div class="card-header">
-        <h2>Step-by-Step Equilibrium &amp; Bearing Plate Derivation</h2>
-        <div class="meta-tags">
-          <span class="convention-tag">Rounded to nearest $1/4\text{ in.}$</span>
+      <!-- Lower: Step-by-Step Derivation & Final Cards -->
+      <section class="results-panel" aria-label="Step-by-Step Solution and Final Results">
+        <div class="results-header">
+          <h3>Step-by-Step Equilibrium &amp; Bearing Plate Derivation</h3>
+          <span class="results-sub">Rounded up to nearest $1/4\text{ in.}$</span>
         </div>
-      </div>
 
-      <div class="results-body">
-        <div id="stepsList" class="steps-list"></div>
+        <ul id="stepsList" class="steps-list"></ul>
 
         <div class="final-grid">
           <div class="result-box">
-            <div class="result-label">Required Plate Length at A</div>
-            <div id="finalLengthA" class="result-value tabular-nums">&mdash;</div>
-            <div id="subLengthA" class="result-sub tabular-nums">Exact: &mdash;</div>
+            <span class="result-label">Required Plate Length at A</span>
+            <strong id="finalLengthA" class="result-value tabular-nums">&mdash;</strong>
+            <span id="subLengthA" class="result-note tabular-nums">Exact: &mdash;</span>
           </div>
 
           <div class="result-box">
-            <div class="result-label">Required Plate Length at B</div>
-            <div id="finalLengthB" class="result-value tabular-nums">&mdash;</div>
-            <div id="subLengthB" class="result-sub tabular-nums">Exact: &mdash;</div>
+            <span class="result-label">Required Plate Length at B</span>
+            <strong id="finalLengthB" class="result-value tabular-nums">&mdash;</strong>
+            <span id="subLengthB" class="result-note tabular-nums">Exact: &mdash;</span>
           </div>
 
           <div class="result-box">
-            <div class="result-label">Governing Allowable Stress</div>
-            <div id="finalGoverningStress" class="result-value tabular-nums">&mdash;</div>
-            <div id="subGoverningStress" class="result-sub tabular-nums">Material: &mdash;</div>
+            <span class="result-label">Governing Allowable Stress</span>
+            <strong id="finalGoverningStress" class="result-value tabular-nums">&mdash;</strong>
+            <span id="subGoverningStress" class="result-note tabular-nums">Material: &mdash;</span>
           </div>
         </div>
-      </div>
+      </section>
     </section>
   </main>
-
-  <div id="schematicTooltip" class="schematic-tooltip" role="tooltip"></div>
 
   <script>
     (() => {
@@ -477,7 +481,6 @@
         zoomOutBtn: document.getElementById("zoomOutBtn"),
         zoomInBtn: document.getElementById("zoomInBtn"),
         zoomResetBtn: document.getElementById("zoomResetBtn"),
-        zoomReadout: document.getElementById("zoomReadout"),
         viewport: document.getElementById("schematicViewport"),
         panZoomGroup: document.getElementById("panZoomGroup"),
         udlArrows: document.getElementById("udlArrows"),
@@ -503,7 +506,7 @@
 
       const inputs = Object.fromEntries(INPUT_IDS.map((id) => [id, document.getElementById(id)]));
       const interactiveParts = Array.from(document.querySelectorAll(".svg-interactive"));
-      const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn[data-preset]"));
 
       const state = {
         selectedPart: null,
@@ -740,11 +743,11 @@
 
         const frag = document.createDocumentFragment();
         for (const st of steps) {
-          const card = document.createElement("article");
+          const card = document.createElement("li");
           card.className = "step-card";
 
           const header = document.createElement("div");
-          header.className = "step-header";
+          header.className = "step-head";
 
           const badge = document.createElement("span");
           badge.className = `step-badge step-badge--${st.style}`;
@@ -753,6 +756,9 @@
           const title = document.createElement("span");
           title.className = "step-title";
           title.textContent = st.title;
+
+          const body = document.createElement("div");
+          body.className = "step-body";
 
           const detail = document.createElement("div");
           detail.className = "step-detail";
@@ -763,7 +769,8 @@
           formula.textContent = st.formula;
 
           header.append(badge, title);
-          card.append(header, detail, formula);
+          body.append(detail, formula);
+          card.append(header, body);
           frag.appendChild(card);
         }
         els.stepsList.replaceChildren(frag);
@@ -850,10 +857,12 @@
         els.tooltip.style.left = `${Math.min(window.innerWidth - 290, evt.clientX + 14)}px`;
         els.tooltip.style.top = `${Math.min(window.innerHeight - 90, evt.clientY + 14)}px`;
         els.tooltip.classList.add("is-visible");
+        els.tooltip.setAttribute("aria-hidden", "false");
       }
 
       function hideTooltip() {
         els.tooltip.classList.remove("is-visible");
+        els.tooltip.setAttribute("aria-hidden", "true");
       }
 
       function applyPanZoom() {
@@ -861,7 +870,7 @@
           "transform",
           `translate(${state.panX.toFixed(1)} ${state.panY.toFixed(1)}) scale(${state.zoom.toFixed(2)})`
         );
-        els.zoomReadout.textContent = `${Math.round(state.zoom * 100)}%`;
+        els.zoomResetBtn.textContent = `${Math.round(state.zoom * 100)}%`;
       }
 
       function setZoom(nextZoom) {
@@ -883,12 +892,13 @@
           inputs[id].addEventListener("change", handler);
         }
 
-        for (const chip of document.querySelectorAll(".layer-chip")) {
+        for (const chip of document.querySelectorAll(".preset-btn[data-layer]")) {
           chip.addEventListener("click", () => {
             const next = chip.getAttribute("aria-pressed") !== "true";
             chip.setAttribute("aria-pressed", String(next));
+            chip.classList.toggle("is-active", next);
             const layerGroup = document.getElementById(`layer-${chip.dataset.layer}`);
-            if (layerGroup) layerGroup.style.display = next ? "" : "none";
+            if (layerGroup) layerGroup.classList.toggle("layer-hidden", !next);
           });
         }
 
