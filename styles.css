@@ -314,6 +314,9 @@ button,
 }
 
 .nav-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: rgba(6, 17, 32, 0.92);
   color: var(--white);
   border: 1px solid rgba(255, 255, 255, 0.34);
@@ -325,11 +328,22 @@ button,
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition:
-    transform 0.12s cubic-bezier(0.2, 0, 0, 1),
-    background-color 0.15s ease-out,
-    border-color 0.15s ease-out,
-    color 0.15s ease-out,
-    box-shadow 0.15s ease-out;
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease-out,
+    border-color 0.22s ease-out,
+    color 0.22s ease-out,
+    box-shadow 0.24s ease-out;
+}
+
+.nav-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-btn:hover {
@@ -342,7 +356,7 @@ button,
 .nav-btn.active:active {
   transform: translateY(1px);
   box-shadow: 0 1px 3px rgba(6, 17, 32, 0.35);
-  transition-duration: 0.04s;
+  transition-duration: 0.06s;
 }
 
 .nav-btn.active {
@@ -353,6 +367,73 @@ button,
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     0 2px 8px rgba(6, 17, 32, 0.28);
+}
+
+/* Home view header nav: boxless at rest; smooth gradient box on hover, focus, or active */
+body:has(#view-home.active) .site-header .nav-btn {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+body:has(#view-home.active) .site-header .nav-btn::before {
+  background: linear-gradient(
+    135deg,
+    rgba(250, 204, 21, 0.22) 0%,
+    rgba(29, 53, 87, 0.72) 55%,
+    rgba(10, 25, 47, 0.92) 100%
+  );
+}
+
+body:has(#view-home.active) .site-header .nav-btn:hover,
+body:has(#view-home.active) .site-header .nav-btn:focus-visible {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(250, 204, 21, 0.78);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 16px rgba(6, 17, 32, 0.38);
+}
+
+body:has(#view-home.active) .site-header .nav-btn:hover::before,
+body:has(#view-home.active) .site-header .nav-btn:focus-visible::before {
+  opacity: 1;
+}
+
+body:has(#view-home.active) .site-header .nav-btn.active {
+  background: transparent;
+  color: var(--navy-dark);
+  border-color: rgba(254, 249, 195, 0.85);
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 6px 18px rgba(250, 204, 21, 0.22);
+}
+
+body:has(#view-home.active) .site-header .nav-btn.active::before {
+  background: linear-gradient(
+    135deg,
+    var(--yellow-soft) 0%,
+    var(--yellow-accent) 52%,
+    var(--yellow-hover) 100%
+  );
+  opacity: 1;
+}
+
+body:has(#view-home.active) .site-header .nav-btn.active:hover::before {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    var(--yellow-accent) 45%,
+    var(--yellow-hover) 100%
+  );
+}
+
+body:has(#view-home.active) .site-header .nav-btn:active,
+body:has(#view-home.active) .site-header .nav-btn.active:active {
+  transform: translateY(1px);
+  transition-duration: 0.06s;
 }
 
 /* ==========================================================================
@@ -1374,6 +1455,10 @@ button,
   .view-section.active.view-enter,
   .nav-btn:active,
   .nav-btn.active:active,
+  body:has(#view-home.active) .site-header .nav-btn:hover,
+  body:has(#view-home.active) .site-header .nav-btn:focus-visible,
+  body:has(#view-home.active) .site-header .nav-btn:active,
+  body:has(#view-home.active) .site-header .nav-btn.active:active,
   .course-tab:active,
   .module-item:active,
   .btn-primary:active,
