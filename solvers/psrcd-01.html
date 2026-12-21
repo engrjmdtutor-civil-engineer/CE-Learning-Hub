@@ -22,165 +22,222 @@
     href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
     crossorigin="anonymous"
   />
-
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <link rel="stylesheet" href="solverstyles.css" />
+
+  <!-- Minimal one-off CSS for psrcd-01 Step 6 table & SVG layer toggle -->
+  <style data-local="psrcd-01">
+    .layer-hidden { display: none; }
+    .bar-table-wrap { margin-top: 0.65rem; overflow-x: auto; }
+    .bar-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .bar-table th, .bar-table td { padding: 0.45rem 0.6rem; border: 1px solid #cbd5e1; text-align: left; }
+    .bar-table th { background: #f1f5f9; font-weight: 700; color: #0a192f; }
+    .bar-table tr.is-winner { background: #f0fdf4; }
+    .status-pill { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .status-pill--ok { background: #dcfce7; color: #166534; }
+    .status-pill--no { background: #fee2e2; color: #991b1b; }
+  </style>
 </head>
 <body>
-
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand-cluster">
+      <div class="brand-group">
         <span class="brand-badge">ENGR. JMD</span>
+        <span class="topic-pill">Reinforced Concrete</span>
         <div class="header-titles">
           <h1>Cantilever Beam Design</h1>
-          <p class="header-subtitle">Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
       <div class="header-actions">
-        <a href="../index.html#view-calculators" id="goBackBtn" class="back-btn" aria-label="Back to Interactive Problem Solvers">&larr; Back</a>
-        <span class="course-pill">Reinforced Concrete</span>
+        <button type="button" class="back-btn" id="backButton" aria-label="Back to Interactive Problem Solvers">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="solver-card" id="solver-cantilever-rc" aria-labelledby="card-title">
-      <div class="solver-top-bar">
-        <div class="card-title-wrap">
-          <h2 id="card-title">Cantilever Beam Flexural Reinforcement &amp; Bar Layout</h2>
-          <span class="source-tag">Reinforced Concrete Design</span>
+  <main class="page-shell">
+    <section class="solver-card" id="solver-cantilever-rc" aria-labelledby="problemHeading">
+      <div class="solver-header">
+        <div>
+          <h2 id="problemHeading">Cantilever Beam Flexural Reinforcement &amp; Bar Layout</h2>
+          <span class="source-tag">Reinforced Concrete Design • Negative Moment &amp; Detailing</span>
         </div>
-        <span class="unit-badge">SI Units (MPa, mm, kN, kN&middot;m) &bull; U = 1.2D + 1.6L</span>
+        <span class="convention-tag">SI Units (MPa, mm, kN, kN&middot;m) &bull; U = 1.2D + 1.6L</span>
       </div>
 
-      <div class="upper-grid">
+      <p class="problem-statement">
+        Design the top tension reinforcement ($A_s$), required $20\,\text{mm}\varnothing$ bar count, and single-layer bar layout for a fixed-end cantilever beam subjected to uniform dead load $w_D$ (including self-weight) and a concentrated tip live load $P_L$.
+      </p>
+
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
         <figure class="schematic-card">
-          <div class="schematic-head">
-            <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
-            <span class="schematic-hint">Click or focus any joint, member, or load</span>
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Interactive Schematic (Scales with Geometry)</h3>
+              <p class="diagram-caption">Hover for live parameters, click or focus any part to lock, drag to pan, scroll to zoom.</p>
+            </div>
+            <button type="button" class="preset-btn" id="resetSelectionBtn">Clear Highlight</button>
           </div>
 
-          <svg
-            id="rcBeamSvg"
-            viewBox="0 0 510 258"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Cantilever reinforced concrete beam fixed at left wall with uniform dead load wD, tip live load PL, and enlarged cross section b by H."
-          >
-            <defs>
-              <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.5" />
-              </pattern>
-              <linearGradient id="concreteElev" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#e2e8f0" />
-                <stop offset="55%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#94a3b8" />
-              </linearGradient>
-              <linearGradient id="concreteSec" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f1f5f9" />
-                <stop offset="100%" stop-color="#cbd5e1" />
-              </linearGradient>
-              <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#94a3b8" />
-              </linearGradient>
-            </defs>
+          <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-layer="layer-beam" aria-controls="layer-beam" aria-pressed="true">
+                <span class="swatch swatch-navy"></span>Support &amp; Beam
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-loads" aria-controls="layer-loads" aria-pressed="true">
+                <span class="swatch swatch-red"></span>Loads &amp; Span
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-section" aria-controls="layer-section" aria-pressed="true">
+                <span class="swatch swatch-amber"></span>Cross-Section
+              </button>
+            </div>
+            <div class="zoom-controls">
+              <button type="button" class="preset-btn" id="zoomOutBtn" aria-label="Zoom out">&minus;</button>
+              <button type="button" class="preset-btn" id="zoomResetBtn" aria-label="Reset zoom">100%</button>
+              <button type="button" class="preset-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+            </div>
+          </div>
 
-            <g
-              id="partWall"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              data-selected="false"
-              aria-label="Fixed support at left wall"
+          <div class="svg-viewport" id="svgViewport">
+            <div class="schematic-tooltip" id="schematicTooltip" role="tooltip" aria-hidden="true"></div>
+            <svg
+              id="rcBeamSvg"
+              viewBox="0 0 510 258"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Cantilever reinforced concrete beam fixed at left wall with uniform dead load wD, tip live load PL, and enlarged cross section b by H."
             >
-              <rect x="24" y="52" width="34" height="156" rx="2" fill="url(#wallGrad)" stroke="#0f2942" stroke-width="1.6" />
-              <rect x="24" y="52" width="34" height="156" fill="url(#wallHatch)" opacity="0.45" />
-              <rect class="hover-ring" x="21" y="49" width="40" height="162" rx="4" fill="none" stroke="transparent" />
-              <text x="41" y="44" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="middle">Fixed</text>
-            </g>
+              <defs>
+                <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.5" />
+                </pattern>
+                <linearGradient id="concreteElev" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e2e8f0" />
+                  <stop offset="55%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#94a3b8" />
+                </linearGradient>
+                <linearGradient id="concreteSec" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f1f5f9" />
+                  <stop offset="100%" stop-color="#cbd5e1" />
+                </linearGradient>
+                <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#94a3b8" />
+                </linearGradient>
+              </defs>
 
-            <g
-              id="partBeam"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              data-selected="false"
-              aria-label="Cantilever concrete beam member"
-            >
-              <rect id="svgBeamBody" x="58" y="108" width="246" height="44" fill="url(#concreteElev)" stroke="#0f2942" stroke-width="1.6" />
-              <line id="svgTopSteel" x1="42" y1="115" x2="298" y2="115" stroke="#b91c1c" stroke-width="2.6" stroke-linecap="round" />
-              <line id="svgBotSteel" x1="42" y1="145" x2="298" y2="145" stroke="#1e56a0" stroke-width="1.8" stroke-dasharray="5,3" />
-              <rect id="svgBeamRing" class="hover-ring" x="56" y="106" width="250" height="48" rx="3" fill="none" stroke="transparent" />
-            </g>
+              <g id="panZoomGroup">
+                <g id="layer-beam">
+                  <g
+                    id="partWall"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-selected="false"
+                    data-part="partWall"
+                    aria-label="Fixed support at left wall"
+                  >
+                    <rect x="24" y="52" width="34" height="156" rx="2" fill="url(#wallGrad)" stroke="#0f2942" stroke-width="1.6" />
+                    <rect x="24" y="52" width="34" height="156" fill="url(#wallHatch)" opacity="0.45" />
+                    <rect class="hover-ring focus-ring" x="21" y="49" width="40" height="162" rx="4" fill="none" stroke="transparent" />
+                    <text x="41" y="44" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="middle">Fixed</text>
+                  </g>
 
-            <g
-              id="partDeadLoad"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              data-selected="false"
-              aria-label="Uniform dead load wD"
-            >
-              <g id="svgDeadLayer"></g>
-              <rect id="svgDeadRing" class="hover-ring" x="58" y="64" width="246" height="42" rx="4" fill="none" stroke="transparent" />
-            </g>
+                  <g
+                    id="partBeam"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-selected="false"
+                    data-part="partBeam"
+                    aria-label="Cantilever concrete beam member"
+                  >
+                    <rect id="svgBeamBody" x="58" y="108" width="246" height="44" fill="url(#concreteElev)" stroke="#0f2942" stroke-width="1.6" />
+                    <line id="svgTopSteel" x1="42" y1="115" x2="298" y2="115" stroke="#b91c1c" stroke-width="2.6" stroke-linecap="round" />
+                    <line id="svgBotSteel" x1="42" y1="145" x2="298" y2="145" stroke="#1e56a0" stroke-width="1.8" stroke-dasharray="5,3" />
+                    <rect id="svgBeamRing" class="hover-ring focus-ring" x="56" y="106" width="250" height="48" rx="3" fill="none" stroke="transparent" />
+                  </g>
+                </g>
 
-            <g
-              id="partLiveLoad"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              data-selected="false"
-              aria-label="Concentrated live load PL at free end"
-            >
-              <g id="svgLiveLayer"></g>
-              <rect id="svgLiveRing" class="hover-ring" x="286" y="28" width="36" height="78" rx="4" fill="none" stroke="transparent" />
-            </g>
+                <g id="layer-loads">
+                  <g
+                    id="partDeadLoad"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-selected="false"
+                    data-part="partDeadLoad"
+                    aria-label="Uniform dead load wD"
+                  >
+                    <g id="svgDeadLayer"></g>
+                    <rect id="svgDeadRing" class="hover-ring focus-ring" x="58" y="64" width="246" height="42" rx="4" fill="none" stroke="transparent" />
+                  </g>
 
-            <g id="svgSpanDimLayer">
-              <line id="svgDimSpanLine" x1="58" y1="186" x2="304" y2="186" stroke="#334155" stroke-width="1.3" />
-              <line id="svgDimTickLeft" x1="58" y1="156" x2="58" y2="192" stroke="#334155" stroke-width="1.2" />
-              <line id="svgDimTickRight" x1="304" y1="156" x2="304" y2="192" stroke="#334155" stroke-width="1.2" />
-              <text id="svgDimSpanText" x="181" y="201" font-size="11" font-weight="800" fill="#0a192f" text-anchor="middle">L = 3.60 m</text>
-            </g>
+                  <g
+                    id="partLiveLoad"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-selected="false"
+                    data-part="partLiveLoad"
+                    aria-label="Concentrated live load PL at free end"
+                  >
+                    <g id="svgLiveLayer"></g>
+                    <rect id="svgLiveRing" class="hover-ring focus-ring" x="286" y="28" width="36" height="78" rx="4" fill="none" stroke="transparent" />
+                  </g>
 
-            <line x1="342" y1="22" x2="342" y2="236" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="4,4" />
+                  <g id="svgSpanDimLayer">
+                    <line id="svgDimSpanLine" x1="58" y1="186" x2="304" y2="186" stroke="#334155" stroke-width="1.3" />
+                    <line id="svgDimTickLeft" x1="58" y1="156" x2="58" y2="192" stroke="#334155" stroke-width="1.2" />
+                    <line id="svgDimTickRight" x1="304" y1="156" x2="304" y2="192" stroke="#334155" stroke-width="1.2" />
+                    <text id="svgDimSpanText" x="181" y="201" font-size="11" font-weight="800" fill="#0a192f" text-anchor="middle">L = 3.60 m</text>
+                  </g>
+                </g>
 
-            <g
-              id="partSection"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              data-selected="false"
-              aria-label="Beam cross section b by H with top tension reinforcement"
-            >
-              <text x="424" y="24" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="middle">Section (Top Tension)</text>
-              <rect id="svgSecOuter" x="382" y="42" width="84" height="134" rx="2" fill="url(#concreteSec)" stroke="#0f2942" stroke-width="1.8" />
-              <rect id="svgSecTie" x="394" y="54" width="60" height="110" rx="5" fill="none" stroke="#1e56a0" stroke-width="2" />
-              <g id="svgSecBarsLayer"></g>
-              <circle id="svgSecBotL" cx="401" cy="157" r="3.4" fill="#1e56a0" />
-              <circle id="svgSecBotR" cx="447" cy="157" r="3.4" fill="#1e56a0" />
+                <line x1="342" y1="22" x2="342" y2="236" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="4,4" />
 
-              <line id="svgSecDLine" x1="476" y1="63" x2="476" y2="176" stroke="#b91c1c" stroke-width="1.2" />
-              <line id="svgSecDTickTop" x1="470" y1="63" x2="480" y2="63" stroke="#b91c1c" stroke-width="1.2" />
-              <line id="svgSecDTickBot" x1="466" y1="176" x2="480" y2="176" stroke="#b91c1c" stroke-width="1.2" />
-              <text id="svgSecDText" x="482" y="123" font-size="9.5" font-weight="800" fill="#b91c1c" text-anchor="start">d</text>
+                <g id="layer-section">
+                  <g
+                    id="partSection"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-selected="false"
+                    data-part="partSection"
+                    aria-label="Beam cross section b by H with top tension reinforcement"
+                  >
+                    <text x="424" y="24" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="middle">Section (Top Tension)</text>
+                    <rect id="svgSecOuter" x="382" y="42" width="84" height="134" rx="2" fill="url(#concreteSec)" stroke="#0f2942" stroke-width="1.8" />
+                    <rect id="svgSecTie" x="394" y="54" width="60" height="110" rx="5" fill="none" stroke="#1e56a0" stroke-width="2" />
+                    <g id="svgSecBarsLayer"></g>
+                    <circle id="svgSecBotL" cx="401" cy="157" r="3.4" fill="#1e56a0" />
+                    <circle id="svgSecBotR" cx="447" cy="157" r="3.4" fill="#1e56a0" />
 
-              <text id="svgSecBText" x="424" y="194" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="middle">b = 300 mm</text>
-              <text id="svgSecHText" x="424" y="210" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">H = 500 mm</text>
-              <text id="svgSecLayerBadge" x="424" y="232" font-size="10" font-weight="800" fill="#15803d" text-anchor="middle">Best: 5-20 mm</text>
-              <rect id="svgSecRing" class="hover-ring" x="378" y="38" width="92" height="142" rx="5" fill="none" stroke="transparent" />
-            </g>
-          </svg>
+                    <line id="svgSecDLine" x1="476" y1="63" x2="476" y2="176" stroke="#b91c1c" stroke-width="1.2" />
+                    <line id="svgSecDTickTop" x1="470" y1="63" x2="480" y2="63" stroke="#b91c1c" stroke-width="1.2" />
+                    <line id="svgSecDTickBot" x1="466" y1="176" x2="480" y2="176" stroke="#b91c1c" stroke-width="1.2" />
+                    <text id="svgSecDText" x="482" y="123" font-size="9.5" font-weight="800" fill="#b91c1c" text-anchor="start">d</text>
 
-          <div id="schematicCallout" class="callout-strip" aria-live="polite">
+                    <text id="svgSecBText" x="424" y="194" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="middle">b = 300 mm</text>
+                    <text id="svgSecHText" x="424" y="210" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">H = 500 mm</text>
+                    <text id="svgSecLayerBadge" x="424" y="232" font-size="10" font-weight="800" fill="#15803d" text-anchor="middle">Best: 5-20 mm</text>
+                    <rect id="svgSecRing" class="hover-ring focus-ring" x="378" y="38" width="92" height="142" rx="5" fill="none" stroke="transparent" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div id="schematicCallout" class="schematic-callout callout-strip" role="status" aria-live="polite">
             Click any element above to inspect its governing design role and live parameters.
           </div>
 
@@ -189,7 +246,7 @@
           </figcaption>
         </figure>
 
-        <div class="controls-panel">
+        <div class="controls-panel" id="controlsPanel">
           <div>
             <p class="section-kicker">Beam Geometry, Materials &amp; Loads</p>
 
@@ -206,128 +263,131 @@
             </div>
 
             <div class="inputs-grid">
-              <label class="field" for="inp-L">
-                <span class="field-label-text">Cantilever Span, $L$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-L">Cantilever Span, $L$</label>
+                <div class="input-box">
                   <input type="number" id="inp-L" inputmode="decimal" value="3.6" step="0.1" min="0.5" max="15" />
                   <span class="unit-tag">m</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-b">
-                <span class="field-label-text">Beam Width, $b$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-b">Beam Width, $b$</label>
+                <div class="input-box">
                   <input type="number" id="inp-b" inputmode="decimal" value="300" step="10" min="150" max="1000" />
                   <span class="unit-tag">mm</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-H">
-                <span class="field-label-text">Total Beam Depth, $H$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-H">Total Beam Depth, $H$</label>
+                <div class="input-box">
                   <input type="number" id="inp-H" inputmode="decimal" value="500" step="10" min="200" max="1500" />
                   <span class="unit-tag">mm</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-dprime">
-                <span class="field-label-text">Effective Cover, $d'$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-dprime">Effective Cover, $d'$</label>
+                <div class="input-box">
                   <input type="number" id="inp-dprime" inputmode="decimal" value="65" step="5" min="40" max="200" />
                   <span class="unit-tag">mm</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-fc">
-                <span class="field-label-text">Concrete Strength, $f'_c$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-fc">Concrete Strength, $f'_c$</label>
+                <div class="input-box">
                   <input type="number" id="inp-fc" inputmode="decimal" value="21" step="1" min="17" max="70" />
                   <span class="unit-tag">MPa</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-fy">
-                <span class="field-label-text">Longitudinal Steel, $f_{yl}$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-fy">Longitudinal Steel, $f_{yl}$</label>
+                <div class="input-box">
                   <input type="number" id="inp-fy" inputmode="decimal" value="415" step="10" min="230" max="550" />
                   <span class="unit-tag">MPa</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-wD">
-                <span class="field-label-text">Dead Load (incl. wt.), $w_D$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-wD">Dead Load (incl. wt.), $w_D$</label>
+                <div class="input-box">
                   <input type="number" id="inp-wD" inputmode="decimal" value="12" step="0.5" min="0" max="200" />
                   <span class="unit-tag">kN/m</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-PL">
-                <span class="field-label-text">Tip Live Load, $P_L$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-PL">Tip Live Load, $P_L$</label>
+                <div class="input-box">
                   <input type="number" id="inp-PL" inputmode="decimal" value="28" step="0.5" min="0" max="500" />
                   <span class="unit-tag">kN</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-cc">
-                <span class="field-label-text">Clear Cover to Ties, $CC$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-cc">Clear Cover to Ties, $CC$</label>
+                <div class="input-box">
                   <input type="number" id="inp-cc" inputmode="decimal" value="40" step="5" min="20" max="100" />
                   <span class="unit-tag">mm</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="inp-ds">
-                <span class="field-label-text">Lateral Tie Diameter, $d_s$</span>
-                <span class="input-box">
+              <div class="field">
+                <label class="field-label-text" for="inp-ds">Lateral Tie Diameter, $d_s$</label>
+                <div class="input-box">
                   <input type="number" id="inp-ds" inputmode="decimal" value="10" step="2" min="8" max="16" />
                   <span class="unit-tag">mm</span>
-                </span>
-              </label>
+                </div>
+              </div>
             </div>
           </div>
 
           <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
 
-          <p class="summary-callout" id="designNoteBox">
+          <div class="summary-callout" id="designNoteBox">
             <strong>Design Parameters:</strong> $\phi = 0.90$ (tension-controlled), $\phi_v = 0.75$, lateral ties $f_{yv} = 280\,\text{MPa}$, and bar clear spacing $s_{\text{clear}} = \max(d_b,\,25\,\text{mm})$. If required $\rho > \rho_{\max,\text{TC}}$, the section is designed as a doubly reinforced beam ($A_s = A_{s1} + A_{s2}$).
-          </p>
-        </div>
-      </div>
-
-      <div class="results-panel" aria-live="polite">
-        <h3>Step-by-Step Flexural &amp; Detailing Solution</h3>
-        <ol id="stepsList" class="steps-list"></ol>
-
-        <div class="final-grid">
-          <div class="final-card">
-            <span class="final-label">1. Required Tension Steel ($A_s$)</span>
-            <strong id="outAs" class="final-value">&mdash;</strong>
-            <span id="outAsSub" class="final-sub">&mdash;</span>
-          </div>
-          <div class="final-card">
-            <span class="final-label">2. Required $20\,\text{mm}\varnothing$ Bars</span>
-            <strong id="outN20" class="final-value">&mdash;</strong>
-            <span id="outN20Sub" class="final-sub">&mdash;</span>
-          </div>
-          <div class="final-card">
-            <span class="final-label">3. Best Single-Layer Bar Option</span>
-            <strong id="outLayer" class="final-value">&mdash;</strong>
-            <span id="outLayerSub" class="final-sub">&mdash;</span>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section class="results-panel" aria-labelledby="resultsHeading" aria-live="polite">
+        <div class="results-header">
+          <h3 id="resultsHeading">Step-by-Step Flexural &amp; Detailing Solution</h3>
+          <span class="results-sub">Factored Moment, Steel Area &amp; Single-Layer Check</span>
+        </div>
+
+        <ul id="stepsList" class="steps-list"></ul>
+
+        <div class="final-grid" aria-label="Primary reinforcement outputs">
+          <div class="result-box final-card">
+            <span class="result-label final-label">1. Required Tension Steel ($A_s$)</span>
+            <strong id="outAs" class="result-value final-value">&mdash;</strong>
+            <span id="outAsSub" class="result-note final-sub">&mdash;</span>
+          </div>
+          <div class="result-box final-card">
+            <span class="result-label final-label">2. Required $20\,\text{mm}\varnothing$ Bars</span>
+            <strong id="outN20" class="result-value final-value">&mdash;</strong>
+            <span id="outN20Sub" class="result-note final-sub">&mdash;</span>
+          </div>
+          <div class="result-box final-card">
+            <span class="result-label final-label">3. Best Single-Layer Bar Option</span>
+            <strong id="outLayer" class="result-value final-value">&mdash;</strong>
+            <span id="outLayerSub" class="result-note final-sub">&mdash;</span>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
-
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <script>
     (() => {
       "use strict";
 
+      const SVG_W = 510;
+      const SVG_H = 258;
       const EPS = 1e-9;
       const SVG_NS = "http://www.w3.org/2000/svg";
       const PHI_M = 0.90;
@@ -337,6 +397,7 @@
           { left: "$$", right: "$$", display: true },
           { left: "$", right: "$", display: false }
         ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
         throwOnError: false
       };
 
@@ -430,7 +491,7 @@
       }
 
       function syncPresetButtons(v) {
-        document.querySelectorAll(".preset-btn").forEach((btn) => {
+        document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
           const p = PRESETS[btn.dataset.preset];
           const isMatch = Boolean(
             p &&
@@ -450,37 +511,68 @@
         });
       }
 
-      function buildStepLi(badgeText, badgeVariant, latexHtml) {
+      function buildStepLi(badgeText, badgeVariant, titleText, latexHtml) {
         const li = document.createElement("li");
+        li.className = "step-card";
+
+        const head = document.createElement("div");
+        head.className = "step-head";
+
         const badge = document.createElement("span");
-        badge.className = `step-badge ${badgeVariant === "yellow" ? "step-badge--yellow" : "step-badge--blue"}`;
+        badge.className = `step-badge ${badgeVariant === "yellow" ? "step-badge--yellow" : ""}`;
         badge.textContent = badgeText;
 
-        const body = document.createElement("span");
-        body.className = "step-content";
+        const title = document.createElement("span");
+        title.className = "step-title";
+        title.textContent = titleText;
+
+        head.append(badge, title);
+
+        const body = document.createElement("div");
+        body.className = "step-body step-content";
         body.innerHTML = latexHtml;
 
-        li.append(badge, body);
+        li.append(head, body);
         return li;
+      }
+
+      function getPartInfo(partId) {
+        if (!latestState) {
+          return {
+            tip: "Enter valid beam dimensions and loads.",
+            callout: String.raw`$\text{Enter valid beam dimensions and loads to inspect schematic elements.}$`
+          };
+        }
+        const s = latestState;
+        const map = {
+          partWall: {
+            tip: `Fixed Support: Mu = ${fmt(s.Mu)} kN·m, Vu = ${fmt(s.Vu)} kN`,
+            callout: String.raw`$\textbf{Fixed Support: }\text{Resists maximum factored negative moment } M_u = ${fmt(s.Mu)}\,\text{kN}\cdot\text{m}\text{ and shear } V_u = ${fmt(s.Vu)}\,\text{kN}.$`
+          },
+          partBeam: {
+            tip: `Cantilever: ${fmt(s.b, 0)}×${fmt(s.H, 0)} mm, L = ${fmt(s.L, 2)} m, d = ${fmt(s.d, 0)} mm`,
+            callout: String.raw`$\textbf{Cantilever Beam: }b \times H = ${fmt(s.b, 0)} \times ${fmt(s.H, 0)}\,\text{mm},\; L = ${fmt(s.L, 2)}\,\text{m},\; d = H - d' = ${fmt(s.d, 0)}\,\text{mm}.$`
+          },
+          partDeadLoad: {
+            tip: `Dead Load wD = ${fmt(s.wD, 2)} kN/m (Mu,D = ${fmt(s.MuD, 2)} kN·m)`,
+            callout: String.raw`$\textbf{Uniform Dead Load: }w_D = ${fmt(s.wD, 2)}\,\text{kN/m}\text{ (self-weight included) }\Rightarrow M_{u,D} = 1.2\left(\frac{w_D L^2}{2}\right) = ${fmt(s.MuD, 2)}\,\text{kN}\cdot\text{m}.$`
+          },
+          partLiveLoad: {
+            tip: `Live Load PL = ${fmt(s.PL, 2)} kN (Mu,L = ${fmt(s.MuL, 2)} kN·m)`,
+            callout: String.raw`$\textbf{Tip Live Load: }P_L = ${fmt(s.PL, 2)}\,\text{kN}\text{ at free end }\Rightarrow M_{u,L} = 1.6(P_L L) = ${fmt(s.MuL, 2)}\,\text{kN}\cdot\text{m}.$`
+          },
+          partSection: {
+            tip: `As,req = ${fmtComma(s.AsReq, 2)} mm² | Best: ${s.bestOptionText}`,
+            callout: String.raw`$\textbf{Top Tension Layer: }A_{s,\text{req}} = ${fmtComma(s.AsReq, 2)}\,\text{mm}^2\text{ (${s.n20Raw.toFixed(2)}\rightarrow ${s.n20}\text{-}20\,\text{mm}\varnothing\text{); Best 1-layer: }\text{${s.bestOptionText}}.$`
+          }
+        };
+        return map[partId] || map.partBeam;
       }
 
       function updateCallout() {
         const box = byId("schematicCallout");
         if (!box) return;
-        if (!latestState) {
-          box.textContent = String.raw`$\text{Enter valid beam dimensions and loads to inspect schematic elements.}$`;
-          renderMath(box);
-          return;
-        }
-        const s = latestState;
-        const map = {
-          partWall: String.raw`$\textbf{Fixed Support: }\text{Resists maximum factored negative moment } M_u = ${fmt(s.Mu)}\,\text{kN}\cdot\text{m}\text{ and shear } V_u = ${fmt(s.Vu)}\,\text{kN}.$`,
-          partBeam: String.raw`$\textbf{Cantilever Beam: }b \times H = ${fmt(s.b, 0)} \times ${fmt(s.H, 0)}\,\text{mm},\; L = ${fmt(s.L, 2)}\,\text{m},\; d = H - d' = ${fmt(s.d, 0)}\,\text{mm}.$`,
-          partDeadLoad: String.raw`$\textbf{Uniform Dead Load: }w_D = ${fmt(s.wD, 2)}\,\text{kN/m}\text{ (self-weight included) }\Rightarrow M_{u,D} = 1.2\left(\frac{w_D L^2}{2}\right) = ${fmt(s.MuD, 2)}\,\text{kN}\cdot\text{m}.$`,
-          partLiveLoad: String.raw`$\textbf{Tip Live Load: }P_L = ${fmt(s.PL, 2)}\,\text{kN}\text{ at free end }\Rightarrow M_{u,L} = 1.6(P_L L) = ${fmt(s.MuL, 2)}\,\text{kN}\cdot\text{m}.$`,
-          partSection: String.raw`$\textbf{Top Tension Layer: }A_{s,\text{req}} = ${fmtComma(s.AsReq, 2)}\,\text{mm}^2\text{ (${s.n20Raw.toFixed(2)}\rightarrow ${s.n20}\text{-}20\,\text{mm}\varnothing\text{); Best 1-layer: }\text{${s.bestOptionText}}.$`
-        };
-        box.textContent = map[selectedPart] || map.partBeam;
+        box.textContent = getPartInfo(selectedPart).callout;
         renderMath(box);
       }
 
@@ -567,14 +659,7 @@
           for (let i = 0; i < nArrows; i++) {
             const ax = xStart + (i / (nArrows - 1)) * beamPxLen;
             deadLayer.appendChild(
-              svgEl("line", {
-                x1: ax,
-                y1: udlTopY,
-                x2: ax,
-                y2: udlTipY - 4,
-                stroke: "#1e56a0",
-                "stroke-width": 1.4
-              })
+              svgEl("line", { x1: ax, y1: udlTopY, x2: ax, y2: udlTipY - 4, stroke: "#1e56a0", "stroke-width": 1.4 })
             );
             deadLayer.appendChild(
               svgEl("polygon", {
@@ -586,14 +671,7 @@
           deadLayer.appendChild(
             svgEl(
               "text",
-              {
-                x: (xStart + xEnd) / 2 - 14,
-                y: udlTopY - 5,
-                "font-size": 10.5,
-                "font-weight": "800",
-                fill: "#1e56a0",
-                "text-anchor": "middle"
-              },
+              { x: (xStart + xEnd) / 2 - 14, y: udlTopY - 5, "font-size": 10.5, "font-weight": "800", fill: "#1e56a0", "text-anchor": "middle" },
               `wD = ${fmt(state.wD, 1)} kN/m`
             )
           );
@@ -601,14 +679,7 @@
           deadLayer.appendChild(
             svgEl(
               "text",
-              {
-                x: (xStart + xEnd) / 2,
-                y: udlTopY + 12,
-                "font-size": 10,
-                "font-weight": "700",
-                fill: "#64748b",
-                "text-anchor": "middle"
-              },
+              { x: (xStart + xEnd) / 2, y: udlTopY + 12, "font-size": 10, "font-weight": "700", fill: "#64748b", "text-anchor": "middle" },
               "wD = 0 kN/m"
             )
           );
@@ -622,15 +693,7 @@
 
         if (state.PL > 0) {
           liveLayer.appendChild(
-            svgEl("line", {
-              x1: xEnd,
-              y1: pTopY,
-              x2: xEnd,
-              y2: pTipY - 6,
-              stroke: "#dc2626",
-              "stroke-width": 2.6,
-              "stroke-linecap": "round"
-            })
+            svgEl("line", { x1: xEnd, y1: pTopY, x2: xEnd, y2: pTipY - 6, stroke: "#dc2626", "stroke-width": 2.6, "stroke-linecap": "round" })
           );
           liveLayer.appendChild(
             svgEl("polygon", {
@@ -641,14 +704,7 @@
           liveLayer.appendChild(
             svgEl(
               "text",
-              {
-                x: xEnd,
-                y: pTopY - 5,
-                "font-size": 10.5,
-                "font-weight": "800",
-                fill: "#dc2626",
-                "text-anchor": "middle"
-              },
+              { x: xEnd, y: pTopY - 5, "font-size": 10.5, "font-weight": "800", fill: "#dc2626", "text-anchor": "middle" },
               `PL = ${fmt(state.PL, 1)} kN`
             )
           );
@@ -691,14 +747,7 @@
         for (let i = 0; i < barCount; i++) {
           const cx = barCount === 1 ? secCenterX : xBarStart + (i / (barCount - 1)) * (xBarEnd - xBarStart);
           barsLayer.appendChild(
-            svgEl("circle", {
-              cx,
-              cy: yTopBar,
-              r: barRadius,
-              fill: winner ? "#dc2626" : "#94a3b8",
-              stroke: "#ffffff",
-              "stroke-width": 0.9
-            })
+            svgEl("circle", { cx, cy: yTopBar, r: barRadius, fill: winner ? "#dc2626" : "#94a3b8", stroke: "#ffffff", "stroke-width": 0.9 })
           );
         }
 
@@ -887,36 +936,42 @@
 
         const steps = [
           buildStepLi(
-            "Step 1 — Ultimate Factored Moment",
+            "Step 1",
             "blue",
+            "Ultimate Factored Moment",
             String.raw`$d = H - d' = ${fmt(v.H, 0)} - ${fmt(v.dprime, 0)} = ${fmt(d, 0)}\,\text{mm}, \qquad \beta_1 = ${fmt(beta1, 2)}$<br/>` +
               String.raw`$M_u = 1.2\left(\dfrac{w_D L^2}{2}\right) + 1.6(P_L L) = 1.2\left[\dfrac{${fmt(v.wD, 2)}(${fmt(v.L, 2)}^2)}{2}\right] + 1.6(${fmt(v.PL, 2)})(${fmt(v.L, 2)}) = ${fmt(MuD, 2)} + ${fmt(MuL, 2)} = ${fmt(Mu, 2)}\,\text{kN}\cdot\text{m}$`
           ),
           buildStepLi(
-            "Step 2 — Resistance Coefficient & Steel Ratio",
+            "Step 2",
             "yellow",
+            "Resistance Coefficient & Steel Ratio",
             String.raw`$\text{Assuming tension-controlled section with }\phi = 0.90:\quad R_n = \dfrac{M_u}{\phi b d^2} = \dfrac{${fmt(Mu, 2)} \times 10^6}{0.90(${fmt(v.b, 0)})(${fmt(d, 0)}^2)} = ${fmt(Rn, 2)}\,\text{MPa}$<br/>` +
               rhoLine
           ),
           buildStepLi(
-            "Step 3 — Tension-Controlled Limit Check",
+            "Step 3",
             "blue",
+            "Tension-Controlled Limit Check",
             String.raw`$\rho_{\max,\text{TC}} = \dfrac{0.85 f'_c}{f_{yl}}\,\beta_1\left(\dfrac{3}{8}\right)\left(\dfrac{d_t}{d}\right) = \dfrac{0.85(${fmt(v.fc, 1)})}{${fmt(v.fy, 0)}}(${fmt(beta1, 2)})\left(\dfrac{3}{8}\right)(1) = ${rhoMaxTC.toFixed(5)}$<br/>` +
               compText
           ),
           buildStepLi(
-            isDRB ? "Step 4 — Required Tension Steel Area (DRB)" : "Step 4 — Required Tension Steel Area (SRB)",
+            "Step 4",
             "yellow",
+            isDRB ? "Required Tension Steel Area (DRB)" : "Required Tension Steel Area (SRB)",
             step4Html
           ),
           buildStepLi(
-            "Step 5 — Required Number of 20 mmø Bars",
+            "Step 5",
             "blue",
+            "Required Number of 20 mmø Bars",
             String.raw`$N = \dfrac{A_s}{A_b} = \dfrac{${fmtComma(AsReq, 2)}}{\frac{\pi(20)^2}{4}} = ${n20Raw.toFixed(2)} \approx ${n20}\,\text{pcs}\;(20\,\text{mm}\varnothing)$`
           ),
           buildStepLi(
-            "Step 6 — Single-Layer Minimum Width Check",
+            "Step 6",
             "yellow",
+            "Single-Layer Minimum Width Check",
             String.raw`$b_{\min} = 2(CC) + 2d_s + d_b(N) + s_{\text{clear}}(N - 1), \quad s_{\text{clear}} = \max(d_b,\,25\,\text{mm})$` +
               `<div class="bar-table-wrap"><table class="bar-table">
                 <thead>
@@ -963,6 +1018,7 @@
         selectedPart = partId;
         document.querySelectorAll(".svg-interactive").forEach((el) => {
           const active = el.id === partId;
+          el.classList.toggle("is-active", active);
           el.setAttribute("data-selected", String(active));
           el.setAttribute("aria-pressed", String(active));
         });
@@ -970,32 +1026,121 @@
       }
 
       function initInteractiveSvg() {
+        const viewport = byId("svgViewport");
+        const tooltip = byId("schematicTooltip");
+        const panGroup = byId("panZoomGroup");
+        const zoomResetBtn = byId("zoomResetBtn");
+        let zoomScale = 1, panX = 0, panY = 0, isPanning = false, panStartX = 0, panStartY = 0;
+
+        const hideTooltip = () => {
+          tooltip.classList.remove("is-visible");
+          tooltip.setAttribute("aria-hidden", "true");
+        };
+
+        const positionTooltip = (clientX, clientY) => {
+          const rect = viewport.getBoundingClientRect();
+          const tipRect = tooltip.getBoundingClientRect();
+          const maxW = tipRect.width || 240;
+          const maxH = tipRect.height || 38;
+          tooltip.style.left = `${Math.min(Math.max(8, rect.width - maxW - 8), Math.max(8, clientX - rect.left + 12))}px`;
+          tooltip.style.top = `${Math.min(Math.max(8, rect.height - maxH - 8), Math.max(8, clientY - rect.top - maxH - 8))}px`;
+        };
+
+        const applyTransform = () => {
+          const mx = SVG_W * 0.65 * zoomScale;
+          const my = SVG_H * 0.65 * zoomScale;
+          panX = Math.min(mx, Math.max(-mx, panX));
+          panY = Math.min(my, Math.max(-my, panY));
+          panGroup.setAttribute("transform", `translate(${panX.toFixed(1)}, ${panY.toFixed(1)}) scale(${zoomScale.toFixed(3)})`);
+          zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+        };
+
+        const resetView = () => { zoomScale = 1; panX = 0; panY = 0; applyTransform(); };
+        const setZoom = (next, ax = SVG_W / 2, ay = SVG_H / 2) => {
+          const clamped = Math.min(2.4, Math.max(0.65, next));
+          if (Math.abs(clamped - 1) < 0.02) { resetView(); return; }
+          const ratio = clamped / zoomScale;
+          panX = ax - (ax - panX) * ratio;
+          panY = ay - (ay - panY) * ratio;
+          zoomScale = clamped;
+          applyTransform();
+        };
+
+        byId("zoomInBtn").addEventListener("click", () => setZoom(zoomScale + 0.15));
+        byId("zoomOutBtn").addEventListener("click", () => setZoom(zoomScale - 0.15));
+        zoomResetBtn.addEventListener("click", resetView);
+        byId("resetSelectionBtn").addEventListener("click", () => { selectSchematicPart("partBeam"); resetView(); });
+
+        viewport.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          const r = viewport.getBoundingClientRect();
+          setZoom(zoomScale + (e.deltaY < 0 ? 0.12 : -0.12), ((e.clientX - r.left) / r.width) * SVG_W, ((e.clientY - r.top) / r.height) * SVG_H);
+        }, { passive: false });
+
+        viewport.addEventListener("dblclick", (e) => { if (!e.target.closest(".svg-interactive")) resetView(); });
+
+        viewport.addEventListener("pointerdown", (e) => {
+          if (e.target.closest(".svg-interactive")) return;
+          hideTooltip();
+          isPanning = true;
+          const s = SVG_W / viewport.getBoundingClientRect().width;
+          panStartX = e.clientX * s - panX;
+          panStartY = e.clientY * s - panY;
+          viewport.classList.add("is-panning");
+          viewport.setPointerCapture(e.pointerId);
+        });
+        viewport.addEventListener("pointermove", (e) => {
+          if (!isPanning) return;
+          const s = SVG_W / viewport.getBoundingClientRect().width;
+          panX = e.clientX * s - panStartX;
+          panY = e.clientY * s - panStartY;
+          applyTransform();
+        });
+        const stopPan = () => { if (!isPanning) return; isPanning = false; viewport.classList.remove("is-panning"); };
+        viewport.addEventListener("pointerup", stopPan);
+        viewport.addEventListener("pointercancel", stopPan);
+        viewport.addEventListener("lostpointercapture", stopPan);
+
+        document.querySelectorAll(".preset-btn[data-layer]").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            const layerId = pill.getAttribute("data-layer");
+            const next = pill.getAttribute("aria-pressed") !== "true";
+            pill.setAttribute("aria-pressed", String(next));
+            pill.classList.toggle("is-active", next);
+            const layer = byId(layerId);
+            if (layer) layer.classList.toggle("layer-hidden", !next);
+          });
+        });
+
         document.querySelectorAll(".svg-interactive").forEach((el) => {
           const activate = () => selectSchematicPart(el.id);
           el.addEventListener("click", activate);
           el.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              activate();
-            }
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); }
           });
+          el.addEventListener("pointerenter", (e) => {
+            tooltip.textContent = getPartInfo(el.id).tip;
+            tooltip.classList.add("is-visible");
+            tooltip.setAttribute("aria-hidden", "false");
+            positionTooltip(e.clientX, e.clientY);
+          });
+          el.addEventListener("pointermove", (e) => positionTooltip(e.clientX, e.clientY));
+          el.addEventListener("pointerleave", hideTooltip);
+          el.addEventListener("pointercancel", hideTooltip);
         });
+
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTooltip(); });
       }
 
       function initBackButton() {
-        const backBtn = byId("goBackBtn");
+        const backBtn = byId("backButton");
         if (!backBtn) return;
-        backBtn.addEventListener("click", (e) => {
-          if (!document.referrer) return;
-          try {
-            const refUrl = new URL(document.referrer);
-            if (refUrl.origin === window.location.origin && window.history.length > 1) {
-              e.preventDefault();
-              window.history.back();
-            }
-          } catch (_) {
-            // Fall back to href="../index.html#view-calculators"
+        backBtn.addEventListener("click", () => {
+          if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+            window.history.back();
+            return;
           }
+          window.location.href = "../index.html#view-calculators";
         });
       }
 
@@ -1009,7 +1154,7 @@
           el.addEventListener("change", solve);
         });
 
-        document.querySelectorAll(".preset-btn").forEach((btn) => {
+        document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const p = PRESETS[btn.dataset.preset];
             if (!p) return;
@@ -1027,6 +1172,7 @@
           });
         });
 
+        selectSchematicPart("partBeam");
         solve();
         renderMath(document.body);
       }
