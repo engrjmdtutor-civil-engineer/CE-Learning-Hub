@@ -148,7 +148,7 @@ html[data-solver] :is(.site-header, .hub-header) {
   background:
     linear-gradient(90deg, rgba(6, 15, 28, 0.96) 0%, rgba(10, 22, 39, 0.92) 52%, rgba(15, 41, 66, 0.9) 100%),
     var(--grad-header),
-    url("assets/homebg.jpeg") center / cover no-repeat;
+    url("../assets/homebg.jpeg") center / cover no-repeat;
   background-blend-mode: normal, normal, normal;
   color: #f3f6fa;
   padding: var(--header-pad-y) var(--header-pad-x);
