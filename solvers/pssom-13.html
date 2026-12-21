@@ -810,28 +810,64 @@
           <div class="schematic-tooltip" id="schematicTooltip" role="tooltip"></div>
           <svg id="assemblySvg" viewBox="0 0 680 445" role="img" aria-label="Interactive engineering diagram of steel rod fixed at A with initial gap at wall B prime, free body diagram, and segmented internal forces">
             <defs>
+              <linearGradient id="stageBackdropGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="72%" stop-color="#eef4fb" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
               <linearGradient id="steelRodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#38bdf8" />
-                <stop offset="30%" stop-color="#e0f2fe" />
-                <stop offset="72%" stop-color="#0284c7" />
-                <stop offset="100%" stop-color="#0f2942" />
+                <stop offset="0%" stop-color="#0f2942" />
+                <stop offset="16%" stop-color="#38bdf8" />
+                <stop offset="36%" stop-color="#f0f9ff" />
+                <stop offset="66%" stop-color="#0284c7" />
+                <stop offset="88%" stop-color="#1e3a8a" />
+                <stop offset="100%" stop-color="#0a192f" />
               </linearGradient>
               <linearGradient id="fbdRodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#94a3b8" />
-                <stop offset="35%" stop-color="#f8fafc" />
-                <stop offset="75%" stop-color="#64748b" />
-                <stop offset="100%" stop-color="#334155" />
+                <stop offset="0%" stop-color="#334155" />
+                <stop offset="22%" stop-color="#94a3b8" />
+                <stop offset="40%" stop-color="#f8fafc" />
+                <stop offset="74%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#1e293b" />
               </linearGradient>
               <linearGradient id="collarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#64748b" />
-                <stop offset="45%" stop-color="#f1f5f9" />
-                <stop offset="100%" stop-color="#334155" />
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="24%" stop-color="#94a3b8" />
+                <stop offset="48%" stop-color="#f8fafc" />
+                <stop offset="78%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#0f172a" />
               </linearGradient>
-              <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.6" />
+              <linearGradient id="concreteWallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="55%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#94a3b8" />
+              </linearGradient>
+              <linearGradient id="flangePlateGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#475569" />
+                <stop offset="45%" stop-color="#e2e8f0" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+              <radialGradient id="rodShadowGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0a192f" stop-opacity="0.34" />
+                <stop offset="75%" stop-color="#0a192f" stop-opacity="0.1" />
+                <stop offset="100%" stop-color="#0a192f" stop-opacity="0" />
+              </radialGradient>
+              <pattern id="steelGrain" width="16" height="4" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="1.2" x2="16" y2="1.2" stroke="#ffffff" stroke-opacity="0.14" stroke-width="0.6" />
+                <line x1="0" y1="3.1" x2="16" y2="3.1" stroke="#0a192f" stroke-opacity="0.08" stroke-width="0.5" />
               </pattern>
-              <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0a192f" flood-opacity="0.16" />
+              <pattern id="collarGrain" width="3.5" height="24" patternUnits="userSpaceOnUse">
+                <line x1="1.2" y1="0" x2="1.2" y2="24" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.55" />
+              </pattern>
+              <pattern id="masonryJoints" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="url(#concreteWallGrad)" />
+                <path d="M 0 6 L 12 6 M 6 0 L 6 6 M 0 6 L 0 12" stroke="#64748b" stroke-opacity="0.52" stroke-width="0.85" fill="none" />
+              </pattern>
+              <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-opacity="0.38" stroke-width="1.25" />
+              </pattern>
+              <filter id="softShadow" x="-12%" y="-12%" width="124%" height="128%">
+                <feDropShadow dx="0" dy="3.5" stdDeviation="3" flood-color="#0a192f" flood-opacity="0.22" />
               </filter>
               <marker id="arrowForce" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
                 <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626" />
@@ -846,32 +882,47 @@
 
             <g id="panZoomGroup">
               <!-- Assembly Panel Frame -->
-              <rect x="24" y="14" width="632" height="172" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+              <rect x="24" y="14" width="632" height="172" rx="10" fill="url(#stageBackdropGrad)" stroke="#cbd5e1" stroke-width="1.2" />
               <text x="40" y="33" font-size="11" font-weight="800" fill="#0a192f" letter-spacing="0.04em">UNLOADED GEOMETRY &amp; GAP AT WALL B'</text>
+
+              <!-- Subtle grounding shadow beneath rod -->
+              <ellipse cx="328" cy="108" rx="196" ry="5.5" fill="url(#rodShadowGrad)" />
 
               <!-- Rod & Walls Layer -->
               <g id="layer-rod" filter="url(#softShadow)">
                 <!-- Wall A (Fixed Support) -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="wallA" aria-label="Fixed Wall Support at A">
-                  <rect class="focus-ring" x="108" y="48" width="24" height="90" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <rect x="112" y="52" width="16" height="82" fill="url(#wallHatch)" />
-                  <line x1="128" y1="52" x2="128" y2="134" stroke="#0f172a" stroke-width="2.4" />
-                  <text x="104" y="97" text-anchor="end" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">A</text>
+                  <rect class="focus-ring" x="104" y="46" width="32" height="94" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                  <rect x="108" y="52" width="16" height="82" rx="1" fill="url(#masonryJoints)" stroke="#475569" stroke-width="1.1" />
+                  <rect x="108" y="52" width="16" height="82" fill="url(#wallHatch)" pointer-events="none" />
+                  <!-- Steel mounting flange & anchor bolts -->
+                  <rect x="124" y="50" width="6" height="86" rx="1" fill="url(#flangePlateGrad)" stroke="#0f172a" stroke-width="1.1" />
+                  <circle cx="127" cy="60" r="1.8" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8" />
+                  <circle cx="127" cy="126" r="1.8" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8" />
+                  <line x1="130" y1="52" x2="130" y2="134" stroke="#0f172a" stroke-width="2.2" />
+                  <text x="99" y="97" text-anchor="end" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">A</text>
                 </g>
 
                 <!-- Steel Rod AB -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="steelRod" aria-label="Steel Rod AC and CB">
                   <rect id="rodFocus" class="focus-ring" x="126" y="80" width="406" height="26" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <rect id="rodMainRect" x="128" y="84" width="400" height="18" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.3" />
+                  <rect id="rodMainRect" x="128" y="84" width="400" height="18" rx="1.2" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.3" />
+                  <rect x="130" y="85" width="396" height="16" fill="url(#steelGrain)" pointer-events="none" />
+                  <!-- Specular top edge & machined end bevel -->
+                  <line x1="131" y1="86.5" x2="525" y2="86.5" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1" />
+                  <line x1="528" y1="84" x2="528" y2="102" stroke="#0f2942" stroke-width="1.8" />
                   <text id="rodEndBLabel" x="524" y="118" text-anchor="end" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">B</text>
                 </g>
 
                 <!-- Wall B' (Rigid Stop across Gap) -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="wallB" aria-label="Rigid Wall at B prime">
-                  <rect id="wallBFocus" class="focus-ring" x="540" y="48" width="24" height="90" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <line id="wallBLine" x1="544" y1="52" x2="544" y2="134" stroke="#0f172a" stroke-width="2.4" />
-                  <rect id="wallBHatch" x="544" y="52" width="16" height="82" fill="url(#wallHatch)" />
-                  <text id="wallBLabel" x="568" y="97" text-anchor="start" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">B'</text>
+                  <rect id="wallBFocus" class="focus-ring" x="540" y="46" width="32" height="94" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                  <rect id="wallBPlate" x="543" y="50" width="6" height="86" rx="1" fill="url(#flangePlateGrad)" stroke="#0f172a" stroke-width="1.1" />
+                  <line id="wallBLine" x1="544" y1="52" x2="544" y2="134" stroke="#0f172a" stroke-width="2.2" />
+                  <rect id="wallBHatch" x="549" y="52" width="16" height="82" rx="1" fill="url(#masonryJoints)" stroke="#475569" stroke-width="1.1" />
+                  <circle cx="546" cy="60" r="1.8" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8" />
+                  <circle cx="546" cy="126" r="1.8" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8" />
+                  <text id="wallBLabel" x="572" y="97" text-anchor="start" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">B'</text>
                 </g>
               </g>
 
@@ -879,7 +930,9 @@
               <g id="layer-loads">
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="loadP" aria-label="Collar C and Axial Load P">
                   <rect id="collarFocus" class="focus-ring" x="196" y="46" width="128" height="68" rx="6" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <rect id="collarRect" x="255" y="79" width="12" height="28" rx="1.5" fill="url(#collarGrad)" stroke="#0f172a" stroke-width="1.3" />
+                  <rect id="collarRect" x="255" y="79" width="12" height="28" rx="2" fill="url(#collarGrad)" stroke="#0f172a" stroke-width="1.3" />
+                  <rect x="256" y="80" width="10" height="26" fill="url(#collarGrain)" pointer-events="none" />
+                  <line x1="256" y1="81" x2="266" y2="81" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.9" />
                   <text id="collarCLabel" x="272" y="118" text-anchor="start" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">C</text>
                   <line id="loadArrowTop" x1="204" y1="93" x2="251" y2="93" stroke="#dc2626" stroke-width="3.4" marker-end="url(#arrowForce)" />
                   <path id="loadLeader" d="M 227 89 Q 227 64 244 64" fill="none" stroke="#475569" stroke-width="1.1" />
@@ -904,14 +957,15 @@
 
               <!-- Lower Panel: Full FBD & Segmented Internal Forces -->
               <g id="layer-fbd">
-                <rect x="24" y="198" width="632" height="234" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+                <rect x="24" y="198" width="632" height="234" rx="10" fill="url(#stageBackdropGrad)" stroke="#cbd5e1" stroke-width="1.2" />
                 <text x="40" y="218" font-size="11" font-weight="800" fill="#0a192f" letter-spacing="0.04em">FREE-BODY DIAGRAM &amp; INTERNAL SEGMENT LOADS (COMPATIBILITY MODEL)</text>
 
                 <!-- Full Rod FBD -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="fbdFull" aria-label="Full Rod Free-Body Diagram">
                   <rect class="focus-ring" x="48" y="226" width="584" height="76" rx="7" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
-                  <rect x="128" y="256" width="400" height="16" fill="url(#fbdRodGrad)" stroke="#334155" stroke-width="1.2" />
-                  <rect id="fbdCollar" x="255" y="251" width="12" height="26" rx="1.5" fill="url(#collarGrad)" stroke="#0f172a" stroke-width="1.2" />
+                  <rect x="128" y="256" width="400" height="16" rx="1" fill="url(#fbdRodGrad)" stroke="#334155" stroke-width="1.2" />
+                  <rect x="130" y="257" width="396" height="14" fill="url(#steelGrain)" pointer-events="none" />
+                  <rect id="fbdCollar" x="255" y="251" width="12" height="26" rx="2" fill="url(#collarGrad)" stroke="#0f172a" stroke-width="1.2" />
 
                   <line x1="126" y1="264" x2="72" y2="264" stroke="#1e40af" stroke-width="3" marker-end="url(#arrowReact)" />
                   <text id="fbdTextFa" x="66" y="268" text-anchor="end" font-size="12" font-weight="800" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">A</tspan><tspan dy="-3"> = 15.95 kN</tspan></text>
@@ -923,12 +977,12 @@
                   <text id="fbdTextFb" x="592" y="268" text-anchor="start" font-size="11.5" font-weight="800" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">B</tspan><tspan dy="-3"> = 4.05 kN</tspan></text>
                 </g>
 
-                <line x1="44" y1="312" x2="636" y2="312" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4 4" />
+                <line x1="44" y1="312" x2="636" y2="312" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4" />
 
                 <!-- Segment AC (Tension) -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="segAC" aria-label="Segment AC Tension Free-Body Diagram">
                   <rect class="focus-ring" x="48" y="320" width="276" height="48" rx="6" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
-                  <rect id="segACRect" x="128" y="336" width="126" height="15" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.1" />
+                  <rect id="segACRect" x="128" y="336" width="126" height="15" rx="1" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.1" />
                   <line x1="126" y1="343.5" x2="82" y2="343.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
                   <line id="segACRightArrow" x1="256" y1="343.5" x2="300" y2="343.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
                   <text x="76" y="347" text-anchor="end" font-size="12" font-weight="800" fill="#1e40af"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">A</tspan></text>
@@ -938,7 +992,7 @@
                 <!-- Segment CB (Compression) -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="segCB" aria-label="Segment CB Compression Free-Body Diagram">
                   <rect class="focus-ring" x="218" y="374" width="398" height="48" rx="6" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
-                  <rect id="segCBRect" x="268" y="388" width="260" height="15" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.1" />
+                  <rect id="segCBRect" x="268" y="388" width="260" height="15" rx="1" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.1" />
                   <line id="segCBLeftArrow" x1="224" y1="395.5" x2="265" y2="395.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
                   <line id="segCBRightArrow" x1="572" y1="395.5" x2="531" y2="395.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
                   <text id="segCBLeftText" x="218" y="399" text-anchor="end" font-size="12" font-weight="800" fill="#1e40af"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">B</tspan></text>
@@ -1106,6 +1160,7 @@
         rodFocus: document.getElementById("rodFocus"),
         rodEndBLabel: document.getElementById("rodEndBLabel"),
         wallBLine: document.getElementById("wallBLine"),
+        wallBPlate: document.getElementById("wallBPlate"),
         wallBHatch: document.getElementById("wallBHatch"),
         wallBLabel: document.getElementById("wallBLabel"),
         wallBFocus: document.getElementById("wallBFocus"),
@@ -1461,10 +1516,11 @@
         svgRefs.loadTextTop.innerHTML = `<tspan class="svg-var">P</tspan> = ${state.P} kN`;
         svgRefs.collarFocus.setAttribute("x", (xC - 65).toFixed(1));
 
+        svgRefs.wallBPlate.setAttribute("x", (xWallB - 1).toFixed(1));
         svgRefs.wallBLine.setAttribute("x1", xWallB.toFixed(1));
         svgRefs.wallBLine.setAttribute("x2", xWallB.toFixed(1));
-        svgRefs.wallBHatch.setAttribute("x", xWallB.toFixed(1));
-        svgRefs.wallBLabel.setAttribute("x", (xWallB + 24).toFixed(1));
+        svgRefs.wallBHatch.setAttribute("x", (xWallB + 5).toFixed(1));
+        svgRefs.wallBLabel.setAttribute("x", (xWallB + 27).toFixed(1));
         svgRefs.wallBFocus.setAttribute("x", (xWallB - 4).toFixed(1));
 
         const gapCenter = (xEndB + xWallB) / 2;
