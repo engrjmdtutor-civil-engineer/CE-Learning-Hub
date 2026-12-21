@@ -23,8 +23,7 @@
     crossorigin="anonymous"
   />
 
-
-  <link rel="stylesheet" href="styles.css?v=20261221" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
@@ -233,6 +232,8 @@
       const BEAM_Y = 110;
       const LOAD_LEN = 80;
       const DEG_TO_RAD = Math.PI / 180;
+      const VALIDATION_TEXT =
+        String.raw`$\text{Check inputs: } P \ge 0,\; 0^\circ \le \theta \le 90^\circ,\; L > 0,\; \text{and } 0 \le a \le L.$`;
 
       const KATEX_OPTIONS = {
         delimiters: [
@@ -337,6 +338,18 @@
       }
 
       function updateDiagram(a, L, thetaDeg) {
+        if (
+          !dom["load-line"] ||
+          !dom["load-arrow"] ||
+          !dom["load-label"] ||
+          !dom["angle-label"] ||
+          !dom["dim-a-line"] ||
+          !dom["dim-a-ext"] ||
+          !dom["dim-a-label"]
+        ) {
+          return;
+        }
+
         const Lsafe = Number.isFinite(L) && L > 0 ? L : 1;
         const aSafe = Math.min(Math.max(Number.isFinite(a) ? a : 0, 0), Lsafe);
         const th = Math.min(Math.max(Number.isFinite(thetaDeg) ? thetaDeg : 60, 0), 90);
@@ -381,10 +394,10 @@
       }
 
       function readInputs() {
-        const P = Number.parseFloat(dom["beam-P"].value);
-        const thetaDeg = Number.parseFloat(dom["beam-theta"].value);
-        const a = Number.parseFloat(dom["beam-a"].value);
-        const L = Number.parseFloat(dom["beam-L"].value);
+        const P = Number.parseFloat(dom["beam-P"]?.value ?? "");
+        const thetaDeg = Number.parseFloat(dom["beam-theta"]?.value ?? "");
+        const a = Number.parseFloat(dom["beam-a"]?.value ?? "");
+        const L = Number.parseFloat(dom["beam-L"]?.value ?? "");
 
         const valid =
           Number.isFinite(P) &&
@@ -403,12 +416,14 @@
 
       function setFinalReactions(Ax, Ay, By) {
         const entries = [
-          ["out-Ax", Ax, Ax >= 0 ? "\\rightarrow" : "\\leftarrow"],
-          ["out-Ay", Ay, Ay >= 0 ? "\\uparrow" : "\\downarrow"],
-          ["out-By", By, By >= 0 ? "\\uparrow" : "\\downarrow"]
+          ["out-Ax", Ax, Ax !== null && Ax >= 0 ? "\\rightarrow" : "\\leftarrow"],
+          ["out-Ay", Ay, Ay !== null && Ay >= 0 ? "\\uparrow" : "\\downarrow"],
+          ["out-By", By, By !== null && By >= 0 ? "\\uparrow" : "\\downarrow"]
         ];
         entries.forEach(([id, val, arrow]) => {
-          dom[id].textContent =
+          const el = dom[id];
+          if (!el) return;
+          el.textContent =
             val === null ? "—" : String.raw`$${Math.abs(val).toFixed(2)}\,\mathrm{kN}\;${arrow}$`;
         });
       }
@@ -421,14 +436,19 @@
         if (!valid) {
           latestState.valid = false;
           updateInspector();
-          errorBox.classList.add("is-visible");
-          renderMath(errorBox);
-          stepsList.replaceChildren();
+          if (errorBox) {
+            errorBox.textContent = VALIDATION_TEXT;
+            errorBox.classList.add("is-visible");
+            renderMath(errorBox);
+          }
+          if (stepsList) stepsList.replaceChildren();
           setFinalReactions(null, null, null);
           return;
         }
 
-        errorBox.classList.remove("is-visible");
+        if (errorBox) {
+          errorBox.classList.remove("is-visible");
+        }
 
         const thetaRad = thetaDeg * DEG_TO_RAD;
         const Px = P * Math.cos(thetaRad);
@@ -460,13 +480,15 @@
           String.raw`Vertical equilibrium ($\sum F_y = 0, \uparrow +$): $A_y + ${byStr} - ${pyStr} = 0 \implies A_y = ${ayStr}\,\mathrm{kN} \uparrow$`
         ];
 
-        const items = stepTexts.map((tex) => {
-          const li = document.createElement("li");
-          li.className = "step-card";
-          li.textContent = tex;
-          return li;
-        });
-        stepsList.replaceChildren(...items);
+        if (stepsList) {
+          const items = stepTexts.map((tex) => {
+            const li = document.createElement("li");
+            li.className = "step-card";
+            li.textContent = tex;
+            return li;
+          });
+          stepsList.replaceChildren(...items);
+        }
 
         setFinalReactions(Ax, Ay, By);
         renderMath(dom.resultsPanel);
@@ -476,10 +498,8 @@
       function getFallbackHomeUrl() {
         const currentUrl = new URL(window.location.href);
         const segments = currentUrl.pathname.split("/").filter(Boolean);
-        const isNested = segments.length >= 2;
-        currentUrl.pathname = isNested
-          ? `${segments.slice(0, -2).join("/")}/index.html`.replace(/^\/?/, "/")
-          : "/index.html";
+        const parentSegments = segments.slice(0, Math.max(0, segments.length - 2));
+        currentUrl.pathname = `${parentSegments.join("/")}/index.html`.replace(/^\/?/, "/");
         return currentUrl.href;
       }
 
@@ -488,9 +508,14 @@
         if (!backBtn) return;
 
         backBtn.addEventListener("click", () => {
-          const sameOriginReferrer =
-            document.referrer &&
-            new URL(document.referrer).origin === window.location.origin;
+          let sameOriginReferrer = false;
+          if (document.referrer) {
+            try {
+              sameOriginReferrer = new URL(document.referrer).origin === window.location.origin;
+            } catch {
+              sameOriginReferrer = false;
+            }
+          }
 
           if (sameOriginReferrer && window.history.length > 1) {
             window.history.back();
@@ -507,6 +532,7 @@
 
         ["beam-P", "beam-theta", "beam-a", "beam-L"].forEach((id) => {
           const el = dom[id];
+          if (!el) return;
           el.addEventListener("input", solveBeam);
           el.addEventListener("change", solveBeam);
         });
