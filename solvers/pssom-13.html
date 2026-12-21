@@ -24,7 +24,7 @@
       --surface: #ffffff;
       --border: #cbd5e1;
       --text-main: #0f172a;
-      --text-muted: #475569;
+      --text-muted: #334155;
       --danger: #b91c1c;
       --danger-bg: #fef2f2;
       --radius-lg: 12px;
@@ -46,7 +46,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.55;
+      font-size: 1rem;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -60,7 +61,7 @@
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
       color: #ffffff;
       border-bottom: 4px solid var(--yellow-accent);
-      padding: 16px 24px;
+      padding: 18px 24px;
       box-shadow: 0 4px 14px rgba(10, 25, 47, 0.18);
     }
 
@@ -71,7 +72,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
 
     .brand-group {
@@ -86,8 +87,8 @@
       color: var(--navy-dark);
       font-weight: 800;
       font-size: 0.95rem;
-      letter-spacing: 0.04em;
-      padding: 7px 13px;
+      letter-spacing: 0.05em;
+      padding: 8px 14px;
       border-radius: 8px;
       white-space: nowrap;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
@@ -95,36 +96,37 @@
 
     .topic-pill {
       display: inline-block;
-      background: rgba(250, 204, 21, 0.16);
+      background: rgba(250, 204, 21, 0.18);
       color: var(--yellow-accent);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      font-size: 0.74rem;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 2px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .site-header h1 {
       margin: 0;
-      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
       font-weight: 700;
       line-height: 1.25;
+      letter-spacing: -0.01em;
       color: #ffffff;
     }
 
     .back-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: rgba(255, 255, 255, 0.1);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 9px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 9px 16px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -157,7 +159,7 @@
       border: 1px solid var(--border);
       border-left: 5px solid var(--navy-dark);
       border-radius: var(--radius-lg);
-      padding: 20px 24px;
+      padding: 22px 26px;
       box-shadow: var(--shadow-card);
     }
 
@@ -167,12 +169,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .problem-banner h2 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.28rem;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
       color: var(--navy-dark);
     }
 
@@ -184,9 +188,10 @@
 
     .source-tag,
     .convention-tag {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 4px 10px;
+      letter-spacing: 0.01em;
+      padding: 4px 11px;
       border-radius: 999px;
     }
 
@@ -205,8 +210,8 @@
     .problem-statement {
       margin: 0;
       color: var(--text-main);
-      font-size: 0.97rem;
-      line-height: 1.65;
+      font-size: 1rem;
+      line-height: 1.7;
     }
 
     /* Upper Two-Column Grid */
@@ -228,10 +233,10 @@
 
     /* Left Schematic Card */
     .schematic-card {
-      padding: 18px 20px 20px;
+      padding: 20px 22px 22px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .schematic-header {
@@ -244,13 +249,15 @@
 
     .schematic-title-group h3 {
       margin: 0;
-      font-size: 1.04rem;
+      font-size: 1.08rem;
+      line-height: 1.3;
       color: var(--navy-dark);
     }
 
     .schematic-hint {
-      margin: 2px 0 0;
-      font-size: 0.82rem;
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      line-height: 1.45;
       color: var(--text-muted);
     }
 
@@ -259,8 +266,8 @@
       color: var(--navy-dark);
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
+      padding: 7px 13px;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -277,7 +284,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 10px;
+      padding: 9px 11px;
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -297,8 +304,8 @@
       color: var(--navy-dark);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
+      padding: 5px 11px;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -311,7 +318,7 @@
     }
 
     .layer-pill[aria-pressed="false"] {
-      opacity: 0.58;
+      opacity: 0.78;
     }
 
     .swatch {
@@ -332,8 +339,8 @@
       color: var(--navy-dark);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 4px 9px;
-      font-size: 0.8rem;
+      padding: 5px 10px;
+      font-size: 0.82rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       cursor: pointer;
@@ -412,11 +419,12 @@
       color: #ffffff;
       border: 1px solid var(--yellow-accent);
       border-radius: 7px;
-      padding: 6px 10px;
-      font-size: 0.79rem;
+      padding: 7px 11px;
+      font-size: 0.82rem;
       font-weight: 600;
-      line-height: 1.35;
-      max-width: 260px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.4;
+      max-width: 270px;
       box-shadow: 0 8px 18px rgba(10, 25, 47, 0.25);
       opacity: 0;
       transform: translateY(4px);
@@ -433,33 +441,35 @@
       border: 1px solid #bfdbfe;
       border-left: 4px solid var(--blue-accent);
       border-radius: 7px;
-      padding: 10px 12px;
-      font-size: 0.86rem;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      line-height: 1.6;
       color: var(--navy-dark);
-      min-height: 44px;
+      min-height: 48px;
     }
 
     .diagram-caption {
       margin: 0;
-      font-size: 0.8rem;
+      font-size: 0.83rem;
+      line-height: 1.5;
       color: var(--text-muted);
     }
 
     /* Right Controls Panel */
     .controls-panel {
-      padding: 20px 22px;
+      padding: 22px 24px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
     .section-kicker {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--blue-accent);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .preset-row {
@@ -474,8 +484,8 @@
       color: var(--navy-dark);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
+      padding: 9px 13px;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -496,18 +506,19 @@
     .inputs-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .field label {
-      font-size: 0.83rem;
+      font-size: 0.86rem;
       font-weight: 700;
+      line-height: 1.35;
       color: var(--navy-dark);
     }
 
@@ -530,8 +541,8 @@
       width: 100%;
       min-width: 0;
       border: 0;
-      padding: 9px 10px;
-      font-size: 0.95rem;
+      padding: 10px 11px;
+      font-size: 0.98rem;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: var(--text-main);
@@ -545,11 +556,11 @@
     .unit-tag {
       display: inline-flex;
       align-items: center;
-      padding: 0 10px;
+      padding: 0 11px;
       background: #f1f5f9;
       border-left: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -561,9 +572,10 @@
       border: 1px solid #fecaca;
       border-left: 4px solid var(--danger);
       border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.86rem;
+      padding: 11px 14px;
+      font-size: 0.88rem;
       font-weight: 600;
+      line-height: 1.5;
     }
 
     .validation-box.is-visible {
@@ -575,24 +587,24 @@
       border: 1px solid #fde047;
       border-left: 4px solid var(--yellow-alt);
       border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 0.86rem;
+      padding: 14px 16px;
+      font-size: 0.9rem;
       color: var(--navy-dark);
-      line-height: 1.55;
+      line-height: 1.65;
     }
 
     .summary-callout strong {
       display: block;
-      margin-bottom: 4px;
-      font-size: 0.88rem;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
     }
 
     /* Lower Results Panel */
     .results-panel {
-      padding: 22px 24px;
+      padding: 24px 26px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 22px;
     }
 
     .results-header {
@@ -602,17 +614,18 @@
       justify-content: space-between;
       gap: 8px;
       border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 10px;
+      padding-bottom: 12px;
     }
 
     .results-header h3 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
+      line-height: 1.3;
       color: var(--navy-dark);
     }
 
     .results-sub {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -620,17 +633,17 @@
     .steps-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
     .step-card {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px 18px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .step-head {
@@ -640,11 +653,11 @@
     }
 
     .step-badge {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -661,21 +674,22 @@
 
     .step-title {
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 1rem;
+      line-height: 1.35;
       color: var(--navy-dark);
     }
 
     .step-body {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: var(--text-main);
-      line-height: 1.65;
+      line-height: 1.7;
       overflow-x: auto;
     }
 
     .final-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
     .result-box {
@@ -684,30 +698,33 @@
       border: 1px solid #1e3a5f;
       border-top: 4px solid var(--yellow-accent);
       border-radius: 10px;
-      padding: 16px 18px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       box-shadow: 0 6px 16px rgba(10, 25, 47, 0.16);
     }
 
     .result-label {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: #cbd5e1;
+      line-height: 1.35;
+      color: #e2e8f0;
     }
 
     .result-value {
-      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      font-size: clamp(1.4rem, 2.2vw, 1.75rem);
       font-weight: 800;
+      line-height: 1.2;
       color: var(--yellow-accent);
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.01em;
     }
 
     .result-note {
-      font-size: 0.82rem;
-      color: #e2e8f0;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #f1f5f9;
       font-variant-numeric: tabular-nums;
     }
 
@@ -764,12 +781,12 @@
       <div class="banner-top">
         <h2 id="problemHeading">Steel Rod Fixed at $A$ with Gap at Wall $B'$</h2>
         <div class="tag-row">
-          <span class="source-tag">Reference Example • Axial Compatibility &amp; Gap Closure</span>
+          <span class="source-tag">Worked Example • Axial Compatibility &amp; Gap Closure</span>
           <span class="convention-tag">SI Units (kN, N, mm, m, GPa) • $+\!\rightarrow \sum F_x = 0$</span>
         </div>
       </div>
       <p class="problem-statement">
-        The steel rod has a diameter of $d = 10\text{ mm}$. It is fixed to the wall at $A$, and before it is loaded, there is a gap of $\delta_{\text{gap}} = 0.2\text{ mm}$ between the wall at $B'$ and the rod. Determine the reactions at $A$ and $B'$ if the rod is subjected to an axial force of $P = 20\text{ kN}$ at collar $C$ ($L_{AC} = 400\text{ mm}$, $L_{CB} = 800\text{ mm}$). Neglect the size of the collar at $C$. Take $E_{\text{st}} = 200\text{ GPa}$.
+        A steel rod ($d = 10\text{ mm}$, $E_{\text{st}} = 200\text{ GPa}$) is fixed to the wall at $A$ and separated from rigid wall $B'$ by an initial gap of $\delta_{\text{gap}} = 0.2\text{ mm}$ before loading. Determine the support reactions at $A$ and $B'$ when an axial load $P = 20\text{ kN}$ acts at collar $C$ ($L_{AC} = 400\text{ mm}$, $L_{CB} = 800\text{ mm}$). Neglect the width of collar $C$.
       </p>
     </section>
 
@@ -779,7 +796,7 @@
         <div class="schematic-header">
           <div class="schematic-title-group">
             <h3>Interactive Assembly, Free-Body Diagram &amp; Segment Forces</h3>
-            <p class="schematic-hint">Hover for live values, click or focus any part to lock, drag to pan, scroll to zoom.</p>
+            <p class="schematic-hint">Hover to inspect live values, click or focus any part to lock, drag to pan, and scroll to zoom.</p>
           </div>
           <button type="button" class="btn-clear" id="resetSelectionBtn">Clear Highlight</button>
         </div>
@@ -810,64 +827,28 @@
           <div class="schematic-tooltip" id="schematicTooltip" role="tooltip"></div>
           <svg id="assemblySvg" viewBox="0 0 680 445" role="img" aria-label="Interactive engineering diagram of steel rod fixed at A with initial gap at wall B prime, free body diagram, and segmented internal forces">
             <defs>
-              <linearGradient id="stageBackdropGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#f8fafc" />
-                <stop offset="72%" stop-color="#eef4fb" />
-                <stop offset="100%" stop-color="#e2e8f0" />
-              </linearGradient>
               <linearGradient id="steelRodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#0f2942" />
-                <stop offset="16%" stop-color="#38bdf8" />
-                <stop offset="36%" stop-color="#f0f9ff" />
-                <stop offset="66%" stop-color="#0284c7" />
-                <stop offset="88%" stop-color="#1e3a8a" />
-                <stop offset="100%" stop-color="#0a192f" />
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="30%" stop-color="#e0f2fe" />
+                <stop offset="72%" stop-color="#0284c7" />
+                <stop offset="100%" stop-color="#0f2942" />
               </linearGradient>
               <linearGradient id="fbdRodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#334155" />
-                <stop offset="22%" stop-color="#94a3b8" />
-                <stop offset="40%" stop-color="#f8fafc" />
-                <stop offset="74%" stop-color="#64748b" />
-                <stop offset="100%" stop-color="#1e293b" />
+                <stop offset="0%" stop-color="#94a3b8" />
+                <stop offset="35%" stop-color="#f8fafc" />
+                <stop offset="75%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#334155" />
               </linearGradient>
               <linearGradient id="collarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#1e293b" />
-                <stop offset="24%" stop-color="#94a3b8" />
-                <stop offset="48%" stop-color="#f8fafc" />
-                <stop offset="78%" stop-color="#475569" />
-                <stop offset="100%" stop-color="#0f172a" />
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="45%" stop-color="#f1f5f9" />
+                <stop offset="100%" stop-color="#334155" />
               </linearGradient>
-              <linearGradient id="concreteWallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#e2e8f0" />
-                <stop offset="55%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#94a3b8" />
-              </linearGradient>
-              <linearGradient id="flangePlateGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#475569" />
-                <stop offset="45%" stop-color="#e2e8f0" />
-                <stop offset="100%" stop-color="#1e293b" />
-              </linearGradient>
-              <radialGradient id="rodShadowGrad" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#0a192f" stop-opacity="0.34" />
-                <stop offset="75%" stop-color="#0a192f" stop-opacity="0.1" />
-                <stop offset="100%" stop-color="#0a192f" stop-opacity="0" />
-              </radialGradient>
-              <pattern id="steelGrain" width="16" height="4" patternUnits="userSpaceOnUse">
-                <line x1="0" y1="1.2" x2="16" y2="1.2" stroke="#ffffff" stroke-opacity="0.14" stroke-width="0.6" />
-                <line x1="0" y1="3.1" x2="16" y2="3.1" stroke="#0a192f" stroke-opacity="0.08" stroke-width="0.5" />
-              </pattern>
-              <pattern id="collarGrain" width="3.5" height="24" patternUnits="userSpaceOnUse">
-                <line x1="1.2" y1="0" x2="1.2" y2="24" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.55" />
-              </pattern>
-              <pattern id="masonryJoints" width="12" height="12" patternUnits="userSpaceOnUse">
-                <rect width="12" height="12" fill="url(#concreteWallGrad)" />
-                <path d="M 0 6 L 12 6 M 6 0 L 6 6 M 0 6 L 0 12" stroke="#64748b" stroke-opacity="0.52" stroke-width="0.85" fill="none" />
-              </pattern>
               <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-opacity="0.38" stroke-width="1.25" />
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.6" />
               </pattern>
-              <filter id="softShadow" x="-12%" y="-12%" width="124%" height="128%">
-                <feDropShadow dx="0" dy="3.5" stdDeviation="3" flood-color="#0a192f" flood-opacity="0.22" />
+              <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0a192f" flood-opacity="0.16" />
               </filter>
               <marker id="arrowForce" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
                 <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626" />
@@ -882,47 +863,32 @@
 
             <g id="panZoomGroup">
               <!-- Assembly Panel Frame -->
-              <rect x="24" y="14" width="632" height="172" rx="10" fill="url(#stageBackdropGrad)" stroke="#cbd5e1" stroke-width="1.2" />
+              <rect x="24" y="14" width="632" height="172" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
               <text x="40" y="33" font-size="11" font-weight="800" fill="#0a192f" letter-spacing="0.04em">UNLOADED GEOMETRY &amp; GAP AT WALL B'</text>
-
-              <!-- Subtle grounding shadow beneath rod -->
-              <ellipse cx="328" cy="108" rx="196" ry="5.5" fill="url(#rodShadowGrad)" />
 
               <!-- Rod & Walls Layer -->
               <g id="layer-rod" filter="url(#softShadow)">
                 <!-- Wall A (Fixed Support) -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="wallA" aria-label="Fixed Wall Support at A">
-                  <rect class="focus-ring" x="104" y="46" width="32" height="94" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <rect x="108" y="52" width="16" height="82" rx="1" fill="url(#masonryJoints)" stroke="#475569" stroke-width="1.1" />
-                  <rect x="108" y="52" width="16" height="82" fill="url(#wallHatch)" pointer-events="none" />
-                  <!-- Steel mounting flange & anchor bolts -->
-                  <rect x="124" y="50" width="6" height="86" rx="1" fill="url(#flangePlateGrad)" stroke="#0f172a" stroke-width="1.1" />
-                  <circle cx="127" cy="60" r="1.8" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8" />
-                  <circle cx="127" cy="126" r="1.8" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8" />
-                  <line x1="130" y1="52" x2="130" y2="134" stroke="#0f172a" stroke-width="2.2" />
-                  <text x="99" y="97" text-anchor="end" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">A</text>
+                  <rect class="focus-ring" x="108" y="48" width="24" height="90" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                  <rect x="112" y="52" width="16" height="82" fill="url(#wallHatch)" />
+                  <line x1="128" y1="52" x2="128" y2="134" stroke="#0f172a" stroke-width="2.4" />
+                  <text x="104" y="97" text-anchor="end" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">A</text>
                 </g>
 
                 <!-- Steel Rod AB -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="steelRod" aria-label="Steel Rod AC and CB">
                   <rect id="rodFocus" class="focus-ring" x="126" y="80" width="406" height="26" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <rect id="rodMainRect" x="128" y="84" width="400" height="18" rx="1.2" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.3" />
-                  <rect x="130" y="85" width="396" height="16" fill="url(#steelGrain)" pointer-events="none" />
-                  <!-- Specular top edge & machined end bevel -->
-                  <line x1="131" y1="86.5" x2="525" y2="86.5" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1" />
-                  <line x1="528" y1="84" x2="528" y2="102" stroke="#0f2942" stroke-width="1.8" />
+                  <rect id="rodMainRect" x="128" y="84" width="400" height="18" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.3" />
                   <text id="rodEndBLabel" x="524" y="118" text-anchor="end" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">B</text>
                 </g>
 
                 <!-- Wall B' (Rigid Stop across Gap) -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="wallB" aria-label="Rigid Wall at B prime">
-                  <rect id="wallBFocus" class="focus-ring" x="540" y="46" width="32" height="94" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <rect id="wallBPlate" x="543" y="50" width="6" height="86" rx="1" fill="url(#flangePlateGrad)" stroke="#0f172a" stroke-width="1.1" />
-                  <line id="wallBLine" x1="544" y1="52" x2="544" y2="134" stroke="#0f172a" stroke-width="2.2" />
-                  <rect id="wallBHatch" x="549" y="52" width="16" height="82" rx="1" fill="url(#masonryJoints)" stroke="#475569" stroke-width="1.1" />
-                  <circle cx="546" cy="60" r="1.8" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8" />
-                  <circle cx="546" cy="126" r="1.8" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8" />
-                  <text id="wallBLabel" x="572" y="97" text-anchor="start" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">B'</text>
+                  <rect id="wallBFocus" class="focus-ring" x="540" y="48" width="24" height="90" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                  <line id="wallBLine" x1="544" y1="52" x2="544" y2="134" stroke="#0f172a" stroke-width="2.4" />
+                  <rect id="wallBHatch" x="544" y="52" width="16" height="82" fill="url(#wallHatch)" />
+                  <text id="wallBLabel" x="568" y="97" text-anchor="start" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">B'</text>
                 </g>
               </g>
 
@@ -930,42 +896,39 @@
               <g id="layer-loads">
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="loadP" aria-label="Collar C and Axial Load P">
                   <rect id="collarFocus" class="focus-ring" x="196" y="46" width="128" height="68" rx="6" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <rect id="collarRect" x="255" y="79" width="12" height="28" rx="2" fill="url(#collarGrad)" stroke="#0f172a" stroke-width="1.3" />
-                  <rect x="256" y="80" width="10" height="26" fill="url(#collarGrain)" pointer-events="none" />
-                  <line x1="256" y1="81" x2="266" y2="81" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.9" />
+                  <rect id="collarRect" x="255" y="79" width="12" height="28" rx="1.5" fill="url(#collarGrad)" stroke="#0f172a" stroke-width="1.3" />
                   <text id="collarCLabel" x="272" y="118" text-anchor="start" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">C</text>
                   <line id="loadArrowTop" x1="204" y1="93" x2="251" y2="93" stroke="#dc2626" stroke-width="3.4" marker-end="url(#arrowForce)" />
-                  <path id="loadLeader" d="M 227 89 Q 227 64 244 64" fill="none" stroke="#475569" stroke-width="1.1" />
+                  <path id="loadLeader" d="M 227 89 Q 227 64 244 64" fill="none" stroke="#334155" stroke-width="1.1" />
                   <text id="loadTextTop" x="249" y="68" text-anchor="start" font-size="12.5" font-weight="800" fill="#b91c1c" class="svg-label-halo"><tspan class="svg-var">P</tspan> = 20 kN</text>
                 </g>
               </g>
 
               <!-- Dimensions & Gap Layer -->
               <g id="layer-dims">
-                <line x1="128" y1="136" x2="128" y2="164" stroke="#475569" stroke-width="1.1" />
-                <line id="dimExtC" x1="261" y1="110" x2="261" y2="164" stroke="#475569" stroke-width="1.1" />
+                <line x1="128" y1="136" x2="128" y2="164" stroke="#334155" stroke-width="1.1" />
+                <line id="dimExtC" x1="261" y1="110" x2="261" y2="164" stroke="#334155" stroke-width="1.1" />
                 <line id="dimLineAC" x1="132" y1="156" x2="257" y2="156" stroke="#0f172a" stroke-width="1.3" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
                 <text id="dimTextAC" x="194.5" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a" class="svg-label-halo">400 mm</text>
 
-                <line id="dimExtB" x1="528" y1="106" x2="528" y2="164" stroke="#475569" stroke-width="1.1" />
+                <line id="dimExtB" x1="528" y1="106" x2="528" y2="164" stroke="#334155" stroke-width="1.1" />
                 <line id="dimLineCB" x1="265" y1="156" x2="524" y2="156" stroke="#0f172a" stroke-width="1.3" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
                 <text id="dimTextCB" x="394.5" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a" class="svg-label-halo">800 mm</text>
 
-                <path id="gapLeader" d="M 536 82 Q 533 61 515 61" fill="none" stroke="#475569" stroke-width="1.1" />
+                <path id="gapLeader" d="M 536 82 Q 533 61 515 61" fill="none" stroke="#334155" stroke-width="1.1" />
                 <text id="gapText" x="511" y="65" text-anchor="end" font-size="11.5" font-weight="800" fill="#1e40af" class="svg-label-halo">Gap = 0.20 mm</text>
               </g>
 
               <!-- Lower Panel: Full FBD & Segmented Internal Forces -->
               <g id="layer-fbd">
-                <rect x="24" y="198" width="632" height="234" rx="10" fill="url(#stageBackdropGrad)" stroke="#cbd5e1" stroke-width="1.2" />
+                <rect x="24" y="198" width="632" height="234" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
                 <text x="40" y="218" font-size="11" font-weight="800" fill="#0a192f" letter-spacing="0.04em">FREE-BODY DIAGRAM &amp; INTERNAL SEGMENT LOADS (COMPATIBILITY MODEL)</text>
 
                 <!-- Full Rod FBD -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="fbdFull" aria-label="Full Rod Free-Body Diagram">
                   <rect class="focus-ring" x="48" y="226" width="584" height="76" rx="7" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
-                  <rect x="128" y="256" width="400" height="16" rx="1" fill="url(#fbdRodGrad)" stroke="#334155" stroke-width="1.2" />
-                  <rect x="130" y="257" width="396" height="14" fill="url(#steelGrain)" pointer-events="none" />
-                  <rect id="fbdCollar" x="255" y="251" width="12" height="26" rx="2" fill="url(#collarGrad)" stroke="#0f172a" stroke-width="1.2" />
+                  <rect x="128" y="256" width="400" height="16" fill="url(#fbdRodGrad)" stroke="#334155" stroke-width="1.2" />
+                  <rect id="fbdCollar" x="255" y="251" width="12" height="26" rx="1.5" fill="url(#collarGrad)" stroke="#0f172a" stroke-width="1.2" />
 
                   <line x1="126" y1="264" x2="72" y2="264" stroke="#1e40af" stroke-width="3" marker-end="url(#arrowReact)" />
                   <text id="fbdTextFa" x="66" y="268" text-anchor="end" font-size="12" font-weight="800" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">A</tspan><tspan dy="-3"> = 15.95 kN</tspan></text>
@@ -977,12 +940,12 @@
                   <text id="fbdTextFb" x="592" y="268" text-anchor="start" font-size="11.5" font-weight="800" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">B</tspan><tspan dy="-3"> = 4.05 kN</tspan></text>
                 </g>
 
-                <line x1="44" y1="312" x2="636" y2="312" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4" />
+                <line x1="44" y1="312" x2="636" y2="312" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4 4" />
 
                 <!-- Segment AC (Tension) -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="segAC" aria-label="Segment AC Tension Free-Body Diagram">
                   <rect class="focus-ring" x="48" y="320" width="276" height="48" rx="6" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
-                  <rect id="segACRect" x="128" y="336" width="126" height="15" rx="1" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.1" />
+                  <rect id="segACRect" x="128" y="336" width="126" height="15" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.1" />
                   <line x1="126" y1="343.5" x2="82" y2="343.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
                   <line id="segACRightArrow" x1="256" y1="343.5" x2="300" y2="343.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
                   <text x="76" y="347" text-anchor="end" font-size="12" font-weight="800" fill="#1e40af"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">A</tspan></text>
@@ -992,7 +955,7 @@
                 <!-- Segment CB (Compression) -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="segCB" aria-label="Segment CB Compression Free-Body Diagram">
                   <rect class="focus-ring" x="218" y="374" width="398" height="48" rx="6" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
-                  <rect id="segCBRect" x="268" y="388" width="260" height="15" rx="1" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.1" />
+                  <rect id="segCBRect" x="268" y="388" width="260" height="15" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.1" />
                   <line id="segCBLeftArrow" x1="224" y1="395.5" x2="265" y2="395.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
                   <line id="segCBRightArrow" x1="572" y1="395.5" x2="531" y2="395.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
                   <text id="segCBLeftText" x="218" y="399" text-anchor="end" font-size="12" font-weight="800" fill="#1e40af"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">B</tspan></text>
@@ -1005,29 +968,29 @@
         </div>
 
         <div class="schematic-callout" id="schematicCallout" role="status" aria-live="polite">
-          <strong>Compatibility Summary:</strong> Enter valid parameters to determine whether the initial gap closes and compute reactions.
+          <strong>Compatibility Summary:</strong> Enter valid parameters to check gap closure and calculate support reactions.
         </div>
         <p class="diagram-caption">
-          Tip: Scroll wheel zooms around cursor; drag canvas to pan; double-click empty canvas to reset view; toggle layer pills above to isolate the FBD.
+          Controls: Scroll to zoom, drag to pan, double-click empty canvas to reset view, or toggle layer pills to isolate FBD vectors.
         </p>
       </div>
 
       <!-- Right: Controls Panel -->
       <div class="controls-panel">
         <div>
-          <div class="section-kicker">Quick Load &amp; Gap Presets</div>
+          <div class="section-kicker">Load &amp; Gap Presets</div>
           <div class="preset-row" role="group" aria-label="Problem presets">
             <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">Default (20 kN)</button>
             <button type="button" class="preset-btn" aria-pressed="false" data-preset="highload">High Load (35 kN)</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset="openGap">Gap Remains Open (5 kN)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset="openGap">Open Gap (5 kN)</button>
           </div>
         </div>
 
         <div>
-          <div class="section-kicker">Editable Parameters</div>
+          <div class="section-kicker">Input Parameters</div>
           <div class="inputs-grid">
             <div class="field">
-              <label for="inputP">Axial Force $P$ at Collar $C$</label>
+              <label for="inputP">Axial Load $P$ at Collar $C$</label>
               <div class="input-box">
                 <input type="number" id="inputP" value="20" step="1" min="0" max="500" />
                 <span class="unit-tag">kN</span>
@@ -1051,7 +1014,7 @@
             </div>
 
             <div class="field">
-              <label for="inputE">Steel Modulus $E_{\text{st}}$</label>
+              <label for="inputE">Elastic Modulus $E_{\text{st}}$</label>
               <div class="input-box">
                 <input type="number" id="inputE" value="200" step="5" min="1" max="1000" />
                 <span class="unit-tag">GPa</span>
@@ -1079,10 +1042,10 @@
         <div class="validation-box" id="validationBox" role="alert"></div>
 
         <div class="summary-callout" id="summaryCallout">
-          <strong>Equilibrium &amp; Gap Compatibility Equations:</strong>
+          <strong>Equilibrium &amp; Compatibility Equations:</strong>
           $$+\!\rightarrow \sum F_x = 0: \quad -F_A - F_B + P = 0 \qquad (1)$$
           $$\delta_{B/A} = \delta_{\text{gap}} = \frac{F_A L_{AC}}{A E_{\text{st}}} - \frac{F_B L_{CB}}{A E_{\text{st}}} \qquad (2)$$
-          If $F_B \le 0$, end $B$ does not reach wall $B'$, making the rod statically determinate ($F_B = 0$, $F_A = P$).
+          If $F_B \le 0$, end $B$ does not contact wall $B'$, so the rod is statically determinate ($F_B = 0$, $F_A = P$).
         </div>
       </div>
     </section>
@@ -1090,8 +1053,8 @@
     <!-- Lower Results Panel -->
     <section class="results-panel" aria-labelledby="resultsHeading">
       <div class="results-header">
-        <h3 id="resultsHeading">Step-by-Step Engineering Solution</h3>
-        <span class="results-sub">Equilibrium, Compatibility &amp; Load-Displacement Analysis</span>
+        <h3 id="resultsHeading">Step-by-Step Solution</h3>
+        <span class="results-sub">Equilibrium, Compatibility &amp; Displacement Analysis</span>
       </div>
 
       <div class="steps-list" id="stepsList"></div>
@@ -1160,7 +1123,6 @@
         rodFocus: document.getElementById("rodFocus"),
         rodEndBLabel: document.getElementById("rodEndBLabel"),
         wallBLine: document.getElementById("wallBLine"),
-        wallBPlate: document.getElementById("wallBPlate"),
         wallBHatch: document.getElementById("wallBHatch"),
         wallBLabel: document.getElementById("wallBLabel"),
         wallBFocus: document.getElementById("wallBFocus"),
@@ -1361,40 +1323,40 @@
         const s = latestState;
         const map = {
           wallA: {
-            tip: `Fixed Wall A: Reaction F_A = ${s.Fa_kN.toFixed(2)} kN ← (Restrains tension elongation)`,
-            callout: `<strong>Fixed Support at $A$:</strong> Resists the rightward pull at collar $C$ with a leftward reaction $F_A = ${s.Fa_kN.toFixed(2)}\\text{ kN} \\leftarrow$.`
+            tip: `Fixed Wall A: Reaction F_A = ${s.Fa_kN.toFixed(2)} kN ← (Tension restraint)`,
+            callout: `<strong>Fixed Support $A$:</strong> Resists the rightward pull at collar $C$ with leftward reaction $F_A = ${s.Fa_kN.toFixed(2)}\\text{ kN} \\leftarrow$.`
           },
           steelRod: {
-            tip: `Steel Rod (d = ${s.d} mm, E = ${s.E} GPa): Free elongation δ_free = ${s.deltaFree_mm.toFixed(3)} mm`,
-            callout: `<strong>Steel Rod $AB$:</strong> Diameter $d = ${s.d}\\text{ mm}$ ($A = ${s.A_mm2.toFixed(2)}\\text{ mm}^2$), $E_{\\text{st}} = ${s.E}\\text{ GPa}$. Unrestrained elongation of $AC$ would be $\\delta_{\\text{free}} = ${s.deltaFree_mm.toFixed(3)}\\text{ mm}$ vs. gap $\\delta_{\\text{gap}} = ${s.gap.toFixed(3)}\\text{ mm}$.`
+            tip: `Steel Rod (d = ${s.d} mm, E = ${s.E} GPa): Free stretch δ_free = ${s.deltaFree_mm.toFixed(3)} mm`,
+            callout: `<strong>Steel Rod $AB$:</strong> Diameter $d = ${s.d}\\text{ mm}$ ($A = ${s.A_mm2.toFixed(2)}\\text{ mm}^2$), $E_{\\text{st}} = ${s.E}\\text{ GPa}$. Unrestrained stretch of $AC$ is $\\delta_{\\text{free}} = ${s.deltaFree_mm.toFixed(3)}\\text{ mm}$ vs. gap $\\delta_{\\text{gap}} = ${s.gap.toFixed(3)}\\text{ mm}$.`
           },
           wallB: {
             tip: s.contacts
-              ? `Wall B': Contact made! Compressive reaction F_B = ${s.Fb_kN.toFixed(2)} kN ←`
+              ? `Wall B': Contact closed! Reaction F_B = ${s.Fb_kN.toFixed(2)} kN ←`
               : `Wall B': No contact (F_B = 0 kN). Remaining gap = ${(s.gap - s.deltaFree_mm).toFixed(3)} mm`,
             callout: s.contacts
-              ? `<strong>Rigid Wall at $B'$:</strong> End $B$ closes the $${s.gap.toFixed(3)}\\text{ mm}$ gap and bears against wall $B'$, developing reaction $F_B = ${s.Fb_kN.toFixed(2)}\\text{ kN} \\leftarrow$.`
-              : `<strong>Rigid Wall at $B'$:</strong> Force $P = ${s.P}\\text{ kN}$ only stretches $AC$ by $${s.deltaFree_mm.toFixed(3)}\\text{ mm} < ${s.gap.toFixed(3)}\\text{ mm}$, so end $B$ never contacts wall $B'$ ($F_B = 0$).`
+              ? `<strong>Rigid Wall $B'$:</strong> End $B$ closes the $${s.gap.toFixed(3)}\\text{ mm}$ gap and bears against wall $B'$, producing reaction $F_B = ${s.Fb_kN.toFixed(2)}\\text{ kN} \\leftarrow$.`
+              : `<strong>Rigid Wall $B'$:</strong> Load $P = ${s.P}\\text{ kN}$ stretches $AC$ by only $${s.deltaFree_mm.toFixed(3)}\\text{ mm} < ${s.gap.toFixed(3)}\\text{ mm}$, so end $B$ never reaches wall $B'$ ($F_B = 0$).`
           },
           loadP: {
-            tip: `Collar C: Axial force P = ${s.P.toFixed(2)} kN → at L_AC = ${s.Lac} mm`,
-            callout: `<strong>Collar $C$ &amp; Axial Force $P = ${s.P.toFixed(2)}\\text{ kN} \\rightarrow$:</strong> Applied at distance $L_{AC} = ${s.Lac}\\text{ mm}$ from wall $A$ and $L_{CB} = ${s.Lcb}\\text{ mm}$ from free end $B$.`
+            tip: `Collar C: Axial load P = ${s.P.toFixed(2)} kN → at L_AC = ${s.Lac} mm`,
+            callout: `<strong>Collar $C$ &amp; Axial Load $P = ${s.P.toFixed(2)}\\text{ kN} \\rightarrow$:</strong> Applied at $L_{AC} = ${s.Lac}\\text{ mm}$ from wall $A$ and $L_{CB} = ${s.Lcb}\\text{ mm}$ from free end $B$.`
           },
           fbdFull: {
             tip: `Equilibrium: -F_A - F_B + P = 0 → ${s.Fa_kN.toFixed(2)} + ${s.Fb_kN.toFixed(2)} = ${s.P.toFixed(2)} kN`,
-            callout: `<strong>Global Axial Equilibrium:</strong> $+\\!\\rightarrow \\sum F_x = 0 \\implies -F_A - F_B + P = 0$. Here $F_A = ${s.Fa_kN.toFixed(2)}\\text{ kN}$ and $F_B = ${s.Fb_kN.toFixed(2)}\\text{ kN}$.`
+            callout: `<strong>Global Axial Equilibrium:</strong> $+\\!\\rightarrow \\sum F_x = 0 \\implies -F_A - F_B + P = 0$, giving $F_A = ${s.Fa_kN.toFixed(2)}\\text{ kN}$ and $F_B = ${s.Fb_kN.toFixed(2)}\\text{ kN}$.`
           },
           segAC: {
             tip: `Segment AC (L = ${s.Lac} mm): Tension = ${s.Fa_kN.toFixed(2)} kN, ΔL_AC = +${s.deltaAC_mm.toFixed(3)} mm`,
-            callout: `<strong>Segment $AC$ (Tension):</strong> Carries internal tensile force $F_A = ${s.Fa_kN.toFixed(2)}\\text{ kN}$ over $L_{AC} = ${s.Lac}\\text{ mm}$, elongating by $\\delta_{AC} = +${s.deltaAC_mm.toFixed(3)}\\text{ mm}$.`
+            callout: `<strong>Segment $AC$ (Tension):</strong> Carries tensile force $F_A = ${s.Fa_kN.toFixed(2)}\\text{ kN}$ over $L_{AC} = ${s.Lac}\\text{ mm}$, elongating by $\\delta_{AC} = +${s.deltaAC_mm.toFixed(3)}\\text{ mm}$.`
           },
           segCB: {
             tip: s.contacts
               ? `Segment CB (L = ${s.Lcb} mm): Compression = ${s.Fb_kN.toFixed(2)} kN, ΔL_CB = -${s.deltaCB_mm.toFixed(3)} mm`
-              : `Segment CB (L = ${s.Lcb} mm): Stress-free (0 kN), translates rigidly without shortening`,
+              : `Segment CB (L = ${s.Lcb} mm): Stress-free (0 kN), translates without shortening`,
             callout: s.contacts
-              ? `<strong>Segment $CB$ (Compression):</strong> Carries internal compressive force $F_B = ${s.Fb_kN.toFixed(2)}\\text{ kN}$ over $L_{CB} = ${s.Lcb}\\text{ mm}$, shortening by $\\delta_{CB} = -${s.deltaCB_mm.toFixed(3)}\\text{ mm}$.`
-              : `<strong>Segment $CB$ (Unloaded):</strong> Because end $B$ does not touch wall $B'$, segment $CB$ carries zero internal force ($F_B = 0$) and translates rigidly.`
+              ? `<strong>Segment $CB$ (Compression):</strong> Carries compressive force $F_B = ${s.Fb_kN.toFixed(2)}\\text{ kN}$ over $L_{CB} = ${s.Lcb}\\text{ mm}$, shortening by $\\delta_{CB} = -${s.deltaCB_mm.toFixed(3)}\\text{ mm}$.`
+              : `<strong>Segment $CB$ (Unloaded):</strong> Because end $B$ does not contact wall $B'$, segment $CB$ carries zero internal force ($F_B = 0$) and moves rigidly.`
           }
         };
         return map[partId] || map.fbdFull;
@@ -1404,13 +1366,13 @@
 
       function getOverviewHtml() {
         if (!latestState) {
-          return "<strong>Compatibility Summary:</strong> Enter valid positive geometry and modulus to compute reactions and check gap closure.";
+          return "<strong>Compatibility Summary:</strong> Enter valid positive geometry and modulus to check gap closure and calculate support reactions.";
         }
         const s = latestState;
         if (s.contacts) {
-          return `<strong>Compatibility Summary:</strong> Force $P = ${s.P.toFixed(2)}\\text{ kN}$ is sufficient to close the $${s.gap.toFixed(3)}\\text{ mm}$ gap so end $B$ bears against wall $B'$. The net elongation is constrained to $\\delta_{B/A} = \\delta_{\\text{gap}}$, with segment $AC$ elongating under $F_A = ${s.Fa_kN.toFixed(2)}\\text{ kN}$ and segment $CB$ shortening under $F_B = ${s.Fb_kN.toFixed(2)}\\text{ kN}$ (statically indeterminate).`;
+          return `<strong>Compatibility Summary:</strong> Load $P = ${s.P.toFixed(2)}\\text{ kN}$ closes the $${s.gap.toFixed(3)}\\text{ mm}$ gap so end $B$ bears against wall $B'$. Net elongation is constrained to $\\delta_{B/A} = \\delta_{\\text{gap}}$, placing segment $AC$ in tension ($F_A = ${s.Fa_kN.toFixed(2)}\\text{ kN}$) and segment $CB$ in compression ($F_B = ${s.Fb_kN.toFixed(2)}\\text{ kN}$) (statically indeterminate).`;
         }
-        return `<strong>Compatibility Summary:</strong> Force $P = ${s.P.toFixed(2)}\\text{ kN}$ only stretches segment $AC$ by $\\delta_{\\text{free}} = ${s.deltaFree_mm.toFixed(3)}\\text{ mm}$, which is less than the $${s.gap.toFixed(3)}\\text{ mm}$ gap. End $B$ does not reach wall $B'$, so $F_B = 0$ and $F_A = P = ${s.Fa_kN.toFixed(2)}\\text{ kN}$ (statically determinate).`;
+        return `<strong>Compatibility Summary:</strong> Load $P = ${s.P.toFixed(2)}\\text{ kN}$ stretches segment $AC$ by only $\\delta_{\\text{free}} = ${s.deltaFree_mm.toFixed(3)}\\text{ mm} < ${s.gap.toFixed(3)}\\text{ mm}$. End $B$ does not reach wall $B'$, so $F_B = 0$ and $F_A = P = ${s.Fa_kN.toFixed(2)}\\text{ kN}$ (statically determinate).`;
       }
 
       function updateCallout(partId) {
@@ -1516,11 +1478,10 @@
         svgRefs.loadTextTop.innerHTML = `<tspan class="svg-var">P</tspan> = ${state.P} kN`;
         svgRefs.collarFocus.setAttribute("x", (xC - 65).toFixed(1));
 
-        svgRefs.wallBPlate.setAttribute("x", (xWallB - 1).toFixed(1));
         svgRefs.wallBLine.setAttribute("x1", xWallB.toFixed(1));
         svgRefs.wallBLine.setAttribute("x2", xWallB.toFixed(1));
-        svgRefs.wallBHatch.setAttribute("x", (xWallB + 5).toFixed(1));
-        svgRefs.wallBLabel.setAttribute("x", (xWallB + 27).toFixed(1));
+        svgRefs.wallBHatch.setAttribute("x", xWallB.toFixed(1));
+        svgRefs.wallBLabel.setAttribute("x", (xWallB + 24).toFixed(1));
         svgRefs.wallBFocus.setAttribute("x", (xWallB - 4).toFixed(1));
 
         const gapCenter = (xEndB + xWallB) / 2;
@@ -1601,11 +1562,11 @@
 
         const vals = [P, gap, d, E, Lac, Lcb];
         if (vals.some((v) => !Number.isFinite(v))) {
-          failValidation("Please enter valid numeric values for all fields.");
+          failValidation("Enter valid numeric values for all input fields.");
           return;
         }
         if (P < 0) {
-          failValidation("Applied axial force P must be non-negative (directed toward wall B').");
+          failValidation("Axial load P must be zero or positive (directed toward wall B').");
           return;
         }
         if (gap < 0) {
@@ -1613,7 +1574,7 @@
           return;
         }
         if (d <= 0 || E <= 0 || Lac <= 0 || Lcb <= 0) {
-          failValidation("Rod diameter d, elastic modulus E_st, and segment lengths L_AC and L_CB must all be greater than zero.");
+          failValidation("Diameter d, modulus E_st, and lengths L_AC and L_CB must be greater than zero.");
           return;
         }
 
@@ -1683,18 +1644,18 @@
             $$F_A = ${P.toFixed(2)}\text{ kN} - ${Fb_kN.toFixed(2)}\text{ kN} = ${Fa_kN.toFixed(2)}\text{ kN}$$
           `
           : String.raw`
-            Trial calculation assuming contact at $B'$ yields $F_B = ${(Fb_trial_N / 1e3).toFixed(2)}\text{ kN} \le 0$. Because wall $B'$ cannot exert tensile pull, end $B$ never reaches the wall ($\delta_{\text{free}} = ${deltaFree_mm.toFixed(3)}\text{ mm} < ${gap.toFixed(3)}\text{ mm}$):
+            Assuming contact at $B'$ yields $F_B = ${(Fb_trial_N / 1e3).toFixed(2)}\text{ kN} \le 0$. Because wall $B'$ cannot pull in tension, end $B$ never reaches the wall ($\delta_{\text{free}} = ${deltaFree_mm.toFixed(3)}\text{ mm} < ${gap.toFixed(3)}\text{ mm}$):
             $$F_B = 0\text{ kN}, \qquad F_A = P = ${Fa_kN.toFixed(2)}\text{ kN}$$
           `;
 
         const step4Body = contacts
           ? String.raw`
-            Since $F_B = +${Fb_kN.toFixed(2)}\text{ kN} > 0$, end $B$ indeed contacts wall $B'$ as assumed.
+            Because $F_B = +${Fb_kN.toFixed(2)}\text{ kN} > 0$, end $B$ contacts wall $B'$ as assumed:
             $$\delta_{B/A} = \delta_{AC} - \delta_{CB} = ${deltaAC_mm.toFixed(3)}\text{ mm} - ${deltaCB_mm.toFixed(3)}\text{ mm} = ${netDisp_mm.toFixed(3)}\text{ mm} = \delta_{\text{gap}}$$
             Equilibrium check: $-F_A - F_B + P = -${Fa_kN.toFixed(2)} - ${Fb_kN.toFixed(2)} + ${P.toFixed(2)} = 0\text{ kN}$.
           `
           : String.raw`
-            The rod behaves as statically determinate with remaining gap $\delta_{\text{rem}} = ${gap.toFixed(3)} - ${deltaFree_mm.toFixed(3)} = ${(gap - deltaFree_mm).toFixed(3)}\text{ mm}$.
+            The rod remains statically determinate with an open gap of $\delta_{\text{rem}} = ${gap.toFixed(3)} - ${deltaFree_mm.toFixed(3)} = ${(gap - deltaFree_mm).toFixed(3)}\text{ mm}$.
             Equilibrium check: $-F_A + P = -${Fa_kN.toFixed(2)} + ${P.toFixed(2)} = 0\text{ kN}$.
           `;
 
@@ -1702,7 +1663,7 @@
           <article class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--blue">Step 1</span>
-              <span class="step-title">Given Properties &amp; SI Unit Conversions</span>
+              <span class="step-title">Section Properties &amp; SI Conversions</span>
             </div>
             <div class="step-body">
               $$r = \frac{${d}\text{ mm}}{2} = ${r_m.toFixed(4)}\text{ m}, \qquad A = \pi(${r_m.toFixed(4)}\text{ m})^2 = ${A_m2.toExponential(4)}\text{ m}^2$$
@@ -1714,10 +1675,10 @@
           <article class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--yellow">Step 2</span>
-              <span class="step-title">Equilibrium &amp; Compatibility Formulation</span>
+              <span class="step-title">Equilibrium &amp; Compatibility Equations</span>
             </div>
             <div class="step-body">
-              Assuming force $P$ causes end $B$ to contact wall $B'$:
+              Assuming force $P$ closes the gap so end $B$ contacts wall $B'$:
               $$+\!\rightarrow \sum F_x = 0; \qquad -F_A - F_B + ${P}(10^3)\text{ N} = 0 \qquad (1)$$
               Compatibility condition ($\delta_{B/A} = \delta_{\text{gap}}$):
               $$\delta_{B/A} = ${gap_m.toFixed(4)}\text{ m} = \frac{F_A L_{AC}}{A E_{\text{st}}} - \frac{F_B L_{CB}}{A E_{\text{st}}}$$
@@ -1727,7 +1688,7 @@
           <article class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--blue">Step 3</span>
-              <span class="step-title">Solving Simultaneous Equations</span>
+              <span class="step-title">Solve Support Reactions</span>
             </div>
             <div class="step-body">
               ${step3Body}
@@ -1737,7 +1698,7 @@
           <article class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--yellow">Step 4</span>
-              <span class="step-title">Contact Verification &amp; Equilibrium Check</span>
+              <span class="step-title">Contact &amp; Equilibrium Verification</span>
             </div>
             <div class="step-body">
               ${step4Body}
