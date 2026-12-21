@@ -277,6 +277,14 @@ const SOLVERS_DATA = [
     summary: "Interactive solver computing load sharing, axial shortening, and average compressive stresses in concentric aluminum-brass posts with step-by-step derivations.",
     url: "solvers/pssom-14.html",
     openInNewTab: false
+  },
+  {
+    id: "pssom-15",
+    course: "strength",
+    title: "Statically Indeterminate Axial System: Rigid Member & Three Steel Bars",
+    summary: "Interactive solver computing bar forces, elongations, and compatibility for three steel hangers supporting a rigid beam with step-by-step derivations.",
+    url: "solvers/pssom-15.html",
+    openInNewTab: false
   }
 ];
 
