@@ -1119,7 +1119,6 @@
       const schematicTooltip = document.getElementById("schematicTooltip");
 
       const svgRefs = {
-        rodMainRect: document.getElementById("rodMainRect"),
         rodFocus: document.getElementById("rodFocus"),
         rodEndBLabel: document.getElementById("rodEndBLabel"),
         wallBLine: document.getElementById("wallBLine"),
@@ -1175,20 +1174,11 @@
         }
       }
 
-      function renderAllContainers() {
-        renderMath(document.body);
-        renderMath(document.querySelector(".problem-banner"));
-        renderMath(document.querySelector(".controls-panel"));
-        renderMath(schematicCallout);
-        renderMath(stepsList);
-        renderMath(finalGrid);
-      }
-
       function scheduleMathHydration() {
         let attempts = 0;
         const tick = () => {
           if (typeof window.renderMathInElement === "function") {
-            renderAllContainers();
+            renderMath(document.body);
             return;
           }
           if (attempts < 25) {
@@ -1246,13 +1236,17 @@
         zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
       }
 
+      function resetViewTransform() {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        applyTransform();
+      }
+
       function setZoom(nextScale, anchorX = SVG_W / 2, anchorY = SVG_H / 2) {
         const clamped = Math.min(2.4, Math.max(0.65, nextScale));
         if (Math.abs(clamped - 1) < 0.02) {
-          zoomScale = 1;
-          panX = 0;
-          panY = 0;
-          applyTransform();
+          resetViewTransform();
           return;
         }
         const ratio = clamped / zoomScale;
@@ -1264,12 +1258,7 @@
 
       document.getElementById("zoomInBtn").addEventListener("click", () => setZoom(zoomScale + 0.15));
       document.getElementById("zoomOutBtn").addEventListener("click", () => setZoom(zoomScale - 0.15));
-      zoomResetBtn.addEventListener("click", () => {
-        zoomScale = 1;
-        panX = 0;
-        panY = 0;
-        applyTransform();
-      });
+      zoomResetBtn.addEventListener("click", resetViewTransform);
 
       svgViewport.addEventListener("wheel", (e) => {
         e.preventDefault();
@@ -1281,10 +1270,7 @@
 
       svgViewport.addEventListener("dblclick", (e) => {
         if (e.target.closest(".svg-interactive")) return;
-        zoomScale = 1;
-        panX = 0;
-        panY = 0;
-        applyTransform();
+        resetViewTransform();
       });
 
       svgViewport.addEventListener("pointerdown", (e) => {
@@ -1376,12 +1362,7 @@
       }
 
       function updateCallout(partId) {
-        if (!partId) {
-          schematicCallout.innerHTML = getOverviewHtml();
-          renderMath(schematicCallout);
-          return;
-        }
-        schematicCallout.innerHTML = getPartDetails(partId).callout;
+        schematicCallout.innerHTML = partId ? getPartDetails(partId).callout : getOverviewHtml();
         renderMath(schematicCallout);
       }
 
@@ -1419,6 +1400,12 @@
         schematicTooltip.style.top = `${y}px`;
       }
 
+      function showPartTooltip(partId, clientX, clientY) {
+        schematicTooltip.textContent = getPartDetails(partId).tip;
+        schematicTooltip.classList.add("is-visible");
+        positionTooltip(clientX, clientY);
+      }
+
       interactiveEls.forEach((el) => {
         const partId = el.getAttribute("data-part");
         el.addEventListener("click", () => setActivePart(partId));
@@ -1428,27 +1415,17 @@
             setActivePart(partId);
           }
         });
-        el.addEventListener("pointerenter", (e) => {
-          schematicTooltip.textContent = getPartDetails(partId).tip;
-          schematicTooltip.classList.add("is-visible");
-          positionTooltip(e.clientX, e.clientY);
-        });
+        el.addEventListener("pointerenter", (e) => showPartTooltip(partId, e.clientX, e.clientY));
         el.addEventListener("pointermove", (e) => positionTooltip(e.clientX, e.clientY));
-        el.addEventListener("pointerleave", () => {
-          schematicTooltip.classList.remove("is-visible");
-        });
+        el.addEventListener("pointerleave", () => schematicTooltip.classList.remove("is-visible"));
         el.addEventListener("focusin", () => {
           const box = el.getBoundingClientRect();
           const vRect = svgViewport.getBoundingClientRect();
-          schematicTooltip.textContent = getPartDetails(partId).tip;
-          schematicTooltip.classList.add("is-visible");
           const clampedX = Math.min(vRect.right - 16, Math.max(vRect.left + 16, box.left + box.width / 2));
           const clampedY = Math.min(vRect.bottom - 12, Math.max(vRect.top + 12, box.top));
-          positionTooltip(clampedX, clampedY);
+          showPartTooltip(partId, clampedX, clampedY);
         });
-        el.addEventListener("focusout", () => {
-          schematicTooltip.classList.remove("is-visible");
-        });
+        el.addEventListener("focusout", () => schematicTooltip.classList.remove("is-visible"));
       });
 
       document.getElementById("resetSelectionBtn").addEventListener("click", clearActivePart);
@@ -1465,14 +1442,17 @@
         const gapPx = state.gap === 0 ? 0 : Math.min(26, Math.max(8, 8 + state.gap * 25));
         const xWallB = xEndB + gapPx;
 
+        const loadArrowX1 = Math.max(xA + 12, xC - 57);
+        const loadArrowX2 = xC - 10;
+        const arrowMid = (loadArrowX1 + loadArrowX2) / 2;
+
         svgRefs.rodEndBLabel.setAttribute("x", (xEndB - 4).toFixed(1));
         svgRefs.rodFocus.setAttribute("width", (xEndB - xA + 4).toFixed(1));
 
         svgRefs.collarRect.setAttribute("x", (xC - 6).toFixed(1));
         svgRefs.collarCLabel.setAttribute("x", (xC + 10).toFixed(1));
-        svgRefs.loadArrowTop.setAttribute("x1", Math.max(xA + 12, xC - 57).toFixed(1));
-        svgRefs.loadArrowTop.setAttribute("x2", (xC - 10).toFixed(1));
-        const arrowMid = (Math.max(xA + 12, xC - 57) + (xC - 10)) / 2;
+        svgRefs.loadArrowTop.setAttribute("x1", loadArrowX1.toFixed(1));
+        svgRefs.loadArrowTop.setAttribute("x2", loadArrowX2.toFixed(1));
         svgRefs.loadLeader.setAttribute("d", `M ${arrowMid.toFixed(1)} 89 Q ${arrowMid.toFixed(1)} 64 ${(arrowMid + 17).toFixed(1)} 64`);
         svgRefs.loadTextTop.setAttribute("x", (arrowMid + 22).toFixed(1));
         svgRefs.loadTextTop.innerHTML = `<tspan class="svg-var">P</tspan> = ${state.P} kN`;
@@ -1500,8 +1480,8 @@
         svgRefs.dimTextCB.textContent = `${state.Lcb} mm`;
 
         svgRefs.fbdCollar.setAttribute("x", (xC - 6).toFixed(1));
-        svgRefs.fbdArrowP.setAttribute("x1", Math.max(xA + 12, xC - 57).toFixed(1));
-        svgRefs.fbdArrowP.setAttribute("x2", (xC - 10).toFixed(1));
+        svgRefs.fbdArrowP.setAttribute("x1", loadArrowX1.toFixed(1));
+        svgRefs.fbdArrowP.setAttribute("x2", loadArrowX2.toFixed(1));
         svgRefs.fbdTextP.setAttribute("x", arrowMid.toFixed(1));
         svgRefs.fbdTextP.innerHTML = `<tspan class="svg-var">P</tspan> = ${state.P} kN`;
 
@@ -1756,14 +1736,8 @@
         inputEl.addEventListener("change", handleInput);
       });
 
-      document.addEventListener("DOMContentLoaded", () => {
-        solve();
-        scheduleMathHydration();
-      });
-
-      window.addEventListener("load", () => {
-        renderAllContainers();
-      });
+      document.addEventListener("DOMContentLoaded", scheduleMathHydration);
+      window.addEventListener("load", () => renderMath(document.body));
 
       solve();
     })();
