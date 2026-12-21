@@ -392,6 +392,18 @@
       stroke-linejoin: round;
     }
 
+    .svg-var {
+      font-family: "Times New Roman", Georgia, Cambria, serif;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .svg-sub {
+      font-style: normal;
+      font-weight: 700;
+      font-size: 0.76em;
+    }
+
     .schematic-tooltip {
       position: absolute;
       z-index: 15;
@@ -774,16 +786,16 @@
 
         <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
           <div class="layer-pills">
-            <button type="button" class="layer-pill" data-layer="layer-rod" data-controls="layer-rod" aria-pressed="true">
+            <button type="button" class="layer-pill" data-layer="layer-rod" aria-controls="layer-rod" aria-pressed="true">
               <span class="swatch" style="background:#2563eb;"></span>Rod &amp; Walls
             </button>
-            <button type="button" class="layer-pill" data-layer="layer-loads" data-controls="layer-loads" aria-pressed="true">
+            <button type="button" class="layer-pill" data-layer="layer-loads" aria-controls="layer-loads" aria-pressed="true">
               <span class="swatch" style="background:#dc2626;"></span>Collar &amp; Load $P$
             </button>
-            <button type="button" class="layer-pill" data-layer="layer-dims" data-controls="layer-dims" aria-pressed="true">
+            <button type="button" class="layer-pill" data-layer="layer-dims" aria-controls="layer-dims" aria-pressed="true">
               <span class="swatch" style="background:#0f172a;"></span>Dimensions &amp; Gap
             </button>
-            <button type="button" class="layer-pill" data-layer="layer-fbd" data-controls="layer-fbd" aria-pressed="true">
+            <button type="button" class="layer-pill" data-layer="layer-fbd" aria-controls="layer-fbd" aria-pressed="true">
               <span class="swatch" style="background:#1e56a0;"></span>FBD &amp; Segments
             </button>
           </div>
@@ -844,14 +856,14 @@
                   <rect class="focus-ring" x="108" y="48" width="24" height="90" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
                   <rect x="112" y="52" width="16" height="82" fill="url(#wallHatch)" />
                   <line x1="128" y1="52" x2="128" y2="134" stroke="#0f172a" stroke-width="2.4" />
-                  <text x="104" y="97" text-anchor="end" font-size="13.5" font-style="italic" font-weight="800" fill="#0a192f" class="svg-label-halo">A</text>
+                  <text x="104" y="97" text-anchor="end" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">A</text>
                 </g>
 
                 <!-- Steel Rod AB -->
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="steelRod" aria-label="Steel Rod AC and CB">
                   <rect id="rodFocus" class="focus-ring" x="126" y="80" width="406" height="26" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
                   <rect id="rodMainRect" x="128" y="84" width="400" height="18" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.3" />
-                  <text id="rodEndBLabel" x="524" y="118" text-anchor="end" font-size="13.5" font-style="italic" font-weight="800" fill="#0a192f" class="svg-label-halo">B</text>
+                  <text id="rodEndBLabel" x="524" y="118" text-anchor="end" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">B</text>
                 </g>
 
                 <!-- Wall B' (Rigid Stop across Gap) -->
@@ -859,7 +871,7 @@
                   <rect id="wallBFocus" class="focus-ring" x="540" y="48" width="24" height="90" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
                   <line id="wallBLine" x1="544" y1="52" x2="544" y2="134" stroke="#0f172a" stroke-width="2.4" />
                   <rect id="wallBHatch" x="544" y="52" width="16" height="82" fill="url(#wallHatch)" />
-                  <text id="wallBLabel" x="568" y="97" text-anchor="start" font-size="13.5" font-style="italic" font-weight="800" fill="#0a192f" class="svg-label-halo">B'</text>
+                  <text id="wallBLabel" x="568" y="97" text-anchor="start" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">B'</text>
                 </g>
               </g>
 
@@ -867,30 +879,25 @@
               <g id="layer-loads">
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="loadP" aria-label="Collar C and Axial Load P">
                   <rect id="collarFocus" class="focus-ring" x="196" y="46" width="128" height="68" rx="6" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <!-- Collar C -->
                   <rect id="collarRect" x="255" y="79" width="12" height="28" rx="1.5" fill="url(#collarGrad)" stroke="#0f172a" stroke-width="1.3" />
-                  <text id="collarCLabel" x="272" y="118" text-anchor="start" font-size="13.5" font-style="italic" font-weight="800" fill="#0a192f" class="svg-label-halo">C</text>
-                  <!-- Applied Force Arrow P -->
+                  <text id="collarCLabel" x="272" y="118" text-anchor="start" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">C</text>
                   <line id="loadArrowTop" x1="204" y1="93" x2="251" y2="93" stroke="#dc2626" stroke-width="3.4" marker-end="url(#arrowForce)" />
                   <path id="loadLeader" d="M 227 89 Q 227 64 244 64" fill="none" stroke="#475569" stroke-width="1.1" />
-                  <text id="loadTextTop" x="249" y="68" text-anchor="start" font-size="12.5" font-weight="800" fill="#b91c1c" class="svg-label-halo">P = 20 kN</text>
+                  <text id="loadTextTop" x="249" y="68" text-anchor="start" font-size="12.5" font-weight="800" fill="#b91c1c" class="svg-label-halo"><tspan class="svg-var">P</tspan> = 20 kN</text>
                 </g>
               </g>
 
               <!-- Dimensions & Gap Layer -->
               <g id="layer-dims">
-                <!-- Segment L_AC -->
                 <line x1="128" y1="136" x2="128" y2="164" stroke="#475569" stroke-width="1.1" />
                 <line id="dimExtC" x1="261" y1="110" x2="261" y2="164" stroke="#475569" stroke-width="1.1" />
                 <line id="dimLineAC" x1="132" y1="156" x2="257" y2="156" stroke="#0f172a" stroke-width="1.3" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
                 <text id="dimTextAC" x="194.5" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a" class="svg-label-halo">400 mm</text>
 
-                <!-- Segment L_CB -->
                 <line id="dimExtB" x1="528" y1="106" x2="528" y2="164" stroke="#475569" stroke-width="1.1" />
                 <line id="dimLineCB" x1="265" y1="156" x2="524" y2="156" stroke="#0f172a" stroke-width="1.3" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
                 <text id="dimTextCB" x="394.5" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a" class="svg-label-halo">800 mm</text>
 
-                <!-- Gap Callout -->
                 <path id="gapLeader" d="M 536 82 Q 533 61 515 61" fill="none" stroke="#475569" stroke-width="1.1" />
                 <text id="gapText" x="511" y="65" text-anchor="end" font-size="11.5" font-weight="800" fill="#1e40af" class="svg-label-halo">Gap = 0.20 mm</text>
               </g>
@@ -906,20 +913,16 @@
                   <rect x="128" y="256" width="400" height="16" fill="url(#fbdRodGrad)" stroke="#334155" stroke-width="1.2" />
                   <rect id="fbdCollar" x="255" y="251" width="12" height="26" rx="1.5" fill="url(#collarGrad)" stroke="#0f172a" stroke-width="1.2" />
 
-                  <!-- Reaction F_A (leftward tension reaction) -->
                   <line x1="126" y1="264" x2="72" y2="264" stroke="#1e40af" stroke-width="3" marker-end="url(#arrowReact)" />
-                  <text id="fbdTextFa" x="66" y="268" text-anchor="end" font-size="12" font-weight="800" fill="#1e40af" class="svg-label-halo">F<tspan dy="2.5" font-size="9">A</tspan><tspan dy="-2.5"> = 15.95 kN</tspan></text>
+                  <text id="fbdTextFa" x="66" y="268" text-anchor="end" font-size="12" font-weight="800" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">A</tspan><tspan dy="-3"> = 15.95 kN</tspan></text>
 
-                  <!-- Applied Load P on FBD -->
                   <line id="fbdArrowP" x1="204" y1="264" x2="251" y2="264" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowForce)" />
-                  <text id="fbdTextP" x="234" y="242" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c" class="svg-label-halo">P = 20 kN</text>
+                  <text id="fbdTextP" x="234" y="242" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c" class="svg-label-halo"><tspan class="svg-var">P</tspan> = 20 kN</text>
 
-                  <!-- Reaction F_B (leftward compression reaction when gap closes) -->
                   <line id="fbdArrowFb" x1="586" y1="264" x2="532" y2="264" stroke="#1e40af" stroke-width="3" marker-end="url(#arrowReact)" />
-                  <text id="fbdTextFb" x="592" y="268" text-anchor="start" font-size="11.5" font-weight="800" fill="#1e40af" class="svg-label-halo">F<tspan dy="2.5" font-size="9">B</tspan><tspan dy="-2.5"> = 4.05 kN</tspan></text>
+                  <text id="fbdTextFb" x="592" y="268" text-anchor="start" font-size="11.5" font-weight="800" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">B</tspan><tspan dy="-3"> = 4.05 kN</tspan></text>
                 </g>
 
-                <!-- Divider -->
                 <line x1="44" y1="312" x2="636" y2="312" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4 4" />
 
                 <!-- Segment AC (Tension) -->
@@ -928,8 +931,8 @@
                   <rect id="segACRect" x="128" y="336" width="126" height="15" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.1" />
                   <line x1="126" y1="343.5" x2="82" y2="343.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
                   <line id="segACRightArrow" x1="256" y1="343.5" x2="300" y2="343.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
-                  <text x="76" y="347" text-anchor="end" font-size="11.5" font-weight="800" fill="#1e40af">F<tspan dy="2.5" font-size="8.5">A</tspan></text>
-                  <text id="segACStatus" x="191" y="365" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f2942">Segment AC: Tension (+δ<tspan dy="2" font-size="8">AC</tspan><tspan dy="-2">)</tspan></text>
+                  <text x="76" y="347" text-anchor="end" font-size="12" font-weight="800" fill="#1e40af"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">A</tspan></text>
+                  <text id="segACStatus" x="191" y="365" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f2942">Segment <tspan class="svg-var">AC</tspan>: Tension (+<tspan class="svg-var">&#948;</tspan><tspan class="svg-sub" dy="2.5">AC</tspan><tspan dy="-2.5">)</tspan></text>
                 </g>
 
                 <!-- Segment CB (Compression) -->
@@ -938,9 +941,9 @@
                   <rect id="segCBRect" x="268" y="388" width="260" height="15" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.1" />
                   <line id="segCBLeftArrow" x1="224" y1="395.5" x2="265" y2="395.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
                   <line id="segCBRightArrow" x1="572" y1="395.5" x2="531" y2="395.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
-                  <text id="segCBLeftText" x="218" y="399" text-anchor="end" font-size="11.5" font-weight="800" fill="#1e40af">F<tspan dy="2.5" font-size="8.5">B</tspan></text>
-                  <text x="578" y="399" text-anchor="start" font-size="11.5" font-weight="800" fill="#1e40af">F<tspan dy="2.5" font-size="8.5">B</tspan></text>
-                  <text id="segCBStatus" x="398" y="417" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f2942">Segment CB: Compression (-δ<tspan dy="2" font-size="8">CB</tspan><tspan dy="-2">)</tspan></text>
+                  <text id="segCBLeftText" x="218" y="399" text-anchor="end" font-size="12" font-weight="800" fill="#1e40af"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">B</tspan></text>
+                  <text x="578" y="399" text-anchor="start" font-size="12" font-weight="800" fill="#1e40af"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">B</tspan></text>
+                  <text id="segCBStatus" x="398" y="417" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f2942">Segment <tspan class="svg-var">CB</tspan>: Compression (-<tspan class="svg-var">&#948;</tspan><tspan class="svg-sub" dy="2.5">CB</tspan><tspan dy="-2.5">)</tspan></text>
                 </g>
               </g>
             </g>
@@ -1065,6 +1068,8 @@
     (() => {
       "use strict";
 
+      const SVG_W = 680;
+      const SVG_H = 445;
       const EPS = 1e-9;
       const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
 
@@ -1086,6 +1091,7 @@
       const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
       const validationBox = document.getElementById("validationBox");
       const stepsList = document.getElementById("stepsList");
+      const finalGrid = document.querySelector(".final-grid");
       const resFa = document.getElementById("resFa");
       const resFaSub = document.getElementById("resFaSub");
       const resFb = document.getElementById("resFb");
@@ -1097,6 +1103,7 @@
 
       const svgRefs = {
         rodMainRect: document.getElementById("rodMainRect"),
+        rodFocus: document.getElementById("rodFocus"),
         rodEndBLabel: document.getElementById("rodEndBLabel"),
         wallBLine: document.getElementById("wallBLine"),
         wallBHatch: document.getElementById("wallBHatch"),
@@ -1134,7 +1141,9 @@
       const KATEX_OPTIONS = {
         delimiters: [
           { left: "$$", right: "$$", display: true },
-          { left: "$", right: "$", display: false }
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
         ],
         ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
         throwOnError: false
@@ -1144,16 +1153,25 @@
       let activePartId = null;
 
       function renderMath(root = document.body) {
-        if (typeof window.renderMathInElement === "function") {
+        if (typeof window.renderMathInElement === "function" && root) {
           window.renderMathInElement(root, KATEX_OPTIONS);
         }
+      }
+
+      function renderAllContainers() {
+        renderMath(document.body);
+        renderMath(document.querySelector(".problem-banner"));
+        renderMath(document.querySelector(".controls-panel"));
+        renderMath(schematicCallout);
+        renderMath(stepsList);
+        renderMath(finalGrid);
       }
 
       function scheduleMathHydration() {
         let attempts = 0;
         const tick = () => {
           if (typeof window.renderMathInElement === "function") {
-            renderMath(document.body);
+            renderAllContainers();
             return;
           }
           if (attempts < 25) {
@@ -1211,7 +1229,7 @@
         zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
       }
 
-      function setZoom(nextScale, anchorX = null, anchorY = null) {
+      function setZoom(nextScale, anchorX = SVG_W / 2, anchorY = SVG_H / 2) {
         const clamped = Math.min(2.4, Math.max(0.65, nextScale));
         if (Math.abs(clamped - 1) < 0.02) {
           zoomScale = 1;
@@ -1220,11 +1238,9 @@
           applyTransform();
           return;
         }
-        if (anchorX !== null && anchorY !== null) {
-          const ratio = clamped / zoomScale;
-          panX = anchorX - (anchorX - panX) * ratio;
-          panY = anchorY - (anchorY - panY) * ratio;
-        }
+        const ratio = clamped / zoomScale;
+        panX = anchorX - (anchorX - panX) * ratio;
+        panY = anchorY - (anchorY - panY) * ratio;
         zoomScale = clamped;
         applyTransform();
       }
@@ -1241,8 +1257,8 @@
       svgViewport.addEventListener("wheel", (e) => {
         e.preventDefault();
         const rect = svgViewport.getBoundingClientRect();
-        const svgX = ((e.clientX - rect.left) / rect.width) * 680;
-        const svgY = ((e.clientY - rect.top) / rect.height) * 445;
+        const svgX = ((e.clientX - rect.left) / rect.width) * SVG_W;
+        const svgY = ((e.clientY - rect.top) / rect.height) * SVG_H;
         setZoom(zoomScale + (e.deltaY < 0 ? 0.12 : -0.12), svgX, svgY);
       }, { passive: false });
 
@@ -1271,11 +1287,13 @@
       });
 
       const stopPan = () => {
+        if (!isPanning) return;
         isPanning = false;
         svgViewport.classList.remove("is-panning");
       };
       svgViewport.addEventListener("pointerup", stopPan);
       svgViewport.addEventListener("pointercancel", stopPan);
+      svgViewport.addEventListener("lostpointercapture", stopPan);
 
       // Interactive SVG Callouts & Tooltips
       function getPartDetails(partId) {
@@ -1329,7 +1347,6 @@
 
       const interactiveEls = Array.from(document.querySelectorAll(".svg-interactive"));
 
-      // FIX: state-dependent overview text for when no part is selected.
       function getOverviewHtml() {
         if (!latestState) {
           return "<strong>Compatibility Summary:</strong> Enter valid positive geometry and modulus to compute reactions and check gap closure.";
@@ -1379,8 +1396,8 @@
         const tipRect = schematicTooltip.getBoundingClientRect();
         const maxW = tipRect.width || 250;
         const maxH = tipRect.height || 44;
-        const x = Math.min(rect.width - maxW - 8, Math.max(8, clientX - rect.left + 12));
-        const y = Math.min(rect.height - maxH - 8, Math.max(8, clientY - rect.top - maxH - 8));
+        const x = Math.min(Math.max(8, rect.width - maxW - 8), Math.max(8, clientX - rect.left + 12));
+        const y = Math.min(Math.max(8, rect.height - maxH - 8), Math.max(8, clientY - rect.top - maxH - 8));
         schematicTooltip.style.left = `${x}px`;
         schematicTooltip.style.top = `${y}px`;
       }
@@ -1405,9 +1422,12 @@
         });
         el.addEventListener("focusin", () => {
           const box = el.getBoundingClientRect();
+          const vRect = svgViewport.getBoundingClientRect();
           schematicTooltip.textContent = getPartDetails(partId).tip;
           schematicTooltip.classList.add("is-visible");
-          positionTooltip(box.left + box.width / 2, box.top);
+          const clampedX = Math.min(vRect.right - 16, Math.max(vRect.left + 16, box.left + box.width / 2));
+          const clampedY = Math.min(vRect.bottom - 12, Math.max(vRect.top + 12, box.top));
+          positionTooltip(clampedX, clampedY);
         });
         el.addEventListener("focusout", () => {
           schematicTooltip.classList.remove("is-visible");
@@ -1425,11 +1445,12 @@
         const fracAC = Math.min(0.86, Math.max(0.14, state.Lac / totalL));
         const xC = xA + fracAC * totalSpanPx;
 
-        // Visual gap width scaled cleanly between 0 px (gap = 0) and 26 px
         const gapPx = state.gap === 0 ? 0 : Math.min(26, Math.max(8, 8 + state.gap * 25));
         const xWallB = xEndB + gapPx;
 
-        // Collar & top load placement
+        svgRefs.rodEndBLabel.setAttribute("x", (xEndB - 4).toFixed(1));
+        svgRefs.rodFocus.setAttribute("width", (xEndB - xA + 4).toFixed(1));
+
         svgRefs.collarRect.setAttribute("x", (xC - 6).toFixed(1));
         svgRefs.collarCLabel.setAttribute("x", (xC + 10).toFixed(1));
         svgRefs.loadArrowTop.setAttribute("x1", Math.max(xA + 12, xC - 57).toFixed(1));
@@ -1437,10 +1458,9 @@
         const arrowMid = (Math.max(xA + 12, xC - 57) + (xC - 10)) / 2;
         svgRefs.loadLeader.setAttribute("d", `M ${arrowMid.toFixed(1)} 89 Q ${arrowMid.toFixed(1)} 64 ${(arrowMid + 17).toFixed(1)} 64`);
         svgRefs.loadTextTop.setAttribute("x", (arrowMid + 22).toFixed(1));
-        svgRefs.loadTextTop.textContent = `P = ${state.P} kN`;
+        svgRefs.loadTextTop.innerHTML = `<tspan class="svg-var">P</tspan> = ${state.P} kN`;
         svgRefs.collarFocus.setAttribute("x", (xC - 65).toFixed(1));
 
-        // Wall B' position & gap label
         svgRefs.wallBLine.setAttribute("x1", xWallB.toFixed(1));
         svgRefs.wallBLine.setAttribute("x2", xWallB.toFixed(1));
         svgRefs.wallBHatch.setAttribute("x", xWallB.toFixed(1));
@@ -1452,7 +1472,6 @@
         svgRefs.gapText.setAttribute("x", (gapCenter - 25).toFixed(1));
         svgRefs.gapText.textContent = `Gap = ${state.gap.toFixed(2)} mm`;
 
-        // Dimensions
         svgRefs.dimExtC.setAttribute("x1", xC.toFixed(1));
         svgRefs.dimExtC.setAttribute("x2", xC.toFixed(1));
         svgRefs.dimLineAC.setAttribute("x2", Math.max(xA + 6, xC - 4).toFixed(1));
@@ -1463,21 +1482,19 @@
         svgRefs.dimTextCB.setAttribute("x", ((xC + xEndB) / 2).toFixed(1));
         svgRefs.dimTextCB.textContent = `${state.Lcb} mm`;
 
-        // FBD collar & reactions
         svgRefs.fbdCollar.setAttribute("x", (xC - 6).toFixed(1));
         svgRefs.fbdArrowP.setAttribute("x1", Math.max(xA + 12, xC - 57).toFixed(1));
         svgRefs.fbdArrowP.setAttribute("x2", (xC - 10).toFixed(1));
         svgRefs.fbdTextP.setAttribute("x", arrowMid.toFixed(1));
-        svgRefs.fbdTextP.textContent = `P = ${state.P} kN`;
+        svgRefs.fbdTextP.innerHTML = `<tspan class="svg-var">P</tspan> = ${state.P} kN`;
 
-        svgRefs.fbdTextFa.innerHTML = `F<tspan dy="2.5" font-size="9">A</tspan><tspan dy="-2.5"> = ${state.Fa_kN.toFixed(2)} kN</tspan>`;
-        svgRefs.fbdTextFb.innerHTML = `F<tspan dy="2.5" font-size="9">B</tspan><tspan dy="-2.5"> = ${state.Fb_kN.toFixed(2)} kN</tspan>`;
+        svgRefs.fbdTextFa.innerHTML = `<tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">A</tspan><tspan dy="-3"> = ${state.Fa_kN.toFixed(2)} kN</tspan>`;
+        svgRefs.fbdTextFb.innerHTML = `<tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">B</tspan><tspan dy="-3"> = ${state.Fb_kN.toFixed(2)} kN</tspan>`;
 
         const fbOpacity = state.contacts && state.Fb_kN > 0 ? "1" : "0.28";
         svgRefs.fbdArrowFb.setAttribute("opacity", fbOpacity);
         svgRefs.fbdTextFb.setAttribute("opacity", fbOpacity);
 
-        // Segmented bars
         const segACW = Math.max(46, xC - xA - 8);
         svgRefs.segACRect.setAttribute("width", segACW.toFixed(1));
         svgRefs.segACRightArrow.setAttribute("x1", (xA + segACW + 2).toFixed(1));
@@ -1496,8 +1513,8 @@
         svgRefs.segCBLeftText.setAttribute("opacity", fbOpacity);
         svgRefs.segCBStatus.setAttribute("x", (segCBX + segCBW / 2).toFixed(1));
         svgRefs.segCBStatus.innerHTML = state.contacts
-          ? `Segment CB: Compression (-&#948;<tspan dy="2" font-size="8">CB</tspan><tspan dy="-2">)</tspan>`
-          : `Segment CB: Unloaded (Gap Open)`;
+          ? `Segment <tspan class="svg-var">CB</tspan>: Compression (-<tspan class="svg-var">&#948;</tspan><tspan class="svg-sub" dy="2.5">CB</tspan><tspan dy="-2.5">)</tspan>`
+          : `Segment <tspan class="svg-var">CB</tspan>: Unloaded (Gap Open)`;
       }
 
       function clearInvalidOutputs() {
@@ -1509,7 +1526,6 @@
         resFbSub.textContent = "Awaiting valid input";
         resStatus.textContent = "—";
         resStatusSub.textContent = "Awaiting valid input";
-        // FIX: refresh callout so stale part details do not linger.
         updateCallout(activePartId);
       }
 
@@ -1565,8 +1581,6 @@
         const deltaFree_mm = cleanZero(deltaFree_m * 1e3);
 
         // Trial indeterminate solution assuming contact at B'
-        // Eq (1): F_A + F_B = P_N
-        // Eq (2): F_A*L_AC - F_B*L_CB = gap_m * A * E
         const rhsMoment_Nm = cleanZero(gap_m * AE_N);
         const Fb_trial_N = (P_N * Lac_m - rhsMoment_Nm) / Ltot_m;
 
@@ -1602,8 +1616,6 @@
         };
 
         updateSvgGeometry(latestState);
-
-        // FIX: always refresh the callout (part-specific or state-dependent overview).
         updateCallout(activePartId);
 
         const step3Body = contacts
@@ -1678,19 +1690,20 @@
         `;
 
         resFa.textContent = `${Fa_kN.toFixed(2)} kN`;
-        resFaSub.textContent = Fa_kN > 0 ? `← Leftward (Tension in AC)` : `No load`;
+        resFaSub.textContent = Fa_kN > 0 ? "← Leftward (Tension in AC)" : "No load";
 
         resFb.textContent = `${Fb_kN.toFixed(2)} kN`;
         resFbSub.textContent = contacts
-          ? `← Leftward (Compression in CB)`
-          : `No wall contact (Determinate)`;
+          ? "← Leftward (Compression in CB)"
+          : "No wall contact (Determinate)";
 
         resStatus.textContent = contacts ? "Gap Closed" : "Gap Open";
-        resStatusSub.textContent = contacts
-          ? `δ_B/A = ${netDisp_mm.toFixed(3)} mm (Indeterminate)`
-          : `δ_AC = ${deltaFree_mm.toFixed(3)} mm < ${gap.toFixed(3)} mm`;
+        resStatusSub.innerHTML = contacts
+          ? String.raw`$\delta_{B/A} = ${netDisp_mm.toFixed(3)}\text{ mm}$ (Indeterminate)`
+          : String.raw`$\delta_{AC} = ${deltaFree_mm.toFixed(3)}\text{ mm} < ${gap.toFixed(3)}\text{ mm}$`;
 
         renderMath(stepsList);
+        renderMath(finalGrid);
       }
 
       // Preset Handlers
@@ -1732,7 +1745,7 @@
       });
 
       window.addEventListener("load", () => {
-        renderMath(document.body);
+        renderAllContainers();
       });
 
       solve();
