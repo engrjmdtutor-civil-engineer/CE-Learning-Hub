@@ -65,6 +65,9 @@ html[data-solver] {
   --grad-metric: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
   --grad-page-bg: radial-gradient(circle at top right, rgba(30, 86, 160, 0.05), transparent 42%), var(--bg-page);
 
+  /* Subtle cable-stayed bridge silhouette SVG watermark for all solver UIs */
+  --bridge-silhouette: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 360' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='none' stroke='%230a192f' stroke-opacity='0.065' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%230a192f' fill-opacity='0.05' stroke='none' d='M0 322h1440v38H0z'/%3E%3Cpath fill='%230a192f' fill-opacity='0.06' stroke='none' d='M330 322l22-214h16l22 214zm720 0l22-214h16l22 214z'/%3E%3Cpath stroke-width='4' d='M330 322l22-214h16l22 214M338 228h44M344 176h32M1050 322l22-214h16l22 214M1058 228h44M1064 176h32'/%3E%3Cpath stroke-width='1.5' d='M355 128L40 318M357 146L105 318M359 164L170 318M361 182L235 318M363 200L295 318M365 128L710 318M363 146L640 318M361 164L575 318M359 182L515 318M357 200L455 318M1079 128L730 318M1077 146L800 318M1075 164L865 318M1073 182L925 318M1071 200L985 318M1081 128L1400 318M1079 146L1335 318M1077 164L1270 318M1075 182L1205 318M1073 200L1145 318'/%3E%3C/g%3E%3C/svg%3E");
+
   --shadow-card: 0 10px 28px rgba(10, 25, 47, 0.06), 0 2px 6px rgba(10, 25, 47, 0.04);
   --shadow-metric: 0 4px 12px rgba(10, 25, 47, 0.14);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -72,6 +75,7 @@ html[data-solver] {
 }
 
 html[data-solver] body {
+  position: relative;
   margin: 0;
   min-height: 100dvh;
   overflow-x: clip;
@@ -82,6 +86,21 @@ html[data-solver] body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+html[data-solver] body::before {
+  content: "";
+  position: fixed;
+  inset: auto 0 0 0;
+  height: min(44vh, 360px);
+  background: var(--bridge-silhouette) bottom center / cover no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-solver] body > * {
+  position: relative;
+  z-index: 1;
 }
 
 html[data-solver] :is(p, li, dd, figcaption, label, span, strong, h1, h2, h3, h4) {
