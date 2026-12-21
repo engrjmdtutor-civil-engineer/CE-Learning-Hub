@@ -1278,36 +1278,53 @@
 
         if (a > 0.005) {
           // Load is to the left of C (between A and C)
-          dimLeftSeg.style.display = "";
-          dimLeftLabel.style.display = "";
-          dimOffsetSeg.style.display = "";
-          dimOffsetLabel.style.display = "";
+          const leftPx = loadX - 126;
+          const offsetPx = 297 - (loadX + 3);
 
-          dimLeftSeg.setAttribute("x1", "126");
-          dimLeftSeg.setAttribute("x2", (loadX - 3).toFixed(1));
-          dimLeftLabel.setAttribute("x", ((123 + loadX) / 2).toFixed(1));
-          dimLeftLabel.textContent = `${fmt2(s - a)} m`;
+          if (leftPx > 4) {
+            dimLeftSeg.style.display = "";
+            dimLeftLabel.style.display = "";
+            dimLeftSeg.setAttribute("x1", "126");
+            dimLeftSeg.setAttribute("x2", (loadX - 3).toFixed(1));
+            dimLeftLabel.setAttribute("x", ((123 + loadX) / 2).toFixed(1));
+            dimLeftLabel.textContent = `${fmt2(s - a)} m`;
+          } else {
+            dimLeftSeg.style.display = "none";
+            dimLeftLabel.style.display = "none";
+          }
 
-          dimOffsetSeg.setAttribute("x1", (loadX + 3).toFixed(1));
-          dimOffsetSeg.setAttribute("x2", "297");
-          dimOffsetLabel.setAttribute("x", ((loadX + 300) / 2).toFixed(1));
-          dimOffsetLabel.textContent = `a = ${fmt2(a)} m`;
+          if (offsetPx > 4) {
+            dimOffsetSeg.style.display = "";
+            dimOffsetLabel.style.display = "";
+            dimOffsetSeg.setAttribute("x1", (loadX + 3).toFixed(1));
+            dimOffsetSeg.setAttribute("x2", "297");
+            dimOffsetLabel.setAttribute("x", ((loadX + 300) / 2).toFixed(1));
+            dimOffsetLabel.textContent = `a = ${fmt2(a)} m`;
+          } else {
+            dimOffsetSeg.style.display = "none";
+            dimOffsetLabel.style.display = "none";
+          }
         } else if (a < -0.005) {
           // Load is to the right of C (between C and E)
           dimLeftSeg.style.display = "";
           dimLeftLabel.style.display = "";
-          dimOffsetSeg.style.display = "";
-          dimOffsetLabel.style.display = "";
-
           dimLeftSeg.setAttribute("x1", "126");
           dimLeftSeg.setAttribute("x2", "297");
           dimLeftLabel.setAttribute("x", "211.5");
           dimLeftLabel.textContent = `${fmt2(s)} m`;
 
-          dimOffsetSeg.setAttribute("x1", "303");
-          dimOffsetSeg.setAttribute("x2", (loadX - 3).toFixed(1));
-          dimOffsetLabel.setAttribute("x", ((300 + loadX) / 2).toFixed(1));
-          dimOffsetLabel.textContent = `|a| = ${fmt2(Math.abs(a))} m`;
+          const offsetPx = (loadX - 3) - 303;
+          if (offsetPx > 4) {
+            dimOffsetSeg.style.display = "";
+            dimOffsetLabel.style.display = "";
+            dimOffsetSeg.setAttribute("x1", "303");
+            dimOffsetSeg.setAttribute("x2", (loadX - 3).toFixed(1));
+            dimOffsetLabel.setAttribute("x", ((300 + loadX) / 2).toFixed(1));
+            dimOffsetLabel.textContent = `|a| = ${fmt2(Math.abs(a))} m`;
+          } else {
+            dimOffsetSeg.style.display = "none";
+            dimOffsetLabel.style.display = "none";
+          }
         } else {
           // Symmetric: load directly below C
           dimLeftSeg.style.display = "";
@@ -1366,6 +1383,16 @@
         const sigmaC = (FC * 1000) / A_mid;
         const sigmaE = (FE * 1000) / A_out;
 
+        const offsetSide = Math.abs(a) < 1e-6
+          ? "directly below pin C"
+          : (a > 0
+            ? `${fmt2(Math.abs(a))} m left of pin C`
+            : `${fmt2(Math.abs(a))} m right of pin C`);
+
+        const shiftText = Math.abs(a) < 1e-6
+          ? "symmetric load"
+          : (a > 0 ? "shifts load toward bar AB" : "shifts load toward bar EF");
+
         const map = {
           barAB: {
             title: "Steel Bar AB (Left Outer Hanger)",
@@ -1385,7 +1412,7 @@
           },
           loadP: {
             title: "Applied External Load P",
-            text: `P = ${fmt2(P)} kN applied at offset a = ${fmt2(a)} m left of pin C (eccentricity shifts load toward bar AB).`
+            text: `P = ${fmt2(P)} kN applied ${offsetSide} (${shiftText}).`
           },
           compatProfile: {
             title: "Kinematic Compatibility Profile A'C'E'",
@@ -1423,6 +1450,7 @@
           dom.validationBox.textContent = msg;
           dom.validationBox.classList.add("is-visible");
           dom.stepsList.innerHTML = "";
+          dom.stiffnessRatioTag.textContent = "Area Ratio —";
           dom.resFA.textContent = "—";
           dom.resFC.textContent = "—";
           dom.resFE.textContent = "—";
