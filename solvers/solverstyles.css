@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /* Consolidated shared solver stylesheet (universal baseline + aliases + overrides) */
 
 @keyframes jmdLightSweep {
@@ -96,14 +97,15 @@ html[data-solver] :is(button, input, a, [tabindex]):focus-visible {
   outline-offset: 2px;
 }
 
-/* Header & navigation */
+/* Header & navigation (modeled on reference image) */
 html[data-solver] .site-header,
 html[data-solver] .hub-header {
-  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+  background: linear-gradient(180deg, #071526 0%, var(--navy-dark) 55%, var(--navy-mid) 100%);
   color: #ffffff;
   padding: 1.15rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: 4px solid var(--yellow-accent);
-  box-shadow: 0 4px 16px rgba(10, 25, 47, 0.16);
+  box-shadow: 0 4px 16px rgba(10, 25, 47, 0.18);
 }
 
 html[data-solver] .header-inner,
@@ -119,13 +121,15 @@ html[data-solver] .hub-header-inner {
 
 html[data-solver] :is(.brand-group, .header-brand, .brand-cluster, .header-left, .brand) {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.55rem 0.85rem;
   flex: 1 1 320px;
   min-width: 0;
 }
 
 html[data-solver] :is(.brand-group, .header-brand, .brand-cluster, .header-left, .brand) > :last-child {
+  flex: 1 1 100%;
   min-width: 0;
 }
 
@@ -136,24 +140,25 @@ html[data-solver] :is(.brand-pill, .brand-badge) {
   flex-shrink: 0;
   white-space: nowrap;
   font-weight: 900;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   letter-spacing: 0.04em;
-  padding: 0.4rem 0.78rem;
+  padding: 0.36rem 0.78rem;
   border-radius: var(--radius-sm);
+  border: 1px solid rgba(254, 249, 195, 0.65);
   color: var(--navy-dark);
-  background: linear-gradient(115deg, #ca8a04 0%, var(--yellow-accent) 35%, var(--yellow-soft) 52%, var(--yellow-warm) 100%);
+  background: linear-gradient(115deg, #eab308 0%, var(--yellow-accent) 42%, var(--yellow-soft) 68%, var(--yellow-warm) 100%);
   background-size: 220% 100%;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
   animation: jmdLightSweep 4.2s ease-in-out infinite;
 }
 
 html[data-solver] .site-header h1,
 html[data-solver] .brand-title {
-  margin: 0;
-  font-size: clamp(1.12rem, 2.2vw, 1.48rem);
+  margin: 0.12rem 0 0;
+  font-size: clamp(1.22rem, 2.3vw, 1.62rem);
   font-weight: 800;
   letter-spacing: -0.015em;
-  line-height: 1.25;
+  line-height: 1.22;
   color: #ffffff;
   text-wrap: balance;
 }
@@ -182,19 +187,19 @@ html[data-solver] .back-btn {
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
-  padding: 0.48rem 0.98rem;
+  gap: 0.45rem;
+  padding: 0.56rem 1.15rem;
   border-radius: 999px;
-  border: 1px solid rgba(250, 204, 21, 0.65);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border: 1.5px solid rgba(250, 204, 21, 0.72);
+  background: rgba(15, 29, 48, 0.92);
   backdrop-filter: blur(8px);
   color: #ffffff;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   transition:
     transform 0.24s var(--ease-smooth),
     background 0.3s var(--ease-smooth),
@@ -237,14 +242,16 @@ html[data-solver] :is(.topic-pill, .course-pill, .subject-pill) {
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-  padding: 0.38rem 0.85rem;
+  padding: 0.44rem 1.05rem;
   border-radius: 999px;
-  background: rgba(250, 204, 21, 0.16);
-  border: 1px solid rgba(250, 204, 21, 0.55);
+  background: rgba(56, 48, 20, 0.88);
+  border: 1.5px solid rgba(250, 204, 21, 0.68);
   color: var(--yellow-accent);
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 700;
+  letter-spacing: 0.01em;
   white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* Page shells & cards */
@@ -257,7 +264,8 @@ html[data-solver] :is(.page-main, .main-container, .main-wrap, .page-wrap, .page
 
 html[data-solver] :is(.solver-card, .card) {
   background: var(--surface);
-  border: 1px solid var(--border-light);
+  border: 1.5px solid var(--border-light);
+  border-top: 3px solid var(--navy-mid);
   border-radius: var(--radius-lg);
   padding: clamp(1.2rem, 2.6vw, 2rem);
   box-shadow: var(--shadow-card);
@@ -272,7 +280,7 @@ html[data-solver] :is(.solver-header, .solver-top-bar, .card-topbar, .card-heade
   gap: 0.8rem 1rem;
   padding-bottom: 1.05rem;
   margin-bottom: 1.45rem;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1.5px solid var(--border-light);
 }
 
 html[data-solver] :is(.solver-header h2, .solver-top-bar h2, .card-title, .card-header h2) {
@@ -296,7 +304,7 @@ html[data-solver] :is(.source-tag, .source-pill) {
   font-weight: 700;
   background: var(--blue-soft);
   color: var(--navy-dark);
-  border: 1px solid var(--blue-border);
+  border: 1.5px solid var(--blue-border);
   line-height: 1.3;
 }
 
@@ -308,7 +316,7 @@ html[data-solver] :is(.convention-note, .convention-tag, .unit-badge, .units-bad
   font-weight: 700;
   color: var(--navy-dark);
   background: var(--yellow-soft);
-  border: 1px solid rgba(202, 138, 4, 0.4);
+  border: 1.5px solid rgba(202, 138, 4, 0.55);
   padding: 0.34rem 0.82rem;
   border-radius: 999px;
   line-height: 1.3;
@@ -327,7 +335,7 @@ html[data-solver] :is(.diagram-panel, .schematic-card, .diagram-box) {
   margin: 0;
   min-width: 0;
   background: var(--surface-subtle);
-  border: 1px solid var(--border-light);
+  border: 1.5px solid var(--border-light);
   border-radius: var(--radius-md);
   padding: 1.05rem;
   display: flex;
@@ -341,6 +349,8 @@ html[data-solver] :is(.diagram-panel, .schematic-card, .diagram-box, .svg-viewpo
   width: 100%;
   height: auto;
   user-select: none;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
 }
 
 html[data-solver] :is(.interactive-part, .svg-interactive, .svg-hotspot, .svg-part, .interactive-el) {
@@ -367,7 +377,7 @@ html[data-solver] .svg-label-halo {
 
 html[data-solver] :is(.diagram-readout, .callout-strip, .schematic-callout, .inspector-bar) {
   background: var(--blue-soft);
-  border: 1px solid var(--blue-border);
+  border: 1.5px solid var(--blue-border);
   border-left: 4px solid var(--blue-accent);
   color: var(--navy-dark);
   border-radius: var(--radius-sm);
@@ -381,6 +391,10 @@ html[data-solver] :is(.diagram-readout, .callout-strip, .schematic-callout, .ins
 html[data-solver] :is(.diagram-caption, .caption) {
   max-width: 72ch;
   margin-inline: auto;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
   font-size: 0.85rem;
   color: var(--text-muted);
   text-align: center;
@@ -390,7 +404,7 @@ html[data-solver] :is(.diagram-caption, .caption) {
 html[data-solver] :is(.inputs-panel, .controls-panel) {
   min-width: 0;
   background: var(--surface-subtle);
-  border: 1px solid var(--border-light);
+  border: 1.5px solid var(--border-light);
   border-radius: var(--radius-md);
   padding: 1.25rem;
   display: flex;
@@ -412,7 +426,7 @@ html[data-solver] .preset-btn {
   appearance: none;
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   color: var(--navy-dark);
-  border: 1px solid var(--border-light);
+  border: 1.5px solid var(--border-light);
   border-radius: 999px;
   padding: 0.42rem 0.88rem;
   font-size: 0.82rem;
@@ -444,7 +458,7 @@ html[data-solver] .preset-btn:active {
 html[data-solver] .preset-btn:is(.is-active, [aria-pressed="true"]) {
   background: linear-gradient(135deg, var(--navy-dark) 0%, var(--blue-accent) 100%);
   color: var(--yellow-accent);
-  border-color: rgba(250, 204, 21, 0.55);
+  border-color: rgba(250, 204, 21, 0.65);
   box-shadow: 0 6px 16px rgba(10, 25, 47, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
@@ -503,6 +517,7 @@ html[data-solver] :is(.input-box, .input-wrap, .input-row) input {
 
 html[data-solver] :is(.unit-tag, .unit-suffix) {
   padding: 0 0.7rem;
+  border-left: 1px solid var(--border-soft);
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--text-muted);
@@ -520,7 +535,7 @@ html[data-solver] :is(.error-banner, .validation-box, .error-msg, .alert-box) {
   padding: 0.75rem 0.95rem;
   border-radius: var(--radius-sm);
   background: var(--error-bg);
-  border: 1px solid var(--error-border);
+  border: 1.5px solid var(--error-border);
   border-left: 4px solid var(--error-border);
   color: var(--error-text);
   font-size: 0.88rem;
@@ -531,7 +546,7 @@ html[data-solver] :is(.error-banner, .validation-box, .error-msg, .alert-box) {
 
 html[data-solver] :is(.helper-summary, .summary-callout, .helper-note, .info-note, .summary-note) {
   background: var(--surface);
-  border: 1px solid var(--border-light);
+  border: 1.5px solid var(--border-light);
   border-left: 4px solid var(--yellow-warm);
   border-radius: var(--radius-sm);
   padding: 0.78rem 0.98rem;
@@ -546,7 +561,7 @@ html[data-solver] :is(.results-panel, .results-section) {
   margin-top: 1.55rem;
   min-width: 0;
   background: var(--surface-subtle);
-  border: 1px solid var(--border-light);
+  border: 1.5px solid var(--border-light);
   border-left: 5px solid var(--blue-accent);
   border-radius: var(--radius-md);
   padding: 1.3rem 1.4rem;
@@ -563,7 +578,7 @@ html[data-solver] :is(.steps-list, .step-list, .steps-stack) {
 html[data-solver] :is(.steps-list > li, .step-list > li, .step-card) {
   min-width: 0;
   background: var(--surface);
-  border: 1px solid var(--border-soft);
+  border: 1.5px solid var(--border-light);
   border-radius: var(--radius-sm);
   padding: 0.84rem 1.04rem;
   font-size: 0.95rem;
@@ -585,7 +600,7 @@ html[data-solver] :is(.step-badge, .step-label) {
   letter-spacing: 0.04em;
   background: var(--blue-soft);
   color: var(--navy-dark);
-  border: 1px solid var(--blue-border);
+  border: 1.5px solid var(--blue-border);
   vertical-align: middle;
   white-space: nowrap;
 }
@@ -593,7 +608,7 @@ html[data-solver] :is(.step-badge, .step-label) {
 html[data-solver] :is(.step-badge--alt, .step-badge--yellow) {
   background: var(--yellow-soft);
   color: var(--navy-dark);
-  border-color: rgba(202, 138, 4, 0.45);
+  border-color: rgba(202, 138, 4, 0.55);
 }
 
 html[data-solver] :is(.results-grid, .final-grid, .metrics-grid) {
@@ -606,6 +621,7 @@ html[data-solver] :is(.result-card, .result-box, .final-card, .final-box, .metri
   min-width: 0;
   background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
   color: #ffffff;
+  border: 1.5px solid rgba(250, 204, 21, 0.42);
   border-radius: var(--radius-md);
   border-bottom: 3px solid var(--yellow-warm);
   padding: 1rem 1.15rem;
@@ -695,4 +711,3 @@ html[data-solver="pssom-10"] .site-header {
   top: 0;
   z-index: 20;
 }
-```[cite: 1, 2]
