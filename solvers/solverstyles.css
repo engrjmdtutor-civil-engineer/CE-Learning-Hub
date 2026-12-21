@@ -121,7 +121,7 @@ html[data-solver] :is(.site-header, .hub-header) {
   min-height: var(--header-min-h);
   display: flex;
   align-items: center;
-  background: var(--grad-header);
+  background: var(--grad-header), url("assets/home-bg") center / cover no-repeat;
   color: #ffffff;
   padding: var(--header-pad-y) var(--header-pad-x);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
