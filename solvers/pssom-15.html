@@ -872,12 +872,9 @@
                 <!-- Bar AB (Left) -->
                 <g id="el-bar-ab" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="barAB">
                   <rect x="115" y="42" width="16" height="148" fill="transparent" />
-                  <!-- Top & Bottom Clevises -->
                   <polygon points="114,32 132,32 128,46 118,46" fill="#475569" stroke="#0f172a" stroke-width="1" />
                   <polygon points="118,176 128,176 132,190 114,190" fill="#475569" stroke="#0f172a" stroke-width="1" />
-                  <!-- Shaft -->
                   <rect id="barAbRect" x="119" y="45" width="8" height="132" fill="url(#steelBarGrad)" stroke="#0a192f" stroke-width="1" />
-                  <!-- Pins -->
                   <circle cx="123" cy="43" r="2.6" fill="#facc15" stroke="#0a192f" stroke-width="1" />
                   <circle cx="123" cy="179" r="2.6" fill="#facc15" stroke="#0a192f" stroke-width="1" />
                   <text x="108" y="47" text-anchor="end" font-size="12.5" font-weight="800" fill="#0a192f" class="svg-label-halo">B</text>
@@ -918,7 +915,6 @@
 
               <!-- LAYER 2: APPLIED LOAD & BAR FORCE ARROWS -->
               <g id="layer-loads">
-                <!-- Bar Force Callout Tags -->
                 <g id="forceTagA">
                   <line id="forceArrowA" x1="138" y1="126" x2="138" y2="88" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowForceUp)" />
                   <text id="forceLabelA" x="145" y="110" font-size="11.5" font-weight="800" fill="#1e56a0" class="svg-label-halo">FA = 9.52 kN</text>
@@ -935,12 +931,10 @@
                 <!-- Applied Load P Group (Dynamic X Position) -->
                 <g id="el-load-p" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="loadP" transform="translate(211.5, 212)">
                   <rect x="-24" y="0" width="48" height="72" fill="transparent" />
-                  <!-- Lug & Chain Links -->
                   <polygon points="-7,0 7,0 4,11 -4,11" fill="#475569" stroke="#0f172a" stroke-width="1" />
                   <circle cx="0" cy="8" r="2.2" fill="#facc15" stroke="#0f172a" stroke-width="0.9" />
                   <ellipse cx="0" cy="16" rx="3" ry="5" fill="none" stroke="#334155" stroke-width="1.6" />
                   <ellipse cx="0" cy="23" rx="3" ry="5" fill="none" stroke="#334155" stroke-width="1.6" />
-                  <!-- Force Vector -->
                   <line id="loadArrowLine" x1="0" y1="28" x2="0" y2="66" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowLoad)" />
                   <text id="loadPLabel" x="10" y="55" font-size="12.5" font-weight="800" fill="#dc2626" class="svg-label-halo">P = 15.0 kN</text>
                 </g>
@@ -948,52 +942,40 @@
 
               <!-- LAYER 3: DIMENSIONS & KINEMATIC COMPATIBILITY -->
               <g id="layer-compat">
-                <!-- Bar Length L Dimension (Right Side) -->
                 <line x1="492" y1="43" x2="548" y2="43" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
                 <line x1="492" y1="179" x2="548" y2="179" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
                 <line x1="538" y1="46" x2="538" y2="176" stroke="#334155" stroke-width="1.2" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
                 <text id="dimLLabel" x="546" y="115" font-size="11.5" font-weight="700" fill="#0f172a" class="svg-label-halo">L = 0.50 m</text>
 
-                <!-- Horizontal Spacing Dimensions -->
                 <line x1="123" y1="216" x2="123" y2="294" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
                 <line id="loadGuideLine" x1="211.5" y1="282" x2="211.5" y2="294" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2" />
                 <line x1="300" y1="216" x2="300" y2="294" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
                 <line x1="477" y1="216" x2="477" y2="294" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
 
-                <!-- Left Sub-span (s - a) -->
                 <line id="dimLeftSeg" x1="126" y1="288" x2="208.5" y2="288" stroke="#334155" stroke-width="1.2" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
                 <text id="dimLeftLabel" x="167" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" class="svg-label-halo">0.20 m</text>
 
-                <!-- Load Offset a from C -->
                 <line id="dimOffsetSeg" x1="214.5" y1="288" x2="297" y2="288" stroke="#dc2626" stroke-width="1.3" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
                 <text id="dimOffsetLabel" x="256" y="303" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626" class="svg-label-halo">a = 0.20 m</text>
 
-                <!-- Right Span s -->
                 <line x1="303" y1="288" x2="474" y2="288" stroke="#334155" stroke-width="1.2" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
                 <text id="dimRightLabel" x="388.5" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" class="svg-label-halo">s = 0.40 m</text>
 
-                <!-- Kinematic Displacement Diagram (Exaggerated Linear Profile A'C'E') -->
                 <g id="el-compat-diagram" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="compatProfile">
                   <rect x="108" y="318" width="386" height="88" fill="transparent" />
                   <text x="123" y="326" font-size="10.5" font-weight="800" fill="#1e56a0" letter-spacing="0.04em">EXAGGERATED RIGID-BODY DISPLACEMENT PROFILE (A'C'E')</text>
-                  <!-- Trapezoid Shading -->
                   <polygon id="compatPoly" points="123,336 477,336 477,348 123,392" fill="url(#compatFill)" />
-                  <!-- Undeformed Reference Line ACE -->
                   <line x1="123" y1="336" x2="477" y2="336" stroke="#0f172a" stroke-width="1.8" />
-                  <!-- Deformed Inclined Line A'C'E' -->
                   <line id="deformedLine" x1="123" y1="392" x2="477" y2="348" stroke="#1e56a0" stroke-width="2.4" />
-                  <!-- Vertical Elongation Lines -->
                   <line id="deltaLineA" x1="123" y1="336" x2="123" y2="392" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2" />
                   <line id="deltaLineC" x1="300" y1="336" x2="300" y2="370" stroke="#1e56a0" stroke-width="1.8" stroke-dasharray="3,2" />
                   <line id="deltaLineE" x1="477" y1="336" x2="477" y2="348" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="3,2" />
-                  <!-- Nodes -->
                   <circle cx="123" cy="336" r="2.8" fill="#0f172a" />
                   <circle cx="300" cy="336" r="2.8" fill="#0f172a" />
                   <circle cx="477" cy="336" r="2.8" fill="#0f172a" />
                   <circle id="nodeAp" cx="123" cy="392" r="3.2" fill="#dc2626" />
                   <circle id="nodeCp" cx="300" cy="370" r="3.2" fill="#1e56a0" />
                   <circle id="nodeEp" cx="477" cy="348" r="3.2" fill="#0f766e" />
-                  <!-- Labels -->
                   <text id="labelDeltaA" x="116" y="372" text-anchor="end" font-size="11" font-weight="800" fill="#dc2626" class="svg-label-halo">&delta;A = 0.48 mm</text>
                   <text id="labelDeltaC" x="307" y="362" font-size="11" font-weight="800" fill="#1e56a0" class="svg-label-halo">&delta;C = 0.29 mm</text>
                   <text id="labelDeltaE" x="484" y="347" font-size="11" font-weight="800" fill="#0f766e" class="svg-label-halo">&delta;E = 0.10 mm</text>
@@ -1214,7 +1196,6 @@
       function updateSchematic(state) {
         const { P, a, s, A_out, A_mid, L, FA, FC, FE, dA, dC, dE } = state;
 
-        // Bar visual thicknesses proportional to area
         const wOut = Math.max(5, Math.min(14, 4 + Math.sqrt(A_out) * 0.6));
         const wMid = Math.max(4, Math.min(13, 3.5 + Math.sqrt(A_mid) * 0.6));
 
@@ -1229,8 +1210,7 @@
         barEfRect.setAttribute("x", (477 - wOut / 2).toFixed(1));
         barEfRect.setAttribute("width", wOut.toFixed(1));
 
-        // Force Labels & Arrow Directions
-        const updateForceArrow = (arrowId, labelId, xBase, val, tag) => {
+        const updateForceArrow = (arrowId, labelId, val, tag) => {
           const arrow = document.getElementById(arrowId);
           const label = document.getElementById(labelId);
           if (val >= 0) {
@@ -1243,11 +1223,10 @@
           label.textContent = `${tag} = ${fmt2(val)} kN`;
         };
 
-        updateForceArrow("forceArrowA", "forceLabelA", 138, FA, "FA");
-        updateForceArrow("forceArrowC", "forceLabelC", 315, FC, "FC");
-        updateForceArrow("forceArrowE", "forceLabelE", 492, FE, "FE");
+        updateForceArrow("forceArrowA", "forceLabelA", FA, "FA");
+        updateForceArrow("forceArrowC", "forceLabelC", FC, "FC");
+        updateForceArrow("forceArrowE", "forceLabelE", FE, "FE");
 
-        // Applied Load P Horizontal Position (C is at x=300, A is at x=123, E is at x=477; span s = 177 px)
         const pxPerMeter = 177 / s;
         const loadX = 300 - a * pxPerMeter;
         const loadGroup = document.getElementById("el-load-p");
@@ -1263,7 +1242,6 @@
         }
         document.getElementById("loadPLabel").textContent = `P = ${fmt2(P)} kN`;
 
-        // Dimension Lines & Labels
         document.getElementById("dimLLabel").textContent = `L = ${fmt2(L)} m`;
         document.getElementById("dimRightLabel").textContent = `s = ${fmt2(s)} m`;
 
@@ -1277,56 +1255,49 @@
         loadGuideLine.setAttribute("x2", loadX.toFixed(1));
 
         if (a > 0.005) {
-          // Load is to the left of C (between A and C)
-          const leftPx = loadX - 126;
-          const offsetPx = 297 - (loadX + 3);
+          const leftEnd = loadX - 3;
+          const rightStart = loadX + 3;
+          const showLeft = leftEnd - 126 >= 8;
+          const showRight = 297 - rightStart >= 8;
 
-          if (leftPx > 4) {
-            dimLeftSeg.style.display = "";
-            dimLeftLabel.style.display = "";
+          dimLeftSeg.style.display = showLeft ? "" : "none";
+          dimLeftLabel.style.display = showLeft ? "" : "none";
+          dimOffsetSeg.style.display = showRight ? "" : "none";
+          dimOffsetLabel.style.display = showRight ? "" : "none";
+
+          if (showLeft) {
             dimLeftSeg.setAttribute("x1", "126");
-            dimLeftSeg.setAttribute("x2", (loadX - 3).toFixed(1));
+            dimLeftSeg.setAttribute("x2", leftEnd.toFixed(1));
             dimLeftLabel.setAttribute("x", ((123 + loadX) / 2).toFixed(1));
             dimLeftLabel.textContent = `${fmt2(s - a)} m`;
-          } else {
-            dimLeftSeg.style.display = "none";
-            dimLeftLabel.style.display = "none";
           }
-
-          if (offsetPx > 4) {
-            dimOffsetSeg.style.display = "";
-            dimOffsetLabel.style.display = "";
-            dimOffsetSeg.setAttribute("x1", (loadX + 3).toFixed(1));
+          if (showRight) {
+            dimOffsetSeg.setAttribute("x1", rightStart.toFixed(1));
             dimOffsetSeg.setAttribute("x2", "297");
             dimOffsetLabel.setAttribute("x", ((loadX + 300) / 2).toFixed(1));
             dimOffsetLabel.textContent = `a = ${fmt2(a)} m`;
-          } else {
-            dimOffsetSeg.style.display = "none";
-            dimOffsetLabel.style.display = "none";
           }
         } else if (a < -0.005) {
-          // Load is to the right of C (between C and E)
+          const rightEnd = loadX - 3;
+          const showRight = rightEnd - 303 >= 8;
+
           dimLeftSeg.style.display = "";
           dimLeftLabel.style.display = "";
+          dimOffsetSeg.style.display = showRight ? "" : "none";
+          dimOffsetLabel.style.display = showRight ? "" : "none";
+
           dimLeftSeg.setAttribute("x1", "126");
           dimLeftSeg.setAttribute("x2", "297");
           dimLeftLabel.setAttribute("x", "211.5");
           dimLeftLabel.textContent = `${fmt2(s)} m`;
 
-          const offsetPx = (loadX - 3) - 303;
-          if (offsetPx > 4) {
-            dimOffsetSeg.style.display = "";
-            dimOffsetLabel.style.display = "";
+          if (showRight) {
             dimOffsetSeg.setAttribute("x1", "303");
-            dimOffsetSeg.setAttribute("x2", (loadX - 3).toFixed(1));
+            dimOffsetSeg.setAttribute("x2", rightEnd.toFixed(1));
             dimOffsetLabel.setAttribute("x", ((300 + loadX) / 2).toFixed(1));
             dimOffsetLabel.textContent = `|a| = ${fmt2(Math.abs(a))} m`;
-          } else {
-            dimOffsetSeg.style.display = "none";
-            dimOffsetLabel.style.display = "none";
           }
         } else {
-          // Symmetric: load directly below C
           dimLeftSeg.style.display = "";
           dimLeftLabel.style.display = "";
           dimOffsetSeg.style.display = "none";
@@ -1383,15 +1354,14 @@
         const sigmaC = (FC * 1000) / A_mid;
         const sigmaE = (FE * 1000) / A_out;
 
-        const offsetSide = Math.abs(a) < 1e-6
-          ? "directly below pin C"
-          : (a > 0
-            ? `${fmt2(Math.abs(a))} m left of pin C`
-            : `${fmt2(Math.abs(a))} m right of pin C`);
-
-        const shiftText = Math.abs(a) < 1e-6
-          ? "symmetric load"
-          : (a > 0 ? "shifts load toward bar AB" : "shifts load toward bar EF");
+        let loadDesc;
+        if (Math.abs(a) < 1e-6) {
+          loadDesc = "applied directly below pin C (symmetric loading).";
+        } else if (a > 0) {
+          loadDesc = `applied ${fmt2(a)} m left of pin C (eccentricity shifts load toward bar AB).`;
+        } else {
+          loadDesc = `applied ${fmt2(Math.abs(a))} m right of pin C (eccentricity shifts load toward bar EF).`;
+        }
 
         const map = {
           barAB: {
@@ -1412,7 +1382,7 @@
           },
           loadP: {
             title: "Applied External Load P",
-            text: `P = ${fmt2(P)} kN applied ${offsetSide} (${shiftText}).`
+            text: `P = ${fmt2(P)} kN ${loadDesc}`
           },
           compatProfile: {
             title: "Kinematic Compatibility Profile A'C'E'",
@@ -1484,12 +1454,7 @@
         dom.validationBox.classList.remove("is-visible");
         dom.validationBox.textContent = "";
 
-        // Mechanics Solution:
-        // Eq (1): FA + FC + FE = P
-        // Eq (2): Sigma M_C = 0 => -FA*s + P*a + FE*s = 0 => FE - FA = -P*(a/s)
-        // Compatibility: delta_C = 0.5*(delta_A + delta_E)
-        // Since all bars have identical L and E_st:
-        // FC / A_mid = 0.5 * (FA / A_out + FE / A_out) => FC = alpha * (FA + FE), where alpha = A_mid / (2 * A_out)
+        // Mechanics Solution (unchanged):
         const alpha = A_mid / (2 * A_out);
         const sumOuter = cleanZero(P / (1 + alpha)); // FA + FE
         const FC = cleanZero(alpha * sumOuter);
@@ -1497,13 +1462,12 @@
         const FA = cleanZero(0.5 * (sumOuter + diffOuter));
         const FE = cleanZero(0.5 * (sumOuter - diffOuter));
 
-        // Axial deformations in mm: delta = (F [kN] * L [m] * 1000 [mm/m]) / (A [mm^2] * E [kN/mm^2])
-        // Since 1 GPa = 1 kN/mm^2, delta_mm = (F * L * 1000) / (A * 200) = (5 * F * L) / A
+        // Axial deformations in mm (unchanged):
         const dA = cleanZero((FA * L * 1000) / (A_out * E_STEEL_GPA));
         const dC = cleanZero((FC * L * 1000) / (A_mid * E_STEEL_GPA));
         const dE = cleanZero((FE * L * 1000) / (A_out * E_STEEL_GPA));
 
-        // Verification checks
+        // Verification checks (unchanged):
         const sumFyCheck = cleanZero(FA + FC + FE - P);
         const sumMcCheck = cleanZero(-FA * s + P * a + FE * s);
         const compatResidual = cleanZero(dC - 0.5 * (dA + dE));
@@ -1516,7 +1480,6 @@
           sumFyCheck, sumMcCheck, compatResidual
         };
 
-        // Update Top Tag & Final Result Cards
         dom.stiffnessRatioTag.innerHTML = String.raw`Area Ratio $A_{CD}/A_{\text{outer}} = ${(A_mid / A_out).toFixed(3)}$`;
         dom.resFA.textContent = `${fmt2(FA)} kN`;
         dom.resFASub.textContent = `${forceSense(FA)} \u2022 \u03b4A = ${fmt3(dA)} mm`;
@@ -1527,7 +1490,6 @@
         dom.resFE.textContent = `${fmt2(FE)} kN`;
         dom.resFESub.textContent = `${forceSense(FE)} \u2022 \u03b4E = ${fmt3(dE)} mm`;
 
-        // Render Step-by-Step Cards
         const momentTermText = a >= 0
           ? String.raw`-F_A(${fmt2(s)}\text{ m}) + (${fmt2(P)}\text{ kN})(${fmt2(a)}\text{ m}) + F_E(${fmt2(s)}\text{ m}) = 0`
           : String.raw`-F_A(${fmt2(s)}\text{ m}) - (${fmt2(P)}\text{ kN})(${fmt2(Math.abs(a))}\text{ m}) + F_E(${fmt2(s)}\text{ m}) = 0`;
@@ -1633,6 +1595,7 @@
           const nextState = pill.getAttribute("aria-pressed") !== "true";
           pill.setAttribute("aria-pressed", String(nextState));
           layerEl.classList.toggle("layer-hidden", !nextState);
+          hideTooltip();
 
           if (!nextState && lockedKey) {
             const activeEl = dom.interactives.find((el) => el.dataset.key === lockedKey);
@@ -1694,10 +1657,11 @@
 
       dom.interactives.forEach((el) => {
         el.addEventListener("pointerenter", (e) => {
+          if (isPanning) return;
           showTooltipFor(el, e.clientX, e.clientY);
         });
         el.addEventListener("pointermove", (e) => {
-          if (dom.schematicTooltip.classList.contains("visible")) {
+          if (!isPanning && dom.schematicTooltip.classList.contains("visible")) {
             positionTooltip(e.clientX, e.clientY);
           }
         });
@@ -1763,11 +1727,13 @@
 
       dom.svgViewport.addEventListener("wheel", (e) => {
         e.preventDefault();
+        hideTooltip();
         const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
         zoomAtCenter(factor);
       }, { passive: false });
 
       dom.svgViewport.addEventListener("pointerdown", (e) => {
+        hideTooltip();
         if (e.target.closest(".svg-interactive")) return;
         isPanning = true;
         startPanX = e.clientX - panX;
@@ -1781,6 +1747,10 @@
         panX = e.clientX - startPanX;
         panY = e.clientY - startPanY;
         applyTransform();
+      });
+
+      dom.svgViewport.addEventListener("pointerleave", () => {
+        if (!isPanning) hideTooltip();
       });
 
       const endPan = () => {
