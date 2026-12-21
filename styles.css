@@ -1213,6 +1213,31 @@ button,
   transition-duration: 0.06s;
 }
 
+/* Uniform card & badge coloring inside the Interactive Problem Solvers tab */
+#view-calculators .calc-card,
+#view-calculators .calc-card[class*="steel"],
+#view-calculators .calc-card[data-course*="steel"],
+#view-calculators .calc-card[data-topic*="steel"] {
+  background: var(--white);
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--yellow-accent);
+}
+
+#view-calculators .calc-card:hover,
+#view-calculators .calc-card:focus-within {
+  background: var(--white);
+  border-color: var(--navy-light);
+  border-top-color: var(--yellow-hover);
+}
+
+#view-calculators .calc-card .badge,
+#view-calculators .calc-card .badge-blue,
+#view-calculators .calc-card .badge-yellow {
+  background: var(--navy-dark);
+  color: var(--white);
+}
+
 .calc-header {
   display: flex;
   flex-direction: column;
