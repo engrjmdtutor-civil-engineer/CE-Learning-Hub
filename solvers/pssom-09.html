@@ -22,57 +22,75 @@
     href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
     crossorigin="anonymous"
   />
-
-
   <link rel="stylesheet" href="solverstyles.css" />
+
+  <style data-solver-overrides="pssom-09">
+    .field-span { grid-column: 1 / -1; }
+    .layer-hidden { display: none; }
+    .svg-interactive.is-active .hover-ring {
+      stroke: #facc15;
+      stroke-width: 2.5;
+      opacity: 0.95;
+    }
+  </style>
 </head>
 <body>
-
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand-cluster">
+      <div class="brand-group">
         <span class="brand-badge">ENGR. JMD</span>
+        <span class="topic-pill">Strength of Materials</span>
         <div class="header-titles">
           <h1>Pin Shear Stress in a Two-Member Frame</h1>
-          <p class="header-subtitle">Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
       <div class="header-actions">
-        <a href="../index.html#view-calculators" id="backButton" class="back-btn" aria-label="Back to Interactive Calculators">&larr; Back</a>
-        <span class="course-pill">Strength of Materials</span>
+        <a href="../index.html#view-calculators" id="backButton" class="back-btn" aria-label="Back to Interactive Calculators">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <main>
+  <main class="page-shell">
     <section class="solver-card" id="solver-frame-pins" aria-labelledby="card-title">
-      <div class="solver-top-bar">
-        <div class="card-title-wrap">
+      <div class="solver-header">
+        <div>
           <h2 id="card-title">Required Pin Diameters at $C$ (Double Shear) &amp; $D$ (Single Shear)</h2>
           <span class="source-tag">Lecture Example &bull; Average Shear Stress in Pins</span>
         </div>
-        <span class="convention-tag">$\text{SI Units (kN, m, MPa, mm)} \bullet +x\rightarrow,\; +y\uparrow,\; +M\circlearrowleft$</span>
+        <span class="convention-tag">SI (kN, m, MPa, mm) &bull; $+x\rightarrow,\; +y\uparrow,\; +M\circlearrowleft$</span>
       </div>
+      <p class="problem-statement">
+        Two-member structural frame $DCE$ and $ABD$ connected by two-force strut $BC$, supported by a roller at $E$ and pin at $A$, carrying inclined load $P$ at joint $D$. Determine the strut force $F_{BC}$ and required pin diameters at $C$ (double shear) and $D$ (single shear).
+      </p>
 
-      <div class="upper-grid">
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
         <!-- Left Column: Interactive Schematic -->
         <figure class="schematic-card">
-          <div class="schematic-toolbar">
-            <span class="schematic-hint">Click/focus any member, pin, or load</span>
-            <div class="toolbar-actions">
-              <button type="button" id="toggleDimsBtn" class="tool-btn" aria-pressed="true">Dims</button>
-              <button type="button" id="toggleForcesBtn" class="tool-btn" aria-pressed="true">Loads</button>
-              <button type="button" id="resetSelectionBtn" class="tool-btn">Clear Highlight</button>
-              <div class="zoom-group" role="group" aria-label="Schematic Zoom Controls">
-                <button type="button" id="zoomOutBtn" class="zoom-btn" aria-label="Zoom out">&minus;</button>
-                <button type="button" id="zoomResetBtn" class="zoom-btn" aria-label="Reset zoom">100%</button>
-                <button type="button" id="zoomInBtn" class="zoom-btn" aria-label="Zoom in">+</button>
-              </div>
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Frame Elevation, Pins &amp; Load Geometry</h3>
+              <p class="diagram-caption">Click or focus any member, pin, or load to inspect; drag to pan, scroll to zoom.</p>
+            </div>
+            <button type="button" class="preset-btn" id="resetSelectionBtn">Clear Highlight</button>
+          </div>
+
+          <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
+            <div class="preset-row">
+              <button type="button" id="toggleDimsBtn" class="preset-btn is-active" aria-pressed="true">Dimensions</button>
+              <button type="button" id="toggleForcesBtn" class="preset-btn is-active" aria-pressed="true">Loads</button>
+            </div>
+            <div class="zoom-controls" role="group" aria-label="Schematic Zoom Controls">
+              <button type="button" id="zoomOutBtn" class="preset-btn" aria-label="Zoom out">&minus;</button>
+              <button type="button" id="zoomResetBtn" class="preset-btn" aria-label="Reset zoom">100%</button>
+              <button type="button" id="zoomInBtn" class="preset-btn" aria-label="Zoom in">+</button>
             </div>
           </div>
 
-          <div class="svg-stage" id="svgStage">
-            <div id="schematicTooltip" class="schematic-tooltip" role="tooltip"></div>
+          <div class="svg-viewport" id="svgStage">
+            <div id="schematicTooltip" class="schematic-tooltip" role="tooltip" aria-hidden="true"></div>
 
             <svg
               id="frameSvg"
@@ -107,7 +125,6 @@
                   <line x1="0" y1="4.5" x2="24" y2="4.5" stroke="#0f172a" stroke-width="0.45" opacity="0.14" />
                 </pattern>
 
-                <!-- Realistic ground hatch & concrete base -->
                 <pattern id="earthHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                   <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.35" />
                 </pattern>
@@ -117,7 +134,6 @@
                   <stop offset="100%" stop-color="#94a3b8" />
                 </linearGradient>
 
-                <!-- Brushed structural steel gradients -->
                 <linearGradient id="horizBarGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#e2e8f0" />
                   <stop offset="22%" stop-color="#93c5fd" />
@@ -169,7 +185,6 @@
                 <rect x="0" y="0" width="490" height="320" fill="url(#gridPattern)" />
                 <rect x="0" y="0" width="490" height="320" fill="url(#studioVignette)" pointer-events="none" />
 
-                <!-- Coordinate Axes -->
                 <g transform="translate(18, 30)">
                   <line x1="0" y1="0" x2="26" y2="0" stroke="#1e56a0" stroke-width="1.7" />
                   <polygon points="26,0 20,-3 20,3" fill="#1e56a0" />
@@ -180,9 +195,7 @@
                   <text x="5" y="-17" font-size="10" font-weight="800" fill="#1e56a0" class="svg-label-halo">+y</text>
                 </g>
 
-                <!-- Supports at E (Roller) and A (Pin) -->
                 <g id="supportsLayer">
-                  <!-- Roller Support E -->
                   <ellipse cx="92" cy="96.5" rx="18" ry="3.5" fill="url(#contactShadowGrad)" />
                   <polygon id="svgSupportE" points="92,74 83.5,89 100.5,89" fill="url(#clevisGrad)" stroke="#0f2942" stroke-width="1.4" filter="url(#memberShadow)" />
                   <circle cx="92" cy="83.5" r="2.2" fill="#0f2942" opacity="0.45" />
@@ -192,7 +205,6 @@
                   <rect id="svgGroundE" x="76" y="98.5" width="32" height="5.5" fill="url(#earthHatch)" />
                   <line id="svgGroundLineE" x1="75" y1="95.5" x2="109" y2="95.5" stroke="#0f2942" stroke-width="1.6" />
 
-                  <!-- Pin Support A -->
                   <ellipse cx="356" cy="287.5" rx="21" ry="4" fill="url(#contactShadowGrad)" />
                   <polygon id="svgSupportA" points="356,268 345.5,287 366.5,287" fill="url(#clevisGrad)" stroke="#0f2942" stroke-width="1.4" filter="url(#memberShadow)" />
                   <circle cx="356" cy="279.5" r="2.6" fill="#0f2942" opacity="0.45" />
@@ -201,116 +213,27 @@
                   <line id="svgGroundLineA" x1="337" y1="286.5" x2="375" y2="286.5" stroke="#0f2942" stroke-width="1.6" />
                 </g>
 
-                <!-- Member DCE (Horizontal Bar) -->
-                <g
-                  id="partMemberDCE"
-                  class="svg-interactive"
-                  tabindex="0"
-                  role="button"
-                  aria-pressed="false"
-                  data-tip="Member DCE: horizontal bar pinned at C and D, supported by roller at E."
-                  aria-label="Horizontal member DCE"
-                >
-                  <rect
-                    id="svgBarDCE"
-                    x="86"
-                    y="68"
-                    width="276"
-                    height="12"
-                    rx="6"
-                    fill="url(#horizBarGrad)"
-                    stroke="#0f2942"
-                    stroke-width="1.5"
-                    filter="url(#memberShadow)"
-                  />
+                <g id="partMemberDCE" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-tip="Member DCE: horizontal bar pinned at C and D, supported by roller at E." aria-label="Horizontal member DCE">
+                  <rect id="svgBarDCE" x="86" y="68" width="276" height="12" rx="6" fill="url(#horizBarGrad)" stroke="#0f2942" stroke-width="1.5" filter="url(#memberShadow)" />
                   <rect x="86" y="68" width="276" height="12" rx="6" fill="url(#steelGrain)" pointer-events="none" />
                   <line id="svgHighlightDCE" x1="92" y1="70.2" x2="356" y2="70.2" stroke="#ffffff" stroke-width="1.25" opacity="0.72" />
                   <rect id="svgRingDCE" class="hover-ring" x="83" y="65" width="282" height="18" rx="8" fill="none" stroke="transparent" />
                 </g>
 
-                <!-- Member ABD (Vertical Column) -->
-                <g
-                  id="partMemberABD"
-                  class="svg-interactive"
-                  tabindex="0"
-                  role="button"
-                  aria-pressed="false"
-                  data-tip="Member ABD: vertical column pinned at A, B, and D, carrying inclined load P at D."
-                  aria-label="Vertical member ABD"
-                >
-                  <rect
-                    id="svgBarABD"
-                    x="350"
-                    y="68"
-                    width="12"
-                    height="206"
-                    rx="6"
-                    fill="url(#vertBarGrad)"
-                    stroke="#0f2942"
-                    stroke-width="1.5"
-                    filter="url(#memberShadow)"
-                  />
+                <g id="partMemberABD" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-tip="Member ABD: vertical column pinned at A, B, and D, carrying inclined load P at D." aria-label="Vertical member ABD">
+                  <rect id="svgBarABD" x="350" y="68" width="12" height="206" rx="6" fill="url(#vertBarGrad)" stroke="#0f2942" stroke-width="1.5" filter="url(#memberShadow)" />
                   <rect x="350" y="68" width="12" height="206" rx="6" fill="url(#steelGrain)" pointer-events="none" />
                   <line id="svgHighlightABD" x1="359.6" y1="74" x2="359.6" y2="268" stroke="#ffffff" stroke-width="1.25" opacity="0.72" />
                   <rect id="svgRingABD" class="hover-ring" x="347" y="65" width="18" height="212" rx="8" fill="none" stroke="transparent" />
                 </g>
 
-                <!-- Two-Force Strut BC -->
-                <g
-                  id="partStrutBC"
-                  class="svg-interactive"
-                  tabindex="0"
-                  role="button"
-                  aria-pressed="false"
-                  data-tip="Two-Force Member BC: diagonal link carrying axial force F_BC between pins B and C."
-                  aria-label="Two-force diagonal strut BC"
-                >
-                  <line
-                    id="svgStrutLine"
-                    x1="198"
-                    y1="74"
-                    x2="356"
-                    y2="171"
-                    stroke="#0f2942"
-                    stroke-width="11.4"
-                    stroke-linecap="round"
-                    filter="url(#memberShadow)"
-                  />
-                  <line
-                    id="svgStrutCore"
-                    x1="198"
-                    y1="74"
-                    x2="356"
-                    y2="171"
-                    stroke="url(#strutGrad)"
-                    stroke-width="8.4"
-                    stroke-linecap="round"
-                  />
-                  <line
-                    id="svgStrutHighlight"
-                    x1="198"
-                    y1="72.1"
-                    x2="356"
-                    y2="169.1"
-                    stroke="#ffffff"
-                    stroke-width="1.2"
-                    stroke-linecap="round"
-                    opacity="0.75"
-                  />
-                  <line
-                    id="svgRingBC"
-                    class="hover-ring"
-                    x1="198"
-                    y1="74"
-                    x2="356"
-                    y2="171"
-                    stroke="transparent"
-                    stroke-width="16"
-                    stroke-linecap="round"
-                  />
+                <g id="partStrutBC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-tip="Two-Force Member BC: diagonal link carrying axial force F_BC between pins B and C." aria-label="Two-force diagonal strut BC">
+                  <line id="svgStrutLine" x1="198" y1="74" x2="356" y2="171" stroke="#0f2942" stroke-width="11.4" stroke-linecap="round" filter="url(#memberShadow)" />
+                  <line id="svgStrutCore" x1="198" y1="74" x2="356" y2="171" stroke="url(#strutGrad)" stroke-width="8.4" stroke-linecap="round" />
+                  <line id="svgStrutHighlight" x1="198" y1="72.1" x2="356" y2="169.1" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.75" />
+                  <line id="svgRingBC" class="hover-ring" x1="198" y1="74" x2="356" y2="171" stroke="transparent" stroke-width="16" stroke-linecap="round" />
                 </g>
 
-                <!-- Pins E, B, A (Passive Structural Joints) -->
                 <g id="passivePinsLayer">
                   <circle id="svgPinE" cx="92" cy="74" r="5.2" fill="url(#pinMetalGrad)" stroke="#0f2942" stroke-width="1.4" />
                   <circle cx="92" cy="74" r="1.8" fill="#1e293b" opacity="0.65" />
@@ -320,39 +243,20 @@
                   <circle cx="356" cy="268" r="1.8" fill="#1e293b" opacity="0.65" />
                 </g>
 
-                <!-- Interactive Pin C (Double Shear) -->
-                <g
-                  id="partPinC"
-                  class="svg-interactive"
-                  tabindex="0"
-                  role="button"
-                  aria-pressed="false"
-                  data-tip="Pin C (Double Shear): V_C = F_BC / 2 across two shear planes."
-                  aria-label="Pin C subjected to double shear"
-                >
+                <g id="partPinC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-tip="Pin C (Double Shear): V_C = F_BC / 2 across two shear planes." aria-label="Pin C subjected to double shear">
                   <circle id="svgPinCOuter" cx="198" cy="74" r="7.8" fill="url(#clevisGrad)" stroke="#0f2942" stroke-width="1.4" filter="url(#memberShadow)" />
                   <circle id="svgPinCInner" cx="198" cy="74" r="4.3" fill="url(#pinMetalGrad)" stroke="#0f2942" stroke-width="1.3" />
                   <circle cx="198" cy="74" r="1.5" fill="#0f2942" opacity="0.55" />
                   <circle id="svgRingPinC" class="hover-ring" cx="198" cy="74" r="11.5" fill="none" stroke="transparent" />
                 </g>
 
-                <!-- Interactive Pin D (Single Shear) -->
-                <g
-                  id="partPinD"
-                  class="svg-interactive"
-                  tabindex="0"
-                  role="button"
-                  aria-pressed="false"
-                  data-tip="Pin D (Single Shear): V_D = F_D = sqrt(D_x^2 + D_y^2) across one shear plane."
-                  aria-label="Pin D subjected to single shear"
-                >
+                <g id="partPinD" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-tip="Pin D (Single Shear): V_D = F_D = sqrt(D_x^2 + D_y^2) across one shear plane." aria-label="Pin D subjected to single shear">
                   <circle id="svgPinDOuter" cx="356" cy="74" r="8.2" fill="url(#clevisGrad)" stroke="#0f2942" stroke-width="1.4" filter="url(#memberShadow)" />
                   <circle id="svgPinDInner" cx="356" cy="74" r="4.6" fill="url(#pinMetalGrad)" stroke="#0f2942" stroke-width="1.3" />
                   <circle cx="356" cy="74" r="1.6" fill="#0f2942" opacity="0.55" />
                   <circle id="svgRingPinD" class="hover-ring" cx="356" cy="74" r="12" fill="none" stroke="transparent" />
                 </g>
 
-                <!-- Joint Labels -->
                 <g id="jointLabelsLayer">
                   <text id="lblE" x="76" y="77" font-size="11" font-weight="800" font-style="italic" fill="#0a192f" text-anchor="end" class="svg-label-halo">E</text>
                   <text id="lblC" x="192" y="94" font-size="11" font-weight="800" font-style="italic" fill="#0a192f" text-anchor="end" class="svg-label-halo">C</text>
@@ -361,16 +265,7 @@
                   <text id="lblA" x="340" y="272" font-size="11" font-weight="800" font-style="italic" fill="#0a192f" text-anchor="end" class="svg-label-halo">A</text>
                 </g>
 
-                <!-- Applied Inclined Load P at D -->
-                <g
-                  id="partLoadP"
-                  class="svg-interactive"
-                  tabindex="0"
-                  role="button"
-                  aria-pressed="false"
-                  data-tip="Applied Load P at D: inclined downward-left at angle theta from horizontal."
-                  aria-label="Applied inclined load P at joint D"
-                >
+                <g id="partLoadP" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-tip="Applied Load P at D: inclined downward-left at angle theta from horizontal." aria-label="Applied inclined load P at joint D">
                   <line id="svgLoadRefLine" x1="364" y1="74" x2="416" y2="74" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,3" />
                   <path id="svgLoadAngleArc" d="M 398,74 A 34,34 0 0,0 388,50" fill="none" stroke="#1e56a0" stroke-width="1.4" />
                   <text id="svgLoadAngleText" x="403" y="65" font-size="10" font-weight="800" fill="#1e56a0" class="svg-label-halo">45°</text>
@@ -385,9 +280,7 @@
                   <line id="svgLoadRing" class="hover-ring" x1="414" y1="22" x2="364" y2="67" stroke="transparent" stroke-width="14" stroke-linecap="round" />
                 </g>
 
-                <!-- Dimension Lines Layer -->
                 <g id="dimsLayer">
-                  <!-- Top Horizontal Dimensions: L_EC and L_CD -->
                   <line id="dimTickE" x1="92" y1="28" x2="92" y2="64" stroke="#475569" stroke-width="1" />
                   <line id="dimTickC" x1="198" y1="28" x2="198" y2="64" stroke="#475569" stroke-width="1" />
                   <line id="dimTickD" x1="356" y1="28" x2="356" y2="64" stroke="#475569" stroke-width="1" />
@@ -402,7 +295,6 @@
                   <polygon id="dimArrCDR" points="356,36 350,33.5 350,38.5" fill="#0f2942" />
                   <text id="dimTextCD" x="277" y="30" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="middle" class="svg-label-halo">1.50 m</text>
 
-                  <!-- Right Vertical Dimensions: h_DB and h_BA -->
                   <line id="dimTickDTop" x1="366" y1="74" x2="438" y2="74" stroke="#475569" stroke-width="1" />
                   <line id="dimTickBMid" x1="366" y1="171" x2="438" y2="171" stroke="#475569" stroke-width="1" />
                   <line id="dimTickABot" x1="366" y1="268" x2="438" y2="268" stroke="#475569" stroke-width="1" />
@@ -418,7 +310,6 @@
                   <text id="dimTextBA" x="436" y="223" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="start" class="svg-label-halo">1.50 m</text>
                 </g>
 
-                <!-- Bottom Live Status Banner -->
                 <rect x="14" y="295" width="462" height="19" rx="5" fill="#0a192f" />
                 <text id="svgBottomBanner" x="245" y="307.8" font-size="9.2" font-weight="800" fill="#facc15" text-anchor="middle">
                   F_BC = 8.00 kN • d_C = 11.3 mm (Double Shear) • d_D = 13.9 mm (Single Shear)
@@ -427,122 +318,129 @@
             </svg>
           </div>
 
-          <div id="schematicCallout" class="callout-strip" role="status" aria-live="polite">
-            $\text{Click or focus any frame element above to inspect its equilibrium forces and pin shear sizing.}$
+          <div id="schematicCallout" class="schematic-callout" role="status" aria-live="polite">
+            Click or focus any frame element above to inspect its equilibrium forces and pin shear sizing.
           </div>
 
           <figcaption class="diagram-caption">
-            $\text{Strut } BC \text{ acts at } \phi = \arctan\!\left(\dfrac{h_{DB}}{L_{CD}}\right). \text{ Pin } C \text{ is in double shear } \left(V_C = \dfrac{F_{BC}}{2}\right) \text{ while pin } D \text{ is in single shear } (V_D = F_D).$
+            Strut $BC$ acts at $\phi = \arctan\!\left(\frac{h_{DB}}{L_{CD}}\right)$. Pin $C$ is in double shear ($V_C = F_{BC}/2$) while pin $D$ is in single shear ($V_D = F_D$).
           </figcaption>
         </figure>
 
         <!-- Right Column: Controls & Inputs -->
-        <div class="controls-panel">
+        <div class="controls-panel" id="controlsPanel">
           <div>
-            <p class="section-kicker">Frame Geometry, Load &amp; Allowable Shear</p>
-
+            <div class="section-kicker">Quick Presets</div>
             <div class="preset-row" role="group" aria-label="Quick Problem Presets">
               <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
-                Default ($4\,\text{kN},\,40\,\text{MPa}$)
+                Default (4 kN, 40 MPa)
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavyLoad">
-                Heavy Load ($P = 7.5\,\text{kN}$)
+                Heavy Load (7.5 kN)
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="highGrade">
-                High-Strength Pin ($\tau_{\text{allow}} = 65\,\text{MPa}$)
+                High-Strength Pin (65 MPa)
               </button>
             </div>
+          </div>
 
+          <div>
+            <div class="section-kicker">Frame Geometry, Load &amp; Allowable Shear</div>
             <div class="inputs-grid">
-              <label class="field" for="inp-P">
-                <span class="field-label-text">Applied Load, $P$</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="inp-P">Applied Load, $P$</label>
+                <div class="input-box">
                   <input type="number" id="inp-P" inputmode="decimal" value="4" step="0.5" min="0" max="500" />
-                  <span class="unit-tag">$\text{kN}$</span>
-                </span>
-              </label>
+                  <span class="unit-tag">kN</span>
+                </div>
+              </div>
 
-              <label class="field" for="inp-theta">
-                <span class="field-label-text">Load Angle, $\theta$</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="inp-theta">Load Angle, $\theta$</label>
+                <div class="input-box">
                   <input type="number" id="inp-theta" inputmode="decimal" value="45" step="1" min="0" max="90" />
-                  <span class="unit-tag">$\text{deg}$</span>
-                </span>
-              </label>
+                  <span class="unit-tag">deg</span>
+                </div>
+              </div>
 
-              <label class="field" for="inp-tau">
-                <span class="field-label-text">Allowable Shear, $\tau_{\text{allow}}$</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="inp-tau">Allowable Shear, $\tau_{\text{allow}}$</label>
+                <div class="input-box">
                   <input type="number" id="inp-tau" inputmode="decimal" value="40" step="1" min="1" max="500" />
-                  <span class="unit-tag">$\text{MPa}$</span>
-                </span>
-              </label>
+                  <span class="unit-tag">MPa</span>
+                </div>
+              </div>
 
-              <label class="field" for="inp-lec">
-                <span class="field-label-text">Span $EC$, $L_{EC}$</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="inp-lec">Span $EC$, $L_{EC}$</label>
+                <div class="input-box">
                   <input type="number" id="inp-lec" inputmode="decimal" value="1" step="0.1" min="0.1" max="10" />
-                  <span class="unit-tag">$\text{m}$</span>
-                </span>
-              </label>
+                  <span class="unit-tag">m</span>
+                </div>
+              </div>
 
-              <label class="field" for="inp-lcd">
-                <span class="field-label-text">Span $CD$, $L_{CD}$</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="inp-lcd">Span $CD$, $L_{CD}$</label>
+                <div class="input-box">
                   <input type="number" id="inp-lcd" inputmode="decimal" value="1.5" step="0.1" min="0.1" max="10" />
-                  <span class="unit-tag">$\text{m}$</span>
-                </span>
-              </label>
+                  <span class="unit-tag">m</span>
+                </div>
+              </div>
 
-              <label class="field" for="inp-hdb">
-                <span class="field-label-text">Height $DB$, $h_{DB}$</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="inp-hdb">Height $DB$, $h_{DB}$</label>
+                <div class="input-box">
                   <input type="number" id="inp-hdb" inputmode="decimal" value="1.5" step="0.1" min="0.1" max="10" />
-                  <span class="unit-tag">$\text{m}$</span>
-                </span>
-              </label>
+                  <span class="unit-tag">m</span>
+                </div>
+              </div>
 
-              <label class="field field-span" for="inp-hba">
-                <span class="field-label-text">Lower Height $BA$, $h_{BA}$</span>
-                <span class="input-box">
+              <div class="field field-span">
+                <label for="inp-hba">Lower Height $BA$, $h_{BA}$</label>
+                <div class="input-box">
                   <input type="number" id="inp-hba" inputmode="decimal" value="1.5" step="0.1" min="0.1" max="10" />
-                  <span class="unit-tag">$\text{m}$</span>
-                </span>
-              </label>
+                  <span class="unit-tag">m</span>
+                </div>
+              </div>
             </div>
           </div>
 
           <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
 
-          <p class="summary-callout">
-            $\textbf{Governing Shear Stress: } \tau_{\text{allow}} = \dfrac{V}{A} = \dfrac{V}{\frac{\pi}{4}d^2} \implies d = \sqrt{\dfrac{4V}{\pi\,\tau_{\text{allow}}}}.$
-          </p>
+          <div class="summary-callout">
+            <strong>Governing Shear Stress:</strong>
+            $$\tau_{\text{allow}} = \frac{V}{A} = \frac{V}{\frac{\pi}{4}d^2} \implies d = \sqrt{\frac{4V}{\pi\,\tau_{\text{allow}}}}$$
+          </div>
         </div>
-      </div>
+      </section>
 
       <!-- Lower Results Panel -->
-      <div class="results-panel" aria-live="polite">
-        <h3>Step-by-Step Equilibrium &amp; Pin Diameter Derivation</h3>
+      <section class="results-panel" aria-live="polite">
+        <div class="results-header">
+          <h3>Step-by-Step Equilibrium &amp; Pin Diameter Derivation</h3>
+          <span class="results-sub">Member FBDs, Shear Planes &amp; Required Diameters</span>
+        </div>
+
         <ol id="stepsList" class="steps-list"></ol>
 
         <div class="final-grid">
           <div class="result-box">
-            <span class="final-label">1. Strut Force ($F_{BC}$)</span>
-            <strong id="outFbc" class="final-value">$\text{—}$</strong>
-            <span id="outFbcSub" class="final-sub">$\text{—}$</span>
+            <span class="result-label">1. Strut Force ($F_{BC}$)</span>
+            <strong id="outFbc" class="result-value">&mdash;</strong>
+            <span id="outFbcSub" class="result-note">&mdash;</span>
           </div>
           <div class="result-box">
-            <span class="final-label">2. Pin $C$ Diameter ($d_C$)</span>
-            <strong id="outDc" class="final-value">$\text{—}$</strong>
-            <span id="outDcSub" class="final-sub">$\text{—}$</span>
+            <span class="result-label">2. Pin $C$ Diameter ($d_C$)</span>
+            <strong id="outDc" class="result-value">&mdash;</strong>
+            <span id="outDcSub" class="result-note">&mdash;</span>
           </div>
           <div class="result-box">
-            <span class="final-label">3. Pin $D$ Diameter ($d_D$)</span>
-            <strong id="outDd" class="final-value">$\text{—}$</strong>
-            <span id="outDdSub" class="final-sub">$\text{—}$</span>
+            <span class="result-label">3. Pin $D$ Diameter ($d_D$)</span>
+            <strong id="outDd" class="result-value">&mdash;</strong>
+            <span id="outDdSub" class="result-note">&mdash;</span>
           </div>
         </div>
-      </div>
+      </section>
     </section>
   </main>
 
@@ -569,7 +467,6 @@
       let selectedPart = "partPinD";
       let latestState = null;
 
-      // Zoom & pan state for SVG schematic
       let zoomLevel = 1;
       let panX = 0;
       let panY = 0;
@@ -599,7 +496,7 @@
         INPUT_KEYS.forEach((k) => {
           dom[k] = byId(`inp-${k}`);
         });
-        dom.presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
+        dom.presetBtns = Array.from(document.querySelectorAll(".preset-btn[data-preset]"));
         dom.interactiveParts = Array.from(document.querySelectorAll(".svg-interactive"));
         dom.finalGrid = document.querySelector(".final-grid");
       }
@@ -613,6 +510,7 @@
                 { left: "$$", right: "$$", display: true },
                 { left: "$", right: "$", display: false }
               ],
+              ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
               throwOnError: false
             });
           } else if (retriesLeft > 0) {
@@ -666,19 +564,27 @@
         });
       }
 
-      function buildStepLi(badgeText, badgeVariant, latexHtml) {
+      function buildStepLi(badgeText, badgeVariant, titleText, latexHtml) {
         const li = document.createElement("li");
         li.className = "step-card";
+
+        const head = document.createElement("div");
+        head.className = "step-head";
 
         const badge = document.createElement("span");
         badge.className = `step-badge ${badgeVariant === "yellow" ? "step-badge--yellow" : "step-badge--blue"}`;
         badge.textContent = badgeText;
 
-        const body = document.createElement("span");
-        body.className = "step-content";
+        const title = document.createElement("span");
+        title.className = "step-title";
+        title.textContent = titleText;
+
+        const body = document.createElement("div");
+        body.className = "step-body";
         body.innerHTML = latexHtml;
 
-        li.append(badge, body);
+        head.append(badge, title);
+        li.append(head, body);
         return li;
       }
 
@@ -924,35 +830,36 @@
           buildStepLi(
             "Step 1",
             "blue",
-            String.raw`$\textbf{FBD of Member } DCE\text{:} \quad \phi = \arctan\!\left(\dfrac{h_{DB}}{L_{CD}}\right) = \arctan\!\left(\dfrac{${fmt(v.hdb, 2)}}{${fmt(v.lcd, 2)}}\right) = ${fmt(phiDeg, 2)}^\circ$<br/>` +
-              String.raw`$\circlearrowleft +\sum M_E = 0:\quad D_y(${fmt(L, 2)}) - F_{BC}\sin ${fmt(phiDeg, 2)}^\circ (${fmt(v.lec, 2)}) = 0 \qquad (1)$<br/>` +
-              String.raw`$\xrightarrow{+} \sum F_x = 0:\quad F_{BC}\cos ${fmt(phiDeg, 2)}^\circ - D_x = 0 \implies D_x = F_{BC}\cos ${fmt(phiDeg, 2)}^\circ \qquad (2)$`
+            "FBD of Member DCE",
+            String.raw`$$\phi = \arctan\!\left(\frac{h_{DB}}{L_{CD}}\right) = \arctan\!\left(\frac{${fmt(v.hdb, 2)}}{${fmt(v.lcd, 2)}}\right) = ${fmt(phiDeg, 2)}^\circ$$` +
+              String.raw`$$\circlearrowleft +\sum M_E = 0:\quad D_y(${fmt(L, 2)}) - F_{BC}\sin ${fmt(phiDeg, 2)}^\circ (${fmt(v.lec, 2)}) = 0 \qquad (1)$$` +
+              String.raw`$$\xrightarrow{+} \sum F_x = 0:\quad F_{BC}\cos ${fmt(phiDeg, 2)}^\circ - D_x = 0 \implies D_x = F_{BC}\cos ${fmt(phiDeg, 2)}^\circ \qquad (2)$$`
           ),
           buildStepLi(
             "Step 2",
             "yellow",
-            String.raw`$\textbf{FBD of Member } ABD\text{:} \quad \circlearrowleft +\sum M_A = 0:\quad ${fmt(v.P, 2)}\cos ${fmt(v.theta, 1)}^\circ (${fmt(H, 2)}) + F_{BC}\cos ${fmt(phiDeg, 2)}^\circ (${fmt(v.hba, 2)}) - D_x(${fmt(H, 2)}) = 0 \qquad (3)$<br/>` +
-              String.raw`$\text{Solving Eqs. (2) and (3):} \quad F_{BC} = ${fmt(Fbc, 2)}\,\text{kN},\quad D_x = ${fmt(Dx, 3)}\,\text{kN}$<br/>` +
-              String.raw`$\text{Substituting } F_{BC} \text{ into Eq. (1):} \quad D_y = ${fmt(Dy, 3)}\,\text{kN}$`
+            "FBD of Member ABD & Equilibrium",
+            String.raw`$$\circlearrowleft +\sum M_A = 0:\quad ${fmt(v.P, 2)}\cos ${fmt(v.theta, 1)}^\circ (${fmt(H, 2)}) + F_{BC}\cos ${fmt(phiDeg, 2)}^\circ (${fmt(v.hba, 2)}) - D_x(${fmt(H, 2)}) = 0 \qquad (3)$$` +
+              String.raw`$$F_{BC} = ${fmt(Fbc, 2)}\,\text{kN},\quad D_x = ${fmt(Dx, 3)}\,\text{kN},\quad D_y = ${fmt(Dy, 3)}\,\text{kN}$$`
           ),
           buildStepLi(
             "Step 3",
             "blue",
-            String.raw`$\textbf{Resultant Force on Pin } D \text{ \&amp; Pin Shear Forces:}$<br/>` +
-              String.raw`$F_D = \sqrt{D_x^2 + D_y^2} = \sqrt{${fmt(Dx, 3)}^2 + ${fmt(Dy, 3)}^2} = ${fmt(Fd, 3)}\,\text{kN}$<br/>` +
-              String.raw`$V_C = \dfrac{F_{BC}}{2} = \dfrac{${fmt(Math.abs(Fbc), 2)}}{2} = ${fmt(Vc, 2)}\,\text{kN} \;\text{(double shear)},\qquad V_D = F_D = ${fmt(Vd, 3)}\,\text{kN} \;\text{(single shear)}$`
+            "Resultant Force on Pin D & Shear Forces",
+            String.raw`$$F_D = \sqrt{D_x^2 + D_y^2} = \sqrt{${fmt(Dx, 3)}^2 + ${fmt(Dy, 3)}^2} = ${fmt(Fd, 3)}\,\text{kN}$$` +
+              String.raw`$$V_C = \frac{F_{BC}}{2} = ${fmt(Vc, 2)}\,\text{kN} \;\text{(double shear)},\qquad V_D = F_D = ${fmt(Vd, 3)}\,\text{kN} \;\text{(single shear)}$$`
           ),
           buildStepLi(
             "Step 4",
             "yellow",
-            String.raw`$\textbf{Required Diameter for Pin } C \text{ (Double Shear):}$<br/>` +
-              String.raw`$\tau_{\text{allow}} = \dfrac{V_C}{A_C} \implies ${fmt(v.tau, 1)}(10^6) = \dfrac{${fmt(Vc, 2)}(10^3)}{\frac{\pi}{4}\,d_C^2} \implies d_C = ${fmt(dcM, 5)}\,\text{m} = ${fmt(dcMm, 1)}\,\text{mm}$`
+            "Required Diameter for Pin C (Double Shear)",
+            String.raw`$$\tau_{\text{allow}} = \frac{V_C}{A_C} \implies ${fmt(v.tau, 1)}(10^6) = \frac{${fmt(Vc, 2)}(10^3)}{\frac{\pi}{4}\,d_C^2} \implies d_C = ${fmt(dcM, 5)}\,\text{m} = ${fmt(dcMm, 1)}\,\text{mm}$$`
           ),
           buildStepLi(
             "Step 5",
             "blue",
-            String.raw`$\textbf{Required Diameter for Pin } D \text{ (Single Shear):}$<br/>` +
-              String.raw`$\tau_{\text{allow}} = \dfrac{V_D}{A_D} \implies ${fmt(v.tau, 1)}(10^6) = \dfrac{${fmt(Vd, 3)}(10^3)}{\frac{\pi}{4}\,d_D^2} \implies d_D = ${fmt(ddM, 5)}\,\text{m} = ${fmt(ddMm, 1)}\,\text{mm}$`
+            "Required Diameter for Pin D (Single Shear)",
+            String.raw`$$\tau_{\text{allow}} = \frac{V_D}{A_D} \implies ${fmt(v.tau, 1)}(10^6) = \frac{${fmt(Vd, 3)}(10^3)}{\frac{\pi}{4}\,d_D^2} \implies d_D = ${fmt(ddM, 5)}\,\text{m} = ${fmt(ddMm, 1)}\,\text{mm}$$`
           )
         ];
 
@@ -1026,6 +933,7 @@
             if (!tooltip || !el.dataset.tip) return;
             tooltip.textContent = el.dataset.tip;
             tooltip.classList.add("is-visible");
+            tooltip.setAttribute("aria-hidden", "false");
           });
 
           el.addEventListener("pointermove", (e) => {
@@ -1038,20 +946,25 @@
           });
 
           el.addEventListener("pointerleave", () => {
-            if (tooltip) tooltip.classList.remove("is-visible");
+            if (tooltip) {
+              tooltip.classList.remove("is-visible");
+              tooltip.setAttribute("aria-hidden", "true");
+            }
           });
         });
 
         dom.toggleDimsBtn.addEventListener("click", () => {
           const next = dom.toggleDimsBtn.getAttribute("aria-pressed") !== "true";
           dom.toggleDimsBtn.setAttribute("aria-pressed", String(next));
-          dom.dimsLayer.style.display = next ? "" : "none";
+          dom.toggleDimsBtn.classList.toggle("is-active", next);
+          dom.dimsLayer.classList.toggle("layer-hidden", !next);
         });
 
         dom.toggleForcesBtn.addEventListener("click", () => {
           const next = dom.toggleForcesBtn.getAttribute("aria-pressed") !== "true";
           dom.toggleForcesBtn.setAttribute("aria-pressed", String(next));
-          dom.partLoadP.style.display = next ? "" : "none";
+          dom.toggleForcesBtn.classList.toggle("is-active", next);
+          dom.partLoadP.classList.toggle("layer-hidden", !next);
         });
 
         dom.resetSelectionBtn.addEventListener("click", () => selectPart(""));
