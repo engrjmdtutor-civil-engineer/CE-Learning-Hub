@@ -24,7 +24,7 @@
       --surface: #ffffff;
       --border: #cbd5e1;
       --text-main: #0f172a;
-      --text-muted: #334155;
+      --text-muted: #475569;
       --danger: #b91c1c;
       --danger-bg: #fef2f2;
       --radius-lg: 12px;
@@ -46,7 +46,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -95,23 +95,22 @@
 
     .topic-pill {
       display: inline-block;
-      background: rgba(250, 204, 21, 0.18);
+      background: rgba(250, 204, 21, 0.16);
       color: var(--yellow-accent);
-      border: 1px solid rgba(250, 204, 21, 0.5);
-      font-size: 0.76rem;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 2px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
       margin-bottom: 4px;
     }
 
     .site-header h1 {
       margin: 0;
-      font-size: clamp(1.12rem, 2.2vw, 1.48rem);
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
       font-weight: 700;
-      letter-spacing: -0.01em;
       line-height: 1.25;
       color: #ffffff;
     }
@@ -120,12 +119,12 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       padding: 9px 15px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -173,7 +172,6 @@
     .problem-banner h2 {
       margin: 0;
       font-size: 1.25rem;
-      letter-spacing: -0.01em;
       color: var(--navy-dark);
     }
 
@@ -185,9 +183,9 @@
 
     .source-tag,
     .convention-tag {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
@@ -206,8 +204,8 @@
     .problem-statement {
       margin: 0;
       color: var(--text-main);
-      font-size: 0.98rem;
-      line-height: 1.68;
+      font-size: 0.97rem;
+      line-height: 1.65;
     }
 
     .upper-grid {
@@ -243,15 +241,13 @@
 
     .schematic-title-group h3 {
       margin: 0;
-      font-size: 1.06rem;
-      letter-spacing: -0.005em;
+      font-size: 1.04rem;
       color: var(--navy-dark);
     }
 
     .schematic-hint {
-      margin: 3px 0 0;
-      font-size: 0.85rem;
-      line-height: 1.45;
+      margin: 2px 0 0;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
@@ -261,7 +257,7 @@
       border: 1px solid var(--border);
       border-radius: 7px;
       padding: 6px 12px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -297,8 +293,8 @@
       color: var(--navy-dark);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 0.8rem;
+      padding: 4px 10px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -310,7 +306,7 @@
     }
 
     .layer-pill[aria-pressed="false"] {
-      opacity: 0.78;
+      opacity: 0.65;
     }
 
     .swatch {
@@ -332,7 +328,7 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 4px 9px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       cursor: pointer;
@@ -413,11 +409,11 @@
       color: #ffffff;
       border: 1px solid var(--yellow-accent);
       border-radius: 7px;
-      padding: 7px 11px;
-      font-size: 0.82rem;
+      padding: 6px 10px;
+      font-size: 0.79rem;
       font-weight: 600;
-      line-height: 1.4;
-      max-width: 280px;
+      line-height: 1.35;
+      max-width: 270px;
       box-shadow: 0 8px 18px rgba(10, 25, 47, 0.25);
       opacity: 0;
       transform: translateY(4px);
@@ -434,17 +430,15 @@
       border: 1px solid #bfdbfe;
       border-left: 4px solid var(--blue-accent);
       border-radius: 7px;
-      padding: 11px 14px;
-      font-size: 0.89rem;
-      line-height: 1.55;
+      padding: 10px 12px;
+      font-size: 0.86rem;
       color: var(--navy-dark);
-      min-height: 46px;
+      min-height: 44px;
     }
 
     .diagram-caption {
       margin: 0;
-      font-size: 0.83rem;
-      line-height: 1.5;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
@@ -457,7 +451,7 @@
     }
 
     .section-kicker {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -478,7 +472,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 12px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -507,7 +501,7 @@
     }
 
     .field label {
-      font-size: 0.86rem;
+      font-size: 0.83rem;
       font-weight: 700;
       color: var(--navy-dark);
     }
@@ -531,7 +525,7 @@
       min-width: 0;
       border: 0;
       padding: 9px 10px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: var(--text-main);
@@ -549,7 +543,7 @@
       background: #f1f5f9;
       border-left: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -561,10 +555,9 @@
       border: 1px solid #fecaca;
       border-left: 4px solid var(--danger);
       border-radius: 8px;
-      padding: 10px 13px;
-      font-size: 0.88rem;
+      padding: 10px 12px;
+      font-size: 0.86rem;
       font-weight: 600;
-      line-height: 1.5;
     }
 
     .validation-box.is-visible {
@@ -576,16 +569,16 @@
       border: 1px solid #fde047;
       border-left: 4px solid var(--yellow-alt);
       border-radius: 8px;
-      padding: 13px 15px;
-      font-size: 0.89rem;
+      padding: 12px 14px;
+      font-size: 0.86rem;
       color: var(--navy-dark);
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
     .summary-callout strong {
       display: block;
       margin-bottom: 4px;
-      font-size: 0.91rem;
+      font-size: 0.88rem;
     }
 
     /* Results */
@@ -608,13 +601,12 @@
 
     .results-header h3 {
       margin: 0;
-      font-size: 1.18rem;
-      letter-spacing: -0.01em;
+      font-size: 1.15rem;
       color: var(--navy-dark);
     }
 
     .results-sub {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -642,11 +634,11 @@
     }
 
     .step-badge {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -663,14 +655,14 @@
 
     .step-title {
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--navy-dark);
     }
 
     .step-body {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text-main);
-      line-height: 1.68;
+      line-height: 1.65;
       overflow-x: auto;
     }
 
@@ -694,13 +686,13 @@
     }
 
     .result-label {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      color: #e2e8f0;
+      color: #cbd5e1;
     }
 
     .result-value {
-      font-size: clamp(1.38rem, 2.2vw, 1.72rem);
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
       font-weight: 800;
       color: var(--yellow-accent);
       font-variant-numeric: tabular-nums;
@@ -708,8 +700,8 @@
     }
 
     .result-note {
-      font-size: 0.85rem;
-      color: #f1f5f9;
+      font-size: 0.82rem;
+      color: #e2e8f0;
       font-variant-numeric: tabular-nums;
     }
 
@@ -766,7 +758,7 @@
         </div>
       </div>
       <p class="problem-statement">
-        An aluminum post ($E_{\text{al}} = 10 \times 10^3\text{ ksi}$) with a concentric brass core ($E_{\text{br}} = 15 \times 10^3\text{ ksi}$) carries an axial compressive load $P = 9\text{ kip}$ through a rigid cap. Given outer radius $r_{\text{o}} = 2\text{ in.}$, core radius $r_{\text{i}} = 1\text{ in.}$, and height $L = 1.5\text{ ft}$, find the average normal stress in each material.
+        An aluminum post ($E_{\text{al}} = 10 \times 10^3\text{ ksi}$) is reinforced with a concentric brass core ($E_{\text{br}} = 15 \times 10^3\text{ ksi}$) and supports an axial compressive load $P = 9\text{ kip}$ applied through a rigid cap. Given outer radius $r_{\text{o}} = 2\text{ in.}$, core radius $r_{\text{i}} = 1\text{ in.}$, and height $L = 1.5\text{ ft}$, determine the average normal stress in the aluminum and the brass.
       </p>
     </section>
 
@@ -776,7 +768,7 @@
         <div class="schematic-header">
           <div class="schematic-title-group">
             <h3>Composite Post Elevation, Cross-Section &amp; Base Reactions</h3>
-            <p class="schematic-hint">Hover for live stresses, click or focus to lock, drag to pan, scroll to zoom.</p>
+            <p class="schematic-hint">Hover for live stresses, click or focus a part to lock, drag to pan, scroll to zoom.</p>
           </div>
           <button type="button" class="btn-clear" id="resetSelectionBtn">Clear Highlight</button>
         </div>
@@ -872,7 +864,6 @@
 
               <!-- Post Layer -->
               <g id="layer-post" filter="url(#softShadow)">
-                <!-- Subtle ground contact shadow -->
                 <ellipse cx="200" cy="314" rx="94" ry="4" fill="#0a192f" opacity="0.24" />
 
                 <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="aluShell" aria-label="Aluminum Shell">
@@ -922,8 +913,8 @@
 
               <!-- Dimensions Layer -->
               <g id="layer-dims">
-                <line x1="308" y1="114" x2="348" y2="114" stroke="#334155" stroke-width="1.1" stroke-dasharray="2 2" />
-                <line x1="308" y1="314" x2="348" y2="314" stroke="#334155" stroke-width="1.1" stroke-dasharray="2 2" />
+                <line x1="308" y1="114" x2="348" y2="114" stroke="#475569" stroke-width="1.1" stroke-dasharray="2 2" />
+                <line x1="308" y1="314" x2="348" y2="314" stroke="#475569" stroke-width="1.1" stroke-dasharray="2 2" />
                 <line x1="336" y1="118" x2="336" y2="310" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
                 <text id="dimHeightText" x="346" y="218" font-size="12" font-weight="800" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan> = 1.50 ft</text>
               </g>
@@ -950,7 +941,7 @@
 
                 <rect x="436" y="276" width="204" height="98" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
                 <text id="svgSigmaAl" x="448" y="304" font-size="12.5" font-weight="800" fill="#0f2942"><tspan class="svg-var">&#963;</tspan><tspan class="svg-sub" dy="2.5">al</tspan><tspan dy="-2.5"> = 0.637 ksi</tspan></text>
-                <text id="svgSigmaBr" x="448" y="330" font-size="12.5" font-weight="800" fill="#92400e"><tspan class="svg-var">&#963;</tspan><tspan class="svg-sub" dy="2.5">br</tspan><tspan dy="-2.5"> = 0.955 ksi</tspan></text>
+                <text id="svgSigmaBr" x="448" y="330" font-size="12.5" font-weight="800" fill="#b45309"><tspan class="svg-var">&#963;</tspan><tspan class="svg-sub" dy="2.5">br</tspan><tspan dy="-2.5"> = 0.955 ksi</tspan></text>
                 <text id="svgDelta" x="448" y="356" font-size="12" font-weight="700" fill="#1e40af"><tspan class="svg-var">&#948;</tspan> = 0.001146 in.</text>
               </g>
             </g>
@@ -958,10 +949,10 @@
         </div>
 
         <div class="schematic-callout" id="schematicCallout" role="status" aria-live="polite">
-          <strong>Compatibility Summary:</strong> Equal axial shortening ($\delta_{\text{al}} = \delta_{\text{br}}$) governs load sharing based on stiffness ratio $EA/L$ and area.
+          <strong>Compatibility Summary:</strong> Because the rigid cap enforces equal axial shortening ($\delta_{\text{al}} = \delta_{\text{br}}$), load sharing depends on both stiffness ratio $E A / L$ and area geometry.
         </div>
         <p class="diagram-caption">
-          Scroll to zoom at cursor, drag to pan, double-click or press Esc to reset, and toggle layers above.
+          Tip: Scroll to zoom around cursor; drag to pan; double-click empty canvas or press Esc to reset; toggle layer pills to inspect geometry or stress readouts.
         </p>
       </div>
 
@@ -1077,6 +1068,7 @@
       const SVG_W = 680;
       const SVG_H = 410;
       const EPS = 1e-9;
+      const SVG_NS = "http://www.w3.org/2000/svg";
       const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
 
       const PRESETS = {
@@ -1122,6 +1114,13 @@
         svgDelta: document.getElementById("svgDelta")
       };
 
+      const layerElements = new Map(
+        Array.from(document.querySelectorAll(".layer-pill")).map((pill) => {
+          const id = pill.getAttribute("data-layer");
+          return [id, document.getElementById(id)];
+        })
+      );
+
       const KATEX_OPTIONS = {
         delimiters: [
           { left: "$$", right: "$$", display: true },
@@ -1138,6 +1137,10 @@
         if (typeof window.renderMathInElement === "function" && root) {
           window.renderMathInElement(root, KATEX_OPTIONS);
         }
+      }
+
+      function renderMathBatch(elements) {
+        elements.forEach((el) => renderMath(el));
       }
 
       function scheduleMathHydration() {
@@ -1171,7 +1174,7 @@
       document.querySelectorAll(".layer-pill").forEach((pill) => {
         pill.addEventListener("click", () => {
           const targetId = pill.getAttribute("data-layer");
-          const targetEl = document.getElementById(targetId);
+          const targetEl = layerElements.get(targetId);
           const nextPressed = pill.getAttribute("aria-pressed") !== "true";
           pill.setAttribute("aria-pressed", String(nextPressed));
           if (targetEl) {
@@ -1192,24 +1195,26 @@
       const zoomResetBtn = document.getElementById("zoomResetBtn");
       let zoomScale = 1, panX = 0, panY = 0, isPanning = false, panStartX = 0, panStartY = 0;
 
-      function clampPan() {
+      function applyTransform() {
         const marginX = SVG_W * 0.65 * zoomScale;
         const marginY = SVG_H * 0.65 * zoomScale;
         panX = Math.min(marginX, Math.max(-marginX, panX));
         panY = Math.min(marginY, Math.max(-marginY, panY));
-      }
-
-      function applyTransform() {
-        clampPan();
         panZoomGroup.setAttribute("transform", `translate(${panX.toFixed(1)}, ${panY.toFixed(1)}) scale(${zoomScale.toFixed(3)})`);
         zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+      }
+
+      function resetView() {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        applyTransform();
       }
 
       function setZoom(nextScale, anchorX = SVG_W / 2, anchorY = SVG_H / 2) {
         const clamped = Math.min(2.4, Math.max(0.65, nextScale));
         if (Math.abs(clamped - 1) < 0.02) {
-          zoomScale = 1; panX = 0; panY = 0;
-          applyTransform();
+          resetView();
           return;
         }
         const ratio = clamped / zoomScale;
@@ -1221,7 +1226,7 @@
 
       document.getElementById("zoomInBtn").addEventListener("click", () => setZoom(zoomScale + 0.15));
       document.getElementById("zoomOutBtn").addEventListener("click", () => setZoom(zoomScale - 0.15));
-      zoomResetBtn.addEventListener("click", () => { zoomScale = 1; panX = 0; panY = 0; applyTransform(); });
+      zoomResetBtn.addEventListener("click", resetView);
 
       svgViewport.addEventListener("wheel", (e) => {
         e.preventDefault();
@@ -1232,16 +1237,14 @@
       }, { passive: false });
 
       svgViewport.addEventListener("dblclick", (e) => {
-        if (e.target.closest(".svg-interactive")) return;
-        zoomScale = 1; panX = 0; panY = 0; applyTransform();
+        if (!e.target.closest(".svg-interactive")) resetView();
       });
 
       svgViewport.addEventListener("pointerdown", (e) => {
         if (e.target.closest(".svg-interactive")) return;
         hideTooltip();
         isPanning = true;
-        const rect = svgViewport.getBoundingClientRect();
-        const scale = SVG_W / rect.width;
+        const scale = SVG_W / svgViewport.getBoundingClientRect().width;
         panStartX = e.clientX * scale - panX;
         panStartY = e.clientY * scale - panY;
         svgViewport.classList.add("is-panning");
@@ -1250,8 +1253,7 @@
 
       svgViewport.addEventListener("pointermove", (e) => {
         if (!isPanning) return;
-        const rect = svgViewport.getBoundingClientRect();
-        const scale = SVG_W / rect.width;
+        const scale = SVG_W / svgViewport.getBoundingClientRect().width;
         panX = e.clientX * scale - panStartX;
         panY = e.clientY * scale - panStartY;
         applyTransform();
@@ -1270,14 +1272,14 @@
       function getPartDetails(partId) {
         if (!latestState) {
           return {
-            tip: "Enter positive values for geometry and moduli.",
-            callout: "<strong>Input Error:</strong> Review the validation message above."
+            tip: "Enter valid positive geometry and moduli.",
+            callout: "<strong>Invalid Input:</strong> Check validation message above."
           };
         }
         const s = latestState;
         const details = {
           aluShell: {
-            tip: `Aluminum: A_al = ${s.Aal.toFixed(2)} in², F_al = ${s.Fal.toFixed(2)} kip, σ_al = ${s.sigmaAl.toFixed(3)} ksi`,
+            tip: `Aluminum Shell: A_al = ${s.Aal.toFixed(2)} in², F_al = ${s.Fal.toFixed(2)} kip, σ_al = ${s.sigmaAl.toFixed(3)} ksi`,
             callout: `<strong>Aluminum Shell:</strong> $A_{\\text{al}} = ${s.Aal.toFixed(2)}\\text{ in}^2$, $F_{\\text{al}} = ${s.Fal.toFixed(2)}\\text{ kip}$, $\\sigma_{\\text{al}} = ${s.sigmaAl.toFixed(3)}\\text{ ksi}$ (compression).`
           },
           brassCore: {
@@ -1285,16 +1287,16 @@
             callout: `<strong>Brass Core:</strong> $A_{\\text{br}} = ${s.Abr.toFixed(2)}\\text{ in}^2$, $F_{\\text{br}} = ${s.Fbr.toFixed(2)}\\text{ kip}$, $\\sigma_{\\text{br}} = ${s.sigmaBr.toFixed(3)}\\text{ ksi}$ (compression).`
           },
           loadP: {
-            tip: `Applied Load P = ${s.P.toFixed(2)} kip (downward on cap)`,
-            callout: `<strong>Cap Load:</strong> $P = ${s.P.toFixed(2)}\\text{ kip}$ splits into $F_{\\text{al}} = ${s.Fal.toFixed(2)}\\text{ kip}$ and $F_{\\text{br}} = ${s.Fbr.toFixed(2)}\\text{ kip}$ with shortening $\\delta = ${s.delta.toFixed(6)}\\text{ in.}$.`
+            tip: `Applied Load P = ${s.P.toFixed(2)} kip (downward on rigid cap)`,
+            callout: `<strong>Rigid Cap Load:</strong> $P = ${s.P.toFixed(2)}\\text{ kip}$ distributes into $F_{\\text{al}} = ${s.Fal.toFixed(2)}\\text{ kip}$ and $F_{\\text{br}} = ${s.Fbr.toFixed(2)}\\text{ kip}$ with equal shortening $\\delta = ${s.delta.toFixed(6)}\\text{ in.}$.`
           },
           reactions: {
-            tip: `Reactions: F_al = ${s.Fal.toFixed(2)} kip, F_br = ${s.Fbr.toFixed(2)} kip`,
+            tip: `Base Reactions: F_al = ${s.Fal.toFixed(2)} kip, F_br = ${s.Fbr.toFixed(2)} kip`,
             callout: `<strong>Base Equilibrium:</strong> $F_{\\text{al}} + F_{\\text{br}} = ${s.Fal.toFixed(2)} + ${s.Fbr.toFixed(2)} = ${s.P.toFixed(2)}\\text{ kip}$.`
           },
           crossSection: {
             tip: `Stiffness ratio = ${s.ratio.toFixed(2)} | δ = ${s.delta.toFixed(6)} in.`,
-            callout: `<strong>Compatibility Ratio:</strong> $\\dfrac{A_{\\text{al}} E_{\\text{al}}}{A_{\\text{br}} E_{\\text{br}}} = ${s.ratio.toFixed(2)}$${s.forceRatio !== null ? `, so $F_{\\text{al}} / F_{\\text{br}} = ${s.forceRatio.toFixed(2)}$` : " (zero load)"}.`
+            callout: `<strong>Compatibility Ratio:</strong> $\\dfrac{A_{\\text{al}} E_{\\text{al}}}{A_{\\text{br}} E_{\\text{br}}} = ${s.ratio.toFixed(2)}$${s.forceRatio !== null ? `, so $F_{\\text{al}} / F_{\\text{br}} = ${s.forceRatio.toFixed(2)}$` : " (no applied load)"}.`
           }
         };
         return details[partId] || details.crossSection;
@@ -1303,12 +1305,9 @@
       const interactiveEls = Array.from(document.querySelectorAll(".svg-interactive"));
 
       function updateCallout(partId) {
-        if (!partId) {
-          schematicCallout.innerHTML = "<strong>Compatibility Summary:</strong> Equal axial shortening ($\\delta_{\\text{al}} = \\delta_{\\text{br}}$) governs load sharing based on stiffness ratio $EA/L$ and area.";
-          renderMath(schematicCallout);
-          return;
-        }
-        schematicCallout.innerHTML = getPartDetails(partId).callout;
+        schematicCallout.innerHTML = partId
+          ? getPartDetails(partId).callout
+          : "<strong>Compatibility Summary:</strong> Because the rigid cap enforces equal axial shortening ($\\delta_{\\text{al}} = \\delta_{\\text{br}}$), load sharing depends on both stiffness ratio $EA/L$ and area geometry.";
         renderMath(schematicCallout);
       }
 
@@ -1372,39 +1371,32 @@
       });
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          clearActivePart();
-        }
+        if (e.key === "Escape") clearActivePart();
       });
 
       document.getElementById("resetSelectionBtn").addEventListener("click", clearActivePart);
 
-      function setSvgSymbolValue(el, symbol, sub, valueText) {
+      function setSvgText(el, symbol, valueText, sub = null) {
         if (!el) return;
-        el.textContent = "";
-        const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        const tVar = document.createElementNS(SVG_NS, "tspan");
         tVar.setAttribute("class", "svg-var");
         tVar.textContent = symbol;
 
-        const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-        tSub.setAttribute("class", "svg-sub");
-        tSub.setAttribute("dy", "2.5");
-        tSub.textContent = sub;
+        const nodes = [tVar];
+        if (sub !== null) {
+          const tSub = document.createElementNS(SVG_NS, "tspan");
+          tSub.setAttribute("class", "svg-sub");
+          tSub.setAttribute("dy", "2.5");
+          tSub.textContent = sub;
 
-        const tVal = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-        tVal.setAttribute("dy", "-2.5");
-        tVal.textContent = ` ${valueText}`;
-
-        el.append(tVar, tSub, tVal);
-      }
-
-      function setSvgPlainSymbolValue(el, symbol, valueText) {
-        if (!el) return;
-        el.textContent = "";
-        const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-        tVar.setAttribute("class", "svg-var");
-        tVar.textContent = symbol;
-        el.append(tVar, document.createTextNode(` = ${valueText}`));
+          const tVal = document.createElementNS(SVG_NS, "tspan");
+          tVal.setAttribute("dy", "-2.5");
+          tVal.textContent = ` ${valueText}`;
+          nodes.push(tSub, tVal);
+        } else {
+          nodes.push(document.createTextNode(` = ${valueText}`));
+        }
+        el.replaceChildren(...nodes);
       }
 
       function updateSvg(state) {
@@ -1414,18 +1406,18 @@
         svgRefs.outerCircle.setAttribute("r", rOuterPx.toFixed(1));
         svgRefs.innerCircle.setAttribute("r", rInnerPx.toFixed(1));
         svgRefs.outerRadLabel.setAttribute("x", (538 + rOuterPx / 2).toFixed(1));
-        setSvgSymbolValue(svgRefs.outerRadLabel, "r", "o", `= ${state.ro.toFixed(2)} in.`);
+        setSvgText(svgRefs.outerRadLabel, "r", `= ${state.ro.toFixed(2)} in.`, "o");
         svgRefs.innerRadLabel.setAttribute("x", (538 - rInnerPx / 2).toFixed(1));
-        setSvgSymbolValue(svgRefs.innerRadLabel, "r", "i", `= ${state.ri.toFixed(2)} in.`);
+        setSvgText(svgRefs.innerRadLabel, "r", `= ${state.ri.toFixed(2)} in.`, "i");
 
-        setSvgPlainSymbolValue(svgRefs.loadLabel, "P", `${state.P.toFixed(1)} kip`);
-        setSvgSymbolValue(svgRefs.reactAlText, "F", "al", `= ${state.Fal.toFixed(2)} kip`);
-        setSvgSymbolValue(svgRefs.reactBrText, "F", "br", `= ${state.Fbr.toFixed(2)} kip`);
-        setSvgPlainSymbolValue(svgRefs.dimHeightText, "L", `${state.L.toFixed(2)} ft`);
+        setSvgText(svgRefs.loadLabel, "P", `${state.P.toFixed(1)} kip`);
+        setSvgText(svgRefs.reactAlText, "F", `= ${state.Fal.toFixed(2)} kip`, "al");
+        setSvgText(svgRefs.reactBrText, "F", `= ${state.Fbr.toFixed(2)} kip`, "br");
+        setSvgText(svgRefs.dimHeightText, "L", `${state.L.toFixed(2)} ft`);
 
-        setSvgSymbolValue(svgRefs.svgSigmaAl, "\u03c3", "al", `= ${state.sigmaAl.toFixed(3)} ksi`);
-        setSvgSymbolValue(svgRefs.svgSigmaBr, "\u03c3", "br", `= ${state.sigmaBr.toFixed(3)} ksi`);
-        setSvgPlainSymbolValue(svgRefs.svgDelta, "\u03b4", `${state.delta.toFixed(6)} in.`);
+        setSvgText(svgRefs.svgSigmaAl, "\u03c3", `= ${state.sigmaAl.toFixed(3)} ksi`, "al");
+        setSvgText(svgRefs.svgSigmaBr, "\u03c3", `= ${state.sigmaBr.toFixed(3)} ksi`, "br");
+        setSvgText(svgRefs.svgDelta, "\u03b4", `${state.delta.toFixed(6)} in.`);
       }
 
       function failValidation(msg) {
@@ -1435,11 +1427,11 @@
         latestState = null;
         stepsList.innerHTML = "";
         resSigmaAl.textContent = "—";
-        resFalNote.textContent = "Waiting for valid input";
+        resFalNote.textContent = "Awaiting valid input";
         resSigmaBr.textContent = "—";
-        resFbrNote.textContent = "Waiting for valid input";
+        resFbrNote.textContent = "Awaiting valid input";
         resDelta.textContent = "—";
-        resRatioNote.textContent = "Waiting for valid input";
+        resRatioNote.textContent = "Awaiting valid input";
         updateCallout(activePartId);
       }
 
@@ -1452,15 +1444,15 @@
         const Ebr = parseFloat(inputs.Ebr.value);
 
         if ([P, L, ro, ri, Eal, Ebr].some((v) => !Number.isFinite(v))) {
-          failValidation("Enter valid numbers for every parameter.");
+          failValidation("Enter valid numeric values for all parameters.");
           return;
         }
         if (P < 0 || L <= 0 || ro <= 0 || ri <= 0 || Eal <= 0 || Ebr <= 0) {
-          failValidation("Load P must be ≥ 0; lengths, radii, and moduli must be > 0.");
+          failValidation("Load P must be non-negative; lengths, radii, and elastic moduli must be positive.");
           return;
         }
         if (ri >= ro) {
-          failValidation("Core radius $r_{\\text{i}}$ must be smaller than outer radius $r_{\\text{o}}$.");
+          failValidation("Core radius $r_{\\text{i}}$ must be strictly less than outer radius $r_{\\text{o}}$.");
           return;
         }
 
@@ -1493,9 +1485,7 @@
         updateSvg(latestState);
         if (activePartId) updateCallout(activePartId);
 
-        const compatLine = P > EPS
-          ? `$$\\delta_{\\text{al}} = \\delta_{\\text{br}} \\implies \\frac{F_{\\text{al}}}{F_{\\text{br}}} = \\frac{A_{\\text{al}} E_{\\text{al}}}{A_{\\text{br}} E_{\\text{br}}} = ${stiffRatio.toFixed(3)}$$`
-          : `$$\\delta_{\\text{al}} = \\delta_{\\text{br}} \\implies \\frac{A_{\\text{al}} E_{\\text{al}}}{A_{\\text{br}} E_{\\text{br}}} = ${stiffRatio.toFixed(3)}$$`;
+        const compatLine = `$$\\delta_{\\text{al}} = \\delta_{\\text{br}} \\implies ${P > EPS ? "\\frac{F_{\\text{al}}}{F_{\\text{br}}} = " : ""}\\frac{A_{\\text{al}} E_{\\text{al}}}{A_{\\text{br}} E_{\\text{br}}} = ${stiffRatio.toFixed(3)}$$`;
 
         stepsList.innerHTML = String.raw`
           <article class="step-card">
@@ -1535,7 +1525,7 @@
           <article class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--yellow">Step 4</span>
-              <span class="step-title">Sign &amp; Equilibrium Check</span>
+              <span class="step-title">Sign &amp; Equilibrium Verification</span>
             </div>
             <div class="step-body">
               $$F_{\text{al}} + F_{\text{br}} - P = ${Fal.toFixed(3)} + ${Fbr.toFixed(3)} - ${P.toFixed(3)} = 0\text{ kip}$$
@@ -1551,17 +1541,11 @@
         resFbrNote.innerHTML = `$F_{\\text{br}} = ${Fbr.toFixed(2)}\\text{ kip}$ (Compression)`;
 
         resDelta.textContent = `${delta.toFixed(6)} in.`;
-        if (forceRatio !== null) {
-          resRatioNote.innerHTML = `$F_{\\text{al}} / F_{\\text{br}} = ${forceRatio.toFixed(2)}$`;
-        } else {
-          resRatioNote.innerHTML = `Zero load: $F_{\\text{al}} = F_{\\text{br}} = 0$`;
-        }
+        resRatioNote.innerHTML = forceRatio !== null
+          ? `$F_{\\text{al}} / F_{\\text{br}} = ${forceRatio.toFixed(2)}$`
+          : `No applied load: $F_{\\text{al}} = F_{\\text{br}} = 0$`;
 
-        renderMath(stepsList);
-        renderMath(resFalNote);
-        renderMath(resFbrNote);
-        renderMath(resRatioNote);
-        renderMath(controlsPanel);
+        renderMathBatch([stepsList, resFalNote, resFbrNote, resRatioNote, controlsPanel]);
       }
 
       presetButtons.forEach((btn) => {
@@ -1600,8 +1584,6 @@
       } else {
         init();
       }
-
-      window.addEventListener("load", () => renderMath(document.body));
     })();
   </script>
 </body>
