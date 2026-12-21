@@ -145,8 +145,11 @@ html[data-solver] :is(.site-header, .hub-header) {
   min-height: var(--header-min-h);
   display: flex;
   align-items: center;
-  background: var(--grad-header), url("assets/home-bg") center / cover no-repeat;
-  background-blend-mode: normal, normal;
+  background:
+    linear-gradient(90deg, rgba(6, 15, 28, 0.96) 0%, rgba(10, 22, 39, 0.92) 52%, rgba(15, 41, 66, 0.9) 100%),
+    var(--grad-header),
+    url("assets/home-bg") center / cover no-repeat;
+  background-blend-mode: normal, normal, normal;
   color: #f3f6fa;
   padding: var(--header-pad-y) var(--header-pad-x);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -155,16 +158,7 @@ html[data-solver] :is(.site-header, .hub-header) {
 }
 
 html[data-solver] :is(.site-header, .hub-header)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(6, 15, 28, 0.72) 0%, rgba(12, 26, 46, 0.38) 55%, rgba(12, 26, 46, 0.26) 100%),
-    url("assets/home-bg") center / cover no-repeat;
-  opacity: 0.34;
-  mix-blend-mode: screen;
-  pointer-events: none;
-  z-index: 0;
+  content: none;
 }
 
 html[data-solver] :is(.site-header, .hub-header) > * {
