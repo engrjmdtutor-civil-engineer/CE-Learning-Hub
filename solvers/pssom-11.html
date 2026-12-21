@@ -12,362 +12,363 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
-
   <link rel="stylesheet" href="solverstyles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-group">
-        <div class="brand-badge">ENGR. JMD</div>
-        <div>
-          <span class="topic-pill">Strength of Materials • Axial Deformation</span>
+        <span class="brand-badge">ENGR. JMD</span>
+        <span class="topic-pill">Strength of Materials • Axial Deformation</span>
+        <div class="header-titles">
           <h1>Axial Displacement: Aluminum Tube &amp; Steel Rod Assembly</h1>
         </div>
       </div>
-      <button type="button" class="back-btn" id="backButton">
-        <span aria-hidden="true">&larr;</span>
-        <span>Back to Calculators</span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="back-btn" id="backButton">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="page-shell">
-    <section class="problem-banner" aria-labelledby="problemHeading">
-      <div class="banner-top">
-        <h2 id="problemHeading">Composite Concentric Tube &amp; Rod Assembly</h2>
-        <div class="tag-row">
+    <section class="solver-card" aria-labelledby="problemHeading">
+      <div class="solver-header">
+        <div>
+          <h2 id="problemHeading">Composite Concentric Tube &amp; Rod Assembly</h2>
           <span class="source-tag">Reference Example • Axial Load &amp; Relative Displacement</span>
-          <span class="convention-tag">SI Units (kN, mm, GPa) • +Right / +Elongation</span>
         </div>
+        <span class="convention-tag">SI Units (kN, mm, GPa) • +Right / +Elongation</span>
       </div>
       <p class="problem-statement">
         The assembly consists of an aluminum tube $AB$ having a cross-sectional area $A_{\text{al}} = 400\text{ mm}^2$ and length $L_{AB} = 400\text{ mm}$, fixed to a rigid support at $A$. A steel rod having a diameter $d_{\text{st}} = 10\text{ mm}$ and total length $L_{BC} = 600\text{ mm}$ is attached to a rigid end collar at $B$ and passes freely through the tube. If a tensile load $P = 80\text{ kN}$ is applied to end $C$ of the rod, determine the displacement of end $C$ of the rod relative to the fixed support $A$. Take $E_{\text{st}} = 200\text{ GPa}$ and $E_{\text{al}} = 70\text{ GPa}$.
       </p>
-    </section>
 
-    <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
-      <!-- Left: Interactive Engineering Schematic -->
-      <div class="schematic-card">
-        <div class="schematic-header">
-          <div class="schematic-title-group">
-            <h3>Interactive Assembly &amp; Internal Force Schematic</h3>
-            <p class="schematic-hint">Click or focus any component to inspect its internal load and deformation behavior.</p>
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
+        <!-- Left: Interactive Engineering Schematic -->
+        <figure class="schematic-card">
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Interactive Assembly &amp; Internal Force Schematic</h3>
+              <p class="diagram-caption">Click or focus any component to inspect its internal load and deformation behavior.</p>
+            </div>
+            <button type="button" class="preset-btn" id="resetSelectionBtn">Clear Highlight</button>
           </div>
-          <button type="button" class="btn-clear" id="resetSelectionBtn">Clear Highlight</button>
-        </div>
 
-        <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
-          <div class="layer-pills">
-            <button type="button" class="layer-pill" data-layer="layer-members" aria-controls="layer-members" aria-pressed="true">
-              <span class="swatch swatch-bright-blue"></span>Tube &amp; Rod
-            </button>
-            <button type="button" class="layer-pill" data-layer="layer-loads" aria-controls="layer-loads" aria-pressed="true">
-              <span class="swatch swatch-red"></span>Applied Load
-            </button>
-            <button type="button" class="layer-pill" data-layer="layer-dims" aria-controls="layer-dims" aria-pressed="true">
-              <span class="swatch swatch-navy"></span>Dimensions
-            </button>
-            <button type="button" class="layer-pill" data-layer="layer-fbd" aria-controls="layer-fbd" aria-pressed="true">
-              <span class="swatch swatch-yellow"></span>FBD Forces
-            </button>
+          <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-layer="layer-members" aria-controls="layer-members" aria-pressed="true">
+                <span class="swatch swatch-bright-blue"></span>Tube &amp; Rod
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-loads" aria-controls="layer-loads" aria-pressed="true">
+                <span class="swatch swatch-red"></span>Applied Load
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-dims" aria-controls="layer-dims" aria-pressed="true">
+                <span class="swatch swatch-navy"></span>Dimensions
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-fbd" aria-controls="layer-fbd" aria-pressed="true">
+                <span class="swatch swatch-yellow"></span>FBD Forces
+              </button>
+            </div>
+            <div class="zoom-controls">
+              <button type="button" class="preset-btn" id="zoomOutBtn" aria-label="Zoom out">&minus;</button>
+              <button type="button" class="preset-btn" id="zoomResetBtn" aria-label="Reset zoom">100%</button>
+              <button type="button" class="preset-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+            </div>
           </div>
-          <div class="zoom-controls">
-            <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="Zoom out">&minus;</button>
-            <button type="button" class="zoom-btn" id="zoomResetBtn" aria-label="Reset zoom">100%</button>
-            <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
-          </div>
-        </div>
 
-        <div class="svg-viewport" id="svgViewport">
-          <div class="schematic-tooltip" id="schematicTooltip" role="tooltip"></div>
-          <svg id="assemblySvg" viewBox="0 0 680 390" role="img" aria-label="Interactive engineering diagram of concentric aluminum tube AB and steel rod BC with free-body force diagrams">
-            <defs>
-              <linearGradient id="bgStageGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#f8fafc" />
-                <stop offset="68%" stop-color="#eef3f8" />
-                <stop offset="100%" stop-color="#e2e8f0" />
-              </linearGradient>
-              <linearGradient id="alumGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#1d4ed8" />
-                <stop offset="14%" stop-color="#93c5fd" />
-                <stop offset="32%" stop-color="#eff6ff" />
-                <stop offset="56%" stop-color="#3b82f6" />
-                <stop offset="86%" stop-color="#1e3a8a" />
-                <stop offset="100%" stop-color="#172554" />
-              </linearGradient>
-              <linearGradient id="steelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#334155" />
-                <stop offset="18%" stop-color="#cbd5e1" />
-                <stop offset="36%" stop-color="#ffffff" />
-                <stop offset="62%" stop-color="#64748b" />
-                <stop offset="88%" stop-color="#1e293b" />
-                <stop offset="100%" stop-color="#0f172a" />
-              </linearGradient>
-              <linearGradient id="collarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#475569" />
-                <stop offset="35%" stop-color="#cbd5e1" />
-                <stop offset="70%" stop-color="#94a3b8" />
-                <stop offset="100%" stop-color="#334155" />
-              </linearGradient>
-              <linearGradient id="flangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#334155" />
-                <stop offset="50%" stop-color="#94a3b8" />
-                <stop offset="100%" stop-color="#475569" />
-              </linearGradient>
-              <linearGradient id="wallGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#94a3b8" />
-                <stop offset="45%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#64748b" />
-              </linearGradient>
-              <linearGradient id="contactShadowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#0a192f" stop-opacity="0.24" />
-                <stop offset="100%" stop-color="#0a192f" stop-opacity="0" />
-              </linearGradient>
-              <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#334155" stroke-width="1.7" />
-              </pattern>
-              <pattern id="brushedGrain" width="24" height="6" patternUnits="userSpaceOnUse">
-                <line x1="0" y1="1.5" x2="24" y2="1.5" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.7" />
-                <line x1="0" y1="4.2" x2="24" y2="4.2" stroke="#0f172a" stroke-opacity="0.08" stroke-width="0.7" />
-              </pattern>
-              <pattern id="threadGrooves" width="4" height="18" patternUnits="userSpaceOnUse">
-                <line x1="1.5" y1="0" x2="1.5" y2="18" stroke="#0f172a" stroke-opacity="0.32" stroke-width="1" />
-                <line x1="3.2" y1="0" x2="3.2" y2="18" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.7" />
-              </pattern>
-              <filter id="softShadow" x="-12%" y="-12%" width="124%" height="128%">
-                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0a192f" flood-opacity="0.22" />
-              </filter>
-              <filter id="fbdPanelShadow" x="-6%" y="-6%" width="112%" height="116%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0a192f" flood-opacity="0.1" />
-              </filter>
-              <marker id="arrowLoad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626" />
-              </marker>
-              <marker id="arrowDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f172a" />
-              </marker>
-              <marker id="arrowComp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8" />
-              </marker>
-              <marker id="arrowTens" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b45309" />
-              </marker>
-            </defs>
+          <div class="svg-viewport" id="svgViewport">
+            <div class="schematic-tooltip" id="schematicTooltip" role="tooltip"></div>
+            <svg id="assemblySvg" viewBox="0 0 680 390" role="img" aria-label="Interactive engineering diagram of concentric aluminum tube AB and steel rod BC with free-body force diagrams">
+              <defs>
+                <linearGradient id="bgStageGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="68%" stop-color="#eef3f8" />
+                  <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+                <linearGradient id="alumGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1d4ed8" />
+                  <stop offset="14%" stop-color="#93c5fd" />
+                  <stop offset="32%" stop-color="#eff6ff" />
+                  <stop offset="56%" stop-color="#3b82f6" />
+                  <stop offset="86%" stop-color="#1e3a8a" />
+                  <stop offset="100%" stop-color="#172554" />
+                </linearGradient>
+                <linearGradient id="steelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#334155" />
+                  <stop offset="18%" stop-color="#cbd5e1" />
+                  <stop offset="36%" stop-color="#ffffff" />
+                  <stop offset="62%" stop-color="#64748b" />
+                  <stop offset="88%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+                <linearGradient id="collarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#475569" />
+                  <stop offset="35%" stop-color="#cbd5e1" />
+                  <stop offset="70%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+                <linearGradient id="flangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#334155" />
+                  <stop offset="50%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#475569" />
+                </linearGradient>
+                <linearGradient id="wallGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#94a3b8" />
+                  <stop offset="45%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+                <linearGradient id="contactShadowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#0a192f" stop-opacity="0.24" />
+                  <stop offset="100%" stop-color="#0a192f" stop-opacity="0" />
+                </linearGradient>
+                <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#334155" stroke-width="1.7" />
+                </pattern>
+                <pattern id="brushedGrain" width="24" height="6" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="1.5" x2="24" y2="1.5" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.7" />
+                  <line x1="0" y1="4.2" x2="24" y2="4.2" stroke="#0f172a" stroke-opacity="0.08" stroke-width="0.7" />
+                </pattern>
+                <pattern id="threadGrooves" width="4" height="18" patternUnits="userSpaceOnUse">
+                  <line x1="1.5" y1="0" x2="1.5" y2="18" stroke="#0f172a" stroke-opacity="0.32" stroke-width="1" />
+                  <line x1="3.2" y1="0" x2="3.2" y2="18" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.7" />
+                </pattern>
+                <filter id="softShadow" x="-12%" y="-12%" width="124%" height="128%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0a192f" flood-opacity="0.22" />
+                </filter>
+                <filter id="fbdPanelShadow" x="-6%" y="-6%" width="112%" height="116%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0a192f" flood-opacity="0.1" />
+                </filter>
+                <marker id="arrowLoad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626" />
+                </marker>
+                <marker id="arrowDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f172a" />
+                </marker>
+                <marker id="arrowComp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8" />
+                </marker>
+                <marker id="arrowTens" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b45309" />
+                </marker>
+              </defs>
 
-            <g id="panZoomGroup">
-              <rect x="20" y="16" width="640" height="206" rx="10" fill="url(#bgStageGrad)" opacity="0.65" />
-              <line x1="65" y1="125" x2="625" y2="125" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="10 4 2 4" />
-              <ellipse cx="355" cy="176" rx="228" ry="8" fill="url(#contactShadowGrad)" />
+              <g id="panZoomGroup">
+                <rect x="20" y="16" width="640" height="206" rx="10" fill="url(#bgStageGrad)" opacity="0.65" />
+                <line x1="65" y1="125" x2="625" y2="125" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="10 4 2 4" />
+                <ellipse cx="355" cy="176" rx="228" ry="8" fill="url(#contactShadowGrad)" />
 
-              <!-- Structural Members Layer -->
-              <g id="layer-members" filter="url(#softShadow)">
-                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="supportA" aria-label="Fixed Wall Support A">
-                  <rect class="focus-ring" x="404" y="46" width="44" height="158" rx="6" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <rect x="412" y="54" width="28" height="142" fill="url(#wallGrad)" stroke="#334155" stroke-width="1.5" />
-                  <rect x="412" y="54" width="28" height="142" fill="url(#wallHatch)" opacity="0.58" />
-                  <rect x="402" y="72" width="10" height="106" rx="2" fill="url(#flangeGrad)" stroke="#1e293b" stroke-width="1.4" />
-                  <line x1="404" y1="74" x2="404" y2="176" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1" />
-                  <rect x="394" y="77" width="8" height="12" rx="1.5" fill="url(#collarGrad)" stroke="#334155" stroke-width="1.1" />
-                  <circle cx="398" cy="81" r="1.2" fill="#ffffff" opacity="0.7" />
-                  <rect x="394" y="161" width="8" height="12" rx="1.5" fill="url(#collarGrad)" stroke="#334155" stroke-width="1.1" />
-                  <circle cx="398" cy="165" r="1.2" fill="#ffffff" opacity="0.7" />
-                  <text x="387" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#0a192f" class="svg-label-halo">A</text>
+                <!-- Structural Members Layer -->
+                <g id="layer-members" filter="url(#softShadow)">
+                  <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="supportA" aria-label="Fixed Wall Support A">
+                    <rect class="focus-ring" x="404" y="46" width="44" height="158" rx="6" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                    <rect x="412" y="54" width="28" height="142" fill="url(#wallGrad)" stroke="#334155" stroke-width="1.5" />
+                    <rect x="412" y="54" width="28" height="142" fill="url(#wallHatch)" opacity="0.58" />
+                    <rect x="402" y="72" width="10" height="106" rx="2" fill="url(#flangeGrad)" stroke="#1e293b" stroke-width="1.4" />
+                    <line x1="404" y1="74" x2="404" y2="176" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1" />
+                    <rect x="394" y="77" width="8" height="12" rx="1.5" fill="url(#collarGrad)" stroke="#334155" stroke-width="1.1" />
+                    <circle cx="398" cy="81" r="1.2" fill="#ffffff" opacity="0.7" />
+                    <rect x="394" y="161" width="8" height="12" rx="1.5" fill="url(#collarGrad)" stroke="#334155" stroke-width="1.1" />
+                    <circle cx="398" cy="165" r="1.2" fill="#ffffff" opacity="0.7" />
+                    <text x="387" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#0a192f" class="svg-label-halo">A</text>
+                  </g>
+
+                  <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="tubeAB" aria-label="Aluminum Tube AB">
+                    <rect id="tubeFocusRing" class="focus-ring" x="158" y="96" width="248" height="58" rx="5" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                    <rect id="tubeRect" x="162" y="100" width="240" height="50" fill="url(#alumGrad)" stroke="#1e3a8a" stroke-width="1.5" />
+                    <rect x="162" y="100" width="240" height="50" fill="url(#brushedGrain)" pointer-events="none" />
+                    <line x1="163" y1="115.5" x2="401" y2="115.5" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" pointer-events="none" />
+                    <text id="tubeLabel" x="282" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a" class="svg-label-halo">Aluminum Tube AB</text>
+                  </g>
+
+                  <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="rodBC" aria-label="Steel Rod BC">
+                    <rect id="rodFocusRing" class="focus-ring" x="136" y="111" width="388" height="28" rx="5" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                    <rect id="rodRect" x="140" y="116" width="380" height="18" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="1.4" />
+                    <rect x="140" y="116" width="380" height="18" fill="url(#brushedGrain)" pointer-events="none" />
+                    <line x1="141" y1="122" x2="519" y2="122" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1" pointer-events="none" />
+                    <rect id="collarRect" x="152" y="93" width="10" height="64" rx="2" fill="url(#collarGrad)" stroke="#1e293b" stroke-width="1.4" />
+                    <rect id="nutRect" x="142" y="105" width="10" height="40" rx="2" fill="url(#flangeGrad)" stroke="#1e293b" stroke-width="1.3" />
+                    <rect x="142" y="105" width="10" height="40" fill="url(#threadGrooves)" pointer-events="none" />
+                    <text id="labelB" x="157" y="85" text-anchor="middle" font-size="13" font-weight="800" fill="#0a192f" class="svg-label-halo">B</text>
+                    <text id="labelC" x="520" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#0a192f" class="svg-label-halo">C</text>
+                    <text id="rodLabel" x="478" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" class="svg-label-halo">Steel Rod BC</text>
+                  </g>
                 </g>
 
-                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="tubeAB" aria-label="Aluminum Tube AB">
-                  <rect id="tubeFocusRing" class="focus-ring" x="158" y="96" width="248" height="58" rx="5" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <rect id="tubeRect" x="162" y="100" width="240" height="50" fill="url(#alumGrad)" stroke="#1e3a8a" stroke-width="1.5" />
-                  <rect x="162" y="100" width="240" height="50" fill="url(#brushedGrain)" pointer-events="none" />
-                  <line x1="163" y1="115.5" x2="401" y2="115.5" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" pointer-events="none" />
-                  <text id="tubeLabel" x="282" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a" class="svg-label-halo">Aluminum Tube AB</text>
+                <!-- Applied Load Layer -->
+                <g id="layer-loads">
+                  <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="loadP" aria-label="Applied Axial Load P at End C">
+                    <rect id="loadFocusRing" class="focus-ring" x="518" y="103" width="128" height="44" rx="8" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                    <line id="loadArrow" x1="524" y1="125" x2="604" y2="125" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrowLoad)" />
+                    <text id="loadText" x="572" y="113" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c" class="svg-label-halo"><tspan class="svg-var">P</tspan><tspan id="loadTextVal"> = 80 kN</tspan></text>
+                  </g>
                 </g>
 
-                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="rodBC" aria-label="Steel Rod BC">
-                  <rect id="rodFocusRing" class="focus-ring" x="136" y="111" width="388" height="28" rx="5" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <rect id="rodRect" x="140" y="116" width="380" height="18" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="1.4" />
-                  <rect x="140" y="116" width="380" height="18" fill="url(#brushedGrain)" pointer-events="none" />
-                  <line x1="141" y1="122" x2="519" y2="122" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1" pointer-events="none" />
-                  <rect id="collarRect" x="152" y="93" width="10" height="64" rx="2" fill="url(#collarGrad)" stroke="#1e293b" stroke-width="1.4" />
-                  <rect id="nutRect" x="142" y="105" width="10" height="40" rx="2" fill="url(#flangeGrad)" stroke="#1e293b" stroke-width="1.3" />
-                  <rect x="142" y="105" width="10" height="40" fill="url(#threadGrooves)" pointer-events="none" />
-                  <text id="labelB" x="157" y="85" text-anchor="middle" font-size="13" font-weight="800" fill="#0a192f" class="svg-label-halo">B</text>
-                  <text id="labelC" x="520" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#0a192f" class="svg-label-halo">C</text>
-                  <text id="rodLabel" x="478" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" class="svg-label-halo">Steel Rod BC</text>
+                <!-- Dimensions Layer -->
+                <g id="layer-dims">
+                  <line id="dimExtB1" x1="162" y1="93" x2="162" y2="30" stroke="#475569" stroke-width="1.1" />
+                  <line x1="402" y1="72" x2="402" y2="30" stroke="#475569" stroke-width="1.1" />
+                  <line id="dimLineAB" x1="166" y1="38" x2="398" y2="38" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
+                  <text id="dimTextAB" x="282" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan><tspan class="svg-sub" dy="3" font-size="9.5">AB</tspan><tspan id="dimTextABVal" dy="-3"> = 400 mm</tspan></text>
+
+                  <line id="dimExtB2" x1="162" y1="157" x2="162" y2="218" stroke="#475569" stroke-width="1.1" />
+                  <line id="dimExtC2" x1="520" y1="134" x2="520" y2="218" stroke="#475569" stroke-width="1.1" />
+                  <line id="dimLineBC" x1="166" y1="210" x2="516" y2="210" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
+                  <text id="dimTextBC" x="341" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan><tspan class="svg-sub" dy="3" font-size="9.5">BC</tspan><tspan id="dimTextBCVal" dy="-3"> = 600 mm</tspan></text>
+                </g>
+
+                <!-- Free-Body Diagrams Layer -->
+                <g id="layer-fbd" filter="url(#fbdPanelShadow)">
+                  <rect x="28" y="236" width="624" height="140" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+                  <text x="44" y="256" font-size="11.5" font-weight="800" fill="#0a192f" letter-spacing="0.03em">INTERNAL FORCE FREE-BODY DIAGRAMS</text>
+
+                  <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="fbdTube" aria-label="Free Body Diagram of Aluminum Tube AB">
+                    <rect class="focus-ring" x="40" y="264" width="290" height="98" rx="7" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
+                    <ellipse cx="184" cy="314" rx="78" ry="4" fill="url(#contactShadowGrad)" />
+                    <rect x="112" y="280" width="144" height="32" fill="url(#alumGrad)" stroke="#1e3a8a" stroke-width="1.3" />
+                    <rect x="112" y="280" width="144" height="32" fill="url(#brushedGrain)" pointer-events="none" />
+                    <line id="fbdTubeLeftArrow" x1="62" y1="296" x2="106" y2="296" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#arrowComp)" />
+                    <line id="fbdTubeRightArrow" x1="306" y1="296" x2="262" y2="296" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#arrowComp)" />
+                    <text id="fbdTubeText" x="184" y="329" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a"><tspan class="svg-var">P</tspan><tspan class="svg-sub" dy="3" font-size="9">AB</tspan><tspan id="fbdTubeTextVal" dy="-3"> = &minus;80 kN (Compression)</tspan></text>
+                    <text id="fbdTubeSub" x="184" y="347" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Tube shortens; B moves right</text>
+                  </g>
+
+                  <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="fbdRod" aria-label="Free Body Diagram of Steel Rod BC">
+                    <rect class="focus-ring" x="346" y="264" width="294" height="98" rx="7" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
+                    <ellipse cx="493" cy="306" rx="88" ry="4" fill="url(#contactShadowGrad)" />
+                    <rect x="412" y="288" width="162" height="15" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="1.3" />
+                    <rect x="412" y="288" width="162" height="15" fill="url(#brushedGrain)" pointer-events="none" />
+                    <line id="fbdRodLeftArrow" x1="408" y1="295.5" x2="364" y2="295.5" stroke="#b45309" stroke-width="2.6" marker-end="url(#arrowTens)" />
+                    <line id="fbdRodRightArrow" x1="578" y1="295.5" x2="622" y2="295.5" stroke="#b45309" stroke-width="2.6" marker-end="url(#arrowTens)" />
+                    <text id="fbdRodText" x="493" y="329" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e"><tspan class="svg-var">P</tspan><tspan class="svg-sub" dy="3" font-size="9">BC</tspan><tspan id="fbdRodTextVal" dy="-3"> = +80 kN (Tension)</tspan></text>
+                    <text id="fbdRodSub" x="493" y="347" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Rod elongates; C moves right rel. to B</text>
+                  </g>
                 </g>
               </g>
-
-              <!-- Applied Load Layer -->
-              <g id="layer-loads">
-                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="loadP" aria-label="Applied Axial Load P at End C">
-                  <rect id="loadFocusRing" class="focus-ring" x="518" y="103" width="128" height="44" rx="8" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <line id="loadArrow" x1="524" y1="125" x2="604" y2="125" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrowLoad)" />
-                  <text id="loadText" x="572" y="113" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c" class="svg-label-halo"><tspan class="svg-var">P</tspan><tspan id="loadTextVal"> = 80 kN</tspan></text>
-                </g>
-              </g>
-
-              <!-- Dimensions Layer -->
-              <g id="layer-dims">
-                <line id="dimExtB1" x1="162" y1="93" x2="162" y2="30" stroke="#475569" stroke-width="1.1" />
-                <line x1="402" y1="72" x2="402" y2="30" stroke="#475569" stroke-width="1.1" />
-                <line id="dimLineAB" x1="166" y1="38" x2="398" y2="38" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
-                <text id="dimTextAB" x="282" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan><tspan class="svg-sub" dy="3" font-size="9.5">AB</tspan><tspan id="dimTextABVal" dy="-3"> = 400 mm</tspan></text>
-
-                <line id="dimExtB2" x1="162" y1="157" x2="162" y2="218" stroke="#475569" stroke-width="1.1" />
-                <line id="dimExtC2" x1="520" y1="134" x2="520" y2="218" stroke="#475569" stroke-width="1.1" />
-                <line id="dimLineBC" x1="166" y1="210" x2="516" y2="210" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
-                <text id="dimTextBC" x="341" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan><tspan class="svg-sub" dy="3" font-size="9.5">BC</tspan><tspan id="dimTextBCVal" dy="-3"> = 600 mm</tspan></text>
-              </g>
-
-              <!-- Free-Body Diagrams Layer -->
-              <g id="layer-fbd" filter="url(#fbdPanelShadow)">
-                <rect x="28" y="236" width="624" height="140" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
-                <text x="44" y="256" font-size="11.5" font-weight="800" fill="#0a192f" letter-spacing="0.03em">INTERNAL FORCE FREE-BODY DIAGRAMS</text>
-
-                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="fbdTube" aria-label="Free Body Diagram of Aluminum Tube AB">
-                  <rect class="focus-ring" x="40" y="264" width="290" height="98" rx="7" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
-                  <ellipse cx="184" cy="314" rx="78" ry="4" fill="url(#contactShadowGrad)" />
-                  <rect x="112" y="280" width="144" height="32" fill="url(#alumGrad)" stroke="#1e3a8a" stroke-width="1.3" />
-                  <rect x="112" y="280" width="144" height="32" fill="url(#brushedGrain)" pointer-events="none" />
-                  <line id="fbdTubeLeftArrow" x1="62" y1="296" x2="106" y2="296" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#arrowComp)" />
-                  <line id="fbdTubeRightArrow" x1="306" y1="296" x2="262" y2="296" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#arrowComp)" />
-                  <text id="fbdTubeText" x="184" y="329" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a"><tspan class="svg-var">P</tspan><tspan class="svg-sub" dy="3" font-size="9">AB</tspan><tspan id="fbdTubeTextVal" dy="-3"> = &minus;80 kN (Compression)</tspan></text>
-                  <text id="fbdTubeSub" x="184" y="347" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Tube shortens; B moves right</text>
-                </g>
-
-                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="fbdRod" aria-label="Free Body Diagram of Steel Rod BC">
-                  <rect class="focus-ring" x="346" y="264" width="294" height="98" rx="7" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
-                  <ellipse cx="493" cy="306" rx="88" ry="4" fill="url(#contactShadowGrad)" />
-                  <rect x="412" y="288" width="162" height="15" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="1.3" />
-                  <rect x="412" y="288" width="162" height="15" fill="url(#brushedGrain)" pointer-events="none" />
-                  <line id="fbdRodLeftArrow" x1="408" y1="295.5" x2="364" y2="295.5" stroke="#b45309" stroke-width="2.6" marker-end="url(#arrowTens)" />
-                  <line id="fbdRodRightArrow" x1="578" y1="295.5" x2="622" y2="295.5" stroke="#b45309" stroke-width="2.6" marker-end="url(#arrowTens)" />
-                  <text id="fbdRodText" x="493" y="329" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e"><tspan class="svg-var">P</tspan><tspan class="svg-sub" dy="3" font-size="9">BC</tspan><tspan id="fbdRodTextVal" dy="-3"> = +80 kN (Tension)</tspan></text>
-                  <text id="fbdRodSub" x="493" y="347" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Rod elongates; C moves right rel. to B</text>
-                </g>
-              </g>
-            </g>
-          </svg>
-        </div>
-
-        <div class="schematic-callout" id="schematicCallout" role="status" aria-live="polite">
-          <strong>Assembly Overview:</strong> Pulling end $C$ to the right puts steel rod $BC$ in tension and compresses aluminum tube $AB$ against fixed wall $A$. Both deformations shift end $C$ to the right.
-        </div>
-        <p class="diagram-caption">
-          Tip: Scroll wheel zooms toward cursor; double-click canvas to reset; drag canvas to pan; toggle layer pills above to isolate FBD vectors or geometry.
-        </p>
-      </div>
-
-      <!-- Right: Controls Panel -->
-      <div class="controls-panel">
-        <div>
-          <div class="section-kicker">Quick Load &amp; Geometry Presets</div>
-          <div class="preset-row" role="group" aria-label="Problem presets">
-            <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">Default</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">Heavy Load (120 kN)</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset="compressive">Compressive Push (&minus;60 kN)</button>
+            </svg>
           </div>
-        </div>
 
-        <div>
-          <div class="section-kicker">Editable Parameters</div>
-          <div class="inputs-grid">
-            <div class="field">
-              <label for="inputP">Applied Load $P$</label>
-              <div class="input-box">
-                <input type="number" id="inputP" value="80" step="5" min="-500" max="500" />
-                <span class="unit-tag">kN</span>
-              </div>
+          <div class="schematic-callout" id="schematicCallout" role="status" aria-live="polite">
+            <strong>Assembly Overview:</strong> Pulling end $C$ to the right puts steel rod $BC$ in tension and compresses aluminum tube $AB$ against fixed wall $A$. Both deformations shift end $C$ to the right.
+          </div>
+          <figcaption class="diagram-caption">
+            Tip: Scroll wheel zooms toward cursor; double-click canvas to reset; drag canvas to pan; toggle layer pills above to isolate FBD vectors or geometry.
+          </figcaption>
+        </figure>
+
+        <!-- Right: Controls Panel -->
+        <div class="controls-panel" id="controlsPanel">
+          <div>
+            <div class="section-kicker">Quick Load &amp; Geometry Presets</div>
+            <div class="preset-row" role="group" aria-label="Problem presets">
+              <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">Default</button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">Heavy Load (120 kN)</button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="compressive">Compressive Push (&minus;60 kN)</button>
             </div>
+          </div>
 
-            <div class="field">
-              <label for="inputAal">Tube Area $A_{\text{al}}$</label>
-              <div class="input-box">
-                <input type="number" id="inputAal" value="400" step="10" min="10" max="10000" />
-                <span class="unit-tag">mm&sup2;</span>
+          <div>
+            <div class="section-kicker">Editable Parameters</div>
+            <div class="inputs-grid">
+              <div class="field">
+                <label for="inputP">Applied Load $P$</label>
+                <div class="input-box">
+                  <input type="number" id="inputP" value="80" step="5" min="-500" max="500" />
+                  <span class="unit-tag">kN</span>
+                </div>
               </div>
-            </div>
 
-            <div class="field">
-              <label for="inputLab">Tube Length $L_{AB}$</label>
-              <div class="input-box">
-                <input type="number" id="inputLab" value="400" step="10" min="50" max="5000" />
-                <span class="unit-tag">mm</span>
+              <div class="field">
+                <label for="inputAal">Tube Area $A_{\text{al}}$</label>
+                <div class="input-box">
+                  <input type="number" id="inputAal" value="400" step="10" min="10" max="10000" />
+                  <span class="unit-tag">mm&sup2;</span>
+                </div>
               </div>
-            </div>
 
-            <div class="field">
-              <label for="inputDst">Rod Diameter $d_{\text{st}}$</label>
-              <div class="input-box">
-                <input type="number" id="inputDst" value="10" step="0.5" min="1" max="200" />
-                <span class="unit-tag">mm</span>
+              <div class="field">
+                <label for="inputLab">Tube Length $L_{AB}$</label>
+                <div class="input-box">
+                  <input type="number" id="inputLab" value="400" step="10" min="50" max="5000" />
+                  <span class="unit-tag">mm</span>
+                </div>
               </div>
-            </div>
 
-            <div class="field">
-              <label for="inputLbc">Rod Length $L_{BC}$</label>
-              <div class="input-box">
-                <input type="number" id="inputLbc" value="600" step="10" min="50" max="5000" />
-                <span class="unit-tag">mm</span>
+              <div class="field">
+                <label for="inputDst">Rod Diameter $d_{\text{st}}$</label>
+                <div class="input-box">
+                  <input type="number" id="inputDst" value="10" step="0.5" min="1" max="200" />
+                  <span class="unit-tag">mm</span>
+                </div>
               </div>
-            </div>
 
-            <div class="field">
-              <label for="inputEal">Aluminum Modulus $E_{\text{al}}$</label>
-              <div class="input-box">
-                <input type="number" id="inputEal" value="70" step="1" min="1" max="1000" />
-                <span class="unit-tag">GPa</span>
+              <div class="field">
+                <label for="inputLbc">Rod Length $L_{BC}$</label>
+                <div class="input-box">
+                  <input type="number" id="inputLbc" value="600" step="10" min="50" max="5000" />
+                  <span class="unit-tag">mm</span>
+                </div>
               </div>
-            </div>
 
-            <div class="field field-span">
-              <label for="inputEst">Steel Modulus $E_{\text{st}}$</label>
-              <div class="input-box">
-                <input type="number" id="inputEst" value="200" step="5" min="1" max="1000" />
-                <span class="unit-tag">GPa</span>
+              <div class="field">
+                <label for="inputEal">Aluminum Modulus $E_{\text{al}}$</label>
+                <div class="input-box">
+                  <input type="number" id="inputEal" value="70" step="1" min="1" max="1000" />
+                  <span class="unit-tag">GPa</span>
+                </div>
+              </div>
+
+              <div class="field field-span">
+                <label for="inputEst">Steel Modulus $E_{\text{st}}$</label>
+                <div class="input-box">
+                  <input type="number" id="inputEst" value="200" step="5" min="1" max="1000" />
+                  <span class="unit-tag">GPa</span>
+                </div>
               </div>
             </div>
           </div>
+
+          <div class="validation-box" id="validationBox" role="alert"></div>
+
+          <div class="summary-callout" id="summaryCallout">
+            <strong>Governing Kinematic &amp; Hooke's Law Relations:</strong>
+            $$\delta = \frac{PL}{AE}, \qquad \delta_C = \delta_B + \delta_{C/B}$$
+            Sign convention: positive ($+$) indicates displacement to the right. Because the collar at $B$ compresses tube $AB$ when $P &gt; 0$, both $\delta_B$ and $\delta_{C/B}$ displace in the same direction as $P$.
+          </div>
+        </div>
+      </section>
+
+      <!-- Lower Results Panel -->
+      <section class="results-panel" id="resultsPanel" aria-labelledby="resultsHeading">
+        <div class="results-header">
+          <h3 id="resultsHeading">Step-by-Step Engineering Solution</h3>
+          <span class="results-sub">Exact SI Unit Consistency ($\text{N}, \text{m}, \text{Pa} \rightarrow \text{mm}$)</span>
         </div>
 
-        <div class="validation-box" id="validationBox" role="alert"></div>
+        <ul class="steps-list" id="stepsList"></ul>
 
-        <div class="summary-callout" id="summaryCallout">
-          <strong>Governing Kinematic &amp; Hooke's Law Relations:</strong>
-          $$\delta = \frac{PL}{AE}, \qquad \delta_C = \delta_B + \delta_{C/B}$$
-          Sign convention: positive ($+$) indicates displacement to the right. Because the collar at $B$ compresses tube $AB$ when $P &gt; 0$, both $\delta_B$ and $\delta_{C/B}$ displace in the same direction as $P$.
+        <div class="final-grid" id="finalGrid" aria-label="Final displacement results">
+          <div class="result-box">
+            <span class="result-label">Collar Displacement $\delta_B$</span>
+            <strong class="result-value" id="resDeltaB">1.143 mm</strong>
+            <span class="result-note" id="resDeltaBSub">Tube shortens; moves right ($\rightarrow$)</span>
+          </div>
+
+          <div class="result-box">
+            <span class="result-label">Relative Rod Elongation $\delta_{C/B}$</span>
+            <strong class="result-value" id="resDeltaCB">3.056 mm</strong>
+            <span class="result-note" id="resDeltaCBSub">Rod elongates; moves right ($\rightarrow$)</span>
+          </div>
+
+          <div class="result-box">
+            <span class="result-label">Total End Displacement $\delta_C$</span>
+            <strong class="result-value" id="resDeltaC">4.20 mm</strong>
+            <span class="result-note" id="resDeltaCSub">0.00420 m to the right ($\rightarrow$)</span>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Lower Results Panel -->
-    <section class="results-panel" id="resultsPanel" aria-labelledby="resultsHeading">
-      <div class="results-header">
-        <h3 id="resultsHeading">Step-by-Step Engineering Solution</h3>
-        <span class="results-sub">Exact SI Unit Consistency ($\text{N}, \text{m}, \text{Pa} \rightarrow \text{mm}$)</span>
-      </div>
-
-      <div class="steps-list" id="stepsList"></div>
-
-      <div class="final-grid" id="finalGrid" aria-label="Final displacement results">
-        <div class="result-box">
-          <span class="result-label">Collar Displacement $\delta_B$</span>
-          <span class="result-value" id="resDeltaB">1.143 mm</span>
-          <span class="result-note" id="resDeltaBSub">Tube shortens; moves right ($\rightarrow$)</span>
-        </div>
-
-        <div class="result-box">
-          <span class="result-label">Relative Rod Elongation $\delta_{C/B}$</span>
-          <span class="result-value" id="resDeltaCB">3.056 mm</span>
-          <span class="result-note" id="resDeltaCBSub">Rod elongates; moves right ($\rightarrow$)</span>
-        </div>
-
-        <div class="result-box">
-          <span class="result-label">Total End Displacement $\delta_C$</span>
-          <span class="result-value" id="resDeltaC">4.20 mm</span>
-          <span class="result-note" id="resDeltaCSub">0.00420 m to the right ($\rightarrow$)</span>
-        </div>
-      </div>
+      </section>
     </section>
   </main>
 
@@ -394,7 +395,8 @@
         Est: document.getElementById("inputEst")
       };
 
-      const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn[data-preset]"));
+      const layerButtons = Array.from(document.querySelectorAll(".preset-btn[data-layer]"));
       const validationBox = document.getElementById("validationBox");
       const stepsList = document.getElementById("stepsList");
       const finalGrid = document.getElementById("finalGrid");
@@ -498,12 +500,13 @@
       }
 
       // Layer Toggles
-      document.querySelectorAll(".layer-pill").forEach((pill) => {
+      layerButtons.forEach((pill) => {
         pill.addEventListener("click", () => {
           const targetId = pill.getAttribute("data-layer");
           const targetEl = document.getElementById(targetId);
           const nextPressed = pill.getAttribute("aria-pressed") !== "true";
           pill.setAttribute("aria-pressed", String(nextPressed));
+          pill.classList.toggle("is-active", nextPressed);
           if (!targetEl) return;
           targetEl.classList.toggle("layer-hidden", !nextPressed);
           if (!nextPressed && activePartId) {
@@ -895,7 +898,7 @@
         const dirWord = deltaC_mm > 0 ? "to the right" : deltaC_mm < 0 ? "to the left" : "zero displacement";
 
         stepsList.innerHTML = String.raw`
-          <article class="step-card">
+          <li class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--blue">Step 1</span>
               <span class="step-title">Given Data &amp; SI Unit Conversions</span>
@@ -905,9 +908,9 @@
               $$A_{\text{al}} = ${Aal}\text{ mm}^2 = ${Aal_m2.toExponential(3)}\text{ m}^2, \quad L_{AB} = ${Lab_m.toFixed(3)}\text{ m}, \quad E_{\text{al}} = ${Eal}\times 10^9\text{ N/m}^2$$
               $$A_{\text{st}} = \pi\left(${r_st_m.toFixed(4)}\text{ m}\right)^2 = ${Ast_m2.toExponential(4)}\text{ m}^2 \ (${Ast_mm2.toFixed(2)}\text{ mm}^2), \quad L_{BC} = ${Lbc_m.toFixed(3)}\text{ m}, \quad E_{\text{st}} = ${Est}\times 10^9\text{ N/m}^2$$
             </div>
-          </article>
+          </li>
 
-          <article class="step-card">
+          <li class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--yellow">Step 2</span>
               <span class="step-title">Internal Axial Forces</span>
@@ -917,9 +920,9 @@
               $$P_{BC} = ${P >= 0 ? "+" : ""}${P.toFixed(2)}\text{ kN} \ (${P > 0 ? "\\text{Tension}" : P < 0 ? "\\text{Compression}" : "\\text{Zero}"})$$
               $$P_{AB} = ${-P >= 0 ? "+" : ""}${(-P).toFixed(2)}\text{ kN} \ (${-P < 0 ? "\\text{Compression}" : -P > 0 ? "\\text{Tension}" : "\\text{Zero}"})$$
             </div>
-          </article>
+          </li>
 
-          <article class="step-card">
+          <li class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--blue">Step 3</span>
               <span class="step-title">Component Axial Deformations ($\delta = PL/AE$)</span>
@@ -931,9 +934,9 @@
               $$\delta_{AB} = \frac{P_{AB} L_{AB}}{A_{\text{al}} E_{\text{al}}} = \frac{(${P_AB_N.toExponential(3)}\text{ N})(${Lab_m.toFixed(3)}\text{ m})}{(${Aal_m2.toExponential(3)}\text{ m}^2)(${Eal}\times 10^9\text{ N/m}^2)} = ${deltaB_axial_m >= 0 ? "+" : ""}${deltaB_axial_m.toFixed(6)}\text{ m}$$
               $$\implies \delta_B = ${Math.abs(deltaB_dir_m).toFixed(6)}\text{ m } ${deltaB_dir_m > 0 ? "\\rightarrow" : deltaB_dir_m < 0 ? "\\leftarrow" : ""}$$
             </div>
-          </article>
+          </li>
 
-          <article class="step-card">
+          <li class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--yellow">Step 4</span>
               <span class="step-title">Kinematic Superposition &amp; Verification</span>
@@ -944,7 +947,7 @@
               $$\delta_C = ${deltaC_m >= 0 ? "+" : ""}${deltaC_m.toFixed(5)}\text{ m} = ${Math.abs(deltaC_mm).toFixed(2)}\text{ mm } ${dirArrow}$$
               Both segments deform compatibly (${dirWord}) without binding inside the hollow tube.
             </div>
-          </article>
+          </li>
         `;
 
         resDeltaB.textContent = `${Math.abs(deltaB_dir_mm).toFixed(3)} mm`;
