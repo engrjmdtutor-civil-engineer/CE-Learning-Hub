@@ -376,6 +376,8 @@
       filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.95));
     }
 
+    .svg-interactive:hover .focus-ring,
+    .svg-interactive:focus-visible .focus-ring,
     .svg-interactive.is-active .focus-ring {
       opacity: 1 !important;
     }
@@ -794,7 +796,7 @@
         </div>
 
         <div class="svg-viewport" id="svgViewport">
-          <div class="schematic-tooltip" id="schematicTooltip" role="tooltip"></div>
+          <div class="schematic-tooltip" id="schematicTooltip" role="tooltip" aria-hidden="true"></div>
           <svg id="postSvg" viewBox="0 0 680 410" role="img" aria-label="Composite aluminum post with brass core showing axial load, base reactions, height dimension, and concentric cross-section">
             <defs>
               <linearGradient id="aluGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -905,7 +907,7 @@
           <strong>Compatibility Summary:</strong> Because the rigid cap enforces equal axial shortening ($\delta_{\text{al}} = \delta_{\text{br}}$), load sharing depends on both stiffness ratio $E A / L$ and area geometry.
         </div>
         <p class="diagram-caption">
-          Tip: Scroll to zoom around cursor; drag to pan; double-click empty canvas to reset; toggle layer pills to inspect geometry or stress readouts.
+          Tip: Scroll to zoom around cursor; drag to pan; double-click empty canvas or press Esc to reset; toggle layer pills to inspect geometry or stress readouts.
         </p>
       </div>
 
@@ -1135,7 +1137,15 @@
       const zoomResetBtn = document.getElementById("zoomResetBtn");
       let zoomScale = 1, panX = 0, panY = 0, isPanning = false, panStartX = 0, panStartY = 0;
 
+      function clampPan() {
+        const marginX = SVG_W * 0.65 * zoomScale;
+        const marginY = SVG_H * 0.65 * zoomScale;
+        panX = Math.min(marginX, Math.max(-marginX, panX));
+        panY = Math.min(marginY, Math.max(-marginY, panY));
+      }
+
       function applyTransform() {
+        clampPan();
         panZoomGroup.setAttribute("transform", `translate(${panX.toFixed(1)}, ${panY.toFixed(1)}) scale(${zoomScale.toFixed(3)})`);
         zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
       }
@@ -1173,7 +1183,7 @@
 
       svgViewport.addEventListener("pointerdown", (e) => {
         if (e.target.closest(".svg-interactive")) return;
-        schematicTooltip.classList.remove("is-visible");
+        hideTooltip();
         isPanning = true;
         const rect = svgViewport.getBoundingClientRect();
         const scale = SVG_W / rect.width;
@@ -1247,9 +1257,15 @@
         renderMath(schematicCallout);
       }
 
+      function hideTooltip() {
+        schematicTooltip.classList.remove("is-visible");
+        schematicTooltip.setAttribute("aria-hidden", "true");
+      }
+
       function clearActivePart() {
         activePartId = null;
         interactiveEls.forEach((el) => { el.classList.remove("is-active"); el.setAttribute("aria-pressed", "false"); });
+        hideTooltip();
         updateCallout(null);
       }
 
@@ -1267,6 +1283,7 @@
       function showPartTooltip(partId, clientX, clientY) {
         schematicTooltip.textContent = getPartDetails(partId).tip;
         schematicTooltip.classList.add("is-visible");
+        schematicTooltip.setAttribute("aria-hidden", "false");
         positionTooltip(clientX, clientY);
       }
 
@@ -1287,7 +1304,8 @@
         });
         el.addEventListener("pointerenter", (e) => showPartTooltip(partId, e.clientX, e.clientY));
         el.addEventListener("pointermove", (e) => positionTooltip(e.clientX, e.clientY));
-        el.addEventListener("pointerleave", () => schematicTooltip.classList.remove("is-visible"));
+        el.addEventListener("pointerleave", hideTooltip);
+        el.addEventListener("pointercancel", hideTooltip);
         el.addEventListener("focusin", () => {
           const box = el.getBoundingClientRect();
           const vRect = svgViewport.getBoundingClientRect();
@@ -1295,7 +1313,13 @@
           const clampedY = Math.min(vRect.bottom - 12, Math.max(vRect.top + 12, box.top));
           showPartTooltip(partId, clampedX, clampedY);
         });
-        el.addEventListener("focusout", () => schematicTooltip.classList.remove("is-visible"));
+        el.addEventListener("focusout", hideTooltip);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          clearActivePart();
+        }
       });
 
       document.getElementById("resetSelectionBtn").addEventListener("click", clearActivePart);
@@ -1476,14 +1500,21 @@
         el.addEventListener("change", onEdit);
       });
 
-      document.addEventListener("DOMContentLoaded", () => {
+      let initialized = false;
+      const init = () => {
+        if (initialized) return;
+        initialized = true;
         solve();
         scheduleMathHydration();
-      });
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init, { once: true });
+      } else {
+        init();
+      }
 
       window.addEventListener("load", () => renderMath(document.body));
-
-      solve();
     })();
   </script>
 </body>
