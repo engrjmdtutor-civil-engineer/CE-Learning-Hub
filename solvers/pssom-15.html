@@ -50,7 +50,7 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--text-main);
       background-color: var(--bg-page);
       -webkit-font-smoothing: antialiased;
@@ -107,17 +107,18 @@
     }
 
     .brand-text h1 {
-      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      font-size: clamp(1.18rem, 2.2vw, 1.52rem);
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.28;
       letter-spacing: -0.015em;
       color: #ffffff;
     }
 
     .brand-text p {
-      font-size: 0.9rem;
-      color: #e2e8f0;
-      margin-top: 2px;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: #f1f5f9;
+      margin-top: 3px;
     }
 
     .header-actions {
@@ -128,19 +129,19 @@
     }
 
     .back-btn {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.42);
       padding: 8px 14px;
       border-radius: var(--radius);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
 
     .back-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.22);
       border-color: var(--yellow-accent);
     }
 
@@ -152,7 +153,7 @@
       background: var(--yellow-soft);
       color: var(--navy-dark);
       border: 1px solid var(--yellow-alt);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -173,7 +174,7 @@
       border: 1px solid var(--border);
       border-left: 5px solid var(--yellow-accent);
       border-radius: var(--radius-lg);
-      padding: 20px 24px;
+      padding: 22px 24px;
       margin-bottom: 22px;
       box-shadow: var(--shadow-sm);
     }
@@ -184,12 +185,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .banner-top h2 {
-      font-size: clamp(1.15rem, 2vw, 1.38rem);
+      font-size: clamp(1.18rem, 2vw, 1.4rem);
       font-weight: 800;
+      line-height: 1.32;
       color: var(--navy-dark);
       letter-spacing: -0.01em;
     }
@@ -202,7 +204,7 @@
 
     .source-tag,
     .convention-tag {
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 6px;
@@ -216,14 +218,15 @@
 
     .convention-tag {
       background: #eff6ff;
-      color: var(--blue-accent);
+      color: var(--navy-mid);
       border: 1px solid #bfdbfe;
     }
 
     .problem-statement {
       color: var(--text-main);
-      font-size: 0.98rem;
-      line-height: 1.7;
+      font-size: 1rem;
+      line-height: 1.74;
+      max-width: 92ch;
     }
 
     /* ======================================================================
@@ -257,14 +260,17 @@
     }
 
     .schematic-title-wrap h3 {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 800;
+      line-height: 1.3;
       color: var(--navy-dark);
     }
 
     .schematic-hint {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
+      line-height: 1.45;
       color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .reset-selection-btn {
@@ -272,8 +278,8 @@
       color: var(--navy-dark);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 6px 11px;
-      font-size: 0.82rem;
+      padding: 6px 12px;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -290,7 +296,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .layer-toggles {
@@ -307,18 +313,18 @@
       color: var(--navy-dark);
       border: 1px solid #93c5fd;
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.8rem;
+      padding: 5px 11px;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .layer-pill[aria-pressed="false"] {
-      opacity: 0.65;
+      opacity: 0.82;
       background: var(--surface-subtle);
       border-color: var(--border);
-      color: var(--text-muted);
+      color: var(--text-main);
     }
 
     .layer-dot {
@@ -342,8 +348,8 @@
       border: none;
       color: var(--navy-dark);
       font-weight: 800;
-      font-size: 0.85rem;
-      padding: 5px 10px;
+      font-size: 0.88rem;
+      padding: 6px 10px;
       cursor: pointer;
       font-variant-numeric: tabular-nums;
       transition: background-color 0.15s ease;
@@ -402,8 +408,8 @@
 
     .svg-label-halo {
       paint-order: stroke fill;
-      stroke: rgba(255, 255, 255, 0.95);
-      stroke-width: 3.6px;
+      stroke: rgba(255, 255, 255, 0.98);
+      stroke-width: 4px;
       stroke-linejoin: round;
       font-variant-numeric: tabular-nums;
     }
@@ -420,10 +426,10 @@
       color: #ffffff;
       border: 1px solid var(--yellow-accent);
       border-radius: 6px;
-      padding: 7px 10px;
-      font-size: 0.82rem;
-      line-height: 1.4;
-      max-width: 240px;
+      padding: 8px 11px;
+      font-size: 0.86rem;
+      line-height: 1.48;
+      max-width: 260px;
       box-shadow: 0 6px 16px rgba(10, 25, 47, 0.28);
       opacity: 0;
       transform: translateY(4px);
@@ -437,23 +443,24 @@
     }
 
     .schematic-callout {
-      margin-top: 10px;
+      margin-top: 12px;
       background: var(--yellow-soft);
       border: 1px solid var(--yellow-alt);
       border-left: 4px solid var(--navy-dark);
       border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      line-height: 1.55;
       color: var(--navy-dark);
-      font-weight: 600;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
     .diagram-caption {
-      margin-top: 8px;
-      font-size: 0.82rem;
+      margin-top: 9px;
+      font-size: 0.88rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.58;
     }
 
     /* Right: Controls Panel */
@@ -462,12 +469,12 @@
     }
 
     .section-kicker {
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--blue-accent);
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
 
     .preset-row {
@@ -484,7 +491,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 8px 12px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -512,13 +519,14 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       min-width: 0;
     }
 
     .field label {
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 700;
+      line-height: 1.35;
       color: var(--text-main);
     }
 
@@ -541,8 +549,8 @@
       width: 100%;
       min-width: 0;
       border: none;
-      padding: 9px 10px;
-      font-size: 0.96rem;
+      padding: 9px 11px;
+      font-size: 0.98rem;
       font-weight: 600;
       color: var(--text-main);
       background: transparent;
@@ -560,8 +568,8 @@
       padding: 0 10px;
       background: var(--surface-subtle);
       border-left: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.82rem;
+      color: var(--text-main);
+      font-size: 0.85rem;
       font-weight: 700;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
@@ -574,9 +582,10 @@
       border-left: 4px solid var(--danger-border);
       color: var(--danger-text);
       border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-weight: 700;
       margin-bottom: 14px;
     }
 
@@ -589,17 +598,17 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--blue-accent);
       border-radius: 6px;
-      padding: 12px 14px;
-      font-size: 0.88rem;
+      padding: 13px 15px;
+      font-size: 0.92rem;
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.72;
     }
 
     .summary-callout strong {
       color: var(--navy-dark);
       display: block;
-      margin-bottom: 4px;
-      font-size: 0.9rem;
+      margin-bottom: 5px;
+      font-size: 0.94rem;
     }
 
     /* ======================================================================
@@ -619,7 +628,7 @@
     }
 
     .results-header h3 {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--navy-dark);
     }
@@ -634,7 +643,7 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 17px 19px;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -647,11 +656,11 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
 
     .step-badge {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -672,20 +681,21 @@
     }
 
     .step-title {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 800;
+      line-height: 1.35;
       color: var(--navy-dark);
     }
 
     .step-body {
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       color: var(--text-main);
-      line-height: 1.72;
+      line-height: 1.78;
       overflow-x: auto;
     }
 
     .step-body p + p {
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .final-grid {
@@ -700,20 +710,21 @@
       border: 1px solid var(--navy-mid);
       border-bottom: 4px solid var(--yellow-accent);
       border-radius: var(--radius-lg);
-      padding: 18px 20px;
+      padding: 19px 21px;
       box-shadow: var(--shadow-md);
       font-variant-numeric: tabular-nums;
     }
 
     .result-label {
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      color: #e2e8f0;
-      margin-bottom: 6px;
+      line-height: 1.4;
+      color: #f1f5f9;
+      margin-bottom: 7px;
     }
 
     .result-value {
-      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      font-size: clamp(1.5rem, 2.5vw, 1.9rem);
       font-weight: 800;
       color: var(--yellow-accent);
       line-height: 1.2;
@@ -721,18 +732,18 @@
     }
 
     .result-sub {
-      margin-top: 6px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      line-height: 1.45;
+      margin-top: 7px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.5;
     }
 
     .site-footer {
       background: var(--navy-dark);
-      color: #cbd5e1;
+      color: #e2e8f0;
       text-align: center;
       padding: 18px 0;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       border-top: 3px solid var(--yellow-accent);
     }
 
@@ -774,7 +785,7 @@
         <span class="brand-badge">ENGR. JMD</span>
         <div class="brand-text">
           <h1>Statically Indeterminate Axial System: Rigid Member &amp; Three Steel Bars</h1>
-          <p>Civil Engineering Learning Hub &bull; Interactive Mechanics Solver</p>
+          <p>Civil Engineering Learning Hub &bull; Mechanics of Materials Solver</p>
         </div>
       </div>
       <div class="header-actions">
@@ -794,7 +805,7 @@
         </div>
       </div>
       <p class="problem-statement" id="problemStatementText">
-        Three A992 steel bars ($E_{\text{st}} = 200\text{ GPa}$, equal length $L = 0.5\text{ m}$) are pin connected to an overhead support and a horizontal <em>rigid</em> member $ACE$. Outer bars $AB$ and $EF$ each have cross-sectional area $A_{AB} = A_{EF} = 50\text{ mm}^2$, and center bar $CD$ has cross-sectional area $A_{CD} = 30\text{ mm}^2$. If a vertical downward load $P = 15\text{ kN}$ is applied at distance $a = 0.2\text{ m}$ to the left of $C$ (with symmetric bar spacing $s = 0.4\text{ m}$), determine the axial force developed in each steel bar ($F_A$, $F_C$, and $F_E$).
+        Three A992 steel bars ($E_{\text{st}} = 200\text{ GPa}$, length $L = 0.5\text{ m}$) are pin-connected to an overhead support and a horizontal <em>rigid</em> member $ACE$. Outer bars $AB$ and $EF$ each have area $A_{AB} = A_{EF} = 50\text{ mm}^2$, and center bar $CD$ has area $A_{CD} = 30\text{ mm}^2$. Given a downward load $P = 15\text{ kN}$ at distance $a = 0.2\text{ m}$ left of $C$ (bar spacing $s = 0.4\text{ m}$), find the axial force in each bar ($F_A$, $F_C$, and $F_E$).
       </p>
     </section>
 
@@ -804,7 +815,7 @@
         <div class="schematic-header">
           <div class="schematic-title-wrap">
             <h3>Interactive Assembly &amp; Compatibility Schematic</h3>
-            <p class="schematic-hint">Hover elements for values, click/Enter to lock, drag to pan, scroll to zoom.</p>
+            <p class="schematic-hint">Hover to inspect, click or press Enter to lock, drag to pan, scroll to zoom.</p>
           </div>
           <button type="button" class="reset-selection-btn" id="resetSelectionBtn">Clear Highlight</button>
         </div>
@@ -1067,7 +1078,7 @@
           Equilibrium &amp; Compatibility Ready: $F_A = 9.52\text{ kN}$, $F_C = 3.46\text{ kN}$, $F_E = 2.02\text{ kN}$ ($\Sigma F = 15.00\text{ kN}$).
         </div>
         <p class="diagram-caption">
-          Top: Elevation view of overhead support, steel hangers $AB$, $CD$, $EF$, and rigid beam $ACE$. Bottom: Linear displacement compatibility profile ($\delta_C = \frac{1}{2}\delta_A + \frac{1}{2}\delta_E$).
+          Upper: Elevation of overhead support, bars $AB$, $CD$, and $EF$, and rigid beam $ACE$. Lower: Linear elongation profile ($\delta_C = \frac{1}{2}\delta_A + \frac{1}{2}\delta_E$).
         </p>
       </section>
 
@@ -1083,7 +1094,7 @@
         <div class="section-kicker">Editable Parameters</div>
         <div class="inputs-grid">
           <div class="field">
-            <label for="inputP">Applied Load $P$</label>
+            <label for="inputP">Load $P$</label>
             <div class="input-box">
               <input type="number" id="inputP" step="0.5" min="-200" max="200" value="15" />
               <span class="unit-tag">$\text{kN}$</span>
@@ -1099,7 +1110,7 @@
           </div>
 
           <div class="field">
-            <label for="inputSpan">Bay Spacing $s$</label>
+            <label for="inputSpan">Spacing $s$</label>
             <div class="input-box">
               <input type="number" id="inputSpan" step="0.05" min="0.1" max="5.0" value="0.40" />
               <span class="unit-tag">$\text{m}$</span>
@@ -1123,7 +1134,7 @@
           </div>
 
           <div class="field">
-            <label for="inputLength">Bar Length $L$ ($E_{\text{st}} = 200\text{ GPa}$)</label>
+            <label for="inputLength">Length $L$ ($E_{\text{st}} = 200\text{ GPa}$)</label>
             <div class="input-box">
               <input type="number" id="inputLength" step="0.05" min="0.1" max="10" value="0.50" />
               <span class="unit-tag">$\text{m}$</span>
@@ -1134,10 +1145,10 @@
         <div class="validation-box" id="validationBox" role="alert"></div>
 
         <div class="summary-callout" id="summaryCallout">
-          <strong>Governing Statics &amp; Compatibility Relations</strong>
+          <strong>Governing Equations</strong>
           1. Vertical Equilibrium: $F_A + F_C + F_E = P$<br />
           2. Moment about $C$: $(F_E - F_A)\,s + P\,a = 0$<br />
-          3. Linear Compatibility: $\delta_C = \tfrac{1}{2}(\delta_A + \delta_E)$ where $\delta = \dfrac{F L}{A E_{\text{st}}}$
+          3. Compatibility: $\delta_C = \tfrac{1}{2}(\delta_A + \delta_E)$, $\delta = \dfrac{F L}{A E_{\text{st}}}$
         </div>
       </section>
     </div>
@@ -1153,19 +1164,19 @@
 
       <div class="final-grid" aria-label="Final Calculated Bar Forces">
         <div class="result-box">
-          <div class="result-label">Force in Outer Bar $AB$ ($F_A$)</div>
+          <div class="result-label">Outer Bar $AB$ Force ($F_A$)</div>
           <div class="result-value" id="resFA">$9.52\text{ kN}$</div>
           <div class="result-sub" id="resFASub">Tension &bull; $\delta_A = 0.476\text{ mm}$</div>
         </div>
 
         <div class="result-box">
-          <div class="result-label">Force in Center Bar $CD$ ($F_C$)</div>
+          <div class="result-label">Center Bar $CD$ Force ($F_C$)</div>
           <div class="result-value" id="resFC">$3.46\text{ kN}$</div>
           <div class="result-sub" id="resFCSub">Tension &bull; $\delta_C = 0.288\text{ mm}$</div>
         </div>
 
         <div class="result-box">
-          <div class="result-label">Force in Outer Bar $EF$ ($F_E$)</div>
+          <div class="result-label">Outer Bar $EF$ Force ($F_E$)</div>
           <div class="result-value" id="resFE">$2.02\text{ kN}$</div>
           <div class="result-sub" id="resFESub">Tension &bull; $\delta_E = 0.101\text{ mm}$</div>
         </div>
@@ -1175,7 +1186,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      ENGR. JMD &mdash; Civil Engineering Learning Hub &bull; Interactive Mechanics of Materials Solver
+      ENGR. JMD &mdash; Civil Engineering Learning Hub &bull; Mechanics of Materials Solver
     </div>
   </footer>
 
@@ -1459,7 +1470,7 @@
         if (!latestState) {
           return {
             title: "System Element",
-            html: "Enter valid parameters to inspect forces and elongations."
+            html: "Enter valid inputs to view forces and elongations."
           };
         }
         const { P, a, s, A_out, A_mid, L, FA, FC, FE, dA, dC, dE } = latestState;
@@ -1469,37 +1480,37 @@
 
         let loadDesc;
         if (Math.abs(a) < 1e-6) {
-          loadDesc = "applied directly below pin $C$ (symmetric loading).";
+          loadDesc = "centered under pin $C$ (symmetric).";
         } else if (a > 0) {
-          loadDesc = `applied $${fmt2(a)}\\text{ m}$ left of pin $C$ (eccentricity shifts load toward bar $AB$).`;
+          loadDesc = `$${fmt2(a)}\\text{ m}$ left of $C$ (shifts load toward $AB$).`;
         } else {
-          loadDesc = `applied $${fmt2(Math.abs(a))}\\text{ m}$ right of pin $C$ (eccentricity shifts load toward bar $EF$).`;
+          loadDesc = `$${fmt2(Math.abs(a))}\\text{ m}$ right of $C$ (shifts load toward $EF$).`;
         }
 
         const map = {
           barAB: {
-            title: "Steel Bar AB (Left Outer Hanger)",
-            html: `Area $A = ${fmt2(A_out)}\\text{ mm}^2$, $L = ${fmt2(L)}\\text{ m}$ | Force $F_A = ${fmt2(FA)}\\text{ kN}$ (${forceSense(FA)}) | Stress $\\sigma_A = ${fmt2(sigmaA)}\\text{ MPa}$ | $\\delta_A = ${fmt3(dA)}\\text{ mm}$`
+            title: "Bar AB (Left Outer)",
+            html: `$A = ${fmt2(A_out)}\\text{ mm}^2$, $L = ${fmt2(L)}\\text{ m}$ &bull; $F_A = ${fmt2(FA)}\\text{ kN}$ (${forceSense(FA)}) &bull; $\\sigma_A = ${fmt2(sigmaA)}\\text{ MPa}$ &bull; $\\delta_A = ${fmt3(dA)}\\text{ mm}$`
           },
           barCD: {
-            title: "Steel Bar CD (Center Hanger)",
-            html: `Area $A = ${fmt2(A_mid)}\\text{ mm}^2$, $L = ${fmt2(L)}\\text{ m}$ | Force $F_C = ${fmt2(FC)}\\text{ kN}$ (${forceSense(FC)}) | Stress $\\sigma_C = ${fmt2(sigmaC)}\\text{ MPa}$ | $\\delta_C = ${fmt3(dC)}\\text{ mm}$`
+            title: "Bar CD (Center)",
+            html: `$A = ${fmt2(A_mid)}\\text{ mm}^2$, $L = ${fmt2(L)}\\text{ m}$ &bull; $F_C = ${fmt2(FC)}\\text{ kN}$ (${forceSense(FC)}) &bull; $\\sigma_C = ${fmt2(sigmaC)}\\text{ MPa}$ &bull; $\\delta_C = ${fmt3(dC)}\\text{ mm}$`
           },
           barEF: {
-            title: "Steel Bar EF (Right Outer Hanger)",
-            html: `Area $A = ${fmt2(A_out)}\\text{ mm}^2$, $L = ${fmt2(L)}\\text{ m}$ | Force $F_E = ${fmt2(FE)}\\text{ kN}$ (${forceSense(FE)}) | Stress $\\sigma_E = ${fmt2(sigmaE)}\\text{ MPa}$ | $\\delta_E = ${fmt3(dE)}\\text{ mm}$`
+            title: "Bar EF (Right Outer)",
+            html: `$A = ${fmt2(A_out)}\\text{ mm}^2$, $L = ${fmt2(L)}\\text{ m}$ &bull; $F_E = ${fmt2(FE)}\\text{ kN}$ (${forceSense(FE)}) &bull; $\\sigma_E = ${fmt2(sigmaE)}\\text{ MPa}$ &bull; $\\delta_E = ${fmt3(dE)}\\text{ mm}$`
           },
           rigidBeam: {
             title: "Rigid Member ACE",
-            html: `Total span $2s = ${fmt2(2 * s)}\\text{ m}$. Remains straight after loading, enforcing linear displacement compatibility $\\delta_C = 0.5(\\delta_A + \\delta_E)$.`
+            html: `Span $2s = ${fmt2(2 * s)}\\text{ m}$. Stays straight under load: $\\delta_C = 0.5(\\delta_A + \\delta_E)$.`
           },
           loadP: {
-            title: "Applied External Load P",
-            html: `$P = ${fmt2(P)}\\text{ kN}$ ${loadDesc}`
+            title: "Applied Load P",
+            html: `$P = ${fmt2(P)}\\text{ kN}$, ${loadDesc}`
           },
           compatProfile: {
-            title: "Kinematic Compatibility Profile A'C'E'",
-            html: `$\\delta_A = ${fmt3(dA)}\\text{ mm}$, $\\delta_C = ${fmt3(dC)}\\text{ mm}$, $\\delta_E = ${fmt3(dE)}\\text{ mm}$ | Check: $0.5(\\delta_A + \\delta_E) = ${fmt3(0.5 * (dA + dE))}\\text{ mm}$.`
+            title: "Compatibility Profile A'C'E'",
+            html: `$\\delta_A = ${fmt3(dA)}\\text{ mm}$, $\\delta_C = ${fmt3(dC)}\\text{ mm}$, $\\delta_E = ${fmt3(dE)}\\text{ mm}$ &bull; Check: $0.5(\\delta_A + \\delta_E) = ${fmt3(0.5 * (dA + dE))}\\text{ mm}$.`
           }
         };
         return map[key] || { title: "Assembly", html: "" };
@@ -1507,7 +1518,7 @@
 
       function refreshCallout() {
         if (!latestState) {
-          dom.schematicCallout.textContent = "Awaiting valid positive dimensions and cross-sectional areas.";
+          dom.schematicCallout.textContent = "Enter positive lengths, spans, and areas to compute results.";
           return;
         }
         if (lockedKey) {
@@ -1515,7 +1526,7 @@
           dom.schematicCallout.innerHTML = `${info.title}: ${info.html}`;
         } else {
           const { P, FA, FC, FE } = latestState;
-          dom.schematicCallout.innerHTML = `Equilibrium &amp; Compatibility Summary: $F_A = ${fmt2(FA)}\\text{ kN}$, $F_C = ${fmt2(FC)}\\text{ kN}$, $F_E = ${fmt2(FE)}\\text{ kN}$ ($\\Sigma F = ${fmt2(FA + FC + FE)}\\text{ kN}$ vs. $P = ${fmt2(P)}\\text{ kN}$).`;
+          dom.schematicCallout.innerHTML = `Equilibrium &amp; Compatibility: $F_A = ${fmt2(FA)}\\text{ kN}$, $F_C = ${fmt2(FC)}\\text{ kN}$, $F_E = ${fmt2(FE)}\\text{ kN}$ ($\\Sigma F = ${fmt2(FA + FC + FE)}\\text{ kN}$ vs. $P = ${fmt2(P)}\\text{ kN}$).`;
         }
         renderMath(dom.schematicCallout);
       }
@@ -1545,23 +1556,23 @@
         };
 
         if (![P, a, s, A_out, A_mid, L].every(Number.isFinite)) {
-          showInvalid("Please enter valid finite numbers in all parameter fields.");
+          showInvalid("Enter valid finite numbers in every input field.");
           return;
         }
         if (s <= 0) {
-          showInvalid("Bay spacing s must be strictly greater than 0 m.");
+          showInvalid("Spacing s must be greater than 0 m.");
           return;
         }
         if (Math.abs(a) > s) {
-          showInvalid(`Load offset |a| (${Math.abs(a).toFixed(2)} m) cannot exceed bay spacing s (${s.toFixed(2)} m) along rigid member ACE.`);
+          showInvalid(`Offset |a| (${Math.abs(a).toFixed(2)} m) cannot exceed spacing s (${s.toFixed(2)} m).`);
           return;
         }
         if (A_out <= 0 || A_mid <= 0) {
-          showInvalid("Cross-sectional areas A_AB, A_EF, and A_CD must be strictly greater than 0 mm².");
+          showInvalid("Cross-sectional areas A_AB, A_EF, and A_CD must be greater than 0 mm².");
           return;
         }
         if (L <= 0) {
-          showInvalid("Bar length L must be strictly greater than 0 m.");
+          showInvalid("Bar length L must be greater than 0 m.");
           return;
         }
 
@@ -1612,10 +1623,10 @@
           <article class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--blue">Step 1</span>
-              <h4 class="step-title">Given Parameters &amp; Axial Rigidity Setup</h4>
+              <h4 class="step-title">Given Data &amp; Axial Rigidity</h4>
             </div>
             <div class="step-body">
-              <p>All three bars are A992 steel ($E_{\text{st}} = 200\text{ GPa} = 200\text{ kN/mm}^2$) with equal length $L = ${fmt2(L)}\text{ m} = ${(L * 1000).toFixed(0)}\text{ mm}$:</p>
+              <p>A992 steel bars ($E_{\text{st}} = 200\text{ GPa} = 200\text{ kN/mm}^2$), length $L = ${fmt2(L)}\text{ m} = ${(L * 1000).toFixed(0)}\text{ mm}$:</p>
               <p>$$A_{AB} = A_{EF} = ${fmt2(A_out)}\text{ mm}^2, \qquad A_{CD} = ${fmt2(A_mid)}\text{ mm}^2, \qquad P = ${fmt2(P)}\text{ kN}, \qquad a = ${fmt2(a)}\text{ m}, \qquad s = ${fmt2(s)}\text{ m}$$</p>
             </div>
           </article>
@@ -1623,10 +1634,10 @@
           <article class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--yellow">Step 2</span>
-              <h4 class="step-title">Equations of Static Equilibrium (FBD of Rigid Member $ACE$)</h4>
+              <h4 class="step-title">Static Equilibrium (FBD of Rigid Member $ACE$)</h4>
             </div>
             <div class="step-body">
-              <p>There are three unknown bar forces ($F_A, F_C, F_E$) and two independent equilibrium equations ($1^\circ$ statically indeterminate):</p>
+              <p>Three unknown forces ($F_A, F_C, F_E$) with two equilibrium equations ($1^\circ$ indeterminate):</p>
               <p>$$+\uparrow \Sigma F_y = 0: \quad F_A + F_C + F_E - ${fmt2(P)}\text{ kN} = 0 \implies F_A + F_C + F_E = ${fmt2(P)}\text{ kN} \qquad (1)$$</p>
               <p>$$\curvearrowleft +\Sigma M_C = 0: \quad ${momentTermText} \implies F_A - F_E = ${fmt2(diffOuter)}\text{ kN} \qquad (2)$$</p>
             </div>
@@ -1635,12 +1646,12 @@
           <article class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--blue">Step 3</span>
-              <h4 class="step-title">Geometric Compatibility &amp; Load-Displacement Relation</h4>
+              <h4 class="step-title">Compatibility &amp; Force-Elongation Relation</h4>
             </div>
             <div class="step-body">
-              <p>Because member $ACE$ is rigid, points $A'C'E'$ remain collinear. By similar triangles across total span $2s = ${fmt2(2 * s)}\text{ m}$:</p>
+              <p>Collinear points $A'C'E'$ over span $2s = ${fmt2(2 * s)}\text{ m}$ give linear compatibility by similar triangles:</p>
               <p>$$\frac{\delta_A - \delta_E}{${fmt2(2 * s)}\text{ m}} = \frac{\delta_C - \delta_E}{${fmt2(s)}\text{ m}} \implies \delta_C = \frac{1}{2}\delta_A + \frac{1}{2}\delta_E$$</p>
-              <p>Substituting Hooke's law $\delta = \dfrac{F L}{A E_{\text{st}}}$ (canceling common $L$ and $E_{\text{st}}$):</p>
+              <p>Using Hooke's law $\delta = \dfrac{F L}{A E_{\text{st}}}$ with common $L$ and $E_{\text{st}}$:</p>
               <p>$$\frac{F_C}{${fmt2(A_mid)}\text{ mm}^2} = \frac{1}{2}\left[\frac{F_A}{${fmt2(A_out)}\text{ mm}^2} + \frac{F_E}{${fmt2(A_out)}\text{ mm}^2}\right] \implies F_C = ${fmt3(alpha)}(F_A + F_E) \qquad (3)$$</p>
             </div>
           </article>
@@ -1648,12 +1659,12 @@
           <article class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--yellow">Step 4</span>
-              <h4 class="step-title">Simultaneous Solution &amp; Equilibrium Verification</h4>
+              <h4 class="step-title">Simultaneous Solution &amp; Checks</h4>
             </div>
             <div class="step-body">
-              <p>Substituting Eq. (3) into Eq. (1) yields $(1 + ${fmt3(alpha)})(F_A + F_E) = ${fmt2(P)}\text{ kN} \implies F_A + F_E = ${fmt2(sumOuter)}\text{ kN}$. Solving simultaneously with Eq. (2):</p>
+              <p>Substitute Eq. (3) into Eq. (1): $(1 + ${fmt3(alpha)})(F_A + F_E) = ${fmt2(P)}\text{ kN} \implies F_A + F_E = ${fmt2(sumOuter)}\text{ kN}$. Combine with Eq. (2):</p>
               <p>$$F_A = ${fmt2(FA)}\text{ kN}\;(\text{${forceSense(FA)}}), \qquad F_C = ${fmt2(FC)}\text{ kN}\;(\text{${forceSense(FC)}}), \qquad F_E = ${fmt2(FE)}\text{ kN}\;(\text{${forceSense(FE)}})$$</p>
-              <p><strong>Verification:</strong> $\Sigma F_y = ${fmt2(FA)} + ${fmt2(FC)} + ${fmt2(FE)} - ${fmt2(P)} = ${fmt3(sumFyCheck)}\text{ kN}$, $\;\Sigma M_C = ${fmt3(sumMcCheck)}\text{ kN}\cdot\text{m}$, and $\delta_C = ${fmt3(dC)}\text{ mm} = \tfrac{1}{2}(${fmt3(dA)} + ${fmt3(dE)})\text{ mm}$.</p>
+              <p><strong>Checks:</strong> $\Sigma F_y = ${fmt2(FA)} + ${fmt2(FC)} + ${fmt2(FE)} - ${fmt2(P)} = ${fmt3(sumFyCheck)}\text{ kN}$, $\;\Sigma M_C = ${fmt3(sumMcCheck)}\text{ kN}\cdot\text{m}$, and $\delta_C = ${fmt3(dC)}\text{ mm} = \tfrac{1}{2}(${fmt3(dA)} + ${fmt3(dE)})\text{ mm}$.</p>
             </div>
           </article>
         `;
