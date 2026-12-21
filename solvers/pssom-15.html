@@ -4,785 +4,141 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-weight='800' font-size='26' fill='%23facc15'%3EJMD%3C/text%3E%3C/svg%3E" />
   <title>Statically Indeterminate Axial System: Rigid Member &amp; Three Steel Bars — ENGR. JMD</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a192f'/%3E%3Cpath d='M14 18h36v6H14zm6 6h6v22h-6zm18 0h6v22h-6zM12 46h40v6H12z' fill='%23facc15'/%3E%3C/svg%3E" />
+  <meta name="description" content="Interactive solver computing bar forces, elongations, and compatibility for three steel hangers supporting a rigid beam with step-by-step derivations." />
 
   <!-- KaTeX 0.16.9 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
-  <style>
-    :root {
-      --navy-dark: #0a192f;
-      --navy-mid: #0f2942;
-      --blue-accent: #1e56a0;
-      --yellow-accent: #facc15;
-      --yellow-alt: #ffc107;
-      --yellow-soft: #fef9c3;
-      --bg-page: #f4f6f9;
-      --surface: #ffffff;
-      --surface-subtle: #f8fafc;
-      --border: #cbd5e1;
-      --text-main: #0f172a;
-      --text-muted: #334155;
-      --danger-bg: #fef2f2;
-      --danger-border: #dc2626;
-      --danger-text: #991b1b;
-      --radius: 8px;
-      --radius-lg: 12px;
-      --shadow-sm: 0 2px 8px rgba(10, 25, 47, 0.06);
-      --shadow-md: 0 8px 22px rgba(10, 25, 47, 0.09);
-    }
+        <style>
+.layer-dot {
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
 
-    html {
-      scrollbar-gutter: stable;
-    }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--text-main);
-      background-color: var(--bg-page);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    :is(button, input, [tabindex]):focus-visible {
-      outline: 3px solid var(--navy-dark);
-      outline-offset: 2px;
-      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.65);
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* ======================================================================
-       HEADER
-       ====================================================================== */
-    .site-header {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
-      color: #ffffff;
-      border-bottom: 4px solid var(--yellow-accent);
-      padding: 20px 0;
-      box-shadow: 0 6px 20px rgba(10, 25, 47, 0.2);
-    }
-
-    .header-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .brand-badge {
-      background: var(--yellow-accent);
-      color: var(--navy-dark);
-      font-weight: 800;
-      font-size: 0.98rem;
-      letter-spacing: 0.04em;
-      padding: 8px 13px;
-      border-radius: var(--radius);
-      white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
-    }
-
-    .brand-text h1 {
-      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -0.015em;
-      color: #ffffff;
-    }
-
-    .brand-text p {
-      font-size: 0.9rem;
-      color: #e2e8f0;
-      margin-top: 2px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .back-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 8px 14px;
-      border-radius: var(--radius);
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .back-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: var(--yellow-accent);
-    }
-
-    .back-btn:active {
-      transform: translateY(1px);
-    }
-
-    .topic-pill {
-      background: var(--yellow-soft);
-      color: var(--navy-dark);
-      border: 1px solid var(--yellow-alt);
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* ======================================================================
-       MAIN PROBLEM HEADER CARD
-       ====================================================================== */
-    main {
-      padding: 24px 0 48px;
-    }
-
-    .problem-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--yellow-accent);
-      border-radius: var(--radius-lg);
-      padding: 20px 24px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .banner-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .banner-top h2 {
-      font-size: clamp(1.15rem, 2vw, 1.38rem);
-      font-weight: 800;
-      color: var(--navy-dark);
-      letter-spacing: -0.01em;
-    }
-
-    .tag-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .source-tag,
-    .convention-tag {
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .source-tag {
-      background: var(--navy-dark);
-      color: #ffffff;
-    }
-
-    .convention-tag {
-      background: #eff6ff;
-      color: var(--blue-accent);
-      border: 1px solid #bfdbfe;
-    }
-
-    .problem-statement {
-      color: var(--text-main);
-      font-size: 0.98rem;
-      line-height: 1.7;
-    }
-
-    /* ======================================================================
-       UPPER TWO-COLUMN GRID
-       ====================================================================== */
-    .upper-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      gap: 22px;
-      align-items: start;
-      margin-bottom: 24px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      min-width: 0;
-    }
-
-    /* Left: Interactive Schematic Card */
-    .schematic-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .schematic-title-wrap h3 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-    }
-
-    .schematic-hint {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .reset-selection-btn {
-      background: var(--surface-subtle);
-      color: var(--navy-dark);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 11px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .reset-selection-btn:hover {
-      background: var(--yellow-soft);
-      border-color: var(--yellow-alt);
-    }
-
-    .schematic-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .layer-toggles {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .layer-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #eff6ff;
-      color: var(--navy-dark);
-      border: 1px solid #93c5fd;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .layer-pill[aria-pressed="false"] {
-      opacity: 0.65;
-      background: var(--surface-subtle);
-      border-color: var(--border);
-      color: var(--text-muted);
-    }
-
-    .layer-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       display: inline-block;
-    }
+    
 
-    .zoom-controls {
-      display: inline-flex;
-      align-items: center;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
 
-    .zoom-btn {
-      background: transparent;
-      border: none;
-      color: var(--navy-dark);
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 5px 10px;
-      cursor: pointer;
-      font-variant-numeric: tabular-nums;
-      transition: background-color 0.15s ease;
-    }
+}
+.svg-viewport.is-panning {
 
-    .zoom-btn:hover {
-      background: #e2e8f0;
-    }
 
-    .zoom-btn + .zoom-btn {
-      border-left: 1px solid var(--border);
-    }
 
-    .svg-viewport {
-      position: relative;
-      width: 100%;
-      height: 410px;
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      cursor: grab;
-      touch-action: none;
-      user-select: none;
-    }
-
-    .svg-viewport.is-panning {
       cursor: grabbing;
-    }
+    
 
-    .svg-viewport svg {
+
+}
+.svg-viewport svg {
+
+
+
       width: 100%;
       height: 100%;
       display: block;
-    }
+    
 
-    .layer-hidden {
+
+}
+.layer-hidden {
+
+
+
       display: none;
-    }
+    
 
-    .svg-interactive {
+
+}
+.svg-interactive {
+
+
+
       cursor: pointer;
       transition: opacity 0.15s ease, filter 0.15s ease;
-    }
+    
 
-    .svg-interactive:hover,
+
+}
+.svg-interactive:hover,
     .svg-interactive:focus-visible {
+
+
+
       filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.9));
-    }
+    
 
-    .svg-interactive.is-active {
+
+}
+.svg-interactive.is-active {
+
+
+
       filter: drop-shadow(0 0 8px rgba(30, 86, 160, 0.85));
-    }
+    
 
-    .svg-label-halo {
-      paint-order: stroke fill;
-      stroke: rgba(255, 255, 255, 0.92);
-      stroke-width: 3.5px;
-      stroke-linejoin: round;
-      font-variant-numeric: tabular-nums;
-    }
 
-    .svg-var {
-      font-style: italic;
-    }
+}
+.schematic-tooltip.visible {
 
-    .schematic-tooltip {
-      position: absolute;
-      z-index: 10;
-      pointer-events: none;
-      background: var(--navy-dark);
-      color: #ffffff;
-      border: 1px solid var(--yellow-accent);
-      border-radius: 6px;
-      padding: 7px 10px;
-      font-size: 0.82rem;
-      line-height: 1.4;
-      max-width: 240px;
-      box-shadow: 0 6px 16px rgba(10, 25, 47, 0.28);
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.12s ease, transform 0.12s ease;
-      font-variant-numeric: tabular-nums;
-    }
 
-    .schematic-tooltip.visible {
+
       opacity: 1;
       transform: translateY(0);
-    }
+    
 
-    .schematic-callout {
-      margin-top: 10px;
-      background: var(--yellow-soft);
-      border: 1px solid var(--yellow-alt);
-      border-left: 4px solid var(--navy-dark);
-      border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      color: var(--navy-dark);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
 
-    .diagram-caption {
-      margin-top: 8px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
+}
+.preset-btn.is-active {
 
-    /* Right: Controls Panel */
-    .controls-panel {
-      border-top: 4px solid var(--navy-dark);
-    }
 
-    .section-kicker {
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--blue-accent);
-      margin-bottom: 8px;
-    }
 
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .preset-btn {
-      flex: 1 1 auto;
-      background: var(--surface-subtle);
-      color: var(--navy-dark);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .preset-btn:hover {
-      border-color: var(--navy-dark);
-      background: #eff6ff;
-    }
-
-    .preset-btn.is-active {
       background: var(--navy-dark);
       color: #ffffff;
       border-color: var(--navy-dark);
       box-shadow: inset 0 -3px 0 var(--yellow-accent);
-    }
+    
 
-    .inputs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
-    }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      min-width: 0;
-    }
+}
+.validation-box.is-visible {
 
-    .field label {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
 
-    .input-box {
-      display: flex;
-      align-items: stretch;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      background: #ffffff;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
 
-    .input-box:focus-within {
-      border-color: var(--blue-accent);
-      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.16);
-    }
-
-    .input-box input {
-      width: 100%;
-      min-width: 0;
-      border: none;
-      padding: 9px 10px;
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--text-main);
-      background: transparent;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .input-box input:focus-visible {
-      outline: none;
-      box-shadow: none;
-    }
-
-    .unit-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 0 10px;
-      background: var(--surface-subtle);
-      border-left: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      font-weight: 700;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .validation-box {
-      display: none;
-      background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
-      border-left: 4px solid var(--danger-border);
-      color: var(--danger-text);
-      border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .validation-box.is-visible {
       display: block;
-    }
+    
 
-    .summary-callout {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--blue-accent);
-      border-radius: 6px;
-      padding: 12px 14px;
-      font-size: 0.88rem;
-      color: var(--text-main);
-      line-height: 1.6;
-    }
 
-    .summary-callout strong {
-      color: var(--navy-dark);
-      display: block;
-      margin-bottom: 4px;
-      font-size: 0.9rem;
-    }
-
-    /* ======================================================================
-       LOWER RESULTS PANEL
-       ====================================================================== */
-    .results-panel {
-      border-top: 4px solid var(--yellow-accent);
-    }
-
-    .results-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .results-header h3 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-    }
-
-    .steps-list {
-      display: grid;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .step-card {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .step-card:hover {
-      border-color: #94a3b8;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .step-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .step-badge {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 3px 9px;
-      border-radius: 4px;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .step-badge--blue {
-      background: var(--navy-dark);
-      color: #ffffff;
-    }
-
-    .step-badge--yellow {
-      background: var(--yellow-accent);
-      color: var(--navy-dark);
-    }
-
-    .step-title {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-    }
-
-    .step-body {
-      font-size: 0.94rem;
-      color: var(--text-main);
-      line-height: 1.72;
-      overflow-x: auto;
-    }
-
-    .step-body p + p {
-      margin-top: 6px;
-    }
-
-    .final-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .result-box {
-      background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
-      color: #ffffff;
-      border: 1px solid var(--navy-mid);
-      border-bottom: 4px solid var(--yellow-accent);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-md);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .result-label {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #e2e8f0;
-      margin-bottom: 6px;
-    }
-
-    .result-value {
-      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
-      font-weight: 800;
-      color: var(--yellow-accent);
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-    }
-
-    .result-sub {
-      margin-top: 6px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      line-height: 1.45;
-    }
-
-    .site-footer {
-      background: var(--navy-dark);
-      color: #cbd5e1;
-      text-align: center;
-      padding: 18px 0;
-      font-size: 0.86rem;
-      border-top: 3px solid var(--yellow-accent);
-    }
-
-    @media (max-width: 920px) {
-      .upper-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .svg-viewport {
-        height: 360px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .inputs-grid,
-      .final-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .svg-viewport {
-        height: 320px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        transition: none !important;
-        animation: none !important;
-      }
-    }
+}
   </style>
+
+
+
+  <link rel="stylesheet" href="solver.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <span class="brand-badge">ENGR. JMD</span>
-        <div class="brand-text">
+        <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge">ENGR. JMD</div>
+        <div>
+          <span class="topic-pill">Strength of Materials</span>
           <h1>Statically Indeterminate Axial System: Rigid Member &amp; Three Steel Bars</h1>
-          <p>Civil Engineering Learning Hub &bull; Interactive Mechanics Solver</p>
         </div>
       </div>
-      <div class="header-actions">
-        <button type="button" class="back-btn" id="backButton">&larr; Back</button>
-        <span class="topic-pill">Strength of Materials</span>
-      </div>
+      <a class="back-btn" id="backButton" href="../index.html#view-calculators" aria-label="Back to Interactive Problem Solvers">
+        <span aria-hidden="true">&larr;</span>
+        <span>Back to Calculators</span>
+      </a>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container page-shell">
     <section class="problem-banner" aria-labelledby="problemHeading">
       <div class="banner-top">
         <h2 id="problemHeading">Three Pin-Connected A992 Steel Bars Supporting a Rigid Horizontal Member</h2>

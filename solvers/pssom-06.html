@@ -3,278 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-weight='800' font-size='26' fill='%23facc15'%3EJMD%3C/text%3E%3C/svg%3E" />
   <title>Average Normal &amp; Shear Stress in Inclined Timber Joint — ENGR. JMD</title>
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Cpath d='M12 48h40v6H12z' fill='%2394a3b8'/%3E%3Cpath d='M22 48V34h12l14-20 8 5-14 21v8z' fill='%23facc15'/%3E%3Cpath d='M48 11l6 4' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
-  />
+  <meta name="description" content="Calculate axial-force components and the average bearing and shear stresses on the inclined and horizontal faces of a notched timber joint." />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-  <style>
-    :root {
-      --navy-dark: #0a192f;
-      --navy-mid: #112240;
-      --blue-primary: #1e56a0;
-      --blue-soft: #eff6ff;
-      --blue-border: #bfdbfe;
-      --yellow-accent: #facc15;
-      --yellow-hover: #eab308;
-      --yellow-soft: #fef9c3;
-      --bg-page: #f4f6f9;
-      --card-bg: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border-subtle: #cbd5e1;
-      --danger-bg: #fef2f2;
-      --danger-border: #fca5a5;
-      --danger-text: #991b1b;
-      --radius: 10px;
-      --radius-sm: 6px;
-    }
+        <style>
+.part-pill.is-selected {
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
 
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.55;
-    }
 
-    /* Top Header Bar */
-    .site-header {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
-      color: #ffffff;
-      border-bottom: 4px solid var(--yellow-accent);
-      padding: 16px 20px;
-      box-shadow: 0 4px 14px rgba(10, 25, 47, 0.16);
-    }
-
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .brand-badge {
-      background: var(--yellow-accent);
-      color: var(--navy-dark);
-      font-weight: 800;
-      font-size: 0.92rem;
-      letter-spacing: 0.04em;
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
-      white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    }
-
-    .title-block h1 {
-      margin: 0;
-      font-size: 1.25rem;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #ffffff;
-    }
-
-    .title-block p {
-      margin: 2px 0 0;
-      font-size: 0.85rem;
-      color: #cbd5e1;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .back-btn:hover {
-      background: rgba(250, 204, 21, 0.18);
-      border-color: var(--yellow-accent);
-      color: var(--yellow-accent);
-    }
-
-    .subject-pill {
-      background: var(--blue-primary);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      padding: 7px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* Main Container & Card */
-    .main-wrap {
-      max-width: 1120px;
-      margin: 24px auto 44px;
-      padding: 0 16px;
-    }
-
-    .solver-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-subtle);
-      border-top: 4px solid var(--navy-dark);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-    }
-
-    .card-topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .card-title-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .card-title-group h2 {
-      margin: 0;
-      font-size: 1.18rem;
-      color: var(--navy-dark);
-    }
-
-    .source-pill {
-      background: var(--blue-soft);
-      color: var(--blue-primary);
-      border: 1px solid var(--blue-border);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .units-badge {
-      background: #f8fafc;
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: var(--radius-sm);
-    }
-
-    /* Two-Column Grid */
-    .upper-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .upper-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Left Column: Schematic */
-    .schematic-card {
-      margin: 0;
-      background: #f8fafc;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-    }
-
-    .schematic-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .schematic-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--navy-dark);
-    }
-
-    .schematic-hint {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .part-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .part-pill {
-      background: #ffffff;
-      color: var(--navy-dark);
-      border: 1px solid var(--border-subtle);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .part-pill:hover {
-      border-color: var(--blue-primary);
-      background: var(--blue-soft);
-    }
-
-    .part-pill.is-selected {
       background: var(--navy-dark);
       color: var(--yellow-accent);
       border-color: var(--navy-dark);
-    }
+    
 
-    .schematic-card svg {
+
+}
+.schematic-card svg {
+
+
+
       width: 100%;
       height: auto;
       display: block;
@@ -282,327 +33,92 @@
       border: 1px solid #e2e8f0;
       border-radius: var(--radius-sm);
       user-select: none;
-    }
+    
 
-    .svg-interactive {
+
+}
+.svg-interactive {
+
+
+
       cursor: pointer;
       transition: filter 0.15s ease, opacity 0.15s ease;
-    }
+    
 
-    .svg-interactive:hover {
+
+}
+.svg-interactive:hover {
+
+
+
       filter: brightness(1.07) drop-shadow(0 0 4px rgba(30, 86, 160, 0.5));
-    }
+    
 
-    .svg-interactive:focus-visible {
+
+}
+.svg-interactive:focus-visible {
+
+
+
       outline: none;
       filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.98));
-    }
+    
 
-    .svg-interactive[data-selected="true"] {
+
+}
+.svg-interactive[data-selected="true"] {
+
+
+
       filter: drop-shadow(0 0 5px rgba(234, 179, 8, 0.95));
-    }
+    
 
-    .callout-strip {
-      margin-top: 10px;
-      padding: 9px 12px;
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-border);
-      border-left: 4px solid var(--blue-primary);
-      border-radius: var(--radius-sm);
-      font-size: 0.84rem;
-      color: var(--navy-dark);
-      min-height: 48px;
-    }
 
-    .diagram-caption {
-      margin-top: 8px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
+}
+.preset-btn.is-active {
 
-    /* Right Column: Controls & Inputs */
-    .controls-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
 
-    .section-kicker {
-      margin: 0;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--blue-primary);
-    }
 
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .preset-btn {
-      background: #f1f5f9;
-      color: var(--navy-dark);
-      border: 1px solid var(--border-subtle);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .preset-btn:hover {
-      border-color: var(--navy-dark);
-      background: var(--blue-soft);
-    }
-
-    .preset-btn.is-active {
       background: var(--navy-dark);
       color: #ffffff;
       border-color: var(--navy-dark);
-    }
+    
 
-    .inputs-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px 12px;
-    }
 
-    @media (max-width: 520px) {
-      .inputs-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+}
+.validation-box.is-visible {
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
 
-    .field-label-text {
-      font-size: 0.81rem;
-      font-weight: 600;
-      color: var(--navy-dark);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
 
-    .input-box {
-      display: flex;
-      align-items: center;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      background: #ffffff;
-      overflow: hidden;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .input-box:focus-within {
-      border-color: var(--blue-primary);
-      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.15);
-    }
-
-    .input-box input {
-      width: 100%;
-      min-width: 0;
-      border: none;
-      padding: 7px 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-main);
-      background: transparent;
-    }
-
-    .input-box input:focus {
-      outline: none;
-    }
-
-    .unit-tag {
-      padding: 7px 9px;
-      background: #f1f5f9;
-      border-left: 1px solid #e2e8f0;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .validation-box {
-      display: none;
-      background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
-      border-left: 4px solid #dc2626;
-      color: var(--danger-text);
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-
-    .validation-box.is-visible {
       display: block;
-    }
+    
 
-    .summary-callout {
-      background: var(--yellow-soft);
-      border: 1px solid #fde047;
-      border-left: 4px solid var(--yellow-hover);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 0.83rem;
-      color: var(--navy-dark);
-      line-height: 1.5;
-    }
 
-    /* Lower Results Panel */
-    .results-panel {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 2px solid #e2e8f0;
-    }
-
-    .results-panel h3 {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-      color: var(--navy-dark);
-    }
-
-    .steps-list {
-      list-style: none;
-      margin: 0 0 18px;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .step-card {
-      position: static;
-      transform: none;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: var(--radius-sm);
-      padding: 11px 14px;
-      overflow-wrap: anywhere;
-      user-select: text;
-    }
-
-    .step-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .step-badge--blue {
-      background: var(--blue-soft);
-      color: var(--blue-primary);
-      border: 1px solid var(--blue-border);
-    }
-
-    .step-badge--yellow {
-      background: var(--yellow-soft);
-      color: #854d0e;
-      border: 1px solid #fde047;
-    }
-
-    .step-body {
-      position: static;
-      transform: none;
-      font-size: 0.9rem;
-      color: var(--text-main);
-      line-height: 1.65;
-      overflow-wrap: anywhere;
-      user-select: text;
-    }
-
-    /* Final Metric Cards */
-    .final-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 720px) {
-      .final-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .result-box {
-      background: var(--navy-dark);
-      color: #ffffff;
-      border-radius: var(--radius-sm);
-      padding: 13px 15px;
-      border-bottom: 3px solid var(--yellow-accent);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .result-label {
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      font-weight: 600;
-    }
-
-    .result-value {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--yellow-accent);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Focus & Reduced Motion */
-    :focus-visible {
-      outline: 3px solid var(--blue-primary);
-      outline-offset: 2px;
-    }
-
-    .site-header :focus-visible {
-      outline-color: var(--yellow-accent);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        transition: none !important;
-        animation: none !important;
-      }
-    }
+}
   </style>
+
+
+
+  <link rel="stylesheet" href="solver.css" />
 </head>
 <body>
-  <header class="site-header">
+        <header class="site-header">
     <div class="header-inner">
-      <div class="header-left">
-        <span class="brand-badge">ENGR. JMD</span>
-        <div class="title-block">
+      <div class="brand-group">
+        <div class="brand-badge">ENGR. JMD</div>
+        <div>
+          <span class="topic-pill">Strength of Materials</span>
           <h1>Average Normal &amp; Shear Stress in Inclined Timber Joint</h1>
-          <p>Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
-      <div class="header-right">
-        <a href="../index.html#view-calculators" id="backLink" class="back-btn">&larr; Back</a>
-        <span class="subject-pill">Strength of Materials</span>
-      </div>
+      <a class="back-btn" id="backButton" href="../index.html#view-calculators" aria-label="Back to Interactive Problem Solvers">
+        <span aria-hidden="true">&larr;</span>
+        <span>Back to Calculators</span>
+      </a>
     </div>
   </header>
 
-  <main class="main-wrap">
+  <main class="main-wrap page-shell">
     <section class="solver-card" aria-labelledby="solverCardTitle">
       <div class="card-topbar">
         <div class="card-title-group">
@@ -848,7 +364,7 @@
       const getEl = (id) => document.getElementById(id);
 
       const dom = {
-        backLink: getEl("backLink"),
+        backButton: getEl("backButton"),
         validationBox: getEl("validationBox"),
         stepsList: getEl("stepsList"),
         resultsPanel: getEl("resultsPanel"),
@@ -1290,8 +806,8 @@
         solve();
       }
 
-      if (dom.backLink) {
-        dom.backLink.addEventListener("click", (e) => {
+      if (dom.backButton) {
+        dom.backButton.addEventListener("click", (e) => {
           if (document.referrer && document.referrer.includes(window.location.host)) {
             e.preventDefault();
             window.history.back();

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-weight='800' font-size='26' fill='%23facc15'%3EJMD%3C/text%3E%3C/svg%3E" />
   <meta
     name="description"
     content="ENGR. JMD — Civil Engineering Learning Hub: Interactive solver for internal forces at Section D of a metal stud punch."
@@ -11,361 +12,55 @@
   <title>Internal Forces in Beams: Stud Punch Section D — ENGR. JMD</title>
 
   <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Crect x='14' y='34' width='22' height='20' rx='3' fill='%2338bdf8'/%3E%3Cline x1='24' y1='34' x2='52' y2='16' stroke='%23facc15' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='33' r='4' fill='%23ffffff'/%3E%3C/svg%3E"
-  />
-  <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
     crossorigin="anonymous"
   />
 
-  <style>
-    :root {
-      --navy-dark: #0a192f;
-      --navy-mid: #0f2942;
-      --blue-accent: #1e56a0;
-      --blue-soft: #eff6ff;
-      --yellow-accent: #facc15;
-      --yellow-alt: #ffc107;
-      --yellow-soft: #fef9c3;
-      --bg-page: #f4f6f9;
-      --surface: #ffffff;
-      --surface-subtle: #f8fafc;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: #cbd5e1;
-      --border-soft: #e2e8f0;
-      --error-bg: #fef2f2;
-      --error-border: #fca5a5;
-      --error-text: #991b1b;
-      --radius-lg: 12px;
-      --radius-md: 8px;
-      --radius-sm: 6px;
-      --shadow-card: 0 4px 16px rgba(10, 25, 47, 0.06);
-    }
+        <style>
+.toolbar-row {
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
 
-    html {
-      scrollbar-gutter: stable;
-    }
 
-    body {
-      margin: 0;
-      min-height: 100dvh;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-size: 1rem;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    button,
-    input {
-      font: inherit;
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--blue-accent);
-      outline-offset: 2px;
-    }
-
-    .site-header {
-      background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
-      color: #ffffff;
-      border-bottom: 4px solid var(--yellow-accent);
-      padding: 1rem 1.5rem;
-    }
-
-    .header-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      min-width: 0;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--yellow-accent);
-      color: var(--navy-dark);
-      font-weight: 900;
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
-      padding: 0.44rem 0.76rem;
-      border-radius: var(--radius-md);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .header-title-group {
-      min-width: 0;
-    }
-
-    .header-title-group h1 {
-      margin: 0;
-      font-size: clamp(1.14rem, 2.05vw, 1.44rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      color: #ffffff;
-    }
-
-    .header-title-group p {
-      margin: 0.24rem 0 0;
-      font-size: 0.88rem;
-      color: var(--border-soft);
-      line-height: 1.4;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-shrink: 0;
-    }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.42rem 0.88rem;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--yellow-accent);
-      border: 1.5px solid var(--yellow-accent);
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .back-btn:hover {
-      background: var(--yellow-accent);
-      color: var(--navy-dark);
-    }
-
-    .back-btn:focus-visible {
-      outline-color: var(--yellow-accent);
-    }
-
-    .topic-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: var(--border-soft);
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-    }
-
-    .main-container {
-      max-width: 1140px;
-      margin: 1.6rem auto;
-      padding: 0 1rem 3rem;
-    }
-
-    .solver-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.15rem, 2.5vw, 1.85rem);
-      box-shadow: var(--shadow-card);
-    }
-
-    .solver-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.85rem;
-      border-bottom: 1px solid var(--border-soft);
-      padding-bottom: 1rem;
-      margin-bottom: 1.4rem;
-    }
-
-    .solver-header h2 {
-      margin: 0;
-      font-size: clamp(1.14rem, 1.85vw, 1.34rem);
-      letter-spacing: -0.015em;
-      line-height: 1.3;
-      color: var(--navy-dark);
-    }
-
-    .source-tag {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: var(--blue-soft);
-      color: #163f78;
-      border: 1px solid #bfdbfe;
-      padding: 0.26rem 0.76rem;
-      border-radius: 999px;
-      margin-top: 0.48rem;
-    }
-
-    .convention-tag {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: var(--yellow-soft);
-      color: var(--navy-dark);
-      border: 1px solid #eab308;
-      padding: 0.3rem 0.82rem;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .upper-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 1.45rem;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .upper-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .schematic-card {
-      position: relative;
-      margin: 0;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 0.95rem 1rem;
-    }
-
-    .schematic-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.55rem;
-      margin-bottom: 0.55rem;
-      font-size: 0.86rem;
-    }
-
-    .schematic-title-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.16rem;
-    }
-
-    .schematic-title {
-      font-weight: 700;
-      color: var(--navy-dark);
-    }
-
-    .schematic-hint {
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      line-height: 1.35;
-    }
-
-    .toolbar-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.45rem;
       margin-bottom: 0.65rem;
-    }
+    
 
-    .legend-group,
+
+}
+.legend-group,
     .zoom-group {
+
+
+
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.35rem;
-    }
+    
 
-    .legend-btn,
-    .zoom-btn,
-    .reset-sel-btn {
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-main);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.32rem;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
 
-    .legend-btn:hover,
-    .zoom-btn:hover,
-    .reset-sel-btn:hover:not(:disabled) {
-      border-color: var(--navy-dark);
-      color: var(--navy-dark);
-      background: var(--border-soft);
-    }
+}
+.legend-swatch {
 
-    .legend-btn[aria-pressed="true"] {
-      background: var(--blue-soft);
-      border-color: var(--blue-accent);
-      color: #163f78;
-    }
 
-    .legend-btn[aria-pressed="false"] {
-      opacity: 0.58;
-    }
 
-    .legend-swatch {
       width: 9px;
       height: 9px;
       border-radius: 50%;
       flex-shrink: 0;
-    }
+    
 
-    .reset-sel-btn:disabled {
-      color: var(--text-muted);
-      opacity: 0.6;
-      cursor: default;
-    }
 
-    .svg-stage {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-soft);
-      background: #f8fafc;
-      touch-action: none;
-    }
+}
+.schematic-card svg {
 
-    .schematic-card svg {
+
+
       display: block;
       width: 100%;
       height: auto;
@@ -373,360 +68,131 @@
       user-select: none;
       cursor: grab;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
+    
 
-    .schematic-card svg.is-panning {
+
+}
+.schematic-card svg.is-panning {
+
+
+
       cursor: grabbing;
-    }
+    
 
-    .schematic-tooltip {
-      position: absolute;
-      z-index: 20;
-      pointer-events: none;
-      max-width: 285px;
-      padding: 0.45rem 0.68rem;
-      border-radius: var(--radius-sm);
-      background: rgba(10, 25, 47, 0.96);
-      color: #ffffff;
-      border: 1px solid rgba(250, 204, 21, 0.75);
-      font-size: 0.8rem;
-      line-height: 1.45;
-      box-shadow: 0 6px 18px rgba(10, 25, 47, 0.25);
-      opacity: 0;
-      transform: translate3d(0, 4px, 0);
-      transition: opacity 0.12s ease, transform 0.12s ease;
-    }
 
-    .schematic-tooltip.is-visible {
+}
+.schematic-tooltip.is-visible {
+
+
+
       opacity: 1;
       transform: translate3d(0, 0, 0);
-    }
+    
 
-    .schematic-tooltip strong {
-      display: block;
-      color: var(--yellow-accent);
-      margin-bottom: 0.12rem;
-    }
 
-    .schematic-tooltip .katex {
+}
+.schematic-tooltip .katex {
+
+
+
       font-size: 0.95em;
-    }
+    
 
-    .svg-label-halo {
-      paint-order: stroke fill;
-      stroke: var(--surface-subtle);
-      stroke-width: 3.5px;
-      stroke-linejoin: round;
-    }
 
-    .svg-interactive {
+}
+.svg-interactive {
+
+
+
       cursor: pointer;
       transition: opacity 0.15s ease, filter 0.15s ease;
-    }
+    
 
-    .svg-interactive:hover,
+
+}
+.svg-interactive:hover,
     .svg-interactive:focus-visible {
+
+
+
       opacity: 0.95;
       filter: drop-shadow(0 0 5px rgba(30, 86, 160, 0.6));
       outline: none;
-    }
+    
 
-    .svg-interactive.is-active {
+
+}
+.svg-interactive.is-active {
+
+
+
       filter: drop-shadow(0 0 7px rgba(250, 204, 21, 0.98));
-    }
+    
 
-    .layer-hidden {
+
+}
+.layer-hidden {
+
+
+
       display: none;
-    }
+    
 
-    .callout-strip {
-      margin-top: 0.7rem;
-      padding: 0.68rem 0.9rem;
-      border-radius: var(--radius-sm);
-      background: var(--blue-soft);
-      border: 1px solid #bfdbfe;
-      color: var(--navy-dark);
-      font-size: 0.89rem;
-      font-weight: 600;
-      line-height: 1.55;
-    }
 
-    .diagram-caption {
-      margin-top: 0.6rem;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      text-align: center;
-      line-height: 1.55;
-    }
+}
+.preset-btn.is-active {
 
-    .controls-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-    }
 
-    .section-kicker {
-      margin: 0;
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
 
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .preset-btn {
-      padding: 0.42rem 0.8rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--navy-dark);
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .preset-btn:hover {
-      border-color: var(--navy-dark);
-      background: var(--border-soft);
-    }
-
-    .preset-btn.is-active {
       background: var(--navy-dark);
       color: var(--yellow-accent);
       border-color: var(--navy-dark);
-    }
+    
 
-    .inputs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.88rem;
-    }
 
-    @media (max-width: 560px) {
-      .inputs-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+}
+.validation-box.is-visible {
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.34rem;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--navy-dark);
-    }
 
-    .field-label-text {
-      line-height: 1.4;
-    }
 
-    .input-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-box input[type="number"] {
-      width: 100%;
-      padding: 0.54rem 3.2rem 0.54rem 0.72rem;
-      border: 1.5px solid #94a3b8;
-      border-radius: var(--radius-sm);
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--text-main);
-      background: var(--surface);
-      font-variant-numeric: tabular-nums;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .input-box input[type="number"]:hover {
-      border-color: var(--navy-dark);
-    }
-
-    .input-box input[type="number"]:focus-visible {
-      border-color: var(--blue-accent);
-      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.18);
-    }
-
-    .unit-tag {
-      position: absolute;
-      right: 0.68rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .validation-box {
-      display: none;
-      padding: 0.7rem 0.9rem;
-      border-radius: var(--radius-sm);
-      background: var(--error-bg);
-      border: 1.5px solid var(--error-border);
-      color: var(--error-text);
-      font-size: 0.89rem;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-
-    .validation-box.is-visible {
       display: block;
-    }
+    
 
-    .summary-callout {
-      background: var(--yellow-soft);
-      border: 1px solid #fde68a;
-      border-left: 4px solid var(--yellow-alt);
-      border-radius: var(--radius-sm);
-      padding: 0.76rem 0.95rem;
-      font-size: 0.88rem;
-      color: var(--navy-dark);
-      line-height: 1.65;
-    }
 
-    .results-panel {
-      margin-top: 1.55rem;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-soft);
-      border-left: 4px solid var(--blue-accent);
-      border-radius: var(--radius-md);
-      padding: 1.2rem 1.3rem;
-    }
+}
+.katex {
 
-    .results-panel h3 {
-      margin: 0 0 0.9rem;
-      font-size: 1.06rem;
-      letter-spacing: -0.01em;
-      color: var(--navy-dark);
-    }
 
-    .steps-list {
-      margin: 0 0 1.25rem;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 0.68rem;
-      font-size: 0.95rem;
-      color: var(--text-main);
-      font-variant-numeric: tabular-nums;
-    }
 
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-sm);
-      padding: 0.78rem 1rem;
-      line-height: 1.72;
-      overflow-x: auto;
-      overflow-wrap: anywhere;
-    }
-
-    .step-badge {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 0.16rem 0.56rem;
-      border-radius: 999px;
-      margin-right: 0.55rem;
-      vertical-align: middle;
-    }
-
-    .step-badge--blue {
-      background: var(--blue-soft);
-      color: #163f78;
-      border: 1px solid #bfdbfe;
-    }
-
-    .step-badge--yellow {
-      background: var(--yellow-soft);
-      color: var(--navy-dark);
-      border: 1px solid #eab308;
-    }
-
-    .katex {
       font-size: 1.02em;
-    }
+    
 
-    .final-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.9rem;
-    }
 
-    @media (max-width: 680px) {
-      .final-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .result-box {
-      min-width: 0;
-      background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
-      color: #ffffff;
-      border-radius: var(--radius-sm);
-      padding: 0.9rem 1.05rem;
-      border-bottom: 3px solid var(--yellow-alt);
-    }
-
-    .result-label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--border-soft);
-      margin-bottom: 0.28rem;
-      line-height: 1.35;
-    }
-
-    .result-value {
-      display: block;
-      font-size: 1.18rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--yellow-accent);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.3;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
+}
   </style>
+
+
+
+  <link rel="stylesheet" href="solver.css" />
 </head>
 <body>
-  <header class="site-header">
+        <header class="site-header">
     <div class="header-inner">
-      <div class="header-brand">
-        <span class="brand-badge">ENGR. JMD</span>
-        <div class="header-title-group">
+      <div class="brand-group">
+        <div class="brand-badge">ENGR. JMD</div>
+        <div>
+          <span class="topic-pill">Statics</span>
           <h1>Internal Forces in Beams: Stud Punch Section D</h1>
-          <p>Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
-      <div class="header-actions">
-        <button type="button" id="backButton" class="back-btn" aria-label="Go back to previous page">
-          &larr; Back
-        </button>
-        <span class="topic-pill">Statics</span>
-      </div>
+      <a class="back-btn" id="backButton" href="../index.html#view-calculators" aria-label="Back to Interactive Problem Solvers">
+        <span aria-hidden="true">&larr;</span>
+        <span>Back to Calculators</span>
+      </a>
     </div>
   </header>
 
-  <main class="main-container">
+  <main class="main-container page-shell">
     <section class="solver-card" aria-labelledby="solverHeading">
       <div class="solver-header">
         <div>

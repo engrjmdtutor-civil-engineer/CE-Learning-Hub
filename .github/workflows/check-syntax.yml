@@ -23,3 +23,12 @@ jobs:
         run: |
           node --check data.js
           node --check app.js
+
+      - name: Check module data syntax
+        run: |
+          for file in modules/*.js; do
+            node --check "$file"
+          done
+
+      - name: Check solver pages use the shared design
+        run: node scripts/check-solvers.js

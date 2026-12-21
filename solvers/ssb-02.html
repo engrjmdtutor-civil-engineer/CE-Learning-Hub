@@ -4,17 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-weight='800' font-size='26' fill='%23facc15'%3EJMD%3C/text%3E%3C/svg%3E" />
   <meta
     name="description"
     content="Interactive Statics of Rigid Bodies problem solver for a simply supported beam with a full-span uniformly distributed load (UDL) in SI units."
   />
   <title>Statics of Rigid Bodies — Interactive Solver</title>
 
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2a'/%3E%3Cline x1='10' y1='14' x2='54' y2='14' stroke='%23ef4444' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='16' y1='14' x2='16' y2='25' stroke='%23ef4444' stroke-width='2.5'/%3E%3Cline x1='26.6' y1='14' x2='26.6' y2='25' stroke='%23ef4444' stroke-width='2.5'/%3E%3Cline x1='37.3' y1='14' x2='37.3' y2='25' stroke='%23ef4444' stroke-width='2.5'/%3E%3Cline x1='48' y1='14' x2='48' y2='25' stroke='%23ef4444' stroke-width='2.5'/%3E%3Cpolygon points='16,29 12.5,23 19.5,23' fill='%23ef4444'/%3E%3Cpolygon points='26.6,29 23.1,23 30.1,23' fill='%23ef4444'/%3E%3Cpolygon points='37.3,29 33.8,23 40.8,23' fill='%23ef4444'/%3E%3Cpolygon points='48,29 44.5,23 51.5,23' fill='%23ef4444'/%3E%3Crect x='8' y='30' width='48' height='7' rx='2' fill='%23ffc107'/%3E%3Cpolygon points='14,37 7,49 21,49' fill='%23ffffff'/%3E%3Cpolygon points='50,37 43,46 57,46' fill='%23ffffff'/%3E%3Ccircle cx='46.5' cy='49.5' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='53.5' cy='49.5' r='2.5' fill='%23ffffff'/%3E%3Cline x1='5' y1='53' x2='59' y2='53' stroke='%2393c5fd' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
-  />
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link
@@ -23,479 +19,143 @@
     crossorigin="anonymous"
   />
 
-  <style>
-    :root {
-      --navy: #0f2336;
-      --navy-deep: #0d1b2a;
-      --blue: #1e56a0;
-      --blue-soft: #eff6ff;
-      --accent: #ffc107;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --surface: #f8fafc;
-      --text: #1f2937;
-      --muted: #374151;
-      --border: #9ca3af;
-      --border-soft: #d1d5db;
-      --error: #991b1b;
-      --radius-xl: 18px;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --radius-sm: 8px;
-      --shadow-card: 0 12px 32px rgba(13, 27, 42, 0.06), 0 2px 6px rgba(13, 27, 42, 0.04);
-      --shadow-box: 0 6px 16px rgba(13, 27, 42, 0.14);
-    }
+        <style>
+header {
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
 
-    html {
-      scrollbar-gutter: stable;
-    }
 
-    body {
-      margin: 0;
-      min-height: 100dvh;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at top right, rgba(30, 86, 160, 0.05), transparent 40%),
-        var(--bg);
-      color: var(--text);
-      font-size: 1rem;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    :focus-visible {
-      outline: 2.5px solid var(--blue);
-      outline-offset: 2px;
-    }
-
-    header {
       background: linear-gradient(135deg, #071626 0%, #0d233a 100%);
       color: #ffffff;
       padding: 0.95rem 1.5rem;
       border-bottom: 3px solid var(--accent);
       box-shadow: 0 4px 18px rgba(7, 22, 38, 0.22);
-    }
+    
 
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.25rem;
-    }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      min-width: 0;
-    }
+}
+header h1 {
 
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--accent);
-      color: #071626;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      padding: 0.46rem 0.78rem;
-      border-radius: 8px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
 
-    .header-titles {
-      min-width: 0;
-    }
 
-    header h1 {
       margin: 0;
       font-size: clamp(1.16rem, 2.2vw, 1.5rem);
       font-weight: 800;
       line-height: 1.22;
       letter-spacing: -0.015em;
       color: #ffffff;
-    }
+    
 
-    header p {
+
+}
+header p {
+
+
+
       margin: 0.22rem 0 0;
       font-size: 0.86rem;
       font-weight: 500;
       color: #f1f5f9;
       letter-spacing: 0.01em;
-    }
+    
 
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem;
-      flex-shrink: 0;
-    }
 
-    .back-btn {
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.42rem 0.92rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
+}
+.header-pill .katex {
 
-    .back-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.55);
-    }
 
-    .header-pill {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 193, 7, 0.58);
-      padding: 0.42rem 0.95rem;
-      border-radius: 999px;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-    }
 
-    .header-pill .katex {
       color: var(--accent);
       font-size: 0.96em;
-    }
+    
 
-    main {
-      max-width: 1060px;
-      margin: 2rem auto;
-      padding: 0 1rem 3.5rem;
-    }
 
-    .solver-card {
-      background: var(--card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-xl);
-      padding: clamp(1.25rem, 3vw, 2rem);
-      box-shadow: var(--shadow-card);
-    }
+}
+.diagram-box svg {
 
-    .solver-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-      border-bottom: 1px solid var(--border-soft);
-      padding-bottom: 1.1rem;
-      margin-bottom: 1.5rem;
-    }
 
-    .solver-header h2 {
-      margin: 0;
-      color: var(--navy);
-      font-size: clamp(1.18rem, 2.1vw, 1.44rem);
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      line-height: 1.3;
-    }
 
-    .source-tag {
-      display: inline-flex;
-      align-items: center;
-      margin-top: 0.5rem;
-      font-size: 0.83rem;
-      background: var(--blue-soft);
-      color: var(--navy);
-      border: 1px solid rgba(30, 86, 160, 0.32);
-      padding: 0.28rem 0.8rem;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 1.5rem;
-      align-items: stretch;
-    }
-
-    @media (max-width: 800px) {
-      .grid-2 {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .diagram-box {
-      margin: 0;
-      background: linear-gradient(180deg, #fbfdff 0%, #f3f6fa 100%);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 1.15rem;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .diagram-box svg {
       display: block;
       margin: auto;
       max-width: 100%;
       height: auto;
-    }
+    
 
-    .svg-part {
+
+}
+.svg-part {
+
+
+
       cursor: pointer;
       transition: filter 0.16s ease, opacity 0.16s ease;
-    }
+    
 
-    .svg-part:hover,
+
+}
+.svg-part:hover,
     .svg-part:focus-visible {
+
+
+
       filter: drop-shadow(0 0 4px rgba(30, 86, 160, 0.45));
       outline: none;
-    }
+    
 
-    .svg-part.is-selected {
+
+}
+.svg-part.is-selected {
+
+
+
       filter: drop-shadow(0 0 5px rgba(255, 193, 7, 0.9));
-    }
+    
 
-    .diagram-readout {
-      margin-top: 0.65rem;
-      font-size: 0.84rem;
-      font-weight: 600;
-      line-height: 1.48;
-      color: var(--navy-deep);
-      background: var(--blue-soft);
-      border: 1px solid rgba(30, 86, 160, 0.28);
-      border-radius: var(--radius-sm);
-      padding: 0.48rem 0.8rem;
-      text-align: left;
-    }
 
-    .caption {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 0.8rem;
-      padding-top: 0.8rem;
-      border-top: 1px dashed var(--border);
-      line-height: 1.65;
-    }
+}
+.preset-btn .katex {
 
-    .controls-panel {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 1.35rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1rem;
-    }
 
-    .controls-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.95rem;
-    }
 
-    .controls-title {
-      margin: 0;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--navy);
-      font-weight: 800;
-    }
-
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.42rem;
-    }
-
-    .preset-btn {
-      appearance: none;
-      background: var(--card);
-      color: var(--navy);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.28rem 0.72rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .preset-btn .katex {
       color: inherit;
       font-size: 0.96em;
-    }
+    
 
-    .preset-btn:hover {
-      background: var(--blue-soft);
-      border-color: var(--blue);
-      color: var(--navy-deep);
-    }
 
-    .preset-btn.is-active {
+}
+.preset-btn.is-active {
+
+
+
       background: var(--navy);
       border-color: var(--navy);
       color: var(--accent);
-    }
+    
 
-    .input-group {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.05rem;
-    }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.38;
-    }
+}
+.unit-suffix .katex {
 
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      margin-top: 0.38rem;
-    }
 
-    input[type="number"] {
-      width: 100%;
-      padding: 0.68rem 4.2rem 0.68rem 0.9rem;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 1rem;
-      font-weight: 700;
-      font-family: inherit;
-      color: var(--navy-deep);
-      background: var(--card);
-      font-variant-numeric: tabular-nums;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
 
-    input[type="number"]:hover {
-      border-color: var(--navy);
-    }
-
-    input[type="number"]:focus-visible {
-      outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 4px rgba(30, 86, 160, 0.16);
-    }
-
-    .unit-suffix {
-      position: absolute;
-      right: 0.85rem;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .unit-suffix .katex {
       color: var(--muted);
       font-size: 0.96em;
-    }
+    
 
-    .info-note {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--text);
-      background: var(--card);
-      border: 1px solid var(--border-soft);
-      border-left: 3.5px solid var(--accent);
-      border-radius: var(--radius-sm);
-      padding: 0.75rem 0.9rem;
-      line-height: 1.65;
-    }
 
-    .error-msg {
-      color: var(--error);
-      background: #fef2f2;
-      border: 1px solid #f87171;
-      border-radius: var(--radius-sm);
-      padding: 0.7rem 0.9rem;
-      font-weight: 700;
-      font-size: 0.88rem;
-      line-height: 1.5;
-      display: none;
-    }
+}
+.error-msg.is-visible {
 
-    .error-msg.is-visible {
+
+
       display: block;
-    }
+    
 
-    .results-panel {
-      margin-top: 1.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-left: 5px solid var(--blue);
-      padding: 1.35rem 1.45rem;
-      border-radius: var(--radius-lg);
-    }
 
-    .results-panel h3 {
-      margin: 0 0 0.95rem;
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.01em;
-      line-height: 1.35;
-    }
+}
+.step-label {
 
-    .step-list {
-      margin: 0 0 1.25rem;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 0.68rem;
-      font-size: 0.96rem;
-      font-weight: 400;
-      color: var(--text);
-    }
 
-    .step-list li {
-      background: var(--card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-sm);
-      padding: 0.76rem 0.98rem;
-      overflow-x: auto;
-      line-height: 1.7;
-    }
 
-    .step-body {
-      font-weight: 400;
-    }
-
-    .step-label {
       display: inline-block;
       font-size: 0.74rem;
       font-weight: 800;
@@ -508,90 +168,76 @@
       border-radius: 999px;
       margin-right: 0.55rem;
       vertical-align: middle;
-    }
+    
 
-    .final-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.95rem;
-    }
 
-    @media (max-width: 640px) {
-      .final-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
+}
+.final-box span {
 
-    .final-box {
-      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
-      color: #ffffff;
-      padding: 0.98rem 1.15rem;
-      border-radius: var(--radius-md);
-      border-bottom: 3px solid var(--accent);
-      box-shadow: var(--shadow-box);
-      display: flex;
-      flex-direction: column;
-      gap: 0.28rem;
-    }
 
-    .final-box span {
+
       font-size: 0.85rem;
       color: #f1f5f9;
       font-weight: 600;
       line-height: 1.35;
-    }
+    
 
-    .final-box strong {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.01em;
-      line-height: 1.35;
-      min-height: 1.6rem;
-    }
 
-    .final-box span .katex {
+}
+.final-box span .katex {
+
+
+
       color: #f1f5f9;
       font-size: 0.96em;
-    }
+    
 
-    .final-box strong .katex {
+
+}
+.final-box strong .katex {
+
+
+
       color: var(--accent);
       font-size: 0.98em;
-    }
+    
 
-    .katex {
+
+}
+.katex {
+
+
+
       font-size: 1.02em;
-    }
+    
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
+
+}
   </style>
+
+
+
+  <link rel="stylesheet" href="solver.css" />
 </head>
 <body>
 
-  <header>
+        <header class="site-header">
     <div class="header-inner">
-      <div class="header-left">
-        <span class="brand-badge">ENGR. JMD</span>
-        <div class="header-titles">
+      <div class="brand-group">
+        <div class="brand-badge">ENGR. JMD</div>
+        <div>
+          <span class="topic-pill">$\text{Statics}$</span>
           <h1>Simply Supported Beam Loaded with UDL and Point Load</h1>
-          <p>Civil Engineering Learning Hub &bull; Interactive Solver &bull; SI (kN, m)</p>
         </div>
       </div>
-      <div class="header-actions">
-        <button type="button" id="goBackBtn" class="back-btn" aria-label="Go back to previous page">&larr; Back</button>
-        <span class="header-pill">$\text{Statics}$</span>
-      </div>
+      <a class="back-btn" id="backButton" href="../index.html#view-calculators" aria-label="Back to Interactive Problem Solvers">
+        <span aria-hidden="true">&larr;</span>
+        <span>Back to Calculators</span>
+      </a>
     </div>
   </header>
 
-  <main>
+  <main class="page-shell">
     <section class="solver-card" id="solver-udl" aria-labelledby="solver-udl-title">
       <div class="solver-header">
         <div>
@@ -1208,10 +854,10 @@
       }
 
       function initBackButton() {
-        const backBtn = byId("goBackBtn");
-        if (!backBtn) return;
+        const backButton = byId("backButton");
+        if (!backButton) return;
 
-        backBtn.addEventListener("click", () => {
+        backButton.addEventListener("click", () => {
           if (hasSafeReferrer() && window.history.length > 1) {
             window.history.back();
           } else {
