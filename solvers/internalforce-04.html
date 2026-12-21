@@ -20,283 +20,348 @@
     href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
     crossorigin="anonymous"
   />
-
-
   <link rel="stylesheet" href="solverstyles.css" />
+
+  <style data-solver-overrides="internalforce-04">
+    .section-group-title {
+      margin: 18px 0 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy, #0a192f);
+    }
+    .step-card--inline {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .step-card--inline .step-body-inline {
+      flex: 1;
+      min-width: 0;
+    }
+    .layer-hidden {
+      display: none;
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <div class="header-brand">
-        <span class="brand-badge">$\text{ENGR. JMD}$</span>
-        <div class="header-title-group">
+      <div class="brand-group">
+        <span class="brand-badge">ENGR. JMD</span>
+        <span class="topic-pill">Statics</span>
+        <div class="header-titles">
           <h1>Internal Forces in Beams: Sections $D$ &amp; $E$</h1>
-          <p>$\text{Civil Engineering Learning Hub} \bullet \text{Interactive Solver}$</p>
         </div>
       </div>
       <div class="header-actions">
         <button type="button" id="backButton" class="back-btn" aria-label="Go back to previous page">
-          $\leftarrow \text{Back}$
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
         </button>
-        <span class="topic-pill">$\text{Statics}$</span>
       </div>
     </div>
   </header>
 
-  <main class="main-container">
+  <main class="page-shell">
     <section class="solver-card" aria-labelledby="solverHeading">
       <div class="solver-header">
         <div>
-          <h2 id="solverHeading">$\text{Resultant Internal Loadings at Cross Sections } D \text{ and } E$</h2>
-          <span class="source-tag">$\text{Lecture Example} - \text{Internal Forces in Beams}$</span>
+          <h2 id="solverHeading">Resultant Internal Loadings at Cross Sections $D$ and $E$</h2>
+          <span class="source-tag">Lecture Example &bull; Internal Forces in Beams</span>
         </div>
-        <span class="convention-tag">$\text{Customary } (\text{kip, ft, kip}\cdot\text{ft}) \bullet +x\;\rightarrow,\; +y\;\uparrow,\; +M\;\circlearrowleft$</span>
+        <span class="convention-tag">Customary (kip, ft, kip&middot;ft) &bull; $+x\;\rightarrow,\; +y\;\uparrow,\; +M\;\circlearrowleft$</span>
       </div>
+      <p class="problem-statement">
+        Determine the resultant internal normal force, shear force, and bending moment at cross sections $D$ (in span $AB$) and $E$ (just to the right of concentrated load $P$ on segment $BC$) for compound beam $ABC$ with pin support at $A$, internal hinge at $B$, and fixed support at $C$.
+      </p>
 
-      <div class="upper-grid">
+      <section class="upper-grid" aria-label="Interactive Beam Schematic and Parameter Controls">
         <figure class="schematic-card">
-          <div class="schematic-head">
-            <span class="schematic-title">$\text{Interactive Beam Schematic}$</span>
-            <span class="schematic-hint">$\text{Select a support, hinge, load, or cut}$</span>
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Interactive Beam Schematic</h3>
+              <p class="diagram-caption">Select a support, hinge, load, or cut; drag to pan, scroll to zoom.</p>
+            </div>
+            <button type="button" class="preset-btn" id="resetSelectionBtn">Overview</button>
           </div>
-          <svg
-            id="beamSvg"
-            viewBox="0 0 490 225"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Interactive diagram of beam ABC with pin A, hinge B, fixed support C, triangular load wB on AB, point load P on BC, and cross sections D and E."
-          >
-            <defs>
-              <linearGradient id="stageBackdrop" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#eef2f6" />
-                <stop offset="72%" stop-color="#f8fafc" />
-                <stop offset="100%" stop-color="#e2e8f0" />
-              </linearGradient>
-              <radialGradient id="stageGlow" cx="46%" cy="34%" r="62%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88" />
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-              </radialGradient>
-              <pattern id="wallHatchABC" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#334155" stroke-width="1.35" stroke-opacity="0.7" />
-              </pattern>
-              <linearGradient id="concreteAbutmentGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#e2e8f0" />
-                <stop offset="55%" stop-color="#94a3b8" />
-                <stop offset="100%" stop-color="#475569" />
-              </linearGradient>
-              <linearGradient id="girderSteelGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#bae6fd" />
-                <stop offset="28%" stop-color="#38bdf8" />
-                <stop offset="74%" stop-color="#0284c7" />
-                <stop offset="100%" stop-color="#0c4a6e" />
-              </linearGradient>
-              <pattern id="steelFlangeTexture" width="18" height="12" patternUnits="userSpaceOnUse">
-                <line x1="0" y1="3" x2="18" y2="3" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.22" />
-                <circle cx="9" cy="6" r="0.65" fill="#0f172a" fill-opacity="0.16" />
-              </pattern>
-              <linearGradient id="gussetSteelGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f1f5f9" />
-                <stop offset="50%" stop-color="#64748b" />
-                <stop offset="100%" stop-color="#1e293b" />
-              </linearGradient>
-              <radialGradient id="pinCapGrad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="65%" stop-color="#e2e8f0" />
-                <stop offset="100%" stop-color="#64748b" />
-              </radialGradient>
-              <radialGradient id="hingeGoldGrad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#fef9c3" />
-                <stop offset="55%" stop-color="#facc15" />
-                <stop offset="100%" stop-color="#a16207" />
-              </radialGradient>
-              <linearGradient id="triLoadGrad" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stop-color="#1e56a0" stop-opacity="0.06" />
-                <stop offset="65%" stop-color="#0284c7" stop-opacity="0.18" />
-                <stop offset="100%" stop-color="#1e56a0" stop-opacity="0.32" />
-              </linearGradient>
-              <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#0f172a" stop-opacity="0.28" />
-                <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
-              </radialGradient>
-              <filter id="memberDepth" x="-12%" y="-18%" width="124%" height="142%">
-                <feDropShadow dx="1.2" dy="2.4" stdDeviation="1.8" flood-color="#0f172a" flood-opacity="0.2" />
-              </filter>
-            </defs>
 
-            <rect x="0" y="0" width="490" height="225" rx="6" fill="url(#stageBackdrop)" />
-            <rect x="0" y="0" width="490" height="225" rx="6" fill="url(#stageGlow)" />
+          <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-layer="layer-beam" aria-controls="layer-beam" aria-pressed="true">
+                <span class="swatch swatch-cyan"></span>Beam &amp; Supports
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-loads" aria-controls="layer-loads" aria-pressed="true">
+                <span class="swatch swatch-red"></span>Loads &amp; Cuts
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-dims" aria-controls="layer-dims" aria-pressed="true">
+                <span class="swatch swatch-navy"></span>Dimensions
+              </button>
+            </div>
+            <div class="zoom-controls">
+              <button type="button" class="preset-btn" id="zoomOutBtn" aria-label="Zoom out">&minus;</button>
+              <button type="button" class="preset-btn" id="zoomResetBtn" aria-label="Reset zoom">100%</button>
+              <button type="button" class="preset-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+            </div>
+          </div>
 
-            <line x1="42" y1="147.5" x2="424" y2="147.5" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 3" opacity="0.55" />
-            <ellipse cx="64" cy="147.5" rx="22" ry="3" fill="url(#groundShadow)" />
-            <ellipse cx="427" cy="147.5" rx="20" ry="3" fill="url(#groundShadow)" />
+          <div class="svg-viewport" id="svgViewport">
+            <div class="schematic-tooltip" id="schematicTooltip" role="tooltip" aria-hidden="true"></div>
+            <svg
+              id="beamSvg"
+              viewBox="0 0 490 225"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Interactive diagram of beam ABC with pin A, hinge B, fixed support C, triangular load wB on AB, point load P on BC, and cross sections D and E."
+            >
+              <defs>
+                <linearGradient id="stageBackdrop" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#eef2f6" />
+                  <stop offset="72%" stop-color="#f8fafc" />
+                  <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+                <radialGradient id="stageGlow" cx="46%" cy="34%" r="62%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </radialGradient>
+                <pattern id="wallHatchABC" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#334155" stroke-width="1.35" stroke-opacity="0.7" />
+                </pattern>
+                <linearGradient id="concreteAbutmentGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e2e8f0" />
+                  <stop offset="55%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#475569" />
+                </linearGradient>
+                <linearGradient id="girderSteelGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#bae6fd" />
+                  <stop offset="28%" stop-color="#38bdf8" />
+                  <stop offset="74%" stop-color="#0284c7" />
+                  <stop offset="100%" stop-color="#0c4a6e" />
+                </linearGradient>
+                <pattern id="steelFlangeTexture" width="18" height="12" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="3" x2="18" y2="3" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.22" />
+                  <circle cx="9" cy="6" r="0.65" fill="#0f172a" fill-opacity="0.16" />
+                </pattern>
+                <linearGradient id="gussetSteelGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f1f5f9" />
+                  <stop offset="50%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#1e293b" />
+                </linearGradient>
+                <radialGradient id="pinCapGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="65%" stop-color="#e2e8f0" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </radialGradient>
+                <radialGradient id="hingeGoldGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#fef9c3" />
+                  <stop offset="55%" stop-color="#facc15" />
+                  <stop offset="100%" stop-color="#a16207" />
+                </radialGradient>
+                <linearGradient id="triLoadGrad" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#1e56a0" stop-opacity="0.06" />
+                  <stop offset="65%" stop-color="#0284c7" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#1e56a0" stop-opacity="0.32" />
+                </linearGradient>
+                <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#0f172a" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+                </radialGradient>
+                <filter id="memberDepth" x="-12%" y="-18%" width="124%" height="142%">
+                  <feDropShadow dx="1.2" dy="2.4" stdDeviation="1.8" flood-color="#0f172a" flood-opacity="0.2" />
+                </filter>
+              </defs>
 
-            <line x1="18" y1="32" x2="48" y2="32" stroke="#1e56a0" stroke-width="2" />
-            <polygon points="48,32 42,28.5 42,35.5" fill="#1e56a0" />
-            <text x="52" y="36" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
+              <g id="panZoomGroup">
+                <rect x="0" y="0" width="490" height="225" rx="6" fill="url(#stageBackdrop)" />
+                <rect x="0" y="0" width="490" height="225" rx="6" fill="url(#stageGlow)" />
 
-            <line x1="18" y1="32" x2="18" y2="8" stroke="#1e56a0" stroke-width="2" />
-            <polygon points="18,8 14.5,14 21.5,14" fill="#1e56a0" />
-            <text x="23" y="13" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
+                <g id="layer-beam">
+                  <line x1="42" y1="147.5" x2="424" y2="147.5" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 3" opacity="0.55" />
+                  <ellipse cx="64" cy="147.5" rx="22" ry="3" fill="url(#groundShadow)" />
+                  <ellipse cx="427" cy="147.5" rx="20" ry="3" fill="url(#groundShadow)" />
 
-            <g id="svgFixedC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Fixed support at right end C" filter="url(#memberDepth)">
-              <rect x="421" y="96" width="11" height="50" rx="1" fill="url(#concreteAbutmentGrad)" stroke="#0f172a" stroke-width="1.4" />
-              <rect x="432" y="96" width="11" height="50" fill="url(#wallHatchABC)" stroke="#334155" stroke-width="1" />
-              <circle cx="426.5" cy="106" r="1.8" fill="#0f172a" />
-              <circle cx="426.5" cy="136" r="1.8" fill="#0f172a" />
-              <polygon points="415,112 421,115 421,128 415,131" fill="url(#gussetSteelGrad)" stroke="#0f172a" stroke-width="1.1" />
-              <text x="427" y="160" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">C</text>
-            </g>
+                  <line x1="18" y1="32" x2="48" y2="32" stroke="#1e56a0" stroke-width="2" />
+                  <polygon points="48,32 42,28.5 42,35.5" fill="#1e56a0" />
+                  <text x="52" y="36" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
 
-            <g filter="url(#memberDepth)">
-              <polygon points="64,116 67.5,113.2 424.5,113.2 422,116" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.7" />
-              <rect x="64" y="116" width="358" height="11.5" fill="url(#girderSteelGrad)" stroke="#0f172a" stroke-width="1.5" />
-              <rect x="64" y="116" width="358" height="11.5" fill="url(#steelFlangeTexture)" pointer-events="none" />
-              <line x1="66" y1="117.3" x2="420" y2="117.3" stroke="#ffffff" stroke-width="0.8" stroke-opacity="0.65" />
-            </g>
+                  <line x1="18" y1="32" x2="18" y2="8" stroke="#1e56a0" stroke-width="2" />
+                  <polygon points="18,8 14.5,14 21.5,14" fill="#1e56a0" />
+                  <text x="23" y="13" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
 
-            <g id="svgPinA" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pin support at left end A" filter="url(#memberDepth)">
-              <polygon points="64,127.5 54,141 74,141" fill="url(#gussetSteelGrad)" stroke="#0f172a" stroke-width="1.3" />
-              <rect x="48" y="141" width="32" height="5.5" rx="1" fill="url(#concreteAbutmentGrad)" stroke="#0f172a" stroke-width="1.2" />
-              <circle cx="64" cy="133.5" r="4.3" fill="url(#pinCapGrad)" stroke="#0a192f" stroke-width="1.5" />
-              <text x="46" y="159" font-size="11" font-weight="700" fill="#0a192f">A</text>
-            </g>
+                  <g id="svgFixedC" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Fixed support at right end C" filter="url(#memberDepth)">
+                    <rect x="421" y="96" width="11" height="50" rx="1" fill="url(#concreteAbutmentGrad)" stroke="#0f172a" stroke-width="1.4" />
+                    <rect x="432" y="96" width="11" height="50" fill="url(#wallHatchABC)" stroke="#334155" stroke-width="1" />
+                    <circle cx="426.5" cy="106" r="1.8" fill="#0f172a" />
+                    <circle cx="426.5" cy="136" r="1.8" fill="#0f172a" />
+                    <polygon points="415,112 421,115 421,128 415,131" fill="url(#gussetSteelGrad)" stroke="#0f172a" stroke-width="1.1" />
+                    <text x="427" y="160" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">C</text>
+                  </g>
 
-            <g id="svgHingeB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Internal hinge at B where bending moment is zero">
-              <circle id="svgHingePlate" cx="276" cy="121.8" r="6.7" fill="url(#gussetSteelGrad)" stroke="#0f172a" stroke-width="1" />
-              <circle id="svgHingeCircle" cx="276" cy="121.8" r="5.2" fill="url(#hingeGoldGrad)" stroke="#0a192f" stroke-width="1.5" />
-              <circle id="svgHingeCore" cx="276" cy="121.8" r="1.8" fill="#0a192f" />
-              <text id="svgHingeLabel" x="284" y="143" font-size="11" font-weight="700" fill="#0a192f">B</text>
-            </g>
+                  <g filter="url(#memberDepth)">
+                    <polygon points="64,116 67.5,113.2 424.5,113.2 422,116" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.7" />
+                    <rect x="64" y="116" width="358" height="11.5" fill="url(#girderSteelGrad)" stroke="#0f172a" stroke-width="1.5" />
+                    <rect x="64" y="116" width="358" height="11.5" fill="url(#steelFlangeTexture)" pointer-events="none" />
+                    <line x1="66" y1="117.3" x2="420" y2="117.3" stroke="#ffffff" stroke-width="0.8" stroke-opacity="0.65" />
+                  </g>
 
-            <g id="svgDynamicLayer"></g>
+                  <g id="svgPinA" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Pin support at left end A" filter="url(#memberDepth)">
+                    <polygon points="64,127.5 54,141 74,141" fill="url(#gussetSteelGrad)" stroke="#0f172a" stroke-width="1.3" />
+                    <rect x="48" y="141" width="32" height="5.5" rx="1" fill="url(#concreteAbutmentGrad)" stroke="#0f172a" stroke-width="1.2" />
+                    <circle cx="64" cy="133.5" r="4.3" fill="url(#pinCapGrad)" stroke="#0a192f" stroke-width="1.5" />
+                    <text x="46" y="159" font-size="11" font-weight="700" fill="#0a192f">A</text>
+                  </g>
 
-            <line x1="64" y1="186" x2="422" y2="186" stroke="#334155" stroke-width="1.3" />
-            <line id="svgTickA" x1="64" y1="181" x2="64" y2="191" stroke="#334155" stroke-width="1.2" />
-            <line id="svgTickD" x1="170" y1="181" x2="170" y2="191" stroke="#334155" stroke-width="1.2" />
-            <line id="svgTickB" x1="276" y1="181" x2="276" y2="191" stroke="#334155" stroke-width="1.2" />
-            <line id="svgTickE" x1="349" y1="181" x2="349" y2="191" stroke="#334155" stroke-width="1.2" />
-            <line id="svgTickC" x1="422" y1="181" x2="422" y2="191" stroke="#334155" stroke-width="1.2" />
+                  <g id="svgHingeB" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" aria-label="Internal hinge at B where bending moment is zero">
+                    <circle id="svgHingePlate" cx="276" cy="121.8" r="6.7" fill="url(#gussetSteelGrad)" stroke="#0f172a" stroke-width="1" />
+                    <circle id="svgHingeCircle" cx="276" cy="121.8" r="5.2" fill="url(#hingeGoldGrad)" stroke="#0a192f" stroke-width="1.5" />
+                    <circle id="svgHingeCore" cx="276" cy="121.8" r="1.8" fill="#0a192f" />
+                    <text id="svgHingeLabel" x="284" y="143" font-size="11" font-weight="700" fill="#0a192f">B</text>
+                  </g>
+                </g>
 
-            <text id="svgDimAD" x="117" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">6.0 ft</text>
-            <text id="svgDimDB" x="223" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">6.0 ft</text>
-            <text id="svgDimBE" x="312.5" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">4.0 ft</text>
-            <text id="svgDimEC" x="385.5" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">4.0 ft</text>
-          </svg>
-          <div id="schematicCallout" class="callout-strip" aria-live="polite"></div>
+                <g id="layer-loads">
+                  <g id="svgDynamicLayer"></g>
+                </g>
+
+                <g id="layer-dims">
+                  <line x1="64" y1="186" x2="422" y2="186" stroke="#334155" stroke-width="1.3" />
+                  <line id="svgTickA" x1="64" y1="181" x2="64" y2="191" stroke="#334155" stroke-width="1.2" />
+                  <line id="svgTickD" x1="170" y1="181" x2="170" y2="191" stroke="#334155" stroke-width="1.2" />
+                  <line id="svgTickB" x1="276" y1="181" x2="276" y2="191" stroke="#334155" stroke-width="1.2" />
+                  <line id="svgTickE" x1="349" y1="181" x2="349" y2="191" stroke="#334155" stroke-width="1.2" />
+                  <line id="svgTickC" x1="422" y1="181" x2="422" y2="191" stroke="#334155" stroke-width="1.2" />
+
+                  <text id="svgDimAD" x="117" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">6.0 ft</text>
+                  <text id="svgDimDB" x="223" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">6.0 ft</text>
+                  <text id="svgDimBE" x="312.5" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">4.0 ft</text>
+                  <text id="svgDimEC" x="385.5" y="203" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">4.0 ft</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div id="schematicCallout" class="schematic-callout" aria-live="polite"></div>
           <figcaption class="diagram-caption">
-            $\text{Right-face sign convention: } N\;\rightarrow,\; V\;\downarrow,\; M\;\circlearrowleft.$
+            Right-face sign convention: $N\;\rightarrow,\; V\;\downarrow,\; M\;\circlearrowleft$.
           </figcaption>
         </figure>
 
-        <div class="controls-panel">
-          <p class="section-kicker">$\text{Loads \&amp; Geometry Inputs}$</p>
-
-          <div class="preset-row" role="group" aria-label="Quick Input Presets">
-            <button type="button" class="preset-btn is-active" data-preset="default">
-              $w_B = 1.5\,\text{kip/ft},\; P = 3.0\,\text{kip}$
-            </button>
-            <button type="button" class="preset-btn" data-preset="heavy">
-              $w_B = 2.4\,\text{kip/ft},\; P = 6.0\,\text{kip}$
-            </button>
-            <button type="button" class="preset-btn" data-preset="zero">
-              $w_B = 0\,\text{kip/ft},\; P = 0\,\text{kip}$
-            </button>
+        <div class="controls-panel" id="controlsPanel">
+          <div>
+            <div class="section-kicker">Quick Input Presets</div>
+            <div class="preset-row" role="group" aria-label="Quick Input Presets">
+              <button type="button" class="preset-btn is-active" data-preset="default">
+                $w_B = 1.5\,\text{kip/ft},\; P = 3.0\,\text{kip}$
+              </button>
+              <button type="button" class="preset-btn" data-preset="heavy">
+                $w_B = 2.4\,\text{kip/ft},\; P = 6.0\,\text{kip}$
+              </button>
+              <button type="button" class="preset-btn" data-preset="zero">
+                $w_B = 0\,\text{kip/ft},\; P = 0\,\text{kip}$
+              </button>
+            </div>
           </div>
 
-          <div class="inputs-grid">
-            <label class="field" for="inputWmax">
-              <span class="field-label-text">$\text{Peak Load at } B,\; w_B$</span>
-              <span class="input-box">
-                <input type="number" id="inputWmax" inputmode="decimal" step="0.25" min="0" value="1.5" />
-                <span class="unit-tag">$\text{kip/ft}$</span>
-              </span>
-            </label>
+          <div>
+            <div class="section-kicker">Loads &amp; Geometry Inputs</div>
+            <div class="inputs-grid">
+              <label class="field" for="inputWmax">
+                <span class="field-label-text">Peak Load at $B,\; w_B$</span>
+                <span class="input-box">
+                  <input type="number" id="inputWmax" inputmode="decimal" step="0.25" min="0" value="1.5" />
+                  <span class="unit-tag">kip/ft</span>
+                </span>
+              </label>
 
-            <label class="field" for="inputP">
-              <span class="field-label-text">$\text{Point Load } P \text{ on } BC$</span>
-              <span class="input-box">
-                <input type="number" id="inputP" inputmode="decimal" step="0.5" min="0" value="3.0" />
-                <span class="unit-tag">$\text{kip}$</span>
-              </span>
-            </label>
+              <label class="field" for="inputP">
+                <span class="field-label-text">Point Load $P$ on $BC$</span>
+                <span class="input-box">
+                  <input type="number" id="inputP" inputmode="decimal" step="0.5" min="0" value="3.0" />
+                  <span class="unit-tag">kip</span>
+                </span>
+              </label>
 
-            <label class="field" for="inputLad">
-              <span class="field-label-text">$\text{Span } A \text{ to Section } D$</span>
-              <span class="input-box">
-                <input type="number" id="inputLad" inputmode="decimal" step="0.5" min="0.1" value="6.0" />
-                <span class="unit-tag">$\text{ft}$</span>
-              </span>
-            </label>
+              <label class="field" for="inputLad">
+                <span class="field-label-text">Span $A$ to Section $D$</span>
+                <span class="input-box">
+                  <input type="number" id="inputLad" inputmode="decimal" step="0.5" min="0.1" value="6.0" />
+                  <span class="unit-tag">ft</span>
+                </span>
+              </label>
 
-            <label class="field" for="inputLdb">
-              <span class="field-label-text">$\text{Span } D \text{ to Hinge } B$</span>
-              <span class="input-box">
-                <input type="number" id="inputLdb" inputmode="decimal" step="0.5" min="0.1" value="6.0" />
-                <span class="unit-tag">$\text{ft}$</span>
-              </span>
-            </label>
+              <label class="field" for="inputLdb">
+                <span class="field-label-text">Span $D$ to Hinge $B$</span>
+                <span class="input-box">
+                  <input type="number" id="inputLdb" inputmode="decimal" step="0.5" min="0.1" value="6.0" />
+                  <span class="unit-tag">ft</span>
+                </span>
+              </label>
 
-            <label class="field" for="inputLbe">
-              <span class="field-label-text">$\text{Span } B \text{ to Load / Cut } E$</span>
-              <span class="input-box">
-                <input type="number" id="inputLbe" inputmode="decimal" step="0.5" min="0.1" value="4.0" />
-                <span class="unit-tag">$\text{ft}$</span>
-              </span>
-            </label>
+              <label class="field" for="inputLbe">
+                <span class="field-label-text">Span $B$ to Load / Cut $E$</span>
+                <span class="input-box">
+                  <input type="number" id="inputLbe" inputmode="decimal" step="0.5" min="0.1" value="4.0" />
+                  <span class="unit-tag">ft</span>
+                </span>
+              </label>
 
-            <label class="field" for="inputLec">
-              <span class="field-label-text">$\text{Span } E \text{ to Support } C$</span>
-              <span class="input-box">
-                <input type="number" id="inputLec" inputmode="decimal" step="0.5" min="0.1" value="4.0" />
-                <span class="unit-tag">$\text{ft}$</span>
-              </span>
-            </label>
+              <label class="field" for="inputLec">
+                <span class="field-label-text">Span $E$ to Support $C$</span>
+                <span class="input-box">
+                  <input type="number" id="inputLec" inputmode="decimal" step="0.5" min="0.1" value="4.0" />
+                  <span class="unit-tag">ft</span>
+                </span>
+              </label>
+            </div>
           </div>
 
           <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
 
           <div class="summary-callout">
-            $\text{Hinge } B \implies M_B = 0 \text{ (segment } AB \text{ is determinate)}; \text{ cut } E \text{ lies just right of } P.$
+            <strong>Governing Condition:</strong> Hinge $B \implies M_B = 0$ (segment $AB$ is determinate); cut $E$ lies just right of $P$.
           </div>
         </div>
-      </div>
+      </section>
 
-      <div id="resultsPanel" class="results-panel" aria-live="polite">
-        <h3>$\text{Step-by-Step Equilibrium Solution}$</h3>
+      <section id="resultsPanel" class="results-panel" aria-live="polite">
+        <div class="results-header">
+          <h3>Step-by-Step Equilibrium Solution</h3>
+          <span class="results-sub">Right-Face Internal Loadings at $D$ and $E$</span>
+        </div>
+
         <ol id="stepsList" class="steps-list"></ol>
 
-        <div class="section-group-title">$\text{Section } D \text{ Resultant Internal Loadings}$</div>
+        <div class="section-group-title">Section $D$ Resultant Internal Loadings</div>
         <div class="final-grid">
           <div class="result-box">
-            <span class="result-label">$\text{Normal Force } (N_D)$</span>
+            <span class="result-label">Normal Force ($N_D$)</span>
             <strong id="outNd" class="result-value">$0.00\,\text{kip}$</strong>
           </div>
           <div class="result-box">
-            <span class="result-label">$\text{Shear Force } (V_D)$</span>
+            <span class="result-label">Shear Force ($V_D$)</span>
             <strong id="outVd" class="result-value">$0.000\,\text{kip}$</strong>
           </div>
           <div class="result-box">
-            <span class="result-label">$\text{Bending Moment } (M_D)$</span>
+            <span class="result-label">Bending Moment ($M_D$)</span>
             <strong id="outMd" class="result-value">$0.00\,\text{kip}\cdot\text{ft}$</strong>
           </div>
         </div>
 
-        <div class="section-group-title">$\text{Section } E \text{ Resultant Internal Loadings}$</div>
+        <div class="section-group-title">Section $E$ Resultant Internal Loadings</div>
         <div class="final-grid">
           <div class="result-box">
-            <span class="result-label">$\text{Normal Force } (N_E)$</span>
+            <span class="result-label">Normal Force ($N_E$)</span>
             <strong id="outNe" class="result-value">$0.00\,\text{kip}$</strong>
           </div>
           <div class="result-box">
-            <span class="result-label">$\text{Shear Force } (V_E)$</span>
+            <span class="result-label">Shear Force ($V_E$)</span>
             <strong id="outVe" class="result-value">$0.000\,\text{kip}$</strong>
           </div>
           <div class="result-box">
-            <span class="result-label">$\text{Bending Moment } (M_E)$</span>
+            <span class="result-label">Bending Moment ($M_E$)</span>
             <strong id="outMe" class="result-value">$0.00\,\text{kip}\cdot\text{ft}$</strong>
           </div>
         </div>
-      </div>
+      </section>
     </section>
   </main>
 
@@ -308,6 +373,8 @@
       "use strict";
 
       const SVG_NS = "http://www.w3.org/2000/svg";
+      const SVG_W = 490;
+      const SVG_H = 225;
       const EPS = 1e-9;
 
       const PRESETS = {
@@ -341,6 +408,13 @@
       const dom = {
         backButton: getEl("backButton"),
         schematicCallout: getEl("schematicCallout"),
+        schematicTooltip: getEl("schematicTooltip"),
+        svgViewport: getEl("svgViewport"),
+        panZoomGroup: getEl("panZoomGroup"),
+        zoomInBtn: getEl("zoomInBtn"),
+        zoomOutBtn: getEl("zoomOutBtn"),
+        zoomResetBtn: getEl("zoomResetBtn"),
+        resetSelectionBtn: getEl("resetSelectionBtn"),
         validationBox: getEl("validationBox"),
         stepsList: getEl("stepsList"),
         resultsPanel: getEl("resultsPanel"),
@@ -377,7 +451,13 @@
         }
       };
 
-      const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn[data-preset]"));
+      const layerElements = new Map(
+        Array.from(document.querySelectorAll(".preset-btn[data-layer]")).map((pill) => {
+          const id = pill.getAttribute("data-layer");
+          return [id, getEl(id)];
+        })
+      );
 
       let activeFeature = "overview";
       let latestState = null;
@@ -440,6 +520,141 @@
             ? "../index.html#view-calculators"
             : "index.html#view-calculators";
         });
+      }
+
+      function setupLayers() {
+        document.querySelectorAll(".preset-btn[data-layer]").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            const targetId = pill.getAttribute("data-layer");
+            const targetEl = layerElements.get(targetId);
+            const nextPressed = pill.getAttribute("aria-pressed") !== "true";
+            pill.setAttribute("aria-pressed", String(nextPressed));
+            pill.classList.toggle("is-active", nextPressed);
+            if (targetEl) {
+              targetEl.classList.toggle("layer-hidden", !nextPressed);
+            }
+          });
+        });
+      }
+
+      function setupZoomPan() {
+        let zoomScale = 1, panX = 0, panY = 0, isPanning = false, panStartX = 0, panStartY = 0;
+
+        function applyTransform() {
+          const marginX = SVG_W * 0.65 * zoomScale;
+          const marginY = SVG_H * 0.65 * zoomScale;
+          panX = Math.min(marginX, Math.max(-marginX, panX));
+          panY = Math.min(marginY, Math.max(-marginY, panY));
+          if (dom.panZoomGroup) {
+            dom.panZoomGroup.setAttribute(
+              "transform",
+              `translate(${panX.toFixed(1)}, ${panY.toFixed(1)}) scale(${zoomScale.toFixed(3)})`
+            );
+          }
+          if (dom.zoomResetBtn) {
+            dom.zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+          }
+        }
+
+        function resetView() {
+          zoomScale = 1;
+          panX = 0;
+          panY = 0;
+          applyTransform();
+        }
+
+        function setZoom(nextScale, anchorX = SVG_W / 2, anchorY = SVG_H / 2) {
+          const clamped = Math.min(2.4, Math.max(0.65, nextScale));
+          if (Math.abs(clamped - 1) < 0.02) {
+            resetView();
+            return;
+          }
+          const ratio = clamped / zoomScale;
+          panX = anchorX - (anchorX - panX) * ratio;
+          panY = anchorY - (anchorY - panY) * ratio;
+          zoomScale = clamped;
+          applyTransform();
+        }
+
+        dom.zoomInBtn?.addEventListener("click", () => setZoom(zoomScale + 0.15));
+        dom.zoomOutBtn?.addEventListener("click", () => setZoom(zoomScale - 0.15));
+        dom.zoomResetBtn?.addEventListener("click", resetView);
+
+        dom.svgViewport?.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          const rect = dom.svgViewport.getBoundingClientRect();
+          const svgX = ((e.clientX - rect.left) / rect.width) * SVG_W;
+          const svgY = ((e.clientY - rect.top) / rect.height) * SVG_H;
+          setZoom(zoomScale + (e.deltaY < 0 ? 0.12 : -0.12), svgX, svgY);
+        }, { passive: false });
+
+        dom.svgViewport?.addEventListener("dblclick", (e) => {
+          if (!e.target.closest(".svg-interactive")) resetView();
+        });
+
+        dom.svgViewport?.addEventListener("pointerdown", (e) => {
+          if (e.target.closest(".svg-interactive")) return;
+          hideTooltip();
+          isPanning = true;
+          const scale = SVG_W / dom.svgViewport.getBoundingClientRect().width;
+          panStartX = e.clientX * scale - panX;
+          panStartY = e.clientY * scale - panY;
+          dom.svgViewport.classList.add("is-panning");
+          dom.svgViewport.setPointerCapture(e.pointerId);
+        });
+
+        dom.svgViewport?.addEventListener("pointermove", (e) => {
+          if (!isPanning) return;
+          const scale = SVG_W / dom.svgViewport.getBoundingClientRect().width;
+          panX = e.clientX * scale - panStartX;
+          panY = e.clientY * scale - panStartY;
+          applyTransform();
+        });
+
+        const stopPan = () => {
+          if (!isPanning) return;
+          isPanning = false;
+          dom.svgViewport?.classList.remove("is-panning");
+        };
+        dom.svgViewport?.addEventListener("pointerup", stopPan);
+        dom.svgViewport?.addEventListener("pointercancel", stopPan);
+        dom.svgViewport?.addEventListener("lostpointercapture", stopPan);
+      }
+
+      function hideTooltip() {
+        if (!dom.schematicTooltip) return;
+        dom.schematicTooltip.classList.remove("is-visible");
+        dom.schematicTooltip.setAttribute("aria-hidden", "true");
+      }
+
+      function positionTooltip(clientX, clientY) {
+        if (!dom.svgViewport || !dom.schematicTooltip) return;
+        const rect = dom.svgViewport.getBoundingClientRect();
+        const tipRect = dom.schematicTooltip.getBoundingClientRect();
+        const maxW = tipRect.width || 240;
+        const maxH = tipRect.height || 36;
+        const x = Math.min(Math.max(8, rect.width - maxW - 8), Math.max(8, clientX - rect.left + 12));
+        const y = Math.min(Math.max(8, rect.height - maxH - 8), Math.max(8, clientY - rect.top - maxH - 8));
+        dom.schematicTooltip.style.left = `${x}px`;
+        dom.schematicTooltip.style.top = `${y}px`;
+      }
+
+      function showTooltip(key, state, clientX, clientY) {
+        if (!dom.schematicTooltip) return;
+        const s = state && state.valid ? state : null;
+        const labels = {
+          pinA: s ? `Pin A: Ax = 0, Ay = ${fmt(s.Ay, 2)} kip` : "Pin A",
+          hingeB: s ? `Hinge B: MB = 0, By = ${fmt(s.By, 2)} kip` : "Hinge B",
+          fixedC: "Fixed Support C",
+          loadW: s ? `Triangular Load: wB = ${fmt(s.wMax, 2)} kip/ft, WAB = ${fmt(s.Wab, 2)} kip` : "Triangular Load",
+          loadP: s ? `Point Load: P = ${fmt(s.P, 2)} kip` : "Point Load P",
+          cutD: s ? `Section D: ND = ${fmt(s.Nd, 2)}, VD = ${fmt3(s.Vd)}, MD = ${fmt(s.Md, 2)}` : "Section D",
+          cutE: s ? `Section E: NE = ${fmt(s.Ne, 2)}, VE = ${fmt(s.Ve, 2)}, ME = ${fmt(s.Me, 2)}` : "Section E"
+        };
+        dom.schematicTooltip.textContent = labels[key] || "Beam ABC";
+        dom.schematicTooltip.classList.add("is-visible");
+        dom.schematicTooltip.setAttribute("aria-hidden", "false");
+        positionTooltip(clientX, clientY);
       }
 
       function buildFeatureCallout(featureKey, state) {
@@ -510,6 +725,10 @@
             trigger();
           }
         });
+        el.addEventListener("pointerenter", (ev) => showTooltip(key, latestState, ev.clientX, ev.clientY));
+        el.addEventListener("pointermove", (ev) => positionTooltip(ev.clientX, ev.clientY));
+        el.addEventListener("pointerleave", hideTooltip);
+        el.addEventListener("pointercancel", hideTooltip);
       }
 
       function createCutGroup({ id, key, label, x, yTop, hitHeight, yBeamMid }) {
@@ -750,6 +969,7 @@
             Math.abs(values.lbe - p.lbe) < EPS &&
             Math.abs(values.lec - p.lec) < EPS;
           btn.classList.toggle("is-active", match);
+          btn.setAttribute("aria-pressed", String(match));
         }
       }
 
@@ -858,11 +1078,12 @@
           const frag = document.createDocumentFragment();
           for (const s of steps) {
             const li = document.createElement("li");
-            li.className = "step-card";
+            li.className = "step-card step-card--inline";
             const badge = document.createElement("span");
             badge.className = `step-badge step-badge--${s.tone}`;
             badge.textContent = s.badge;
             const body = document.createElement("span");
+            body.className = "step-body-inline";
             body.textContent = s.latex;
             li.append(badge, body);
             frag.append(li);
@@ -895,17 +1116,35 @@
             dom.inputs.lbe.value = String(data.lbe);
             dom.inputs.lec.value = String(data.lec);
 
-            for (const b of presetButtons) b.classList.remove("is-active");
+            for (const b of presetButtons) {
+              b.classList.remove("is-active");
+              b.setAttribute("aria-pressed", "false");
+            }
             btn.classList.add("is-active");
+            btn.setAttribute("aria-pressed", "true");
             solve();
           });
         }
       }
 
       setupBackButton();
+      setupLayers();
+      setupZoomPan();
       bindSvgAction(dom.svgPinA, "pinA");
       bindSvgAction(dom.svgHingeB, "hingeB");
       bindSvgAction(dom.svgFixedC, "fixedC");
+      dom.resetSelectionBtn?.addEventListener("click", () => {
+        activeFeature = "overview";
+        hideTooltip();
+        syncInteractiveHighlights();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          activeFeature = "overview";
+          hideTooltip();
+          syncInteractiveHighlights();
+        }
+      });
       setupPresets();
 
       for (const el of Object.values(dom.inputs)) {
