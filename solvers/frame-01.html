@@ -23,208 +23,237 @@
     crossorigin="anonymous"
   />
 
-
   <link rel="stylesheet" href="solverstyles.css" />
+
+  <!-- Minimal one-off rules for frame-01 SVG part selection & error visibility -->
+  <style>
+    .interactive-part {
+      cursor: pointer;
+      transition: opacity 0.15s ease, filter 0.15s ease;
+    }
+    .interactive-part:hover,
+    .interactive-part:focus-visible,
+    .interactive-part[data-selected="true"] {
+      filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.9));
+      outline: none;
+    }
+    .diagram-readout {
+      margin-top: 0.75rem;
+    }
+    .error-banner {
+      display: none;
+    }
+    .error-banner.is-visible {
+      display: block;
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-group">
-        <span class="brand-pill">ENGR. JMD</span>
-        <div>
+        <span class="brand-badge">ENGR. JMD</span>
+        <span class="topic-pill">Statics &bull; Analysis of Frames</span>
+        <div class="header-titles">
           <h1>Analysis of Frames: Link DE &amp; Pin Reaction at C</h1>
-          <p class="header-meta">Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
       <div class="header-actions">
         <button type="button" id="backBtn" class="back-btn" aria-label="Go back to previous page">
-          &larr; Back
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
         </button>
-        <span class="course-pill">Statics</span>
       </div>
     </div>
   </header>
 
-  <main class="page-main">
+  <main class="page-shell">
     <section class="solver-card" aria-labelledby="solver-heading">
       <div class="solver-header">
         <div>
           <h2 id="solver-heading">Frame Equilibrium: Force in Link DE &amp; Pin C Reactions</h2>
           <span class="source-tag">Lecture Example &mdash; Analysis of Frames</span>
         </div>
-        <div class="convention-note">
-          SI Units ($\text{N}, \text{mm}, \text{N}\cdot\text{mm}$) &bull; $+x \rightarrow$, $+y \uparrow$, $+M \circlearrowleft$
-        </div>
+        <span class="convention-tag">SI Units ($\text{N}, \text{mm}, \text{N}\cdot\text{mm}$) &bull; $+x \rightarrow$, $+y \uparrow$, $+M \circlearrowleft$</span>
       </div>
 
-      <div class="upper-grid">
-        <figure class="diagram-panel">
-          <div class="diagram-toolbar">
-            <span>Interactive Schematic (Auto-Scaled)</span>
-            <span class="diagram-hint">Select any joint, member, or load</span>
+      <p class="problem-statement">
+        Determine the axial force in two-force link $DE$ and the horizontal and vertical pin reaction components ($C_x, C_y$) acting on member $BCD$ at joint $C$ due to downward load $P$ and the frame geometry.
+      </p>
+
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
+        <figure class="schematic-card">
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Interactive Schematic (Auto-Scaled)</h3>
+              <p class="diagram-caption">Click, hover, or focus any joint, member, or load to inspect its role in equilibrium.</p>
+            </div>
+            <button type="button" class="preset-btn" id="clearSelectionBtn">Clear Highlight</button>
           </div>
 
-          <svg
-            id="frame-diagram-svg"
-            viewBox="0 0 460 272"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Interactive frame diagram with pin A, roller B, pin C, member ACE, horizontal member BCD, inclined link DE, and downward load P."
-          >
-            <defs>
-              <pattern id="datumHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.3" />
-              </pattern>
-              <linearGradient id="steelBeamGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#e0f2fe" />
-                <stop offset="55%" stop-color="#93c5fd" />
-                <stop offset="100%" stop-color="#3b82f6" />
-              </linearGradient>
-              <linearGradient id="linkSteelGrad" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stop-color="#1e3a8a" />
-                <stop offset="50%" stop-color="#60a5fa" />
-                <stop offset="100%" stop-color="#eff6ff" />
-              </linearGradient>
-              <radialGradient id="rollerGrad" cx="35%" cy="32%" r="65%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="60%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#64748b" />
-              </radialGradient>
-              <radialGradient id="pinGoldGrad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#fef08a" />
-                <stop offset="65%" stop-color="#facc15" />
-                <stop offset="100%" stop-color="#ca8a04" />
-              </radialGradient>
-            </defs>
+          <div class="svg-viewport">
+            <svg
+              id="frame-diagram-svg"
+              viewBox="0 0 460 272"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Interactive frame diagram with pin A, roller B, pin C, member ACE, horizontal member BCD, inclined link DE, and downward load P."
+            >
+              <defs>
+                <pattern id="datumHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.3" />
+                </pattern>
+                <linearGradient id="steelBeamGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e0f2fe" />
+                  <stop offset="55%" stop-color="#93c5fd" />
+                  <stop offset="100%" stop-color="#3b82f6" />
+                </linearGradient>
+                <linearGradient id="linkSteelGrad" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#1e3a8a" />
+                  <stop offset="50%" stop-color="#60a5fa" />
+                  <stop offset="100%" stop-color="#eff6ff" />
+                </linearGradient>
+                <radialGradient id="rollerGrad" cx="35%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="60%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </radialGradient>
+                <radialGradient id="pinGoldGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="65%" stop-color="#facc15" />
+                  <stop offset="100%" stop-color="#ca8a04" />
+                </radialGradient>
+              </defs>
 
-            <!-- Coordinate Axes (+x, +y) -->
-            <line x1="16" y1="44" x2="48" y2="44" stroke="#164687" stroke-width="2" stroke-linecap="round" />
-            <polygon points="52,44 44,40 44,48" fill="#164687" />
-            <text x="56" y="48" font-size="11.5" font-weight="800" fill="#164687">+x</text>
+              <!-- Coordinate Axes (+x, +y) -->
+              <line x1="16" y1="44" x2="48" y2="44" stroke="#164687" stroke-width="2" stroke-linecap="round" />
+              <polygon points="52,44 44,40 44,48" fill="#164687" />
+              <text x="56" y="48" font-size="11.5" font-weight="800" fill="#164687">+x</text>
 
-            <line x1="16" y1="44" x2="16" y2="14" stroke="#164687" stroke-width="2" stroke-linecap="round" />
-            <polygon points="16,10 12,18 20,18" fill="#164687" />
-            <text x="22" y="18" font-size="11.5" font-weight="800" fill="#164687">+y</text>
+              <line x1="16" y1="44" x2="16" y2="14" stroke="#164687" stroke-width="2" stroke-linecap="round" />
+              <polygon points="16,10 12,18 20,18" fill="#164687" />
+              <text x="22" y="18" font-size="11.5" font-weight="800" fill="#164687">+y</text>
 
-            <!-- Top Pin Support A (Anchored Ceiling Datum) -->
-            <g id="part-pinA" class="interactive-part" tabindex="0" role="button" aria-label="Pin support A">
-              <rect id="svg-supportA-hatch" x="122" y="4" width="52" height="8" rx="1.5" fill="url(#datumHatch)" opacity="0.85" />
-              <rect id="svg-supportA-wall" x="126" y="12" width="44" height="10" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.3" />
-              <circle id="svg-boltA-left" cx="133" cy="17" r="1.6" fill="#334155" />
-              <circle id="svg-boltA-right" cx="163" cy="17" r="1.6" fill="#334155" />
-              <polygon id="svg-clevisA" points="141,22 155,22 148,31" fill="#334155" opacity="0.4" />
-              <circle id="svg-pinA" cx="148" cy="28" r="5.5" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
-              <text id="svg-labelA" x="159" y="25" font-size="12" font-weight="800" fill="#0a192f">A</text>
-            </g>
+              <!-- Top Pin Support A (Anchored Ceiling Datum) -->
+              <g id="part-pinA" class="interactive-part" tabindex="0" role="button" aria-label="Pin support A">
+                <rect id="svg-supportA-hatch" x="122" y="4" width="52" height="8" rx="1.5" fill="url(#datumHatch)" opacity="0.85" />
+                <rect id="svg-supportA-wall" x="126" y="12" width="44" height="10" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.3" />
+                <circle id="svg-boltA-left" cx="133" cy="17" r="1.6" fill="#334155" />
+                <circle id="svg-boltA-right" cx="163" cy="17" r="1.6" fill="#334155" />
+                <polygon id="svg-clevisA" points="141,22 155,22 148,31" fill="#334155" opacity="0.4" />
+                <circle id="svg-pinA" cx="148" cy="28" r="5.5" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
+                <text id="svg-labelA" x="159" y="25" font-size="12" font-weight="800" fill="#0a192f">A</text>
+              </g>
 
-            <!-- Left Roller Support B (Anchored Wall Datum) -->
-            <g id="part-rollerB" class="interactive-part" tabindex="0" role="button" aria-label="Roller support B">
-              <rect id="svg-supportB-hatch" x="30" y="74" width="8" height="46" rx="1.5" fill="url(#datumHatch)" opacity="0.85" />
-              <rect x="38" y="78" width="10" height="38" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.3" />
-              <circle id="svg-boltB-top" cx="43" cy="85" r="1.5" fill="#334155" />
-              <circle id="svg-boltB-bot" cx="43" cy="109" r="1.5" fill="#334155" />
-              <ellipse id="svg-rollerB-shadow" cx="54" cy="100" rx="7" ry="6.5" fill="#0a192f" opacity="0.16" />
-              <circle id="svg-rollerB" cx="56" cy="97" r="7" fill="url(#rollerGrad)" stroke="#0a192f" stroke-width="2" />
-              <circle id="svg-rollerB-dot" cx="56" cy="97" r="2.5" fill="#0a192f" />
-              <text id="svg-labelB" x="56" y="83" font-size="11.5" font-weight="800" fill="#0a192f" text-anchor="middle">B</text>
-            </g>
+              <!-- Left Roller Support B (Anchored Wall Datum) -->
+              <g id="part-rollerB" class="interactive-part" tabindex="0" role="button" aria-label="Roller support B">
+                <rect id="svg-supportB-hatch" x="30" y="74" width="8" height="46" rx="1.5" fill="url(#datumHatch)" opacity="0.85" />
+                <rect x="38" y="78" width="10" height="38" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.3" />
+                <circle id="svg-boltB-top" cx="43" cy="85" r="1.5" fill="#334155" />
+                <circle id="svg-boltB-bot" cx="43" cy="109" r="1.5" fill="#334155" />
+                <ellipse id="svg-rollerB-shadow" cx="54" cy="100" rx="7" ry="6.5" fill="#0a192f" opacity="0.16" />
+                <circle id="svg-rollerB" cx="56" cy="97" r="7" fill="url(#rollerGrad)" stroke="#0a192f" stroke-width="2" />
+                <circle id="svg-rollerB-dot" cx="56" cy="97" r="2.5" fill="#0a192f" />
+                <text id="svg-labelB" x="56" y="83" font-size="11.5" font-weight="800" fill="#0a192f" text-anchor="middle">B</text>
+              </g>
 
-            <!-- Member ACE -->
-            <g id="part-memberACE" class="interactive-part" tabindex="0" role="button" aria-label="Member ACE">
-              <polyline
-                id="svg-ace-shadow"
-                points="150,30 150,186 230,186"
-                fill="none"
-                stroke="#0a192f"
-                stroke-opacity="0.14"
-                stroke-width="7.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <polyline
-                id="svg-ace-outer"
-                points="148,28 148,184 228,184"
-                fill="none"
-                stroke="#0a192f"
-                stroke-width="7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <polyline
-                id="svg-ace-inner"
-                points="148,28 148,184 228,184"
-                fill="none"
-                stroke="url(#steelBeamGrad)"
-                stroke-width="3.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </g>
+              <!-- Member ACE -->
+              <g id="part-memberACE" class="interactive-part" tabindex="0" role="button" aria-label="Member ACE">
+                <polyline
+                  id="svg-ace-shadow"
+                  points="150,30 150,186 230,186"
+                  fill="none"
+                  stroke="#0a192f"
+                  stroke-opacity="0.14"
+                  stroke-width="7.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <polyline
+                  id="svg-ace-outer"
+                  points="148,28 148,184 228,184"
+                  fill="none"
+                  stroke="#0a192f"
+                  stroke-width="7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <polyline
+                  id="svg-ace-inner"
+                  points="148,28 148,184 228,184"
+                  fill="none"
+                  stroke="url(#steelBeamGrad)"
+                  stroke-width="3.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
 
-            <!-- Horizontal Member BCD (and roller link) -->
-            <g id="part-memberBCD" class="interactive-part" tabindex="0" role="button" aria-label="Member BCD">
-              <line id="svg-linkBC-outer" x1="56" y1="97" x2="148" y2="132" stroke="#0a192f" stroke-width="6.4" stroke-linecap="round" />
-              <line id="svg-linkBC-inner" x1="56" y1="97" x2="148" y2="132" stroke="#dbeafe" stroke-width="2.6" stroke-linecap="round" />
-              <line id="svg-bcd-outer" x1="148" y1="132" x2="348" y2="132" stroke="#0a192f" stroke-width="7.2" stroke-linecap="round" />
-              <line id="svg-bcd-inner" x1="148" y1="132" x2="348" y2="132" stroke="url(#steelBeamGrad)" stroke-width="3.6" stroke-linecap="round" />
-            </g>
+              <!-- Horizontal Member BCD (and roller link) -->
+              <g id="part-memberBCD" class="interactive-part" tabindex="0" role="button" aria-label="Member BCD">
+                <line id="svg-linkBC-outer" x1="56" y1="97" x2="148" y2="132" stroke="#0a192f" stroke-width="6.4" stroke-linecap="round" />
+                <line id="svg-linkBC-inner" x1="56" y1="97" x2="148" y2="132" stroke="#dbeafe" stroke-width="2.6" stroke-linecap="round" />
+                <line id="svg-bcd-outer" x1="148" y1="132" x2="348" y2="132" stroke="#0a192f" stroke-width="7.2" stroke-linecap="round" />
+                <line id="svg-bcd-inner" x1="148" y1="132" x2="348" y2="132" stroke="url(#steelBeamGrad)" stroke-width="3.6" stroke-linecap="round" />
+              </g>
 
-            <!-- Inclined Link DE -->
-            <g id="part-linkDE" class="interactive-part" tabindex="0" role="button" aria-label="Two-force link DE">
-              <line id="svg-de-outer" x1="228" y1="184" x2="348" y2="132" stroke="#0f2942" stroke-width="6.6" stroke-linecap="round" />
-              <line id="svg-de-inner" x1="228" y1="184" x2="348" y2="132" stroke="url(#linkSteelGrad)" stroke-width="2.6" stroke-linecap="round" />
-            </g>
+              <!-- Inclined Link DE -->
+              <g id="part-linkDE" class="interactive-part" tabindex="0" role="button" aria-label="Two-force link DE">
+                <line id="svg-de-outer" x1="228" y1="184" x2="348" y2="132" stroke="#0f2942" stroke-width="6.6" stroke-linecap="round" />
+                <line id="svg-de-inner" x1="228" y1="184" x2="348" y2="132" stroke="url(#linkSteelGrad)" stroke-width="2.6" stroke-linecap="round" />
+              </g>
 
-            <!-- Pins C, D, E -->
-            <g id="part-pinC" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint C">
-              <circle id="svg-pinC" cx="148" cy="132" r="5" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
-              <text id="svg-labelC" x="157" y="125" font-size="11.5" font-weight="800" fill="#0a192f">C</text>
-            </g>
+              <!-- Pins C, D, E -->
+              <g id="part-pinC" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint C">
+                <circle id="svg-pinC" cx="148" cy="132" r="5" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
+                <text id="svg-labelC" x="157" y="125" font-size="11.5" font-weight="800" fill="#0a192f">C</text>
+              </g>
 
-            <g id="part-pinD" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint D">
-              <circle id="svg-pinD" cx="348" cy="132" r="5" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
-              <text id="svg-labelD" x="356" y="125" font-size="11.5" font-weight="800" fill="#0a192f">D</text>
-            </g>
+              <g id="part-pinD" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint D">
+                <circle id="svg-pinD" cx="348" cy="132" r="5" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
+                <text id="svg-labelD" x="356" y="125" font-size="11.5" font-weight="800" fill="#0a192f">D</text>
+              </g>
 
-            <g id="part-pinE" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint E">
-              <circle id="svg-pinE" cx="228" cy="184" r="5" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
-              <text id="svg-labelE" x="228" y="200" font-size="11.5" font-weight="800" fill="#0a192f" text-anchor="middle">E</text>
-            </g>
+              <g id="part-pinE" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint E">
+                <circle id="svg-pinE" cx="228" cy="184" r="5" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
+                <text id="svg-labelE" x="228" y="200" font-size="11.5" font-weight="800" fill="#0a192f" text-anchor="middle">E</text>
+              </g>
 
-            <!-- Applied Load P -->
-            <g id="part-loadP" class="interactive-part" tabindex="0" role="button" aria-label="Applied downward load P">
-              <line id="svg-p-line" x1="228" y1="68" x2="228" y2="122" stroke="#991b1b" stroke-width="3" stroke-linecap="round" />
-              <polygon id="svg-p-head" points="228,128 222,117 234,117" fill="#991b1b" />
-              <rect id="svg-p-box" x="188" y="46" width="80" height="19" rx="5" fill="#0a192f" />
-              <text id="svg-p-label" x="228" y="59" font-size="10.5" font-weight="700" fill="#facc15" text-anchor="middle">P = 480 N</text>
-            </g>
+              <!-- Applied Load P -->
+              <g id="part-loadP" class="interactive-part" tabindex="0" role="button" aria-label="Applied downward load P">
+                <line id="svg-p-line" x1="228" y1="68" x2="228" y2="122" stroke="#991b1b" stroke-width="3" stroke-linecap="round" />
+                <polygon id="svg-p-head" points="228,128 222,117 234,117" fill="#991b1b" />
+                <rect id="svg-p-box" x="188" y="46" width="80" height="19" rx="5" fill="#0a192f" />
+                <text id="svg-p-label" x="228" y="59" font-size="10.5" font-weight="700" fill="#facc15" text-anchor="middle">P = 480 N</text>
+              </g>
 
-            <!-- Vertical Dimension Lines on Left -->
-            <line id="svg-vdim-line" x1="88" y1="28" x2="88" y2="184" stroke="#334155" stroke-width="1.2" />
-            <line x1="84" y1="28" x2="92" y2="28" stroke="#334155" stroke-width="1.2" />
-            <line id="svg-dim-tickB" x1="84" y1="97" x2="92" y2="97" stroke="#334155" stroke-width="1.2" />
-            <line id="svg-dim-tickC" x1="84" y1="132" x2="92" y2="132" stroke="#334155" stroke-width="1.2" />
-            <line id="svg-dim-tickE" x1="84" y1="184" x2="92" y2="184" stroke="#334155" stroke-width="1.2" />
+              <!-- Vertical Dimension Lines on Left -->
+              <line id="svg-vdim-line" x1="88" y1="28" x2="88" y2="184" stroke="#334155" stroke-width="1.2" />
+              <line x1="84" y1="28" x2="92" y2="28" stroke="#334155" stroke-width="1.2" />
+              <line id="svg-dim-tickB" x1="84" y1="97" x2="92" y2="97" stroke="#334155" stroke-width="1.2" />
+              <line id="svg-dim-tickC" x1="84" y1="132" x2="92" y2="132" stroke="#334155" stroke-width="1.2" />
+              <line id="svg-dim-tickE" x1="84" y1="184" x2="92" y2="184" stroke="#334155" stroke-width="1.2" />
 
-            <text id="svg-yAB-label" x="81" y="66" font-size="10" font-weight="700" fill="#1e293b" text-anchor="end">160</text>
-            <text id="svg-yBC-label" x="81" y="118" font-size="10" font-weight="700" fill="#1e293b" text-anchor="end">60</text>
-            <text id="svg-yCE-label" x="81" y="162" font-size="10" font-weight="700" fill="#1e293b" text-anchor="end">80</text>
+              <text id="svg-yAB-label" x="81" y="66" font-size="10" font-weight="700" fill="#1e293b" text-anchor="end">160</text>
+              <text id="svg-yBC-label" x="81" y="118" font-size="10" font-weight="700" fill="#1e293b" text-anchor="end">60</text>
+              <text id="svg-yCE-label" x="81" y="162" font-size="10" font-weight="700" fill="#1e293b" text-anchor="end">80</text>
 
-            <!-- Angle alpha indicator near D -->
-            <line id="svg-alpha-base" x1="288" y1="132" x2="348" y2="132" stroke="#164687" stroke-width="1" stroke-dasharray="3,2" />
-            <text id="svg-alpha-label" x="314" y="164" font-size="10.5" font-weight="800" fill="#164687" text-anchor="middle">α = 28.07°</text>
+              <!-- Angle alpha indicator near D -->
+              <line id="svg-alpha-base" x1="288" y1="132" x2="348" y2="132" stroke="#164687" stroke-width="1" stroke-dasharray="3,2" />
+              <text id="svg-alpha-label" x="314" y="164" font-size="10.5" font-weight="800" fill="#164687" text-anchor="middle">α = 28.07°</text>
 
-            <!-- Horizontal Dimensions at Bottom -->
-            <line id="svg-hdim-line" x1="148" y1="242" x2="348" y2="242" stroke="#0a192f" stroke-width="1.4" />
-            <line id="svg-hdim-left" x1="148" y1="188" x2="148" y2="248" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
-            <line id="svg-hdim-mid" x1="228" y1="205" x2="228" y2="248" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
-            <line id="svg-hdim-right" x1="348" y1="138" x2="348" y2="248" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
+              <!-- Horizontal Dimensions at Bottom -->
+              <line id="svg-hdim-line" x1="148" y1="242" x2="348" y2="242" stroke="#0a192f" stroke-width="1.4" />
+              <line id="svg-hdim-left" x1="148" y1="188" x2="148" y2="248" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
+              <line id="svg-hdim-mid" x1="228" y1="205" x2="228" y2="248" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
+              <line id="svg-hdim-right" x1="348" y1="138" x2="348" y2="248" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
 
-            <text id="svg-xCE-label" x="188" y="236" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">100 mm</text>
-            <text id="svg-xED-label" x="288" y="236" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">150 mm</text>
-          </svg>
+              <text id="svg-xCE-label" x="188" y="236" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">100 mm</text>
+              <text id="svg-xED-label" x="288" y="236" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">150 mm</text>
+            </svg>
+          </div>
 
-          <div id="diagram-readout" class="diagram-readout" role="status" aria-live="polite">
+          <div id="diagram-readout" class="schematic-callout diagram-readout" role="status" aria-live="polite">
             Click or focus any joint, member, or load to view its role in equilibrium.
           </div>
 
@@ -233,92 +262,104 @@
           </figcaption>
         </figure>
 
-        <div class="inputs-panel">
+        <div class="controls-panel" id="controlsPanel">
           <div>
-            <div class="panel-top">
-              <p class="panel-label">Loads &amp; Geometry</p>
-              <div class="preset-row" role="group" aria-label="Sample presets">
-                <button type="button" class="preset-btn is-active" data-p="480" data-yab="160" data-ybc="60" data-yce="80" data-xce="100" data-xed="150">Default (480 N)</button>
-                <button type="button" class="preset-btn" data-p="750" data-yab="160" data-ybc="60" data-yce="80" data-xce="100" data-xed="150">750 N Load</button>
-                <button type="button" class="preset-btn" data-p="0" data-yab="160" data-ybc="60" data-yce="80" data-xce="100" data-xed="150">Zero Load</button>
-              </div>
+            <div class="section-kicker">Load &amp; Geometry Presets</div>
+            <div class="preset-row" role="group" aria-label="Sample presets">
+              <button type="button" class="preset-btn is-active" data-p="480" data-yab="160" data-ybc="60" data-yce="80" data-xce="100" data-xed="150">Default (480 N)</button>
+              <button type="button" class="preset-btn" data-p="750" data-yab="160" data-ybc="60" data-yce="80" data-xce="100" data-xed="150">750 N Load</button>
+              <button type="button" class="preset-btn" data-p="0" data-yab="160" data-ybc="60" data-yce="80" data-xce="100" data-xed="150">Zero Load</button>
             </div>
+          </div>
 
-            <div class="input-grid">
-              <label class="field" for="input-P">
-                <span>Applied Load ($P$)</span>
-                <span class="input-box">
+          <div>
+            <div class="section-kicker">Loads &amp; Geometry</div>
+            <div class="inputs-grid">
+              <div class="field">
+                <label for="input-P">Applied Load ($P$)</label>
+                <div class="input-box">
                   <input type="number" id="input-P" value="480" min="0" step="10" inputmode="decimal" />
                   <span class="unit-tag">N</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="input-yAB">
-                <span>Vertical $A$ to $B$ ($y_{AB}$)</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="input-yAB">Vertical $A$ to $B$ ($y_{AB}$)</label>
+                <div class="input-box">
                   <input type="number" id="input-yAB" value="160" min="1" step="10" inputmode="decimal" />
                   <span class="unit-tag">mm</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="input-yBC">
-                <span>Vertical $B$ to $C$ ($y_{BC}$)</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="input-yBC">Vertical $B$ to $C$ ($y_{BC}$)</label>
+                <div class="input-box">
                   <input type="number" id="input-yBC" value="60" min="0" step="10" inputmode="decimal" />
                   <span class="unit-tag">mm</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="input-yCE">
-                <span>Vertical $C$ to $E$ ($y_{CE}$)</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="input-yCE">Vertical $C$ to $E$ ($y_{CE}$)</label>
+                <div class="input-box">
                   <input type="number" id="input-yCE" value="80" min="1" step="10" inputmode="decimal" />
                   <span class="unit-tag">mm</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="input-xCE">
-                <span>Offset Stem to $E$ ($x_{CE}$)</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="input-xCE">Offset Stem to $E$ ($x_{CE}$)</label>
+                <div class="input-box">
                   <input type="number" id="input-xCE" value="100" min="0" step="10" inputmode="decimal" />
                   <span class="unit-tag">mm</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="input-xED">
-                <span>Offset $E$ to $D$ ($x_{ED}$)</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="input-xED">Offset $E$ to $D$ ($x_{ED}$)</label>
+                <div class="input-box">
                   <input type="number" id="input-xED" value="150" min="1" step="10" inputmode="decimal" />
                   <span class="unit-tag">mm</span>
-                </span>
-              </label>
+                </div>
+              </div>
             </div>
           </div>
 
-          <p class="helper-summary" id="frame-summary"></p>
-          <p class="error-banner" id="error-msg" role="alert"></p>
-        </div>
-      </div>
+          <div class="validation-box error-banner" id="error-msg" role="alert"></div>
 
-      <div class="results-panel" aria-live="polite">
-        <h3>Step-by-Step Equilibrium Solution</h3>
-        <ol class="steps-list" id="steps-list"></ol>
-
-        <div class="results-grid">
-          <div class="result-card">
-            <span>Force in Link $DE$ ($F_{DE}$)</span>
-            <strong id="res-FDE">561.00 N (C)</strong>
-          </div>
-          <div class="result-card">
-            <span>Horizontal Pin Reaction ($C_x$)</span>
-            <strong id="res-Cx">795.00 N ←</strong>
-          </div>
-          <div class="result-card">
-            <span>Vertical Pin Reaction ($C_y$)</span>
-            <strong id="res-Cy">216.00 N ↑</strong>
+          <div class="summary-callout">
+            <strong>Equilibrium Summary:</strong>
+            <span id="frame-summary"></span>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section class="results-panel" aria-live="polite" aria-labelledby="results-heading">
+        <div class="results-header">
+          <h3 id="results-heading">Step-by-Step Equilibrium Solution</h3>
+          <span class="results-sub">Overall Moment, Link $DE$ Force &amp; Pin $C$ Reactions</span>
+        </div>
+
+        <ul class="steps-list" id="steps-list"></ul>
+
+        <div class="final-grid" aria-label="Primary equilibrium outputs">
+          <div class="result-box">
+            <span class="result-label">Force in Link $DE$ ($F_{DE}$)</span>
+            <strong class="result-value" id="res-FDE">561.00 N (C)</strong>
+            <span class="result-note">Axial member force ($T$ / $C$)</span>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Horizontal Pin Reaction ($C_x$)</span>
+            <strong class="result-value" id="res-Cx">795.00 N ←</strong>
+            <span class="result-note">Reaction on member $BCD$</span>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Vertical Pin Reaction ($C_y$)</span>
+            <strong class="result-value" id="res-Cy">216.00 N ↑</strong>
+            <span class="result-note">Reaction on member $BCD$</span>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
 
@@ -393,20 +434,27 @@
 
       function buildStepItem(badgeText, latexContent, isAlt = false) {
         const li = document.createElement("li");
+        li.className = "step-card";
+
+        const head = document.createElement("div");
+        head.className = "step-head";
+
         const badge = document.createElement("span");
-        badge.className = isAlt ? "step-badge step-badge--alt" : "step-badge";
+        badge.className = isAlt ? "step-badge step-badge--yellow" : "step-badge";
         badge.textContent = badgeText;
 
-        const textSpan = document.createElement("span");
-        textSpan.className = "step-text";
-        textSpan.textContent = latexContent;
+        head.append(badge);
 
-        li.append(badge, textSpan);
+        const body = document.createElement("div");
+        body.className = "step-body";
+        body.textContent = latexContent;
+
+        li.append(head, body);
         return li;
       }
 
       function syncPresetButtons(values) {
-        document.querySelectorAll(".preset-btn").forEach((btn) => {
+        document.querySelectorAll(".preset-btn[data-p]").forEach((btn) => {
           const matches =
             Math.abs(values.P - Number.parseFloat(btn.dataset.p)) < EPS &&
             Math.abs(values.yAB - Number.parseFloat(btn.dataset.yab)) < EPS &&
@@ -765,6 +813,13 @@
         resCy.textContent = formatPlainSignedArrow(Cy, "↑", "↓");
       }
 
+      function clearSelection() {
+        document.querySelectorAll(".interactive-part").forEach((item) => {
+          delete item.dataset.selected;
+        });
+        setDiagramReadout("Click or focus any joint, member, or load to view its role in equilibrium.");
+      }
+
       function setupDiagramInteractions() {
         document.querySelectorAll(".interactive-part").forEach((el) => {
           const activate = () => {
@@ -787,6 +842,11 @@
             }
           });
         });
+
+        const clearBtn = byId("clearSelectionBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", clearSelection);
+        }
       }
 
       function init() {
@@ -802,7 +862,7 @@
           el.addEventListener("change", solveFrame);
         });
 
-        document.querySelectorAll(".preset-btn").forEach((btn) => {
+        document.querySelectorAll(".preset-btn[data-p]").forEach((btn) => {
           btn.addEventListener("click", () => {
             byId("input-P").value = btn.dataset.p;
             byId("input-yAB").value = btn.dataset.yab;
