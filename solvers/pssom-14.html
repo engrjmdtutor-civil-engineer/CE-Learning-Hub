@@ -912,7 +912,7 @@
       </div>
 
       <!-- Right Controls -->
-      <div class="controls-panel">
+      <div class="controls-panel" id="controlsPanel">
         <div>
           <div class="section-kicker">Load Presets</div>
           <div class="preset-row" role="group" aria-label="Problem presets">
@@ -1040,6 +1040,7 @@
         Ebr: document.getElementById("inputEbr")
       };
 
+      const controlsPanel = document.getElementById("controlsPanel");
       const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
       const validationBox = document.getElementById("validationBox");
       const stepsList = document.getElementById("stepsList");
@@ -1324,6 +1325,34 @@
 
       document.getElementById("resetSelectionBtn").addEventListener("click", clearActivePart);
 
+      function setSvgSymbolValue(el, symbol, sub, valueText) {
+        if (!el) return;
+        el.textContent = "";
+        const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        tVar.setAttribute("class", "svg-var");
+        tVar.textContent = symbol;
+
+        const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        tSub.setAttribute("class", "svg-sub");
+        tSub.setAttribute("dy", "2.5");
+        tSub.textContent = sub;
+
+        const tVal = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        tVal.setAttribute("dy", "-2.5");
+        tVal.textContent = ` ${valueText}`;
+
+        el.append(tVar, tSub, tVal);
+      }
+
+      function setSvgPlainSymbolValue(el, symbol, valueText) {
+        if (!el) return;
+        el.textContent = "";
+        const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        tVar.setAttribute("class", "svg-var");
+        tVar.textContent = symbol;
+        el.append(tVar, document.createTextNode(` = ${valueText}`));
+      }
+
       function updateSvg(state) {
         const rOuterPx = Math.min(82, Math.max(46, state.ro * 40));
         const rInnerPx = Math.min(rOuterPx - 12, Math.max(14, (state.ri / state.ro) * rOuterPx));
@@ -1331,23 +1360,24 @@
         svgRefs.outerCircle.setAttribute("r", rOuterPx.toFixed(1));
         svgRefs.innerCircle.setAttribute("r", rInnerPx.toFixed(1));
         svgRefs.outerRadLabel.setAttribute("x", (538 + rOuterPx / 2).toFixed(1));
-        svgRefs.outerRadLabel.innerHTML = `<tspan class="svg-var">r</tspan><tspan class="svg-sub" dy="2.5">o</tspan><tspan dy="-2.5"> = ${state.ro.toFixed(2)} in.</tspan>`;
+        setSvgSymbolValue(svgRefs.outerRadLabel, "r", "o", `= ${state.ro.toFixed(2)} in.`);
         svgRefs.innerRadLabel.setAttribute("x", (538 - rInnerPx / 2).toFixed(1));
-        svgRefs.innerRadLabel.innerHTML = `<tspan class="svg-var">r</tspan><tspan class="svg-sub" dy="2.5">i</tspan><tspan dy="-2.5"> = ${state.ri.toFixed(2)} in.</tspan>`;
+        setSvgSymbolValue(svgRefs.innerRadLabel, "r", "i", `= ${state.ri.toFixed(2)} in.`);
 
-        svgRefs.loadLabel.innerHTML = `<tspan class="svg-var">P</tspan> = ${state.P.toFixed(1)} kip`;
-        svgRefs.reactAlText.innerHTML = `<tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="2.5">al</tspan><tspan dy="-2.5"> = ${state.Fal.toFixed(2)} kip</tspan>`;
-        svgRefs.reactBrText.innerHTML = `<tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="2.5">br</tspan><tspan dy="-2.5"> = ${state.Fbr.toFixed(2)} kip</tspan>`;
-        svgRefs.dimHeightText.innerHTML = `<tspan class="svg-var">L</tspan> = ${state.L.toFixed(2)} ft`;
+        setSvgPlainSymbolValue(svgRefs.loadLabel, "P", `${state.P.toFixed(1)} kip`);
+        setSvgSymbolValue(svgRefs.reactAlText, "F", "al", `= ${state.Fal.toFixed(2)} kip`);
+        setSvgSymbolValue(svgRefs.reactBrText, "F", "br", `= ${state.Fbr.toFixed(2)} kip`);
+        setSvgPlainSymbolValue(svgRefs.dimHeightText, "L", `${state.L.toFixed(2)} ft`);
 
-        svgRefs.svgSigmaAl.innerHTML = `<tspan class="svg-var">&#963;</tspan><tspan class="svg-sub" dy="2.5">al</tspan><tspan dy="-2.5"> = ${state.sigmaAl.toFixed(3)} ksi</tspan>`;
-        svgRefs.svgSigmaBr.innerHTML = `<tspan class="svg-var">&#963;</tspan><tspan class="svg-sub" dy="2.5">br</tspan><tspan dy="-2.5"> = ${state.sigmaBr.toFixed(3)} ksi</tspan>`;
-        svgRefs.svgDelta.innerHTML = `<tspan class="svg-var">&#948;</tspan> = ${state.delta.toFixed(6)} in.`;
+        setSvgSymbolValue(svgRefs.svgSigmaAl, "\u03c3", "al", `= ${state.sigmaAl.toFixed(3)} ksi`);
+        setSvgSymbolValue(svgRefs.svgSigmaBr, "\u03c3", "br", `= ${state.sigmaBr.toFixed(3)} ksi`);
+        setSvgPlainSymbolValue(svgRefs.svgDelta, "\u03b4", `${state.delta.toFixed(6)} in.`);
       }
 
       function failValidation(msg) {
         validationBox.textContent = msg;
         validationBox.classList.add("is-visible");
+        renderMath(validationBox);
         latestState = null;
         stepsList.innerHTML = "";
         resSigmaAl.textContent = "—";
@@ -1376,7 +1406,7 @@
           return;
         }
         if (ri >= ro) {
-          failValidation("Core radius r_i must be strictly less than outer radius r_o.");
+          failValidation("Core radius $r_{\\text{i}}$ must be strictly less than outer radius $r_{\\text{o}}$.");
           return;
         }
 
@@ -1455,7 +1485,7 @@
             </div>
             <div class="step-body">
               $$F_{\text{al}} + F_{\text{br}} - P = ${Fal.toFixed(3)} + ${Fbr.toFixed(3)} - ${P.toFixed(3)} = 0\text{ kip}$$
-              $$\delta_{\text{al}} = \delta_{\text{br}} = ${delta.toFixed(6)}\text{ in. (Compressive)}$$
+              $$\delta_{\text{al}} = \delta_{\\text{br}} = ${delta.toFixed(6)}\text{ in. (Compressive)}$$
             </div>
           </article>
         `;
@@ -1474,7 +1504,10 @@
         }
 
         renderMath(stepsList);
-        renderMath(document.querySelector(".final-grid"));
+        renderMath(resFalNote);
+        renderMath(resFbrNote);
+        renderMath(resRatioNote);
+        renderMath(controlsPanel);
       }
 
       presetButtons.forEach((btn) => {
