@@ -79,7 +79,7 @@
           <h2 id="solverHeading">Pin A, Short Link BC &amp; Internal Loadings at Section D</h2>
           <span class="source-tag">Lecture Example &bull; Internal Forces in Beams</span>
         </div>
-        <span class="convention-tag">SI Units (N, mm, N&middot;m) &bull; Local Arm Axes ($x'$, $y'$)</span>
+        <span class="convention-tag">SI Units ($\text{N}, \text{mm}, \text{N}\cdot\text{m}$) &bull; Local Arm Axes ($x'$, $y'$)</span>
       </div>
 
       <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
@@ -338,13 +338,13 @@
 
             <div class="preset-row" role="group" aria-label="Quick Input Presets">
               <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
-                Default (P = 120 N)
+                Default ($P = 120\,\text{N}$)
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">
-                Heavy Punch (P = 180 N)
+                Heavy Punch ($P = 180\,\text{N}$)
               </button>
               <button type="button" class="preset-btn" aria-pressed="false" data-preset="zero">
-                Zero Load (P = 0 N)
+                Zero Load ($P = 0\,\text{N}$)
               </button>
             </div>
           </div>
@@ -355,7 +355,7 @@
                 <label for="inputP">Handle Force, $P$</label>
                 <div class="input-box">
                   <input type="number" id="inputP" inputmode="decimal" step="5" min="0" value="120" />
-                  <span class="unit-tag">N</span>
+                  <span class="unit-tag">$\text{N}$</span>
                 </div>
               </div>
 
@@ -363,7 +363,7 @@
                 <label for="inputTheta">Arm Inclination, $\theta$</label>
                 <div class="input-box">
                   <input type="number" id="inputTheta" inputmode="decimal" step="1" min="0" max="80" value="30" />
-                  <span class="unit-tag">deg</span>
+                  <span class="unit-tag">$\text{deg}$</span>
                 </div>
               </div>
 
@@ -371,7 +371,7 @@
                 <label for="inputDarm">Moment Arm $d_P$ about $A$</label>
                 <div class="input-box">
                   <input type="number" id="inputDarm" inputmode="decimal" step="10" min="10" value="500" />
-                  <span class="unit-tag">mm</span>
+                  <span class="unit-tag">$\text{mm}$</span>
                 </div>
               </div>
 
@@ -379,7 +379,7 @@
                 <label for="inputLseg">Length $D$ to Load, $L_D$</label>
                 <div class="input-box">
                   <input type="number" id="inputLseg" inputmode="decimal" step="10" min="10" value="300" />
-                  <span class="unit-tag">mm</span>
+                  <span class="unit-tag">$\text{mm}$</span>
                 </div>
               </div>
             </div>
@@ -469,7 +469,7 @@
         controlsPanel: document.querySelector(".controls-panel"),
         diagramCaption: document.querySelector(".diagram-caption"),
         resetSelectionBtn: byId("resetSelectionBtn"),
-        legendButtons: Array.from(document.querySelectorAll(".legend-btn")),
+        legendButtons: Array.from(document.querySelectorAll(".legend-toolbar .preset-btn[data-layer]")),
         presetButtons: Array.from(document.querySelectorAll(".preset-btn[data-preset]")),
         zoomInBtn: byId("zoomInBtn"),
         zoomOutBtn: byId("zoomOutBtn"),
@@ -542,15 +542,7 @@
       }
 
       function hydrateMath() {
-        const targets = [
-          dom.solverHeading,
-          dom.conventionTag,
-          dom.controlsPanel,
-          dom.schematicCallout,
-          dom.diagramCaption,
-          dom.resultsPanel
-        ].filter(Boolean);
-        targets.forEach(renderMath);
+        renderMath(document.body);
       }
 
       function renderMath(target) {
@@ -1065,7 +1057,11 @@
             class: "svg-label-halo", x: (xA + 52).toFixed(1), y: (yA - 6).toFixed(1),
             "font-size": "12.5", "font-weight": "700", fill: "#0f172a"
           });
-          thetaLbl.textContent = `${fmt(thetaDeg, 0)}°`;
+          const thetaSym = createSvgEl("tspan", { "font-style": "italic" });
+          thetaSym.textContent = "θ";
+          const thetaVal = createSvgEl("tspan");
+          thetaVal.textContent = ` = ${fmt(thetaDeg, 0)}°`;
+          thetaLbl.append(thetaSym, thetaVal);
           armFrag.appendChild(thetaLbl);
         }
 
@@ -1244,6 +1240,10 @@
           }
           dom.stepsList?.replaceChildren();
           setFinalOutputs("\u2014", "\u2014", "\u2014");
+          if (dom.noteNd) dom.noteNd.textContent = "Axial along $x'$";
+          if (dom.noteVd) dom.noteVd.textContent = "Transverse along $y'$";
+          if (dom.noteMd) dom.noteMd.textContent = "About cut $D$";
+          renderMath(dom.resultsPanel);
           return;
         }
 
@@ -1312,9 +1312,9 @@
         }
 
         setFinalOutputs(`${fmt(Nd, 2)} N`, `${fmt(Vd, 2)} N`, `${fmt(Md, 2)} N\u00B7m`);
-        if (dom.noteNd) dom.noteNd.textContent = `Axial along x' (F_BC = ${fmt(Fbc, 1)} N)`;
+        if (dom.noteNd) dom.noteNd.textContent = String.raw`Axial along $x'$ ($F_{BC} = ${fmt(Fbc, 1)}\,\text{N}$)`;
         if (dom.noteVd) dom.noteVd.textContent = "Zero transverse shear";
-        if (dom.noteMd) dom.noteMd.textContent = `L_D = ${fmt(Lseg, 0)} mm`;
+        if (dom.noteMd) dom.noteMd.textContent = String.raw`$L_D = ${fmt(Lseg, 0)}\,\text{mm}$`;
         renderMath(dom.resultsPanel);
       }
 
