@@ -18,329 +18,331 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-group">
-        <div class="brand-badge">ENGR. JMD</div>
-        <div>
-          <span class="topic-pill">Strength of Materials • Composite Axial Members</span>
+        <span class="brand-badge">ENGR. JMD</span>
+        <span class="topic-pill">Strength of Materials • Composite Axial Members</span>
+        <div class="header-titles">
           <h1>Composite Aluminum Post with Brass Core</h1>
         </div>
       </div>
-      <button type="button" class="back-btn" id="backButton">
-        <span aria-hidden="true">&larr;</span>
-        <span>Back to Calculators</span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="back-btn" id="backButton">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="page-shell">
-    <section class="problem-banner" aria-labelledby="problemHeading">
-      <div class="banner-top">
-        <h2 id="problemHeading">Average Normal Stress in Aluminum Shell &amp; Brass Core</h2>
-        <div class="tag-row">
+    <section class="solver-card" aria-labelledby="problemHeading">
+      <div class="solver-header">
+        <div>
+          <h2 id="problemHeading">Average Normal Stress in Aluminum Shell &amp; Brass Core</h2>
           <span class="source-tag">Worked Example • Statically Indeterminate Post</span>
-          <span class="convention-tag">US Customary (kip, in., ft, ksi) • $+\!\uparrow \sum F_y = 0$</span>
         </div>
+        <span class="convention-tag">US Customary (kip, in., ft, ksi) • $+\!\uparrow \sum F_y = 0$</span>
       </div>
       <p class="problem-statement">
         An aluminum post ($E_{\text{al}} = 10 \times 10^3\text{ ksi}$) is reinforced with a concentric brass core ($E_{\text{br}} = 15 \times 10^3\text{ ksi}$) and supports an axial compressive load $P = 9\text{ kip}$ applied through a rigid cap. Given outer radius $r_{\text{o}} = 2\text{ in.}$, core radius $r_{\text{i}} = 1\text{ in.}$, and height $L = 1.5\text{ ft}$, determine the average normal stress in the aluminum and the brass.
       </p>
-    </section>
 
-    <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
-      <!-- Left Schematic -->
-      <div class="schematic-card">
-        <div class="schematic-header">
-          <div class="schematic-title-group">
-            <h3>Composite Post Elevation, Cross-Section &amp; Base Reactions</h3>
-            <p class="schematic-hint">Hover for live stresses, click or focus a part to lock, drag to pan, scroll to zoom.</p>
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
+        <!-- Left Schematic -->
+        <figure class="schematic-card">
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Composite Post Elevation, Cross-Section &amp; Base Reactions</h3>
+              <p class="diagram-caption">Hover for live stresses, click or focus a part to lock, drag to pan, scroll to zoom.</p>
+            </div>
+            <button type="button" class="preset-btn" id="resetSelectionBtn">Clear Highlight</button>
           </div>
-          <button type="button" class="btn-clear" id="resetSelectionBtn">Clear Highlight</button>
-        </div>
 
-        <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
-          <div class="layer-pills">
-            <button type="button" class="layer-pill" data-layer="layer-post" aria-controls="layer-post" aria-pressed="true">
-              <span class="swatch" style="background:#38bdf8;"></span>Aluminum &amp; Brass
-            </button>
-            <button type="button" class="layer-pill" data-layer="layer-loads" aria-controls="layer-loads" aria-pressed="true">
-              <span class="swatch" style="background:#dc2626;"></span>Load &amp; Reactions
-            </button>
-            <button type="button" class="layer-pill" data-layer="layer-dims" aria-controls="layer-dims" aria-pressed="true">
-              <span class="swatch" style="background:#0f172a;"></span>Dimensions
-            </button>
-            <button type="button" class="layer-pill" data-layer="layer-section" aria-controls="layer-section" aria-pressed="true">
-              <span class="swatch" style="background:#d97706;"></span>Cross-Section
-            </button>
+          <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-layer="layer-post" aria-controls="layer-post" aria-pressed="true">
+                <span class="swatch" style="background:#38bdf8;"></span>Aluminum &amp; Brass
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-loads" aria-controls="layer-loads" aria-pressed="true">
+                <span class="swatch" style="background:#dc2626;"></span>Load &amp; Reactions
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-dims" aria-controls="layer-dims" aria-pressed="true">
+                <span class="swatch" style="background:#0f172a;"></span>Dimensions
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-section" aria-controls="layer-section" aria-pressed="true">
+                <span class="swatch" style="background:#d97706;"></span>Cross-Section
+              </button>
+            </div>
+            <div class="zoom-controls">
+              <button type="button" class="preset-btn" id="zoomOutBtn" aria-label="Zoom out">&minus;</button>
+              <button type="button" class="preset-btn" id="zoomResetBtn" aria-label="Reset zoom">100%</button>
+              <button type="button" class="preset-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+            </div>
           </div>
-          <div class="zoom-controls">
-            <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="Zoom out">&minus;</button>
-            <button type="button" class="zoom-btn" id="zoomResetBtn" aria-label="Reset zoom">100%</button>
-            <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
-          </div>
-        </div>
 
-        <div class="svg-viewport" id="svgViewport">
-          <div class="schematic-tooltip" id="schematicTooltip" role="tooltip" aria-hidden="true"></div>
-          <svg id="postSvg" viewBox="0 0 680 410" role="img" aria-label="Composite aluminum post with brass core showing axial load, base reactions, height dimension, and concentric cross-section">
-            <defs>
-              <linearGradient id="panelBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="100%" stop-color="#f8fafc" />
-              </linearGradient>
-              <linearGradient id="aluGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#475569" />
-                <stop offset="16%" stop-color="#cbd5e1" />
-                <stop offset="34%" stop-color="#f1f5f9" />
-                <stop offset="56%" stop-color="#94a3b8" />
-                <stop offset="84%" stop-color="#475569" />
-                <stop offset="100%" stop-color="#1e293b" />
-              </linearGradient>
-              <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#78350f" />
-                <stop offset="22%" stop-color="#d97706" />
-                <stop offset="46%" stop-color="#fef08a" />
-                <stop offset="74%" stop-color="#b45309" />
-                <stop offset="100%" stop-color="#451a03" />
-              </linearGradient>
-              <linearGradient id="capGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#334155" />
-                <stop offset="30%" stop-color="#0f2942" />
-                <stop offset="100%" stop-color="#061220" />
-              </linearGradient>
-              <linearGradient id="foundationRimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#64748b" />
-                <stop offset="100%" stop-color="#334155" />
-              </linearGradient>
-              <pattern id="aluGrain" width="4" height="24" patternUnits="userSpaceOnUse">
-                <line x1="0" y1="0" x2="0" y2="24" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1" />
-                <line x1="2.5" y1="0" x2="2.5" y2="24" stroke="#0f172a" stroke-opacity="0.08" stroke-width="0.7" />
-              </pattern>
-              <pattern id="brassGrain" width="3.5" height="20" patternUnits="userSpaceOnUse">
-                <line x1="0" y1="0" x2="0" y2="20" stroke="#fef9c3" stroke-opacity="0.12" stroke-width="0.8" />
-                <line x1="2" y1="0" x2="2" y2="20" stroke="#451a03" stroke-opacity="0.09" stroke-width="0.7" />
-              </pattern>
-              <pattern id="baseHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <rect width="8" height="8" fill="#e2e8f0" />
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.8" />
-              </pattern>
-              <filter id="softShadow" x="-12%" y="-12%" width="124%" height="124%">
-                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0a192f" flood-opacity="0.22" />
-              </filter>
-              <filter id="vectorShadow" x="-25%" y="-25%" width="150%" height="150%">
-                <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0a192f" flood-opacity="0.22" />
-              </filter>
-              <marker id="arrowDown" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626" />
-              </marker>
-              <marker id="arrowUp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1e40af" />
-              </marker>
-              <marker id="arrowDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f172a" />
-              </marker>
-            </defs>
+          <div class="svg-viewport" id="svgViewport">
+            <div class="schematic-tooltip" id="schematicTooltip" role="tooltip" aria-hidden="true"></div>
+            <svg id="postSvg" viewBox="0 0 680 410" role="img" aria-label="Composite aluminum post with brass core showing axial load, base reactions, height dimension, and concentric cross-section">
+              <defs>
+                <linearGradient id="panelBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#f8fafc" />
+                </linearGradient>
+                <linearGradient id="aluGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#475569" />
+                  <stop offset="16%" stop-color="#cbd5e1" />
+                  <stop offset="34%" stop-color="#f1f5f9" />
+                  <stop offset="56%" stop-color="#94a3b8" />
+                  <stop offset="84%" stop-color="#475569" />
+                  <stop offset="100%" stop-color="#1e293b" />
+                </linearGradient>
+                <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#78350f" />
+                  <stop offset="22%" stop-color="#d97706" />
+                  <stop offset="46%" stop-color="#fef08a" />
+                  <stop offset="74%" stop-color="#b45309" />
+                  <stop offset="100%" stop-color="#451a03" />
+                </linearGradient>
+                <linearGradient id="capGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#334155" />
+                  <stop offset="30%" stop-color="#0f2942" />
+                  <stop offset="100%" stop-color="#061220" />
+                </linearGradient>
+                <linearGradient id="foundationRimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+                <pattern id="aluGrain" width="4" height="24" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="24" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1" />
+                  <line x1="2.5" y1="0" x2="2.5" y2="24" stroke="#0f172a" stroke-opacity="0.08" stroke-width="0.7" />
+                </pattern>
+                <pattern id="brassGrain" width="3.5" height="20" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="20" stroke="#fef9c3" stroke-opacity="0.12" stroke-width="0.8" />
+                  <line x1="2" y1="0" x2="2" y2="20" stroke="#451a03" stroke-opacity="0.09" stroke-width="0.7" />
+                </pattern>
+                <pattern id="baseHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="8" height="8" fill="#e2e8f0" />
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.8" />
+                </pattern>
+                <filter id="softShadow" x="-12%" y="-12%" width="124%" height="124%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0a192f" flood-opacity="0.22" />
+                </filter>
+                <filter id="vectorShadow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0a192f" flood-opacity="0.22" />
+                </filter>
+                <marker id="arrowDown" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626" />
+                </marker>
+                <marker id="arrowUp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1e40af" />
+                </marker>
+                <marker id="arrowDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f172a" />
+                </marker>
+              </defs>
 
-            <g id="panZoomGroup">
-              <!-- Elevation Frame -->
-              <rect x="20" y="16" width="380" height="378" rx="10" fill="url(#panelBgGrad)" stroke="#cbd5e1" stroke-width="1.2" />
-              <line x1="20" y1="48" x2="400" y2="48" stroke="#e2e8f0" stroke-width="1" />
-              <text x="36" y="38" font-size="11" font-weight="800" fill="#0a192f" letter-spacing="0.04em">ELEVATION &amp; BASE REACTIONS</text>
+              <g id="panZoomGroup">
+                <!-- Elevation Frame -->
+                <rect x="20" y="16" width="380" height="378" rx="10" fill="url(#panelBgGrad)" stroke="#cbd5e1" stroke-width="1.2" />
+                <line x1="20" y1="48" x2="400" y2="48" stroke="#e2e8f0" stroke-width="1" />
+                <text x="36" y="38" font-size="11" font-weight="800" fill="#0a192f" letter-spacing="0.04em" class="svg-label-halo">ELEVATION &amp; BASE REACTIONS</text>
 
-              <!-- Post Layer -->
-              <g id="layer-post" filter="url(#softShadow)">
-                <ellipse cx="200" cy="314" rx="94" ry="4" fill="#0a192f" opacity="0.24" />
+                <!-- Post Layer -->
+                <g id="layer-post" filter="url(#softShadow)">
+                  <ellipse cx="200" cy="314" rx="94" ry="4" fill="#0a192f" opacity="0.24" />
 
-                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="aluShell" aria-label="Aluminum Shell">
-                  <rect class="focus-ring" x="112" y="114" width="176" height="206" rx="8" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <rect x="118" y="120" width="164" height="194" rx="4" fill="url(#aluGrad)" stroke="#0f2942" stroke-width="1.4" />
-                  <rect x="118" y="120" width="164" height="194" rx="4" fill="url(#aluGrain)" pointer-events="none" />
-                  <line x1="121" y1="122" x2="121" y2="312" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.2" pointer-events="none" />
-                  <text x="148" y="222" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" class="svg-label-halo">Al Shell</text>
+                  <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="aluShell" aria-label="Aluminum Shell">
+                    <rect class="focus-ring" x="112" y="114" width="176" height="206" rx="8" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                    <rect x="118" y="120" width="164" height="194" rx="4" fill="url(#aluGrad)" stroke="#0f2942" stroke-width="1.4" />
+                    <rect x="118" y="120" width="164" height="194" rx="4" fill="url(#aluGrain)" pointer-events="none" />
+                    <line x1="121" y1="122" x2="121" y2="312" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.2" pointer-events="none" />
+                    <text x="148" y="222" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" class="svg-label-halo">Al Shell</text>
+                  </g>
+
+                  <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="brassCore" aria-label="Brass Core">
+                    <rect class="focus-ring" x="160" y="114" width="80" height="206" rx="6" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                    <rect x="166" y="120" width="68" height="194" fill="url(#brassGrad)" stroke="#78350f" stroke-width="1.3" />
+                    <rect x="166" y="120" width="68" height="194" fill="url(#brassGrain)" pointer-events="none" />
+                    <line x1="168" y1="122" x2="168" y2="312" stroke="#fef9c3" stroke-opacity="0.45" stroke-width="1.1" pointer-events="none" />
+                    <text x="200" y="222" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" class="svg-label-halo">Brass</text>
+                  </g>
+
+                  <!-- Rigid Steel Cap with Bevel & Fasteners -->
+                  <rect x="112" y="106" width="176" height="16" rx="3" fill="url(#capGrad)" stroke="#061220" stroke-width="1.1" />
+                  <line x1="115" y1="108" x2="285" y2="108" stroke="#94a3b8" stroke-opacity="0.65" stroke-width="1.1" />
+                  <circle cx="126" cy="114" r="2.6" fill="#94a3b8" stroke="#0f172a" stroke-width="0.7" />
+                  <circle cx="274" cy="114" r="2.6" fill="#94a3b8" stroke="#0f172a" stroke-width="0.7" />
+
+                  <!-- Fixed Base -->
+                  <rect x="96" y="313" width="208" height="4" fill="url(#foundationRimGrad)" />
+                  <rect x="96" y="316" width="208" height="17" fill="url(#baseHatch)" stroke="#0f172a" stroke-width="1.5" />
                 </g>
 
-                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="brassCore" aria-label="Brass Core">
-                  <rect class="focus-ring" x="160" y="114" width="80" height="206" rx="6" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <rect x="166" y="120" width="68" height="194" fill="url(#brassGrad)" stroke="#78350f" stroke-width="1.3" />
-                  <rect x="166" y="120" width="68" height="194" fill="url(#brassGrain)" pointer-events="none" />
-                  <line x1="168" y1="122" x2="168" y2="312" stroke="#fef9c3" stroke-opacity="0.45" stroke-width="1.1" pointer-events="none" />
-                  <text x="200" y="222" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" class="svg-label-halo">Brass</text>
+                <!-- Loads & Reactions Layer -->
+                <g id="layer-loads" filter="url(#vectorShadow)">
+                  <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="loadP" aria-label="Applied Compressive Load P">
+                    <rect class="focus-ring" x="176" y="48" width="48" height="62" rx="6" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
+                    <line id="loadArrow" x1="200" y1="54" x2="200" y2="100" stroke="#dc2626" stroke-width="3.6" marker-end="url(#arrowDown)" />
+                    <text id="loadLabel" x="214" y="76" font-size="12.5" font-weight="800" fill="#b91c1c" class="svg-label-halo"><tspan class="svg-var">P</tspan> = 9.0 kip</text>
+                  </g>
+
+                  <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="reactions" aria-label="Base Reactions F_al and F_br">
+                    <rect class="focus-ring" x="108" y="328" width="184" height="58" rx="6" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
+                    <line x1="138" y1="376" x2="138" y2="336" stroke="#1e40af" stroke-width="2.8" marker-end="url(#arrowUp)" />
+                    <line x1="262" y1="376" x2="262" y2="336" stroke="#1e40af" stroke-width="2.8" marker-end="url(#arrowUp)" />
+                    <line x1="200" y1="376" x2="200" y2="336" stroke="#1e40af" stroke-width="2.8" marker-end="url(#arrowUp)" />
+                    <text id="reactAlText" x="138" y="390" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="2.5">al</tspan><tspan dy="-2.5"> = 6.00 kip</tspan></text>
+                    <text id="reactBrText" x="234" y="352" text-anchor="start" font-size="10.5" font-weight="800" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="2.5">br</tspan><tspan dy="-2.5"> = 3.00 kip</tspan></text>
+                  </g>
                 </g>
 
-                <!-- Rigid Steel Cap with Bevel & Fasteners -->
-                <rect x="112" y="106" width="176" height="16" rx="3" fill="url(#capGrad)" stroke="#061220" stroke-width="1.1" />
-                <line x1="115" y1="108" x2="285" y2="108" stroke="#94a3b8" stroke-opacity="0.65" stroke-width="1.1" />
-                <circle cx="126" cy="114" r="2.6" fill="#94a3b8" stroke="#0f172a" stroke-width="0.7" />
-                <circle cx="274" cy="114" r="2.6" fill="#94a3b8" stroke="#0f172a" stroke-width="0.7" />
+                <!-- Dimensions Layer -->
+                <g id="layer-dims">
+                  <line x1="308" y1="114" x2="348" y2="114" stroke="#475569" stroke-width="1.1" stroke-dasharray="2 2" />
+                  <line x1="308" y1="314" x2="348" y2="314" stroke="#475569" stroke-width="1.1" stroke-dasharray="2 2" />
+                  <line x1="336" y1="118" x2="336" y2="310" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
+                  <text id="dimHeightText" x="346" y="218" font-size="12" font-weight="800" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan> = 1.50 ft</text>
+                </g>
 
-                <!-- Fixed Base -->
-                <rect x="96" y="313" width="208" height="4" fill="url(#foundationRimGrad)" />
-                <rect x="96" y="316" width="208" height="17" fill="url(#baseHatch)" stroke="#0f172a" stroke-width="1.5" />
+                <!-- Cross-Section Panel -->
+                <g id="layer-section">
+                  <rect x="416" y="16" width="244" height="378" rx="10" fill="url(#panelBgGrad)" stroke="#cbd5e1" stroke-width="1.2" />
+                  <line x1="416" y1="48" x2="660" y2="48" stroke="#e2e8f0" stroke-width="1" />
+                  <text x="432" y="38" font-size="11" font-weight="800" fill="#0a192f" letter-spacing="0.04em" class="svg-label-halo">CROSS-SECTION &amp; STRESSES</text>
+
+                  <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="crossSection" aria-label="Concentric Cross-Section" filter="url(#softShadow)">
+                    <circle class="focus-ring" cx="538" cy="172" r="88" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                    <circle id="outerCircle" cx="538" cy="172" r="80" fill="url(#aluGrad)" stroke="#0f2942" stroke-width="1.8" />
+                    <circle cx="538" cy="172" r="76" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1" pointer-events="none" />
+                    <circle id="innerCircle" cx="538" cy="172" r="40" fill="url(#brassGrad)" stroke="#78350f" stroke-width="1.6" />
+                    <circle cx="538" cy="172" r="3" fill="#0f172a" pointer-events="none" />
+                    <line x1="528" y1="172" x2="548" y2="172" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.55" pointer-events="none" />
+                    <line x1="538" y1="162" x2="538" y2="182" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.55" pointer-events="none" />
+                    <line x1="538" y1="172" x2="618" y2="172" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="3 2" />
+                    <text id="outerRadLabel" x="578" y="165" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">r</tspan><tspan class="svg-sub" dy="2.5">o</tspan><tspan dy="-2.5"> = 2.0 in.</tspan></text>
+                    <line x1="538" y1="172" x2="498" y2="172" stroke="#0f172a" stroke-width="1.3" />
+                    <text id="innerRadLabel" x="518" y="188" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">r</tspan><tspan class="svg-sub" dy="2.5">i</tspan><tspan dy="-2.5"> = 1.0 in.</tspan></text>
+                  </g>
+
+                  <rect x="436" y="276" width="204" height="98" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+                  <text id="svgSigmaAl" x="448" y="304" font-size="12.5" font-weight="800" fill="#0f2942" class="svg-label-halo"><tspan class="svg-var">&#963;</tspan><tspan class="svg-sub" dy="2.5">al</tspan><tspan dy="-2.5"> = 0.637 ksi</tspan></text>
+                  <text id="svgSigmaBr" x="448" y="330" font-size="12.5" font-weight="800" fill="#b45309" class="svg-label-halo"><tspan class="svg-var">&#963;</tspan><tspan class="svg-sub" dy="2.5">br</tspan><tspan dy="-2.5"> = 0.955 ksi</tspan></text>
+                  <text id="svgDelta" x="448" y="356" font-size="12" font-weight="700" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">&#948;</tspan> = 0.001146 in.</text>
+                </g>
               </g>
-
-              <!-- Loads & Reactions Layer -->
-              <g id="layer-loads" filter="url(#vectorShadow)">
-                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="loadP" aria-label="Applied Compressive Load P">
-                  <rect class="focus-ring" x="176" y="48" width="48" height="62" rx="6" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
-                  <line id="loadArrow" x1="200" y1="54" x2="200" y2="100" stroke="#dc2626" stroke-width="3.6" marker-end="url(#arrowDown)" />
-                  <text id="loadLabel" x="214" y="76" font-size="12.5" font-weight="800" fill="#b91c1c" class="svg-label-halo"><tspan class="svg-var">P</tspan> = 9.0 kip</text>
-                </g>
-
-                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="reactions" aria-label="Base Reactions F_al and F_br">
-                  <rect class="focus-ring" x="108" y="328" width="184" height="58" rx="6" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
-                  <line x1="138" y1="376" x2="138" y2="336" stroke="#1e40af" stroke-width="2.8" marker-end="url(#arrowUp)" />
-                  <line x1="262" y1="376" x2="262" y2="336" stroke="#1e40af" stroke-width="2.8" marker-end="url(#arrowUp)" />
-                  <line x1="200" y1="376" x2="200" y2="336" stroke="#1e40af" stroke-width="2.8" marker-end="url(#arrowUp)" />
-                  <text id="reactAlText" x="138" y="390" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="2.5">al</tspan><tspan dy="-2.5"> = 6.00 kip</tspan></text>
-                  <text id="reactBrText" x="234" y="352" text-anchor="start" font-size="10.5" font-weight="800" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="2.5">br</tspan><tspan dy="-2.5"> = 3.00 kip</tspan></text>
-                </g>
-              </g>
-
-              <!-- Dimensions Layer -->
-              <g id="layer-dims">
-                <line x1="308" y1="114" x2="348" y2="114" stroke="#475569" stroke-width="1.1" stroke-dasharray="2 2" />
-                <line x1="308" y1="314" x2="348" y2="314" stroke="#475569" stroke-width="1.1" stroke-dasharray="2 2" />
-                <line x1="336" y1="118" x2="336" y2="310" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
-                <text id="dimHeightText" x="346" y="218" font-size="12" font-weight="800" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan> = 1.50 ft</text>
-              </g>
-
-              <!-- Cross-Section Panel -->
-              <g id="layer-section">
-                <rect x="416" y="16" width="244" height="378" rx="10" fill="url(#panelBgGrad)" stroke="#cbd5e1" stroke-width="1.2" />
-                <line x1="416" y1="48" x2="660" y2="48" stroke="#e2e8f0" stroke-width="1" />
-                <text x="432" y="38" font-size="11" font-weight="800" fill="#0a192f" letter-spacing="0.04em">CROSS-SECTION &amp; STRESSES</text>
-
-                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="crossSection" aria-label="Concentric Cross-Section" filter="url(#softShadow)">
-                  <circle class="focus-ring" cx="538" cy="172" r="88" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
-                  <circle id="outerCircle" cx="538" cy="172" r="80" fill="url(#aluGrad)" stroke="#0f2942" stroke-width="1.8" />
-                  <circle cx="538" cy="172" r="76" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1" pointer-events="none" />
-                  <circle id="innerCircle" cx="538" cy="172" r="40" fill="url(#brassGrad)" stroke="#78350f" stroke-width="1.6" />
-                  <circle cx="538" cy="172" r="3" fill="#0f172a" pointer-events="none" />
-                  <line x1="528" y1="172" x2="548" y2="172" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.55" pointer-events="none" />
-                  <line x1="538" y1="162" x2="538" y2="182" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.55" pointer-events="none" />
-                  <line x1="538" y1="172" x2="618" y2="172" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="3 2" />
-                  <text id="outerRadLabel" x="578" y="165" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">r</tspan><tspan class="svg-sub" dy="2.5">o</tspan><tspan dy="-2.5"> = 2.0 in.</tspan></text>
-                  <line x1="538" y1="172" x2="498" y2="172" stroke="#0f172a" stroke-width="1.3" />
-                  <text id="innerRadLabel" x="518" y="188" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">r</tspan><tspan class="svg-sub" dy="2.5">i</tspan><tspan dy="-2.5"> = 1.0 in.</tspan></text>
-                </g>
-
-                <rect x="436" y="276" width="204" height="98" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
-                <text id="svgSigmaAl" x="448" y="304" font-size="12.5" font-weight="800" fill="#0f2942"><tspan class="svg-var">&#963;</tspan><tspan class="svg-sub" dy="2.5">al</tspan><tspan dy="-2.5"> = 0.637 ksi</tspan></text>
-                <text id="svgSigmaBr" x="448" y="330" font-size="12.5" font-weight="800" fill="#b45309"><tspan class="svg-var">&#963;</tspan><tspan class="svg-sub" dy="2.5">br</tspan><tspan dy="-2.5"> = 0.955 ksi</tspan></text>
-                <text id="svgDelta" x="448" y="356" font-size="12" font-weight="700" fill="#1e40af"><tspan class="svg-var">&#948;</tspan> = 0.001146 in.</text>
-              </g>
-            </g>
-          </svg>
-        </div>
-
-        <div class="schematic-callout" id="schematicCallout" role="status" aria-live="polite">
-          <strong>Compatibility Summary:</strong> Because the rigid cap enforces equal axial shortening ($\delta_{\text{al}} = \delta_{\text{br}}$), load sharing depends on both stiffness ratio $E A / L$ and area geometry.
-        </div>
-        <p class="diagram-caption">
-          Tip: Scroll to zoom around cursor; drag to pan; double-click empty canvas or press Esc to reset; toggle layer pills to inspect geometry or stress readouts.
-        </p>
-      </div>
-
-      <!-- Right Controls -->
-      <div class="controls-panel" id="controlsPanel">
-        <div>
-          <div class="section-kicker">Load Presets</div>
-          <div class="preset-row" role="group" aria-label="Problem presets">
-            <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">Default (9 kip)</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset="high">High Load (15 kip)</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset="low">Light Load (4.5 kip)</button>
+            </svg>
           </div>
-        </div>
 
-        <div>
-          <div class="section-kicker">Editable Parameters</div>
-          <div class="inputs-grid">
-            <div class="field">
-              <label for="inputP">Compressive Load $P$</label>
-              <div class="input-box">
-                <input type="number" id="inputP" value="9" step="0.5" min="0" max="500" />
-                <span class="unit-tag">kip</span>
-              </div>
+          <div class="schematic-callout" id="schematicCallout" role="status" aria-live="polite">
+            <strong>Compatibility Summary:</strong> Because the rigid cap enforces equal axial shortening ($\delta_{\text{al}} = \delta_{\text{br}}$), load sharing depends on both stiffness ratio $E A / L$ and area geometry.
+          </div>
+          <figcaption class="diagram-caption">
+            Tip: Scroll to zoom around cursor; drag to pan; double-click empty canvas or press Esc to reset; toggle layer pills to inspect geometry or stress readouts.
+          </figcaption>
+        </figure>
+
+        <!-- Right Controls -->
+        <div class="controls-panel" id="controlsPanel">
+          <div>
+            <div class="section-kicker">Load Presets</div>
+            <div class="preset-row" role="group" aria-label="Problem presets">
+              <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">Default (9 kip)</button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="high">High Load (15 kip)</button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="low">Light Load (4.5 kip)</button>
             </div>
+          </div>
 
-            <div class="field">
-              <label for="inputL">Post Length $L$</label>
-              <div class="input-box">
-                <input type="number" id="inputL" value="1.5" step="0.1" min="0.1" max="50" />
-                <span class="unit-tag">ft</span>
+          <div>
+            <div class="section-kicker">Editable Parameters</div>
+            <div class="inputs-grid">
+              <div class="field">
+                <label for="inputP">Compressive Load $P$</label>
+                <div class="input-box">
+                  <input type="number" id="inputP" value="9" step="0.5" min="0" max="500" />
+                  <span class="unit-tag">kip</span>
+                </div>
               </div>
-            </div>
 
-            <div class="field">
-              <label for="inputRo">Outer Radius $r_{\text{o}}$</label>
-              <div class="input-box">
-                <input type="number" id="inputRo" value="2" step="0.25" min="0.25" max="24" />
-                <span class="unit-tag">in.</span>
+              <div class="field">
+                <label for="inputL">Post Length $L$</label>
+                <div class="input-box">
+                  <input type="number" id="inputL" value="1.5" step="0.1" min="0.1" max="50" />
+                  <span class="unit-tag">ft</span>
+                </div>
               </div>
-            </div>
 
-            <div class="field">
-              <label for="inputRi">Core Radius $r_{\text{i}}$</label>
-              <div class="input-box">
-                <input type="number" id="inputRi" value="1" step="0.25" min="0.1" max="20" />
-                <span class="unit-tag">in.</span>
+              <div class="field">
+                <label for="inputRo">Outer Radius $r_{\text{o}}$</label>
+                <div class="input-box">
+                  <input type="number" id="inputRo" value="2" step="0.25" min="0.25" max="24" />
+                  <span class="unit-tag">in.</span>
+                </div>
               </div>
-            </div>
 
-            <div class="field">
-              <label for="inputEal">Aluminum Modulus $E_{\text{al}}$</label>
-              <div class="input-box">
-                <input type="number" id="inputEal" value="10000" step="500" min="100" max="100000" />
-                <span class="unit-tag">ksi</span>
+              <div class="field">
+                <label for="inputRi">Core Radius $r_{\text{i}}$</label>
+                <div class="input-box">
+                  <input type="number" id="inputRi" value="1" step="0.25" min="0.1" max="20" />
+                  <span class="unit-tag">in.</span>
+                </div>
               </div>
-            </div>
 
-            <div class="field">
-              <label for="inputEbr">Brass Modulus $E_{\text{br}}$</label>
-              <div class="input-box">
-                <input type="number" id="inputEbr" value="15000" step="500" min="100" max="100000" />
-                <span class="unit-tag">ksi</span>
+              <div class="field">
+                <label for="inputEal">Aluminum Modulus $E_{\text{al}}$</label>
+                <div class="input-box">
+                  <input type="number" id="inputEal" value="10000" step="500" min="100" max="100000" />
+                  <span class="unit-tag">ksi</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inputEbr">Brass Modulus $E_{\text{br}}$</label>
+                <div class="input-box">
+                  <input type="number" id="inputEbr" value="15000" step="500" min="100" max="100000" />
+                  <span class="unit-tag">ksi</span>
+                </div>
               </div>
             </div>
           </div>
+
+          <div class="validation-box" id="validationBox" role="alert"></div>
+
+          <div class="summary-callout">
+            <strong>Governing Compatibility &amp; Equilibrium:</strong>
+            $$+\!\uparrow \sum F_y = 0: \quad F_{\text{al}} + F_{\text{br}} - P = 0 \qquad (1)$$
+            $$\delta_{\text{al}} = \delta_{\text{br}} \implies \frac{F_{\text{al}} L}{A_{\text{al}} E_{\text{al}}} = \frac{F_{\text{br}} L}{A_{\text{br}} E_{\text{br}}} \qquad (2)$$
+          </div>
+        </div>
+      </section>
+
+      <!-- Lower Results -->
+      <section class="results-panel" aria-labelledby="resultsHeading">
+        <div class="results-header">
+          <h3 id="resultsHeading">Step-by-Step Solution</h3>
+          <span class="results-sub">Equilibrium, Compatibility &amp; Average Normal Stress</span>
         </div>
 
-        <div class="validation-box" id="validationBox" role="alert"></div>
+        <ul class="steps-list" id="stepsList"></ul>
 
-        <div class="summary-callout">
-          <strong>Governing Compatibility &amp; Equilibrium:</strong>
-          $$+\!\uparrow \sum F_y = 0: \quad F_{\text{al}} + F_{\text{br}} - P = 0 \qquad (1)$$
-          $$\delta_{\text{al}} = \delta_{\text{br}} \implies \frac{F_{\text{al}} L}{A_{\text{al}} E_{\text{al}}} = \frac{F_{\text{br}} L}{A_{\text{br}} E_{\text{br}}} \qquad (2)$$
+        <div class="final-grid" aria-label="Primary stress and shortening outputs">
+          <div class="result-box">
+            <span class="result-label">Aluminum Stress ($\sigma_{\text{al}}$)</span>
+            <strong class="result-value" id="resSigmaAl">0.637 ksi</strong>
+            <span class="result-note" id="resFalNote">$F_{\text{al}} = 6.00\text{ kip}$ (Compression)</span>
+          </div>
+
+          <div class="result-box">
+            <span class="result-label">Brass Core Stress ($\sigma_{\text{br}}$)</span>
+            <strong class="result-value" id="resSigmaBr">0.955 ksi</strong>
+            <span class="result-note" id="resFbrNote">$F_{\text{br}} = 3.00\text{ kip}$ (Compression)</span>
+          </div>
+
+          <div class="result-box">
+            <span class="result-label">Axial Shortening ($\delta$)</span>
+            <strong class="result-value" id="resDelta">0.001146 in.</strong>
+            <span class="result-note" id="resRatioNote">$F_{\text{al}} / F_{\text{br}} = 2.00$</span>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Lower Results -->
-    <section class="results-panel" aria-labelledby="resultsHeading">
-      <div class="results-header">
-        <h3 id="resultsHeading">Step-by-Step Solution</h3>
-        <span class="results-sub">Equilibrium, Compatibility &amp; Average Normal Stress</span>
-      </div>
-
-      <div class="steps-list" id="stepsList"></div>
-
-      <div class="final-grid" aria-label="Primary stress and shortening outputs">
-        <div class="result-box">
-          <span class="result-label">Aluminum Stress ($\sigma_{\text{al}}$)</span>
-          <span class="result-value" id="resSigmaAl">0.637 ksi</span>
-          <span class="result-note" id="resFalNote">$F_{\text{al}} = 6.00\text{ kip}$ (Compression)</span>
-        </div>
-
-        <div class="result-box">
-          <span class="result-label">Brass Core Stress ($\sigma_{\text{br}}$)</span>
-          <span class="result-value" id="resSigmaBr">0.955 ksi</span>
-          <span class="result-note" id="resFbrNote">$F_{\text{br}} = 3.00\text{ kip}$ (Compression)</span>
-        </div>
-
-        <div class="result-box">
-          <span class="result-label">Axial Shortening ($\delta$)</span>
-          <span class="result-value" id="resDelta">0.001146 in.</span>
-          <span class="result-note" id="resRatioNote">$F_{\text{al}} / F_{\text{br}} = 2.00$</span>
-        </div>
-      </div>
+      </section>
     </section>
   </main>
 
@@ -370,7 +372,7 @@
       };
 
       const controlsPanel = document.getElementById("controlsPanel");
-      const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn[data-preset]"));
       const validationBox = document.getElementById("validationBox");
       const stepsList = document.getElementById("stepsList");
       const schematicCallout = document.getElementById("schematicCallout");
@@ -398,7 +400,7 @@
       };
 
       const layerElements = new Map(
-        Array.from(document.querySelectorAll(".layer-pill")).map((pill) => {
+        Array.from(document.querySelectorAll(".preset-btn[data-layer]")).map((pill) => {
           const id = pill.getAttribute("data-layer");
           return [id, document.getElementById(id)];
         })
@@ -454,12 +456,13 @@
       });
 
       // Layer Toggles
-      document.querySelectorAll(".layer-pill").forEach((pill) => {
+      document.querySelectorAll(".preset-btn[data-layer]").forEach((pill) => {
         pill.addEventListener("click", () => {
           const targetId = pill.getAttribute("data-layer");
           const targetEl = layerElements.get(targetId);
           const nextPressed = pill.getAttribute("aria-pressed") !== "true";
           pill.setAttribute("aria-pressed", String(nextPressed));
+          pill.classList.toggle("is-active", nextPressed);
           if (targetEl) {
             targetEl.classList.toggle("layer-hidden", !nextPressed);
             if (!nextPressed && activePartId) {
@@ -563,23 +566,23 @@
         const details = {
           aluShell: {
             tip: `Aluminum Shell: A_al = ${s.Aal.toFixed(2)} in², F_al = ${s.Fal.toFixed(2)} kip, σ_al = ${s.sigmaAl.toFixed(3)} ksi`,
-            callout: `<strong>Aluminum Shell:</strong> $A_{\\text{al}} = ${s.Aal.toFixed(2)}\\text{ in}^2$, $F_{\\text{al}} = ${s.Fal.toFixed(2)}\\text{ kip}$, $\\sigma_{\\text{al}} = ${s.sigmaAl.toFixed(3)}\\text{ ksi}$ (compression).`
+            callout: String.raw`<strong>Aluminum Shell:</strong> $A_{\text{al}} = ${s.Aal.toFixed(2)}\text{ in}^2$, $F_{\text{al}} = ${s.Fal.toFixed(2)}\text{ kip}$, $\sigma_{\text{al}} = ${s.sigmaAl.toFixed(3)}\text{ ksi}$ (compression).`
           },
           brassCore: {
             tip: `Brass Core: A_br = ${s.Abr.toFixed(2)} in², F_br = ${s.Fbr.toFixed(2)} kip, σ_br = ${s.sigmaBr.toFixed(3)} ksi`,
-            callout: `<strong>Brass Core:</strong> $A_{\\text{br}} = ${s.Abr.toFixed(2)}\\text{ in}^2$, $F_{\\text{br}} = ${s.Fbr.toFixed(2)}\\text{ kip}$, $\\sigma_{\\text{br}} = ${s.sigmaBr.toFixed(3)}\\text{ ksi}$ (compression).`
+            callout: String.raw`<strong>Brass Core:</strong> $A_{\text{br}} = ${s.Abr.toFixed(2)}\text{ in}^2$, $F_{\text{br}} = ${s.Fbr.toFixed(2)}\text{ kip}$, $\sigma_{\text{br}} = ${s.sigmaBr.toFixed(3)}\text{ ksi}$ (compression).`
           },
           loadP: {
             tip: `Applied Load P = ${s.P.toFixed(2)} kip (downward on rigid cap)`,
-            callout: `<strong>Rigid Cap Load:</strong> $P = ${s.P.toFixed(2)}\\text{ kip}$ distributes into $F_{\\text{al}} = ${s.Fal.toFixed(2)}\\text{ kip}$ and $F_{\\text{br}} = ${s.Fbr.toFixed(2)}\\text{ kip}$ with equal shortening $\\delta = ${s.delta.toFixed(6)}\\text{ in.}$.`
+            callout: String.raw`<strong>Rigid Cap Load:</strong> $P = ${s.P.toFixed(2)}\text{ kip}$ distributes into $F_{\text{al}} = ${s.Fal.toFixed(2)}\text{ kip}$ and $F_{\text{br}} = ${s.Fbr.toFixed(2)}\text{ kip}$ with equal shortening $\delta = ${s.delta.toFixed(6)}\text{ in.}$.`
           },
           reactions: {
             tip: `Base Reactions: F_al = ${s.Fal.toFixed(2)} kip, F_br = ${s.Fbr.toFixed(2)} kip`,
-            callout: `<strong>Base Equilibrium:</strong> $F_{\\text{al}} + F_{\\text{br}} = ${s.Fal.toFixed(2)} + ${s.Fbr.toFixed(2)} = ${s.P.toFixed(2)}\\text{ kip}$.`
+            callout: String.raw`<strong>Base Equilibrium:</strong> $F_{\text{al}} + F_{\text{br}} = ${s.Fal.toFixed(2)} + ${s.Fbr.toFixed(2)} = ${s.P.toFixed(2)}\text{ kip}$.`
           },
           crossSection: {
             tip: `Stiffness ratio = ${s.ratio.toFixed(2)} | δ = ${s.delta.toFixed(6)} in.`,
-            callout: `<strong>Compatibility Ratio:</strong> $\\dfrac{A_{\\text{al}} E_{\\text{al}}}{A_{\\text{br}} E_{\\text{br}}} = ${s.ratio.toFixed(2)}$${s.forceRatio !== null ? `, so $F_{\\text{al}} / F_{\\text{br}} = ${s.forceRatio.toFixed(2)}$` : " (no applied load)"}.`
+            callout: String.raw`<strong>Compatibility Ratio:</strong> $\dfrac{A_{\text{al}} E_{\text{al}}}{A_{\text{br}} E_{\text{br}}} = ${s.ratio.toFixed(2)}$` + (s.forceRatio !== null ? String.raw`, so $F_{\text{al}} / F_{\text{br}} = ${s.forceRatio.toFixed(2)}$` : " (no applied load)") + "."
           }
         };
         return details[partId] || details.crossSection;
@@ -590,7 +593,7 @@
       function updateCallout(partId) {
         schematicCallout.innerHTML = partId
           ? getPartDetails(partId).callout
-          : "<strong>Compatibility Summary:</strong> Because the rigid cap enforces equal axial shortening ($\\delta_{\\text{al}} = \\delta_{\\text{br}}$), load sharing depends on both stiffness ratio $EA/L$ and area geometry.";
+          : String.raw`<strong>Compatibility Summary:</strong> Because the rigid cap enforces equal axial shortening ($\delta_{\text{al}} = \delta_{\text{br}}$), load sharing depends on both stiffness ratio $E A / L$ and area geometry.`;
         renderMath(schematicCallout);
       }
 
@@ -735,7 +738,7 @@
           return;
         }
         if (ri >= ro) {
-          failValidation("Core radius $r_{\\text{i}}$ must be strictly less than outer radius $r_{\\text{o}}$.");
+          failValidation(String.raw`Core radius $r_{\text{i}}$ must be strictly less than outer radius $r_{\text{o}}$.`);
           return;
         }
 
@@ -771,9 +774,9 @@
         const compatLine = `$$\\delta_{\\text{al}} = \\delta_{\\text{br}} \\implies ${P > EPS ? "\\frac{F_{\\text{al}}}{F_{\\text{br}}} = " : ""}\\frac{A_{\\text{al}} E_{\\text{al}}}{A_{\\text{br}} E_{\\text{br}}} = ${stiffRatio.toFixed(3)}$$`;
 
         stepsList.innerHTML = String.raw`
-          <article class="step-card">
+          <li class="step-card">
             <div class="step-head">
-              <span class="step-badge step-badge--blue">Step 1</span>
+              <span class="step-badge">Step 1</span>
               <span class="step-title">Areas &amp; Unit Conversions</span>
             </div>
             <div class="step-body">
@@ -781,9 +784,9 @@
               $$A_{\text{al}} = \pi((${ro})^2 - (${ri})^2) = ${Aal.toFixed(3)}\text{ in}^2$$
               $$A_{\text{br}} = \pi((${ri})^2) = ${Abr.toFixed(3)}\text{ in}^2$$
             </div>
-          </article>
+          </li>
 
-          <article class="step-card">
+          <li class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--yellow">Step 2</span>
               <span class="step-title">Equilibrium &amp; Compatibility</span>
@@ -792,20 +795,20 @@
               $$+\!\uparrow \sum F_y = 0 \implies F_{\text{al}} + F_{\text{br}} = ${P.toFixed(2)}\text{ kip}$$
               ${compatLine}
             </div>
-          </article>
+          </li>
 
-          <article class="step-card">
+          <li class="step-card">
             <div class="step-head">
-              <span class="step-badge step-badge--blue">Step 3</span>
+              <span class="step-badge">Step 3</span>
               <span class="step-title">Force Sharing &amp; Average Stresses</span>
             </div>
             <div class="step-body">
               $$F_{\text{al}} = ${Fal.toFixed(3)}\text{ kip}, \qquad F_{\text{br}} = ${Fbr.toFixed(3)}\text{ kip}$$
               $$\sigma_{\text{al}} = \frac{F_{\text{al}}}{A_{\text{al}}} = ${sigmaAl.toFixed(3)}\text{ ksi}, \qquad \sigma_{\text{br}} = \frac{F_{\text{br}}}{A_{\text{br}}} = ${sigmaBr.toFixed(3)}\text{ ksi}$$
             </div>
-          </article>
+          </li>
 
-          <article class="step-card">
+          <li class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--yellow">Step 4</span>
               <span class="step-title">Sign &amp; Equilibrium Verification</span>
@@ -814,19 +817,19 @@
               $$F_{\text{al}} + F_{\text{br}} - P = ${Fal.toFixed(3)} + ${Fbr.toFixed(3)} - ${P.toFixed(3)} = 0\text{ kip}$$
               $$\delta_{\text{al}} = \delta_{\text{br}} = ${delta.toFixed(6)}\text{ in. (Compressive)}$$
             </div>
-          </article>
+          </li>
         `;
 
         resSigmaAl.textContent = `${sigmaAl.toFixed(3)} ksi`;
-        resFalNote.innerHTML = `$F_{\\text{al}} = ${Fal.toFixed(2)}\\text{ kip}$ (Compression)`;
+        resFalNote.innerHTML = String.raw`$F_{\text{al}} = ${Fal.toFixed(2)}\text{ kip}$ (Compression)`;
 
         resSigmaBr.textContent = `${sigmaBr.toFixed(3)} ksi`;
-        resFbrNote.innerHTML = `$F_{\\text{br}} = ${Fbr.toFixed(2)}\\text{ kip}$ (Compression)`;
+        resFbrNote.innerHTML = String.raw`$F_{\text{br}} = ${Fbr.toFixed(2)}\text{ kip}$ (Compression)`;
 
         resDelta.textContent = `${delta.toFixed(6)} in.`;
         resRatioNote.innerHTML = forceRatio !== null
-          ? `$F_{\\text{al}} / F_{\\text{br}} = ${forceRatio.toFixed(2)}$`
-          : `No applied load: $F_{\\text{al}} = F_{\\text{br}} = 0$`;
+          ? String.raw`$F_{\text{al}} / F_{\text{br}} = ${forceRatio.toFixed(2)}$`
+          : String.raw`No applied load: $F_{\text{al}} = F_{\text{br}} = 0$`;
 
         renderMathBatch([stepsList, resFalNote, resFbrNote, resRatioNote, controlsPanel]);
       }
