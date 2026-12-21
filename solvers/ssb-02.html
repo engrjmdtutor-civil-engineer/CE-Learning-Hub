@@ -13,7 +13,7 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='20' font-weight='800' fill='%23facc15'%3EJMD%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-weight='800' font-size='26' fill='%23facc15'%3EJMD%3C/text%3E%3C/svg%3E"
   />
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -22,8 +22,25 @@
     href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
     crossorigin="anonymous"
   />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <link rel="stylesheet" href="solverstyles.css" />
+  <style>
+    /* Minimal one-off hooks for ssb-02 interactions not covered by shared solverstyles.css */
+    .schematic-tooltip.is-visible {
+      display: block;
+      opacity: 1;
+    }
+    .layer-hidden {
+      display: none;
+    }
+    .svg-part.is-selected {
+      outline: 2.5px solid #facc15;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  </style>
 </head>
 <body>
 
@@ -31,43 +48,61 @@
     <div class="header-inner">
       <div class="brand-group">
         <span class="brand-badge">ENGR. JMD</span>
-        <span class="topic-pill">$\text{Statics}$</span>
+        <span class="topic-pill">Statics &bull; Beam Reactions</span>
         <div class="header-titles">
           <h1>Simply Supported Beam Loaded with UDL and Point Load</h1>
-          <p>Civil Engineering Learning Hub &bull; Interactive Solver &bull; SI (kN, m)</p>
         </div>
       </div>
       <div class="header-actions">
-        <button type="button" id="backButton" class="back-btn" aria-label="Go back to previous page">&larr; Back</button>
+        <button type="button" class="back-btn" id="backButton" aria-label="Go back to previous page">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="main-container">
+  <main class="page-shell">
     <section class="solver-card" id="solver-udl" aria-labelledby="solver-udl-title">
       <div class="solver-header">
         <div>
           <h2 id="solver-udl-title">Simply Supported Beam Support Reactions ($\text{Full-Span UDL}$)</h2>
-          <span class="source-tag">Lecture Example: Uniformly Distributed Loads</span>
+          <span class="source-tag">Lecture Example &bull; Uniformly Distributed Loads</span>
         </div>
+        <span class="convention-tag">SI (kN, m) &bull; $+x\;\rightarrow,\; +y\;\uparrow,\; +M\;\circlearrowleft$</span>
       </div>
+      <p class="problem-statement">
+        A simply supported beam of span $L$ carries a full-span uniformly distributed downward load $w$. Beam depth and self-weight are neglected; determine the support reactions $A_x$, $A_y$, and $B_y$ and the equivalent resultant $W_R = wL$ acting at $\bar{x} = L/2$.
+      </p>
 
-      <div class="upper-grid">
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
         <figure class="schematic-card">
-          <div class="diagram-toolbar" role="toolbar" aria-label="Diagram controls">
-            <div class="layer-toggles" role="group" aria-label="Diagram layers">
-              <button type="button" class="layer-btn is-active" data-layer="udl" aria-pressed="true">UDL &amp; Resultant</button>
-              <button type="button" class="layer-btn is-active" data-layer="dims" aria-pressed="true">Dimensions</button>
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Beam Elevation, UDL Resultant &amp; Support Reactions</h3>
+              <p class="diagram-caption">Hover for callouts, click or focus a part to inspect, drag to pan, scroll to zoom.</p>
+            </div>
+            <button type="button" class="preset-btn" id="resetSelectionBtn" aria-label="Clear selected part">Clear Highlight</button>
+          </div>
+
+          <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
+            <div class="preset-row" role="group" aria-label="Diagram layers">
+              <button type="button" class="preset-btn is-active" data-layer="udl" aria-controls="svg-udl-layer" aria-pressed="true">
+                <span class="swatch swatch-red"></span>UDL &amp; Resultant
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="dims" aria-controls="svg-dim-layer" aria-pressed="true">
+                <span class="swatch swatch-navy"></span>Dimensions
+              </button>
             </div>
             <div class="zoom-controls" role="group" aria-label="Zoom and pan controls">
-              <button type="button" id="zoomOutBtn" class="icon-btn" aria-label="Zoom out diagram">&minus;</button>
-              <button type="button" id="zoomResetBtn" class="icon-btn" aria-label="Reset diagram zoom">100%</button>
-              <button type="button" id="zoomInBtn" class="icon-btn" aria-label="Zoom in diagram">+</button>
-              <button type="button" id="resetSelectionBtn" class="icon-btn" aria-label="Clear selected part">Clear</button>
+              <button type="button" id="zoomOutBtn" class="preset-btn" aria-label="Zoom out diagram">&minus;</button>
+              <button type="button" id="zoomResetBtn" class="preset-btn" aria-label="Reset diagram zoom">100%</button>
+              <button type="button" id="zoomInBtn" class="preset-btn" aria-label="Zoom in diagram">+</button>
             </div>
           </div>
 
           <div class="svg-viewport" id="svgViewport">
+            <div id="schematicTooltip" class="schematic-tooltip" role="tooltip" aria-hidden="true"></div>
             <svg
               id="udl-svg"
               viewBox="0 0 420 232"
@@ -180,7 +215,6 @@
                 </g>
               </g>
             </svg>
-            <div id="schematicTooltip" class="schematic-tooltip" role="tooltip" hidden></div>
           </div>
 
           <div id="schematicCallout" class="schematic-callout" role="status" aria-live="polite">
@@ -188,73 +222,79 @@
           </div>
 
           <figcaption class="diagram-caption">
-            $\text{Sign convention: } +x\;\rightarrow,\; +y\;\uparrow,\; +M\;\circlearrowleft$.<br />
-            $\text{Beam depth and self-weight are neglected; uniform load } w \text{ spans full length } L$.
+            $\text{Sign convention: } +x\;\rightarrow,\; +y\;\uparrow,\; +M\;\circlearrowleft$.
+            Beam depth and self-weight are neglected; uniform load $w$ spans full length $L$.
           </figcaption>
         </figure>
 
-        <div class="controls-panel">
+        <div class="controls-panel" id="controlsPanel">
           <div>
-            <div class="controls-header">
-              <p class="panel-title">Input Parameters</p>
-              <div class="preset-row" role="group" aria-label="Sample presets">
-                <button type="button" class="preset-btn is-active" aria-pressed="true" data-w="10" data-l="6.0">$10\,\text{kN/m},\; 6\,\text{m}$</button>
-                <button type="button" class="preset-btn" aria-pressed="false" data-w="15" data-l="8.0">$15\,\text{kN/m},\; 8\,\text{m}$</button>
-                <button type="button" class="preset-btn" aria-pressed="false" data-w="0" data-l="6.0">$w = 0\,\text{kN/m}$</button>
-              </div>
+            <div class="section-kicker">Load Presets</div>
+            <div class="preset-row" role="group" aria-label="Sample presets">
+              <button type="button" class="preset-btn is-active" aria-pressed="true" data-w="10" data-l="6.0">$10\,\text{kN/m},\; 6\,\text{m}$</button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-w="15" data-l="8.0">$15\,\text{kN/m},\; 8\,\text{m}$</button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-w="0" data-l="6.0">$w = 0\,\text{kN/m}$</button>
             </div>
+          </div>
 
+          <div>
+            <div class="section-kicker">Editable Parameters</div>
             <div class="inputs-grid">
-              <label class="field" for="udl-w">
-                <span>$\text{Uniform Load Intensity } (w)$</span>
+              <div class="field">
+                <label for="udl-w">Uniform Load Intensity $w$</label>
                 <div class="input-box">
                   <input type="number" id="udl-w" inputmode="decimal" value="10" step="0.5" min="0" />
                   <span class="unit-tag">$\text{kN/m}$</span>
                 </div>
-              </label>
+              </div>
 
-              <label class="field" for="udl-L">
-                <span>$\text{Total Beam Span } (L)$</span>
+              <div class="field">
+                <label for="udl-L">Total Beam Span $L$</label>
                 <div class="input-box">
                   <input type="number" id="udl-L" inputmode="decimal" value="6.0" step="0.1" min="0.1" />
                   <span class="unit-tag">$\text{m}$</span>
                 </div>
-              </label>
+              </div>
             </div>
           </div>
 
           <div class="validation-box" id="validationBox" role="alert"></div>
 
-          <p class="summary-callout">
-            $\text{For a full-span UDL, } W_R = wL \text{ acts at midspan } \bar{x} = \frac{L}{2}, \text{ giving } A_y = B_y = \frac{wL}{2}$.
-          </p>
+          <div class="summary-callout">
+            <strong>Equilibrium Summary:</strong>
+            For a full-span UDL, $W_R = wL$ acts at midspan $\bar{x} = \frac{L}{2}$, giving $A_y = B_y = \frac{wL}{2}$.
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="results-panel" aria-live="polite">
-        <h3>$\text{Step-by-Step Equilibrium Calculation}$</h3>
-        <div class="steps-list" id="udl-steps"></div>
+      <section class="results-panel" aria-labelledby="resultsHeading" aria-live="polite">
+        <div class="results-header">
+          <h3 id="resultsHeading">Step-by-Step Equilibrium Calculation</h3>
+          <span class="results-sub">Resultant, Moment &amp; Force Equilibrium Check</span>
+        </div>
 
-        <div class="final-grid">
+        <ul class="steps-list" id="udl-steps"></ul>
+
+        <div class="final-grid" aria-label="Primary support reaction outputs">
           <div class="result-box">
-            <span class="result-label">$\text{Horizontal Reaction } (A_x)$</span>
+            <span class="result-label">Horizontal Reaction ($A_x$)</span>
             <strong class="result-value" id="out-Ax">$0.00\,\text{kN}$</strong>
+            <span class="result-note">No horizontal load ($\sum F_x = 0$)</span>
           </div>
           <div class="result-box">
-            <span class="result-label">$\text{Left Vertical Reaction } (A_y)$</span>
+            <span class="result-label">Left Vertical Reaction ($A_y$)</span>
             <strong class="result-value" id="out-Ay">$0.00\,\text{kN}$</strong>
+            <span class="result-note">Pin support A</span>
           </div>
           <div class="result-box">
-            <span class="result-label">$\text{Right Vertical Reaction } (B_y)$</span>
+            <span class="result-label">Right Vertical Reaction ($B_y$)</span>
             <strong class="result-value" id="out-By">$0.00\,\text{kN}$</strong>
+            <span class="result-note">Roller support B</span>
           </div>
         </div>
-      </div>
+      </section>
     </section>
   </main>
-
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <script>
     (() => {
@@ -272,6 +312,7 @@
           { left: "$$", right: "$$", display: true },
           { left: "$", right: "$", display: false }
         ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
         throwOnError: false
       };
 
@@ -325,20 +366,29 @@
         return text;
       }
 
-      function buildStepItem(badgeText, latexContent) {
-        const card = document.createElement("div");
-        card.className = "step-card";
+      function buildStepItem(badgeText, titleText, latexContent, isYellow = false) {
+        const item = document.createElement("li");
+        item.className = "step-card";
+
+        const head = document.createElement("div");
+        head.className = "step-head";
 
         const badge = document.createElement("span");
-        badge.className = "step-badge";
+        badge.className = isYellow ? "step-badge step-badge--yellow" : "step-badge";
         badge.textContent = badgeText;
 
-        const body = document.createElement("span");
+        const title = document.createElement("span");
+        title.className = "step-title";
+        title.textContent = titleText;
+
+        head.append(badge, title);
+
+        const body = document.createElement("div");
         body.className = "step-body";
         body.textContent = latexContent;
 
-        card.append(badge, body);
-        return card;
+        item.append(head, body);
+        return item;
       }
 
       function syncInteractiveParts() {
@@ -354,9 +404,9 @@
         const dimLayer = byId("svg-dim-layer");
         const spanDim = byId("svg-span-dim");
 
-        if (udlLayer) udlLayer.style.display = layerVisibility.udl ? "" : "none";
-        if (dimLayer) dimLayer.style.display = layerVisibility.dims ? "" : "none";
-        if (spanDim) spanDim.style.display = layerVisibility.dims ? "" : "none";
+        if (udlLayer) udlLayer.classList.toggle("layer-hidden", !layerVisibility.udl);
+        if (dimLayer) dimLayer.classList.toggle("layer-hidden", !layerVisibility.dims);
+        if (spanDim) spanDim.classList.toggle("layer-hidden", !layerVisibility.dims);
       }
 
       function applyTransform() {
@@ -616,7 +666,7 @@
       }
 
       function syncPresetHighlight(w, L) {
-        document.querySelectorAll(".preset-btn").forEach((btn) => {
+        document.querySelectorAll(".preset-btn[data-w]").forEach((btn) => {
           const pw = Number.parseFloat(btn.dataset.w);
           const pL = Number.parseFloat(btn.dataset.l);
           const matches =
@@ -691,23 +741,33 @@
         const stepItems = [
           buildStepItem(
             "Step 1",
-            String.raw`$W_R = wL = ${wStr} \times ${lStr} = ${wrStr}\,\text{kN}, \quad \bar{x} = \frac{L}{2} = \frac{${lStr}}{2} = ${xBarStr}\,\text{m}$`
+            "Equivalent Resultant & Centroid",
+            String.raw`$W_R = wL = ${wStr} \times ${lStr} = ${wrStr}\,\text{kN}, \quad \bar{x} = \frac{L}{2} = \frac{${lStr}}{2} = ${xBarStr}\,\text{m}$`,
+            false
           ),
           buildStepItem(
             "Step 2",
-            String.raw`$\sum F_x = 0 \; (\rightarrow +): \quad A_x = 0.00\,\text{kN}$`
+            "Horizontal Equilibrium",
+            String.raw`$\sum F_x = 0 \; (\rightarrow +): \quad A_x = 0.00\,\text{kN}$`,
+            true
           ),
           buildStepItem(
             "Step 3",
-            String.raw`$\sum M_{\text{left}} = 0 \; (\circlearrowleft +): \quad B_y L - W_R \bar{x} = 0 \implies B_y = \frac{${wrStr} \times ${xBarStr}}{${lStr}} = ${byStr}\,\text{kN}${arrowLatexY(By)}$`
+            "Moment Equilibrium About Left Support",
+            String.raw`$\sum M_{\text{left}} = 0 \; (\circlearrowleft +): \quad B_y L - W_R \bar{x} = 0 \implies B_y = \frac{${wrStr} \times ${xBarStr}}{${lStr}} = ${byStr}\,\text{kN}${arrowLatexY(By)}$`,
+            false
           ),
           buildStepItem(
             "Step 4",
-            String.raw`$\sum F_y = 0 \; (\uparrow +): \quad A_y + B_y - W_R = 0 \implies A_y = ${wrStr} - ${byStr} = ${ayStr}\,\text{kN}${arrowLatexY(Ay)}$`
+            "Vertical Equilibrium",
+            String.raw`$\sum F_y = 0 \; (\uparrow +): \quad A_y + B_y - W_R = 0 \implies A_y = ${wrStr} - ${byStr} = ${ayStr}\,\text{kN}${arrowLatexY(Ay)}$`,
+            true
           ),
           buildStepItem(
             "Check",
-            String.raw`$\sum F_y = ${ayStr} + ${byStr} - ${wrStr} = ${checkStr}\,\text{kN} \approx 0 \; \checkmark$`
+            "Force Equilibrium Verification",
+            String.raw`$\sum F_y = ${ayStr} + ${byStr} - ${wrStr} = ${checkStr}\,\text{kN} \approx 0 \; \checkmark$`,
+            false
           )
         ];
 
@@ -769,6 +829,12 @@
         const tooltip = byId("schematicTooltip");
         if (!svg) return;
 
+        const clearSelection = () => {
+          selectedPartId = null;
+          syncInteractiveParts();
+          setCalloutText("Select any beam element, load, or support to inspect its role.");
+        };
+
         svg.addEventListener("click", (event) => {
           if (isPanning) return;
           const target = event.target.closest(".svg-part");
@@ -787,27 +853,48 @@
           if (!tooltip || !viewport) return;
           const target = event.target.closest(".svg-part");
           if (!target || !target.dataset.info) {
-            tooltip.hidden = true;
+            tooltip.classList.remove("is-visible");
+            tooltip.setAttribute("aria-hidden", "true");
             return;
           }
           const rect = viewport.getBoundingClientRect();
           tooltip.textContent = target.dataset.info;
           renderMath(tooltip);
-          tooltip.hidden = false;
+          tooltip.classList.add("is-visible");
+          tooltip.setAttribute("aria-hidden", "false");
           tooltip.style.left = `${Math.max(8, event.clientX - rect.left + 12)}px`;
           tooltip.style.top = `${Math.max(8, event.clientY - rect.top - 28)}px`;
         });
 
         svg.addEventListener("pointerleave", () => {
-          if (tooltip) tooltip.hidden = true;
+          if (tooltip) {
+            tooltip.classList.remove("is-visible");
+            tooltip.setAttribute("aria-hidden", "true");
+          }
         });
 
         if (viewport) {
+          viewport.addEventListener("wheel", (event) => {
+            event.preventDefault();
+            const delta = event.deltaY < 0 ? 0.15 : -0.15;
+            zoomScale = Math.min(2.5, Math.max(0.75, Number((zoomScale + delta).toFixed(2))));
+            applyTransform();
+          }, { passive: false });
+
+          viewport.addEventListener("dblclick", (event) => {
+            if (event.target.closest(".svg-part")) return;
+            zoomScale = 1;
+            panX = 0;
+            panY = 0;
+            applyTransform();
+          });
+
           viewport.addEventListener("pointerdown", (event) => {
             if (event.button !== 0 || event.target.closest(".svg-part")) return;
             isPanning = true;
             panStartX = event.clientX - panX;
             panStartY = event.clientY - panY;
+            viewport.classList.add("is-panning");
             viewport.setPointerCapture(event.pointerId);
           });
 
@@ -821,6 +908,7 @@
           const endPan = (event) => {
             if (!isPanning) return;
             isPanning = false;
+            viewport.classList.remove("is-panning");
             if (viewport.hasPointerCapture(event.pointerId)) {
               viewport.releasePointerCapture(event.pointerId);
             }
@@ -829,6 +917,10 @@
           viewport.addEventListener("pointerup", endPan);
           viewport.addEventListener("pointercancel", endPan);
         }
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") clearSelection();
+        });
 
         byId("zoomInBtn")?.addEventListener("click", () => {
           zoomScale = Math.min(2.5, Number((zoomScale + 0.25).toFixed(2)));
@@ -847,13 +939,9 @@
           applyTransform();
         });
 
-        byId("resetSelectionBtn")?.addEventListener("click", () => {
-          selectedPartId = null;
-          syncInteractiveParts();
-          setCalloutText("Select any beam element, load, or support to inspect its role.");
-        });
+        byId("resetSelectionBtn")?.addEventListener("click", clearSelection);
 
-        document.querySelectorAll(".layer-btn").forEach((btn) => {
+        document.querySelectorAll(".preset-btn[data-layer]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const layer = btn.dataset.layer;
             if (!layer || !(layer in layerVisibility)) return;
@@ -875,7 +963,7 @@
           input.addEventListener("change", solveUDL);
         });
 
-        document.querySelectorAll(".preset-btn").forEach((btn) => {
+        document.querySelectorAll(".preset-btn[data-w]").forEach((btn) => {
           btn.addEventListener("click", () => {
             byId("udl-w").value = btn.dataset.w;
             byId("udl-L").value = btn.dataset.l;
