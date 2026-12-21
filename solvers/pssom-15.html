@@ -406,6 +406,10 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .svg-var {
+      font-style: italic;
+    }
+
     .schematic-tooltip {
       position: absolute;
       z-index: 10;
@@ -784,7 +788,7 @@
         <h2 id="problemHeading">Three Pin-Connected A992 Steel Bars Supporting a Rigid Horizontal Member</h2>
         <div class="tag-group">
           <span class="source-tag">Mechanics of Materials &bull; Axial Indeterminacy</span>
-          <span class="convention-tag">SI Units (kN, m, mm&sup2;, GPa) &bull; +F Tension / +&delta; Downward</span>
+          <span class="convention-tag">SI Units ($\text{kN}, \text{m}, \text{mm}^2, \text{GPa}$) &bull; $+F$ Tension / $+\delta$ Downward</span>
         </div>
       </div>
       <p class="problem-statement" id="problemStatementText">
@@ -917,15 +921,15 @@
               <g id="layer-loads">
                 <g id="forceTagA">
                   <line id="forceArrowA" x1="138" y1="126" x2="138" y2="88" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowForceUp)" />
-                  <text id="forceLabelA" x="145" y="110" font-size="11.5" font-weight="800" fill="#1e56a0" class="svg-label-halo">FA = 9.52 kN</text>
+                  <text id="forceLabelA" x="145" y="110" font-size="11.5" font-weight="800" fill="#1e56a0" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan dy="3" font-size="8.5" class="svg-var">A</tspan><tspan dy="-3"> = 9.52 kN</tspan></text>
                 </g>
                 <g id="forceTagC">
                   <line id="forceArrowC" x1="315" y1="126" x2="315" y2="88" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowForceUp)" />
-                  <text id="forceLabelC" x="322" y="110" font-size="11.5" font-weight="800" fill="#1e56a0" class="svg-label-halo">FC = 3.46 kN</text>
+                  <text id="forceLabelC" x="322" y="110" font-size="11.5" font-weight="800" fill="#1e56a0" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan dy="3" font-size="8.5" class="svg-var">C</tspan><tspan dy="-3"> = 3.46 kN</tspan></text>
                 </g>
                 <g id="forceTagE">
                   <line id="forceArrowE" x1="492" y1="126" x2="492" y2="88" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowForceUp)" />
-                  <text id="forceLabelE" x="499" y="110" font-size="11.5" font-weight="800" fill="#1e56a0" class="svg-label-halo">FE = 2.02 kN</text>
+                  <text id="forceLabelE" x="499" y="110" font-size="11.5" font-weight="800" fill="#1e56a0" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan dy="3" font-size="8.5" class="svg-var">E</tspan><tspan dy="-3"> = 2.02 kN</tspan></text>
                 </g>
 
                 <!-- Applied Load P Group (Dynamic X Position) -->
@@ -936,7 +940,7 @@
                   <ellipse cx="0" cy="16" rx="3" ry="5" fill="none" stroke="#334155" stroke-width="1.6" />
                   <ellipse cx="0" cy="23" rx="3" ry="5" fill="none" stroke="#334155" stroke-width="1.6" />
                   <line id="loadArrowLine" x1="0" y1="28" x2="0" y2="66" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowLoad)" />
-                  <text id="loadPLabel" x="10" y="55" font-size="12.5" font-weight="800" fill="#dc2626" class="svg-label-halo">P = 15.0 kN</text>
+                  <text id="loadPLabel" x="10" y="55" font-size="12.5" font-weight="800" fill="#dc2626" class="svg-label-halo"><tspan class="svg-var">P</tspan> = 15.00 kN</text>
                 </g>
               </g>
 
@@ -945,7 +949,7 @@
                 <line x1="492" y1="43" x2="548" y2="43" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
                 <line x1="492" y1="179" x2="548" y2="179" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
                 <line x1="538" y1="46" x2="538" y2="176" stroke="#334155" stroke-width="1.2" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
-                <text id="dimLLabel" x="546" y="115" font-size="11.5" font-weight="700" fill="#0f172a" class="svg-label-halo">L = 0.50 m</text>
+                <text id="dimLLabel" x="546" y="115" font-size="11.5" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan> = 0.50 m</text>
 
                 <line x1="123" y1="216" x2="123" y2="294" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
                 <line id="loadGuideLine" x1="211.5" y1="282" x2="211.5" y2="294" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2" />
@@ -956,10 +960,10 @@
                 <text id="dimLeftLabel" x="167" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" class="svg-label-halo">0.20 m</text>
 
                 <line id="dimOffsetSeg" x1="214.5" y1="288" x2="297" y2="288" stroke="#dc2626" stroke-width="1.3" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
-                <text id="dimOffsetLabel" x="256" y="303" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626" class="svg-label-halo">a = 0.20 m</text>
+                <text id="dimOffsetLabel" x="256" y="303" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626" class="svg-label-halo"><tspan class="svg-var">a</tspan> = 0.20 m</text>
 
                 <line x1="303" y1="288" x2="474" y2="288" stroke="#334155" stroke-width="1.2" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
-                <text id="dimRightLabel" x="388.5" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" class="svg-label-halo">s = 0.40 m</text>
+                <text id="dimRightLabel" x="388.5" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">s</tspan> = 0.40 m</text>
 
                 <g id="el-compat-diagram" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="compatProfile">
                   <rect x="108" y="318" width="386" height="88" fill="transparent" />
@@ -976,9 +980,9 @@
                   <circle id="nodeAp" cx="123" cy="392" r="3.2" fill="#dc2626" />
                   <circle id="nodeCp" cx="300" cy="370" r="3.2" fill="#1e56a0" />
                   <circle id="nodeEp" cx="477" cy="348" r="3.2" fill="#0f766e" />
-                  <text id="labelDeltaA" x="116" y="372" text-anchor="end" font-size="11" font-weight="800" fill="#dc2626" class="svg-label-halo">&delta;A = 0.48 mm</text>
-                  <text id="labelDeltaC" x="307" y="362" font-size="11" font-weight="800" fill="#1e56a0" class="svg-label-halo">&delta;C = 0.29 mm</text>
-                  <text id="labelDeltaE" x="484" y="347" font-size="11" font-weight="800" fill="#0f766e" class="svg-label-halo">&delta;E = 0.10 mm</text>
+                  <text id="labelDeltaA" x="116" y="372" text-anchor="end" font-size="11" font-weight="800" fill="#dc2626" class="svg-label-halo"><tspan class="svg-var">&delta;</tspan><tspan dy="3" font-size="8.5" class="svg-var">A</tspan><tspan dy="-3"> = 0.476 mm</tspan></text>
+                  <text id="labelDeltaC" x="307" y="362" font-size="11" font-weight="800" fill="#1e56a0" class="svg-label-halo"><tspan class="svg-var">&delta;</tspan><tspan dy="3" font-size="8.5" class="svg-var">C</tspan><tspan dy="-3"> = 0.288 mm</tspan></text>
+                  <text id="labelDeltaE" x="484" y="347" font-size="11" font-weight="800" fill="#0f766e" class="svg-label-halo"><tspan class="svg-var">&delta;</tspan><tspan dy="3" font-size="8.5" class="svg-var">E</tspan><tspan dy="-3"> = 0.101 mm</tspan></text>
                 </g>
               </g>
             </g>
@@ -986,7 +990,7 @@
         </div>
 
         <div class="schematic-callout" id="schematicCallout" role="status" aria-live="polite">
-          Equilibrium &amp; Compatibility Ready: FA = 9.52 kN, FC = 3.46 kN, FE = 2.02 kN (&Sigma;F = 15.00 kN).
+          Equilibrium &amp; Compatibility Ready: $F_A = 9.52\text{ kN}$, $F_C = 3.46\text{ kN}$, $F_E = 2.02\text{ kN}$ ($\Sigma F = 15.00\text{ kN}$).
         </div>
         <p class="diagram-caption">
           Top: Elevation view of overhead support, steel hangers $AB$, $CD$, $EF$, and rigid beam $ACE$. Bottom: Linear displacement compatibility profile ($\delta_C = \frac{1}{2}\delta_A + \frac{1}{2}\delta_E$).
@@ -997,9 +1001,9 @@
       <section class="card controls-panel" aria-label="Problem Parameters and Presets">
         <div class="section-kicker">Scenario Presets</div>
         <div class="preset-row" role="group" aria-label="Parameter presets">
-          <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">Default (15 kN)</button>
-          <button type="button" class="preset-btn" aria-pressed="false" data-preset="symmetric">Symmetric (a = 0 m)</button>
-          <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">Heavy Load (24 kN)</button>
+          <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">Default ($15\text{ kN}$)</button>
+          <button type="button" class="preset-btn" aria-pressed="false" data-preset="symmetric">Symmetric ($a = 0\text{ m}$)</button>
+          <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">Heavy Load ($24\text{ kN}$)</button>
         </div>
 
         <div class="section-kicker">Editable Parameters</div>
@@ -1008,7 +1012,7 @@
             <label for="inputP">Applied Load $P$</label>
             <div class="input-box">
               <input type="number" id="inputP" step="0.5" min="-200" max="200" value="15" />
-              <span class="unit-tag">kN</span>
+              <span class="unit-tag">$\text{kN}$</span>
             </div>
           </div>
 
@@ -1016,7 +1020,7 @@
             <label for="inputOffset">Offset Left of $C$ ($a$)</label>
             <div class="input-box">
               <input type="number" id="inputOffset" step="0.02" min="-0.38" max="0.38" value="0.20" />
-              <span class="unit-tag">m</span>
+              <span class="unit-tag">$\text{m}$</span>
             </div>
           </div>
 
@@ -1024,7 +1028,7 @@
             <label for="inputSpan">Bay Spacing $s$</label>
             <div class="input-box">
               <input type="number" id="inputSpan" step="0.05" min="0.1" max="5.0" value="0.40" />
-              <span class="unit-tag">m</span>
+              <span class="unit-tag">$\text{m}$</span>
             </div>
           </div>
 
@@ -1032,7 +1036,7 @@
             <label for="inputAreaOuter">Outer Area $A_{AB} = A_{EF}$</label>
             <div class="input-box">
               <input type="number" id="inputAreaOuter" step="5" min="5" max="2000" value="50" />
-              <span class="unit-tag">mm&sup2;</span>
+              <span class="unit-tag">$\text{mm}^2$</span>
             </div>
           </div>
 
@@ -1040,7 +1044,7 @@
             <label for="inputAreaCenter">Center Area $A_{CD}$</label>
             <div class="input-box">
               <input type="number" id="inputAreaCenter" step="5" min="5" max="2000" value="30" />
-              <span class="unit-tag">mm&sup2;</span>
+              <span class="unit-tag">$\text{mm}^2$</span>
             </div>
           </div>
 
@@ -1048,7 +1052,7 @@
             <label for="inputLength">Bar Length $L$ ($E_{\text{st}} = 200\text{ GPa}$)</label>
             <div class="input-box">
               <input type="number" id="inputLength" step="0.05" min="0.1" max="10" value="0.50" />
-              <span class="unit-tag">m</span>
+              <span class="unit-tag">$\text{m}$</span>
             </div>
           </div>
         </div>
@@ -1068,7 +1072,7 @@
     <section class="card results-panel" aria-labelledby="resultsHeading">
       <div class="results-header">
         <h3 id="resultsHeading">Step-by-Step Equilibrium &amp; Compatibility Solution</h3>
-        <span class="convention-tag" id="stiffnessRatioTag">Stiffness Ratio $A_{CD} / A_{\text{outer}} = 0.600$</span>
+        <span class="convention-tag" id="stiffnessRatioTag">Area Ratio $A_{CD}/A_{\text{outer}} = 0.600$</span>
       </div>
 
       <div class="steps-list" id="stepsList"></div>
@@ -1076,20 +1080,20 @@
       <div class="final-grid" aria-label="Final Calculated Bar Forces">
         <div class="result-box">
           <div class="result-label">Force in Outer Bar $AB$ ($F_A$)</div>
-          <div class="result-value" id="resFA">9.52 kN</div>
-          <div class="result-sub" id="resFASub">Tension &bull; &delta;A = 0.476 mm</div>
+          <div class="result-value" id="resFA">$9.52\text{ kN}$</div>
+          <div class="result-sub" id="resFASub">Tension &bull; $\delta_A = 0.476\text{ mm}$</div>
         </div>
 
         <div class="result-box">
           <div class="result-label">Force in Center Bar $CD$ ($F_C$)</div>
-          <div class="result-value" id="resFC">3.46 kN</div>
-          <div class="result-sub" id="resFCSub">Tension &bull; &delta;C = 0.288 mm</div>
+          <div class="result-value" id="resFC">$3.46\text{ kN}$</div>
+          <div class="result-sub" id="resFCSub">Tension &bull; $\delta_C = 0.288\text{ mm}$</div>
         </div>
 
         <div class="result-box">
           <div class="result-label">Force in Outer Bar $EF$ ($F_E$)</div>
-          <div class="result-value" id="resFE">2.02 kN</div>
-          <div class="result-sub" id="resFESub">Tension &bull; &delta;E = 0.101 mm</div>
+          <div class="result-value" id="resFE">$2.02\text{ kN}$</div>
+          <div class="result-sub" id="resFESub">Tension &bull; $\delta_E = 0.101\text{ mm}$</div>
         </div>
       </div>
     </section>
@@ -1108,6 +1112,7 @@
       const EPS = 1e-9;
       const E_STEEL_GPA = 200; // A992 Steel Elastic Modulus = 200 GPa = 200 kN/mm^2
       const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
+      const SVG_NS = "http://www.w3.org/2000/svg";
 
       const PRESETS = {
         default: { P: 15, a: 0.20, s: 0.40, A_out: 50, A_mid: 30, L: 0.50 },
@@ -1192,6 +1197,37 @@
         return f > 0 ? "Tension" : "Compression";
       };
 
+      // Helper to populate SVG <text> with properly formatted <tspan> symbols & subscripts (no raw TeX)
+      function setSvgSubscriptLabel(el, sym, sub, rest, italicSub = true) {
+        el.textContent = "";
+        const tSym = document.createElementNS(SVG_NS, "tspan");
+        tSym.setAttribute("class", "svg-var");
+        tSym.textContent = sym;
+
+        const tSub = document.createElementNS(SVG_NS, "tspan");
+        tSub.setAttribute("dy", "3");
+        tSub.setAttribute("font-size", "8.5");
+        if (italicSub) tSub.setAttribute("class", "svg-var");
+        tSub.textContent = sub;
+
+        const tRest = document.createElementNS(SVG_NS, "tspan");
+        tRest.setAttribute("dy", "-3");
+        tRest.textContent = rest;
+
+        el.append(tSym, tSub, tRest);
+      }
+
+      function setSvgVarLabel(el, prefix, sym, rest) {
+        el.textContent = "";
+        if (prefix) {
+          el.append(document.createTextNode(prefix));
+        }
+        const tSym = document.createElementNS(SVG_NS, "tspan");
+        tSym.setAttribute("class", "svg-var");
+        tSym.textContent = sym;
+        el.append(tSym, document.createTextNode(rest));
+      }
+
       // Update SVG Elements Dynamically
       function updateSchematic(state) {
         const { P, a, s, A_out, A_mid, L, FA, FC, FE, dA, dC, dE } = state;
@@ -1210,7 +1246,7 @@
         barEfRect.setAttribute("x", (477 - wOut / 2).toFixed(1));
         barEfRect.setAttribute("width", wOut.toFixed(1));
 
-        const updateForceArrow = (arrowId, labelId, val, tag) => {
+        const updateForceArrow = (arrowId, labelId, val, sub) => {
           const arrow = document.getElementById(arrowId);
           const label = document.getElementById(labelId);
           if (val >= 0) {
@@ -1220,12 +1256,12 @@
             arrow.setAttribute("y1", "88");
             arrow.setAttribute("y2", "126");
           }
-          label.textContent = `${tag} = ${fmt2(val)} kN`;
+          setSvgSubscriptLabel(label, "F", sub, ` = ${fmt2(val)} kN`, true);
         };
 
-        updateForceArrow("forceArrowA", "forceLabelA", FA, "FA");
-        updateForceArrow("forceArrowC", "forceLabelC", FC, "FC");
-        updateForceArrow("forceArrowE", "forceLabelE", FE, "FE");
+        updateForceArrow("forceArrowA", "forceLabelA", FA, "A");
+        updateForceArrow("forceArrowC", "forceLabelC", FC, "C");
+        updateForceArrow("forceArrowE", "forceLabelE", FE, "E");
 
         const pxPerMeter = 177 / s;
         const loadX = 300 - a * pxPerMeter;
@@ -1240,10 +1276,10 @@
           loadArrow.setAttribute("y1", "66");
           loadArrow.setAttribute("y2", "28");
         }
-        document.getElementById("loadPLabel").textContent = `P = ${fmt2(P)} kN`;
+        setSvgVarLabel(document.getElementById("loadPLabel"), "", "P", ` = ${fmt2(P)} kN`);
 
-        document.getElementById("dimLLabel").textContent = `L = ${fmt2(L)} m`;
-        document.getElementById("dimRightLabel").textContent = `s = ${fmt2(s)} m`;
+        setSvgVarLabel(document.getElementById("dimLLabel"), "", "L", ` = ${fmt2(L)} m`);
+        setSvgVarLabel(document.getElementById("dimRightLabel"), "", "s", ` = ${fmt2(s)} m`);
 
         const loadGuideLine = document.getElementById("loadGuideLine");
         const dimLeftSeg = document.getElementById("dimLeftSeg");
@@ -1275,7 +1311,7 @@
             dimOffsetSeg.setAttribute("x1", rightStart.toFixed(1));
             dimOffsetSeg.setAttribute("x2", "297");
             dimOffsetLabel.setAttribute("x", ((loadX + 300) / 2).toFixed(1));
-            dimOffsetLabel.textContent = `a = ${fmt2(a)} m`;
+            setSvgVarLabel(dimOffsetLabel, "", "a", ` = ${fmt2(a)} m`);
           }
         } else if (a < -0.005) {
           const rightEnd = loadX - 3;
@@ -1289,13 +1325,13 @@
           dimLeftSeg.setAttribute("x1", "126");
           dimLeftSeg.setAttribute("x2", "297");
           dimLeftLabel.setAttribute("x", "211.5");
-          dimLeftLabel.textContent = `${fmt2(s)} m`;
+          setSvgVarLabel(dimLeftLabel, "", "s", ` = ${fmt2(s)} m`);
 
           if (showRight) {
             dimOffsetSeg.setAttribute("x1", "303");
             dimOffsetSeg.setAttribute("x2", rightEnd.toFixed(1));
             dimOffsetLabel.setAttribute("x", ((300 + loadX) / 2).toFixed(1));
-            dimOffsetLabel.textContent = `|a| = ${fmt2(Math.abs(a))} m`;
+            setSvgVarLabel(dimOffsetLabel, "|", "a", `| = ${fmt2(Math.abs(a))} m`);
           }
         } else {
           dimLeftSeg.style.display = "";
@@ -1306,7 +1342,7 @@
           dimLeftSeg.setAttribute("x1", "126");
           dimLeftSeg.setAttribute("x2", "297");
           dimLeftLabel.setAttribute("x", "211.5");
-          dimLeftLabel.textContent = `s = ${fmt2(s)} m`;
+          setSvgVarLabel(dimLeftLabel, "", "s", ` = ${fmt2(s)} m`);
         }
 
         // Compatibility Diagram Scaling
@@ -1340,14 +1376,17 @@
         labelC.setAttribute("y", Math.min(406, Math.max(332, (yRef + yC) / 2 + 4)).toFixed(1));
         labelE.setAttribute("y", Math.min(406, Math.max(332, (yRef + yE) / 2 + 4)).toFixed(1));
 
-        labelA.textContent = `\u03b4A = ${fmt3(dA)} mm`;
-        labelC.textContent = `\u03b4C = ${fmt3(dC)} mm`;
-        labelE.textContent = `\u03b4E = ${fmt3(dE)} mm`;
+        setSvgSubscriptLabel(labelA, "\u03b4", "A", ` = ${fmt3(dA)} mm`, true);
+        setSvgSubscriptLabel(labelC, "\u03b4", "C", ` = ${fmt3(dC)} mm`, true);
+        setSvgSubscriptLabel(labelE, "\u03b4", "E", ` = ${fmt3(dE)} mm`, true);
       }
 
       function getElementInfo(key) {
         if (!latestState) {
-          return { title: "System Element", text: "Enter valid parameters to inspect forces and elongations." };
+          return {
+            title: "System Element",
+            html: "Enter valid parameters to inspect forces and elongations."
+          };
         }
         const { P, a, s, A_out, A_mid, L, FA, FC, FE, dA, dC, dE } = latestState;
         const sigmaA = (FA * 1000) / A_out;
@@ -1356,40 +1395,40 @@
 
         let loadDesc;
         if (Math.abs(a) < 1e-6) {
-          loadDesc = "applied directly below pin C (symmetric loading).";
+          loadDesc = "applied directly below pin $C$ (symmetric loading).";
         } else if (a > 0) {
-          loadDesc = `applied ${fmt2(a)} m left of pin C (eccentricity shifts load toward bar AB).`;
+          loadDesc = `applied $${fmt2(a)}\\text{ m}$ left of pin $C$ (eccentricity shifts load toward bar $AB$).`;
         } else {
-          loadDesc = `applied ${fmt2(Math.abs(a))} m right of pin C (eccentricity shifts load toward bar EF).`;
+          loadDesc = `applied $${fmt2(Math.abs(a))}\\text{ m}$ right of pin $C$ (eccentricity shifts load toward bar $EF$).`;
         }
 
         const map = {
           barAB: {
             title: "Steel Bar AB (Left Outer Hanger)",
-            text: `Area A = ${fmt2(A_out)} mm\u00b2, L = ${fmt2(L)} m | Force FA = ${fmt2(FA)} kN (${forceSense(FA)}) | Stress = ${fmt2(sigmaA)} MPa | \u03b4A = ${fmt3(dA)} mm`
+            html: `Area $A = ${fmt2(A_out)}\\text{ mm}^2$, $L = ${fmt2(L)}\\text{ m}$ | Force $F_A = ${fmt2(FA)}\\text{ kN}$ (${forceSense(FA)}) | Stress $\\sigma_A = ${fmt2(sigmaA)}\\text{ MPa}$ | $\\delta_A = ${fmt3(dA)}\\text{ mm}$`
           },
           barCD: {
             title: "Steel Bar CD (Center Hanger)",
-            text: `Area A = ${fmt2(A_mid)} mm\u00b2, L = ${fmt2(L)} m | Force FC = ${fmt2(FC)} kN (${forceSense(FC)}) | Stress = ${fmt2(sigmaC)} MPa | \u03b4C = ${fmt3(dC)} mm`
+            html: `Area $A = ${fmt2(A_mid)}\\text{ mm}^2$, $L = ${fmt2(L)}\\text{ m}$ | Force $F_C = ${fmt2(FC)}\\text{ kN}$ (${forceSense(FC)}) | Stress $\\sigma_C = ${fmt2(sigmaC)}\\text{ MPa}$ | $\\delta_C = ${fmt3(dC)}\\text{ mm}$`
           },
           barEF: {
             title: "Steel Bar EF (Right Outer Hanger)",
-            text: `Area A = ${fmt2(A_out)} mm\u00b2, L = ${fmt2(L)} m | Force FE = ${fmt2(FE)} kN (${forceSense(FE)}) | Stress = ${fmt2(sigmaE)} MPa | \u03b4E = ${fmt3(dE)} mm`
+            html: `Area $A = ${fmt2(A_out)}\\text{ mm}^2$, $L = ${fmt2(L)}\\text{ m}$ | Force $F_E = ${fmt2(FE)}\\text{ kN}$ (${forceSense(FE)}) | Stress $\\sigma_E = ${fmt2(sigmaE)}\\text{ MPa}$ | $\\delta_E = ${fmt3(dE)}\\text{ mm}$`
           },
           rigidBeam: {
             title: "Rigid Member ACE",
-            text: `Total span 2s = ${fmt2(2 * s)} m. Remains straight after loading, enforcing linear displacement compatibility \u03b4C = 0.5(\u03b4A + \u03b4E).`
+            html: `Total span $2s = ${fmt2(2 * s)}\\text{ m}$. Remains straight after loading, enforcing linear displacement compatibility $\\delta_C = 0.5(\\delta_A + \\delta_E)$.`
           },
           loadP: {
             title: "Applied External Load P",
-            text: `P = ${fmt2(P)} kN ${loadDesc}`
+            html: `$P = ${fmt2(P)}\\text{ kN}$ ${loadDesc}`
           },
           compatProfile: {
             title: "Kinematic Compatibility Profile A'C'E'",
-            text: `\u03b4A = ${fmt3(dA)} mm, \u03b4C = ${fmt3(dC)} mm, \u03b4E = ${fmt3(dE)} mm | Check: 0.5(\u03b4A + \u03b4E) = ${fmt3(0.5 * (dA + dE))} mm.`
+            html: `$\\delta_A = ${fmt3(dA)}\\text{ mm}$, $\\delta_C = ${fmt3(dC)}\\text{ mm}$, $\\delta_E = ${fmt3(dE)}\\text{ mm}$ | Check: $0.5(\\delta_A + \\delta_E) = ${fmt3(0.5 * (dA + dE))}\\text{ mm}$.`
           }
         };
-        return map[key] || { title: "Assembly", text: "" };
+        return map[key] || { title: "Assembly", html: "" };
       }
 
       function refreshCallout() {
@@ -1399,11 +1438,12 @@
         }
         if (lockedKey) {
           const info = getElementInfo(lockedKey);
-          dom.schematicCallout.textContent = `${info.title}: ${info.text}`;
+          dom.schematicCallout.innerHTML = `${info.title}: ${info.html}`;
         } else {
           const { P, FA, FC, FE } = latestState;
-          dom.schematicCallout.textContent = `Equilibrium & Compatibility Summary: FA = ${fmt2(FA)} kN, FC = ${fmt2(FC)} kN, FE = ${fmt2(FE)} kN (\u03a3F = ${fmt2(FA + FC + FE)} kN vs. P = ${fmt2(P)} kN).`;
+          dom.schematicCallout.innerHTML = `Equilibrium &amp; Compatibility Summary: $F_A = ${fmt2(FA)}\\text{ kN}$, $F_C = ${fmt2(FC)}\\text{ kN}$, $F_E = ${fmt2(FE)}\\text{ kN}$ ($\\Sigma F = ${fmt2(FA + FC + FE)}\\text{ kN}$ vs. $P = ${fmt2(P)}\\text{ kN}$).`;
         }
+        renderMath(dom.schematicCallout);
       }
 
       // Main Solver Function
@@ -1481,14 +1521,14 @@
         };
 
         dom.stiffnessRatioTag.innerHTML = String.raw`Area Ratio $A_{CD}/A_{\text{outer}} = ${(A_mid / A_out).toFixed(3)}$`;
-        dom.resFA.textContent = `${fmt2(FA)} kN`;
-        dom.resFASub.textContent = `${forceSense(FA)} \u2022 \u03b4A = ${fmt3(dA)} mm`;
+        dom.resFA.innerHTML = String.raw`$${fmt2(FA)}\text{ kN}$`;
+        dom.resFASub.innerHTML = String.raw`${forceSense(FA)} &bull; $\delta_A = ${fmt3(dA)}\text{ mm}$`;
 
-        dom.resFC.textContent = `${fmt2(FC)} kN`;
-        dom.resFCSub.textContent = `${forceSense(FC)} \u2022 \u03b4C = ${fmt3(dC)} mm`;
+        dom.resFC.innerHTML = String.raw`$${fmt2(FC)}\text{ kN}$`;
+        dom.resFCSub.innerHTML = String.raw`${forceSense(FC)} &bull; $\delta_C = ${fmt3(dC)}\text{ mm}$`;
 
-        dom.resFE.textContent = `${fmt2(FE)} kN`;
-        dom.resFESub.textContent = `${forceSense(FE)} \u2022 \u03b4E = ${fmt3(dE)} mm`;
+        dom.resFE.innerHTML = String.raw`$${fmt2(FE)}\text{ kN}$`;
+        dom.resFESub.innerHTML = String.raw`${forceSense(FE)} &bull; $\delta_E = ${fmt3(dE)}\text{ mm}$`;
 
         const momentTermText = a >= 0
           ? String.raw`-F_A(${fmt2(s)}\text{ m}) + (${fmt2(P)}\text{ kN})(${fmt2(a)}\text{ m}) + F_E(${fmt2(s)}\text{ m}) = 0`
@@ -1627,7 +1667,8 @@
 
       function showTooltipFor(el, clientX, clientY) {
         const info = getElementInfo(el.dataset.key);
-        dom.schematicTooltip.innerHTML = `<strong>${info.title}</strong><br>${info.text}`;
+        dom.schematicTooltip.innerHTML = `<strong>${info.title}</strong><br>${info.html}`;
+        renderMath(dom.schematicTooltip);
         dom.schematicTooltip.classList.add("visible");
         positionTooltip(clientX, clientY);
       }
