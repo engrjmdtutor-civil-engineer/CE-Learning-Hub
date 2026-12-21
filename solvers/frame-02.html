@@ -25,185 +25,189 @@
     crossorigin="anonymous"
   />
 
-
   <link rel="stylesheet" href="solverstyles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-group">
-        <span class="brand-pill">ENGR. JMD</span>
-        <div>
+        <span class="brand-badge">ENGR. JMD</span>
+        <span class="topic-pill">Statics &bull; Analysis of Frames</span>
+        <div class="header-titles">
           <h1>Analysis of Frames: Member &amp; Support Force Components</h1>
-          <p class="header-meta">Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
       <div class="header-actions">
         <button type="button" id="backBtn" class="back-btn" aria-label="Go back to previous page">
-          &larr; Back
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
         </button>
-        <span class="course-pill">Statics</span>
       </div>
     </div>
   </header>
 
-  <main class="page-main">
+  <main class="page-shell">
     <section class="solver-card" aria-labelledby="solver-heading">
       <div class="solver-header">
         <div>
           <h2 id="solver-heading">Frame Equilibrium &amp; Individual Member Forces</h2>
           <span class="source-tag">Lecture Example &mdash; Analysis of Frames</span>
         </div>
-        <div class="convention-note">
-          SI Units ($\text{N}, \text{m}$) &bull; $+x \rightarrow$, $+y \uparrow$, $+M \circlearrowleft$
-        </div>
+        <span class="convention-tag">SI Units ($\text{N}, \text{m}$) &bull; $+x \rightarrow$, $+y \uparrow$, $+M \circlearrowleft$</span>
       </div>
+      <p class="problem-statement">
+        Determine the support reactions at pin $E$ and roller $F$, together with the pin force components acting on members $ABE$ and $BCD$ for a frame loaded by a downward force $P$ at offset $x_P$ from $A$.
+      </p>
 
-      <div class="upper-grid">
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
         <!-- Frame Schematic Diagram -->
-        <figure class="diagram-panel">
-          <div class="diagram-toolbar">
-            <span>Interactive Schematic (Auto-Scaled)</span>
-            <span class="diagram-hint">Select any joint, member, or load</span>
+        <figure class="schematic-card">
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Interactive Schematic (Auto-Scaled)</h3>
+              <p class="diagram-caption">Select any joint, member, or load to inspect its equilibrium role.</p>
+            </div>
           </div>
 
-          <svg
-            id="frame-diagram-svg"
-            viewBox="0 0 460 282"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Interactive frame with vertical member ABE pinned at E, inclined member ACF on a roller at F, horizontal member BCD pinned at B and C, and downward load P."
-          >
-            <defs>
-              <pattern id="datumHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.3" />
-              </pattern>
-              <linearGradient id="steelBeamGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#e0f2fe" />
-                <stop offset="55%" stop-color="#93c5fd" />
-                <stop offset="100%" stop-color="#3b82f6" />
-              </linearGradient>
-              <linearGradient id="braceSteelGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#eff6ff" />
-                <stop offset="50%" stop-color="#60a5fa" />
-                <stop offset="100%" stop-color="#1e3a8a" />
-              </linearGradient>
-              <radialGradient id="pinGoldGrad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#fef08a" />
-                <stop offset="65%" stop-color="#facc15" />
-                <stop offset="100%" stop-color="#ca8a04" />
-              </radialGradient>
-              <radialGradient id="rollerGrad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="65%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#475569" />
-              </radialGradient>
-              <filter id="softDrop" x="-15%" y="-15%" width="130%" height="130%">
-                <feDropShadow dx="1.5" dy="2" stdDeviation="1.8" flood-color="#0a192f" flood-opacity="0.16" />
-              </filter>
-            </defs>
+          <div class="svg-viewport" id="svgViewport">
+            <svg
+              id="frame-diagram-svg"
+              viewBox="0 0 460 282"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Interactive frame with vertical member ABE pinned at E, inclined member ACF on a roller at F, horizontal member BCD pinned at B and C, and downward load P."
+            >
+              <defs>
+                <pattern id="datumHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.3" />
+                </pattern>
+                <linearGradient id="steelBeamGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e0f2fe" />
+                  <stop offset="55%" stop-color="#93c5fd" />
+                  <stop offset="100%" stop-color="#3b82f6" />
+                </linearGradient>
+                <linearGradient id="braceSteelGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#eff6ff" />
+                  <stop offset="50%" stop-color="#60a5fa" />
+                  <stop offset="100%" stop-color="#1e3a8a" />
+                </linearGradient>
+                <radialGradient id="pinGoldGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="65%" stop-color="#facc15" />
+                  <stop offset="100%" stop-color="#ca8a04" />
+                </radialGradient>
+                <radialGradient id="rollerGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="65%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#475569" />
+                </radialGradient>
+                <filter id="softDrop" x="-15%" y="-15%" width="130%" height="130%">
+                  <feDropShadow dx="1.5" dy="2" stdDeviation="1.8" flood-color="#0a192f" flood-opacity="0.16" />
+                </filter>
+              </defs>
 
-            <!-- Coordinate Axes (+x, +y) -->
-            <line x1="16" y1="44" x2="48" y2="44" stroke="#164687" stroke-width="2" stroke-linecap="round" />
-            <polygon points="52,44 44,40 44,48" fill="#164687" />
-            <text x="56" y="48" font-size="11.5" font-weight="800" fill="#164687">+x</text>
+              <!-- Coordinate Axes (+x, +y) -->
+              <line x1="16" y1="44" x2="48" y2="44" stroke="#164687" stroke-width="2" stroke-linecap="round" />
+              <polygon points="52,44 44,40 44,48" fill="#164687" />
+              <text x="56" y="48" font-size="11.5" font-weight="800" fill="#164687">+x</text>
 
-            <line x1="16" y1="44" x2="16" y2="14" stroke="#164687" stroke-width="2" stroke-linecap="round" />
-            <polygon points="16,10 12,18 20,18" fill="#164687" />
-            <text x="22" y="18" font-size="11.5" font-weight="800" fill="#164687">+y</text>
+              <line x1="16" y1="44" x2="16" y2="14" stroke="#164687" stroke-width="2" stroke-linecap="round" />
+              <polygon points="16,10 12,18 20,18" fill="#164687" />
+              <text x="22" y="18" font-size="11.5" font-weight="800" fill="#164687">+y</text>
 
-            <!-- Ground Datum Track (Roller F slides along this datum as ACF moves) -->
-            <line x1="94" y1="222" x2="416" y2="222" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+              <!-- Ground Datum Track (Roller F slides along this datum as ACF moves) -->
+              <line x1="94" y1="222" x2="416" y2="222" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
 
-            <!-- Pin Support at E (Bottom Left, Anchored Datum) -->
-            <g id="part-supportE" class="interactive-part" tabindex="0" role="button" aria-label="Pin support at E" filter="url(#softDrop)">
-              <ellipse id="svg-e-shadow" cx="122" cy="229" rx="22" ry="3.5" fill="#0a192f" opacity="0.18" />
-              <polygon id="svg-e-tri" points="122,202 110,222 134,222" fill="#0a192f" />
-              <circle cx="122" cy="206" r="2.6" fill="#facc15" />
-              <rect id="svg-e-base" x="104" y="222" width="36" height="6" rx="1" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1" />
-              <rect id="svg-e-hatch" x="100" y="228" width="44" height="6" rx="1" fill="url(#datumHatch)" opacity="0.85" />
-              <text id="svg-e-label" x="108" y="218" font-size="11.5" font-weight="800" fill="#0a192f">E</text>
-            </g>
+              <!-- Pin Support at E (Bottom Left, Anchored Datum) -->
+              <g id="part-supportE" class="interactive-part" tabindex="0" role="button" aria-label="Pin support at E" filter="url(#softDrop)">
+                <ellipse id="svg-e-shadow" cx="122" cy="229" rx="22" ry="3.5" fill="#0a192f" opacity="0.18" />
+                <polygon id="svg-e-tri" points="122,202 110,222 134,222" fill="#0a192f" />
+                <circle cx="122" cy="206" r="2.6" fill="#facc15" />
+                <rect id="svg-e-base" x="104" y="222" width="36" height="6" rx="1" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1" />
+                <rect id="svg-e-hatch" x="100" y="228" width="44" height="6" rx="1" fill="url(#datumHatch)" opacity="0.85" />
+                <text id="svg-e-label" x="108" y="218" font-size="11.5" font-weight="800" fill="#0a192f">E</text>
+              </g>
 
-            <!-- Roller Support at F (Bottom Right, Dynamically Slides with Member ACF) -->
-            <g id="part-supportF" class="interactive-part" tabindex="0" role="button" aria-label="Roller support at F" filter="url(#softDrop)">
-              <ellipse id="svg-f-shadow" cx="338" cy="229" rx="22" ry="3.5" fill="#0a192f" opacity="0.18" />
-              <polygon id="svg-f-tri" points="338,202 326,216 350,216" fill="#0a192f" />
-              <circle id="svg-f-r1" cx="332" cy="219" r="3" fill="url(#rollerGrad)" stroke="#0a192f" stroke-width="1" />
-              <circle id="svg-f-r2" cx="344" cy="219" r="3" fill="url(#rollerGrad)" stroke="#0a192f" stroke-width="1" />
-              <rect id="svg-f-base" x="320" y="222" width="36" height="6" rx="1" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1" />
-              <rect id="svg-f-hatch" x="316" y="228" width="44" height="6" rx="1" fill="url(#datumHatch)" opacity="0.85" />
-              <text id="svg-f-label" x="348" y="214" font-size="11.5" font-weight="800" fill="#0a192f">F</text>
-            </g>
+              <!-- Roller Support at F (Bottom Right, Dynamically Slides with Member ACF) -->
+              <g id="part-supportF" class="interactive-part" tabindex="0" role="button" aria-label="Roller support at F" filter="url(#softDrop)">
+                <ellipse id="svg-f-shadow" cx="338" cy="229" rx="22" ry="3.5" fill="#0a192f" opacity="0.18" />
+                <polygon id="svg-f-tri" points="338,202 326,216 350,216" fill="#0a192f" />
+                <circle id="svg-f-r1" cx="332" cy="219" r="3" fill="url(#rollerGrad)" stroke="#0a192f" stroke-width="1" />
+                <circle id="svg-f-r2" cx="344" cy="219" r="3" fill="url(#rollerGrad)" stroke="#0a192f" stroke-width="1" />
+                <rect id="svg-f-base" x="320" y="222" width="36" height="6" rx="1" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1" />
+                <rect id="svg-f-hatch" x="316" y="228" width="44" height="6" rx="1" fill="url(#datumHatch)" opacity="0.85" />
+                <text id="svg-f-label" x="348" y="214" font-size="11.5" font-weight="800" fill="#0a192f">F</text>
+              </g>
 
-            <!-- Vertical Member ABE -->
-            <g id="part-memberABE" class="interactive-part" tabindex="0" role="button" aria-label="Vertical member ABE">
-              <line id="svg-abe-shadow" x1="124" y1="44" x2="124" y2="204" stroke="#0a192f" stroke-opacity="0.14" stroke-width="8" stroke-linecap="round" />
-              <line id="svg-abe-dark" x1="122" y1="42" x2="122" y2="202" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
-              <line id="svg-abe-light" x1="122" y1="42" x2="122" y2="202" stroke="url(#steelBeamGrad)" stroke-width="3.6" stroke-linecap="round" />
-            </g>
+              <!-- Vertical Member ABE -->
+              <g id="part-memberABE" class="interactive-part" tabindex="0" role="button" aria-label="Vertical member ABE">
+                <line id="svg-abe-shadow" x1="124" y1="44" x2="124" y2="204" stroke="#0a192f" stroke-opacity="0.14" stroke-width="8" stroke-linecap="round" />
+                <line id="svg-abe-dark" x1="122" y1="42" x2="122" y2="202" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
+                <line id="svg-abe-light" x1="122" y1="42" x2="122" y2="202" stroke="url(#steelBeamGrad)" stroke-width="3.6" stroke-linecap="round" />
+              </g>
 
-            <!-- Inclined Member ACF (Moves dynamically through A, C, and F) -->
-            <g id="part-memberACF" class="interactive-part" tabindex="0" role="button" aria-label="Inclined member ACF">
-              <line id="svg-acf-shadow" x1="124" y1="44" x2="340" y2="204" stroke="#0a192f" stroke-opacity="0.14" stroke-width="8" stroke-linecap="round" />
-              <line id="svg-acf-dark" x1="122" y1="42" x2="338" y2="202" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
-              <line id="svg-acf-light" x1="122" y1="42" x2="338" y2="202" stroke="url(#braceSteelGrad)" stroke-width="3.6" stroke-linecap="round" />
-            </g>
+              <!-- Inclined Member ACF (Moves dynamically through A, C, and F) -->
+              <g id="part-memberACF" class="interactive-part" tabindex="0" role="button" aria-label="Inclined member ACF">
+                <line id="svg-acf-shadow" x1="124" y1="44" x2="340" y2="204" stroke="#0a192f" stroke-opacity="0.14" stroke-width="8" stroke-linecap="round" />
+                <line id="svg-acf-dark" x1="122" y1="42" x2="338" y2="202" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
+                <line id="svg-acf-light" x1="122" y1="42" x2="338" y2="202" stroke="url(#braceSteelGrad)" stroke-width="3.6" stroke-linecap="round" />
+              </g>
 
-            <!-- Horizontal Member BCD -->
-            <g id="part-memberBCD" class="interactive-part" tabindex="0" role="button" aria-label="Horizontal member BCD">
-              <line id="svg-bcd-shadow" x1="124" y1="124" x2="286" y2="124" stroke="#0a192f" stroke-opacity="0.14" stroke-width="8" stroke-linecap="round" />
-              <line id="svg-bcd-dark" x1="122" y1="122" x2="284" y2="122" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
-              <line id="svg-bcd-light" x1="122" y1="122" x2="284" y2="122" stroke="url(#steelBeamGrad)" stroke-width="3.6" stroke-linecap="round" />
-            </g>
+              <!-- Horizontal Member BCD -->
+              <g id="part-memberBCD" class="interactive-part" tabindex="0" role="button" aria-label="Horizontal member BCD">
+                <line id="svg-bcd-shadow" x1="124" y1="124" x2="286" y2="124" stroke="#0a192f" stroke-opacity="0.14" stroke-width="8" stroke-linecap="round" />
+                <line id="svg-bcd-dark" x1="122" y1="122" x2="284" y2="122" stroke="#0a192f" stroke-width="7.5" stroke-linecap="round" />
+                <line id="svg-bcd-light" x1="122" y1="122" x2="284" y2="122" stroke="url(#steelBeamGrad)" stroke-width="3.6" stroke-linecap="round" />
+              </g>
 
-            <!-- Joints A, B, C, D -->
-            <g id="part-pinA" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint A">
-              <circle id="svg-a-pin" cx="122" cy="42" r="4.8" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
-              <text id="svg-a-label" x="110" y="38" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
-            </g>
+              <!-- Joints A, B, C, D -->
+              <g id="part-pinA" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint A">
+                <circle id="svg-a-pin" cx="122" cy="42" r="4.8" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
+                <text id="svg-a-label" x="110" y="38" font-size="11.5" font-weight="800" fill="#0a192f">A</text>
+              </g>
 
-            <g id="part-pinB" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint B">
-              <circle id="svg-b-pin" cx="122" cy="122" r="4.8" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
-              <text id="svg-b-label" x="131" y="136" font-size="11.5" font-weight="800" fill="#0a192f">B</text>
-            </g>
+              <g id="part-pinB" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint B">
+                <circle id="svg-b-pin" cx="122" cy="122" r="4.8" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
+                <text id="svg-b-label" x="131" y="136" font-size="11.5" font-weight="800" fill="#0a192f">B</text>
+              </g>
 
-            <g id="part-pinC" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint C">
-              <circle id="svg-c-pin" cx="230" cy="122" r="4.8" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
-              <text id="svg-c-label" x="234" y="112" font-size="11.5" font-weight="800" fill="#0a192f">C</text>
-            </g>
+              <g id="part-pinC" class="interactive-part" tabindex="0" role="button" aria-label="Pin joint C">
+                <circle id="svg-c-pin" cx="230" cy="122" r="4.8" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="2" />
+                <text id="svg-c-label" x="234" y="112" font-size="11.5" font-weight="800" fill="#0a192f">C</text>
+              </g>
 
-            <g id="part-pointD" class="interactive-part" tabindex="0" role="button" aria-label="Load application point D">
-              <circle id="svg-d-pin" cx="284" cy="122" r="4" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="1.8" />
-              <text id="svg-d-label" x="292" y="126" font-size="11.5" font-weight="800" fill="#0a192f">D</text>
-            </g>
+              <g id="part-pointD" class="interactive-part" tabindex="0" role="button" aria-label="Load application point D">
+                <circle id="svg-d-pin" cx="284" cy="122" r="4" fill="url(#pinGoldGrad)" stroke="#0a192f" stroke-width="1.8" />
+                <text id="svg-d-label" x="292" y="126" font-size="11.5" font-weight="800" fill="#0a192f">D</text>
+              </g>
 
-            <!-- Applied Load P -->
-            <g id="part-loadP" class="interactive-part" tabindex="0" role="button" aria-label="Applied load P">
-              <line id="svg-p-arrow" x1="284" y1="54" x2="284" y2="112" stroke="#991b1b" stroke-width="3" stroke-linecap="round" />
-              <polygon id="svg-p-head" points="284,118 278,107 290,107" fill="#991b1b" />
-              <rect id="svg-p-rect" x="243" y="32" width="82" height="19" rx="5" fill="#0a192f" />
-              <text id="svg-p-label" x="284" y="45" font-size="10.5" font-weight="700" fill="#facc15" text-anchor="middle">P = 2400 N</text>
-            </g>
+              <!-- Applied Load P -->
+              <g id="part-loadP" class="interactive-part" tabindex="0" role="button" aria-label="Applied load P">
+                <line id="svg-p-arrow" x1="284" y1="54" x2="284" y2="112" stroke="#991b1b" stroke-width="3" stroke-linecap="round" />
+                <polygon id="svg-p-head" points="284,118 278,107 290,107" fill="#991b1b" />
+                <rect id="svg-p-rect" x="243" y="32" width="82" height="19" rx="5" fill="#0a192f" />
+                <text id="svg-p-label" x="284" y="45" font-size="10.5" font-weight="700" fill="#facc15" text-anchor="middle">P = 2400 N</text>
+              </g>
 
-            <!-- Left Vertical Dimensions: h1 (A to B) and h2 (B to E) -->
-            <line id="svg-vdim-line" x1="86" y1="42" x2="86" y2="202" stroke="#334155" stroke-width="1.2" />
-            <line x1="82" y1="42" x2="90" y2="42" stroke="#334155" stroke-width="1.2" />
-            <line id="svg-vdim-b" x1="82" y1="122" x2="90" y2="122" stroke="#334155" stroke-width="1.2" />
-            <line id="svg-vdim-e" x1="82" y1="202" x2="90" y2="202" stroke="#334155" stroke-width="1.2" />
-            <text id="svg-h1-label" x="79" y="86" font-size="10" font-weight="700" fill="#1e293b" text-anchor="end">2.7 m</text>
-            <text id="svg-h2-label" x="79" y="166" font-size="10" font-weight="700" fill="#1e293b" text-anchor="end">2.7 m</text>
+              <!-- Left Vertical Dimensions: h1 (A to B) and h2 (B to E) -->
+              <line id="svg-vdim-line" x1="86" y1="42" x2="86" y2="202" stroke="#334155" stroke-width="1.2" />
+              <line x1="82" y1="42" x2="90" y2="42" stroke="#334155" stroke-width="1.2" />
+              <line id="svg-vdim-b" x1="82" y1="122" x2="90" y2="122" stroke="#334155" stroke-width="1.2" />
+              <line id="svg-vdim-e" x1="82" y1="202" x2="90" y2="202" stroke="#334155" stroke-width="1.2" />
+              <text id="svg-h1-label" x="79" y="86" font-size="10" font-weight="700" fill="#1e293b" text-anchor="end">2.7 m</text>
+              <text id="svg-h2-label" x="79" y="166" font-size="10" font-weight="700" fill="#1e293b" text-anchor="end">2.7 m</text>
 
-            <!-- Bottom Span Dimension L_EF -->
-            <line id="svg-hdim-line" x1="122" y1="256" x2="338" y2="256" stroke="#0a192f" stroke-width="1.4" />
-            <line id="svg-hdim-left" x1="122" y1="234" x2="122" y2="262" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
-            <line id="svg-hdim-right" x1="338" y1="234" x2="338" y2="262" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
-            <text id="svg-lef-label" x="230" y="250" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">
-              Span E to F = 4.8 m
-            </text>
-          </svg>
+              <!-- Bottom Span Dimension L_EF -->
+              <line id="svg-hdim-line" x1="122" y1="256" x2="338" y2="256" stroke="#0a192f" stroke-width="1.4" />
+              <line id="svg-hdim-left" x1="122" y1="234" x2="122" y2="262" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
+              <line id="svg-hdim-right" x1="338" y1="234" x2="338" y2="262" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="3,2" />
+              <text id="svg-lef-label" x="230" y="250" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">
+                Span E to F = 4.8 m
+              </text>
+            </svg>
+          </div>
 
-          <div id="diagram-readout" class="diagram-readout" role="status" aria-live="polite">
+          <div id="diagram-readout" class="schematic-callout" role="status" aria-live="polite">
             Click or focus any joint, support, member, or load to view its equilibrium role.
           </div>
 
@@ -213,89 +217,97 @@
         </figure>
 
         <!-- Live Numeric Inputs -->
-        <div class="inputs-panel">
+        <div class="controls-panel" id="controlsPanel">
           <div>
-            <p class="panel-label">Loads &amp; Geometry</p>
-            <div class="input-grid">
-              <label class="field" for="input-P">
-                <span>Applied Load ($P$)</span>
-                <span class="input-box">
+            <div class="section-kicker">Loads &amp; Geometry</div>
+            <div class="inputs-grid">
+              <div class="field">
+                <label for="input-P">Applied Load ($P$)</label>
+                <div class="input-box">
                   <input type="number" id="input-P" value="2400" min="0" step="50" inputmode="decimal" />
                   <span class="unit-tag">N</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="input-h1">
-                <span>Height $A$ to $B$ ($h_1$)</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="input-h1">Height $A$ to $B$ ($h_1$)</label>
+                <div class="input-box">
                   <input type="number" id="input-h1" value="2.7" min="0.1" step="0.1" inputmode="decimal" />
                   <span class="unit-tag">m</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="input-h2">
-                <span>Height $B$ to $E$ ($h_2$)</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="input-h2">Height $B$ to $E$ ($h_2$)</label>
+                <div class="input-box">
                   <input type="number" id="input-h2" value="2.7" min="0.1" step="0.1" inputmode="decimal" />
                   <span class="unit-tag">m</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="input-xP">
-                <span>Load Offset from $A$ ($x_P$)</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="input-xP">Load Offset from $A$ ($x_P$)</label>
+                <div class="input-box">
                   <input type="number" id="input-xP" value="3.6" min="0" step="0.1" inputmode="decimal" />
                   <span class="unit-tag">m</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="input-xBC">
-                <span>Horizontal $B$ to $C$ ($x_{BC}$)</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="input-xBC">Horizontal $B$ to $C$ ($x_{BC}$)</label>
+                <div class="input-box">
                   <input type="number" id="input-xBC" value="2.4" min="0.1" step="0.1" inputmode="decimal" />
                   <span class="unit-tag">m</span>
-                </span>
-              </label>
+                </div>
+              </div>
 
-              <label class="field" for="input-L">
-                <span>Span $E$ to $F$ ($L$)</span>
-                <span class="input-box">
+              <div class="field">
+                <label for="input-L">Span $E$ to $F$ ($L$)</label>
+                <div class="input-box">
                   <input type="number" id="input-L" value="4.8" min="0.2" step="0.1" inputmode="decimal" />
                   <span class="unit-tag">m</span>
-                </span>
-              </label>
+                </div>
+              </div>
             </div>
           </div>
 
-          <p class="helper-summary" id="frame-summary"></p>
-          <p class="error-banner" id="error-msg" role="alert"></p>
+          <div class="validation-box" id="error-msg" role="alert"></div>
+
+          <div class="summary-callout">
+            <strong>Live Equilibrium Summary:</strong>
+            <p class="helper-summary" id="frame-summary"></p>
+          </div>
         </div>
-      </div>
+      </section>
 
       <!-- Step-by-Step Calculation & Final Result Cards -->
-      <div class="results-panel" aria-live="polite">
-        <h3>Step-by-Step Equilibrium Solution</h3>
+      <section class="results-panel" aria-labelledby="resultsHeading" aria-live="polite">
+        <div class="results-header">
+          <h3 id="resultsHeading">Step-by-Step Equilibrium Solution</h3>
+          <span class="results-sub">Overall Frame, Member FBD &amp; Compatibility Check</span>
+        </div>
+
         <ol class="steps-list" id="steps-list"></ol>
 
-        <div class="results-grid">
-          <div class="result-card">
-            <span>Pin $B$ on $ABE$ ($B_x, B_y$)</span>
-            <strong id="res-B">$0.00\,\text{N},\; 1{,}200.00\,\text{N}\;\uparrow$</strong>
+        <div class="final-grid" aria-label="Pin and support equilibrium outputs">
+          <div class="result-box">
+            <span class="result-label">Pin $B$ on $ABE$ ($B_x, B_y$)</span>
+            <strong class="result-value" id="res-B">$0.00\,\text{N},\; 1{,}200.00\,\text{N}\;\uparrow$</strong>
           </div>
-          <div class="result-card">
-            <span>Pin $C$ on $BCD$ ($C_x, C_y$)</span>
-            <strong id="res-C">$0.00\,\text{N},\; 3{,}600.00\,\text{N}\;\uparrow$</strong>
+          <div class="result-box">
+            <span class="result-label">Pin $C$ on $BCD$ ($C_x, C_y$)</span>
+            <strong class="result-value" id="res-C">$0.00\,\text{N},\; 3{,}600.00\,\text{N}\;\uparrow$</strong>
           </div>
-          <div class="result-card">
-            <span>Pin $A$ on $ABE$ ($A_x, A_y$)</span>
-            <strong id="res-A">$0.00\,\text{N},\; 1{,}800.00\,\text{N}\;\downarrow$</strong>
+          <div class="result-box">
+            <span class="result-label">Pin $A$ on $ABE$ ($A_x, A_y$)</span>
+            <strong class="result-value" id="res-A">$0.00\,\text{N},\; 1{,}800.00\,\text{N}\;\downarrow$</strong>
           </div>
-          <div class="result-card">
-            <span>Supports $E_y$ &amp; Roller $F$</span>
-            <strong id="res-EF">$600.00\,\text{N}\;\uparrow,\; 1{,}800.00\,\text{N}\;\uparrow$</strong>
+          <div class="result-box">
+            <span class="result-label">Supports $E_y$ &amp; Roller $F$</span>
+            <strong class="result-value" id="res-EF">$600.00\,\text{N}\;\uparrow,\; 1{,}800.00\,\text{N}\;\uparrow$</strong>
           </div>
         </div>
-      </div>
+      </section>
     </section>
   </main>
 
@@ -351,14 +363,26 @@
 
       function buildStepItem(badgeText, latexContent, isAlt = false) {
         const li = document.createElement("li");
+        li.className = "step-card";
+
+        const head = document.createElement("div");
+        head.className = "step-head";
+
         const badge = document.createElement("span");
-        badge.className = isAlt ? "step-badge step-badge--alt" : "step-badge";
+        badge.className = isAlt ? "step-badge step-badge--yellow" : "step-badge";
         badge.textContent = badgeText;
 
-        const textSpan = document.createElement("span");
-        textSpan.textContent = latexContent;
+        const title = document.createElement("span");
+        title.className = "step-title";
+        title.textContent = badgeText;
 
-        li.append(badge, textSpan);
+        head.append(badge, title);
+
+        const body = document.createElement("div");
+        body.className = "step-body";
+        body.textContent = latexContent;
+
+        li.append(head, body);
         return li;
       }
 
@@ -599,12 +623,12 @@
           buildStepItem(
             "Member BCD",
             String.raw`$\sum M_B = 0\;(\circlearrowleft +)$: $-${fmt(P, 0)}(${fmt(xP, 2)}) + C_y(${fmt(xBC, 2)}) = 0 \implies C_y = ${forceText(Cy, "\\uparrow", "\\downarrow")}$ on $BCD$; $\sum M_C = 0$: $-B_{y,BCD}(${fmt(xBC, 2)}) - ${fmt(P, 0)}(${fmt(xP - xBC, 2)}) = 0 \implies B_{y,BCD} = ${forceText(By_BCD, "\\uparrow", "\\downarrow")}$ on $BCD$ ($B_{y,ABE} = ${forceText(By_ABE, "\\uparrow", "\\downarrow")}$ on $ABE$).`,
-            false
+            true
           ),
           buildStepItem(
             "Member ABE",
             String.raw`With $E_x = 0\,\text{N}$, $\sum M_A = 0 \implies B_x = 0.00\,\text{N}$, $\sum F_x = 0 \implies A_x = C_x = 0.00\,\text{N}$; $\sum F_y = 0\;(\uparrow +)$: $A_{y,ABE} + ${fmtComma(By_ABE)} + ${fmtComma(Ey)} = 0 \implies A_{y,ABE} = ${forceText(Ay_ABE, "\\uparrow", "\\downarrow")}$ on $ABE$.`,
-            true
+            false
           ),
           buildStepItem(
             "Check — ACF",
