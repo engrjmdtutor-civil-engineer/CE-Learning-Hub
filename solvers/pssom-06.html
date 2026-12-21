@@ -3,144 +3,283 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
   <title>Average Normal &amp; Shear Stress in Inclined Timber Joint — ENGR. JMD</title>
   <link
     rel="icon"
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Cpath d='M12 48h40v6H12z' fill='%2394a3b8'/%3E%3Cpath d='M22 48V34h12l14-20 8 5-14 21v8z' fill='%23facc15'/%3E%3Cpath d='M48 11l6 4' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
   />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <link rel="stylesheet" href="solverstyles.css" />
+  <style>
+    /* One-off layout/interaction helpers not guaranteed in shared solverstyles.css */
+    .schematic-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+    .schematic-title-group h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+    .legend-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .zoom-controls {
+      display: inline-flex;
+      gap: 0.35rem;
+    }
+    .svg-viewport {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      touch-action: none;
+      cursor: grab;
+    }
+    .svg-viewport.is-panning {
+      cursor: grabbing;
+    }
+    .svg-viewport svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .schematic-tooltip {
+      position: absolute;
+      z-index: 5;
+      pointer-events: none;
+      max-width: 280px;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: #f8fafc;
+      background: rgba(10, 25, 47, 0.94);
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+    .schematic-tooltip.is-visible {
+      opacity: 1;
+    }
+    .layer-hidden {
+      display: none;
+    }
+    .svg-interactive {
+      cursor: pointer;
+      outline: none;
+    }
+    .svg-interactive:focus-visible {
+      filter: drop-shadow(0 0 4px #facc15);
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .step-title {
+      font-weight: 700;
+    }
+    .results-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-note {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.82rem;
+      color: #475569;
+    }
+    .swatch {
+      display: inline-block;
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 999px;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+    .swatch-amber { background: #eab308; }
+    .swatch-navy { background: #1e56a0; }
+    .swatch-slate { background: #475569; }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <div class="header-left">
+      <div class="brand-group">
         <span class="brand-badge">ENGR. JMD</span>
-        <div class="title-block">
+        <span class="topic-pill">Strength of Materials</span>
+        <div class="header-titles">
           <h1>Average Normal &amp; Shear Stress in Inclined Timber Joint</h1>
-          <p>Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
         </div>
       </div>
-      <div class="header-right">
-        <a href="../index.html#view-calculators" id="backLink" class="back-btn">&larr; Back</a>
-        <span class="subject-pill">Strength of Materials</span>
+      <div class="header-actions">
+        <button type="button" class="back-btn" id="backButton">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="main-wrap">
+  <main class="page-shell">
     <section class="solver-card" aria-labelledby="solverCardTitle">
-      <div class="card-topbar">
-        <div class="card-title-group">
+      <div class="solver-header">
+        <div>
           <h2 id="solverCardTitle">Notched Timber Joint Bearing &amp; Shear Stress</h2>
-          <span class="source-pill">Lecture Example &mdash; Average Normal &amp; Shear Stress</span>
+          <span class="source-tag">Lecture Example &bull; Average Normal &amp; Shear Stress</span>
         </div>
-        <span class="units-badge">US Customary (lb, in., psi) &bull; +x &rarr;, +y &uarr;</span>
+        <span class="convention-tag">US Customary (lb, in., psi) &bull; +x &rarr;, +y &uarr;</span>
       </div>
 
-      <div class="upper-grid">
+      <p class="problem-statement">
+        An inclined timber strut presses against a notched horizontal member under compressive force $P = 600\text{ lb}$ along a $3:4:5$ slope. Given member width $b = 1.5\text{ in.}$, notch depth $h_{AB} = 1.0\text{ in.}$, seat length $L_{BC} = 2.0\text{ in.}$, and shear plane length $L_{DB} = 3.0\text{ in.}$, determine the average bearing stresses on faces $AB$ and $BC$ and the average shear stress along plane $DB$.
+      </p>
+
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
         <figure class="schematic-card">
-          <div class="schematic-head">
-            <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
-            <span class="schematic-hint">Click any plane, strut, or load to inspect</span>
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Interactive Schematic (Scales with Geometry)</h3>
+              <p class="diagram-caption">Hover for live stresses, click or focus a part to inspect, drag to pan, scroll to zoom.</p>
+            </div>
+            <button type="button" class="preset-btn" id="resetSelectionBtn">Reset View</button>
           </div>
 
-          <div class="part-pills" role="group" aria-label="Inspect Schematic Elements">
-            <button type="button" class="part-pill is-selected" aria-pressed="true" data-part="planeAB">Face AB</button>
-            <button type="button" class="part-pill" aria-pressed="false" data-part="planeBC">Face BC</button>
-            <button type="button" class="part-pill" aria-pressed="false" data-part="planeDB">Shear DB</button>
-            <button type="button" class="part-pill" aria-pressed="false" data-part="strutMember">Inclined Strut</button>
-            <button type="button" class="part-pill" aria-pressed="false" data-part="loadP">Load P</button>
+          <div class="legend-toolbar" role="toolbar" aria-label="Schematic inspection, layers, and zoom controls">
+            <div class="preset-row" role="group" aria-label="Inspect Schematic Elements">
+              <button type="button" class="preset-btn is-selected is-active" aria-pressed="true" data-part="planeAB">Face AB</button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-part="planeBC">Face BC</button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-part="planeDB">Shear DB</button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-part="strutMember">Inclined Strut</button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-part="loadP">Load P</button>
+            </div>
+
+            <div class="preset-row" role="group" aria-label="Diagram layers">
+              <button type="button" class="preset-btn is-active" data-layer="svgAssembly" aria-controls="svgAssembly" aria-pressed="true">
+                <span class="swatch swatch-slate"></span>Timber
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="svgHotspots" aria-controls="svgHotspots" aria-pressed="true">
+                <span class="swatch swatch-amber"></span>Planes
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="svgAnnotations" aria-controls="svgAnnotations" aria-pressed="true">
+                <span class="swatch swatch-navy"></span>Callouts
+              </button>
+            </div>
+
+            <div class="zoom-controls">
+              <button type="button" class="preset-btn" id="zoomOutBtn" aria-label="Zoom out">&minus;</button>
+              <button type="button" class="preset-btn" id="zoomResetBtn" aria-label="Reset zoom">100%</button>
+              <button type="button" class="preset-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+            </div>
           </div>
 
-          <svg
-            id="jointSvg"
-            viewBox="0 -25 500 375"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Isometric timber notched joint with an inclined member pressing against vertical bearing face AB, horizontal bearing face BC, and horizontal shear plane DB."
-          >
-            <defs>
-              <linearGradient id="studioBg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f8fafc" />
-                <stop offset="100%" stop-color="#eef2f6" />
-              </linearGradient>
-              <radialGradient id="timberFloorShadow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#0f172a" stop-opacity="0.24" />
-                <stop offset="65%" stop-color="#0f172a" stop-opacity="0.08" />
-                <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
-              </radialGradient>
-              <linearGradient id="woodTop" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#e5be91" />
-                <stop offset="55%" stop-color="#cfa06b" />
-                <stop offset="100%" stop-color="#b8844c" />
-              </linearGradient>
-              <linearGradient id="woodFront" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#be864f" />
-                <stop offset="52%" stop-color="#9e6734" />
-                <stop offset="100%" stop-color="#7c4c21" />
-              </linearGradient>
-              <linearGradient id="woodEnd" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#a8723d" />
-                <stop offset="100%" stop-color="#6e4119" />
-              </linearGradient>
-              <linearGradient id="strutFront" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ecc89d" />
-                <stop offset="55%" stop-color="#c9945c" />
-                <stop offset="100%" stop-color="#a66f39" />
-              </linearGradient>
-              <linearGradient id="strutSide" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#be864f" />
-                <stop offset="100%" stop-color="#875425" />
-              </linearGradient>
-              <linearGradient id="strutTopCap" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#f2d6b3" />
-                <stop offset="100%" stop-color="#d4a46d" />
-              </linearGradient>
-              <linearGradient id="steelForceGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ef4444" />
-                <stop offset="100%" stop-color="#991b1b" />
-              </linearGradient>
-              <pattern id="woodGrain" width="24" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
-                <path d="M0 2.5 Q6 1 12 2.5 T24 2.5" fill="none" stroke="#5d320e" stroke-width="0.65" stroke-opacity="0.28" />
-                <path d="M0 6.2 Q8 8 16 6.2 T24 6.2" fill="none" stroke="#4a2609" stroke-width="0.45" stroke-opacity="0.2" />
-                <path d="M0 9.1 Q12 8.2 24 9.1" fill="none" stroke="#fff3e0" stroke-width="0.4" stroke-opacity="0.16" />
-              </pattern>
-              <pattern id="endGrainRings" width="20" height="20" patternUnits="userSpaceOnUse">
-                <ellipse cx="10" cy="10" rx="8" ry="5" fill="none" stroke="#4a2609" stroke-width="0.55" stroke-opacity="0.32" />
-                <ellipse cx="10" cy="10" rx="4.5" ry="2.8" fill="none" stroke="#5d320e" stroke-width="0.45" stroke-opacity="0.24" />
-              </pattern>
-              <pattern id="shearHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#facc15" stroke-width="1.8" stroke-opacity="0.82" />
-              </pattern>
-              <filter id="softShadow" x="-12%" y="-12%" width="130%" height="130%">
-                <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.2" />
-              </filter>
-            </defs>
+          <div class="svg-viewport" id="svgViewport">
+            <div class="schematic-tooltip" id="schematicTooltip" role="tooltip" aria-hidden="true"></div>
+            <svg
+              id="jointSvg"
+              viewBox="0 -25 500 375"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Isometric timber notched joint with an inclined member pressing against vertical bearing face AB, horizontal bearing face BC, and horizontal shear plane DB."
+            >
+              <defs>
+                <linearGradient id="studioBg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="100%" stop-color="#eef2f6" />
+                </linearGradient>
+                <radialGradient id="timberFloorShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#0f172a" stop-opacity="0.24" />
+                  <stop offset="65%" stop-color="#0f172a" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="woodTop" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e5be91" />
+                  <stop offset="55%" stop-color="#cfa06b" />
+                  <stop offset="100%" stop-color="#b8844c" />
+                </linearGradient>
+                <linearGradient id="woodFront" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#be864f" />
+                  <stop offset="52%" stop-color="#9e6734" />
+                  <stop offset="100%" stop-color="#7c4c21" />
+                </linearGradient>
+                <linearGradient id="woodEnd" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#a8723d" />
+                  <stop offset="100%" stop-color="#6e4119" />
+                </linearGradient>
+                <linearGradient id="strutFront" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ecc89d" />
+                  <stop offset="55%" stop-color="#c9945c" />
+                  <stop offset="100%" stop-color="#a66f39" />
+                </linearGradient>
+                <linearGradient id="strutSide" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#be864f" />
+                  <stop offset="100%" stop-color="#875425" />
+                </linearGradient>
+                <linearGradient id="strutTopCap" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#f2d6b3" />
+                  <stop offset="100%" stop-color="#d4a46d" />
+                </linearGradient>
+                <linearGradient id="steelForceGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ef4444" />
+                  <stop offset="100%" stop-color="#991b1b" />
+                </linearGradient>
+                <pattern id="woodGrain" width="24" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+                  <path d="M0 2.5 Q6 1 12 2.5 T24 2.5" fill="none" stroke="#5d320e" stroke-width="0.65" stroke-opacity="0.28" />
+                  <path d="M0 6.2 Q8 8 16 6.2 T24 6.2" fill="none" stroke="#4a2609" stroke-width="0.45" stroke-opacity="0.2" />
+                  <path d="M0 9.1 Q12 8.2 24 9.1" fill="none" stroke="#fff3e0" stroke-width="0.4" stroke-opacity="0.16" />
+                </pattern>
+                <pattern id="endGrainRings" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <ellipse cx="10" cy="10" rx="8" ry="5" fill="none" stroke="#4a2609" stroke-width="0.55" stroke-opacity="0.32" />
+                  <ellipse cx="10" cy="10" rx="4.5" ry="2.8" fill="none" stroke="#5d320e" stroke-width="0.45" stroke-opacity="0.24" />
+                </pattern>
+                <pattern id="shearHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#facc15" stroke-width="1.8" stroke-opacity="0.82" />
+                </pattern>
+                <filter id="softShadow" x="-12%" y="-12%" width="130%" height="130%">
+                  <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.2" />
+                </filter>
+              </defs>
 
-            <rect x="0" y="-25" width="500" height="375" fill="url(#studioBg)" />
-            <ellipse cx="242" cy="316" rx="188" ry="18" fill="url(#timberFloorShadow)" />
+              <g id="panZoomGroup">
+                <rect x="0" y="-25" width="500" height="375" fill="url(#studioBg)" />
+                <ellipse cx="242" cy="316" rx="188" ry="18" fill="url(#timberFloorShadow)" />
 
-            <g aria-hidden="true">
-              <line x1="22" y1="42" x2="56" y2="42" stroke="#1e56a0" stroke-width="2" />
-              <polygon points="56,42 49,38.5 49,45.5" fill="#1e56a0" />
-              <text x="61" y="46" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
+                <g aria-hidden="true">
+                  <line x1="22" y1="42" x2="56" y2="42" stroke="#1e56a0" stroke-width="2" />
+                  <polygon points="56,42 49,38.5 49,45.5" fill="#1e56a0" />
+                  <text x="61" y="46" font-size="11" font-weight="700" fill="#1e56a0">+x</text>
 
-              <line x1="22" y1="42" x2="22" y2="12" stroke="#1e56a0" stroke-width="2" />
-              <polygon points="22,12 18.5,19 25.5,19" fill="#1e56a0" />
-              <text x="27" y="17" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
-            </g>
+                  <line x1="22" y1="42" x2="22" y2="12" stroke="#1e56a0" stroke-width="2" />
+                  <polygon points="22,12 18.5,19 25.5,19" fill="#1e56a0" />
+                  <text x="27" y="17" font-size="11" font-weight="700" fill="#1e56a0">+y</text>
+                </g>
 
-            <g id="svgAssembly" filter="url(#softShadow)"></g>
-            <g id="svgHotspots"></g>
-            <g id="svgAnnotations"></g>
-          </svg>
+                <g id="svgAssembly" filter="url(#softShadow)"></g>
+                <g id="svgHotspots"></g>
+                <g id="svgAnnotations"></g>
+              </g>
+            </svg>
+          </div>
 
-          <div id="schematicCallout" class="callout-strip" role="status" aria-live="polite">
+          <div id="schematicCallout" class="schematic-callout callout-strip" role="status" aria-live="polite">
             Select bearing face $AB$, bearing face $BC$, shear plane $DB$, inclined strut, or load $P$ on the schematic to inspect its free-body force and area.
           </div>
 
@@ -150,77 +289,81 @@
           </figcaption>
         </figure>
 
-        <div class="controls-panel">
-          <p class="section-kicker">Applied Load &amp; Joint Geometry</p>
-
-          <div class="preset-row" role="group" aria-label="Quick Input Presets">
-            <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
-              Default ($600\text{ lb}$, $3:4:5$)
-            </button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">
-              High Load ($900\text{ lb}$)
-            </button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset="wide">
-              Wider Timber ($b = 2.0\text{ in.}$)
-            </button>
+        <div class="controls-panel" id="controlsPanel">
+          <div>
+            <div class="section-kicker">Applied Load &amp; Joint Geometry Presets</div>
+            <div class="preset-row" role="group" aria-label="Quick Input Presets">
+              <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
+                Default ($600\text{ lb}$, $3:4:5$)
+              </button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">
+                High Load ($900\text{ lb}$)
+              </button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="wide">
+                Wider Timber ($b = 2.0\text{ in.}$)
+              </button>
+            </div>
           </div>
 
-          <div class="inputs-grid">
-            <label class="field" for="inputP">
-              <span class="field-label-text">Compressive Force ($P$)</span>
-              <span class="input-box">
-                <input type="number" id="inputP" inputmode="decimal" step="25" min="0" value="600" />
-                <span class="unit-tag">lb</span>
-              </span>
-            </label>
+          <div>
+            <div class="section-kicker">Editable Parameters</div>
+            <div class="inputs-grid">
+              <div class="field">
+                <label for="inputP">Compressive Force ($P$)</label>
+                <div class="input-box">
+                  <input type="number" id="inputP" inputmode="decimal" step="25" min="0" value="600" />
+                  <span class="unit-tag">lb</span>
+                </div>
+              </div>
 
-            <label class="field" for="inputSlopeH">
-              <span class="field-label-text">Slope Horizontal Run ($h$)</span>
-              <span class="input-box">
-                <input type="number" id="inputSlopeH" inputmode="decimal" step="1" min="0.1" value="3" />
-                <span class="unit-tag">run</span>
-              </span>
-            </label>
+              <div class="field">
+                <label for="inputSlopeH">Slope Horizontal Run ($h$)</label>
+                <div class="input-box">
+                  <input type="number" id="inputSlopeH" inputmode="decimal" step="1" min="0.1" value="3" />
+                  <span class="unit-tag">run</span>
+                </div>
+              </div>
 
-            <label class="field" for="inputSlopeV">
-              <span class="field-label-text">Slope Vertical Rise ($v$)</span>
-              <span class="input-box">
-                <input type="number" id="inputSlopeV" inputmode="decimal" step="1" min="0.1" value="4" />
-                <span class="unit-tag">rise</span>
-              </span>
-            </label>
+              <div class="field">
+                <label for="inputSlopeV">Slope Vertical Rise ($v$)</label>
+                <div class="input-box">
+                  <input type="number" id="inputSlopeV" inputmode="decimal" step="1" min="0.1" value="4" />
+                  <span class="unit-tag">rise</span>
+                </div>
+              </div>
 
-            <label class="field" for="inputWidth">
-              <span class="field-label-text">Member Width ($b$)</span>
-              <span class="input-box">
-                <input type="number" id="inputWidth" inputmode="decimal" step="0.25" min="0.1" value="1.5" />
-                <span class="unit-tag">in.</span>
-              </span>
-            </label>
+              <div class="field">
+                <label for="inputWidth">Member Width ($b$)</label>
+                <div class="input-box">
+                  <input type="number" id="inputWidth" inputmode="decimal" step="0.25" min="0.1" value="1.5" />
+                  <span class="unit-tag">in.</span>
+                </div>
+              </div>
 
-            <label class="field" for="inputLab">
-              <span class="field-label-text">Notch Depth $AB$ ($h_{AB}$)</span>
-              <span class="input-box">
-                <input type="number" id="inputLab" inputmode="decimal" step="0.25" min="0.1" value="1.0" />
-                <span class="unit-tag">in.</span>
-              </span>
-            </label>
+              <div class="field">
+                <label for="inputLab">Notch Depth $AB$ ($h_{AB}$)</label>
+                <div class="input-box">
+                  <input type="number" id="inputLab" inputmode="decimal" step="0.25" min="0.1" value="1.0" />
+                  <span class="unit-tag">in.</span>
+                </div>
+              </div>
 
-            <label class="field" for="inputLbc">
-              <span class="field-label-text">Seat Length $BC$ ($L_{BC}$)</span>
-              <span class="input-box">
-                <input type="number" id="inputLbc" inputmode="decimal" step="0.25" min="0.1" value="2.0" />
-                <span class="unit-tag">in.</span>
-              </span>
-            </label>
+              <div class="field">
+                <label for="inputLbc">Seat Length $BC$ ($L_{BC}$)</label>
+                <div class="input-box">
+                  <input type="number" id="inputLbc" inputmode="decimal" step="0.25" min="0.1" value="2.0" />
+                  <span class="unit-tag">in.</span>
+                </div>
+              </div>
 
-            <label class="field" for="inputLdb">
-              <span class="field-label-text">Shear Length $DB$ ($L_{DB}$)</span>
-              <span class="input-box">
-                <input type="number" id="inputLdb" inputmode="decimal" step="0.25" min="0.1" value="3.0" />
-                <span class="unit-tag">in.</span>
-              </span>
-            </label>
+              <div class="field">
+                <label for="inputLdb">Shear Length $DB$ ($L_{DB}$)</label>
+                <div class="input-box">
+                  <input type="number" id="inputLdb" inputmode="decimal" step="0.25" min="0.1" value="3.0" />
+                  <span class="unit-tag">in.</span>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
@@ -231,33 +374,43 @@
             At defaults ($P = 600\text{ lb}$, $3:4:5$), $\sigma_{AB} = 240.0\text{ psi}$, $\sigma_{BC} = 160.0\text{ psi}$, and $\tau_{\text{avg}} = 80.0\text{ psi}$.
           </div>
         </div>
-      </div>
+      </section>
 
-      <div id="resultsPanel" class="results-panel" aria-live="polite">
-        <h3>Step-by-Step Equilibrium &amp; Stress Solution</h3>
-        <ol id="stepsList" class="steps-list"></ol>
+      <section id="resultsPanel" class="results-panel" aria-labelledby="resultsHeading">
+        <div class="results-header">
+          <h3 id="resultsHeading">Step-by-Step Equilibrium &amp; Stress Solution</h3>
+          <span class="results-sub">Free-Body Equilibrium, Bearing Areas &amp; Direct Shear</span>
+        </div>
+
+        <ul id="stepsList" class="steps-list"></ul>
 
         <div class="final-grid">
           <div class="result-box">
             <span class="result-label">Compressive Stress on $AB$ ($\sigma_{AB}$)</span>
             <strong id="outSigmaAB" class="result-value">&mdash;</strong>
+            <span id="noteFab" class="result-note">Awaiting calculation</span>
           </div>
           <div class="result-box">
             <span class="result-label">Compressive Stress on $BC$ ($\sigma_{BC}$)</span>
             <strong id="outSigmaBC" class="result-value">&mdash;</strong>
+            <span id="noteFbc" class="result-note">Awaiting calculation</span>
           </div>
           <div class="result-box">
             <span class="result-label">Average Shear Stress on $DB$ ($\tau_{\text{avg}}$)</span>
             <strong id="outTauDB" class="result-value">&mdash;</strong>
+            <span id="noteVdb" class="result-note">Awaiting calculation</span>
           </div>
         </div>
-      </div>
+      </section>
     </section>
   </main>
 
   <script>
     (() => {
       "use strict";
+
+      const SVG_W = 500;
+      const SVG_H = 375;
 
       const PRESETS = {
         default: { P: 600, h: 3, v: 4, b: 1.5, hAB: 1.0, lBC: 2.0, lDB: 3.0 },
@@ -272,17 +425,24 @@
           { left: "$$", right: "$$", display: true },
           { left: "$", right: "$", display: false }
         ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
         throwOnError: false
       };
 
       const getEl = (id) => document.getElementById(id);
 
       const dom = {
-        backLink: getEl("backLink"),
+        backButton: getEl("backButton"),
+        controlsPanel: getEl("controlsPanel"),
         validationBox: getEl("validationBox"),
         stepsList: getEl("stepsList"),
         resultsPanel: getEl("resultsPanel"),
         calloutStrip: getEl("schematicCallout"),
+        tooltip: getEl("schematicTooltip"),
+        svgViewport: getEl("svgViewport"),
+        panZoomGroup: getEl("panZoomGroup"),
+        zoomResetBtn: getEl("zoomResetBtn"),
+        resetSelectionBtn: getEl("resetSelectionBtn"),
         svgAssembly: getEl("svgAssembly"),
         svgHotspots: getEl("svgHotspots"),
         svgAnnotations: getEl("svgAnnotations"),
@@ -299,11 +459,17 @@
           sigmaAB: getEl("outSigmaAB"),
           sigmaBC: getEl("outSigmaBC"),
           tauDB: getEl("outTauDB")
+        },
+        notes: {
+          Fab: getEl("noteFab"),
+          Fbc: getEl("noteFbc"),
+          Vdb: getEl("noteVdb")
         }
       };
 
-      const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
-      const partPills = Array.from(document.querySelectorAll(".part-pill"));
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn[data-preset]"));
+      const partPills = Array.from(document.querySelectorAll(".preset-btn[data-part]"));
+      const layerButtons = Array.from(document.querySelectorAll(".preset-btn[data-layer]"));
 
       let selectedPart = "planeAB";
       let latestState = null;
@@ -343,6 +509,7 @@
         for (const btn of partPills) {
           const active = btn.dataset.part === selectedPart;
           btn.classList.toggle("is-selected", active);
+          btn.classList.toggle("is-active", active);
           btn.setAttribute("aria-pressed", String(active));
         }
       }
@@ -361,24 +528,161 @@
         return "";
       }
 
-      function updateCallout() {
-        syncPartPills();
+      function getPartSummary(partId) {
         if (!latestState) {
-          dom.calloutStrip.textContent = "Enter valid load and geometry values to inspect the joint.";
-          return;
+          return {
+            tip: "Enter valid load and geometry values to inspect the joint.",
+            callout: "Enter valid load and geometry values to inspect the joint."
+          };
         }
         const { P, h, v, r, b, hAB, lBC, lDB, Fab, Fbc, Vdb, Aab, Abc, Adb, sigmaAB, sigmaBC, tauDB } = latestState;
-
-        const messages = {
-          loadP: String.raw`<strong>Inclined Force $P = ${fmt(P, 1)}\text{ lb}$:</strong> Acts along slope ${fmt(h, 2)}:${fmt(v, 2)}:${fmt(r, 2)}, resolving into $P_x = ${fmt(Fab, 2)}\text{ lb}\ (\leftarrow)$ and $P_y = ${fmt(Fbc, 2)}\text{ lb}\ (\downarrow)$.`,
-          strutMember: String.raw`<strong>Inclined Timber Strut:</strong> Held in static equilibrium between applied load $P = ${fmt(P, 1)}\text{ lb}$ and smooth normal bearing reactions $F_{AB} = ${fmt(Fab, 2)}\text{ lb}\ (\rightarrow)$ and $F_{BC} = ${fmt(Fbc, 2)}\text{ lb}\ (\uparrow)$.`,
-          planeAB: String.raw`<strong>Vertical Contact Plane $AB$:</strong> Area $A_{AB} = (${fmt(hAB, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.}) = ${fmt(Aab, 3)}\text{ in.}^2$, resisting $F_{AB} = ${fmt(Fab, 2)}\text{ lb}$ with $\sigma_{AB} = ${fmt(sigmaAB, 2)}\text{ psi}$.`,
-          planeBC: String.raw`<strong>Horizontal Contact Plane $BC$:</strong> Area $A_{BC} = (${fmt(lBC, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.}) = ${fmt(Abc, 3)}\text{ in.}^2$, resisting $F_{BC} = ${fmt(Fbc, 2)}\text{ lb}$ with $\sigma_{BC} = ${fmt(sigmaBC, 2)}\text{ psi}$.`,
-          planeDB: String.raw`<strong>Horizontal Shear Plane $DB$:</strong> Area $A_{DB} = (${fmt(lDB, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.}) = ${fmt(Adb, 3)}\text{ in.}^2$, resisting direct shear $V = ${fmt(Vdb, 2)}\text{ lb}$ with $\tau_{\text{avg}} = ${fmt(tauDB, 2)}\text{ psi}$.`
+        const map = {
+          loadP: {
+            tip: `Load P = ${fmt(P, 1)} lb | Px = ${fmt(Fab, 2)} lb, Py = ${fmt(Fbc, 2)} lb`,
+            callout: String.raw`<strong>Inclined Force $P = ${fmt(P, 1)}\text{ lb}$:</strong> Acts along slope ${fmt(h, 2)}:${fmt(v, 2)}:${fmt(r, 2)}, resolving into $P_x = ${fmt(Fab, 2)}\text{ lb}\ (\leftarrow)$ and $P_y = ${fmt(Fbc, 2)}\text{ lb}\ (\downarrow)$.`
+          },
+          strutMember: {
+            tip: `Strut Equilibrium: FAB = ${fmt(Fab, 2)} lb, FBC = ${fmt(Fbc, 2)} lb`,
+            callout: String.raw`<strong>Inclined Timber Strut:</strong> Held in static equilibrium between applied load $P = ${fmt(P, 1)}\text{ lb}$ and smooth normal bearing reactions $F_{AB} = ${fmt(Fab, 2)}\text{ lb}\ (\rightarrow)$ and $F_{BC} = ${fmt(Fbc, 2)}\text{ lb}\ (\uparrow)$.`
+          },
+          planeAB: {
+            tip: `Face AB: A = ${fmt(Aab, 3)} in², FAB = ${fmt(Fab, 2)} lb, σ = ${fmt(sigmaAB, 2)} psi`,
+            callout: String.raw`<strong>Vertical Contact Plane $AB$:</strong> Area $A_{AB} = (${fmt(hAB, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.}) = ${fmt(Aab, 3)}\text{ in.}^2$, resisting $F_{AB} = ${fmt(Fab, 2)}\text{ lb}$ with $\sigma_{AB} = ${fmt(sigmaAB, 2)}\text{ psi}$.`
+          },
+          planeBC: {
+            tip: `Face BC: A = ${fmt(Abc, 3)} in², FBC = ${fmt(Fbc, 2)} lb, σ = ${fmt(sigmaBC, 2)} psi`,
+            callout: String.raw`<strong>Horizontal Contact Plane $BC$:</strong> Area $A_{BC} = (${fmt(lBC, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.}) = ${fmt(Abc, 3)}\text{ in.}^2$, resisting $F_{BC} = ${fmt(Fbc, 2)}\text{ lb}$ with $\sigma_{BC} = ${fmt(sigmaBC, 2)}\text{ psi}$.`
+          },
+          planeDB: {
+            tip: `Shear DB: A = ${fmt(Adb, 3)} in², V = ${fmt(Vdb, 2)} lb, τ = ${fmt(tauDB, 2)} psi`,
+            callout: String.raw`<strong>Horizontal Shear Plane $DB$:</strong> Area $A_{DB} = (${fmt(lDB, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.}) = ${fmt(Adb, 3)}\text{ in.}^2$, resisting direct shear $V = ${fmt(Vdb, 2)}\text{ lb}$ with $\tau_{\text{avg}} = ${fmt(tauDB, 2)}\text{ psi}$.`
+          }
         };
+        return map[partId] || map.planeAB;
+      }
 
-        dom.calloutStrip.innerHTML = messages[selectedPart] || messages.planeAB;
+      function updateCallout() {
+        syncPartPills();
+        const info = getPartSummary(selectedPart);
+        dom.calloutStrip.innerHTML = info.callout;
         renderMath(dom.calloutStrip);
+      }
+
+      function hideTooltip() {
+        dom.tooltip.classList.remove("is-visible");
+        dom.tooltip.setAttribute("aria-hidden", "true");
+      }
+
+      function positionTooltip(clientX, clientY) {
+        const rect = dom.svgViewport.getBoundingClientRect();
+        const tipRect = dom.tooltip.getBoundingClientRect();
+        const maxW = tipRect.width || 240;
+        const maxH = tipRect.height || 36;
+        const x = Math.min(Math.max(8, rect.width - maxW - 8), Math.max(8, clientX - rect.left + 12));
+        const y = Math.min(Math.max(8, rect.height - maxH - 8), Math.max(8, clientY - rect.top - maxH - 8));
+        dom.tooltip.style.left = `${x}px`;
+        dom.tooltip.style.top = `${y}px`;
+      }
+
+      function showTooltip(partId, clientX, clientY) {
+        dom.tooltip.textContent = getPartSummary(partId).tip;
+        dom.tooltip.classList.add("is-visible");
+        dom.tooltip.setAttribute("aria-hidden", "false");
+        positionTooltip(clientX, clientY);
+      }
+
+      // Pan & Zoom
+      let zoomScale = 1, panX = 0, panY = 0, isPanning = false, panStartX = 0, panStartY = 0;
+
+      function applyTransform() {
+        const marginX = SVG_W * 0.65 * zoomScale;
+        const marginY = SVG_H * 0.65 * zoomScale;
+        panX = Math.min(marginX, Math.max(-marginX, panX));
+        panY = Math.min(marginY, Math.max(-marginY, panY));
+        dom.panZoomGroup.setAttribute("transform", `translate(${panX.toFixed(1)}, ${panY.toFixed(1)}) scale(${zoomScale.toFixed(3)})`);
+        dom.zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+      }
+
+      function resetView() {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        applyTransform();
+      }
+
+      function setZoom(nextScale, anchorX = SVG_W / 2, anchorY = SVG_H / 2) {
+        const clamped = Math.min(2.4, Math.max(0.65, nextScale));
+        if (Math.abs(clamped - 1) < 0.02) {
+          resetView();
+          return;
+        }
+        const ratio = clamped / zoomScale;
+        panX = anchorX - (anchorX - panX) * ratio;
+        panY = anchorY - (anchorY - panY) * ratio;
+        zoomScale = clamped;
+        applyTransform();
+      }
+
+      getEl("zoomInBtn").addEventListener("click", () => setZoom(zoomScale + 0.15));
+      getEl("zoomOutBtn").addEventListener("click", () => setZoom(zoomScale - 0.15));
+      dom.zoomResetBtn.addEventListener("click", resetView);
+      dom.resetSelectionBtn.addEventListener("click", () => {
+        selectedPart = "planeAB";
+        resetView();
+        if (latestState) renderSchematic(latestState);
+        updateCallout();
+      });
+
+      dom.svgViewport.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const rect = dom.svgViewport.getBoundingClientRect();
+        const svgX = ((e.clientX - rect.left) / rect.width) * SVG_W;
+        const svgY = ((e.clientY - rect.top) / rect.height) * SVG_H;
+        setZoom(zoomScale + (e.deltaY < 0 ? 0.12 : -0.12), svgX, svgY);
+      }, { passive: false });
+
+      dom.svgViewport.addEventListener("dblclick", (e) => {
+        if (!e.target.closest(".svg-interactive")) resetView();
+      });
+
+      dom.svgViewport.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".svg-interactive")) return;
+        hideTooltip();
+        isPanning = true;
+        const scale = SVG_W / dom.svgViewport.getBoundingClientRect().width;
+        panStartX = e.clientX * scale - panX;
+        panStartY = e.clientY * scale - panY;
+        dom.svgViewport.classList.add("is-panning");
+        dom.svgViewport.setPointerCapture(e.pointerId);
+      });
+
+      dom.svgViewport.addEventListener("pointermove", (e) => {
+        if (!isPanning) return;
+        const scale = SVG_W / dom.svgViewport.getBoundingClientRect().width;
+        panX = e.clientX * scale - panStartX;
+        panY = e.clientY * scale - panStartY;
+        applyTransform();
+      });
+
+      const stopPan = () => {
+        if (!isPanning) return;
+        isPanning = false;
+        dom.svgViewport.classList.remove("is-panning");
+      };
+      dom.svgViewport.addEventListener("pointerup", stopPan);
+      dom.svgViewport.addEventListener("pointercancel", stopPan);
+      dom.svgViewport.addEventListener("lostpointercapture", stopPan);
+
+      // Layer Toggles
+      for (const btn of layerButtons) {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-layer");
+          const targetEl = getEl(targetId);
+          const nextPressed = btn.getAttribute("aria-pressed") !== "true";
+          btn.setAttribute("aria-pressed", String(nextPressed));
+          btn.classList.toggle("is-active", nextPressed);
+          if (targetEl) targetEl.classList.toggle("layer-hidden", !nextPressed);
+        });
       }
 
       function drawArrow(x1, y1, x2, y2, color, width = 2.4) {
@@ -610,8 +914,9 @@
         `;
 
         for (const el of dom.svgHotspots.querySelectorAll(".svg-interactive")) {
+          const partId = el.dataset.part;
           const activate = (viaKeyboard = false) => {
-            selectedPart = el.dataset.part;
+            selectedPart = partId;
             renderSchematic(state, viaKeyboard ? selectedPart : null);
             updateCallout();
           };
@@ -622,6 +927,10 @@
               activate(true);
             }
           });
+          el.addEventListener("pointerenter", (e) => showTooltip(partId, e.clientX, e.clientY));
+          el.addEventListener("pointermove", (e) => positionTooltip(e.clientX, e.clientY));
+          el.addEventListener("pointerleave", hideTooltip);
+          el.addEventListener("pointercancel", hideTooltip);
         }
 
         if (restoreFocusPart) {
@@ -642,6 +951,9 @@
           dom.outputs.sigmaAB.textContent = "—";
           dom.outputs.sigmaBC.textContent = "—";
           dom.outputs.tauDB.textContent = "—";
+          dom.notes.Fab.textContent = "Awaiting valid input";
+          dom.notes.Fbc.textContent = "Awaiting valid input";
+          dom.notes.Vdb.textContent = "Awaiting valid input";
           latestState = null;
           updateCallout();
           return;
@@ -667,7 +979,10 @@
 
         dom.stepsList.innerHTML = String.raw`
           <li class="step-card">
-            <span class="step-badge step-badge--blue">Step 1 &mdash; Internal Bearing Forces on Inclined Member</span>
+            <div class="step-head">
+              <span class="step-badge step-badge--blue">Step 1</span>
+              <span class="step-title">Internal Bearing Forces on Inclined Member</span>
+            </div>
             <div class="step-body">
               Compute the slope hypotenuse $r = \sqrt{h^2 + v^2} = \sqrt{${fmt(h, 2)}^2 + ${fmt(v, 2)}^2} = ${fmt(r, 4)}$.
               From equilibrium of the inclined member with smooth bearing surfaces at $AB$ and $BC$:
@@ -677,7 +992,10 @@
           </li>
 
           <li class="step-card">
-            <span class="step-badge step-badge--yellow">Step 2 &mdash; Shear Force on Horizontal Plane DB</span>
+            <div class="step-head">
+              <span class="step-badge step-badge--yellow">Step 2</span>
+              <span class="step-title">Shear Force on Horizontal Plane DB</span>
+            </div>
             <div class="step-body">
               Isolating the top lug segment $ABD$ of the horizontal member, the vertical face $AB$ pushes to the left with $F_{AB} = ${fmt(Fab, 2)}\text{ lb}$:
               $$\xrightarrow{+} \sum F_x = 0: \quad V - ${fmt(Fab, 2)}\text{ lb} = 0 \implies V = ${fmt(Vdb, 2)}\text{ lb}\ (\rightarrow)$$
@@ -685,7 +1003,10 @@
           </li>
 
           <li class="step-card">
-            <span class="step-badge step-badge--blue">Step 3 &mdash; Average Compressive Stresses on AB and BC</span>
+            <div class="step-head">
+              <span class="step-badge step-badge--blue">Step 3</span>
+              <span class="step-title">Average Compressive Stresses on AB and BC</span>
+            </div>
             <div class="step-body">
               Divide each normal contact force by its bearing area ($b = ${fmt(b, 2)}\text{ in.}$):
               $$\sigma_{AB} = \dfrac{F_{AB}}{A_{AB}} = \dfrac{${fmt(Fab, 2)}\text{ lb}}{(${fmt(hAB, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.})} = \dfrac{${fmt(Fab, 2)}\text{ lb}}{${fmt(Aab, 3)}\text{ in.}^2} = \mathbf{${fmt(sigmaAB, 2)}\text{ psi}}\ \text{(C)}$$
@@ -694,7 +1015,10 @@
           </li>
 
           <li class="step-card">
-            <span class="step-badge step-badge--yellow">Step 4 &mdash; Average Shear Stress Along Plane DB</span>
+            <div class="step-head">
+              <span class="step-badge step-badge--yellow">Step 4</span>
+              <span class="step-title">Average Shear Stress Along Plane DB</span>
+            </div>
             <div class="step-body">
               Distribute the horizontal shear force $V$ uniformly over the sectioned horizontal shear plane $DB$:
               $$\tau_{\text{avg}} = \dfrac{V}{A_{DB}} = \dfrac{${fmt(Vdb, 2)}\text{ lb}}{(${fmt(lDB, 2)}\text{ in.})(${fmt(b, 2)}\text{ in.})} = \dfrac{${fmt(Vdb, 2)}\text{ lb}}{${fmt(Adb, 3)}\text{ in.}^2} = \mathbf{${fmt(tauDB, 2)}\text{ psi}}$$
@@ -706,9 +1030,14 @@
         dom.outputs.sigmaBC.textContent = `${fmt(sigmaBC, 2)} psi (C)`;
         dom.outputs.tauDB.textContent = `${fmt(tauDB, 2)} psi (→)`;
 
+        dom.notes.Fab.innerHTML = String.raw`$F_{AB} = ${fmt(Fab, 2)}\text{ lb}$, $A_{AB} = ${fmt(Aab, 3)}\text{ in.}^2$`;
+        dom.notes.Fbc.innerHTML = String.raw`$F_{BC} = ${fmt(Fbc, 2)}\text{ lb}$, $A_{BC} = ${fmt(Abc, 3)}\text{ in.}^2$`;
+        dom.notes.Vdb.innerHTML = String.raw`$V = ${fmt(Vdb, 2)}\text{ lb}$, $A_{DB} = ${fmt(Adb, 3)}\text{ in.}^2$`;
+
         renderSchematic(latestState);
         updateCallout();
         renderMath(dom.resultsPanel);
+        renderMath(dom.controlsPanel);
       }
 
       function applyPreset(presetKey) {
@@ -720,14 +1049,25 @@
         solve();
       }
 
-      if (dom.backLink) {
-        dom.backLink.addEventListener("click", (e) => {
-          if (document.referrer && document.referrer.includes(window.location.host)) {
-            e.preventDefault();
+      if (dom.backButton) {
+        dom.backButton.addEventListener("click", () => {
+          if (document.referrer && document.referrer.startsWith(window.location.origin)) {
             window.history.back();
+            return;
           }
+          const fallback = window.location.pathname.includes("/solvers/")
+            ? "../index.html#view-calculators"
+            : "index.html#view-calculators";
+          window.location.href = fallback;
         });
       }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          hideTooltip();
+          resetView();
+        }
+      });
 
       for (const btn of partPills) {
         btn.addEventListener("click", () => {
