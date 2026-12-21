@@ -20,381 +20,6 @@
     href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
     crossorigin="anonymous"
   />
-
-
-  <link rel="stylesheet" href="solverstyles.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="header-brand">
-        <span class="brand-badge">ENGR. JMD</span>
-        <div class="header-title-group">
-          <h1>Internal Forces in Beams: Section D</h1>
-          <p>Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button type="button" id="backButton" class="back-btn" aria-label="Go back to previous page">
-          &larr; Back
-        </button>
-        <span class="topic-pill">Statics</span>
-      </div>
-    </div>
-  </header>
-
-  <main class="main-container">
-    <section class="solver-card" aria-labelledby="solverHeading">
-      <div class="solver-header">
-        <div>
-          <h2 id="solverHeading">Resultant Internal Loadings at Cross Section D</h2>
-          <span class="source-tag">Lecture Example &bull; Internal Forces in Beams</span>
-        </div>
-        <span class="convention-tag">US Units (lb, ft, lb&middot;ft) &bull; $+x\rightarrow,\; +y\uparrow,\; +M\circlearrowleft$</span>
-      </div>
-
-      <div class="upper-grid">
-        <figure class="schematic-card">
-          <div class="schematic-head">
-            <span class="schematic-title">Interactive Schematic</span>
-            <span class="schematic-hint">Select any member, joint, or cut</span>
-          </div>
-          <svg
-            id="frameSvg"
-            viewBox="0 0 490 232"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Wooden frame with vertical post AB, horizontal member BC, inclined strut GH, suspended bucket at C, and section D."
-          >
-            <defs>
-              <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#eef2f6" />
-                <stop offset="72%" stop-color="#f8fafc" />
-                <stop offset="100%" stop-color="#dde5ee" />
-              </linearGradient>
-              <radialGradient id="stageKeyLight" cx="48%" cy="28%" r="62%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88" />
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-              </radialGradient>
-              <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#64748b" stop-opacity="0.34" />
-                <stop offset="35%" stop-color="#94a3b8" stop-opacity="0.24" />
-                <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0" />
-              </linearGradient>
-              <linearGradient id="woodVertGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#e5b682" />
-                <stop offset="28%" stop-color="#cf9254" />
-                <stop offset="75%" stop-color="#b27236" />
-                <stop offset="100%" stop-color="#7c471b" />
-              </linearGradient>
-              <linearGradient id="woodHorizGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ecc292" />
-                <stop offset="25%" stop-color="#d4985a" />
-                <stop offset="78%" stop-color="#b17034" />
-                <stop offset="100%" stop-color="#754319" />
-              </linearGradient>
-              <linearGradient id="strutSteelGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#93c5fd" />
-                <stop offset="35%" stop-color="#2563eb" />
-                <stop offset="75%" stop-color="#1e40af" />
-                <stop offset="100%" stop-color="#0a192f" />
-              </linearGradient>
-              <linearGradient id="concreteGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f1f5f9" />
-                <stop offset="52%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#64748b" />
-              </linearGradient>
-              <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="48%" stop-color="#94a3b8" />
-                <stop offset="100%" stop-color="#334155" />
-              </linearGradient>
-              <linearGradient id="bucketGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#854d0e" />
-                <stop offset="22%" stop-color="#fde047" />
-                <stop offset="48%" stop-color="#eab308" />
-                <stop offset="82%" stop-color="#ca8a04" />
-                <stop offset="100%" stop-color="#713f12" />
-              </linearGradient>
-              <linearGradient id="bucketInside" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#291204" />
-                <stop offset="100%" stop-color="#78350f" />
-              </linearGradient>
-              <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#0f172a" stop-opacity="0.34" />
-                <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
-              </radialGradient>
-              <pattern id="woodGrainH" width="40" height="12" patternUnits="userSpaceOnUse">
-                <path d="M0 3 Q10 1.5 20 3 T40 3" fill="none" stroke="#6d3b15" stroke-width="0.6" stroke-opacity="0.28" />
-                <path d="M0 7.5 Q12 9 24 7.5 T40 7.5" fill="none" stroke="#6d3b15" stroke-width="0.55" stroke-opacity="0.22" />
-                <path d="M0 10.5 Q8 9.5 18 10.5 T40 10.5" fill="none" stroke="#fef3c7" stroke-width="0.4" stroke-opacity="0.25" />
-              </pattern>
-              <pattern id="woodGrainV" width="12" height="36" patternUnits="userSpaceOnUse">
-                <path d="M3 0 Q1.5 9 3 18 T3 36" fill="none" stroke="#6d3b15" stroke-width="0.6" stroke-opacity="0.28" />
-                <path d="M7.5 0 Q9 12 7.5 24 T7.5 36" fill="none" stroke="#6d3b15" stroke-width="0.55" stroke-opacity="0.22" />
-                <path d="M10 0 Q9 8 10 18 T10 36" fill="none" stroke="#fef3c7" stroke-width="0.4" stroke-opacity="0.22" />
-              </pattern>
-              <pattern id="soilHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="12" stroke="#475569" stroke-width="1" stroke-opacity="0.22" />
-              </pattern>
-              <filter id="softShadow" x="-15%" y="-15%" width="135%" height="140%">
-                <feDropShadow dx="1.5" dy="2.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.19" />
-              </filter>
-              <filter id="boltShadow" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="0.6" dy="0.8" stdDeviation="0.6" flood-color="#0f172a" flood-opacity="0.38" />
-              </filter>
-            </defs>
-
-            <rect x="0" y="0" width="490" height="232" rx="6" fill="url(#bgSky)" />
-            <rect x="0" y="0" width="490" height="232" rx="6" fill="url(#stageKeyLight)" />
-
-            <line x1="18" y1="34" x2="48" y2="34" stroke="#1e56a0" stroke-width="2" />
-            <polygon points="48,34 42,30.5 42,37.5" fill="#1e56a0" />
-            <text x="52" y="38" font-size="11" font-weight="700" fill="#163f78">+x</text>
-
-            <line x1="18" y1="34" x2="18" y2="8" stroke="#1e56a0" stroke-width="2" />
-            <polygon points="18,8 14.5,14 21.5,14" fill="#1e56a0" />
-            <text x="23" y="13" font-size="11" font-weight="700" fill="#163f78">+y</text>
-
-            <rect x="82" y="184" width="168" height="20" fill="url(#groundGrad)" />
-            <rect x="82" y="184" width="168" height="10" fill="url(#soilHatch)" />
-            <g fill="#475569" opacity="0.35">
-              <circle cx="94" cy="189" r="0.9" />
-              <circle cx="128" cy="193" r="1.1" />
-              <circle cx="154" cy="188" r="0.8" />
-              <circle cx="176" cy="195" r="1" />
-              <circle cx="222" cy="190" r="0.9" />
-              <circle cx="239" cy="194" r="0.8" />
-            </g>
-            <line x1="82" y1="184" x2="250" y2="184" stroke="#334155" stroke-width="1.8" />
-            <ellipse cx="197" cy="185" rx="23" ry="3.6" fill="url(#groundShadow)" />
-            <ellipse cx="112" cy="185" rx="14" ry="2.8" fill="url(#groundShadow)" />
-            <ellipse cx="376" cy="185" rx="24" ry="3.2" fill="url(#groundShadow)" opacity="0.52" />
-
-            <g transform="translate(112, 184)">
-              <polygon points="-5,0 5,0 4,6 -4,6" fill="url(#concreteGrad)" stroke="#475569" stroke-width="0.9" />
-              <path d="M-3,0 L0,-7 L3,0 Z" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="1" />
-              <circle cx="0" cy="-3.5" r="1.4" fill="#0f172a" />
-            </g>
-
-            <rect x="184" y="177" width="26" height="7" rx="1" fill="url(#concreteGrad)" stroke="#334155" stroke-width="1.1" />
-            <circle cx="189" cy="181" r="0.75" fill="#475569" opacity="0.5" />
-            <circle cx="204" cy="182" r="0.8" fill="#475569" opacity="0.45" />
-            <rect x="188.5" y="173" width="17" height="4" rx="0.5" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="1" />
-            <circle cx="191.5" cy="175" r="1.1" fill="#1e293b" />
-            <circle cx="202.5" cy="175" r="1.1" fill="#1e293b" />
-            <text x="215" y="180" font-size="11" font-weight="700" fill="#0a192f">A</text>
-
-            <g
-              id="svgPostAB"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              aria-label="Vertical post AB"
-              filter="url(#softShadow)"
-            >
-              <polygon points="203,54 206.5,56.5 206.5,173.5 203,176" fill="#6b3d17" stroke="#3b1f09" stroke-width="0.7" />
-              <rect x="191" y="54" width="12" height="122" fill="url(#woodVertGrad)" stroke="#45230a" stroke-width="1.2" />
-              <rect x="191" y="54" width="12" height="122" fill="url(#woodGrainV)" />
-              <ellipse cx="197" cy="116" rx="2.6" ry="1.1" fill="#5c3111" fill-opacity="0.32" />
-              <line x1="192.2" y1="55" x2="192.2" y2="175" stroke="#fde68a" stroke-width="0.75" stroke-opacity="0.52" />
-            </g>
-
-            <g filter="url(#softShadow)">
-              <polygon points="191,54 194.5,51.2 387.5,51.2 385,54" fill="#ecd0ab" stroke="#6d3b15" stroke-width="0.7" />
-              <polygon points="385,54 387.5,51.2 387.5,63.2 385,66" fill="#78421a" stroke="#45230a" stroke-width="0.7" />
-              <rect x="191" y="54" width="194" height="12" fill="url(#woodHorizGrad)" stroke="#45230a" stroke-width="1.2" />
-              <rect x="191" y="54" width="194" height="12" fill="url(#woodGrainH)" />
-              <ellipse cx="326" cy="60" rx="4.2" ry="1.4" fill="#5c3111" fill-opacity="0.28" />
-              <line x1="192" y1="55.2" x2="384" y2="55.2" stroke="#fef3c7" stroke-width="0.75" stroke-opacity="0.58" />
-            </g>
-
-            <g
-              id="svgStrutGH"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              aria-label="Inclined strut GH"
-              filter="url(#softShadow)"
-            >
-              <line id="svgStrutShadow" x1="197" y1="149.5" x2="286.5" y2="60" stroke="#0a192f" stroke-width="7.4" stroke-linecap="round" />
-              <line id="svgStrutLine" x1="197" y1="149.5" x2="286.5" y2="60" stroke="url(#strutSteelGrad)" stroke-width="5.2" stroke-linecap="round" />
-              <line id="svgStrutHighlight" x1="197" y1="149.5" x2="286.5" y2="60" stroke="#dbeafe" stroke-width="1.25" stroke-linecap="round" stroke-opacity="0.68" />
-              <circle id="svgStrutGPlate" cx="197" cy="149.5" r="5.8" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="1" />
-              <circle id="svgStrutG" cx="197" cy="149.5" r="3" fill="#ffffff" stroke="#0a192f" stroke-width="1.3" filter="url(#boltShadow)" />
-              <circle id="svgStrutHPlate" cx="286.5" cy="60" r="5.8" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="1" />
-              <circle id="svgStrutH" cx="286.5" cy="60" r="3" fill="#ffffff" stroke="#0a192f" stroke-width="1.3" filter="url(#boltShadow)" />
-              <text id="svgStrutGLabel" x="210" y="158.5" font-size="11" font-weight="700" fill="#0a192f">G</text>
-              <text id="svgStrutHLabel" x="286.5" y="80" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">H</text>
-            </g>
-
-            <g
-              id="svgBucketC"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              aria-label="Suspended bucket at C"
-              filter="url(#softShadow)"
-            >
-              <rect x="372" y="53" width="8" height="14" rx="1" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="0.9" />
-              <circle cx="376" cy="60" r="2" fill="#0f172a" />
-              <circle cx="376" cy="69" r="2.2" fill="none" stroke="#334155" stroke-width="1.2" />
-              <line x1="376" y1="71" x2="376" y2="108" stroke="#1e293b" stroke-width="2.1" />
-              <line x1="376" y1="71" x2="376" y2="108" stroke="#e2e8f0" stroke-width="0.75" stroke-dasharray="2.5 2.5" />
-              <path d="M361.5 118.5 Q376 101 390.5 118.5" fill="none" stroke="#1e293b" stroke-width="2.6" />
-              <path d="M361.5 118.5 Q376 101 390.5 118.5" fill="none" stroke="#cbd5e1" stroke-width="1.15" />
-              <circle cx="376" cy="109" r="2.2" fill="#475569" stroke="#0f172a" stroke-width="0.9" />
-              <path d="M362 118 L366 148 Q376 152 386 148 L390 118 Z" fill="url(#bucketGrad)" stroke="#451a03" stroke-width="1.3" />
-              <line x1="369" y1="120" x2="371" y2="149.2" stroke="#713f12" stroke-width="0.6" stroke-opacity="0.45" />
-              <line x1="376" y1="120.5" x2="376" y2="150" stroke="#713f12" stroke-width="0.6" stroke-opacity="0.4" />
-              <line x1="383" y1="120" x2="381" y2="149.2" stroke="#713f12" stroke-width="0.6" stroke-opacity="0.45" />
-              <polygon points="367.5,120.5 370.5,120.5 372,148.5 369.5,148.2" fill="#fef9c3" fill-opacity="0.42" />
-              <path d="M363.2 128 Q376 131 388.8 128" fill="none" stroke="#334155" stroke-width="2.1" />
-              <path d="M363.2 128 Q376 131 388.8 128" fill="none" stroke="#e2e8f0" stroke-width="0.65" stroke-opacity="0.75" />
-              <path d="M364.8 139 Q376 142 387.2 139" fill="none" stroke="#334155" stroke-width="2.1" />
-              <path d="M364.8 139 Q376 142 387.2 139" fill="none" stroke="#e2e8f0" stroke-width="0.65" stroke-opacity="0.75" />
-              <ellipse cx="376" cy="118" rx="14" ry="3.2" fill="url(#bucketInside)" stroke="#451a03" stroke-width="1.2" />
-              <path d="M362 118 Q376 122 390 118" fill="none" stroke="#fef08a" stroke-width="0.85" stroke-opacity="0.7" />
-              <circle cx="362" cy="118.5" r="1.8" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="0.8" />
-              <circle cx="390" cy="118.5" r="1.8" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="0.8" />
-              <text x="394" y="76" font-size="11.5" font-weight="700" fill="#0a192f">C</text>
-            </g>
-
-            <g
-              id="svgJointB"
-              class="svg-interactive"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              aria-label="Joint B and cable anchor"
-              filter="url(#softShadow)"
-            >
-              <path d="M190,53 L206,53 L206,68 L190,68 Z" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="1" />
-              <circle cx="193.5" cy="56.5" r="1" fill="#1e293b" />
-              <circle cx="202.5" cy="56.5" r="1" fill="#1e293b" />
-              <circle cx="193.5" cy="64.5" r="1" fill="#1e293b" />
-              <circle cx="202.5" cy="64.5" r="1" fill="#1e293b" />
-              <line x1="195" y1="62" x2="112" y2="181" stroke="#451a03" stroke-width="2.6" />
-              <line x1="195" y1="62" x2="112" y2="181" stroke="#d97706" stroke-width="1.35" stroke-dasharray="3.5 2.5" />
-              <line x1="129" y1="156.5" x2="120" y2="169.5" stroke="#334155" stroke-width="4.4" stroke-linecap="round" />
-              <line x1="129" y1="156.5" x2="120" y2="169.5" stroke="#f1f5f9" stroke-width="1.15" stroke-linecap="round" />
-              <circle cx="197" cy="60" r="4.6" fill="#facc15" stroke="#0a192f" stroke-width="1.4" filter="url(#boltShadow)" />
-              <circle cx="195.7" cy="58.7" r="1.25" fill="#fef9c3" fill-opacity="0.9" />
-              <text x="184" y="53" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="end">B</text>
-            </g>
-
-            <g id="svgDynamicLayer"></g>
-
-            <line x1="197" y1="30" x2="376" y2="30" stroke="#334155" stroke-width="1.2" />
-            <line id="svgTickB" x1="197" y1="25" x2="197" y2="35" stroke="#334155" stroke-width="1.2" />
-            <line id="svgTickD" x1="242" y1="25" x2="242" y2="35" stroke="#334155" stroke-width="1.2" />
-            <line id="svgTickH" x1="286.5" y1="25" x2="286.5" y2="35" stroke="#334155" stroke-width="1.2" />
-            <line id="svgTickC" x1="376" y1="25" x2="376" y2="35" stroke="#334155" stroke-width="1.2" />
-
-            <text id="svgDimBD" x="219.5" y="21" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">1 ft</text>
-            <text id="svgDimDH" x="264" y="21" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">1 ft</text>
-            <text id="svgDimHC" x="331" y="21" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2 ft</text>
-          </svg>
-          <div id="schematicCallout" class="callout-strip" role="status" aria-live="polite">
-            Segment $BD$ uses joint reactions $B_x$ (left) and $B_y$ (down) from member $BC$ equilibrium.
-          </div>
-          <figcaption class="diagram-caption">
-            Negative $V_D$ or $M_D$ means the internal loading opposes the positive right-face convention on segment $BD$.
-            For large $\theta$, strut $GH$ clamps visually inside the post while calculations use exact inputs.
-          </figcaption>
-        </figure>
-
-        <div class="controls-panel">
-          <p class="section-kicker">Loads &amp; Frame Geometry</p>
-
-          <div class="preset-row" role="group" aria-label="Quick Input Presets">
-            <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
-              Default ($P = 150\text{ lb}$)
-            </button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">
-              Heavy Bucket ($P = 225\text{ lb}$)
-            </button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset="zero">
-              Zero Load ($P = 0\text{ lb}$)
-            </button>
-          </div>
-
-          <div class="inputs-grid">
-            <label class="field" for="inputP">
-              <span class="field-label-text">Bucket Load ($P$)</span>
-              <span class="input-box">
-                <input type="number" id="inputP" inputmode="decimal" step="10" min="0" value="150" />
-                <span class="unit-tag">lb</span>
-              </span>
-            </label>
-
-            <label class="field" for="inputTheta">
-              <span class="field-label-text">Strut Angle ($\theta$)</span>
-              <span class="input-box">
-                <input type="number" id="inputTheta" inputmode="decimal" step="1" min="5" max="85" value="45" />
-                <span class="unit-tag">deg</span>
-              </span>
-            </label>
-
-            <label class="field" for="inputLbd">
-              <span class="field-label-text">Length $B$ to $D$ ($L_{BD}$)</span>
-              <span class="input-box">
-                <input type="number" id="inputLbd" inputmode="decimal" step="0.25" min="0.1" value="1.0" />
-                <span class="unit-tag">ft</span>
-              </span>
-            </label>
-
-            <label class="field" for="inputLdh">
-              <span class="field-label-text">Length $D$ to $H$ ($L_{DH}$)</span>
-              <span class="input-box">
-                <input type="number" id="inputLdh" inputmode="decimal" step="0.25" min="0.1" value="1.0" />
-                <span class="unit-tag">ft</span>
-              </span>
-            </label>
-
-            <label class="field" for="inputLhc">
-              <span class="field-label-text">Length $H$ to $C$ ($L_{HC}$)</span>
-              <span class="input-box">
-                <input type="number" id="inputLhc" inputmode="decimal" step="0.25" min="0.1" value="2.0" />
-                <span class="unit-tag">ft</span>
-              </span>
-            </label>
-          </div>
-
-          <div id="validationBox" class="validation-box" role="alert"></div>
-
-          <div class="summary-callout">
-            <strong>Key Relation:</strong> $\sum M_B = 0$ on $BC$ gives $F_{GH} = \dfrac{P(L_{BD}+L_{DH}+L_{HC})}{(L_{BD}+L_{DH})\sin\theta}$.
-            At defaults ($P = 150\text{ lb}$, $\theta = 45^\circ$), $F_{GH} = 424.26\text{ lb}$, $B_x = 300.00\text{ lb}$, and $B_y = 150.00\text{ lb}$.
-          </div>
-        </div>
-      </div>
-
-      <div id="resultsPanel" class="results-panel" aria-live="polite">
-        <h3>Step-by-Step Equilibrium Solution</h3>
-        <ol id="stepsList" class="steps-list"></ol>
-
-        <div class="final-grid">
-          <div class="result-box">
-            <span class="result-label">Normal Force ($N_D$)</span>
-            <strong id="outNd" class="result-value">&mdash;</strong>
-          </div>
-          <div class="result-box">
-            <span class="result-label">Shear Force ($V_D$)</span>
-            <strong id="outVd" class="result-value">&mdash;</strong>
-          </div>
-          <div class="result-box">
-            <span class="result-label">Bending Moment ($M_D$)</span>
-            <strong id="outMd" class="result-value">&mdash;</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
   <script
     defer
     src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
@@ -405,11 +30,509 @@
     src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
     crossorigin="anonymous"
   ></script>
+
+  <link rel="stylesheet" href="solverstyles.css" />
+  <style>
+    /* Minimal one-off rules for pssom-14 viewport/toolbar affordances if absent from solverstyles.css */
+    .schematic-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .schematic-title-group h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+    .legend-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 0.5rem 0;
+    }
+    .zoom-controls {
+      display: inline-flex;
+      gap: 0.35rem;
+    }
+    .svg-viewport {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      touch-action: none;
+    }
+    .svg-viewport.is-panning {
+      cursor: grabbing;
+    }
+    .schematic-tooltip {
+      position: absolute;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+      background: rgba(10, 25, 47, 0.94);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.55rem;
+      border-radius: 6px;
+      max-width: 280px;
+    }
+    .schematic-tooltip.is-visible {
+      opacity: 1;
+    }
+    .layer-hidden {
+      display: none;
+    }
+    .svg-interactive[data-selected="true"] .focus-ring,
+    .svg-interactive.is-active .focus-ring {
+      opacity: 0.95;
+    }
+    .results-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .result-note {
+      display: block;
+      font-size: 0.82rem;
+      opacity: 0.85;
+      margin-top: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-badge">ENGR. JMD</span>
+        <span class="topic-pill">Statics</span>
+        <div class="header-titles">
+          <h1>Internal Forces in Beams: Section D</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="backButton" class="back-btn" aria-label="Go back to previous page">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="solver-card" aria-labelledby="solverHeading">
+      <div class="solver-header">
+        <div>
+          <h2 id="solverHeading">Resultant Internal Loadings at Cross Section D</h2>
+          <span class="source-tag">Lecture Example &bull; Internal Forces in Beams</span>
+        </div>
+        <span class="convention-tag">US Units (lb, ft, lb&middot;ft) &bull; $+x\rightarrow,\; +y\uparrow,\; +M\circlearrowleft$</span>
+      </div>
+      <p class="problem-statement">
+        Determine the resultant internal normal force $N_D$, shear force $V_D$, and bending moment $M_D$ acting at cross section $D$ along horizontal member $BC$ supporting a suspended bucket load $P$ at $C$ and braced by inclined strut $GH$.
+      </p>
+
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
+        <figure class="schematic-card">
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Frame Elevation, Strut Brace &amp; Section D Cut</h3>
+              <p class="diagram-caption">Select any member, joint, or cut; drag to pan, scroll to zoom.</p>
+            </div>
+            <button type="button" class="preset-btn" id="resetSelectionBtn">Clear Highlight</button>
+          </div>
+
+          <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-layer="layer-frame" aria-controls="layer-frame" aria-pressed="true">
+                Frame &amp; Strut
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-loads" aria-controls="layer-loads" aria-pressed="true">
+                Bucket &amp; Cut
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="layer-dims" aria-controls="layer-dims" aria-pressed="true">
+                Dimensions
+              </button>
+            </div>
+            <div class="zoom-controls">
+              <button type="button" class="preset-btn" id="zoomOutBtn" aria-label="Zoom out">&minus;</button>
+              <button type="button" class="preset-btn" id="zoomResetBtn" aria-label="Reset zoom">100%</button>
+              <button type="button" class="preset-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+
+          <div class="svg-viewport" id="svgViewport">
+            <div class="schematic-tooltip" id="schematicTooltip" role="tooltip" aria-hidden="true"></div>
+            <svg
+              id="frameSvg"
+              viewBox="0 0 490 232"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Wooden frame with vertical post AB, horizontal member BC, inclined strut GH, suspended bucket at C, and section D."
+            >
+              <defs>
+                <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#eef2f6" />
+                  <stop offset="72%" stop-color="#f8fafc" />
+                  <stop offset="100%" stop-color="#dde5ee" />
+                </linearGradient>
+                <radialGradient id="stageKeyLight" cx="48%" cy="28%" r="62%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#64748b" stop-opacity="0.34" />
+                  <stop offset="35%" stop-color="#94a3b8" stop-opacity="0.24" />
+                  <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="woodVertGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#e5b682" />
+                  <stop offset="28%" stop-color="#cf9254" />
+                  <stop offset="75%" stop-color="#b27236" />
+                  <stop offset="100%" stop-color="#7c471b" />
+                </linearGradient>
+                <linearGradient id="woodHorizGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ecc292" />
+                  <stop offset="25%" stop-color="#d4985a" />
+                  <stop offset="78%" stop-color="#b17034" />
+                  <stop offset="100%" stop-color="#754319" />
+                </linearGradient>
+                <linearGradient id="strutSteelGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#93c5fd" />
+                  <stop offset="35%" stop-color="#2563eb" />
+                  <stop offset="75%" stop-color="#1e40af" />
+                  <stop offset="100%" stop-color="#0a192f" />
+                </linearGradient>
+                <linearGradient id="concreteGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f1f5f9" />
+                  <stop offset="52%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+                <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="48%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+                <linearGradient id="bucketGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#854d0e" />
+                  <stop offset="22%" stop-color="#fde047" />
+                  <stop offset="48%" stop-color="#eab308" />
+                  <stop offset="82%" stop-color="#ca8a04" />
+                  <stop offset="100%" stop-color="#713f12" />
+                </linearGradient>
+                <linearGradient id="bucketInside" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#291204" />
+                  <stop offset="100%" stop-color="#78350f" />
+                </linearGradient>
+                <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#0f172a" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+                </radialGradient>
+                <pattern id="woodGrainH" width="40" height="12" patternUnits="userSpaceOnUse">
+                  <path d="M0 3 Q10 1.5 20 3 T40 3" fill="none" stroke="#6d3b15" stroke-width="0.6" stroke-opacity="0.28" />
+                  <path d="M0 7.5 Q12 9 24 7.5 T40 7.5" fill="none" stroke="#6d3b15" stroke-width="0.55" stroke-opacity="0.22" />
+                  <path d="M0 10.5 Q8 9.5 18 10.5 T40 10.5" fill="none" stroke="#fef3c7" stroke-width="0.4" stroke-opacity="0.25" />
+                </pattern>
+                <pattern id="woodGrainV" width="12" height="36" patternUnits="userSpaceOnUse">
+                  <path d="M3 0 Q1.5 9 3 18 T3 36" fill="none" stroke="#6d3b15" stroke-width="0.6" stroke-opacity="0.28" />
+                  <path d="M7.5 0 Q9 12 7.5 24 T7.5 36" fill="none" stroke="#6d3b15" stroke-width="0.55" stroke-opacity="0.22" />
+                  <path d="M10 0 Q9 8 10 18 T10 36" fill="none" stroke="#fef3c7" stroke-width="0.4" stroke-opacity="0.22" />
+                </pattern>
+                <pattern id="soilHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="12" stroke="#475569" stroke-width="1" stroke-opacity="0.22" />
+                </pattern>
+                <filter id="softShadow" x="-15%" y="-15%" width="135%" height="140%">
+                  <feDropShadow dx="1.5" dy="2.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.19" />
+                </filter>
+                <filter id="boltShadow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0.6" dy="0.8" stdDeviation="0.6" flood-color="#0f172a" flood-opacity="0.38" />
+                </filter>
+              </defs>
+
+              <g id="panZoomGroup">
+                <rect x="0" y="0" width="490" height="232" rx="6" fill="url(#bgSky)" />
+                <rect x="0" y="0" width="490" height="232" rx="6" fill="url(#stageKeyLight)" />
+
+                <line x1="18" y1="34" x2="48" y2="34" stroke="#1e56a0" stroke-width="2" />
+                <polygon points="48,34 42,30.5 42,37.5" fill="#1e56a0" />
+                <text x="52" y="38" font-size="11" font-weight="700" fill="#163f78">+x</text>
+
+                <line x1="18" y1="34" x2="18" y2="8" stroke="#1e56a0" stroke-width="2" />
+                <polygon points="18,8 14.5,14 21.5,14" fill="#1e56a0" />
+                <text x="23" y="13" font-size="11" font-weight="700" fill="#163f78">+y</text>
+
+                <g id="layer-frame">
+                  <rect x="82" y="184" width="168" height="20" fill="url(#groundGrad)" />
+                  <rect x="82" y="184" width="168" height="10" fill="url(#soilHatch)" />
+                  <g fill="#475569" opacity="0.35">
+                    <circle cx="94" cy="189" r="0.9" />
+                    <circle cx="128" cy="193" r="1.1" />
+                    <circle cx="154" cy="188" r="0.8" />
+                    <circle cx="176" cy="195" r="1" />
+                    <circle cx="222" cy="190" r="0.9" />
+                    <circle cx="239" cy="194" r="0.8" />
+                  </g>
+                  <line x1="82" y1="184" x2="250" y2="184" stroke="#334155" stroke-width="1.8" />
+                  <ellipse cx="197" cy="185" rx="23" ry="3.6" fill="url(#groundShadow)" />
+                  <ellipse cx="112" cy="185" rx="14" ry="2.8" fill="url(#groundShadow)" />
+                  <ellipse cx="376" cy="185" rx="24" ry="3.2" fill="url(#groundShadow)" opacity="0.52" />
+
+                  <g transform="translate(112, 184)">
+                    <polygon points="-5,0 5,0 4,6 -4,6" fill="url(#concreteGrad)" stroke="#475569" stroke-width="0.9" />
+                    <path d="M-3,0 L0,-7 L3,0 Z" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="1" />
+                    <circle cx="0" cy="-3.5" r="1.4" fill="#0f172a" />
+                  </g>
+
+                  <rect x="184" y="177" width="26" height="7" rx="1" fill="url(#concreteGrad)" stroke="#334155" stroke-width="1.1" />
+                  <circle cx="189" cy="181" r="0.75" fill="#475569" opacity="0.5" />
+                  <circle cx="204" cy="182" r="0.8" fill="#475569" opacity="0.45" />
+                  <rect x="188.5" y="173" width="17" height="4" rx="0.5" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="1" />
+                  <circle cx="191.5" cy="175" r="1.1" fill="#1e293b" />
+                  <circle cx="202.5" cy="175" r="1.1" fill="#1e293b" />
+                  <text x="215" y="180" font-size="11" font-weight="700" fill="#0a192f">A</text>
+
+                  <g
+                    id="svgPostAB"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    aria-label="Vertical post AB"
+                    filter="url(#softShadow)"
+                  >
+                    <rect class="focus-ring" x="188" y="51" width="21" height="128" rx="4" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
+                    <polygon points="203,54 206.5,56.5 206.5,173.5 203,176" fill="#6b3d17" stroke="#3b1f09" stroke-width="0.7" />
+                    <rect x="191" y="54" width="12" height="122" fill="url(#woodVertGrad)" stroke="#45230a" stroke-width="1.2" />
+                    <rect x="191" y="54" width="12" height="122" fill="url(#woodGrainV)" />
+                    <ellipse cx="197" cy="116" rx="2.6" ry="1.1" fill="#5c3111" fill-opacity="0.32" />
+                    <line x1="192.2" y1="55" x2="192.2" y2="175" stroke="#fde68a" stroke-width="0.75" stroke-opacity="0.52" />
+                  </g>
+
+                  <g filter="url(#softShadow)">
+                    <polygon points="191,54 194.5,51.2 387.5,51.2 385,54" fill="#ecd0ab" stroke="#6d3b15" stroke-width="0.7" />
+                    <polygon points="385,54 387.5,51.2 387.5,63.2 385,66" fill="#78421a" stroke="#45230a" stroke-width="0.7" />
+                    <rect x="191" y="54" width="194" height="12" fill="url(#woodHorizGrad)" stroke="#45230a" stroke-width="1.2" />
+                    <rect x="191" y="54" width="194" height="12" fill="url(#woodGrainH)" />
+                    <ellipse cx="326" cy="60" rx="4.2" ry="1.4" fill="#5c3111" fill-opacity="0.28" />
+                    <line x1="192" y1="55.2" x2="384" y2="55.2" stroke="#fef3c7" stroke-width="0.75" stroke-opacity="0.58" />
+                  </g>
+
+                  <g
+                    id="svgStrutGH"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    aria-label="Inclined strut GH"
+                    filter="url(#softShadow)"
+                  >
+                    <line id="svgStrutShadow" x1="197" y1="149.5" x2="286.5" y2="60" stroke="#0a192f" stroke-width="7.4" stroke-linecap="round" />
+                    <line id="svgStrutLine" x1="197" y1="149.5" x2="286.5" y2="60" stroke="url(#strutSteelGrad)" stroke-width="5.2" stroke-linecap="round" />
+                    <line id="svgStrutHighlight" x1="197" y1="149.5" x2="286.5" y2="60" stroke="#dbeafe" stroke-width="1.25" stroke-linecap="round" stroke-opacity="0.68" />
+                    <circle id="svgStrutGPlate" cx="197" cy="149.5" r="5.8" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="1" />
+                    <circle id="svgStrutG" cx="197" cy="149.5" r="3" fill="#ffffff" stroke="#0a192f" stroke-width="1.3" filter="url(#boltShadow)" />
+                    <circle id="svgStrutHPlate" cx="286.5" cy="60" r="5.8" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="1" />
+                    <circle id="svgStrutH" cx="286.5" cy="60" r="3" fill="#ffffff" stroke="#0a192f" stroke-width="1.3" filter="url(#boltShadow)" />
+                    <text id="svgStrutGLabel" x="210" y="158.5" font-size="11" font-weight="700" fill="#0a192f">G</text>
+                    <text id="svgStrutHLabel" x="286.5" y="80" font-size="11" font-weight="700" fill="#0a192f" text-anchor="middle">H</text>
+                  </g>
+
+                  <g
+                    id="svgJointB"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    aria-label="Joint B and cable anchor"
+                    filter="url(#softShadow)"
+                  >
+                    <rect class="focus-ring" x="187" y="50" width="22" height="21" rx="4" fill="none" stroke="#facc15" stroke-width="2.5" opacity="0" />
+                    <path d="M190,53 L206,53 L206,68 L190,68 Z" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="1" />
+                    <circle cx="193.5" cy="56.5" r="1" fill="#1e293b" />
+                    <circle cx="202.5" cy="56.5" r="1" fill="#1e293b" />
+                    <circle cx="193.5" cy="64.5" r="1" fill="#1e293b" />
+                    <circle cx="202.5" cy="64.5" r="1" fill="#1e293b" />
+                    <line x1="195" y1="62" x2="112" y2="181" stroke="#451a03" stroke-width="2.6" />
+                    <line x1="195" y1="62" x2="112" y2="181" stroke="#d97706" stroke-width="1.35" stroke-dasharray="3.5 2.5" />
+                    <line x1="129" y1="156.5" x2="120" y2="169.5" stroke="#334155" stroke-width="4.4" stroke-linecap="round" />
+                    <line x1="129" y1="156.5" x2="120" y2="169.5" stroke="#f1f5f9" stroke-width="1.15" stroke-linecap="round" />
+                    <circle cx="197" cy="60" r="4.6" fill="#facc15" stroke="#0a192f" stroke-width="1.4" filter="url(#boltShadow)" />
+                    <circle cx="195.7" cy="58.7" r="1.25" fill="#fef9c3" fill-opacity="0.9" />
+                    <text x="184" y="53" font-size="11.5" font-weight="700" fill="#0a192f" text-anchor="end">B</text>
+                  </g>
+                </g>
+
+                <g id="layer-loads">
+                  <g
+                    id="svgBucketC"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    aria-label="Suspended bucket at C"
+                    filter="url(#softShadow)"
+                  >
+                    <rect class="focus-ring" x="358" y="51" width="36" height="104" rx="5" fill="none" stroke="#facc15" stroke-width="2.5" opacity="0" />
+                    <rect x="372" y="53" width="8" height="14" rx="1" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="0.9" />
+                    <circle cx="376" cy="60" r="2" fill="#0f172a" />
+                    <circle cx="376" cy="69" r="2.2" fill="none" stroke="#334155" stroke-width="1.2" />
+                    <line x1="376" y1="71" x2="376" y2="108" stroke="#1e293b" stroke-width="2.1" />
+                    <line x1="376" y1="71" x2="376" y2="108" stroke="#e2e8f0" stroke-width="0.75" stroke-dasharray="2.5 2.5" />
+                    <path d="M361.5 118.5 Q376 101 390.5 118.5" fill="none" stroke="#1e293b" stroke-width="2.6" />
+                    <path d="M361.5 118.5 Q376 101 390.5 118.5" fill="none" stroke="#cbd5e1" stroke-width="1.15" />
+                    <circle cx="376" cy="109" r="2.2" fill="#475569" stroke="#0f172a" stroke-width="0.9" />
+                    <path d="M362 118 L366 148 Q376 152 386 148 L390 118 Z" fill="url(#bucketGrad)" stroke="#451a03" stroke-width="1.3" />
+                    <line x1="369" y1="120" x2="371" y2="149.2" stroke="#713f12" stroke-width="0.6" stroke-opacity="0.45" />
+                    <line x1="376" y1="120.5" x2="376" y2="150" stroke="#713f12" stroke-width="0.6" stroke-opacity="0.4" />
+                    <line x1="383" y1="120" x2="381" y2="149.2" stroke="#713f12" stroke-width="0.6" stroke-opacity="0.45" />
+                    <polygon points="367.5,120.5 370.5,120.5 372,148.5 369.5,148.2" fill="#fef9c3" fill-opacity="0.42" />
+                    <path d="M363.2 128 Q376 131 388.8 128" fill="none" stroke="#334155" stroke-width="2.1" />
+                    <path d="M363.2 128 Q376 131 388.8 128" fill="none" stroke="#e2e8f0" stroke-width="0.65" stroke-opacity="0.75" />
+                    <path d="M364.8 139 Q376 142 387.2 139" fill="none" stroke="#334155" stroke-width="2.1" />
+                    <path d="M364.8 139 Q376 142 387.2 139" fill="none" stroke="#e2e8f0" stroke-width="0.65" stroke-opacity="0.75" />
+                    <ellipse cx="376" cy="118" rx="14" ry="3.2" fill="url(#bucketInside)" stroke="#451a03" stroke-width="1.2" />
+                    <path d="M362 118 Q376 122 390 118" fill="none" stroke="#fef08a" stroke-width="0.85" stroke-opacity="0.7" />
+                    <circle cx="362" cy="118.5" r="1.8" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="0.8" />
+                    <circle cx="390" cy="118.5" r="1.8" fill="url(#steelGrad)" stroke="#0f172a" stroke-width="0.8" />
+                    <text x="394" y="76" font-size="11.5" font-weight="700" fill="#0a192f">C</text>
+                  </g>
+
+                  <g id="svgDynamicLayer"></g>
+                </g>
+
+                <g id="layer-dims">
+                  <line x1="197" y1="30" x2="376" y2="30" stroke="#334155" stroke-width="1.2" />
+                  <line id="svgTickB" x1="197" y1="25" x2="197" y2="35" stroke="#334155" stroke-width="1.2" />
+                  <line id="svgTickD" x1="242" y1="25" x2="242" y2="35" stroke="#334155" stroke-width="1.2" />
+                  <line id="svgTickH" x1="286.5" y1="25" x2="286.5" y2="35" stroke="#334155" stroke-width="1.2" />
+                  <line id="svgTickC" x1="376" y1="25" x2="376" y2="35" stroke="#334155" stroke-width="1.2" />
+
+                  <text id="svgDimBD" x="219.5" y="21" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">1 ft</text>
+                  <text id="svgDimDH" x="264" y="21" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">1 ft</text>
+                  <text id="svgDimHC" x="331" y="21" font-size="10.5" font-weight="700" fill="#0a192f" text-anchor="middle">2 ft</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div id="schematicCallout" class="callout-strip" role="status" aria-live="polite">
+            Segment $BD$ uses joint reactions $B_x$ (left) and $B_y$ (down) from member $BC$ equilibrium.
+          </div>
+          <figcaption class="diagram-caption">
+            Negative $V_D$ or $M_D$ means the internal loading opposes the positive right-face convention on segment $BD$.
+            For large $\theta$, strut $GH$ clamps visually inside the post while calculations use exact inputs.
+          </figcaption>
+        </figure>
+
+        <div class="controls-panel" id="controlsPanel">
+          <div>
+            <p class="section-kicker">Loads &amp; Frame Geometry</p>
+
+            <div class="preset-row" role="group" aria-label="Quick Input Presets">
+              <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
+                Default ($P = 150\text{ lb}$)
+              </button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">
+                Heavy Bucket ($P = 225\text{ lb}$)
+              </button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="zero">
+                Zero Load ($P = 0\text{ lb}$)
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="section-kicker">Editable Parameters</p>
+            <div class="inputs-grid">
+              <div class="field">
+                <label for="inputP">Bucket Load ($P$)</label>
+                <div class="input-box">
+                  <input type="number" id="inputP" inputmode="decimal" step="10" min="0" value="150" />
+                  <span class="unit-tag">lb</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inputTheta">Strut Angle ($\theta$)</label>
+                <div class="input-box">
+                  <input type="number" id="inputTheta" inputmode="decimal" step="1" min="5" max="85" value="45" />
+                  <span class="unit-tag">deg</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inputLbd">Length $B$ to $D$ ($L_{BD}$)</label>
+                <div class="input-box">
+                  <input type="number" id="inputLbd" inputmode="decimal" step="0.25" min="0.1" value="1.0" />
+                  <span class="unit-tag">ft</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inputLdh">Length $D$ to $H$ ($L_{DH}$)</label>
+                <div class="input-box">
+                  <input type="number" id="inputLdh" inputmode="decimal" step="0.25" min="0.1" value="1.0" />
+                  <span class="unit-tag">ft</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inputLhc">Length $H$ to $C$ ($L_{HC}$)</label>
+                <div class="input-box">
+                  <input type="number" id="inputLhc" inputmode="decimal" step="0.25" min="0.1" value="2.0" />
+                  <span class="unit-tag">ft</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="validationBox" class="validation-box" role="alert"></div>
+
+          <div class="summary-callout">
+            <strong>Key Relation:</strong> $\sum M_B = 0$ on $BC$ gives $F_{GH} = \dfrac{P(L_{BD}+L_{DH}+L_{HC})}{(L_{BD}+L_{DH})\sin\theta}$.
+            At defaults ($P = 150\text{ lb}$, $\theta = 45^\circ$), $F_{GH} = 424.26\text{ lb}$, $B_x = 300.00\text{ lb}$, and $B_y = 150.00\text{ lb}$.
+          </div>
+        </div>
+      </section>
+
+      <section id="resultsPanel" class="results-panel" aria-labelledby="resultsHeading" aria-live="polite">
+        <div class="results-header">
+          <h3 id="resultsHeading">Step-by-Step Equilibrium Solution</h3>
+          <span class="results-sub">Member $BC$ Reactions &amp; Section $D$ Internal Loadings</span>
+        </div>
+        <ol id="stepsList" class="steps-list"></ol>
+
+        <div class="final-grid">
+          <div class="result-box">
+            <span class="result-label">Normal Force ($N_D$)</span>
+            <strong id="outNd" class="result-value">&mdash;</strong>
+            <span id="outNdNote" class="result-note">Awaiting calculation</span>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Shear Force ($V_D$)</span>
+            <strong id="outVd" class="result-value">&mdash;</strong>
+            <span id="outVdNote" class="result-note">Awaiting calculation</span>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Bending Moment ($M_D$)</span>
+            <strong id="outMd" class="result-value">&mdash;</strong>
+            <span id="outMdNote" class="result-note">Awaiting calculation</span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
   <script>
     (() => {
       "use strict";
 
       const SVG_NS = "http://www.w3.org/2000/svg";
+      const SVG_W = 490;
+      const SVG_H = 232;
       const EPS = 1e-9;
 
       const PRESETS = {
@@ -428,6 +551,7 @@
           { left: "$$", right: "$$", display: true },
           { left: "$", right: "$", display: false }
         ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
         throwOnError: false
       };
 
@@ -448,6 +572,13 @@
         stepsList: getEl("stepsList"),
         resultsPanel: getEl("resultsPanel"),
         callout: getEl("schematicCallout"),
+        tooltip: getEl("schematicTooltip"),
+        svgViewport: getEl("svgViewport"),
+        panZoomGroup: getEl("panZoomGroup"),
+        resetSelectionBtn: getEl("resetSelectionBtn"),
+        zoomInBtn: getEl("zoomInBtn"),
+        zoomOutBtn: getEl("zoomOutBtn"),
+        zoomResetBtn: getEl("zoomResetBtn"),
         svgDynamicLayer: getEl("svgDynamicLayer"),
         svgStrutShadow: getEl("svgStrutShadow"),
         svgStrutLine: getEl("svgStrutLine"),
@@ -475,6 +606,11 @@
           Vd: getEl("outVd"),
           Md: getEl("outMd")
         },
+        notes: {
+          Nd: getEl("outNdNote"),
+          Vd: getEl("outVdNote"),
+          Md: getEl("outMdNote")
+        },
         parts: {
           svgPostAB: getEl("svgPostAB"),
           svgStrutGH: getEl("svgStrutGH"),
@@ -483,10 +619,11 @@
         }
       };
 
-      const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn[data-preset]"));
 
       let selectedPartId = "";
       let partMessages = {};
+      let partTips = {};
       const rafQueue = new WeakMap();
 
       function parseNum(input) {
@@ -535,14 +672,57 @@
         });
       }
 
+      function hideTooltip() {
+        if (!dom.tooltip) return;
+        dom.tooltip.classList.remove("is-visible");
+        dom.tooltip.setAttribute("aria-hidden", "true");
+      }
+
+      function positionTooltip(clientX, clientY) {
+        if (!dom.tooltip || !dom.svgViewport) return;
+        const rect = dom.svgViewport.getBoundingClientRect();
+        const tipRect = dom.tooltip.getBoundingClientRect();
+        const maxW = tipRect.width || 240;
+        const maxH = tipRect.height || 36;
+        const x = Math.min(Math.max(8, rect.width - maxW - 8), Math.max(8, clientX - rect.left + 12));
+        const y = Math.min(Math.max(8, rect.height - maxH - 8), Math.max(8, clientY - rect.top - maxH - 8));
+        dom.tooltip.style.left = `${x}px`;
+        dom.tooltip.style.top = `${y}px`;
+      }
+
+      function showPartTooltip(id, clientX, clientY) {
+        if (!dom.tooltip || !partTips[id]) return;
+        dom.tooltip.textContent = partTips[id];
+        dom.tooltip.classList.add("is-visible");
+        dom.tooltip.setAttribute("aria-hidden", "false");
+        positionTooltip(clientX, clientY);
+      }
+
+      function clearSchematicSelection() {
+        selectedPartId = "";
+        for (const node of document.querySelectorAll(".svg-interactive")) {
+          delete node.dataset.selected;
+          node.classList.remove("is-active");
+          node.setAttribute("aria-pressed", "false");
+        }
+        hideTooltip();
+        if (dom.callout) {
+          dom.callout.textContent =
+            "Segment $BD$ uses joint reactions $B_x$ (left) and $B_y$ (down) from member $BC$ equilibrium.";
+          renderMath(dom.callout);
+        }
+      }
+
       function selectSchematicPart(id) {
         selectedPartId = id;
         for (const node of document.querySelectorAll(".svg-interactive")) {
           const isSelected = node.id === id;
           if (isSelected) {
             node.dataset.selected = "true";
+            node.classList.add("is-active");
           } else {
             delete node.dataset.selected;
+            node.classList.remove("is-active");
           }
           node.setAttribute("aria-pressed", String(isSelected));
         }
@@ -563,6 +743,109 @@
             activate();
           }
         });
+        el.addEventListener("pointerenter", (ev) => showPartTooltip(id, ev.clientX, ev.clientY));
+        el.addEventListener("pointermove", (ev) => positionTooltip(ev.clientX, ev.clientY));
+        el.addEventListener("pointerleave", hideTooltip);
+        el.addEventListener("pointercancel", hideTooltip);
+      }
+
+      function setupViewportControls() {
+        const layerBtns = Array.from(document.querySelectorAll(".preset-btn[data-layer]"));
+        for (const btn of layerBtns) {
+          btn.addEventListener("click", () => {
+            const layerId = btn.getAttribute("data-layer");
+            const layerEl = layerId ? getEl(layerId) : null;
+            const nextPressed = btn.getAttribute("aria-pressed") !== "true";
+            btn.setAttribute("aria-pressed", String(nextPressed));
+            btn.classList.toggle("is-active", nextPressed);
+            if (layerEl) layerEl.classList.toggle("layer-hidden", !nextPressed);
+          });
+        }
+
+        dom.resetSelectionBtn?.addEventListener("click", clearSchematicSelection);
+        document.addEventListener("keydown", (ev) => {
+          if (ev.key === "Escape") clearSchematicSelection();
+        });
+
+        let zoomScale = 1, panX = 0, panY = 0, isPanning = false, panStartX = 0, panStartY = 0;
+
+        function applyTransform() {
+          if (!dom.panZoomGroup) return;
+          const marginX = SVG_W * 0.65 * zoomScale;
+          const marginY = SVG_H * 0.65 * zoomScale;
+          panX = Math.min(marginX, Math.max(-marginX, panX));
+          panY = Math.min(marginY, Math.max(-marginY, panY));
+          dom.panZoomGroup.setAttribute(
+            "transform",
+            `translate(${panX.toFixed(1)}, ${panY.toFixed(1)}) scale(${zoomScale.toFixed(3)})`
+          );
+          if (dom.zoomResetBtn) dom.zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+        }
+
+        function resetView() {
+          zoomScale = 1;
+          panX = 0;
+          panY = 0;
+          applyTransform();
+        }
+
+        function setZoom(nextScale, anchorX = SVG_W / 2, anchorY = SVG_H / 2) {
+          const clamped = Math.min(2.4, Math.max(0.65, nextScale));
+          if (Math.abs(clamped - 1) < 0.02) {
+            resetView();
+            return;
+          }
+          const ratio = clamped / zoomScale;
+          panX = anchorX - (anchorX - panX) * ratio;
+          panY = anchorY - (anchorY - panY) * ratio;
+          zoomScale = clamped;
+          applyTransform();
+        }
+
+        dom.zoomInBtn?.addEventListener("click", () => setZoom(zoomScale + 0.15));
+        dom.zoomOutBtn?.addEventListener("click", () => setZoom(zoomScale - 0.15));
+        dom.zoomResetBtn?.addEventListener("click", resetView);
+
+        if (!dom.svgViewport) return;
+        dom.svgViewport.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          const rect = dom.svgViewport.getBoundingClientRect();
+          const svgX = ((e.clientX - rect.left) / rect.width) * SVG_W;
+          const svgY = ((e.clientY - rect.top) / rect.height) * SVG_H;
+          setZoom(zoomScale + (e.deltaY < 0 ? 0.12 : -0.12), svgX, svgY);
+        }, { passive: false });
+
+        dom.svgViewport.addEventListener("dblclick", (e) => {
+          if (!e.target.closest(".svg-interactive")) resetView();
+        });
+
+        dom.svgViewport.addEventListener("pointerdown", (e) => {
+          if (e.target.closest(".svg-interactive")) return;
+          hideTooltip();
+          isPanning = true;
+          const scale = SVG_W / dom.svgViewport.getBoundingClientRect().width;
+          panStartX = e.clientX * scale - panX;
+          panStartY = e.clientY * scale - panY;
+          dom.svgViewport.classList.add("is-panning");
+          dom.svgViewport.setPointerCapture(e.pointerId);
+        });
+
+        dom.svgViewport.addEventListener("pointermove", (e) => {
+          if (!isPanning) return;
+          const scale = SVG_W / dom.svgViewport.getBoundingClientRect().width;
+          panX = e.clientX * scale - panStartX;
+          panY = e.clientY * scale - panStartY;
+          applyTransform();
+        });
+
+        const stopPan = () => {
+          if (!isPanning) return;
+          isPanning = false;
+          dom.svgViewport.classList.remove("is-panning");
+        };
+        dom.svgViewport.addEventListener("pointerup", stopPan);
+        dom.svgViewport.addEventListener("pointercancel", stopPan);
+        dom.svgViewport.addEventListener("lostpointercapture", stopPan);
       }
 
       function updateDiagram({ P, thetaDeg, Lbd, Ldh, Lhc, Fgh, Bx, By, Nd, Vd, Md }) {
@@ -572,6 +855,14 @@
           svgBucketC: String.raw`Bucket load at $C$: $P = ${fmt(P, 2)}\,\text{lb}\downarrow$ at distance $L_{BC} = ${fmt(Lbd + Ldh + Lhc, 2)}\,\text{ft}$ from $B$.`,
           svgJointB: String.raw`Joint $B$: transfers reactions $B_x = ${fmt(Bx, 2)}\,\text{lb}\leftarrow$ and $B_y = ${fmt(By, 2)}\,\text{lb}\downarrow$ into segment $BD$.`,
           svgCutD: String.raw`Section $D$: $N_D = ${fmt(Nd, 2)}\,\text{lb}$, $V_D = ${fmt(Vd, 2)}\,\text{lb}$, $M_D = ${fmt(Md, 2)}\,\text{lb}\cdot\text{ft}$.`
+        };
+
+        partTips = {
+          svgPostAB: "Post AB: anchors joint B and strut GH to ground at A.",
+          svgStrutGH: `Strut GH: F_GH = ${fmt(Fgh, 2)} lb at θ = ${fmt(thetaDeg, 1)}°`,
+          svgBucketC: `Bucket load P = ${fmt(P, 2)} lb at C`,
+          svgJointB: `Joint B: Bx = ${fmt(Bx, 2)} lb, By = ${fmt(By, 2)} lb`,
+          svgCutD: `Section D: N_D = ${fmt(Nd, 2)} lb, V_D = ${fmt(Vd, 2)} lb, M_D = ${fmt(Md, 2)} lb·ft`
         };
 
         const spanPx = XC - XB;
@@ -691,6 +982,9 @@
           for (const node of Object.values(dom.outputs)) {
             if (node) node.textContent = "\u2014";
           }
+          for (const note of Object.values(dom.notes)) {
+            if (note) note.textContent = "Awaiting valid input";
+          }
           return;
         }
 
@@ -756,6 +1050,10 @@
         if (dom.outputs.Vd) dom.outputs.Vd.textContent = `${fmt(Vd, 2)} lb`;
         if (dom.outputs.Md) dom.outputs.Md.textContent = `${fmt(Md, 2)} lb\u00B7ft`;
 
+        if (dom.notes.Nd) dom.notes.Nd.textContent = Nd >= 0 ? "Tension (right-face)" : "Compression";
+        if (dom.notes.Vd) dom.notes.Vd.textContent = Vd >= 0 ? "Downward on right face" : "Upward on right face";
+        if (dom.notes.Md) dom.notes.Md.textContent = Md >= 0 ? "CCW on right face" : "CW on right face";
+
         renderMath(dom.resultsPanel);
       }
 
@@ -787,6 +1085,7 @@
       }
 
       setupBackButton();
+      setupViewportControls();
       for (const [id, el] of Object.entries(dom.parts)) {
         bindInteractiveNode(el, id);
       }
