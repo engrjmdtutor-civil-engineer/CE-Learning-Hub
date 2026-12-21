@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Statically Indeterminate Steel Rod with Gap — ENGR. JMD</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-weight='800' font-size='26' fill='%23facc15'%3EJMD%3C/text%3E%3C/svg%3E" />
+
+  <!-- KaTeX 0.16.9 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --navy-dark: #0a192f;
+      --navy-mid: #0f2942;
+      --blue-accent: #1e56a0;
+      --yellow-accent: #facc15;
+      --yellow-alt: #ffc107;
+      --yellow-soft: #fef9c3;
+      --bg-page: #f4f6f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --shadow-card: 0 10px 25px -5px rgba(10, 25, 47, 0.08), 0 4px 10px -2px rgba(10, 25, 47, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :is(button, input, a, [tabindex]):focus-visible {
+      outline: 3px solid var(--yellow-accent);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow-accent);
+      padding: 16px 24px;
+      box-shadow: 0 4px 14px rgba(10, 25, 47, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      padding: 7px 13px;
+      border-radius: 8px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .topic-pill {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--yellow-accent);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .site-header h1 {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--yellow-accent);
+      border-color: var(--yellow-accent);
+      color: var(--navy-dark);
+    }
+
+    .back-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Main Container */
+    .page-shell {
+      max-width: 1280px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Problem Banner */
+    .problem-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy-dark);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .problem-banner h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--navy-dark);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .source-tag,
+    .convention-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .source-tag {
+      background: var(--yellow-soft);
+      color: var(--navy-dark);
+      border: 1px solid var(--yellow-alt);
+    }
+
+    .convention-tag {
+      background: #eff6ff;
+      color: var(--blue-accent);
+      border: 1px solid #bfdbfe;
+    }
+
+    .problem-statement {
+      margin: 0;
+      color: var(--text-main);
+      font-size: 0.97rem;
+      line-height: 1.65;
+    }
+
+    /* Upper Two-Column Grid */
+    .upper-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.92fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .schematic-card,
+    .controls-panel,
+    .results-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Left Schematic Card */
+    .schematic-card {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .schematic-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .schematic-title-group h3 {
+      margin: 0;
+      font-size: 1.04rem;
+      color: var(--navy-dark);
+    }
+
+    .schematic-hint {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .btn-clear {
+      background: #f8fafc;
+      color: var(--navy-dark);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-clear:hover {
+      background: var(--yellow-soft);
+      border-color: var(--yellow-alt);
+    }
+
+    .legend-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .layer-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .layer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: var(--navy-dark);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .layer-pill[aria-pressed="true"] {
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-color: var(--navy-dark);
+    }
+
+    .layer-pill[aria-pressed="false"] {
+      opacity: 0.58;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .zoom-btn {
+      background: #ffffff;
+      color: var(--navy-dark);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+
+    .zoom-btn:hover {
+      background: #eff6ff;
+      border-color: var(--blue-accent);
+    }
+
+    .svg-viewport {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .svg-viewport.is-panning {
+      cursor: grabbing;
+    }
+
+    .svg-viewport svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .layer-hidden {
+      display: none !important;
+    }
+
+    .svg-interactive {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .svg-interactive:hover,
+    .svg-interactive:focus-visible,
+    .svg-interactive.is-active {
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.95));
+    }
+
+    .svg-interactive.is-active .focus-ring {
+      opacity: 1 !important;
+    }
+
+    .svg-label-halo {
+      paint-order: stroke fill;
+      stroke: #ffffff;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+
+    .svg-var {
+      font-family: "Times New Roman", Georgia, Cambria, serif;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .svg-sub {
+      font-style: normal;
+      font-weight: 700;
+      font-size: 0.76em;
+    }
+
+    .schematic-tooltip {
+      position: absolute;
+      z-index: 15;
+      pointer-events: none;
+      background: var(--navy-dark);
+      color: #ffffff;
+      border: 1px solid var(--yellow-accent);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      line-height: 1.35;
+      max-width: 260px;
+      box-shadow: 0 8px 18px rgba(10, 25, 47, 0.25);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .schematic-tooltip.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .schematic-callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--blue-accent);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      color: var(--navy-dark);
+      min-height: 44px;
+    }
+
+    .diagram-caption {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Right Controls Panel */
+    .controls-panel {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 6px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      flex: 1 1 auto;
+      background: #f8fafc;
+      color: var(--navy-dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--navy-dark);
+      background: #eff6ff;
+    }
+
+    .preset-btn.is-active {
+      background: var(--navy-dark);
+      color: var(--yellow-accent);
+      border-color: var(--navy-dark);
+      box-shadow: 0 2px 6px rgba(10, 25, 47, 0.2);
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .input-box {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--blue-accent);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.14);
+    }
+
+    .input-box input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      padding: 9px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+      background: transparent;
+    }
+
+    .input-box input:focus {
+      outline: none;
+    }
+
+    .unit-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 10px;
+      background: #f1f5f9;
+      border-left: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .validation-box {
+      display: none;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .validation-box.is-visible {
+      display: block;
+    }
+
+    .summary-callout {
+      background: var(--yellow-soft);
+      border: 1px solid #fde047;
+      border-left: 4px solid var(--yellow-alt);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--navy-dark);
+      line-height: 1.55;
+    }
+
+    .summary-callout strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+    }
+
+    /* Lower Results Panel */
+    .results-panel {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .results-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    .results-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--navy-dark);
+    }
+
+    .results-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .steps-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .step-badge--blue {
+      background: var(--navy-dark);
+      color: #ffffff;
+    }
+
+    .step-badge--yellow {
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--navy-dark);
+    }
+
+    .step-body {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .result-box {
+      background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border: 1px solid #1e3a5f;
+      border-top: 4px solid var(--yellow-accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(10, 25, 47, 0.16);
+    }
+
+    .result-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .result-value {
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      font-weight: 800;
+      color: var(--yellow-accent);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .result-note {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 960px) {
+      .upper-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .steps-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .inputs-grid,
+      .final-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge">ENGR. JMD</div>
+        <div>
+          <span class="topic-pill">Strength of Materials • Statically Indeterminate Axial Load</span>
+          <h1>Statically Indeterminate Steel Rod with End Gap</h1>
+        </div>
+      </div>
+      <button type="button" class="back-btn" id="backButton">
+        <span aria-hidden="true">&larr;</span>
+        <span>Back to Calculators</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="problem-banner" aria-labelledby="problemHeading">
+      <div class="banner-top">
+        <h2 id="problemHeading">Steel Rod Fixed at $A$ with Gap at Wall $B'$</h2>
+        <div class="tag-row">
+          <span class="source-tag">Reference Example • Axial Compatibility &amp; Gap Closure</span>
+          <span class="convention-tag">SI Units (kN, N, mm, m, GPa) • $+\!\rightarrow \sum F_x = 0$</span>
+        </div>
+      </div>
+      <p class="problem-statement">
+        The steel rod has a diameter of $d = 10\text{ mm}$. It is fixed to the wall at $A$, and before it is loaded, there is a gap of $\delta_{\text{gap}} = 0.2\text{ mm}$ between the wall at $B'$ and the rod. Determine the reactions at $A$ and $B'$ if the rod is subjected to an axial force of $P = 20\text{ kN}$ at collar $C$ ($L_{AC} = 400\text{ mm}$, $L_{CB} = 800\text{ mm}$). Neglect the size of the collar at $C$. Take $E_{\text{st}} = 200\text{ GPa}$.
+      </p>
+    </section>
+
+    <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
+      <!-- Left: Interactive Engineering Schematic -->
+      <div class="schematic-card">
+        <div class="schematic-header">
+          <div class="schematic-title-group">
+            <h3>Interactive Assembly, Free-Body Diagram &amp; Segment Forces</h3>
+            <p class="schematic-hint">Hover for live values, click or focus any part to lock, drag to pan, scroll to zoom.</p>
+          </div>
+          <button type="button" class="btn-clear" id="resetSelectionBtn">Clear Highlight</button>
+        </div>
+
+        <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
+          <div class="layer-pills">
+            <button type="button" class="layer-pill" data-layer="layer-rod" aria-controls="layer-rod" aria-pressed="true">
+              <span class="swatch" style="background:#2563eb;"></span>Rod &amp; Walls
+            </button>
+            <button type="button" class="layer-pill" data-layer="layer-loads" aria-controls="layer-loads" aria-pressed="true">
+              <span class="swatch" style="background:#dc2626;"></span>Collar &amp; Load $P$
+            </button>
+            <button type="button" class="layer-pill" data-layer="layer-dims" aria-controls="layer-dims" aria-pressed="true">
+              <span class="swatch" style="background:#0f172a;"></span>Dimensions &amp; Gap
+            </button>
+            <button type="button" class="layer-pill" data-layer="layer-fbd" aria-controls="layer-fbd" aria-pressed="true">
+              <span class="swatch" style="background:#1e56a0;"></span>FBD &amp; Segments
+            </button>
+          </div>
+          <div class="zoom-controls">
+            <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="zoom-btn" id="zoomResetBtn" aria-label="Reset zoom">100%</button>
+            <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+
+        <div class="svg-viewport" id="svgViewport">
+          <div class="schematic-tooltip" id="schematicTooltip" role="tooltip"></div>
+          <svg id="assemblySvg" viewBox="0 0 680 445" role="img" aria-label="Interactive engineering diagram of steel rod fixed at A with initial gap at wall B prime, free body diagram, and segmented internal forces">
+            <defs>
+              <linearGradient id="stageBackdropGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="72%" stop-color="#eef4fb" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+              <linearGradient id="steelRodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#0a192f" />
+                <stop offset="14%" stop-color="#0284c7" />
+                <stop offset="34%" stop-color="#f0f9ff" />
+                <stop offset="56%" stop-color="#38bdf8" />
+                <stop offset="82%" stop-color="#1e3a8a" />
+                <stop offset="100%" stop-color="#081324" />
+              </linearGradient>
+              <linearGradient id="fbdRodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="20%" stop-color="#94a3b8" />
+                <stop offset="38%" stop-color="#f8fafc" />
+                <stop offset="72%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+              <linearGradient id="collarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0f172a" />
+                <stop offset="22%" stop-color="#64748b" />
+                <stop offset="48%" stop-color="#f8fafc" />
+                <stop offset="78%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#0a192f" />
+              </linearGradient>
+              <linearGradient id="concreteWallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="55%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#94a3b8" />
+              </linearGradient>
+              <linearGradient id="flangePlateGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#334155" />
+                <stop offset="48%" stop-color="#f1f5f9" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+              <radialGradient id="rodShadowGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0a192f" stop-opacity="0.36" />
+                <stop offset="75%" stop-color="#0a192f" stop-opacity="0.1" />
+                <stop offset="100%" stop-color="#0a192f" stop-opacity="0" />
+              </radialGradient>
+              <pattern id="steelGrain" width="16" height="4" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="1.2" x2="16" y2="1.2" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.6" />
+                <line x1="0" y1="3.1" x2="16" y2="3.1" stroke="#0a192f" stroke-opacity="0.1" stroke-width="0.55" />
+              </pattern>
+              <pattern id="collarGrain" width="3.5" height="24" patternUnits="userSpaceOnUse">
+                <line x1="1.2" y1="0" x2="1.2" y2="24" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.55" />
+              </pattern>
+              <pattern id="masonryJoints" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="url(#concreteWallGrad)" />
+                <path d="M 0 6 L 12 6 M 6 0 L 6 6 M 0 6 L 0 12" stroke="#64748b" stroke-opacity="0.55" stroke-width="0.85" fill="none" />
+              </pattern>
+              <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-opacity="0.4" stroke-width="1.25" />
+              </pattern>
+              <filter id="softShadow" x="-12%" y="-12%" width="124%" height="128%">
+                <feDropShadow dx="0" dy="3.5" stdDeviation="3" flood-color="#0a192f" flood-opacity="0.22" />
+              </filter>
+              <marker id="arrowForce" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626" />
+              </marker>
+              <marker id="arrowReact" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1e40af" />
+              </marker>
+              <marker id="arrowDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f172a" />
+              </marker>
+            </defs>
+
+            <g id="panZoomGroup">
+              <!-- Assembly Panel Frame -->
+              <rect x="24" y="14" width="632" height="172" rx="10" fill="url(#stageBackdropGrad)" stroke="#cbd5e1" stroke-width="1.2" />
+              <text x="40" y="33" font-size="11" font-weight="800" fill="#0a192f" letter-spacing="0.04em">UNLOADED GEOMETRY &amp; GAP AT WALL B'</text>
+
+              <!-- Subtle grounding shadow beneath rod -->
+              <ellipse cx="328" cy="108" rx="196" ry="5.5" fill="url(#rodShadowGrad)" />
+
+              <!-- Rod & Walls Layer -->
+              <g id="layer-rod" filter="url(#softShadow)">
+                <!-- Wall A (Fixed Support) -->
+                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="wallA" aria-label="Fixed Wall Support at A">
+                  <rect class="focus-ring" x="104" y="46" width="32" height="94" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                  <rect x="108" y="52" width="16" height="82" rx="1" fill="url(#masonryJoints)" stroke="#475569" stroke-width="1.1" />
+                  <rect x="108" y="52" width="16" height="82" fill="url(#wallHatch)" pointer-events="none" />
+                  <!-- Steel mounting flange & anchor bolts -->
+                  <rect x="124" y="50" width="6" height="86" rx="1" fill="url(#flangePlateGrad)" stroke="#0f172a" stroke-width="1.1" />
+                  <circle cx="127" cy="60" r="1.8" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8" />
+                  <circle cx="127" cy="126" r="1.8" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8" />
+                  <line x1="130" y1="52" x2="130" y2="134" stroke="#0f172a" stroke-width="2.2" />
+                  <text x="99" y="97" text-anchor="end" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">A</text>
+                </g>
+
+                <!-- Steel Rod AB -->
+                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="steelRod" aria-label="Steel Rod AC and CB">
+                  <rect id="rodFocus" class="focus-ring" x="126" y="80" width="406" height="26" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                  <rect id="rodMainRect" x="128" y="84" width="400" height="18" rx="1.2" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.3" />
+                  <rect x="130" y="85" width="396" height="16" fill="url(#steelGrain)" pointer-events="none" />
+                  <!-- Specular top edge & machined end bevel -->
+                  <line x1="131" y1="86.8" x2="525" y2="86.8" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1" />
+                  <line x1="528" y1="84" x2="528" y2="102" stroke="#0f2942" stroke-width="1.8" />
+                  <text id="rodEndBLabel" x="524" y="118" text-anchor="end" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">B</text>
+                </g>
+
+                <!-- Wall B' (Rigid Stop across Gap) -->
+                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="wallB" aria-label="Rigid Wall at B prime">
+                  <rect id="wallBFocus" class="focus-ring" x="540" y="46" width="32" height="94" rx="4" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                  <rect id="wallBPlate" x="543" y="50" width="6" height="86" rx="1" fill="url(#flangePlateGrad)" stroke="#0f172a" stroke-width="1.1" />
+                  <line id="wallBLine" x1="544" y1="52" x2="544" y2="134" stroke="#0f172a" stroke-width="2.2" />
+                  <rect id="wallBHatch" x="549" y="52" width="16" height="82" rx="1" fill="url(#masonryJoints)" stroke="#475569" stroke-width="1.1" />
+                  <circle cx="546" cy="60" r="1.8" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8" />
+                  <circle cx="546" cy="126" r="1.8" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8" />
+                  <text id="wallBLabel" x="572" y="97" text-anchor="start" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">B'</text>
+                </g>
+              </g>
+
+              <!-- Collar & Applied Load Layer -->
+              <g id="layer-loads">
+                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="loadP" aria-label="Collar C and Axial Load P">
+                  <rect id="collarFocus" class="focus-ring" x="196" y="46" width="128" height="68" rx="6" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
+                  <rect id="collarRect" x="255" y="79" width="12" height="28" rx="2" fill="url(#collarGrad)" stroke="#0f172a" stroke-width="1.3" />
+                  <rect x="256" y="80" width="10" height="26" fill="url(#collarGrain)" pointer-events="none" />
+                  <line x1="256" y1="81" x2="266" y2="81" stroke="#ffffff" stroke-opacity="0.75" stroke-width="0.9" />
+                  <text id="collarCLabel" x="272" y="118" text-anchor="start" font-size="14" fill="#0a192f" class="svg-label-halo svg-var">C</text>
+                  <line id="loadArrowTop" x1="204" y1="93" x2="251" y2="93" stroke="#dc2626" stroke-width="3.4" marker-end="url(#arrowForce)" />
+                  <path id="loadLeader" d="M 227 89 Q 227 64 244 64" fill="none" stroke="#475569" stroke-width="1.1" />
+                  <text id="loadTextTop" x="249" y="68" text-anchor="start" font-size="12.5" font-weight="800" fill="#b91c1c" class="svg-label-halo"><tspan class="svg-var">P</tspan> = 20 kN</text>
+                </g>
+              </g>
+
+              <!-- Dimensions & Gap Layer -->
+              <g id="layer-dims">
+                <line x1="128" y1="136" x2="128" y2="164" stroke="#475569" stroke-width="1.1" />
+                <line id="dimExtC" x1="261" y1="110" x2="261" y2="164" stroke="#475569" stroke-width="1.1" />
+                <line id="dimLineAC" x1="132" y1="156" x2="257" y2="156" stroke="#0f172a" stroke-width="1.3" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
+                <text id="dimTextAC" x="194.5" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a" class="svg-label-halo">400 mm</text>
+
+                <line id="dimExtB" x1="528" y1="106" x2="528" y2="164" stroke="#475569" stroke-width="1.1" />
+                <line id="dimLineCB" x1="265" y1="156" x2="524" y2="156" stroke="#0f172a" stroke-width="1.3" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
+                <text id="dimTextCB" x="394.5" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a" class="svg-label-halo">800 mm</text>
+
+                <path id="gapLeader" d="M 536 82 Q 533 61 515 61" fill="none" stroke="#475569" stroke-width="1.1" />
+                <text id="gapText" x="511" y="65" text-anchor="end" font-size="11.5" font-weight="800" fill="#1e40af" class="svg-label-halo">Gap = 0.20 mm</text>
+              </g>
+
+              <!-- Lower Panel: Full FBD & Segmented Internal Forces -->
+              <g id="layer-fbd">
+                <rect x="24" y="198" width="632" height="234" rx="10" fill="url(#stageBackdropGrad)" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="40" y="218" font-size="11" font-weight="800" fill="#0a192f" letter-spacing="0.04em">FREE-BODY DIAGRAM &amp; INTERNAL SEGMENT LOADS (COMPATIBILITY MODEL)</text>
+
+                <!-- Full Rod FBD -->
+                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="fbdFull" aria-label="Full Rod Free-Body Diagram">
+                  <rect class="focus-ring" x="48" y="226" width="584" height="76" rx="7" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
+                  <rect x="128" y="256" width="400" height="16" rx="1" fill="url(#fbdRodGrad)" stroke="#334155" stroke-width="1.2" />
+                  <rect x="130" y="257" width="396" height="14" fill="url(#steelGrain)" pointer-events="none" />
+                  <rect id="fbdCollar" x="255" y="251" width="12" height="26" rx="2" fill="url(#collarGrad)" stroke="#0f172a" stroke-width="1.2" />
+
+                  <line x1="126" y1="264" x2="72" y2="264" stroke="#1e40af" stroke-width="3" marker-end="url(#arrowReact)" />
+                  <text id="fbdTextFa" x="66" y="268" text-anchor="end" font-size="12" font-weight="800" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">A</tspan><tspan dy="-3"> = 15.95 kN</tspan></text>
+
+                  <line id="fbdArrowP" x1="204" y1="264" x2="251" y2="264" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowForce)" />
+                  <text id="fbdTextP" x="234" y="242" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c" class="svg-label-halo"><tspan class="svg-var">P</tspan> = 20 kN</text>
+
+                  <line id="fbdArrowFb" x1="586" y1="264" x2="532" y2="264" stroke="#1e40af" stroke-width="3" marker-end="url(#arrowReact)" />
+                  <text id="fbdTextFb" x="592" y="268" text-anchor="start" font-size="11.5" font-weight="800" fill="#1e40af" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">B</tspan><tspan dy="-3"> = 4.05 kN</tspan></text>
+                </g>
+
+                <line x1="44" y1="312" x2="636" y2="312" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4" />
+
+                <!-- Segment AC (Tension) -->
+                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="segAC" aria-label="Segment AC Tension Free-Body Diagram">
+                  <rect class="focus-ring" x="48" y="320" width="276" height="48" rx="6" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
+                  <rect id="segACRect" x="128" y="336" width="126" height="15" rx="1" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.1" />
+                  <line x1="126" y1="343.5" x2="82" y2="343.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
+                  <line id="segACRightArrow" x1="256" y1="343.5" x2="300" y2="343.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
+                  <text x="76" y="347" text-anchor="end" font-size="12" font-weight="800" fill="#1e40af"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">A</tspan></text>
+                  <text id="segACStatus" x="191" y="365" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f2942">Segment <tspan class="svg-var">AC</tspan>: Tension (+<tspan class="svg-var">&#948;</tspan><tspan class="svg-sub" dy="2.5">AC</tspan><tspan dy="-2.5">)</tspan></text>
+                </g>
+
+                <!-- Segment CB (Compression) -->
+                <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="segCB" aria-label="Segment CB Compression Free-Body Diagram">
+                  <rect class="focus-ring" x="218" y="374" width="398" height="48" rx="6" fill="none" stroke="#facc15" stroke-width="3" opacity="0" />
+                  <rect id="segCBRect" x="268" y="388" width="260" height="15" rx="1" fill="url(#steelRodGrad)" stroke="#0f2942" stroke-width="1.1" />
+                  <line id="segCBLeftArrow" x1="224" y1="395.5" x2="265" y2="395.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
+                  <line id="segCBRightArrow" x1="572" y1="395.5" x2="531" y2="395.5" stroke="#1e40af" stroke-width="2.6" marker-end="url(#arrowReact)" />
+                  <text id="segCBLeftText" x="218" y="399" text-anchor="end" font-size="12" font-weight="800" fill="#1e40af"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">B</tspan></text>
+                  <text x="578" y="399" text-anchor="start" font-size="12" font-weight="800" fill="#1e40af"><tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">B</tspan></text>
+                  <text id="segCBStatus" x="398" y="417" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f2942">Segment <tspan class="svg-var">CB</tspan>: Compression (-<tspan class="svg-var">&#948;</tspan><tspan class="svg-sub" dy="2.5">CB</tspan><tspan dy="-2.5">)</tspan></text>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="schematic-callout" id="schematicCallout" role="status" aria-live="polite">
+          <strong>Compatibility Summary:</strong> Enter valid parameters to determine whether the initial gap closes and compute reactions.
+        </div>
+        <p class="diagram-caption">
+          Tip: Scroll wheel zooms around cursor; drag canvas to pan; double-click empty canvas to reset view; toggle layer pills above to isolate the FBD.
+        </p>
+      </div>
+
+      <!-- Right: Controls Panel -->
+      <div class="controls-panel">
+        <div>
+          <div class="section-kicker">Quick Load &amp; Gap Presets</div>
+          <div class="preset-row" role="group" aria-label="Problem presets">
+            <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">Default (20 kN)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset="highload">High Load (35 kN)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset="openGap">Gap Remains Open (5 kN)</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-kicker">Editable Parameters</div>
+          <div class="inputs-grid">
+            <div class="field">
+              <label for="inputP">Axial Force $P$ at Collar $C$</label>
+              <div class="input-box">
+                <input type="number" id="inputP" value="20" step="1" min="0" max="500" />
+                <span class="unit-tag">kN</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inputGap">Initial Wall Gap $\delta_{\text{gap}}$</label>
+              <div class="input-box">
+                <input type="number" id="inputGap" value="0.2" step="0.05" min="0" max="20" />
+                <span class="unit-tag">mm</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inputD">Rod Diameter $d$</label>
+              <div class="input-box">
+                <input type="number" id="inputD" value="10" step="1" min="1" max="500" />
+                <span class="unit-tag">mm</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inputE">Steel Modulus $E_{\text{st}}$</label>
+              <div class="input-box">
+                <input type="number" id="inputE" value="200" step="5" min="1" max="1000" />
+                <span class="unit-tag">GPa</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inputLac">Segment Length $L_{AC}$</label>
+              <div class="input-box">
+                <input type="number" id="inputLac" value="400" step="25" min="10" max="10000" />
+                <span class="unit-tag">mm</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inputLcb">Segment Length $L_{CB}$</label>
+              <div class="input-box">
+                <input type="number" id="inputLcb" value="800" step="25" min="10" max="10000" />
+                <span class="unit-tag">mm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="validation-box" id="validationBox" role="alert"></div>
+
+        <div class="summary-callout" id="summaryCallout">
+          <strong>Equilibrium &amp; Gap Compatibility Equations:</strong>
+          $$+\!\rightarrow \sum F_x = 0: \quad -F_A - F_B + P = 0 \qquad (1)$$
+          $$\delta_{B/A} = \delta_{\text{gap}} = \frac{F_A L_{AC}}{A E_{\text{st}}} - \frac{F_B L_{CB}}{A E_{\text{st}}} \qquad (2)$$
+          If $F_B \le 0$, end $B$ does not reach wall $B'$, making the rod statically determinate ($F_B = 0$, $F_A = P$).
+        </div>
+      </div>
+    </section>
+
+    <!-- Lower Results Panel -->
+    <section class="results-panel" aria-labelledby="resultsHeading">
+      <div class="results-header">
+        <h3 id="resultsHeading">Step-by-Step Engineering Solution</h3>
+        <span class="results-sub">Equilibrium, Compatibility &amp; Load-Displacement Analysis</span>
+      </div>
+
+      <div class="steps-list" id="stepsList"></div>
+
+      <div class="final-grid" aria-label="Final reaction and contact status results">
+        <div class="result-box">
+          <span class="result-label">Wall Reaction at $A$ ($F_A$)</span>
+          <span class="result-value" id="resFa">15.95 kN</span>
+          <span class="result-note" id="resFaSub">&larr; Leftward (Tension in $AC$)</span>
+        </div>
+
+        <div class="result-box">
+          <span class="result-label">Wall Reaction at $B'$ ($F_B$)</span>
+          <span class="result-value" id="resFb">4.05 kN</span>
+          <span class="result-note" id="resFbSub">&larr; Leftward (Compression in $CB$)</span>
+        </div>
+
+        <div class="result-box">
+          <span class="result-label">Wall $B'$ Contact Status</span>
+          <span class="result-value" id="resStatus">Gap Closed</span>
+          <span class="result-note" id="resStatusSub">$\delta_{B/A} = 0.200\text{ mm}$ (Indeterminate)</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const SVG_W = 680;
+      const SVG_H = 445;
+      const EPS = 1e-9;
+      const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
+
+      const PRESETS = {
+        default: { P: 20, gap: 0.2, d: 10, E: 200, Lac: 400, Lcb: 800 },
+        highload: { P: 35, gap: 0.2, d: 10, E: 200, Lac: 400, Lcb: 800 },
+        openGap: { P: 5, gap: 0.2, d: 10, E: 200, Lac: 400, Lcb: 800 }
+      };
+
+      const inputs = {
+        P: document.getElementById("inputP"),
+        gap: document.getElementById("inputGap"),
+        d: document.getElementById("inputD"),
+        E: document.getElementById("inputE"),
+        Lac: document.getElementById("inputLac"),
+        Lcb: document.getElementById("inputLcb")
+      };
+
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
+      const validationBox = document.getElementById("validationBox");
+      const stepsList = document.getElementById("stepsList");
+      const finalGrid = document.querySelector(".final-grid");
+      const resFa = document.getElementById("resFa");
+      const resFaSub = document.getElementById("resFaSub");
+      const resFb = document.getElementById("resFb");
+      const resFbSub = document.getElementById("resFbSub");
+      const resStatus = document.getElementById("resStatus");
+      const resStatusSub = document.getElementById("resStatusSub");
+      const schematicCallout = document.getElementById("schematicCallout");
+      const schematicTooltip = document.getElementById("schematicTooltip");
+
+      const svgRefs = {
+        rodMainRect: document.getElementById("rodMainRect"),
+        rodFocus: document.getElementById("rodFocus"),
+        rodEndBLabel: document.getElementById("rodEndBLabel"),
+        wallBLine: document.getElementById("wallBLine"),
+        wallBPlate: document.getElementById("wallBPlate"),
+        wallBHatch: document.getElementById("wallBHatch"),
+        wallBLabel: document.getElementById("wallBLabel"),
+        wallBFocus: document.getElementById("wallBFocus"),
+        collarRect: document.getElementById("collarRect"),
+        collarCLabel: document.getElementById("collarCLabel"),
+        collarFocus: document.getElementById("collarFocus"),
+        loadArrowTop: document.getElementById("loadArrowTop"),
+        loadLeader: document.getElementById("loadLeader"),
+        loadTextTop: document.getElementById("loadTextTop"),
+        dimExtC: document.getElementById("dimExtC"),
+        dimLineAC: document.getElementById("dimLineAC"),
+        dimTextAC: document.getElementById("dimTextAC"),
+        dimLineCB: document.getElementById("dimLineCB"),
+        dimTextCB: document.getElementById("dimTextCB"),
+        gapLeader: document.getElementById("gapLeader"),
+        gapText: document.getElementById("gapText"),
+        fbdCollar: document.getElementById("fbdCollar"),
+        fbdTextFa: document.getElementById("fbdTextFa"),
+        fbdArrowP: document.getElementById("fbdArrowP"),
+        fbdTextP: document.getElementById("fbdTextP"),
+        fbdArrowFb: document.getElementById("fbdArrowFb"),
+        fbdTextFb: document.getElementById("fbdTextFb"),
+        segACRect: document.getElementById("segACRect"),
+        segACRightArrow: document.getElementById("segACRightArrow"),
+        segACStatus: document.getElementById("segACStatus"),
+        segCBRect: document.getElementById("segCBRect"),
+        segCBLeftArrow: document.getElementById("segCBLeftArrow"),
+        segCBRightArrow: document.getElementById("segCBRightArrow"),
+        segCBLeftText: document.getElementById("segCBLeftText"),
+        segCBStatus: document.getElementById("segCBStatus")
+      };
+
+      const KATEX_OPTIONS = {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+        throwOnError: false
+      };
+
+      let latestState = null;
+      let activePartId = null;
+
+      function renderMath(root = document.body) {
+        if (typeof window.renderMathInElement === "function" && root) {
+          window.renderMathInElement(root, KATEX_OPTIONS);
+        }
+      }
+
+      function scheduleMathHydration() {
+        let attempts = 0;
+        const tick = () => {
+          if (typeof window.renderMathInElement === "function") {
+            renderMath(document.body);
+            return;
+          }
+          if (attempts < 25) {
+            attempts += 1;
+            window.setTimeout(tick, 80);
+          }
+        };
+        tick();
+      }
+
+      // Smart Back Navigation
+      document.getElementById("backButton").addEventListener("click", () => {
+        if (document.referrer && document.referrer.startsWith(window.location.origin)) {
+          window.history.back();
+          return;
+        }
+        const fallback = window.location.pathname.includes("/solvers/")
+          ? "../index.html#view-calculators"
+          : "index.html#view-calculators";
+        window.location.href = fallback;
+      });
+
+      // Layer Toggles
+      document.querySelectorAll(".layer-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const targetId = pill.getAttribute("data-layer");
+          const targetEl = document.getElementById(targetId);
+          const nextPressed = pill.getAttribute("aria-pressed") !== "true";
+          pill.setAttribute("aria-pressed", String(nextPressed));
+          if (targetEl) {
+            targetEl.classList.toggle("layer-hidden", !nextPressed);
+            if (!nextPressed && activePartId) {
+              const activeEl = document.querySelector(`.svg-interactive[data-part="${activePartId}"]`);
+              if (activeEl && targetEl.contains(activeEl)) {
+                clearActivePart();
+              }
+            }
+          }
+        });
+      });
+
+      // SVG Zoom & Pan
+      const svgViewport = document.getElementById("svgViewport");
+      const panZoomGroup = document.getElementById("panZoomGroup");
+      const zoomResetBtn = document.getElementById("zoomResetBtn");
+      let zoomScale = 1;
+      let panX = 0;
+      let panY = 0;
+      let isPanning = false;
+      let panStartX = 0;
+      let panStartY = 0;
+
+      function applyTransform() {
+        panZoomGroup.setAttribute("transform", `translate(${panX.toFixed(1)}, ${panY.toFixed(1)}) scale(${zoomScale.toFixed(3)})`);
+        zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+      }
+
+      function setZoom(nextScale, anchorX = SVG_W / 2, anchorY = SVG_H / 2) {
+        const clamped = Math.min(2.4, Math.max(0.65, nextScale));
+        if (Math.abs(clamped - 1) < 0.02) {
+          zoomScale = 1;
+          panX = 0;
+          panY = 0;
+          applyTransform();
+          return;
+        }
+        const ratio = clamped / zoomScale;
+        panX = anchorX - (anchorX - panX) * ratio;
+        panY = anchorY - (anchorY - panY) * ratio;
+        zoomScale = clamped;
+        applyTransform();
+      }
+
+      document.getElementById("zoomInBtn").addEventListener("click", () => setZoom(zoomScale + 0.15));
+      document.getElementById("zoomOutBtn").addEventListener("click", () => setZoom(zoomScale - 0.15));
+      zoomResetBtn.addEventListener("click", () => {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        applyTransform();
+      });
+
+      svgViewport.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const rect = svgViewport.getBoundingClientRect();
+        const svgX = ((e.clientX - rect.left) / rect.width) * SVG_W;
+        const svgY = ((e.clientY - rect.top) / rect.height) * SVG_H;
+        setZoom(zoomScale + (e.deltaY < 0 ? 0.12 : -0.12), svgX, svgY);
+      }, { passive: false });
+
+      svgViewport.addEventListener("dblclick", (e) => {
+        if (e.target.closest(".svg-interactive")) return;
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        applyTransform();
+      });
+
+      svgViewport.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".svg-interactive")) return;
+        schematicTooltip.classList.remove("is-visible");
+        isPanning = true;
+        panStartX = e.clientX - panX;
+        panStartY = e.clientY - panY;
+        svgViewport.classList.add("is-panning");
+        svgViewport.setPointerCapture(e.pointerId);
+      });
+
+      svgViewport.addEventListener("pointermove", (e) => {
+        if (!isPanning) return;
+        panX = e.clientX - panStartX;
+        panY = e.clientY - panStartY;
+        applyTransform();
+      });
+
+      const stopPan = () => {
+        if (!isPanning) return;
+        isPanning = false;
+        svgViewport.classList.remove("is-panning");
+      };
+      svgViewport.addEventListener("pointerup", stopPan);
+      svgViewport.addEventListener("pointercancel", stopPan);
+      svgViewport.addEventListener("lostpointercapture", stopPan);
+
+      // Interactive SVG Callouts & Tooltips
+      function getPartDetails(partId) {
+        if (!latestState) {
+          return {
+            tip: "Enter valid positive geometry and modulus to inspect member reactions.",
+            callout: "<strong>Invalid Input:</strong> Correct highlighted parameter bounds to compute reactions and gap closure."
+          };
+        }
+        const s = latestState;
+        const map = {
+          wallA: {
+            tip: `Fixed Wall A: Reaction F_A = ${s.Fa_kN.toFixed(2)} kN ← (Restrains tension elongation)`,
+            callout: `<strong>Fixed Support at $A$:</strong> Resists the rightward pull at collar $C$ with a leftward reaction $F_A = ${s.Fa_kN.toFixed(2)}\\text{ kN} \\leftarrow$.`
+          },
+          steelRod: {
+            tip: `Steel Rod (d = ${s.d} mm, E = ${s.E} GPa): Free elongation δ_free = ${s.deltaFree_mm.toFixed(3)} mm`,
+            callout: `<strong>Steel Rod $AB$:</strong> Diameter $d = ${s.d}\\text{ mm}$ ($A = ${s.A_mm2.toFixed(2)}\\text{ mm}^2$), $E_{\\text{st}} = ${s.E}\\text{ GPa}$. Unrestrained elongation of $AC$ would be $\\delta_{\\text{free}} = ${s.deltaFree_mm.toFixed(3)}\\text{ mm}$ vs. gap $\\delta_{\\text{gap}} = ${s.gap.toFixed(3)}\\text{ mm}$.`
+          },
+          wallB: {
+            tip: s.contacts
+              ? `Wall B': Contact made! Compressive reaction F_B = ${s.Fb_kN.toFixed(2)} kN ←`
+              : `Wall B': No contact (F_B = 0 kN). Remaining gap = ${(s.gap - s.deltaFree_mm).toFixed(3)} mm`,
+            callout: s.contacts
+              ? `<strong>Rigid Wall at $B'$:</strong> End $B$ closes the $${s.gap.toFixed(3)}\\text{ mm}$ gap and bears against wall $B'$, developing reaction $F_B = ${s.Fb_kN.toFixed(2)}\\text{ kN} \\leftarrow$.`
+              : `<strong>Rigid Wall at $B'$:</strong> Force $P = ${s.P}\\text{ kN}$ only stretches $AC$ by $${s.deltaFree_mm.toFixed(3)}\\text{ mm} < ${s.gap.toFixed(3)}\\text{ mm}$, so end $B$ never contacts wall $B'$ ($F_B = 0$).`
+          },
+          loadP: {
+            tip: `Collar C: Axial force P = ${s.P.toFixed(2)} kN → at L_AC = ${s.Lac} mm`,
+            callout: `<strong>Collar $C$ &amp; Axial Force $P = ${s.P.toFixed(2)}\\text{ kN} \\rightarrow$:</strong> Applied at distance $L_{AC} = ${s.Lac}\\text{ mm}$ from wall $A$ and $L_{CB} = ${s.Lcb}\\text{ mm}$ from free end $B$.`
+          },
+          fbdFull: {
+            tip: `Equilibrium: -F_A - F_B + P = 0 → ${s.Fa_kN.toFixed(2)} + ${s.Fb_kN.toFixed(2)} = ${s.P.toFixed(2)} kN`,
+            callout: `<strong>Global Axial Equilibrium:</strong> $+\\!\\rightarrow \\sum F_x = 0 \\implies -F_A - F_B + P = 0$. Here $F_A = ${s.Fa_kN.toFixed(2)}\\text{ kN}$ and $F_B = ${s.Fb_kN.toFixed(2)}\\text{ kN}$.`
+          },
+          segAC: {
+            tip: `Segment AC (L = ${s.Lac} mm): Tension = ${s.Fa_kN.toFixed(2)} kN, ΔL_AC = +${s.deltaAC_mm.toFixed(3)} mm`,
+            callout: `<strong>Segment $AC$ (Tension):</strong> Carries internal tensile force $F_A = ${s.Fa_kN.toFixed(2)}\\text{ kN}$ over $L_{AC} = ${s.Lac}\\text{ mm}$, elongating by $\\delta_{AC} = +${s.deltaAC_mm.toFixed(3)}\\text{ mm}$.`
+          },
+          segCB: {
+            tip: s.contacts
+              ? `Segment CB (L = ${s.Lcb} mm): Compression = ${s.Fb_kN.toFixed(2)} kN, ΔL_CB = -${s.deltaCB_mm.toFixed(3)} mm`
+              : `Segment CB (L = ${s.Lcb} mm): Stress-free (0 kN), translates rigidly without shortening`,
+            callout: s.contacts
+              ? `<strong>Segment $CB$ (Compression):</strong> Carries internal compressive force $F_B = ${s.Fb_kN.toFixed(2)}\\text{ kN}$ over $L_{CB} = ${s.Lcb}\\text{ mm}$, shortening by $\\delta_{CB} = -${s.deltaCB_mm.toFixed(3)}\\text{ mm}$.`
+              : `<strong>Segment $CB$ (Unloaded):</strong> Because end $B$ does not touch wall $B'$, segment $CB$ carries zero internal force ($F_B = 0$) and translates rigidly.`
+          }
+        };
+        return map[partId] || map.fbdFull;
+      }
+
+      const interactiveEls = Array.from(document.querySelectorAll(".svg-interactive"));
+
+      function getOverviewHtml() {
+        if (!latestState) {
+          return "<strong>Compatibility Summary:</strong> Enter valid positive geometry and modulus to compute reactions and check gap closure.";
+        }
+        const s = latestState;
+        if (s.contacts) {
+          return `<strong>Compatibility Summary:</strong> Force $P = ${s.P.toFixed(2)}\\text{ kN}$ is sufficient to close the $${s.gap.toFixed(3)}\\text{ mm}$ gap so end $B$ bears against wall $B'$. The net elongation is constrained to $\\delta_{B/A} = \\delta_{\\text{gap}}$, with segment $AC$ elongating under $F_A = ${s.Fa_kN.toFixed(2)}\\text{ kN}$ and segment $CB$ shortening under $F_B = ${s.Fb_kN.toFixed(2)}\\text{ kN}$ (statically indeterminate).`;
+        }
+        return `<strong>Compatibility Summary:</strong> Force $P = ${s.P.toFixed(2)}\\text{ kN}$ only stretches segment $AC$ by $\\delta_{\\text{free}} = ${s.deltaFree_mm.toFixed(3)}\\text{ mm}$, which is less than the $${s.gap.toFixed(3)}\\text{ mm}$ gap. End $B$ does not reach wall $B'$, so $F_B = 0$ and $F_A = P = ${s.Fa_kN.toFixed(2)}\\text{ kN}$ (statically determinate).`;
+      }
+
+      function updateCallout(partId) {
+        if (!partId) {
+          schematicCallout.innerHTML = getOverviewHtml();
+          renderMath(schematicCallout);
+          return;
+        }
+        schematicCallout.innerHTML = getPartDetails(partId).callout;
+        renderMath(schematicCallout);
+      }
+
+      function clearActivePart() {
+        activePartId = null;
+        interactiveEls.forEach((el) => {
+          el.classList.remove("is-active");
+          el.setAttribute("aria-pressed", "false");
+        });
+        updateCallout(null);
+      }
+
+      function setActivePart(partId) {
+        if (activePartId === partId) {
+          clearActivePart();
+          return;
+        }
+        activePartId = partId;
+        interactiveEls.forEach((el) => {
+          const match = el.getAttribute("data-part") === activePartId;
+          el.classList.toggle("is-active", match);
+          el.setAttribute("aria-pressed", String(match));
+        });
+        updateCallout(activePartId);
+      }
+
+      function positionTooltip(clientX, clientY) {
+        const rect = svgViewport.getBoundingClientRect();
+        const tipRect = schematicTooltip.getBoundingClientRect();
+        const maxW = tipRect.width || 250;
+        const maxH = tipRect.height || 44;
+        const x = Math.min(Math.max(8, rect.width - maxW - 8), Math.max(8, clientX - rect.left + 12));
+        const y = Math.min(Math.max(8, rect.height - maxH - 8), Math.max(8, clientY - rect.top - maxH - 8));
+        schematicTooltip.style.left = `${x}px`;
+        schematicTooltip.style.top = `${y}px`;
+      }
+
+      function showPartTooltip(partId, clientX, clientY) {
+        schematicTooltip.textContent = getPartDetails(partId).tip;
+        schematicTooltip.classList.add("is-visible");
+        positionTooltip(clientX, clientY);
+      }
+
+      interactiveEls.forEach((el) => {
+        const partId = el.getAttribute("data-part");
+        el.addEventListener("click", () => setActivePart(partId));
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setActivePart(partId);
+          }
+        });
+        el.addEventListener("pointerenter", (e) => showPartTooltip(partId, e.clientX, e.clientY));
+        el.addEventListener("pointermove", (e) => positionTooltip(e.clientX, e.clientY));
+        el.addEventListener("pointerleave", () => {
+          schematicTooltip.classList.remove("is-visible");
+        });
+        el.addEventListener("focusin", () => {
+          const box = el.getBoundingClientRect();
+          const vRect = svgViewport.getBoundingClientRect();
+          const clampedX = Math.min(vRect.right - 16, Math.max(vRect.left + 16, box.left + box.width / 2));
+          const clampedY = Math.min(vRect.bottom - 12, Math.max(vRect.top + 12, box.top));
+          showPartTooltip(partId, clampedX, clampedY);
+        });
+        el.addEventListener("focusout", () => {
+          schematicTooltip.classList.remove("is-visible");
+        });
+      });
+
+      document.getElementById("resetSelectionBtn").addEventListener("click", clearActivePart);
+
+      // Dynamic SVG Geometry & Force Updates
+      function updateSvgGeometry(state) {
+        const xA = 128;
+        const xEndB = 528;
+        const totalSpanPx = xEndB - xA;
+        const totalL = state.Lac + state.Lcb;
+        const fracAC = Math.min(0.86, Math.max(0.14, state.Lac / totalL));
+        const xC = xA + fracAC * totalSpanPx;
+
+        const gapPx = state.gap === 0 ? 0 : Math.min(26, Math.max(8, 8 + state.gap * 25));
+        const xWallB = xEndB + gapPx;
+
+        const loadArrowX1 = Math.max(xA + 12, xC - 57);
+        const loadArrowX2 = xC - 10;
+        const arrowMid = (loadArrowX1 + loadArrowX2) / 2;
+
+        svgRefs.rodEndBLabel.setAttribute("x", (xEndB - 4).toFixed(1));
+        svgRefs.rodFocus.setAttribute("width", (xEndB - xA + 4).toFixed(1));
+
+        svgRefs.collarRect.setAttribute("x", (xC - 6).toFixed(1));
+        svgRefs.collarCLabel.setAttribute("x", (xC + 10).toFixed(1));
+        svgRefs.loadArrowTop.setAttribute("x1", loadArrowX1.toFixed(1));
+        svgRefs.loadArrowTop.setAttribute("x2", loadArrowX2.toFixed(1));
+        svgRefs.loadLeader.setAttribute("d", `M ${arrowMid.toFixed(1)} 89 Q ${arrowMid.toFixed(1)} 64 ${(arrowMid + 17).toFixed(1)} 64`);
+        svgRefs.loadTextTop.setAttribute("x", (arrowMid + 22).toFixed(1));
+        svgRefs.loadTextTop.innerHTML = `<tspan class="svg-var">P</tspan> = ${state.P} kN`;
+        svgRefs.collarFocus.setAttribute("x", (xC - 65).toFixed(1));
+
+        svgRefs.wallBPlate.setAttribute("x", (xWallB - 1).toFixed(1));
+        svgRefs.wallBLine.setAttribute("x1", xWallB.toFixed(1));
+        svgRefs.wallBLine.setAttribute("x2", xWallB.toFixed(1));
+        svgRefs.wallBHatch.setAttribute("x", (xWallB + 5).toFixed(1));
+        svgRefs.wallBLabel.setAttribute("x", (xWallB + 27).toFixed(1));
+        svgRefs.wallBFocus.setAttribute("x", (xWallB - 4).toFixed(1));
+
+        const gapCenter = (xEndB + xWallB) / 2;
+        svgRefs.gapLeader.setAttribute("d", `M ${gapCenter.toFixed(1)} 82 Q ${(gapCenter - 3).toFixed(1)} 61 ${(gapCenter - 21).toFixed(1)} 61`);
+        svgRefs.gapText.setAttribute("x", (gapCenter - 25).toFixed(1));
+        svgRefs.gapText.textContent = `Gap = ${state.gap.toFixed(2)} mm`;
+
+        svgRefs.dimExtC.setAttribute("x1", xC.toFixed(1));
+        svgRefs.dimExtC.setAttribute("x2", xC.toFixed(1));
+        svgRefs.dimLineAC.setAttribute("x2", Math.max(xA + 6, xC - 4).toFixed(1));
+        svgRefs.dimTextAC.setAttribute("x", ((xA + xC) / 2).toFixed(1));
+        svgRefs.dimTextAC.textContent = `${state.Lac} mm`;
+
+        svgRefs.dimLineCB.setAttribute("x1", Math.min(xEndB - 6, xC + 4).toFixed(1));
+        svgRefs.dimTextCB.setAttribute("x", ((xC + xEndB) / 2).toFixed(1));
+        svgRefs.dimTextCB.textContent = `${state.Lcb} mm`;
+
+        svgRefs.fbdCollar.setAttribute("x", (xC - 6).toFixed(1));
+        svgRefs.fbdArrowP.setAttribute("x1", loadArrowX1.toFixed(1));
+        svgRefs.fbdArrowP.setAttribute("x2", loadArrowX2.toFixed(1));
+        svgRefs.fbdTextP.setAttribute("x", arrowMid.toFixed(1));
+        svgRefs.fbdTextP.innerHTML = `<tspan class="svg-var">P</tspan> = ${state.P} kN`;
+
+        svgRefs.fbdTextFa.innerHTML = `<tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">A</tspan><tspan dy="-3"> = ${state.Fa_kN.toFixed(2)} kN</tspan>`;
+        svgRefs.fbdTextFb.innerHTML = `<tspan class="svg-var">F</tspan><tspan class="svg-sub" dy="3">B</tspan><tspan dy="-3"> = ${state.Fb_kN.toFixed(2)} kN</tspan>`;
+
+        const fbOpacity = state.contacts && state.Fb_kN > 0 ? "1" : "0.28";
+        svgRefs.fbdArrowFb.setAttribute("opacity", fbOpacity);
+        svgRefs.fbdTextFb.setAttribute("opacity", fbOpacity);
+
+        const segACW = Math.max(46, xC - xA - 8);
+        svgRefs.segACRect.setAttribute("width", segACW.toFixed(1));
+        svgRefs.segACRightArrow.setAttribute("x1", (xA + segACW + 2).toFixed(1));
+        svgRefs.segACRightArrow.setAttribute("x2", (xA + segACW + 46).toFixed(1));
+        svgRefs.segACStatus.setAttribute("x", (xA + segACW / 2).toFixed(1));
+
+        const segCBX = xC + 6;
+        const segCBW = Math.max(46, xEndB - segCBX);
+        svgRefs.segCBRect.setAttribute("x", segCBX.toFixed(1));
+        svgRefs.segCBRect.setAttribute("width", segCBW.toFixed(1));
+        svgRefs.segCBLeftArrow.setAttribute("x1", (segCBX - 44).toFixed(1));
+        svgRefs.segCBLeftArrow.setAttribute("x2", (segCBX - 3).toFixed(1));
+        svgRefs.segCBLeftText.setAttribute("x", (segCBX - 50).toFixed(1));
+        svgRefs.segCBLeftArrow.setAttribute("opacity", fbOpacity);
+        svgRefs.segCBRightArrow.setAttribute("opacity", fbOpacity);
+        svgRefs.segCBLeftText.setAttribute("opacity", fbOpacity);
+        svgRefs.segCBStatus.setAttribute("x", (segCBX + segCBW / 2).toFixed(1));
+        svgRefs.segCBStatus.innerHTML = state.contacts
+          ? `Segment <tspan class="svg-var">CB</tspan>: Compression (-<tspan class="svg-var">&#948;</tspan><tspan class="svg-sub" dy="2.5">CB</tspan><tspan dy="-2.5">)</tspan>`
+          : `Segment <tspan class="svg-var">CB</tspan>: Unloaded (Gap Open)`;
+      }
+
+      function clearInvalidOutputs() {
+        latestState = null;
+        stepsList.innerHTML = "";
+        resFa.textContent = "—";
+        resFaSub.textContent = "Awaiting valid input";
+        resFb.textContent = "—";
+        resFbSub.textContent = "Awaiting valid input";
+        resStatus.textContent = "—";
+        resStatusSub.textContent = "Awaiting valid input";
+        updateCallout(activePartId);
+      }
+
+      function failValidation(message) {
+        validationBox.textContent = message;
+        validationBox.classList.add("is-visible");
+        clearInvalidOutputs();
+      }
+
+      function solve() {
+        const P = parseFloat(inputs.P.value);
+        const gap = parseFloat(inputs.gap.value);
+        const d = parseFloat(inputs.d.value);
+        const E = parseFloat(inputs.E.value);
+        const Lac = parseFloat(inputs.Lac.value);
+        const Lcb = parseFloat(inputs.Lcb.value);
+
+        const vals = [P, gap, d, E, Lac, Lcb];
+        if (vals.some((v) => !Number.isFinite(v))) {
+          failValidation("Please enter valid numeric values for all fields.");
+          return;
+        }
+        if (P < 0) {
+          failValidation("Applied axial force P must be non-negative (directed toward wall B').");
+          return;
+        }
+        if (gap < 0) {
+          failValidation("Initial wall gap must be zero or positive.");
+          return;
+        }
+        if (d <= 0 || E <= 0 || Lac <= 0 || Lcb <= 0) {
+          failValidation("Rod diameter d, elastic modulus E_st, and segment lengths L_AC and L_CB must all be greater than zero.");
+          return;
+        }
+
+        validationBox.classList.remove("is-visible");
+        validationBox.textContent = "";
+
+        // SI Unit Conversions
+        const P_N = P * 1e3;
+        const gap_m = gap * 1e-3;
+        const r_m = (d / 2) * 1e-3;
+        const A_mm2 = Math.PI * Math.pow(d / 2, 2);
+        const A_m2 = Math.PI * Math.pow(r_m, 2);
+        const E_Pa = E * 1e9;
+        const Lac_m = Lac * 1e-3;
+        const Lcb_m = Lcb * 1e-3;
+        const Ltot_m = Lac_m + Lcb_m;
+        const AE_N = A_m2 * E_Pa;
+
+        // Unrestrained elongation check (segment AC only; CB is stress-free)
+        const deltaFree_m = cleanZero((P_N * Lac_m) / AE_N);
+        const deltaFree_mm = cleanZero(deltaFree_m * 1e3);
+
+        // Trial indeterminate solution assuming contact at B'
+        const rhsMoment_Nm = cleanZero(gap_m * AE_N);
+        const Fb_trial_N = (P_N * Lac_m - rhsMoment_Nm) / Ltot_m;
+
+        let contacts = true;
+        let Fa_N = 0;
+        let Fb_N = 0;
+
+        if (Fb_trial_N > EPS) {
+          contacts = true;
+          Fb_N = cleanZero(Fb_trial_N);
+          Fa_N = cleanZero(P_N - Fb_N);
+        } else {
+          contacts = false;
+          Fb_N = 0;
+          Fa_N = cleanZero(P_N);
+        }
+
+        const Fa_kN = cleanZero(Fa_N / 1e3);
+        const Fb_kN = cleanZero(Fb_N / 1e3);
+
+        const deltaAC_m = cleanZero((Fa_N * Lac_m) / AE_N);
+        const deltaCB_m = cleanZero((Fb_N * Lcb_m) / AE_N);
+        const deltaAC_mm = cleanZero(deltaAC_m * 1e3);
+        const deltaCB_mm = cleanZero(deltaCB_m * 1e3);
+        const netDisp_mm = cleanZero(deltaAC_mm - deltaCB_mm);
+
+        latestState = {
+          P, gap, d, E, Lac, Lcb,
+          A_mm2, A_m2, AE_N,
+          deltaFree_mm, contacts,
+          Fa_kN, Fb_kN,
+          deltaAC_mm, deltaCB_mm, netDisp_mm
+        };
+
+        updateSvgGeometry(latestState);
+        updateCallout(activePartId);
+
+        const step3Body = contacts
+          ? String.raw`
+            Substitute $F_A = P - F_B$ from Eq. (1) into Eq. (2):
+            $$F_A(${Lac_m.toFixed(3)}\text{ m}) - F_B(${Lcb_m.toFixed(3)}\text{ m}) = ${rhsMoment_Nm.toFixed(2)}\text{ N}\cdot\text{m} \qquad (2)$$
+            $$(${P_N.toFixed(0)} - F_B)(${Lac_m.toFixed(3)}) - F_B(${Lcb_m.toFixed(3)}) = ${rhsMoment_Nm.toFixed(2)}$$
+            $$F_B = \frac{(${P_N.toFixed(0)}\text{ N})(${Lac_m.toFixed(3)}\text{ m}) - ${rhsMoment_Nm.toFixed(2)}\text{ N}\cdot\text{m}}{${Ltot_m.toFixed(3)}\text{ m}} = ${Fb_N.toFixed(1)}\text{ N} = ${Fb_kN.toFixed(2)}\text{ kN}$$
+            $$F_A = ${P.toFixed(2)}\text{ kN} - ${Fb_kN.toFixed(2)}\text{ kN} = ${Fa_kN.toFixed(2)}\text{ kN}$$
+          `
+          : String.raw`
+            Trial calculation assuming contact at $B'$ yields $F_B = ${(Fb_trial_N / 1e3).toFixed(2)}\text{ kN} \le 0$. Because wall $B'$ cannot exert tensile pull, end $B$ never reaches the wall ($\delta_{\text{free}} = ${deltaFree_mm.toFixed(3)}\text{ mm} < ${gap.toFixed(3)}\text{ mm}$):
+            $$F_B = 0\text{ kN}, \qquad F_A = P = ${Fa_kN.toFixed(2)}\text{ kN}$$
+          `;
+
+        const step4Body = contacts
+          ? String.raw`
+            Since $F_B = +${Fb_kN.toFixed(2)}\text{ kN} > 0$, end $B$ indeed contacts wall $B'$ as assumed.
+            $$\delta_{B/A} = \delta_{AC} - \delta_{CB} = ${deltaAC_mm.toFixed(3)}\text{ mm} - ${deltaCB_mm.toFixed(3)}\text{ mm} = ${netDisp_mm.toFixed(3)}\text{ mm} = \delta_{\text{gap}}$$
+            Equilibrium check: $-F_A - F_B + P = -${Fa_kN.toFixed(2)} - ${Fb_kN.toFixed(2)} + ${P.toFixed(2)} = 0\text{ kN}$.
+          `
+          : String.raw`
+            The rod behaves as statically determinate with remaining gap $\delta_{\text{rem}} = ${gap.toFixed(3)} - ${deltaFree_mm.toFixed(3)} = ${(gap - deltaFree_mm).toFixed(3)}\text{ mm}$.
+            Equilibrium check: $-F_A + P = -${Fa_kN.toFixed(2)} + ${P.toFixed(2)} = 0\text{ kN}$.
+          `;
+
+        stepsList.innerHTML = String.raw`
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--blue">Step 1</span>
+              <span class="step-title">Given Properties &amp; SI Unit Conversions</span>
+            </div>
+            <div class="step-body">
+              $$r = \frac{${d}\text{ mm}}{2} = ${r_m.toFixed(4)}\text{ m}, \qquad A = \pi(${r_m.toFixed(4)}\text{ m})^2 = ${A_m2.toExponential(4)}\text{ m}^2$$
+              $$L_{AC} = ${Lac_m.toFixed(3)}\text{ m}, \qquad L_{CB} = ${Lcb_m.toFixed(3)}\text{ m}, \qquad \delta_{\text{gap}} = ${gap_m.toFixed(4)}\text{ m}$$
+              $$A E_{\text{st}} = (${A_m2.toExponential(4)}\text{ m}^2)\left[${E}(10^9)\text{ N/m}^2\right] = ${AE_N.toExponential(4)}\text{ N}$$
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--yellow">Step 2</span>
+              <span class="step-title">Equilibrium &amp; Compatibility Formulation</span>
+            </div>
+            <div class="step-body">
+              Assuming force $P$ causes end $B$ to contact wall $B'$:
+              $$+\!\rightarrow \sum F_x = 0; \qquad -F_A - F_B + ${P}(10^3)\text{ N} = 0 \qquad (1)$$
+              Compatibility condition ($\delta_{B/A} = \delta_{\text{gap}}$):
+              $$\delta_{B/A} = ${gap_m.toFixed(4)}\text{ m} = \frac{F_A L_{AC}}{A E_{\text{st}}} - \frac{F_B L_{CB}}{A E_{\text{st}}}$$
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--blue">Step 3</span>
+              <span class="step-title">Solving Simultaneous Equations</span>
+            </div>
+            <div class="step-body">
+              ${step3Body}
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--yellow">Step 4</span>
+              <span class="step-title">Contact Verification &amp; Equilibrium Check</span>
+            </div>
+            <div class="step-body">
+              ${step4Body}
+            </div>
+          </article>
+        `;
+
+        resFa.textContent = `${Fa_kN.toFixed(2)} kN`;
+        resFaSub.innerHTML = Fa_kN > 0
+          ? String.raw`&larr; Leftward (Tension in $AC$)`
+          : "No load";
+
+        resFb.textContent = `${Fb_kN.toFixed(2)} kN`;
+        resFbSub.innerHTML = contacts
+          ? String.raw`&larr; Leftward (Compression in $CB$)`
+          : "No wall contact (Determinate)";
+
+        resStatus.textContent = contacts ? "Gap Closed" : "Gap Open";
+        resStatusSub.innerHTML = contacts
+          ? String.raw`$\delta_{B/A} = ${netDisp_mm.toFixed(3)}\text{ mm}$ (Indeterminate)`
+          : String.raw`$\delta_{AC} = ${deltaFree_mm.toFixed(3)}\text{ mm} < ${gap.toFixed(3)}\text{ mm}$`;
+
+        renderMath(stepsList);
+        renderMath(finalGrid);
+      }
+
+      // Preset Handlers
+      presetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const data = PRESETS[btn.getAttribute("data-preset")];
+          if (!data) return;
+
+          Object.keys(data).forEach((k) => {
+            if (inputs[k]) inputs[k].value = data[k];
+          });
+
+          presetButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+
+          solve();
+        });
+      });
+
+      // Clear active preset pill on manual edit
+      Object.values(inputs).forEach((inputEl) => {
+        const handleInput = () => {
+          presetButtons.forEach((b) => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          solve();
+        };
+        inputEl.addEventListener("input", handleInput);
+        inputEl.addEventListener("change", handleInput);
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        scheduleMathHydration();
+      });
+
+      window.addEventListener("load", () => {
+        renderMath(document.body);
+      });
+
+      solve();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta
+    name="description"
+    content="Interactive Strength of Materials problem solver for a Bar Under Axial Loading: internal forces in segments AB, BC, and CD, normal force diagram, and maximum average normal stress."
+  />
+  <title>Bar Under Axial Loading — ENGR. JMD</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Crect x='14' y='26' width='36' height='12' rx='3' fill='%23cbd5e1'/%3E%3Ccircle cx='14' cy='32' r='6' fill='%23facc15'/%3E%3Ccircle cx='50' cy='32' r='6' fill='%23facc15'/%3E%3Cline x1='30' y1='20' x2='30' y2='44' stroke='%230a192f' stroke-width='3'/%3E%3Cline x1='40' y1='20' x2='40' y2='44' stroke='%230a192f' stroke-width='3'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-deep: #0a192f;
+      --blue: #1e56a0;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --accent: #facc15;
+      --accent-dark: #f4b400;
+      --accent-soft: #fef9c3;
+      --accent-border: #fde047;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --error: #b91c1c;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-card: 0 12px 32px rgba(10, 25, 47, 0.06), 0 2px 6px rgba(10, 25, 47, 0.04);
+      --shadow-box: 0 6px 16px rgba(10, 25, 47, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(30, 86, 160, 0.05), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* Top Header Bar */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      color: #ffffff;
+      padding: 1.15rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 4px 18px rgba(10, 25, 47, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1.25rem;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      flex-shrink: 0;
+      background: var(--accent);
+      color: var(--navy-deep);
+      font-weight: 900;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+    }
+
+    .header-titles {
+      min-width: 0;
+    }
+
+    .site-header h1 {
+      margin: 0;
+      font-size: clamp(1.12rem, 2.2vw, 1.45rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .header-subtitle {
+      margin: 0.2rem 0 0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .back-btn {
+      appearance: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent);
+      color: var(--navy-deep);
+    }
+
+    .course-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      background: var(--accent);
+      padding: 0.34rem 0.8rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* Main Container & Card */
+    main {
+      max-width: 1140px;
+      margin: 1.75rem auto;
+      padding: 0 1rem 3.5rem;
+    }
+
+    .solver-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: clamp(1.2rem, 2.8vw, 1.9rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .solver-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 1.05rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 0.75rem;
+    }
+
+    .solver-top-bar h2 {
+      margin: 0;
+      color: var(--navy-deep);
+      font-size: clamp(1.12rem, 2vw, 1.36rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .unit-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Two-Column Grid */
+    .upper-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .upper-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Column: Interactive Schematic */
+    .schematic-card {
+      margin: 0;
+      background: linear-gradient(180deg, #fcfdff 0%, #f3f6fa 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .schematic-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem 0.75rem;
+    }
+
+    .schematic-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.01em;
+    }
+
+    .schematic-hint {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .schematic-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .svg-interactive {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .svg-interactive:hover .hover-ring,
+    .svg-interactive:focus-visible .hover-ring,
+    .svg-interactive[data-selected="true"] .hover-ring {
+      stroke: #facc15;
+      stroke-width: 2.6;
+      opacity: 1;
+    }
+
+    .callout-strip {
+      background: var(--navy-deep);
+      color: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 0.58rem 0.8rem;
+      font-size: 0.81rem;
+      line-height: 1.5;
+      min-height: 2.85rem;
+    }
+
+    .callout-strip .katex {
+      color: var(--accent);
+      font-size: 0.96em;
+    }
+
+    .diagram-caption {
+      font-size: 0.77rem;
+      color: var(--muted);
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--border);
+      line-height: 1.5;
+    }
+
+    /* Right Column: Controls & Inputs */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.95rem;
+    }
+
+    .section-kicker {
+      margin: 0 0 0.65rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .preset-btn {
+      appearance: none;
+      background: var(--card);
+      color: var(--navy-deep);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.28rem 0.72rem;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .preset-btn.is-active {
+      background: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: var(--accent);
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 0.85rem;
+    }
+
+    @media (max-width: 520px) {
+      .inputs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.26rem;
+      min-width: 0;
+    }
+
+    .field-label-text {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 0.52rem 3.7rem 0.52rem 0.72rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--navy-deep);
+      background: var(--card);
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="number"]:hover {
+      border-color: #94a3b8;
+    }
+
+    input[type="number"]:focus-visible {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.14);
+    }
+
+    .unit-tag {
+      position: absolute;
+      right: 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .validation-box {
+      color: var(--error);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--error);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.8rem;
+      font-weight: 700;
+      font-size: 0.81rem;
+      display: none;
+    }
+
+    .validation-box.is-visible {
+      display: block;
+    }
+
+    .summary-callout {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #334155;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--accent-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      line-height: 1.55;
+    }
+
+    /* Lower Results Panel */
+    .results-panel {
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--blue);
+      padding: 1.25rem 1.35rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .results-panel h3 {
+      margin: 0 0 0.9rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.01em;
+    }
+
+    .steps-list {
+      margin: 0 0 1.25rem;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.91rem;
+      color: #1e293b;
+    }
+
+    .steps-list li {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.78rem 0.95rem;
+      overflow-wrap: anywhere;
+      user-select: text;
+      line-height: 1.65;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+      margin-right: 0.55rem;
+      vertical-align: middle;
+    }
+
+    .step-badge--blue {
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+    }
+
+    .step-badge--yellow {
+      color: #854d0e;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .step-content {
+      display: inline;
+      overflow-wrap: anywhere;
+      user-select: text;
+    }
+
+    /* Final Metric Cards */
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 720px) {
+      .final-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .final-card {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      color: #ffffff;
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-md);
+      border-bottom: 3px solid var(--accent);
+      box-shadow: var(--shadow-box);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .final-label {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .final-value {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      min-height: 1.55rem;
+    }
+
+    .final-sub {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .final-card .katex {
+      color: inherit;
+      font-size: 0.97em;
+    }
+
+    .katex {
+      font-size: 1.01em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-cluster">
+        <span class="brand-badge">ENGR. JMD</span>
+        <div class="header-titles">
+          <h1>Bar Under Axial Loading</h1>
+          <p class="header-subtitle">Civil Engineering Learning Hub &bull; Interactive Problem Solver</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="../index.html#view-calculators" id="goBackBtn" class="back-btn" aria-label="Back to Interactive Problem Solvers">&larr; Back</a>
+        <span class="course-pill">Strength of Materials</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="solver-card" id="solver-axial-bar" aria-labelledby="card-title">
+      <div class="solver-top-bar">
+        <div class="card-title-wrap">
+          <h2 id="card-title">Internal Axial Forces &amp; Maximum Average Normal Stress</h2>
+          <span class="source-tag">Lecture Example — Axial Bar</span>
+        </div>
+        <span class="unit-badge">SI Units (kN, N, mm, MPa) &bull; +x &rarr;, +T (T), &minus;C (C)</span>
+      </div>
+
+      <div class="upper-grid">
+        <!-- Left Column: Interactive SVG Schematic -->
+        <figure class="schematic-card">
+          <div class="schematic-head">
+            <span class="schematic-title">Interactive Schematic (Scales with Geometry)</span>
+            <span class="schematic-hint">Click or focus any joint, member, or load</span>
+          </div>
+
+          <svg
+            id="axialBarSvg"
+            viewBox="0 0 510 258"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Bar ABCD with constant width and thickness subjected to axial pulls at A and D and opposing collar forces at B and C, paired with normal force diagram."
+          >
+            <defs>
+              <linearGradient id="barSteel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="22%" stop-color="#e2e8f0" />
+                <stop offset="48%" stop-color="#cbd5e1" />
+                <stop offset="78%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+              <linearGradient id="lugSteel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f1f5f9" />
+                <stop offset="55%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+              <linearGradient id="collarSteel" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="28%" stop-color="#94a3b8" />
+                <stop offset="55%" stop-color="#e2e8f0" />
+                <stop offset="82%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+              <radialGradient id="pinSteel" cx="35%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="45%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#334155" />
+              </radialGradient>
+              <linearGradient id="nfdFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e56a0" stop-opacity="0.46" />
+                <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#eff6ff" stop-opacity="0.06" />
+              </linearGradient>
+              <filter id="mechShadow" x="-12%" y="-25%" width="124%" height="165%">
+                <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#0a192f" flood-opacity="0.22" />
+              </filter>
+              <pattern id="blueprintGrid" width="24" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 24 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.6" />
+              </pattern>
+            </defs>
+
+            <!-- Top Half: Bar Elevation (A - B - C - D) -->
+            <g
+              id="partBar"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              data-selected="false"
+              aria-label="Bar segments AB, BC, and CD"
+            >
+              <ellipse cx="255" cy="83" rx="176" ry="3.5" fill="#0a192f" opacity="0.1" />
+
+              <g filter="url(#mechShadow)">
+                <circle cx="86" cy="56" r="12.5" fill="url(#lugSteel)" stroke="#0f2942" stroke-width="1.6" />
+                <circle cx="86" cy="56" r="6.5" fill="#334155" stroke="#0f2942" stroke-width="1.1" />
+                <circle cx="86" cy="56" r="4.2" fill="url(#pinSteel)" stroke="#0f2942" stroke-width="1.1" />
+
+                <circle cx="424" cy="56" r="12.5" fill="url(#lugSteel)" stroke="#0f2942" stroke-width="1.6" />
+                <circle cx="424" cy="56" r="6.5" fill="#334155" stroke="#0f2942" stroke-width="1.1" />
+                <circle cx="424" cy="56" r="4.2" fill="url(#pinSteel)" stroke="#0f2942" stroke-width="1.1" />
+              </g>
+
+              <g filter="url(#mechShadow)">
+                <rect id="svgBarRect" x="96" y="45" width="318" height="22" rx="1.5" fill="url(#barSteel)" stroke="#0f2942" stroke-width="1.6" />
+                <line id="svgBarHighlight" x1="98" y1="49" x2="412" y2="49" stroke="#ffffff" stroke-width="1.1" opacity="0.65" />
+                <line id="svgBarShade" x1="98" y1="63.5" x2="412" y2="63.5" stroke="#1e293b" stroke-width="1.1" opacity="0.35" />
+              </g>
+
+              <g filter="url(#mechShadow)">
+                <rect x="202" y="34" width="14" height="44" rx="2.2" fill="url(#collarSteel)" stroke="#0f2942" stroke-width="1.5" />
+                <line x1="205.5" y1="36" x2="205.5" y2="76" stroke="#f8fafc" stroke-width="0.9" opacity="0.55" />
+                <circle cx="209" cy="39.5" r="1.9" fill="#cbd5e1" stroke="#0f2942" stroke-width="0.8" />
+                <circle cx="209" cy="72.5" r="1.9" fill="#cbd5e1" stroke="#0f2942" stroke-width="0.8" />
+              </g>
+
+              <g filter="url(#mechShadow)">
+                <rect x="316" y="34" width="14" height="44" rx="2.2" fill="url(#collarSteel)" stroke="#0f2942" stroke-width="1.5" />
+                <line x1="319.5" y1="36" x2="319.5" y2="76" stroke="#f8fafc" stroke-width="0.9" opacity="0.55" />
+                <circle cx="323" cy="39.5" r="1.9" fill="#cbd5e1" stroke="#0f2942" stroke-width="0.8" />
+                <circle cx="323" cy="72.5" r="1.9" fill="#cbd5e1" stroke="#0f2942" stroke-width="0.8" />
+              </g>
+
+              <text x="86" y="25" font-size="11" font-weight="800" fill="#0a192f" text-anchor="middle">A</text>
+              <text x="209" y="25" font-size="11" font-weight="800" fill="#0a192f" text-anchor="middle">B</text>
+              <text x="323" y="25" font-size="11" font-weight="800" fill="#0a192f" text-anchor="middle">C</text>
+              <text x="424" y="25" font-size="11" font-weight="800" fill="#0a192f" text-anchor="middle">D</text>
+
+              <line id="svgWidthLeader" x1="154" y1="67" x2="154" y2="94" stroke="#334155" stroke-width="1.15" />
+              <circle cx="154" cy="67" r="2" fill="#0f2942" />
+              <text id="svgWidthText" x="154" y="105" font-size="10" font-weight="800" fill="#0a192f" text-anchor="middle">b = 35 mm, t = 10 mm</text>
+
+              <rect class="hover-ring" x="70" y="13" width="370" height="75" rx="5" fill="none" stroke="transparent" />
+            </g>
+
+            <!-- End Loads PA and PD -->
+            <g
+              id="partEndLoads"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              data-selected="false"
+              aria-label="End axial loads PA and PD"
+            >
+              <line x1="73" y1="56" x2="27" y2="56" stroke="#991b1b" stroke-width="4" stroke-linecap="round" opacity="0.22" />
+              <line x1="73" y1="56" x2="27" y2="56" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round" />
+              <polygon points="19,56 30,51.2 30,60.8" fill="#dc2626" />
+              <text id="svgTextPA" x="45" y="45" font-size="10.5" font-weight="800" fill="#dc2626" text-anchor="middle">12 kN</text>
+
+              <line x1="437" y1="56" x2="483" y2="56" stroke="#991b1b" stroke-width="4" stroke-linecap="round" opacity="0.22" />
+              <line x1="437" y1="56" x2="483" y2="56" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round" />
+              <polygon points="491,56 480,51.2 480,60.8" fill="#dc2626" />
+              <text id="svgTextPD" x="465" y="45" font-size="10.5" font-weight="800" fill="#dc2626" text-anchor="middle">22 kN</text>
+
+              <rect class="hover-ring" x="14" y="32" width="64" height="44" rx="4" fill="none" stroke="transparent" />
+              <rect class="hover-ring" x="432" y="32" width="64" height="44" rx="4" fill="none" stroke="transparent" />
+            </g>
+
+            <!-- Collar Loads PB and PC -->
+            <g
+              id="partCollarLoads"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              data-selected="false"
+              aria-label="Collar axial loads PB and PC"
+            >
+              <line x1="252" y1="42" x2="222" y2="42" stroke="#1e56a0" stroke-width="2.2" />
+              <polygon points="217,42 225,38.5 225,45.5" fill="#1e56a0" />
+              <line x1="252" y1="70" x2="222" y2="70" stroke="#1e56a0" stroke-width="2.2" />
+              <polygon points="217,70 225,66.5 225,73.5" fill="#1e56a0" />
+              <text id="svgTextPB" x="255" y="59" font-size="10" font-weight="800" fill="#1e56a0">PB</text>
+
+              <line x1="330" y1="42" x2="360" y2="42" stroke="#1e56a0" stroke-width="2.2" />
+              <polygon points="365,42 357,38.5 357,45.5" fill="#1e56a0" />
+              <line x1="330" y1="70" x2="360" y2="70" stroke="#1e56a0" stroke-width="2.2" />
+              <polygon points="365,70 357,66.5 357,73.5" fill="#1e56a0" />
+              <text id="svgTextPC" x="369" y="59" font-size="10" font-weight="800" fill="#1e56a0">PC</text>
+
+              <rect class="hover-ring" x="214" y="31" width="178" height="49" rx="4" fill="none" stroke="transparent" />
+            </g>
+
+            <line x1="24" y1="118" x2="486" y2="118" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,4" />
+
+            <!-- Bottom Half: Normal Force Diagram -->
+            <g
+              id="partNFD"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              data-selected="false"
+              aria-label="Normal force diagram across segments AB, BC, and CD"
+            >
+              <rect x="96" y="144" width="356" height="90" fill="url(#blueprintGrid)" opacity="0.75" />
+
+              <line x1="209" y1="78" x2="209" y2="234" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="2.5,3" opacity="0.65" />
+              <line x1="323" y1="78" x2="323" y2="234" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="2.5,3" opacity="0.65" />
+
+              <text x="96" y="135" font-size="10.5" font-weight="800" fill="#0a192f">Normal Force Diagram P (kN)</text>
+
+              <line x1="96" y1="234" x2="452" y2="234" stroke="#0f2942" stroke-width="1.5" />
+              <line x1="96" y1="234" x2="96" y2="144" stroke="#0f2942" stroke-width="1.5" />
+              <text x="456" y="238" font-size="10.5" font-weight="800" fill="#0f2942">x</text>
+
+              <polygon id="svgNfdPoly" points="96,234 96,198 209,198 209,154 323,154 323,178 424,178 424,234" fill="url(#nfdFill)" stroke="#1e56a0" stroke-width="2" stroke-linejoin="round" />
+
+              <text id="svgNfdAB" x="152" y="192" font-size="10" font-weight="800" fill="#0a192f" text-anchor="middle">12 kN</text>
+              <text id="svgNfdBC" x="266" y="149" font-size="10" font-weight="800" fill="#dc2626" text-anchor="middle">30 kN</text>
+              <text id="svgNfdCD" x="373" y="172" font-size="10" font-weight="800" fill="#0a192f" text-anchor="middle">22 kN</text>
+
+              <text id="svgNfdMaxTick" x="90" y="158" font-size="9.5" font-weight="700" fill="#475569" text-anchor="end">30</text>
+              <text x="90" y="237" font-size="9.5" font-weight="700" fill="#475569" text-anchor="end">0</text>
+
+              <rect class="hover-ring" x="62" y="124" width="414" height="124" rx="5" fill="none" stroke="transparent" />
+            </g>
+          </svg>
+
+          <div id="schematicCallout" class="callout-strip" aria-live="polite">
+            Click any element above to inspect internal axial forces and average normal stresses.
+          </div>
+
+          <figcaption class="diagram-caption">
+            Internal axial forces in segments $AB$, $BC$, and $CD$ are constant by method of sections. Since cross-sectional area $A = b \cdot t$ is uniform, the maximum average normal stress occurs in the segment with the largest $|P|$.
+          </figcaption>
+        </figure>
+
+        <!-- Right Column: Inputs & Presets -->
+        <div class="controls-panel">
+          <div>
+            <p class="section-kicker">Geometry &amp; Axial Loads</p>
+
+            <div class="preset-row" role="group" aria-label="Quick Problem Presets">
+              <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
+                Default
+              </button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavyBC">
+                Heavy Collar Load
+              </button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="balanced">
+                Equal End Pulls (20 kN)
+              </button>
+            </div>
+
+            <div class="inputs-grid">
+              <label class="field" for="inp-b">
+                <span class="field-label-text">Bar Width, $b$</span>
+                <span class="input-box">
+                  <input type="number" id="inp-b" inputmode="decimal" value="35" step="1" min="5" max="500" />
+                  <span class="unit-tag">mm</span>
+                </span>
+              </label>
+
+              <label class="field" for="inp-t">
+                <span class="field-label-text">Bar Thickness, $t$</span>
+                <span class="input-box">
+                  <input type="number" id="inp-t" inputmode="decimal" value="10" step="1" min="1" max="200" />
+                  <span class="unit-tag">mm</span>
+                </span>
+              </label>
+
+              <label class="field" for="inp-PA">
+                <span class="field-label-text">Left End Pull, $P_A$ (&larr;)</span>
+                <span class="input-box">
+                  <input type="number" id="inp-PA" inputmode="decimal" value="12" step="0.5" min="0" max="2000" />
+                  <span class="unit-tag">kN</span>
+                </span>
+              </label>
+
+              <label class="field" for="inp-PD">
+                <span class="field-label-text">Right End Pull, $P_D$ (&rarr;)</span>
+                <span class="input-box">
+                  <input type="number" id="inp-PD" inputmode="decimal" value="22" step="0.5" min="0" max="2000" />
+                  <span class="unit-tag">kN</span>
+                </span>
+              </label>
+
+              <label class="field" for="inp-PB">
+                <span class="field-label-text">Collar B Pull, $P_B$ (&larr;)</span>
+                <span class="input-box">
+                  <input type="number" id="inp-PB" inputmode="decimal" value="18" step="0.5" min="0" max="2000" />
+                  <span class="unit-tag">kN</span>
+                </span>
+              </label>
+
+              <label class="field" for="inp-PC">
+                <span class="field-label-text">Collar C Pull, $P_C$ (&rarr;)</span>
+                <span class="input-box">
+                  <input type="number" id="inp-PC" inputmode="decimal" value="8" step="0.5" min="0" max="2000" />
+                  <span class="unit-tag">kN</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
+
+          <p class="summary-callout">
+            <strong>Collar Note:</strong> Collar $B$ shows two opposing $9\,\text{kN}$ arrows ($P_B = 18\,\text{kN}$ total leftward), and collar $C$ shows two opposing $4\,\text{kN}$ arrows ($P_C = 8\,\text{kN}$ total rightward). Method of sections yields $P_{AB} = P_A$, $P_{BC} = P_A + P_B$, and $P_{CD} = P_D$ (with equilibrium check $\Sigma F_x = 0$).
+          </p>
+        </div>
+      </div>
+
+      <!-- Lower Results Panel -->
+      <div class="results-panel" aria-live="polite">
+        <h3>Step-by-Step Mechanics Solution</h3>
+        <ol id="stepsList" class="steps-list"></ol>
+
+        <div class="final-grid">
+          <div class="final-card">
+            <span class="final-label">1. Governing Segment</span>
+            <strong id="outSeg" class="final-value">&mdash;</strong>
+            <span id="outSegSub" class="final-sub">&mdash;</span>
+          </div>
+          <div class="final-card">
+            <span class="final-label">2. Cross-Sectional Area ($A$)</span>
+            <strong id="outArea" class="final-value">&mdash;</strong>
+            <span id="outAreaSub" class="final-sub">&mdash;</span>
+          </div>
+          <div class="final-card">
+            <span class="final-label">3. Max Average Normal Stress ($\sigma_{\max}$)</span>
+            <strong id="outSigma" class="final-value">&mdash;</strong>
+            <span id="outSigmaSub" class="final-sub">&mdash;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const EPS = 1e-9;
+      const INPUT_KEYS = ["b", "t", "PA", "PD", "PB", "PC"];
+      const PRESETS = {
+        default:  { b: 35, t: 10, PA: 12, PD: 22, PB: 18, PC: 8 },
+        heavyBC:  { b: 35, t: 10, PA: 15, PD: 28, PB: 24, PC: 11 },
+        balanced: { b: 40, t: 12, PA: 20, PD: 20, PB: 16, PC: 16 }
+      };
+      const KATEX_OPTS = {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      };
+
+      const byId = (id) => document.getElementById(id);
+      const fmt = (val, dec = 2) => (Math.abs(val) < EPS ? 0 : val).toFixed(dec);
+
+      const dom = {};
+      let selectedPart = "partNFD";
+      let latestState = null;
+
+      function cacheDom() {
+        INPUT_KEYS.forEach((key) => {
+          dom[key] = byId(`inp-${key}`);
+        });
+        [
+          "goBackBtn", "validationBox", "stepsList", "schematicCallout",
+          "svgBarRect", "svgBarHighlight", "svgBarShade", "svgWidthLeader", "svgWidthText",
+          "svgTextPA", "svgTextPD", "svgTextPB", "svgTextPC",
+          "svgNfdPoly", "svgNfdAB", "svgNfdBC", "svgNfdCD", "svgNfdMaxTick",
+          "outSeg", "outSegSub", "outArea", "outAreaSub", "outSigma", "outSigmaSub"
+        ].forEach((id) => {
+          dom[id] = byId(id);
+        });
+        dom.finalGrid = document.querySelector(".final-grid");
+        dom.presetBtns = [...document.querySelectorAll(".preset-btn")];
+        dom.svgParts = [...document.querySelectorAll(".svg-interactive")];
+      }
+
+      function renderMath(targetEl) {
+        if (!targetEl) return;
+        const attempt = (retriesLeft) => {
+          if (typeof window.renderMathInElement === "function") {
+            window.renderMathInElement(targetEl, KATEX_OPTS);
+          } else if (retriesLeft > 0) {
+            setTimeout(() => attempt(retriesLeft - 1), 60);
+          }
+        };
+        attempt(15);
+      }
+
+      function readInputs() {
+        const values = {};
+        for (const key of INPUT_KEYS) {
+          values[key] = Number.parseFloat(dom[key].value);
+        }
+        return values;
+      }
+
+      function writeInputs(preset) {
+        for (const key of INPUT_KEYS) {
+          dom[key].value = preset[key];
+        }
+      }
+
+      function matchesPreset(values, preset) {
+        return Boolean(preset) && INPUT_KEYS.every((key) => Math.abs(values[key] - preset[key]) < EPS);
+      }
+
+      function validateInputs(v) {
+        for (const key of INPUT_KEYS) {
+          if (!Number.isFinite(v[key])) {
+            return String.raw`$\text{Please enter valid numeric values in all input fields.}$`;
+          }
+        }
+        if (v.b <= 0 || v.t <= 0) {
+          return String.raw`$\text{Width } b \text{ and thickness } t \text{ must be greater than } 0\,\text{mm}.$`;
+        }
+        if (v.PA < 0 || v.PD < 0 || v.PB < 0 || v.PC < 0) {
+          return String.raw`$\text{Load magnitudes must be } \ge 0\,\text{kN}.$`;
+        }
+        return "";
+      }
+
+      function syncPresetButtons(v) {
+        dom.presetBtns.forEach((btn) => {
+          const match = matchesPreset(v, PRESETS[btn.dataset.preset]);
+          btn.classList.toggle("is-active", match);
+          btn.setAttribute("aria-pressed", String(match));
+        });
+      }
+
+      function buildStepLi(badgeText, badgeVariant, latexHtml) {
+        const li = document.createElement("li");
+        const badge = document.createElement("span");
+        badge.className = `step-badge ${badgeVariant === "yellow" ? "step-badge--yellow" : "step-badge--blue"}`;
+        badge.textContent = badgeText;
+
+        const body = document.createElement("span");
+        body.className = "step-content";
+        body.innerHTML = latexHtml;
+
+        li.append(badge, body);
+        return li;
+      }
+
+      function updateCallout() {
+        const box = dom.schematicCallout;
+        if (!box) return;
+        if (!latestState) {
+          box.textContent = String.raw`$\text{Enter valid dimensions and loads to inspect internal forces.}$`;
+          renderMath(box);
+          return;
+        }
+        const s = latestState;
+        const callouts = {
+          partBar: String.raw`$\textbf{Cross Section: }A = b \cdot t = ${fmt(s.b, 0)} \times ${fmt(s.t, 0)} = ${fmt(s.A, 0)}\,\text{mm}^2 = (${(s.b / 1000).toFixed(3)}\,\text{m})(${(s.t / 1000).toFixed(3)}\,\text{m}).$`,
+          partEndLoads: String.raw`$\textbf{End Pulls: }P_A = ${fmt(s.PA, 1)}\,\text{kN}\,(\leftarrow),\quad P_D = ${fmt(s.PD, 1)}\,\text{kN}\,(\rightarrow),\quad \Delta F_x = P_D - P_A - P_C + P_B = ${fmt(s.netFx, 2)}\,\text{kN}.$`,
+          partCollarLoads: String.raw`$\textbf{Collar Loads: }P_B = ${fmt(s.PB, 1)}\,\text{kN}\,(\leftarrow),\quad P_C = ${fmt(s.PC, 1)}\,\text{kN}\,(\rightarrow)\text{ opposing collar forces.}$`,
+          partNFD: String.raw`$\textbf{Internal Forces: }P_{AB} = ${fmt(s.PAB, 1)}\,\text{kN},\quad P_{BC} = ${fmt(s.PBC, 1)}\,\text{kN},\quad P_{CD} = ${fmt(s.PCD, 1)}\,\text{kN} \implies \sigma_{\max} = \sigma_{${s.govCode}} = ${fmt(s.sigmaMax, 2)}\,\text{MPa}.$`
+        };
+        box.textContent = callouts[selectedPart] || callouts.partNFD;
+        renderMath(box);
+      }
+
+      function setLineY(el, y) {
+        if (!el) return;
+        el.setAttribute("y1", y);
+        el.setAttribute("y2", y);
+      }
+
+      function updateDiagram(state) {
+        if (!state) return;
+
+        const barPxH = Math.max(14, Math.min(34, (state.t / 10) * 22));
+        const yBarTop = 56 - barPxH / 2;
+        const yBarBot = 56 + barPxH / 2;
+        dom.svgBarRect.setAttribute("y", yBarTop);
+        dom.svgBarRect.setAttribute("height", barPxH);
+        setLineY(dom.svgBarHighlight, yBarTop + Math.max(2.5, barPxH * 0.18));
+        setLineY(dom.svgBarShade, yBarBot - Math.max(2.5, barPxH * 0.16));
+        dom.svgWidthLeader.setAttribute("y1", yBarBot);
+        dom.svgWidthText.textContent = `b = ${fmt(state.b, 0)} mm, t = ${fmt(state.t, 0)} mm`;
+
+        dom.svgTextPA.textContent = `${fmt(state.PA, 1)} kN`;
+        dom.svgTextPD.textContent = `${fmt(state.PD, 1)} kN`;
+        dom.svgTextPB.textContent = `${fmt(state.PB, 1)} kN`;
+        dom.svgTextPC.textContent = `${fmt(state.PC, 1)} kN`;
+
+        const yBase = 234;
+        const maxP = Math.max(Math.abs(state.PAB), Math.abs(state.PBC), Math.abs(state.PCD), 1);
+        const yAB = yBase - (Math.abs(state.PAB) / maxP) * 76;
+        const yBC = yBase - (Math.abs(state.PBC) / maxP) * 76;
+        const yCD = yBase - (Math.abs(state.PCD) / maxP) * 76;
+
+        dom.svgNfdPoly.setAttribute(
+          "points",
+          [
+            `96,${yBase}`,
+            `96,${yAB.toFixed(1)}`,
+            `209,${yAB.toFixed(1)}`,
+            `209,${yBC.toFixed(1)}`,
+            `323,${yBC.toFixed(1)}`,
+            `323,${yCD.toFixed(1)}`,
+            `424,${yCD.toFixed(1)}`,
+            `424,${yBase}`
+          ].join(" ")
+        );
+
+        const labels = [
+          [dom.svgNfdAB, state.PAB, yAB],
+          [dom.svgNfdBC, state.PBC, yBC],
+          [dom.svgNfdCD, state.PCD, yCD]
+        ];
+        for (const [el, force, yVal] of labels) {
+          el.textContent = `${fmt(force, 1)} kN`;
+          el.setAttribute("y", Math.min(yBase - 6, yVal - 5));
+        }
+
+        dom.svgNfdMaxTick.textContent = fmt(maxP, 0);
+        dom.svgNfdMaxTick.setAttribute("y", (yBase - 76 + 4).toFixed(1));
+      }
+
+      function renderInvalidState(errLatex) {
+        dom.validationBox.textContent = errLatex;
+        dom.validationBox.classList.add("is-visible");
+        renderMath(dom.validationBox);
+        dom.stepsList.replaceChildren();
+        latestState = null;
+        updateDiagram(null);
+        updateCallout();
+
+        dom.outSeg.textContent = "$\\text{—}$";
+        dom.outSegSub.textContent = "Check input values";
+        dom.outArea.textContent = "$\\text{—}$";
+        dom.outAreaSub.textContent = "Check input values";
+        dom.outSigma.textContent = "$\\text{—}$";
+        dom.outSigmaSub.textContent = "Check input values";
+        renderMath(dom.finalGrid);
+      }
+
+      function solve() {
+        const v = readInputs();
+        syncPresetButtons(v);
+
+        const errLatex = validateInputs(v);
+        if (errLatex) {
+          renderInvalidState(errLatex);
+          return;
+        }
+
+        dom.validationBox.classList.remove("is-visible");
+
+        const PAB = v.PA;
+        const PBC = v.PA + v.PB;
+        const PCD = v.PD;
+        const netFx = v.PD - v.PA - v.PB + v.PC;
+
+        const A = v.b * v.t;
+        const sigmaAB = (PAB * 1000) / A;
+        const sigmaBC = (PBC * 1000) / A;
+        const sigmaCD = (PCD * 1000) / A;
+
+        const gov = [
+          { code: "AB", P: PAB, sigma: sigmaAB },
+          { code: "BC", P: PBC, sigma: sigmaBC },
+          { code: "CD", P: PCD, sigma: sigmaCD }
+        ].sort((a, b) => b.sigma - a.sigma)[0];
+
+        latestState = {
+          ...v,
+          PAB,
+          PBC,
+          PCD,
+          netFx,
+          A,
+          sigmaAB,
+          sigmaBC,
+          sigmaCD,
+          govCode: gov.code,
+          govP: gov.P,
+          sigmaMax: gov.sigma
+        };
+
+        const steps = [
+          buildStepLi(
+            "Step 1 — Internal Axial Forces (Method of Sections)",
+            "blue",
+            String.raw`$P_{AB} = P_A = ${fmt(PAB, 2)}\,\text{kN}\;(T), \qquad P_{BC} = P_A + P_B = ${fmt(v.PA, 2)} + ${fmt(v.PB, 2)} = ${fmt(PBC, 2)}\,\text{kN}\;(T), \qquad P_{CD} = P_D = ${fmt(PCD, 2)}\,\text{kN}\;(T)$`
+          ),
+          buildStepLi(
+            "Step 2 — Cross-Sectional Area",
+            "yellow",
+            String.raw`$A = b \cdot t = (${fmt(v.b, 0)}\,\text{mm})(${fmt(v.t, 0)}\,\text{mm}) = ${fmt(A, 0)}\,\text{mm}^2 = (${(v.b / 1000).toFixed(3)}\,\text{m})(${(v.t / 1000).toFixed(3)}\,\text{m})$`
+          ),
+          buildStepLi(
+            "Step 3 — Average Normal Stresses per Segment",
+            "blue",
+            String.raw`$\sigma_{AB} = \dfrac{${fmt(PAB, 2)}(10^3)\,\text{N}}{${fmt(A, 0)}\,\text{mm}^2} = ${fmt(sigmaAB, 2)}\,\text{MPa}, \quad \sigma_{BC} = \dfrac{${fmt(PBC, 2)}(10^3)\,\text{N}}{${fmt(A, 0)}\,\text{mm}^2} = ${fmt(sigmaBC, 2)}\,\text{MPa}, \quad \sigma_{CD} = \dfrac{${fmt(PCD, 2)}(10^3)\,\text{N}}{${fmt(A, 0)}\,\text{mm}^2} = ${fmt(sigmaCD, 2)}\,\text{MPa}$`
+          ),
+          buildStepLi(
+            "Step 4 — Governing Maximum Stress",
+            "yellow",
+            String.raw`$\text{Largest axial force is in region } ${gov.code}\text{ with } P_{${gov.code}} = ${fmt(gov.P, 2)}\,\text{kN} \implies \sigma_{\max} = \sigma_{${gov.code}} = ${fmt(gov.sigma, 2)}\,\text{MPa}\;(T)$`
+          )
+        ];
+
+        dom.stepsList.replaceChildren(...steps);
+        renderMath(dom.stepsList);
+
+        dom.outSeg.textContent = String.raw`$\text{Region } ${gov.code}\;(T)$`;
+        dom.outSegSub.textContent = `P = ${fmt(gov.P, 2)} kN (max of AB, BC, CD)`;
+
+        dom.outArea.textContent = String.raw`$${fmt(A, 0)}\,\text{mm}^2$`;
+        dom.outAreaSub.textContent = `${fmt(v.b, 0)} mm × ${fmt(v.t, 0)} mm`;
+
+        dom.outSigma.textContent = String.raw`$${fmt(gov.sigma, 2)}\,\text{MPa}\;(T)$`;
+        dom.outSigmaSub.textContent = `Block check: ${(gov.sigma * A / 1000).toFixed(2)} kN`;
+
+        renderMath(dom.finalGrid);
+        updateDiagram(latestState);
+        updateCallout();
+      }
+
+      function selectSchematicPart(partId) {
+        selectedPart = partId;
+        dom.svgParts.forEach((el) => {
+          const active = el.id === partId;
+          el.setAttribute("data-selected", String(active));
+          el.setAttribute("aria-pressed", String(active));
+        });
+        updateCallout();
+      }
+
+      function initInteractiveSvg() {
+        dom.svgParts.forEach((el) => {
+          el.addEventListener("click", () => selectSchematicPart(el.id));
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectSchematicPart(el.id);
+            }
+          });
+        });
+      }
+
+      function initBackButton() {
+        const backBtn = dom.goBackBtn;
+        if (!backBtn) return;
+        backBtn.addEventListener("click", (e) => {
+          if (!document.referrer) return;
+          try {
+            const refUrl = new URL(document.referrer);
+            if (refUrl.origin === window.location.origin && window.history.length > 1) {
+              e.preventDefault();
+              window.history.back();
+            }
+          } catch (_) {
+            // Fallback to href="../index.html#view-calculators"
+          }
+        });
+      }
+
+      function init() {
+        cacheDom();
+        initBackButton();
+        initInteractiveSvg();
+
+        INPUT_KEYS.forEach((key) => {
+          const el = dom[key];
+          el.addEventListener("input", solve);
+          el.addEventListener("change", solve);
+        });
+
+        dom.presetBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const preset = PRESETS[btn.dataset.preset];
+            if (!preset) return;
+            writeInputs(preset);
+            solve();
+          });
+        });
+
+        solve();
+        renderMath(document.body);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>

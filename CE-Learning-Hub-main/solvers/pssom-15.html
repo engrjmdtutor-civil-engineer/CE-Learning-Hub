@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Statically Indeterminate Axial System: Rigid Member &amp; Three Steel Bars — ENGR. JMD</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a192f'/%3E%3Cpath d='M14 18h36v6H14zm6 6h6v22h-6zm18 0h6v22h-6zM12 46h40v6H12z' fill='%23facc15'/%3E%3C/svg%3E" />
+
+  <!-- KaTeX 0.16.9 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --navy-dark: #0a192f;
+      --navy-mid: #0f2942;
+      --blue-accent: #1e56a0;
+      --yellow-accent: #facc15;
+      --yellow-alt: #ffc107;
+      --yellow-soft: #fef9c3;
+      --bg-page: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --danger-bg: #fef2f2;
+      --danger-border: #dc2626;
+      --danger-text: #991b1b;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 2px 8px rgba(10, 25, 47, 0.06);
+      --shadow-md: 0 8px 22px rgba(10, 25, 47, 0.09);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :is(button, input, [tabindex]):focus-visible {
+      outline: 3px solid var(--navy-dark);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.65);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ======================================================================
+       HEADER
+       ====================================================================== */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow-accent);
+      padding: 20px 0;
+      box-shadow: 0 6px 20px rgba(10, 25, 47, 0.2);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      padding: 8px 13px;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand-text h1 {
+      font-size: clamp(1.18rem, 2.2vw, 1.52rem);
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .brand-text p {
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: #f1f5f9;
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: var(--yellow-accent);
+    }
+
+    .back-btn:active {
+      transform: translateY(1px);
+    }
+
+    .topic-pill {
+      background: var(--yellow-soft);
+      color: var(--navy-dark);
+      border: 1px solid var(--yellow-alt);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* ======================================================================
+       MAIN PROBLEM HEADER CARD
+       ====================================================================== */
+    main {
+      padding: 24px 0 48px;
+    }
+
+    .problem-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--yellow-accent);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .banner-top h2 {
+      font-size: clamp(1.18rem, 2vw, 1.4rem);
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--navy-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .source-tag,
+    .convention-tag {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .source-tag {
+      background: var(--navy-dark);
+      color: #ffffff;
+    }
+
+    .convention-tag {
+      background: #eff6ff;
+      color: var(--navy-mid);
+      border: 1px solid #bfdbfe;
+    }
+
+    .problem-statement {
+      color: var(--text-main);
+      font-size: 1rem;
+      line-height: 1.74;
+      max-width: 92ch;
+    }
+
+    /* ======================================================================
+       UPPER TWO-COLUMN GRID
+       ====================================================================== */
+    .upper-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    /* Left: Interactive Schematic Card */
+    .schematic-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .schematic-title-wrap h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--navy-dark);
+    }
+
+    .schematic-hint {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .reset-selection-btn {
+      background: var(--surface-subtle);
+      color: var(--navy-dark);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .reset-selection-btn:hover {
+      background: var(--yellow-soft);
+      border-color: var(--yellow-alt);
+    }
+
+    .schematic-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .layer-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .layer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      color: var(--navy-dark);
+      border: 1px solid #93c5fd;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .layer-pill[aria-pressed="false"] {
+      opacity: 0.82;
+      background: var(--surface-subtle);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .layer-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .zoom-btn {
+      background: transparent;
+      border: none;
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.15s ease;
+    }
+
+    .zoom-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .zoom-btn + .zoom-btn {
+      border-left: 1px solid var(--border);
+    }
+
+    .svg-viewport {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(241, 245, 249, 0.85) 65%, rgba(226, 232, 240, 0.95) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      box-shadow: inset 0 2px 10px rgba(10, 25, 47, 0.05);
+    }
+
+    .svg-viewport.is-panning {
+      cursor: grabbing;
+    }
+
+    .svg-viewport svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .layer-hidden {
+      display: none;
+    }
+
+    .svg-interactive {
+      cursor: pointer;
+      transition: opacity 0.15s ease, filter 0.15s ease;
+    }
+
+    .svg-interactive:hover,
+    .svg-interactive:focus-visible {
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.92));
+    }
+
+    .svg-interactive.is-active {
+      filter: drop-shadow(0 0 8px rgba(30, 86, 160, 0.88));
+    }
+
+    .svg-label-halo {
+      paint-order: stroke fill;
+      stroke: rgba(255, 255, 255, 0.98);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .svg-var {
+      font-style: italic;
+    }
+
+    .schematic-tooltip {
+      position: absolute;
+      z-index: 10;
+      pointer-events: none;
+      background: var(--navy-dark);
+      color: #ffffff;
+      border: 1px solid var(--yellow-accent);
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 0.86rem;
+      line-height: 1.48;
+      max-width: 260px;
+      box-shadow: 0 6px 16px rgba(10, 25, 47, 0.28);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .schematic-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .schematic-callout {
+      margin-top: 12px;
+      background: var(--yellow-soft);
+      border: 1px solid var(--yellow-alt);
+      border-left: 4px solid var(--navy-dark);
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--navy-dark);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .diagram-caption {
+      margin-top: 9px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.58;
+    }
+
+    /* Right: Controls Panel */
+    .controls-panel {
+      border-top: 4px solid var(--navy-dark);
+    }
+
+    .section-kicker {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 9px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .preset-btn {
+      flex: 1 1 auto;
+      background: var(--surface-subtle);
+      color: var(--navy-dark);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--navy-dark);
+      background: #eff6ff;
+    }
+
+    .preset-btn.is-active {
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-color: var(--navy-dark);
+      box-shadow: inset 0 -3px 0 var(--yellow-accent);
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-main);
+    }
+
+    .input-box {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--blue-accent);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.16);
+    }
+
+    .input-box input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      padding: 9px 11px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input-box input:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .unit-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 10px;
+      background: var(--surface-subtle);
+      border-left: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .validation-box {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 4px solid var(--danger-border);
+      color: var(--danger-text);
+      border-radius: 6px;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .validation-box.is-visible {
+      display: block;
+    }
+
+    .summary-callout {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue-accent);
+      border-radius: 6px;
+      padding: 13px 15px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.72;
+    }
+
+    .summary-callout strong {
+      color: var(--navy-dark);
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.94rem;
+    }
+
+    /* ======================================================================
+       LOWER RESULTS PANEL
+       ====================================================================== */
+    .results-panel {
+      border-top: 4px solid var(--yellow-accent);
+    }
+
+    .results-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .results-header h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .steps-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .step-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 17px 19px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .step-card:hover {
+      border-color: #94a3b8;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .step-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-badge--blue {
+      background: var(--navy-dark);
+      color: #ffffff;
+    }
+
+    .step-badge--yellow {
+      background: var(--yellow-accent);
+      color: var(--navy-dark);
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--navy-dark);
+    }
+
+    .step-body {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      line-height: 1.78;
+      overflow-x: auto;
+    }
+
+    .step-body p + p {
+      margin-top: 8px;
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .result-box {
+      background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border: 1px solid var(--navy-mid);
+      border-bottom: 4px solid var(--yellow-accent);
+      border-radius: var(--radius-lg);
+      padding: 19px 21px;
+      box-shadow: var(--shadow-md);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #f1f5f9;
+      margin-bottom: 7px;
+    }
+
+    .result-value {
+      font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--yellow-accent);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .result-sub {
+      margin-top: 7px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .site-footer {
+      background: var(--navy-dark);
+      color: #e2e8f0;
+      text-align: center;
+      padding: 18px 0;
+      font-size: 0.9rem;
+      border-top: 3px solid var(--yellow-accent);
+    }
+
+    @media (max-width: 920px) {
+      .upper-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .svg-viewport {
+        height: 360px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .inputs-grid,
+      .final-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .svg-viewport {
+        height: 320px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">ENGR. JMD</span>
+        <div class="brand-text">
+          <h1>Statically Indeterminate Axial System: Rigid Member &amp; Three Steel Bars</h1>
+          <p>Civil Engineering Learning Hub &bull; Mechanics of Materials Solver</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="back-btn" id="backButton">&larr; Back</button>
+        <span class="topic-pill">Strength of Materials</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="problem-banner" aria-labelledby="problemHeading">
+      <div class="banner-top">
+        <h2 id="problemHeading">Three Pin-Connected A992 Steel Bars Supporting a Rigid Horizontal Member</h2>
+        <div class="tag-group">
+          <span class="source-tag">Mechanics of Materials &bull; Axial Indeterminacy</span>
+          <span class="convention-tag">SI Units ($\text{kN}, \text{m}, \text{mm}^2, \text{GPa}$) &bull; $+F$ Tension / $+\delta$ Downward</span>
+        </div>
+      </div>
+      <p class="problem-statement" id="problemStatementText">
+        Three A992 steel bars ($E_{\text{st}} = 200\text{ GPa}$, length $L = 0.5\text{ m}$) are pin-connected to an overhead support and a horizontal <em>rigid</em> member $ACE$. Outer bars $AB$ and $EF$ each have area $A_{AB} = A_{EF} = 50\text{ mm}^2$, and center bar $CD$ has area $A_{CD} = 30\text{ mm}^2$. Given a downward load $P = 15\text{ kN}$ at distance $a = 0.2\text{ m}$ left of $C$ (bar spacing $s = 0.4\text{ m}$), find the axial force in each bar ($F_A$, $F_C$, and $F_E$).
+      </p>
+    </section>
+
+    <div class="upper-grid">
+      <!-- LEFT: INTERACTIVE SCHEMATIC -->
+      <section class="card schematic-card" aria-label="Interactive Engineering Schematic">
+        <div class="schematic-header">
+          <div class="schematic-title-wrap">
+            <h3>Interactive Assembly &amp; Compatibility Schematic</h3>
+            <p class="schematic-hint">Hover to inspect, click or press Enter to lock, drag to pan, scroll to zoom.</p>
+          </div>
+          <button type="button" class="reset-selection-btn" id="resetSelectionBtn">Clear Highlight</button>
+        </div>
+
+        <div class="schematic-toolbar">
+          <div class="layer-toggles" role="group" aria-label="Diagram visibility layers">
+            <button type="button" class="layer-pill" data-layer="layer-structure" aria-pressed="true">
+              <span class="layer-dot" style="background:#1e56a0;"></span>Structure &amp; Bars
+            </button>
+            <button type="button" class="layer-pill" data-layer="layer-loads" aria-pressed="true">
+              <span class="layer-dot" style="background:#dc2626;"></span>Load &amp; Reactions
+            </button>
+            <button type="button" class="layer-pill" data-layer="layer-compat" aria-pressed="true">
+              <span class="layer-dot" style="background:#eab308;"></span>Compatibility &amp; Dims
+            </button>
+          </div>
+
+          <div class="zoom-controls" role="group" aria-label="Diagram zoom controls">
+            <button type="button" class="zoom-btn" id="zoomOutBtn" title="Zoom out" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="zoom-btn" id="zoomResetBtn" title="Reset zoom and pan" aria-label="Reset zoom to 100%">100%</button>
+            <button type="button" class="zoom-btn" id="zoomInBtn" title="Zoom in" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+
+        <div class="svg-viewport" id="svgViewport">
+          <div class="schematic-tooltip" id="schematicTooltip" role="tooltip"></div>
+          <svg id="assemblySvg" viewBox="0 0 640 420" role="img" aria-label="Schematic of three vertical steel bars AB, CD, and EF supporting rigid beam ACE with applied downward load P and kinematic displacement profile A'C'E'">
+            <defs>
+              <linearGradient id="ceilingGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="28%" stop-color="#94a3b8" />
+                <stop offset="82%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+              <pattern id="ceilingHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+                <line x1="0" y1="0" x2="0" y2="12" stroke="#0f172a" stroke-width="1.35" opacity="0.32" />
+                <circle cx="4" cy="6" r="0.8" fill="#f8fafc" opacity="0.35" />
+                <circle cx="9" cy="2" r="0.7" fill="#0f172a" opacity="0.28" />
+              </pattern>
+
+              <linearGradient id="steelBarGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0b1d33" />
+                <stop offset="22%" stop-color="#3b82f6" />
+                <stop offset="44%" stop-color="#dbeafe" />
+                <stop offset="66%" stop-color="#1e56a0" />
+                <stop offset="100%" stop-color="#071324" />
+              </linearGradient>
+
+              <linearGradient id="bracketGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#94a3b8" />
+                <stop offset="45%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+
+              <linearGradient id="rigidBeamGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="16%" stop-color="#cbd5e1" />
+                <stop offset="32%" stop-color="#475569" />
+                <stop offset="82%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#0a192f" />
+              </linearGradient>
+
+              <radialGradient id="pinGrad" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#fef9c3" />
+                <stop offset="55%" stop-color="#facc15" />
+                <stop offset="100%" stop-color="#a16207" />
+              </radialGradient>
+
+              <linearGradient id="loadRedGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#991b1b" />
+                <stop offset="45%" stop-color="#ef4444" />
+                <stop offset="100%" stop-color="#7f1d1d" />
+              </linearGradient>
+
+              <linearGradient id="compatFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e56a0" stop-opacity="0.16" />
+                <stop offset="65%" stop-color="#60a5fa" stop-opacity="0.12" />
+                <stop offset="100%" stop-color="#facc15" stop-opacity="0.38" />
+              </linearGradient>
+
+              <filter id="dropShadow" x="-12%" y="-12%" width="124%" height="135%">
+                <feDropShadow dx="0" dy="3.5" stdDeviation="2.8" flood-color="#0a192f" flood-opacity="0.24" />
+              </filter>
+              <filter id="ceilingShadow" x="-4%" y="-10%" width="108%" height="160%">
+                <feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#0a192f" flood-opacity="0.22" />
+              </filter>
+              <filter id="pinShadow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#0a192f" flood-opacity="0.45" />
+              </filter>
+
+              <marker id="arrowLoad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626" />
+              </marker>
+              <marker id="arrowForceUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e56a0" />
+              </marker>
+              <marker id="arrowDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 2 L 10 5 L 0 8 z" fill="#334155" />
+              </marker>
+            </defs>
+
+            <g id="panZoomGroup">
+              <!-- LAYER 1: STRUCTURE & BARS -->
+              <g id="layer-structure">
+                <g filter="url(#ceilingShadow)">
+                  <rect x="65" y="16" width="490" height="16" rx="2" fill="url(#ceilingGrad)" stroke="#0f172a" stroke-width="1.2" />
+                  <rect x="65" y="16" width="490" height="16" rx="2" fill="url(#ceilingHatch)" />
+                  <line x1="66" y1="17.2" x2="554" y2="17.2" stroke="#f8fafc" stroke-width="1" opacity="0.65" />
+                  <rect x="112" y="31" width="22" height="3.5" rx="1" fill="#334155" />
+                  <rect x="289" y="31" width="22" height="3.5" rx="1" fill="#334155" />
+                  <rect x="466" y="31" width="22" height="3.5" rx="1" fill="#334155" />
+                </g>
+
+                <!-- Bar AB -->
+                <g id="el-bar-ab" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="barAB">
+                  <rect x="115" y="42" width="16" height="148" fill="transparent" />
+                  <polygon points="114,32 132,32 128,46 118,46" fill="url(#bracketGrad)" stroke="#0f172a" stroke-width="1" />
+                  <polygon points="118,176 128,176 132,190 114,190" fill="url(#bracketGrad)" stroke="#0f172a" stroke-width="1" />
+                  <rect id="barAbRect" x="119" y="45" width="8" height="132" fill="url(#steelBarGrad)" stroke="#0a192f" stroke-width="1" />
+                  <line x1="118" y1="53" x2="128" y2="53" stroke="#0f172a" stroke-width="0.8" opacity="0.45" />
+                  <line x1="118" y1="169" x2="128" y2="169" stroke="#0f172a" stroke-width="0.8" opacity="0.45" />
+                  <circle cx="123" cy="43" r="3" fill="url(#pinGrad)" stroke="#0a192f" stroke-width="1" filter="url(#pinShadow)" />
+                  <circle cx="123" cy="43" r="1" fill="#0a192f" opacity="0.65" />
+                  <circle cx="123" cy="179" r="3" fill="url(#pinGrad)" stroke="#0a192f" stroke-width="1" filter="url(#pinShadow)" />
+                  <circle cx="123" cy="179" r="1" fill="#0a192f" opacity="0.65" />
+                  <text x="108" y="47" text-anchor="end" font-size="12.5" font-weight="800" fill="#0a192f" class="svg-label-halo">B</text>
+                  <text x="108" y="183" text-anchor="end" font-size="12.5" font-weight="800" fill="#0a192f" class="svg-label-halo">A</text>
+                </g>
+
+                <!-- Bar CD -->
+                <g id="el-bar-cd" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="barCD">
+                  <rect x="292" y="42" width="16" height="148" fill="transparent" />
+                  <polygon points="291,32 309,32 305,46 295,46" fill="url(#bracketGrad)" stroke="#0f172a" stroke-width="1" />
+                  <polygon points="295,176 305,176 309,190 291,190" fill="url(#bracketGrad)" stroke="#0f172a" stroke-width="1" />
+                  <rect id="barCdRect" x="297" y="45" width="6" height="132" fill="url(#steelBarGrad)" stroke="#0a192f" stroke-width="1" />
+                  <line x1="296" y1="53" x2="304" y2="53" stroke="#0f172a" stroke-width="0.8" opacity="0.45" />
+                  <line x1="296" y1="169" x2="304" y2="169" stroke="#0f172a" stroke-width="0.8" opacity="0.45" />
+                  <circle cx="300" cy="43" r="3" fill="url(#pinGrad)" stroke="#0a192f" stroke-width="1" filter="url(#pinShadow)" />
+                  <circle cx="300" cy="43" r="1" fill="#0a192f" opacity="0.65" />
+                  <circle cx="300" cy="179" r="3" fill="url(#pinGrad)" stroke="#0a192f" stroke-width="1" filter="url(#pinShadow)" />
+                  <circle cx="300" cy="179" r="1" fill="#0a192f" opacity="0.65" />
+                  <text x="285" y="47" text-anchor="end" font-size="12.5" font-weight="800" fill="#0a192f" class="svg-label-halo">D</text>
+                  <text x="285" y="183" text-anchor="end" font-size="12.5" font-weight="800" fill="#0a192f" class="svg-label-halo">C</text>
+                </g>
+
+                <!-- Bar EF -->
+                <g id="el-bar-ef" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="barEF">
+                  <rect x="469" y="42" width="16" height="148" fill="transparent" />
+                  <polygon points="468,32 486,32 482,46 472,46" fill="url(#bracketGrad)" stroke="#0f172a" stroke-width="1" />
+                  <polygon points="472,176 482,176 486,190 468,190" fill="url(#bracketGrad)" stroke="#0f172a" stroke-width="1" />
+                  <rect id="barEfRect" x="473" y="45" width="8" height="132" fill="url(#steelBarGrad)" stroke="#0a192f" stroke-width="1" />
+                  <line x1="472" y1="53" x2="482" y2="53" stroke="#0f172a" stroke-width="0.8" opacity="0.45" />
+                  <line x1="472" y1="169" x2="482" y2="169" stroke="#0f172a" stroke-width="0.8" opacity="0.45" />
+                  <circle cx="477" cy="43" r="3" fill="url(#pinGrad)" stroke="#0a192f" stroke-width="1" filter="url(#pinShadow)" />
+                  <circle cx="477" cy="43" r="1" fill="#0a192f" opacity="0.65" />
+                  <circle cx="477" cy="179" r="3" fill="url(#pinGrad)" stroke="#0a192f" stroke-width="1" filter="url(#pinShadow)" />
+                  <circle cx="477" cy="179" r="1" fill="#0a192f" opacity="0.65" />
+                  <text x="462" y="47" text-anchor="end" font-size="12.5" font-weight="800" fill="#0a192f" class="svg-label-halo">F</text>
+                  <text x="462" y="183" text-anchor="end" font-size="12.5" font-weight="800" fill="#0a192f" class="svg-label-halo">E</text>
+                </g>
+
+                <!-- Rigid Horizontal Member ACE -->
+                <g id="el-rigid-beam" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="rigidBeam" filter="url(#dropShadow)">
+                  <rect x="98" y="190" width="404" height="22" rx="3" fill="url(#rigidBeamGrad)" stroke="#0a192f" stroke-width="1.4" />
+                  <line x1="100" y1="192.2" x2="500" y2="192.2" stroke="#f8fafc" stroke-width="1.2" opacity="0.72" />
+                  <line x1="100" y1="210.4" x2="500" y2="210.4" stroke="#020617" stroke-width="1" opacity="0.55" />
+                  <circle cx="107" cy="201" r="2.2" fill="#94a3b8" stroke="#0a192f" stroke-width="0.7" />
+                  <circle cx="123" cy="201" r="2.2" fill="#94a3b8" stroke="#0a192f" stroke-width="0.7" />
+                  <circle cx="300" cy="201" r="2.2" fill="#94a3b8" stroke="#0a192f" stroke-width="0.7" />
+                  <circle cx="477" cy="201" r="2.2" fill="#94a3b8" stroke="#0a192f" stroke-width="0.7" />
+                  <text x="494" y="205" text-anchor="end" font-size="10.5" font-weight="800" fill="#facc15" letter-spacing="0.06em">RIGID MEMBER ACE</text>
+                </g>
+              </g>
+
+              <!-- LAYER 2: APPLIED LOAD & BAR FORCE ARROWS -->
+              <g id="layer-loads">
+                <g id="forceTagA">
+                  <line id="forceArrowA" x1="138" y1="126" x2="138" y2="88" stroke="#1e56a0" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowForceUp)" />
+                  <text id="forceLabelA" x="145" y="110" font-size="11.5" font-weight="800" fill="#1e56a0" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan dy="3" font-size="8.5" class="svg-var">A</tspan><tspan dy="-3"> = 9.52 kN</tspan></text>
+                </g>
+                <g id="forceTagC">
+                  <line id="forceArrowC" x1="315" y1="126" x2="315" y2="88" stroke="#1e56a0" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowForceUp)" />
+                  <text id="forceLabelC" x="322" y="110" font-size="11.5" font-weight="800" fill="#1e56a0" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan dy="3" font-size="8.5" class="svg-var">C</tspan><tspan dy="-3"> = 3.46 kN</tspan></text>
+                </g>
+                <g id="forceTagE">
+                  <line id="forceArrowE" x1="492" y1="126" x2="492" y2="88" stroke="#1e56a0" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowForceUp)" />
+                  <text id="forceLabelE" x="499" y="110" font-size="11.5" font-weight="800" fill="#1e56a0" class="svg-label-halo"><tspan class="svg-var">F</tspan><tspan dy="3" font-size="8.5" class="svg-var">E</tspan><tspan dy="-3"> = 2.02 kN</tspan></text>
+                </g>
+
+                <!-- Applied Load P Group -->
+                <g id="el-load-p" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="loadP" transform="translate(211.5, 212)" filter="url(#dropShadow)">
+                  <rect x="-24" y="0" width="48" height="72" fill="transparent" />
+                  <polygon points="-7,0 7,0 4,11 -4,11" fill="url(#bracketGrad)" stroke="#0f172a" stroke-width="1" />
+                  <circle cx="0" cy="8" r="2.4" fill="url(#pinGrad)" stroke="#0a192f" stroke-width="0.9" />
+                  <ellipse cx="0" cy="16" rx="3.3" ry="5.2" fill="none" stroke="#1e293b" stroke-width="2" />
+                  <ellipse cx="0" cy="23" rx="3.3" ry="5.2" fill="none" stroke="#1e293b" stroke-width="2" />
+                  <line id="loadArrowLine" x1="0" y1="28" x2="0" y2="66" stroke="url(#loadRedGrad)" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrowLoad)" />
+                  <text id="loadPLabel" x="10" y="55" font-size="12.5" font-weight="800" fill="#dc2626" class="svg-label-halo"><tspan class="svg-var">P</tspan> = 15.00 kN</text>
+                </g>
+              </g>
+
+              <!-- LAYER 3: DIMENSIONS & KINEMATIC COMPATIBILITY -->
+              <g id="layer-compat">
+                <line x1="492" y1="43" x2="548" y2="43" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
+                <line x1="492" y1="179" x2="548" y2="179" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
+                <line x1="538" y1="46" x2="538" y2="176" stroke="#334155" stroke-width="1.2" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
+                <text id="dimLLabel" x="546" y="115" font-size="11.5" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">L</tspan> = 0.50 m</text>
+
+                <line x1="123" y1="216" x2="123" y2="294" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
+                <line id="loadGuideLine" x1="211.5" y1="282" x2="211.5" y2="294" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2" />
+                <line x1="300" y1="216" x2="300" y2="294" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
+                <line x1="477" y1="216" x2="477" y2="294" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
+
+                <line id="dimLeftSeg" x1="126" y1="288" x2="208.5" y2="288" stroke="#334155" stroke-width="1.2" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
+                <text id="dimLeftLabel" x="167" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" class="svg-label-halo">0.20 m</text>
+
+                <line id="dimOffsetSeg" x1="214.5" y1="288" x2="297" y2="288" stroke="#dc2626" stroke-width="1.3" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
+                <text id="dimOffsetLabel" x="256" y="303" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626" class="svg-label-halo"><tspan class="svg-var">a</tspan> = 0.20 m</text>
+
+                <line id="dimRightSeg" x1="303" y1="288" x2="474" y2="288" stroke="#334155" stroke-width="1.2" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
+                <text id="dimRightLabel" x="388.5" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan class="svg-var">s</tspan> = 0.40 m</text>
+
+                <g id="el-compat-diagram" class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-key="compatProfile">
+                  <rect x="108" y="318" width="386" height="88" fill="transparent" />
+                  <text x="123" y="326" font-size="10.5" font-weight="800" fill="#1e56a0" letter-spacing="0.04em">EXAGGERATED RIGID-BODY DISPLACEMENT PROFILE (A'C'E')</text>
+                  <polygon id="compatPoly" points="123,336 477,336 477,348 123,392" fill="url(#compatFill)" />
+                  <line x1="123" y1="336" x2="477" y2="336" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="6,3" opacity="0.7" />
+                  <line id="deformedLine" x1="123" y1="392" x2="477" y2="348" stroke="#1e56a0" stroke-width="2.6" stroke-linecap="round" filter="url(#dropShadow)" />
+                  <line id="deltaLineA" x1="123" y1="336" x2="123" y2="392" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2" />
+                  <line id="deltaLineC" x1="300" y1="336" x2="300" y2="370" stroke="#1e56a0" stroke-width="1.8" stroke-dasharray="3,2" />
+                  <line id="deltaLineE" x1="477" y1="336" x2="477" y2="348" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="3,2" />
+                  <circle cx="123" cy="336" r="2.8" fill="#0f172a" />
+                  <circle cx="300" cy="336" r="2.8" fill="#0f172a" />
+                  <circle cx="477" cy="336" r="2.8" fill="#0f172a" />
+                  <circle id="nodeAp" cx="123" cy="392" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" />
+                  <circle id="nodeCp" cx="300" cy="370" r="3.6" fill="#1e56a0" stroke="#ffffff" stroke-width="1.2" />
+                  <circle id="nodeEp" cx="477" cy="348" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.2" />
+                  <text id="labelDeltaA" x="116" y="372" text-anchor="end" font-size="11" font-weight="800" fill="#dc2626" class="svg-label-halo"><tspan class="svg-var">&delta;</tspan><tspan dy="3" font-size="8.5" class="svg-var">A</tspan><tspan dy="-3"> = 0.476 mm</tspan></text>
+                  <text id="labelDeltaC" x="307" y="362" font-size="11" font-weight="800" fill="#1e56a0" class="svg-label-halo"><tspan class="svg-var">&delta;</tspan><tspan dy="3" font-size="8.5" class="svg-var">C</tspan><tspan dy="-3"> = 0.288 mm</tspan></text>
+                  <text id="labelDeltaE" x="484" y="347" font-size="11" font-weight="800" fill="#0f766e" class="svg-label-halo"><tspan class="svg-var">&delta;</tspan><tspan dy="3" font-size="8.5" class="svg-var">E</tspan><tspan dy="-3"> = 0.101 mm</tspan></text>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="schematic-callout" id="schematicCallout" role="status" aria-live="polite">
+          Equilibrium &amp; Compatibility Ready: $F_A = 9.52\text{ kN}$, $F_C = 3.46\text{ kN}$, $F_E = 2.02\text{ kN}$ ($\Sigma F = 15.00\text{ kN}$).
+        </div>
+        <p class="diagram-caption">
+          Upper: Elevation of overhead support, bars $AB$, $CD$, and $EF$, and rigid beam $ACE$. Lower: Linear elongation profile ($\delta_C = \frac{1}{2}\delta_A + \frac{1}{2}\delta_E$).
+        </p>
+      </section>
+
+      <!-- RIGHT: CONTROLS PANEL -->
+      <section class="card controls-panel" aria-label="Problem Parameters and Presets">
+        <div class="section-kicker">Scenario Presets</div>
+        <div class="preset-row" role="group" aria-label="Parameter presets">
+          <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">Default ($15\text{ kN}$)</button>
+          <button type="button" class="preset-btn" aria-pressed="false" data-preset="symmetric">Symmetric ($a = 0\text{ m}$)</button>
+          <button type="button" class="preset-btn" aria-pressed="false" data-preset="heavy">Heavy Load ($24\text{ kN}$)</button>
+        </div>
+
+        <div class="section-kicker">Editable Parameters</div>
+        <div class="inputs-grid">
+          <div class="field">
+            <label for="inputP">Load $P$</label>
+            <div class="input-box">
+              <input type="number" id="inputP" step="0.5" min="-200" max="200" value="15" />
+              <span class="unit-tag">$\text{kN}$</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inputOffset">Offset Left of $C$ ($a$)</label>
+            <div class="input-box">
+              <input type="number" id="inputOffset" step="0.02" min="-0.38" max="0.38" value="0.20" />
+              <span class="unit-tag">$\text{m}$</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inputSpan">Spacing $s$</label>
+            <div class="input-box">
+              <input type="number" id="inputSpan" step="0.05" min="0.1" max="5.0" value="0.40" />
+              <span class="unit-tag">$\text{m}$</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inputAreaOuter">Outer Area $A_{AB} = A_{EF}$</label>
+            <div class="input-box">
+              <input type="number" id="inputAreaOuter" step="5" min="5" max="2000" value="50" />
+              <span class="unit-tag">$\text{mm}^2$</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inputAreaCenter">Center Area $A_{CD}$</label>
+            <div class="input-box">
+              <input type="number" id="inputAreaCenter" step="5" min="5" max="2000" value="30" />
+              <span class="unit-tag">$\text{mm}^2$</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inputLength">Length $L$ ($E_{\text{st}} = 200\text{ GPa}$)</label>
+            <div class="input-box">
+              <input type="number" id="inputLength" step="0.05" min="0.1" max="10" value="0.50" />
+              <span class="unit-tag">$\text{m}$</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="validation-box" id="validationBox" role="alert"></div>
+
+        <div class="summary-callout" id="summaryCallout">
+          <strong>Governing Equations</strong>
+          1. Vertical Equilibrium: $F_A + F_C + F_E = P$<br />
+          2. Moment about $C$: $(F_E - F_A)\,s + P\,a = 0$<br />
+          3. Compatibility: $\delta_C = \tfrac{1}{2}(\delta_A + \delta_E)$, $\delta = \dfrac{F L}{A E_{\text{st}}}$
+        </div>
+      </section>
+    </div>
+
+    <!-- LOWER RESULTS PANEL -->
+    <section class="card results-panel" aria-labelledby="resultsHeading">
+      <div class="results-header">
+        <h3 id="resultsHeading">Step-by-Step Equilibrium &amp; Compatibility Solution</h3>
+        <span class="convention-tag" id="stiffnessRatioTag">Area Ratio $A_{CD}/A_{\text{outer}} = 0.600$</span>
+      </div>
+
+      <div class="steps-list" id="stepsList"></div>
+
+      <div class="final-grid" id="finalGrid" aria-label="Final Calculated Bar Forces">
+        <div class="result-box">
+          <div class="result-label">Outer Bar $AB$ Force ($F_A$)</div>
+          <div class="result-value" id="resFA">$9.52\text{ kN}$</div>
+          <div class="result-sub" id="resFASub">Tension &bull; $\delta_A = 0.476\text{ mm}$</div>
+        </div>
+
+        <div class="result-box">
+          <div class="result-label">Center Bar $CD$ Force ($F_C$)</div>
+          <div class="result-value" id="resFC">$3.46\text{ kN}$</div>
+          <div class="result-sub" id="resFCSub">Tension &bull; $\delta_C = 0.288\text{ mm}$</div>
+        </div>
+
+        <div class="result-box">
+          <div class="result-label">Outer Bar $EF$ Force ($F_E$)</div>
+          <div class="result-value" id="resFE">$2.02\text{ kN}$</div>
+          <div class="result-sub" id="resFESub">Tension &bull; $\delta_E = 0.101\text{ mm}$</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      ENGR. JMD &mdash; Civil Engineering Learning Hub &bull; Mechanics of Materials Solver
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const EPS = 1e-9;
+      const E_STEEL_GPA = 200; // A992 Steel Elastic Modulus = 200 GPa = 200 kN/mm^2
+      const SVG_NS = "http://www.w3.org/2000/svg";
+
+      const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
+      const fmt2 = (v) => cleanZero(v).toFixed(2);
+      const fmt3 = (v) => cleanZero(v).toFixed(3);
+      const forceSense = (f) => {
+        if (Math.abs(f) < 1e-6) return "Zero Force";
+        return f > 0 ? "Tension" : "Compression";
+      };
+
+      const PRESETS = {
+        default: { P: 15, a: 0.20, s: 0.40, A_out: 50, A_mid: 30, L: 0.50 },
+        symmetric: { P: 15, a: 0.00, s: 0.40, A_out: 50, A_mid: 30, L: 0.50 },
+        heavy: { P: 24, a: 0.25, s: 0.50, A_out: 60, A_mid: 40, L: 0.60 }
+      };
+
+      const byId = (id) => document.getElementById(id);
+
+      const dom = {
+        backButton: byId("backButton"),
+        presetBtns: Array.from(document.querySelectorAll(".preset-btn")),
+        inputP: byId("inputP"),
+        inputOffset: byId("inputOffset"),
+        inputSpan: byId("inputSpan"),
+        inputAreaOuter: byId("inputAreaOuter"),
+        inputAreaCenter: byId("inputAreaCenter"),
+        inputLength: byId("inputLength"),
+        validationBox: byId("validationBox"),
+        stepsList: byId("stepsList"),
+        stiffnessRatioTag: byId("stiffnessRatioTag"),
+        finalGrid: byId("finalGrid"),
+        resFA: byId("resFA"),
+        resFASub: byId("resFASub"),
+        resFC: byId("resFC"),
+        resFCSub: byId("resFCSub"),
+        resFE: byId("resFE"),
+        resFESub: byId("resFESub"),
+        schematicCallout: byId("schematicCallout"),
+        schematicTooltip: byId("schematicTooltip"),
+        svgViewport: byId("svgViewport"),
+        panZoomGroup: byId("panZoomGroup"),
+        resetSelectionBtn: byId("resetSelectionBtn"),
+        layerPills: Array.from(document.querySelectorAll(".layer-pill")),
+        zoomInBtn: byId("zoomInBtn"),
+        zoomOutBtn: byId("zoomOutBtn"),
+        zoomResetBtn: byId("zoomResetBtn"),
+        interactives: Array.from(document.querySelectorAll(".svg-interactive")),
+        svg: {
+          barAbRect: byId("barAbRect"),
+          barCdRect: byId("barCdRect"),
+          barEfRect: byId("barEfRect"),
+          forceArrowA: byId("forceArrowA"),
+          forceLabelA: byId("forceLabelA"),
+          forceArrowC: byId("forceArrowC"),
+          forceLabelC: byId("forceLabelC"),
+          forceArrowE: byId("forceArrowE"),
+          forceLabelE: byId("forceLabelE"),
+          loadGroup: byId("el-load-p"),
+          loadArrowLine: byId("loadArrowLine"),
+          loadPLabel: byId("loadPLabel"),
+          dimLLabel: byId("dimLLabel"),
+          loadGuideLine: byId("loadGuideLine"),
+          dimLeftSeg: byId("dimLeftSeg"),
+          dimLeftLabel: byId("dimLeftLabel"),
+          dimOffsetSeg: byId("dimOffsetSeg"),
+          dimOffsetLabel: byId("dimOffsetLabel"),
+          dimRightLabel: byId("dimRightLabel"),
+          compatPoly: byId("compatPoly"),
+          deformedLine: byId("deformedLine"),
+          deltaLineA: byId("deltaLineA"),
+          deltaLineC: byId("deltaLineC"),
+          deltaLineE: byId("deltaLineE"),
+          nodeAp: byId("nodeAp"),
+          nodeCp: byId("nodeCp"),
+          nodeEp: byId("nodeEp"),
+          labelDeltaA: byId("labelDeltaA"),
+          labelDeltaC: byId("labelDeltaC"),
+          labelDeltaE: byId("labelDeltaE")
+        }
+      };
+
+      const inputs = [
+        dom.inputP,
+        dom.inputOffset,
+        dom.inputSpan,
+        dom.inputAreaOuter,
+        dom.inputAreaCenter,
+        dom.inputLength
+      ];
+
+      let latestState = null;
+      let lockedKey = null;
+
+      // Smart Back Navigation
+      dom.backButton.addEventListener("click", () => {
+        if (document.referrer && document.referrer.startsWith(window.location.origin)) {
+          window.history.back();
+          return;
+        }
+        const fallback = window.location.pathname.includes("/solvers/")
+          ? "../index.html#view-calculators"
+          : "index.html#view-calculators";
+        window.location.href = fallback;
+      });
+
+      function renderMath(root = document.body) {
+        if (typeof window.renderMathInElement === "function") {
+          window.renderMathInElement(root, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false,
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"]
+          });
+        }
+      }
+
+      function clearPresetSelection() {
+        dom.presetBtns.forEach((btn) => {
+          btn.classList.remove("is-active");
+          btn.setAttribute("aria-pressed", "false");
+        });
+      }
+
+      function clearLockedElement() {
+        lockedKey = null;
+        dom.interactives.forEach((item) => {
+          item.classList.remove("is-active");
+          item.setAttribute("aria-pressed", "false");
+        });
+      }
+
+      function setSvgSubscriptLabel(el, sym, sub, rest, italicSub = true) {
+        el.textContent = "";
+        const tSym = document.createElementNS(SVG_NS, "tspan");
+        tSym.setAttribute("class", "svg-var");
+        tSym.textContent = sym;
+
+        const tSub = document.createElementNS(SVG_NS, "tspan");
+        tSub.setAttribute("dy", "3");
+        tSub.setAttribute("font-size", "8.5");
+        if (italicSub) tSub.setAttribute("class", "svg-var");
+        tSub.textContent = sub;
+
+        const tRest = document.createElementNS(SVG_NS, "tspan");
+        tRest.setAttribute("dy", "-3");
+        tRest.textContent = rest;
+
+        el.append(tSym, tSub, tRest);
+      }
+
+      function setSvgVarLabel(el, prefix, sym, rest) {
+        el.textContent = "";
+        if (prefix) el.append(document.createTextNode(prefix));
+        const tSym = document.createElementNS(SVG_NS, "tspan");
+        tSym.setAttribute("class", "svg-var");
+        tSym.textContent = sym;
+        el.append(tSym, document.createTextNode(rest));
+      }
+
+      function setDimSegmentVisibility(seg, label, visible) {
+        const display = visible ? "" : "none";
+        seg.style.display = display;
+        label.style.display = display;
+      }
+
+      function updateSchematic(state) {
+        const { P, a, s, A_out, A_mid, L, FA, FC, FE, dA, dC, dE } = state;
+        const { svg } = dom;
+
+        const wOut = Math.max(5, Math.min(14, 4 + Math.sqrt(A_out) * 0.6));
+        const wMid = Math.max(4, Math.min(13, 3.5 + Math.sqrt(A_mid) * 0.6));
+
+        svg.barAbRect.setAttribute("x", (123 - wOut / 2).toFixed(1));
+        svg.barAbRect.setAttribute("width", wOut.toFixed(1));
+        svg.barCdRect.setAttribute("x", (300 - wMid / 2).toFixed(1));
+        svg.barCdRect.setAttribute("width", wMid.toFixed(1));
+        svg.barEfRect.setAttribute("x", (477 - wOut / 2).toFixed(1));
+        svg.barEfRect.setAttribute("width", wOut.toFixed(1));
+
+        const updateForceArrow = (arrow, label, val, sub) => {
+          arrow.setAttribute("y1", val >= 0 ? "126" : "88");
+          arrow.setAttribute("y2", val >= 0 ? "88" : "126");
+          setSvgSubscriptLabel(label, "F", sub, ` = ${fmt2(val)} kN`, true);
+        };
+
+        updateForceArrow(svg.forceArrowA, svg.forceLabelA, FA, "A");
+        updateForceArrow(svg.forceArrowC, svg.forceLabelC, FC, "C");
+        updateForceArrow(svg.forceArrowE, svg.forceLabelE, FE, "E");
+
+        const loadX = 300 - a * (177 / s);
+        svg.loadGroup.setAttribute("transform", `translate(${loadX.toFixed(1)}, 212)`);
+        svg.loadArrowLine.setAttribute("y1", P >= 0 ? "28" : "66");
+        svg.loadArrowLine.setAttribute("y2", P >= 0 ? "66" : "28");
+        setSvgVarLabel(svg.loadPLabel, "", "P", ` = ${fmt2(P)} kN`);
+
+        setSvgVarLabel(svg.dimLLabel, "", "L", ` = ${fmt2(L)} m`);
+        setSvgVarLabel(svg.dimRightLabel, "", "s", ` = ${fmt2(s)} m`);
+        svg.loadGuideLine.setAttribute("x1", loadX.toFixed(1));
+        svg.loadGuideLine.setAttribute("x2", loadX.toFixed(1));
+
+        if (a > 0.005) {
+          const leftEnd = loadX - 3;
+          const rightStart = loadX + 3;
+          const showLeft = leftEnd - 126 >= 8;
+          const showRight = 297 - rightStart >= 8;
+
+          setDimSegmentVisibility(svg.dimLeftSeg, svg.dimLeftLabel, showLeft);
+          setDimSegmentVisibility(svg.dimOffsetSeg, svg.dimOffsetLabel, showRight);
+
+          if (showLeft) {
+            svg.dimLeftSeg.setAttribute("x1", "126");
+            svg.dimLeftSeg.setAttribute("x2", leftEnd.toFixed(1));
+            svg.dimLeftLabel.setAttribute("x", ((123 + loadX) / 2).toFixed(1));
+            svg.dimLeftLabel.textContent = `${fmt2(s - a)} m`;
+          }
+          if (showRight) {
+            svg.dimOffsetSeg.setAttribute("x1", rightStart.toFixed(1));
+            svg.dimOffsetSeg.setAttribute("x2", "297");
+            svg.dimOffsetLabel.setAttribute("x", ((loadX + 300) / 2).toFixed(1));
+            setSvgVarLabel(svg.dimOffsetLabel, "", "a", ` = ${fmt2(a)} m`);
+          }
+        } else {
+          setDimSegmentVisibility(svg.dimLeftSeg, svg.dimLeftLabel, true);
+          svg.dimLeftSeg.setAttribute("x1", "126");
+          svg.dimLeftSeg.setAttribute("x2", "297");
+          svg.dimLeftLabel.setAttribute("x", "211.5");
+          setSvgVarLabel(svg.dimLeftLabel, "", "s", ` = ${fmt2(s)} m`);
+
+          const rightEnd = loadX - 3;
+          const showRight = a < -0.005 && rightEnd - 303 >= 8;
+          setDimSegmentVisibility(svg.dimOffsetSeg, svg.dimOffsetLabel, showRight);
+          if (showRight) {
+            svg.dimOffsetSeg.setAttribute("x1", "303");
+            svg.dimOffsetSeg.setAttribute("x2", rightEnd.toFixed(1));
+            svg.dimOffsetLabel.setAttribute("x", ((300 + loadX) / 2).toFixed(1));
+            setSvgVarLabel(svg.dimOffsetLabel, "|", "a", `| = ${fmt2(Math.abs(a))} m`);
+          }
+        }
+
+        // Compatibility Diagram Scaling
+        const maxAbsDelta = Math.max(Math.abs(dA), Math.abs(dC), Math.abs(dE), 1e-6);
+        const scaleY = 48 / maxAbsDelta;
+        const yRef = 336;
+        const clampY = (y) => Math.max(318, Math.min(404, y));
+
+        const yA = clampY(yRef + dA * scaleY);
+        const yC = clampY(yRef + dC * scaleY);
+        const yE = clampY(yRef + dE * scaleY);
+
+        svg.compatPoly.setAttribute("points", `123,${yRef} 477,${yRef} 477,${yE.toFixed(1)} 123,${yA.toFixed(1)}`);
+        svg.deformedLine.setAttribute("y1", yA.toFixed(1));
+        svg.deformedLine.setAttribute("y2", yE.toFixed(1));
+
+        svg.deltaLineA.setAttribute("y2", yA.toFixed(1));
+        svg.deltaLineC.setAttribute("y2", yC.toFixed(1));
+        svg.deltaLineE.setAttribute("y2", yE.toFixed(1));
+
+        svg.nodeAp.setAttribute("cy", yA.toFixed(1));
+        svg.nodeCp.setAttribute("cy", yC.toFixed(1));
+        svg.nodeEp.setAttribute("cy", yE.toFixed(1));
+
+        const clampLabelY = (y) => Math.min(406, Math.max(332, (yRef + y) / 2 + 4)).toFixed(1);
+        svg.labelDeltaA.setAttribute("y", clampLabelY(yA));
+        svg.labelDeltaC.setAttribute("y", clampLabelY(yC));
+        svg.labelDeltaE.setAttribute("y", clampLabelY(yE));
+
+        setSvgSubscriptLabel(svg.labelDeltaA, "\u03b4", "A", ` = ${fmt3(dA)} mm`, true);
+        setSvgSubscriptLabel(svg.labelDeltaC, "\u03b4", "C", ` = ${fmt3(dC)} mm`, true);
+        setSvgSubscriptLabel(svg.labelDeltaE, "\u03b4", "E", ` = ${fmt3(dE)} mm`, true);
+      }
+
+      function getElementInfo(key) {
+        if (!latestState) {
+          return {
+            title: "System Element",
+            html: "Enter valid inputs to view forces and elongations."
+          };
+        }
+        const { P, a, s, A_out, A_mid, L, FA, FC, FE, dA, dC, dE } = latestState;
+        const sigmaA = (FA * 1000) / A_out;
+        const sigmaC = (FC * 1000) / A_mid;
+        const sigmaE = (FE * 1000) / A_out;
+
+        let loadDesc;
+        if (Math.abs(a) < 1e-6) {
+          loadDesc = "centered under pin $C$ (symmetric).";
+        } else if (a > 0) {
+          loadDesc = `$${fmt2(a)}\\text{ m}$ left of $C$ (shifts load toward $AB$).`;
+        } else {
+          loadDesc = `$${fmt2(Math.abs(a))}\\text{ m}$ right of $C$ (shifts load toward $EF$).`;
+        }
+
+        const map = {
+          barAB: {
+            title: "Bar AB (Left Outer)",
+            html: `$A = ${fmt2(A_out)}\\text{ mm}^2$, $L = ${fmt2(L)}\\text{ m}$ &bull; $F_A = ${fmt2(FA)}\\text{ kN}$ (${forceSense(FA)}) &bull; $\\sigma_A = ${fmt2(sigmaA)}\\text{ MPa}$ &bull; $\\delta_A = ${fmt3(dA)}\\text{ mm}$`
+          },
+          barCD: {
+            title: "Bar CD (Center)",
+            html: `$A = ${fmt2(A_mid)}\\text{ mm}^2$, $L = ${fmt2(L)}\\text{ m}$ &bull; $F_C = ${fmt2(FC)}\\text{ kN}$ (${forceSense(FC)}) &bull; $\\sigma_C = ${fmt2(sigmaC)}\\text{ MPa}$ &bull; $\\delta_C = ${fmt3(dC)}\\text{ mm}$`
+          },
+          barEF: {
+            title: "Bar EF (Right Outer)",
+            html: `$A = ${fmt2(A_out)}\\text{ mm}^2$, $L = ${fmt2(L)}\\text{ m}$ &bull; $F_E = ${fmt2(FE)}\\text{ kN}$ (${forceSense(FE)}) &bull; $\\sigma_E = ${fmt2(sigmaE)}\\text{ MPa}$ &bull; $\\delta_E = ${fmt3(dE)}\\text{ mm}$`
+          },
+          rigidBeam: {
+            title: "Rigid Member ACE",
+            html: `Span $2s = ${fmt2(2 * s)}\\text{ m}$. Stays straight under load: $\\delta_C = 0.5(\\delta_A + \\delta_E)$.`
+          },
+          loadP: {
+            title: "Applied Load P",
+            html: `$P = ${fmt2(P)}\\text{ kN}$, ${loadDesc}`
+          },
+          compatProfile: {
+            title: "Compatibility Profile A'C'E'",
+            html: `$\\delta_A = ${fmt3(dA)}\\text{ mm}$, $\\delta_C = ${fmt3(dC)}\\text{ mm}$, $\\delta_E = ${fmt3(dE)}\\text{ mm}$ &bull; Check: $0.5(\\delta_A + \\delta_E) = ${fmt3(0.5 * (dA + dE))}\\text{ mm}$.`
+          }
+        };
+        return map[key] || { title: "Assembly", html: "" };
+      }
+
+      function refreshCallout() {
+        if (!latestState) {
+          dom.schematicCallout.textContent = "Enter positive lengths, spans, and areas to compute results.";
+          return;
+        }
+        if (lockedKey) {
+          const info = getElementInfo(lockedKey);
+          dom.schematicCallout.innerHTML = `${info.title}: ${info.html}`;
+        } else {
+          const { P, FA, FC, FE } = latestState;
+          dom.schematicCallout.innerHTML = `Equilibrium &amp; Compatibility: $F_A = ${fmt2(FA)}\\text{ kN}$, $F_C = ${fmt2(FC)}\\text{ kN}$, $F_E = ${fmt2(FE)}\\text{ kN}$ ($\\Sigma F = ${fmt2(FA + FC + FE)}\\text{ kN}$ vs. $P = ${fmt2(P)}\\text{ kN}$).`;
+        }
+        renderMath(dom.schematicCallout);
+      }
+
+      function showInvalid(msg) {
+        latestState = null;
+        dom.validationBox.textContent = msg;
+        dom.validationBox.classList.add("is-visible");
+        dom.stepsList.innerHTML = "";
+        dom.stiffnessRatioTag.textContent = "Area Ratio —";
+        dom.resFA.textContent = "—";
+        dom.resFC.textContent = "—";
+        dom.resFE.textContent = "—";
+        dom.resFASub.textContent = "Invalid input";
+        dom.resFCSub.textContent = "Invalid input";
+        dom.resFESub.textContent = "Invalid input";
+        refreshCallout();
+      }
+
+      function solve() {
+        const P = parseFloat(dom.inputP.value);
+        const a = parseFloat(dom.inputOffset.value);
+        const s = parseFloat(dom.inputSpan.value);
+        const A_out = parseFloat(dom.inputAreaOuter.value);
+        const A_mid = parseFloat(dom.inputAreaCenter.value);
+        const L = parseFloat(dom.inputLength.value);
+
+        if (![P, a, s, A_out, A_mid, L].every(Number.isFinite)) {
+          return showInvalid("Enter valid finite numbers in every input field.");
+        }
+        if (s <= 0) {
+          return showInvalid("Spacing s must be greater than 0 m.");
+        }
+        if (Math.abs(a) > s) {
+          return showInvalid(`Offset |a| (${Math.abs(a).toFixed(2)} m) cannot exceed spacing s (${s.toFixed(2)} m).`);
+        }
+        if (A_out <= 0 || A_mid <= 0) {
+          return showInvalid("Cross-sectional areas A_AB, A_EF, and A_CD must be greater than 0 mm².");
+        }
+        if (L <= 0) {
+          return showInvalid("Bar length L must be greater than 0 m.");
+        }
+
+        dom.validationBox.classList.remove("is-visible");
+        dom.validationBox.textContent = "";
+
+        const alpha = A_mid / (2 * A_out);
+        const sumOuter = cleanZero(P / (1 + alpha));
+        const FC = cleanZero(alpha * sumOuter);
+        const diffOuter = cleanZero(P * (a / s));
+        const FA = cleanZero(0.5 * (sumOuter + diffOuter));
+        const FE = cleanZero(0.5 * (sumOuter - diffOuter));
+
+        const dA = cleanZero((FA * L * 1000) / (A_out * E_STEEL_GPA));
+        const dC = cleanZero((FC * L * 1000) / (A_mid * E_STEEL_GPA));
+        const dE = cleanZero((FE * L * 1000) / (A_out * E_STEEL_GPA));
+
+        const sumFyCheck = cleanZero(FA + FC + FE - P);
+        const sumMcCheck = cleanZero(-FA * s + P * a + FE * s);
+
+        latestState = { P, a, s, A_out, A_mid, L, alpha, sumOuter, diffOuter, FA, FC, FE, dA, dC, dE };
+
+        dom.stiffnessRatioTag.innerHTML = String.raw`Area Ratio $A_{CD}/A_{\text{outer}} = ${(A_mid / A_out).toFixed(3)}$`;
+        dom.resFA.innerHTML = String.raw`$${fmt2(FA)}\text{ kN}$`;
+        dom.resFASub.innerHTML = String.raw`${forceSense(FA)} &bull; $\delta_A = ${fmt3(dA)}\text{ mm}$`;
+        dom.resFC.innerHTML = String.raw`$${fmt2(FC)}\text{ kN}$`;
+        dom.resFCSub.innerHTML = String.raw`${forceSense(FC)} &bull; $\delta_C = ${fmt3(dC)}\text{ mm}$`;
+        dom.resFE.innerHTML = String.raw`$${fmt2(FE)}\text{ kN}$`;
+        dom.resFESub.innerHTML = String.raw`${forceSense(FE)} &bull; $\delta_E = ${fmt3(dE)}\text{ mm}$`;
+
+        const momentTermText = a >= 0
+          ? String.raw`-F_A(${fmt2(s)}\text{ m}) + (${fmt2(P)}\text{ kN})(${fmt2(a)}\text{ m}) + F_E(${fmt2(s)}\text{ m}) = 0`
+          : String.raw`-F_A(${fmt2(s)}\text{ m}) - (${fmt2(P)}\text{ kN})(${fmt2(Math.abs(a))}\text{ m}) + F_E(${fmt2(s)}\text{ m}) = 0`;
+
+        dom.stepsList.innerHTML = String.raw`
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--blue">Step 1</span>
+              <h4 class="step-title">Given Data &amp; Axial Rigidity</h4>
+            </div>
+            <div class="step-body">
+              <p>A992 steel bars ($E_{\text{st}} = 200\text{ GPa} = 200\text{ kN/mm}^2$), length $L = ${fmt2(L)}\text{ m} = ${(L * 1000).toFixed(0)}\text{ mm}$:</p>
+              <p>$$A_{AB} = A_{EF} = ${fmt2(A_out)}\text{ mm}^2, \qquad A_{CD} = ${fmt2(A_mid)}\text{ mm}^2, \qquad P = ${fmt2(P)}\text{ kN}, \qquad a = ${fmt2(a)}\text{ m}, \qquad s = ${fmt2(s)}\text{ m}$$</p>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--yellow">Step 2</span>
+              <h4 class="step-title">Static Equilibrium (FBD of Rigid Member $ACE$)</h4>
+            </div>
+            <div class="step-body">
+              <p>Three unknown forces ($F_A, F_C, F_E$) with two equilibrium equations ($1^\circ$ indeterminate):</p>
+              <p>$$+\uparrow \Sigma F_y = 0: \quad F_A + F_C + F_E - ${fmt2(P)}\text{ kN} = 0 \implies F_A + F_C + F_E = ${fmt2(P)}\text{ kN} \qquad (1)$$</p>
+              <p>$$\curvearrowleft +\Sigma M_C = 0: \quad ${momentTermText} \implies F_A - F_E = ${fmt2(diffOuter)}\text{ kN} \qquad (2)$$</p>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--blue">Step 3</span>
+              <h4 class="step-title">Compatibility &amp; Force-Elongation Relation</h4>
+            </div>
+            <div class="step-body">
+              <p>Collinear points $A'C'E'$ over span $2s = ${fmt2(2 * s)}\text{ m}$ give linear compatibility by similar triangles:</p>
+              <p>$$\frac{\delta_A - \delta_E}{${fmt2(2 * s)}\text{ m}} = \frac{\delta_C - \delta_E}{${fmt2(s)}\text{ m}} \implies \delta_C = \frac{1}{2}\delta_A + \frac{1}{2}\delta_E$$</p>
+              <p>Using Hooke's law $\delta = \dfrac{F L}{A E_{\text{st}}}$ with common $L$ and $E_{\text{st}}$:</p>
+              <p>$$\frac{F_C}{${fmt2(A_mid)}\text{ mm}^2} = \frac{1}{2}\left[\frac{F_A}{${fmt2(A_out)}\text{ mm}^2} + \frac{F_E}{${fmt2(A_out)}\text{ mm}^2}\right] \implies F_C = ${fmt3(alpha)}(F_A + F_E) \qquad (3)$$</p>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--yellow">Step 4</span>
+              <h4 class="step-title">Simultaneous Solution &amp; Checks</h4>
+            </div>
+            <div class="step-body">
+              <p>Substitute Eq. (3) into Eq. (1): $(1 + ${fmt3(alpha)})(F_A + F_E) = ${fmt2(P)}\text{ kN} \implies F_A + F_E = ${fmt2(sumOuter)}\text{ kN}$. Combine with Eq. (2):</p>
+              <p>$$F_A = ${fmt2(FA)}\text{ kN}\;(\text{${forceSense(FA)}}), \qquad F_C = ${fmt2(FC)}\text{ kN}\;(\text{${forceSense(FC)}}), \qquad F_E = ${fmt2(FE)}\text{ kN}\;(\text{${forceSense(FE)}})$$</p>
+              <p><strong>Checks:</strong> $\Sigma F_y = ${fmt2(FA)} + ${fmt2(FC)} + ${fmt2(FE)} - ${fmt2(P)} = ${fmt3(sumFyCheck)}\text{ kN}$, $\;\Sigma M_C = ${fmt3(sumMcCheck)}\text{ kN}\cdot\text{m}$, and $\delta_C = ${fmt3(dC)}\text{ mm} = \tfrac{1}{2}(${fmt3(dA)} + ${fmt3(dE)})\text{ mm}$.</p>
+            </div>
+          </article>
+        `;
+
+        updateSchematic(latestState);
+        refreshCallout();
+        renderMath(dom.stepsList);
+        renderMath(dom.stiffnessRatioTag);
+        renderMath(dom.finalGrid);
+      }
+
+      // Preset Handling
+      dom.presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+
+          clearPresetSelection();
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-pressed", "true");
+
+          dom.inputP.value = p.P;
+          dom.inputOffset.value = p.a;
+          dom.inputSpan.value = p.s;
+          dom.inputAreaOuter.value = p.A_out;
+          dom.inputAreaCenter.value = p.A_mid;
+          dom.inputLength.value = p.L;
+
+          solve();
+        });
+      });
+
+      inputs.forEach((input) => {
+        const handleInput = () => {
+          clearPresetSelection();
+          solve();
+        };
+        input.addEventListener("input", handleInput);
+        input.addEventListener("change", handleInput);
+      });
+
+      // Layer Toggles
+      dom.layerPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const layerEl = byId(pill.dataset.layer);
+          if (!layerEl) return;
+
+          const nextState = pill.getAttribute("aria-pressed") !== "true";
+          pill.setAttribute("aria-pressed", String(nextState));
+          layerEl.classList.toggle("layer-hidden", !nextState);
+          hideTooltip();
+
+          if (!nextState && lockedKey) {
+            const activeEl = dom.interactives.find((el) => el.dataset.key === lockedKey);
+            if (activeEl && layerEl.contains(activeEl)) {
+              clearLockedElement();
+              refreshCallout();
+            }
+          }
+        });
+      });
+
+      // Interactive SVG Selection & Tooltips
+      function positionTooltip(clientX, clientY) {
+        const rect = dom.svgViewport.getBoundingClientRect();
+        const tt = dom.schematicTooltip;
+        const left = Math.max(8, Math.min(clientX - rect.left + 12, rect.width - tt.offsetWidth - 8));
+        const top = Math.max(8, Math.min(clientY - rect.top + 12, rect.height - tt.offsetHeight - 8));
+        tt.style.left = `${left}px`;
+        tt.style.top = `${top}px`;
+      }
+
+      function showTooltipFor(el, clientX, clientY) {
+        const info = getElementInfo(el.dataset.key);
+        dom.schematicTooltip.innerHTML = `<strong>${info.title}</strong><br>${info.html}`;
+        renderMath(dom.schematicTooltip);
+        dom.schematicTooltip.classList.add("visible");
+        positionTooltip(clientX, clientY);
+      }
+
+      function hideTooltip() {
+        dom.schematicTooltip.classList.remove("visible");
+      }
+
+      function toggleLockElement(el) {
+        const key = el.dataset.key;
+        const isSame = lockedKey === key;
+        clearLockedElement();
+        if (!isSame) {
+          lockedKey = key;
+          el.classList.add("is-active");
+          el.setAttribute("aria-pressed", "true");
+        }
+        refreshCallout();
+      }
+
+      dom.interactives.forEach((el) => {
+        el.addEventListener("pointerenter", (e) => {
+          if (!isPanning) showTooltipFor(el, e.clientX, e.clientY);
+        });
+        el.addEventListener("pointermove", (e) => {
+          if (!isPanning && dom.schematicTooltip.classList.contains("visible")) {
+            positionTooltip(e.clientX, e.clientY);
+          }
+        });
+        el.addEventListener("pointerleave", hideTooltip);
+        el.addEventListener("focus", () => {
+          const box = el.getBoundingClientRect();
+          showTooltipFor(el, box.left + box.width / 2, box.top + box.height / 2);
+        });
+        el.addEventListener("blur", hideTooltip);
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleLockElement(el);
+        });
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleLockElement(el);
+          }
+        });
+      });
+
+      dom.resetSelectionBtn.addEventListener("click", () => {
+        clearLockedElement();
+        hideTooltip();
+        refreshCallout();
+      });
+
+      // Zoom & Pan Engine
+      let scale = 1;
+      let panX = 0;
+      let panY = 0;
+      let isPanning = false;
+      let startPanX = 0;
+      let startPanY = 0;
+
+      function applyTransform() {
+        dom.panZoomGroup.setAttribute("transform", `translate(${panX.toFixed(2)}, ${panY.toFixed(2)}) scale(${scale.toFixed(3)})`);
+        dom.zoomResetBtn.textContent = `${Math.round(scale * 100)}%`;
+      }
+
+      function zoomAtCenter(factor) {
+        const nextScale = Math.max(0.65, Math.min(2.6, scale * factor));
+        const cx = 320;
+        const cy = 210;
+        panX = cx - (cx - panX) * (nextScale / scale);
+        panY = cy - (cy - panY) * (nextScale / scale);
+        scale = nextScale;
+        applyTransform();
+      }
+
+      dom.zoomInBtn.addEventListener("click", () => zoomAtCenter(1.2));
+      dom.zoomOutBtn.addEventListener("click", () => zoomAtCenter(1 / 1.2));
+      dom.zoomResetBtn.addEventListener("click", () => {
+        scale = 1;
+        panX = 0;
+        panY = 0;
+        applyTransform();
+      });
+
+      dom.svgViewport.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        hideTooltip();
+        zoomAtCenter(e.deltaY < 0 ? 1.12 : 1 / 1.12);
+      }, { passive: false });
+
+      dom.svgViewport.addEventListener("pointerdown", (e) => {
+        hideTooltip();
+        if (e.target.closest(".svg-interactive")) return;
+        isPanning = true;
+        startPanX = e.clientX - panX;
+        startPanY = e.clientY - panY;
+        dom.svgViewport.classList.add("is-panning");
+        dom.svgViewport.setPointerCapture(e.pointerId);
+      });
+
+      dom.svgViewport.addEventListener("pointermove", (e) => {
+        if (!isPanning) return;
+        panX = e.clientX - startPanX;
+        panY = e.clientY - startPanY;
+        applyTransform();
+      });
+
+      dom.svgViewport.addEventListener("pointerleave", () => {
+        if (!isPanning) hideTooltip();
+      });
+
+      const endPan = () => {
+        isPanning = false;
+        dom.svgViewport.classList.remove("is-panning");
+      };
+
+      dom.svgViewport.addEventListener("pointerup", endPan);
+      dom.svgViewport.addEventListener("pointercancel", endPan);
+      dom.svgViewport.addEventListener("lostpointercapture", endPan);
+
+      // Initial Solve & KaTeX Retry Guard
+      function init() {
+        solve();
+        let retries = 0;
+        const katexTimer = setInterval(() => {
+          retries += 1;
+          if (typeof window.renderMathInElement === "function") {
+            renderMath(document.body);
+            clearInterval(katexTimer);
+          } else if (retries >= 20) {
+            clearInterval(katexTimer);
+          }
+        }, 150);
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>

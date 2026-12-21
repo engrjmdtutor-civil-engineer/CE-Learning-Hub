@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ENGR. JMD — Civil Engineering Learning Hub: lecture videos, printable formula sheets, and interactive problem solvers across civil engineering courses." />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#0a192f" />
+  <title>Civil Engineering Learning Hub</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DK8G81VJ53"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DK8G81VJ53');
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,3 57,17 57,47 32,61 7,47 7,17' fill='%230a192f' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpolygon points='32,7 53,19 53,45 32,57 11,45 11,19' fill='none' stroke='%23facc15' stroke-width='1.5'/%3E%3Cpath d='M21,21 C21,13 43,13 43,21 L45,23 L19,23 Z' fill='%23facc15'/%3E%3Crect x='29' y='13' width='6' height='9' rx='1.5' fill='%23eab308'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='18' font-weight='900' letter-spacing='0.5'%3EJMD%3C/text%3E%3Cline x1='18' y1='48' x2='46' y2='48' stroke='%23facc15' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png" />
+
+  <!-- Static & CDN resource hints for faster view/module/math readiness -->
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="dns-prefetch" href="https://www.youtube.com" />
+  <link rel="dns-prefetch" href="https://i.ytimg.com" />
+
+  <!-- KaTeX assets are loaded only when a view needs rendered equations. -->
+  <noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  </noscript>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">ENGR. JMD</span>
+        <div>
+          <h1>Civil Engineering Learning Hub</h1>
+          <p class="subtitle">Video Modules, Printable Formula Sheets &amp; Interactive Solvers</p>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Primary views">
+        <button type="button" class="nav-btn active" data-view="home" data-prefetch-target="#view-home" aria-controls="view-home" aria-pressed="true">Home</button>
+        <button type="button" class="nav-btn" data-view="lectures" data-prefetch-target="#view-lectures" data-module-groups="strength,steel,hydraulics,statics,theory,concrete,mstc" aria-controls="view-lectures" aria-pressed="false">Lectures &amp; Modules</button>
+        <button type="button" class="nav-btn" data-view="formulas" data-prefetch-target="#view-formulas" data-print-hook="printFormulasBtn" aria-controls="view-formulas" aria-pressed="false">Formula Sheets</button>
+        <button type="button" class="nav-btn" data-view="calculators" data-prefetch-target="#view-calculators" data-solver-hub="true" aria-controls="view-calculators" aria-pressed="false">Interactive Problem Solvers</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent" class="container" tabindex="-1" data-active-landmark="main">
+    <section class="controls-bar no-print" aria-label="Search and filter controls" data-filter-scope="hub" hidden>
+      <div class="course-tabs" role="group" aria-label="Filter by course" data-filter-group="courses"></div>
+      <div class="search-box" role="search" aria-label="Search this hub">
+        <label class="sr-only" for="searchInput">Search modules, topics, formulas, and problem solvers</label>
+        <input
+          type="search"
+          id="searchInput"
+          name="q"
+          data-search-target="modules-and-formulas"
+          placeholder="Search modules, topics, or formulas (e.g., shear, bolt)..."
+          autocomplete="off"
+          spellcheck="false"
+          autocapitalize="off"
+          enterkeyhint="search"
+        />
+      </div>
+    </section>
+
+    <noscript>
+      <p class="no-print noscript-message">
+        Enable JavaScript to use course filters, search, video playback, and interactive problem solvers.
+      </p>
+    </noscript>
+
+    <!-- VIEW 0: HOME -->
+    <section id="view-home" class="view-section active" aria-labelledby="homeHeading" data-view-state="ready">
+      <div class="home-hero">
+        <span class="home-eyebrow">About the Creator</span>
+        <h2 id="homeHeading">Welcome to the Civil Engineering Learning Hub</h2>
+        <p class="home-lead">Organized video lectures, printable formula sheets, and step-by-step problem solvers for civil engineering students and board reviewees.</p>
+      </div>
+
+      <div class="profile-grid">
+        <article class="profile-card">
+          <div class="profile-header">
+            <span class="home-tag home-tag--yellow">Creator Background</span>
+            <h3>ENGR. JMD</h3>
+          </div>
+          <div class="profile-avatar-wrap">
+            <img
+              class="profile-avatar"
+              src="assets/profile.jpg"
+              alt="Portrait of Engr. JMD"
+              width="180"
+              height="180"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <div class="profile-bio">
+            <p>I'm a civil engineer and educator creating clear, problem-focused video lectures across CE courses.</p>
+            <p>I'm also adding subjects outside my primary teaching load to support students studying those topics.</p>
+            <p>Each lecture pairs worked examples with printable formula sheets and interactive solvers so you can double-check manual calculations step by step. New modules and features are added regularly—if you spot any bugs, feel free to message me on my socials.</p>
+            <p>I hope this hub helps you master the fundamentals. Happy learning!</p>
+          </div>
+        </article>
+
+        <article class="profile-card">
+          <div class="profile-header">
+            <span class="home-tag home-tag--navy">Connect &amp; Watch</span>
+            <h3>YouTube Channel &amp; Social Links</h3>
+          </div>
+          <p class="profile-intro">Follow for new lecture uploads, worked walkthroughs, and study resources:</p>
+          <div class="profile-links">
+            <a href="https://www.youtube.com/@EngineerJMD" target="_blank" rel="noopener noreferrer" class="profile-link social-youtube">YouTube Channel</a>
+            <a href="https://www.facebook.com/johnmichael.dagohoy.RCE/" target="_blank" rel="noopener noreferrer" class="profile-link social-facebook">Facebook Page</a>
+            <a href="https://www.linkedin.com/in/john-michael-dagohoy" target="_blank" rel="noopener noreferrer" class="profile-link social-linkedin">LinkedIn</a>
+          </div>
+
+          <div class="home-guide-box">
+            <h3>Quick Hub Guide</h3>
+            <ul class="home-guide-list">
+              <li><strong>Lectures &amp; Modules:</strong> Watch lessons in sequence and review each topic's key equations.</li>
+              <li><strong>Formula Sheets:</strong> Filter by course or search keywords, then print or save as a clean PDF.</li>
+              <li><strong>Interactive Problem Solvers:</strong> Choose a subject to verify manual calculations step by step.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 1: LECTURES & SEQUENTIAL MODULES -->
+    <section id="view-lectures" class="view-section" aria-label="Lectures and Modules" data-course-modules="strength,steel,hydraulics,statics,theory,concrete,mstc">
+      <div class="lecture-layout">
+        <div class="video-stage">
+          <div class="video-wrapper">
+            <iframe
+              id="youtubePlayer"
+              title="ENGR. JMD lecture video player"
+              loading="lazy"
+              data-embed-provider="youtube"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="video-details">
+            <div class="meta-tags">
+              <span id="activeCourseBadge" class="badge badge-blue">Course</span>
+              <span id="activeModuleNum" class="badge badge-yellow">Module 01</span>
+            </div>
+            <h2 id="activeLessonTitle" aria-live="polite">Select a Module</h2>
+            <p id="activeLessonDesc">Pick a module from the syllabus to watch the lecture and review its key equations.</p>
+            <div class="lesson-formulas-box">
+              <h3>Key Equations in This Module</h3>
+              <ul id="activeLessonFormulas" data-katex-scope="lesson"></ul>
+            </div>
+          </div>
+        </div>
+
+        <aside class="syllabus-sidebar" aria-labelledby="syllabusHeading">
+          <div class="sidebar-header">
+            <h2 id="syllabusHeading">Course Syllabus</h2>
+            <span id="moduleCount" class="count-pill">0 Videos</span>
+          </div>
+          <div id="moduleList" class="module-list" data-syllabus-list="true"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FORMULA SHEETS -->
+    <section id="view-formulas" class="view-section" aria-labelledby="formulasHeading" data-print-section="formulas">
+      <div class="section-toolbar no-print">
+        <div>
+          <h2 id="formulasHeading">Companion Formula Sheets</h2>
+          <p>Filter by course, then select <strong>Print / Save as PDF</strong> for clean study sheets.</p>
+        </div>
+        <button type="button" id="printFormulasBtn" class="btn-primary" data-print-trigger="window.print">Print / Save as PDF</button>
+      </div>
+      <div id="formulaSheetsContainer" class="formula-grid" data-katex-scope="formulas"></div>
+      <p id="formulaEmpty" class="empty-state" role="status" hidden>No formula sheets match your current filter or search.</p>
+    </section>
+
+    <!-- VIEW 3: INTERACTIVE PROBLEM SOLVERS -->
+    <section id="view-calculators" class="view-section" aria-labelledby="calculatorsHeading" data-solver-view="true">
+      <div class="section-toolbar no-print">
+        <div>
+          <h2 id="calculatorsHeading">Interactive Problem Solvers</h2>
+          <p>Filter by subject or search by keyword, then open a solver to verify your manual calculations.</p>
+        </div>
+      </div>
+
+      <div class="search-box solver-search-wrap no-print" role="search" aria-label="Search problem solvers">
+        <label class="sr-only" for="solverSearchInput">Search problem solvers</label>
+        <input
+          type="search"
+          id="solverSearchInput"
+          data-search-target="solvers"
+          placeholder="Search solvers by topic, beam, frame, or course..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div id="solverSubjectTabs" class="course-tabs solver-tabs-wrap" role="group" aria-label="Problem Solver Subject Filter" data-filter-group="solver-subjects"></div>
+      <div id="solverCardsContainer" class="calc-grid" data-prefetch-solvers="true"></div>
+      <p id="calculatorEmpty" class="empty-state" role="status" hidden>No problem solvers match your current filter or search.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> ENGR. JMD — Civil Engineering Learning Hub. For educational use.</p>
+    </div>
+  </footer>
+
+  <!-- 1) data.js defines MODULE_GROUPS and index builder -->
+  <script defer src="data.js"></script>
+  <!-- 2) app.js loads course data on demand via loadCourseModuleGroup() -->
+  <script defer src="app.js"></script>
+
+  <script>
+    var yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>

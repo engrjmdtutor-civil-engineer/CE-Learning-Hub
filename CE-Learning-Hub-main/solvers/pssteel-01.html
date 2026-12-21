@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta
+    name="description"
+    content="Interactive Structural Steel Design problem solver: Eccentric Welded Connection (direct shear, flexural weld stress, resultant force per unit length, and required weld thickness)."
+  />
+  <title>Eccentric Welded Connection — ENGR. JMD</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Crect x='11' y='12' width='12' height='40' rx='2' fill='%2394a3b8'/%3E%3Cpolygon points='23,18 46,24 46,42 23,46' fill='%23cbd5e1'/%3E%3Cline x1='24.5' y1='17' x2='24.5' y2='47' stroke='%23facc15' stroke-width='3.2' stroke-linecap='round'/%3E%3Cline x1='51' y1='16' x2='51' y2='34' stroke='%23facc15' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpolygon points='51,38 47,31 55,31' fill='%23facc15'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-deep: #0a192f;
+      --blue: #1e56a0;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --accent: #facc15;
+      --accent-dark: #f4b400;
+      --accent-soft: #fef9c3;
+      --accent-border: #fde047;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --error: #b91c1c;
+      --success: #15803d;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-card: 0 12px 32px rgba(10, 25, 47, 0.06), 0 2px 6px rgba(10, 25, 47, 0.04);
+      --shadow-box: 0 6px 16px rgba(10, 25, 47, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(30, 86, 160, 0.05), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* Top Header Bar */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      color: #ffffff;
+      padding: 1.15rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 4px 18px rgba(10, 25, 47, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1.25rem;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      flex-shrink: 0;
+      background: var(--accent);
+      color: var(--navy-deep);
+      font-weight: 900;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+    }
+
+    .header-titles {
+      min-width: 0;
+    }
+
+    .site-header h1 {
+      margin: 0;
+      font-size: clamp(1.06rem, 2.05vw, 1.36rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .header-subtitle {
+      margin: 0.22rem 0 0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .back-btn {
+      appearance: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent);
+      color: var(--navy-deep);
+    }
+
+    .course-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      background: var(--accent);
+      padding: 0.32rem 0.82rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* Main Container & Card */
+    main {
+      max-width: 1140px;
+      margin: 1.75rem auto;
+      padding: 0 1rem 3.5rem;
+    }
+
+    .solver-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: clamp(1.2rem, 2.8vw, 1.9rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .solver-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 1.05rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 0.75rem;
+    }
+
+    .solver-top-bar h2 {
+      margin: 0;
+      color: var(--navy-deep);
+      font-size: clamp(1.04rem, 1.85vw, 1.26rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .unit-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Two-Column Grid */
+    .upper-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .upper-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Column: Interactive Schematic */
+    .schematic-card {
+      margin: 0;
+      background: linear-gradient(180deg, #fcfdff 0%, #f3f6fa 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .schematic-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem 0.75rem;
+    }
+
+    .schematic-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.01em;
+    }
+
+    .schematic-hint {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .schematic-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .svg-interactive {
+      cursor: pointer;
+      outline: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .svg-interactive:hover .hover-ring,
+    .svg-interactive:focus-visible .hover-ring,
+    .svg-interactive[data-selected="true"] .hover-ring {
+      stroke: #facc15;
+      stroke-width: 2.6;
+      opacity: 1;
+    }
+
+    .callout-strip {
+      background: var(--navy-deep);
+      color: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 0.58rem 0.8rem;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      min-height: 2.85rem;
+    }
+
+    .callout-strip .katex {
+      color: var(--accent);
+      font-size: 0.96em;
+    }
+
+    .diagram-caption {
+      font-size: 0.79rem;
+      color: var(--muted);
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--border);
+      line-height: 1.55;
+    }
+
+    /* Right Column: Controls & Inputs */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.95rem;
+    }
+
+    .section-kicker {
+      margin: 0 0 0.65rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .preset-btn {
+      appearance: none;
+      background: var(--card);
+      color: var(--navy-deep);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.28rem 0.72rem;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .preset-btn.is-active {
+      background: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: var(--accent);
+    }
+
+    .preset-btn.is-active .katex {
+      color: var(--accent);
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.78rem 0.85rem;
+    }
+
+    @media (max-width: 520px) {
+      .inputs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.26rem;
+      min-width: 0;
+    }
+
+    .field-label-text {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .field--full {
+      grid-column: 1 / -1;
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 0.54rem 3.85rem 0.54rem 0.72rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--navy-deep);
+      background: var(--card);
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="number"]:hover {
+      border-color: #94a3b8;
+    }
+
+    input[type="number"]:focus-visible {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.14);
+    }
+
+    .unit-tag {
+      position: absolute;
+      right: 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .validation-box {
+      color: var(--error);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--error);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.8rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: none;
+    }
+
+    .validation-box.is-visible {
+      display: block;
+    }
+
+    .summary-callout {
+      margin: 0;
+      font-size: 0.81rem;
+      color: #334155;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--accent-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      line-height: 1.6;
+    }
+
+    /* Lower Results Panel */
+    .results-panel {
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--blue);
+      padding: 1.25rem 1.35rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .results-panel h3 {
+      margin: 0 0 0.9rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.01em;
+    }
+
+    .steps-list {
+      position: static;
+      transform: none;
+      margin: 0 0 1.25rem;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.91rem;
+      color: #1e293b;
+    }
+
+    .steps-list li {
+      position: static;
+      transform: none;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.78rem 0.95rem;
+      overflow-wrap: anywhere;
+      user-select: text;
+      line-height: 1.65;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+      margin-right: 0.55rem;
+      vertical-align: middle;
+    }
+
+    .step-badge--blue {
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+    }
+
+    .step-badge--yellow {
+      color: #854d0e;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .step-content {
+      display: inline;
+      overflow-wrap: anywhere;
+      user-select: text;
+    }
+
+    /* Final Metric Cards */
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 720px) {
+      .final-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .final-card {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      color: #ffffff;
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-md);
+      border-bottom: 3px solid var(--accent);
+      box-shadow: var(--shadow-box);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .final-label {
+      font-size: 0.79rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .final-value {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      min-height: 1.55rem;
+    }
+
+    .final-sub {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .final-card .katex {
+      color: inherit;
+      font-size: 0.97em;
+    }
+
+    .katex {
+      font-size: 1.01em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-cluster">
+        <span class="brand-badge">$\text{ENGR. JMD}$</span>
+        <div class="header-titles">
+          <h1>$\text{Eccentric Welded Connection}$</h1>
+          <p class="header-subtitle">$\text{Civil Engineering Learning Hub} \bullet \text{Interactive Problem Solver}$</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="../index.html#view-calculators" id="goBackBtn" class="back-btn" aria-label="Back to Interactive Problem Solvers">$\leftarrow \text{Back}$</a>
+        <span class="course-pill">$\text{Steel Design}$</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="solver-card" id="solver-eccentric-weld" aria-labelledby="card-title">
+      <div class="solver-top-bar">
+        <div class="card-title-wrap">
+          <h2 id="card-title">$\text{Bracket Fillet Weld Group: Direct Shear, Flexure \&amp; Throat Size } t$</h2>
+          <span class="source-tag">$\text{Structural Steel Design}$</span>
+        </div>
+        <span class="unit-badge">$\text{SI: N, mm, MPa, kN} \bullet +x\rightarrow,\; +y\uparrow,\; +M\circlearrowleft$</span>
+      </div>
+
+      <div class="upper-grid">
+        <!-- Left Column: Interactive Schematic -->
+        <figure class="schematic-card">
+          <div class="schematic-head">
+            <span class="schematic-title">$\text{Interactive Schematic (Scales with } a, b\text{)}$</span>
+            <span class="schematic-hint">$\text{Click or focus any joint, member, or load}$</span>
+          </div>
+
+          <svg
+            id="weldSvg"
+            viewBox="0 0 510 258"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Side elevation and front elevation of wide-flange steel column with bottom-clipped gusset bracket attached by two vertical fillet welds of length b, carrying eccentric downward load P at distance a."
+          >
+            <defs>
+              <linearGradient id="studioBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7f8fa" />
+                <stop offset="84%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#eceff3" />
+              </linearGradient>
+
+              <pattern id="draftGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#e4e7ec" stroke-width="0.65" opacity="0.62" />
+              </pattern>
+
+              <!-- Realistic weld-metal bead texture (straw / bronze heat tint) -->
+              <pattern id="weldHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <rect width="6" height="6" fill="#f4e8da" />
+                <path d="M 0,3 Q 1.5,0.8 3,3 T 6,3" fill="none" stroke="#b9722f" stroke-width="1.45" />
+                <line x1="0" y1="5.5" x2="6" y2="5.5" stroke="#8a5220" stroke-width="0.6" opacity="0.45" />
+              </pattern>
+
+              <!-- Realistic structural W-shape steel gradients (mill-scale slate) -->
+              <linearGradient id="columnSteelGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#2b343d" />
+                <stop offset="13%" stop-color="#55626e" />
+                <stop offset="30%" stop-color="#7f8d99" />
+                <stop offset="50%" stop-color="#5f6d79" />
+                <stop offset="80%" stop-color="#414d58" />
+                <stop offset="100%" stop-color="#212a32" />
+              </linearGradient>
+
+              <linearGradient id="columnFlangeHighlight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30" />
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.03" />
+                <stop offset="100%" stop-color="#101820" stop-opacity="0.24" />
+              </linearGradient>
+
+              <linearGradient id="columnFrontGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#232c34" />
+                <stop offset="12%" stop-color="#4b5864" />
+                <stop offset="28%" stop-color="#7d8b97" />
+                <stop offset="50%" stop-color="#5b6975" />
+                <stop offset="75%" stop-color="#414d58" />
+                <stop offset="90%" stop-color="#2f3941" />
+                <stop offset="100%" stop-color="#1b232a" />
+              </linearGradient>
+
+              <!-- Realistic rolled steel gusset bracket plate (light plate steel) -->
+              <linearGradient id="bracketPlateGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f6f7f9" />
+                <stop offset="32%" stop-color="#dee4ea" />
+                <stop offset="72%" stop-color="#c0cad4" />
+                <stop offset="100%" stop-color="#98a5b2" />
+              </linearGradient>
+
+              <!-- Realistic weld bead gradient for front-view fillets -->
+              <linearGradient id="weldBeadGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#7a4a1c" />
+                <stop offset="35%" stop-color="#c8813a" />
+                <stop offset="65%" stop-color="#f2c98a" />
+                <stop offset="100%" stop-color="#6b3f14" />
+              </linearGradient>
+
+              <!-- Subtle concrete footing / datum depth -->
+              <radialGradient id="datumShadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#101820" stop-opacity="0.24" />
+                <stop offset="70%" stop-color="#101820" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#101820" stop-opacity="0" />
+              </radialGradient>
+
+              <filter id="steelDropShadow" x="-12%" y="-12%" width="132%" height="132%">
+                <feDropShadow dx="2" dy="3.2" stdDeviation="2.1" flood-color="#101820" flood-opacity="0.22" />
+              </filter>
+
+              <filter id="weldGlow" x="-25%" y="-10%" width="150%" height="120%">
+                <feDropShadow dx="0" dy="0" stdDeviation="1.2" flood-color="#b9722f" flood-opacity="0.38" />
+              </filter>
+            </defs>
+
+            <rect x="0" y="0" width="510" height="258" fill="url(#studioBg)" />
+            <rect x="0" y="0" width="510" height="258" fill="url(#draftGrid)" />
+
+            <!-- Grounded datum shadow under column bases -->
+            <ellipse cx="57" cy="228.5" rx="40" ry="5" fill="url(#datumShadow)" />
+            <ellipse cx="354" cy="228.5" rx="54" ry="5" fill="url(#datumShadow)" />
+
+            <!-- Coordinate Axes -->
+            <line x1="12" y1="28" x2="36" y2="28" stroke="#1e56a0" stroke-width="1.7" />
+            <polygon points="36,28 30,24.8 30,31.2" fill="#1e56a0" />
+            <text x="39" y="31.5" font-size="9.5" font-weight="800" fill="#1e56a0">+x</text>
+
+            <line x1="12" y1="28" x2="12" y2="8" stroke="#1e56a0" stroke-width="1.7" />
+            <polygon points="12,8 8.8,14 15.2,14" fill="#1e56a0" />
+            <text x="16" y="13" font-size="9.5" font-weight="800" fill="#1e56a0">+y</text>
+
+            <!-- Side Elevation -->
+            <g
+              id="partColumn"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              data-selected="false"
+              aria-label="Wide-flange structural steel column support"
+            >
+              <path
+                d="M 24,38 Q 42,32 58,38 T 90,38 L 90,224 Q 74,230 58,224 T 24,224 Z"
+                fill="url(#columnSteelGrad)"
+                stroke="#1b242c"
+                stroke-width="1.6"
+                filter="url(#steelDropShadow)"
+              />
+              <path
+                d="M 24,38 Q 42,32 58,38 T 90,38 L 90,224 Q 74,230 58,224 T 24,224 Z"
+                fill="url(#columnFlangeHighlight)"
+                pointer-events="none"
+              />
+              <!-- Flange-to-web fillet depth lines -->
+              <line x1="33" y1="36.2" x2="33" y2="225.8" stroke="#1b242c" stroke-width="1.25" />
+              <line x1="81" y1="36.2" x2="81" y2="225.8" stroke="#1b242c" stroke-width="1.25" />
+              <line x1="83.5" y1="38" x2="83.5" y2="224" stroke="#e4e9ee" stroke-width="1.15" opacity="0.7" />
+              <!-- Subtle bolted splice / gauge lines for real-life depth -->
+              <line x1="44" y1="46" x2="44" y2="216" stroke="#1b242c" stroke-width="0.7" stroke-dasharray="3,5" opacity="0.4" />
+              <circle cx="44" cy="64" r="1.8" fill="#1b242c" opacity="0.5" />
+              <circle cx="44" cy="198" r="1.8" fill="#1b242c" opacity="0.5" />
+
+              <rect class="hover-ring" x="21" y="32" width="72" height="198" rx="4" fill="none" stroke="transparent" />
+              <text x="57" y="25" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="middle">Side View</text>
+            </g>
+
+            <g
+              id="partBracket"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              data-selected="false"
+              aria-label="Steel gusset bracket web plate"
+            >
+              <polygon
+                id="svgBracketPoly"
+                points="90,76 212,76 212,166 192,186 90,186"
+                fill="url(#bracketPlateGrad)"
+                stroke="#1b242c"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+                filter="url(#steelDropShadow)"
+              />
+              <!-- Plate edge bevel & stiffener depth -->
+              <line id="svgBracketTopHighlight" x1="91" y1="77.5" x2="210.5" y2="77.5" stroke="#ffffff" stroke-width="1.35" opacity="0.88" />
+              <line id="svgBracketCrease" x1="104" y1="76" x2="104" y2="186" stroke="#55626e" stroke-width="1.15" />
+              <!-- Dynamic gusset stiffener rib & load-bearing pad (updated in JS) -->
+              <g id="svgBracketDetails" pointer-events="none"></g>
+
+              <line id="svgCentroidLine" x1="84" y1="131" x2="218" y2="131" stroke="#334155" stroke-width="1.05" stroke-dasharray="4,3" opacity="0.78" />
+              <circle id="svgCentroidDot" cx="94.5" cy="131" r="3.2" fill="#1b242c" stroke="#facc15" stroke-width="1.35" />
+              <text id="svgCentroidLabel" x="110" y="127" font-size="8.8" font-weight="800" fill="#1e293b">CG</text>
+
+              <polygon
+                id="svgBracketRing"
+                class="hover-ring"
+                points="88,73 215,73 215,168 194,189 88,189"
+                fill="none"
+                stroke="transparent"
+              />
+            </g>
+
+            <g
+              id="partWelds"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="true"
+              data-selected="true"
+              aria-label="Two vertical fillet welds of length b on opposite sides of bracket"
+            >
+              <rect
+                id="svgWeldStrip"
+                x="90"
+                y="76"
+                width="9.5"
+                height="110"
+                rx="1"
+                fill="url(#weldHatch)"
+                stroke="#1b242c"
+                stroke-width="1.25"
+                filter="url(#weldGlow)"
+              />
+              <!-- Dynamic weld bead specular highlights (updated in JS) -->
+              <g id="svgWeldBeads" pointer-events="none"></g>
+              <rect id="svgWeldRing" class="hover-ring" x="87" y="73" width="15.5" height="116" rx="2" fill="none" stroke="transparent" />
+            </g>
+
+            <g
+              id="partLoad"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              data-selected="false"
+              aria-label="Applied eccentric vertical load P"
+            >
+              <line id="svgLoadLine" x1="212" y1="32" x2="212" y2="66" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+              <polygon id="svgLoadHead" points="212,74 206.5,63 217.5,63" fill="#dc2626" />
+              <text id="svgLoadText" x="220" y="51" font-size="10.5" font-weight="800" fill="#0a192f" text-anchor="start">P = 420 kN</text>
+              <rect id="svgLoadRing" class="hover-ring" x="198" y="28" width="28" height="49" rx="4" fill="none" stroke="transparent" />
+            </g>
+
+            <g id="svgDimALayer">
+              <line id="svgDimALine" x1="90" y1="58" x2="212" y2="58" stroke="#1b242c" stroke-width="1.25" />
+              <polygon id="svgDimAArrowL" points="90,58 96,55.5 96,60.5" fill="#1b242c" />
+              <polygon id="svgDimAArrowR" points="212,58 206,55.5 206,60.5" fill="#1b242c" />
+              <line id="svgDimATickL" x1="90" y1="52" x2="90" y2="73" stroke="#1b242c" stroke-width="1.1" />
+              <line id="svgDimATickR" x1="212" y1="52" x2="212" y2="73" stroke="#1b242c" stroke-width="1.1" />
+              <text id="svgDimAText" x="151" y="51" font-size="10" font-weight="800" fill="#0a192f" text-anchor="middle">a = 240 mm</text>
+            </g>
+
+            <g id="svgDimBLayer">
+              <line id="svgDimBLine" x1="230" y1="76" x2="230" y2="186" stroke="#1b242c" stroke-width="1.25" />
+              <polygon id="svgDimBArrowTop" points="230,76 227.5,82 232.5,82" fill="#1b242c" />
+              <polygon id="svgDimBArrowBot" points="230,186 227.5,180 232.5,180" fill="#1b242c" />
+              <line id="svgDimBTickTop" x1="215" y1="76" x2="236" y2="76" stroke="#1b242c" stroke-width="1.1" />
+              <line id="svgDimBTickBot" x1="196" y1="186" x2="236" y2="186" stroke="#1b242c" stroke-width="1.1" />
+              <text id="svgDimBText" x="235" y="135" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="start">b = 540</text>
+            </g>
+
+            <line x1="286" y1="20" x2="286" y2="238" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,4" />
+
+            <!-- Front Elevation -->
+            <g
+              id="partVectors"
+              class="svg-interactive"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              data-selected="false"
+              aria-label="Front elevation showing two vertical fillet welds on opposite sides of bracket web and critical fiber forces"
+            >
+              <text x="398" y="21" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="middle">Front View (2 Welds)</text>
+
+              <path
+                d="M 308,38 Q 332,32 354,38 T 400,38 L 400,224 Q 378,230 354,224 T 308,224 Z"
+                fill="url(#columnFrontGrad)"
+                stroke="#1b242c"
+                stroke-width="1.6"
+                filter="url(#steelDropShadow)"
+              />
+              <!-- Front view flange inner faces -->
+              <line x1="316" y1="36.5" x2="316" y2="225.5" stroke="#1b242c" stroke-width="1.1" opacity="0.65" />
+              <line x1="392" y1="36.5" x2="392" y2="225.5" stroke="#1b242c" stroke-width="1.1" opacity="0.65" />
+
+              <rect
+                id="svgFrontPlate"
+                x="325"
+                y="76"
+                width="58"
+                height="110"
+                fill="url(#bracketPlateGrad)"
+                stroke="#1b242c"
+                stroke-width="1.35"
+              />
+              <rect
+                id="svgFrontWeldL"
+                x="317"
+                y="76"
+                width="8"
+                height="110"
+                fill="url(#weldHatch)"
+                stroke="#1b242c"
+                stroke-width="1.25"
+              />
+              <rect
+                id="svgFrontWeldR"
+                x="383"
+                y="76"
+                width="8"
+                height="110"
+                fill="url(#weldHatch)"
+                stroke="#1b242c"
+                stroke-width="1.25"
+              />
+              <rect
+                id="svgFrontWeb"
+                x="350"
+                y="76"
+                width="8"
+                height="110"
+                fill="#cfd6dd"
+                stroke="#1b242c"
+                stroke-width="1.25"
+              />
+              <!-- Dynamic fillet weld throat wedges on front view (updated in JS) -->
+              <g id="svgFrontFillets" pointer-events="none"></g>
+
+              <line id="svgFrontLoadLine" x1="354" y1="36" x2="354" y2="66" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+              <polygon id="svgFrontLoadHead" points="354,74 348.5,63 359.5,63" fill="#dc2626" />
+              <text id="svgFrontLoadText" x="363" y="54" font-size="10.2" font-weight="800" fill="#0a192f" text-anchor="start">P</text>
+
+              <line id="svgFrontDimBLine" x1="414" y1="76" x2="414" y2="186" stroke="#1b242c" stroke-width="1.25" />
+              <polygon id="svgFrontDimBArrowTop" points="414,76 411.5,82 416.5,82" fill="#1b242c" />
+              <polygon id="svgFrontDimBArrowBot" points="414,186 411.5,180 416.5,180" fill="#1b242c" />
+              <line id="svgFrontDimBTickTop" x1="395" y1="76" x2="420" y2="76" stroke="#1b242c" stroke-width="1.1" />
+              <line id="svgFrontDimBTickBot" x1="395" y1="186" x2="420" y2="186" stroke="#1b242c" stroke-width="1.1" />
+              <text id="svgFrontDimBText" x="420" y="135" font-size="9.8" font-weight="800" fill="#0a192f" text-anchor="start">b = 540 mm</text>
+
+              <rect x="296" y="232" width="204" height="20" rx="5" fill="#0a192f" />
+              <text id="svgThroatSummary" x="398" y="245.5" font-size="9.2" font-weight="800" fill="#facc15" text-anchor="middle">PR = 1,100 N/mm • Part 3: t = 11 mm</text>
+
+              <rect class="hover-ring" x="294" y="28" width="208" height="226" rx="6" fill="none" stroke="transparent" />
+            </g>
+          </svg>
+
+          <div id="schematicCallout" class="callout-strip" aria-live="polite">
+            $\text{Click any element above to inspect its governing weld mechanics and live values.}$
+          </div>
+
+          <figcaption class="diagram-caption">
+            $\text{Two vertical fillet welds of length } b \text{ resist direct shear } P_{dy} = \dfrac{P}{2b} \text{ and flexural shear } P_{mx} = \dfrac{Mc}{I} \text{ at } c = \dfrac{b}{2}.$
+          </figcaption>
+        </figure>
+
+        <!-- Right Column: Inputs & Presets -->
+        <div class="controls-panel">
+          <div>
+            <p class="section-kicker">$\text{Connection Loads, Geometry \&amp; Weld Specs}$</p>
+
+            <div class="preset-row" role="group" aria-label="Quick Problem Presets">
+              <button type="button" class="preset-btn is-active" aria-pressed="true" data-preset="default">
+                $\text{Default}$
+              </button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="concentric">
+                $\text{Concentric } (a = 0\,\text{mm})$
+              </button>
+              <button type="button" class="preset-btn" aria-pressed="false" data-preset="e70xx">
+                $\text{Higher } F_v = 145\,\text{MPa}$
+              </button>
+            </div>
+
+            <div class="inputs-grid">
+              <label class="field" for="inp-P">
+                <span class="field-label-text">$\text{Applied Load, } P$</span>
+                <span class="input-box">
+                  <input type="number" id="inp-P" inputmode="decimal" value="420" step="5" min="0" max="5000" />
+                  <span class="unit-tag">$\text{kN}$</span>
+                </span>
+              </label>
+
+              <label class="field" for="inp-a">
+                <span class="field-label-text">$\text{Eccentricity, } a$</span>
+                <span class="input-box">
+                  <input type="number" id="inp-a" inputmode="decimal" value="240" step="10" min="0" max="1500" />
+                  <span class="unit-tag">$\text{mm}$</span>
+                </span>
+              </label>
+
+              <label class="field" for="inp-b">
+                <span class="field-label-text">$\text{Weld Length, } b$</span>
+                <span class="input-box">
+                  <input type="number" id="inp-b" inputmode="decimal" value="540" step="10" min="50" max="2000" />
+                  <span class="unit-tag">$\text{mm}$</span>
+                </span>
+              </label>
+
+              <label class="field" for="inp-Fv">
+                <span class="field-label-text">$\text{Allowable Stress, } F_v$</span>
+                <span class="input-box">
+                  <input type="number" id="inp-Fv" inputmode="decimal" value="110" step="1" min="10" max="400" />
+                  <span class="unit-tag">$\text{MPa}$</span>
+                </span>
+              </label>
+
+              <label class="field field--full" for="inp-PR3">
+                <span class="field-label-text">$\text{Part 3 Resultant Force, } P_{R,3}$</span>
+                <span class="input-box">
+                  <input type="number" id="inp-PR3" inputmode="decimal" value="820" step="10" min="0" max="10000" />
+                  <span class="unit-tag">$\text{N/mm}$</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div id="validationBox" class="validation-box" role="alert" aria-live="assertive"></div>
+
+          <p class="summary-callout">
+            $\textbf{Elastic Weld Method: } I = 2\!\left(\dfrac{b^3}{12}\right),\; c = \dfrac{b}{2},\; t_e = 0.707\,t,\; t = \left\lceil \dfrac{P_{R,3}}{0.707\,F_v} \right\rceil.$
+          </p>
+        </div>
+      </div>
+
+      <!-- Lower Results Panel -->
+      <div class="results-panel" aria-live="polite">
+        <h3>$\text{Step-by-Step Elastic Weld Analysis}$</h3>
+        <ol id="stepsList" class="steps-list"></ol>
+
+        <div class="final-grid" id="finalGrid">
+          <div class="final-card">
+            <span class="final-label">$\text{1. Direct Shear } (a = 0)$</span>
+            <strong id="outPdy" class="final-value">$\text{—}$</strong>
+            <span id="outPdySub" class="final-sub">$\text{—}$</span>
+          </div>
+          <div class="final-card">
+            <span class="final-label">$\text{2. Resultant Force } (P_R)$</span>
+            <strong id="outPR" class="final-value">$\text{—}$</strong>
+            <span id="outPRSub" class="final-sub">$\text{—}$</span>
+          </div>
+          <div class="final-card">
+            <span class="final-label">$\text{3. Weld Thickness } (t)$</span>
+            <strong id="outThick" class="final-value">$\text{—}$</strong>
+            <span id="outThickSub" class="final-sub">$\text{—}$</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const EPS = 1e-9;
+      const FILLET_FACTOR = 0.707;
+      const SVG_NS = "http://www.w3.org/2000/svg";
+
+      const PRESETS = {
+        default:    { P: 420, a: 240, b: 540, Fv: 110, PR3: 820 },
+        concentric: { P: 420, a: 0,   b: 540, Fv: 110, PR3: 820 },
+        e70xx:      { P: 420, a: 240, b: 540, Fv: 145, PR3: 820 }
+      };
+
+      const byId = (id) => document.getElementById(id);
+      const clean = (val) => (Math.abs(val) < EPS ? 0 : val);
+      const fmt = (val, dec = 2) => clean(val).toFixed(dec);
+      const fmtComma = (val, dec = 0) =>
+        clean(val).toLocaleString("en-US", {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
+
+      const dom = {
+        inpP: byId("inp-P"),
+        inpA: byId("inp-a"),
+        inpB: byId("inp-b"),
+        inpFv: byId("inp-Fv"),
+        inpPR3: byId("inp-PR3"),
+        errBox: byId("validationBox"),
+        stepsList: byId("stepsList"),
+        finalGrid: byId("finalGrid"),
+        outPdy: byId("outPdy"),
+        outPdySub: byId("outPdySub"),
+        outPR: byId("outPR"),
+        outPRSub: byId("outPRSub"),
+        outThick: byId("outThick"),
+        outThickSub: byId("outThickSub"),
+        callout: byId("schematicCallout"),
+        bracketPoly: byId("svgBracketPoly"),
+        bracketTopHighlight: byId("svgBracketTopHighlight"),
+        bracketCrease: byId("svgBracketCrease"),
+        bracketDetails: byId("svgBracketDetails"),
+        centroidLine: byId("svgCentroidLine"),
+        centroidDot: byId("svgCentroidDot"),
+        centroidLabel: byId("svgCentroidLabel"),
+        bracketRing: byId("svgBracketRing"),
+        weldStrip: byId("svgWeldStrip"),
+        weldBeads: byId("svgWeldBeads"),
+        weldRing: byId("svgWeldRing"),
+        loadLine: byId("svgLoadLine"),
+        loadHead: byId("svgLoadHead"),
+        loadText: byId("svgLoadText"),
+        loadRing: byId("svgLoadRing"),
+        dimALine: byId("svgDimALine"),
+        dimAArrowL: byId("svgDimAArrowL"),
+        dimAArrowR: byId("svgDimAArrowR"),
+        dimATickL: byId("svgDimATickL"),
+        dimATickR: byId("svgDimATickR"),
+        dimAText: byId("svgDimAText"),
+        dimBLine: byId("svgDimBLine"),
+        dimBArrowTop: byId("svgDimBArrowTop"),
+        dimBArrowBot: byId("svgDimBArrowBot"),
+        dimBTickTop: byId("svgDimBTickTop"),
+        dimBTickBot: byId("svgDimBTickBot"),
+        dimBText: byId("svgDimBText"),
+        frontPlate: byId("svgFrontPlate"),
+        frontWeldL: byId("svgFrontWeldL"),
+        frontWeldR: byId("svgFrontWeldR"),
+        frontWeb: byId("svgFrontWeb"),
+        frontFillets: byId("svgFrontFillets"),
+        frontLoadLine: byId("svgFrontLoadLine"),
+        frontLoadHead: byId("svgFrontLoadHead"),
+        frontLoadText: byId("svgFrontLoadText"),
+        frontDimBLine: byId("svgFrontDimBLine"),
+        frontDimBArrowTop: byId("svgFrontDimBArrowTop"),
+        frontDimBArrowBot: byId("svgFrontDimBArrowBot"),
+        frontDimBTickTop: byId("svgFrontDimBTickTop"),
+        frontDimBTickBot: byId("svgFrontDimBTickBot"),
+        frontDimBText: byId("svgFrontDimBText"),
+        throatSummary: byId("svgThroatSummary"),
+        backBtn: byId("goBackBtn")
+      };
+
+      const interactiveEls = Array.from(document.querySelectorAll(".svg-interactive"));
+      const presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
+
+      let selectedPart = "partWelds";
+      let latestState = null;
+
+      function renderMath(targetEl) {
+        if (targetEl && typeof window.renderMathInElement === "function") {
+          window.renderMathInElement(targetEl, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      function svgEl(tag, attrs = {}) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+        return el;
+      }
+
+      function readInputs() {
+        return {
+          P: Number.parseFloat(dom.inpP.value),
+          a: Number.parseFloat(dom.inpA.value),
+          b: Number.parseFloat(dom.inpB.value),
+          Fv: Number.parseFloat(dom.inpFv.value),
+          PR3: Number.parseFloat(dom.inpPR3.value)
+        };
+      }
+
+      function validateInputs(v) {
+        if (!Number.isFinite(v.P) || !Number.isFinite(v.a) || !Number.isFinite(v.b) || !Number.isFinite(v.Fv) || !Number.isFinite(v.PR3)) {
+          return String.raw`$\text{Error: enter valid numeric values in all fields.}$`;
+        }
+        if (v.P < 0) return String.raw`$\text{Error: } P \ge 0\,\text{kN}.$`;
+        if (v.a < 0) return String.raw`$\text{Error: } a \ge 0\,\text{mm}.$`;
+        if (v.b <= 0) return String.raw`$\text{Error: } b > 0\,\text{mm}.$`;
+        if (v.Fv <= 0) return String.raw`$\text{Error: } F_v > 0\,\text{MPa}.$`;
+        if (v.PR3 < 0) return String.raw`$\text{Error: } P_{R,3} \ge 0\,\text{N/mm}.$`;
+        return "";
+      }
+
+      function syncPresetButtons(v) {
+        presetBtns.forEach((btn) => {
+          const p = PRESETS[btn.dataset.preset];
+          const isMatch =
+            p &&
+            Math.abs(v.P - p.P) < EPS &&
+            Math.abs(v.a - p.a) < EPS &&
+            Math.abs(v.b - p.b) < EPS &&
+            Math.abs(v.Fv - p.Fv) < EPS &&
+            Math.abs(v.PR3 - p.PR3) < EPS;
+          btn.classList.toggle("is-active", Boolean(isMatch));
+          btn.setAttribute("aria-pressed", String(Boolean(isMatch)));
+        });
+      }
+
+      function buildStepLi(badgeText, badgeVariant, latexHtml) {
+        const li = document.createElement("li");
+        const badge = document.createElement("span");
+        badge.className = `step-badge ${badgeVariant === "yellow" ? "step-badge--yellow" : "step-badge--blue"}`;
+        badge.textContent = badgeText;
+
+        const body = document.createElement("span");
+        body.className = "step-content";
+        body.innerHTML = latexHtml;
+
+        li.append(badge, body);
+        return li;
+      }
+
+      function updateCallout() {
+        if (!dom.callout) return;
+        if (!latestState) {
+          dom.callout.textContent = String.raw`$\text{Enter valid weld parameters and loads to inspect schematic elements.}$`;
+          renderMath(dom.callout);
+          return;
+        }
+        const s = latestState;
+        const messages = {
+          partColumn: String.raw`$\text{Column: } P = ${fmt(s.P, 1)}\,\text{kN},\; M = P\cdot a = ${fmtComma(s.M, 0)}\,\text{N}\cdot\text{mm}.$`,
+          partBracket: String.raw`$\text{Bracket: } a = ${fmt(s.a, 0)}\,\text{mm},\; b = ${fmt(s.b, 0)}\,\text{mm}.$`,
+          partWelds: String.raw`$\text{Welds: } L_{\text{total}} = 2b = ${fmt(2 * s.b, 0)}\,\text{mm},\; I = ${fmtComma(s.I, 0)}\,\text{mm}^3,\; c = ${fmt(s.c, 0)}\,\text{mm}.$`,
+          partLoad: String.raw`$\text{Load: } P = ${fmt(s.P, 1)}\,\text{kN} = ${fmtComma(s.PN, 0)}\,\text{N}\downarrow,\; a = ${fmt(s.a, 0)}\,\text{mm}.$`,
+          partVectors: String.raw`$\text{Fiber: } P_{dx} = 0,\; P_{dy} = ${fmt(s.Pdy, 2)}\,\text{N/mm}\downarrow,\; P_{mx} = ${fmt(s.Pmx, 2)}\,\text{N/mm}\rightarrow \implies P_R = ${fmt(s.PR, 2)}\,\text{N/mm}.$`
+        };
+        dom.callout.textContent = messages[selectedPart] || messages.partWelds;
+        renderMath(dom.callout);
+      }
+
+      function updateDiagram(state) {
+        if (!state) return;
+
+        const weldPxH = Math.max(66, Math.min(136, (state.b / 500) * 110));
+        const yCenter = 131;
+        const yTop = yCenter - weldPxH / 2;
+        const yBot = yCenter + weldPxH / 2;
+
+        const xFace = 90;
+        const eccPx = Math.max(24, Math.min(132, (state.a / 200) * 122));
+        const xLoad = xFace + eccPx;
+        const chamfer = Math.min(20, eccPx * 0.45, weldPxH * 0.25);
+
+        dom.bracketPoly.setAttribute(
+          "points",
+          `${xFace},${yTop} ${xLoad},${yTop} ${xLoad},${yBot - chamfer} ${xLoad - chamfer},${yBot} ${xFace},${yBot}`
+        );
+        dom.bracketTopHighlight.setAttribute("y1", yTop + 1.5);
+        dom.bracketTopHighlight.setAttribute("x2", xLoad - 1.5);
+        dom.bracketTopHighlight.setAttribute("y2", yTop + 1.5);
+        dom.bracketCrease.setAttribute("y1", yTop);
+        dom.bracketCrease.setAttribute("y2", yBot);
+        dom.centroidLine.setAttribute("y1", yCenter);
+        dom.centroidLine.setAttribute("y2", yCenter);
+        dom.centroidLine.setAttribute("x2", xLoad + 8);
+        dom.centroidDot.setAttribute("cy", yCenter);
+        dom.centroidLabel.setAttribute("y", yCenter - 4);
+
+        // Dynamic gusset stiffener rib & bearing pad
+        const detailsFrag = document.createDocumentFragment();
+        const ribSpan = xLoad - xFace;
+        if (ribSpan > 46 && weldPxH > 54) {
+          const ribStart = xFace + 18;
+          const ribEnd = xLoad - 8;
+          detailsFrag.append(
+            svgEl("line", {
+              x1: ribStart,
+              y1: yTop + 10,
+              x2: ribEnd,
+              y2: yCenter - 8,
+              stroke: "#64748b",
+              "stroke-width": 1.1,
+              opacity: 0.48
+            }),
+            svgEl("line", {
+              x1: ribStart,
+              y1: yBot - 10,
+              x2: ribEnd - chamfer * 0.4,
+              y2: yCenter + 8,
+              stroke: "#64748b",
+              "stroke-width": 1.1,
+              opacity: 0.48
+            })
+          );
+        }
+        detailsFrag.append(
+          svgEl("rect", {
+            x: xLoad - 5,
+            y: yTop - 1,
+            width: 10,
+            height: 7,
+            rx: 1,
+            fill: "#334155",
+            stroke: "#1b242c",
+            "stroke-width": 0.9
+          })
+        );
+        dom.bracketDetails.replaceChildren(detailsFrag);
+
+        dom.weldStrip.setAttribute("y", yTop);
+        dom.weldStrip.setAttribute("height", weldPxH);
+        dom.weldRing.setAttribute("y", yTop - 3);
+        dom.weldRing.setAttribute("height", weldPxH + 6);
+
+        // Dynamic weld bead specular ridges
+        const beadCount = Math.max(5, Math.floor(weldPxH / 12));
+        const beadRy = Math.min(4.6, weldPxH / (beadCount * 2.3));
+        const beadsFrag = document.createDocumentFragment();
+        for (let i = 0; i < beadCount; i++) {
+          beadsFrag.append(
+            svgEl("ellipse", {
+              cx: xFace + 4.7,
+              cy: yTop + ((i + 0.5) / beadCount) * weldPxH,
+              rx: 3.1,
+              ry: beadRy,
+              fill: "url(#weldBeadGrad)",
+              opacity: 0.55
+            })
+          );
+        }
+        dom.weldBeads.replaceChildren(beadsFrag);
+
+        dom.bracketRing.setAttribute(
+          "points",
+          `${xFace - 2},${yTop - 3} ${xLoad + 3},${yTop - 3} ${xLoad + 3},${yBot - chamfer + 2} ${xLoad - chamfer + 2},${yBot + 3} ${xFace - 2},${yBot + 3}`
+        );
+
+        const yArrowTip = yTop - 2;
+        const yArrowTop = Math.max(24, yArrowTip - 40);
+        dom.loadLine.setAttribute("x1", xLoad);
+        dom.loadLine.setAttribute("x2", xLoad);
+        dom.loadLine.setAttribute("y1", yArrowTop);
+        dom.loadLine.setAttribute("y2", yArrowTip - 9);
+        dom.loadHead.setAttribute(
+          "points",
+          `${xLoad},${yArrowTip} ${xLoad - 5.5},${yArrowTip - 11} ${xLoad + 5.5},${yArrowTip - 11}`
+        );
+        dom.loadText.setAttribute("x", xLoad + 7);
+        dom.loadText.setAttribute("y", yArrowTop + 18);
+        dom.loadText.textContent = `P = ${fmt(state.P, 0)} kN`;
+
+        dom.loadRing.setAttribute("x", xLoad - 14);
+        dom.loadRing.setAttribute("y", yArrowTop - 4);
+        dom.loadRing.setAttribute("height", yArrowTip - yArrowTop + 7);
+
+        const yDimA = yTop - 18;
+        dom.dimALine.setAttribute("x2", xLoad);
+        dom.dimALine.setAttribute("y1", yDimA);
+        dom.dimALine.setAttribute("y2", yDimA);
+        dom.dimAArrowL.setAttribute("points", `${xFace},${yDimA} ${xFace + 6},${yDimA - 2.5} ${xFace + 6},${yDimA + 2.5}`);
+        dom.dimAArrowR.setAttribute("points", `${xLoad},${yDimA} ${xLoad - 6},${yDimA - 2.5} ${xLoad - 6},${yDimA + 2.5}`);
+        dom.dimATickL.setAttribute("y1", yDimA - 6);
+        dom.dimATickL.setAttribute("y2", yTop - 3);
+        dom.dimATickR.setAttribute("x1", xLoad);
+        dom.dimATickR.setAttribute("x2", xLoad);
+        dom.dimATickR.setAttribute("y1", yDimA - 6);
+        dom.dimATickR.setAttribute("y2", yTop - 3);
+        dom.dimAText.setAttribute("x", (xFace + xLoad) / 2);
+        dom.dimAText.setAttribute("y", yDimA - 6);
+        dom.dimAText.textContent = `a = ${fmt(state.a, 0)} mm`;
+
+        const xDimB = xLoad + 18;
+        dom.dimBLine.setAttribute("x1", xDimB);
+        dom.dimBLine.setAttribute("x2", xDimB);
+        dom.dimBLine.setAttribute("y1", yTop);
+        dom.dimBLine.setAttribute("y2", yBot);
+        dom.dimBArrowTop.setAttribute("points", `${xDimB},${yTop} ${xDimB - 2.5},${yTop + 6} ${xDimB + 2.5},${yTop + 6}`);
+        dom.dimBArrowBot.setAttribute("points", `${xDimB},${yBot} ${xDimB - 2.5},${yBot - 6} ${xDimB + 2.5},${yBot - 6}`);
+        dom.dimBTickTop.setAttribute("x1", xLoad + 3);
+        dom.dimBTickTop.setAttribute("x2", xDimB + 6);
+        dom.dimBTickTop.setAttribute("y1", yTop);
+        dom.dimBTickTop.setAttribute("y2", yTop);
+        dom.dimBTickBot.setAttribute("x1", xLoad - chamfer + 4);
+        dom.dimBTickBot.setAttribute("x2", xDimB + 6);
+        dom.dimBTickBot.setAttribute("y1", yBot);
+        dom.dimBTickBot.setAttribute("y2", yBot);
+        dom.dimBText.setAttribute("x", xDimB + 5);
+        dom.dimBText.setAttribute("y", yCenter + 4);
+        dom.dimBText.textContent = `b = ${fmt(state.b, 0)}`;
+
+        dom.frontPlate.setAttribute("y", yTop);
+        dom.frontPlate.setAttribute("height", weldPxH);
+        dom.frontWeldL.setAttribute("y", yTop);
+        dom.frontWeldL.setAttribute("height", weldPxH);
+        dom.frontWeldR.setAttribute("y", yTop);
+        dom.frontWeldR.setAttribute("height", weldPxH);
+        dom.frontWeb.setAttribute("y", yTop);
+        dom.frontWeb.setAttribute("height", weldPxH);
+
+        // Front-view fillet weld throat wedges
+        const leg = Math.min(7, weldPxH * 0.12);
+        const filletsFrag = document.createDocumentFragment();
+        for (const [plateEdge, dir] of [[325, -1], [383, 1]]) {
+          filletsFrag.append(
+            svgEl("polygon", {
+              points: `${plateEdge},${yTop} ${plateEdge + dir * leg},${yTop} ${plateEdge},${yTop + leg}`,
+              fill: "#c8813a",
+              opacity: 0.72
+            }),
+            svgEl("polygon", {
+              points: `${plateEdge},${yBot} ${plateEdge + dir * leg},${yBot} ${plateEdge},${yBot - leg}`,
+              fill: "#c8813a",
+              opacity: 0.72
+            })
+          );
+        }
+        dom.frontFillets.replaceChildren(filletsFrag);
+
+        dom.frontLoadLine.setAttribute("y1", yArrowTop + 4);
+        dom.frontLoadLine.setAttribute("y2", yArrowTip - 9);
+        dom.frontLoadHead.setAttribute(
+          "points",
+          `354,${yArrowTip} 348.5,${yArrowTip - 11} 359.5,${yArrowTip - 11}`
+        );
+        dom.frontLoadText.setAttribute("y", yArrowTop + 21);
+
+        dom.frontDimBLine.setAttribute("y1", yTop);
+        dom.frontDimBLine.setAttribute("y2", yBot);
+        dom.frontDimBArrowTop.setAttribute("points", `414,${yTop} 411.5,${yTop + 6} 416.5,${yTop + 6}`);
+        dom.frontDimBArrowBot.setAttribute("points", `414,${yBot} 411.5,${yBot - 6} 416.5,${yBot - 6}`);
+        dom.frontDimBTickTop.setAttribute("y1", yTop);
+        dom.frontDimBTickTop.setAttribute("y2", yTop);
+        dom.frontDimBTickBot.setAttribute("y1", yBot);
+        dom.frontDimBTickBot.setAttribute("y2", yBot);
+        dom.frontDimBText.setAttribute("y", yCenter + 4);
+        dom.frontDimBText.textContent = `b = ${fmt(state.b, 0)} mm`;
+
+        dom.throatSummary.textContent = `PR = ${fmt(state.PR, 2)} N/mm • Part 3: t = ${state.tRounded} mm`;
+      }
+
+      function setInvalidOutputs() {
+        dom.outPdy.textContent = String.raw`$\text{—}$`;
+        dom.outPdySub.textContent = String.raw`$\text{Check inputs}$`;
+        dom.outPR.textContent = String.raw`$\text{—}$`;
+        dom.outPRSub.textContent = String.raw`$\text{Check inputs}$`;
+        dom.outThick.textContent = String.raw`$\text{—}$`;
+        dom.outThickSub.textContent = String.raw`$\text{Check inputs}$`;
+        renderMath(dom.finalGrid);
+      }
+
+      function solve() {
+        const v = readInputs();
+        syncPresetButtons(v);
+
+        const errLatex = validateInputs(v);
+        if (errLatex) {
+          dom.errBox.textContent = errLatex;
+          dom.errBox.classList.add("is-visible");
+          renderMath(dom.errBox);
+          dom.stepsList.replaceChildren();
+          latestState = null;
+          updateCallout();
+          setInvalidOutputs();
+          return;
+        }
+
+        dom.errBox.classList.remove("is-visible");
+
+        const PN = v.P * 1000;
+        const totalLength = 2 * v.b;
+        const Pdx = 0;
+        const Pdy = PN / totalLength;
+
+        const M = PN * v.a;
+        const c = v.b / 2;
+        const I = 2 * (Math.pow(v.b, 3) / 12);
+        const Pmx = (M * c) / I;
+        const Pmy = 0;
+        const PR = Math.hypot(Pdx + Pmx, Pdy + Pmy);
+
+        const tExact = v.PR3 / (v.Fv * FILLET_FACTOR);
+        const tRounded = v.PR3 <= EPS ? 0 : Math.ceil(tExact - EPS);
+
+        latestState = {
+          ...v,
+          PN,
+          totalLength,
+          Pdx,
+          Pdy,
+          M,
+          c,
+          I,
+          Pmx,
+          Pmy,
+          PR,
+          tExact,
+          tRounded
+        };
+
+        const pStr = fmt(v.P, 2);
+        const pnStr = fmtComma(PN, 0);
+        const aStr = fmt(v.a, 0);
+        const bStr = fmt(v.b, 0);
+        const lenStr = fmt(totalLength, 0);
+        const pdyStr = fmt(Pdy, 2);
+        const mStr = fmtComma(M, 0);
+        const cStr = fmt(c, 1);
+        const iStr = fmtComma(I, 2);
+        const pmxStr = fmt(Pmx, 2);
+        const prStr = fmt(PR, 2);
+        const pr3Str = fmt(v.PR3, 2);
+        const fvStr = fmt(v.Fv, 1);
+        const tExactStr = fmt(tExact, 3);
+
+        dom.stepsList.replaceChildren(
+          buildStepLi(
+            "1",
+            "blue",
+            String.raw`$P = ${pStr}\,\text{kN} = ${pnStr}\,\text{N},\quad L_{\text{total}} = 2b = ${lenStr}\,\text{mm}$<br/>` +
+              String.raw`$P_{dy} = \dfrac{P}{2b} = \dfrac{${pnStr}}{${bStr}(2)} = ${pdyStr}\,\text{N/mm}\downarrow,\quad P_{dx} = 0$`
+          ),
+          buildStepLi(
+            "2",
+            "yellow",
+            String.raw`$M = P\cdot a = ${mStr}\,\text{N}\cdot\text{mm},\quad c = \dfrac{b}{2} = ${cStr}\,\text{mm},\quad I = 2\!\left(\dfrac{b^3}{12}\right) = ${iStr}\,\text{mm}^3$<br/>` +
+              String.raw`$P_{mx} = \dfrac{Mc}{I} = \dfrac{${pnStr}(${aStr})(${cStr})}{2\!\left(\frac{${bStr}^3}{12}\right)} = ${pmxStr}\,\text{N/mm}\rightarrow,\quad P_{my} = 0$`
+          ),
+          buildStepLi(
+            "3",
+            "blue",
+            String.raw`$P_R = \sqrt{(P_{dx} + P_{mx})^2 + (P_{dy} + P_{my})^2} = \sqrt{(0 + ${pmxStr})^2 + (${pdyStr} + 0)^2} = ${prStr}\,\text{N/mm}$`
+          ),
+          buildStepLi(
+            "4",
+            "yellow",
+            String.raw`$t_e = 0.707\,t,\quad P_{R,3} = ${pr3Str}\,\text{N/mm},\quad F_v = ${fvStr}\,\text{MPa}$<br/>` +
+              String.raw`$t = \dfrac{P_{R,3}}{0.707\,F_v} = \dfrac{${pr3Str}}{${fvStr}(0.707)} = ${tExactStr}\,\text{mm} \approx ${tRounded}\,\text{mm}$`
+          )
+        );
+        renderMath(dom.stepsList);
+
+        dom.outPdy.textContent = String.raw`$${pdyStr}\,\text{N/mm}\downarrow$`;
+        dom.outPdySub.textContent = String.raw`$2b = ${lenStr}\,\text{mm}$`;
+
+        dom.outPR.textContent = String.raw`$${prStr}\,\text{N/mm}$`;
+        dom.outPRSub.textContent = String.raw`$P_{mx} = ${pmxStr}\rightarrow,\; P_{dy} = ${pdyStr}\downarrow$`;
+
+        dom.outThick.textContent = String.raw`$${tRounded}\,\text{mm}$`;
+        dom.outThickSub.textContent = String.raw`$t_{\text{exact}} = ${tExactStr}\,\text{mm},\; F_v = ${fmt(v.Fv, 0)}\,\text{MPa}$`;
+
+        renderMath(dom.finalGrid);
+        updateDiagram(latestState);
+        updateCallout();
+      }
+
+      function selectSchematicPart(partId) {
+        selectedPart = partId;
+        interactiveEls.forEach((el) => {
+          const active = el.id === partId;
+          el.setAttribute("data-selected", String(active));
+          el.setAttribute("aria-pressed", String(active));
+        });
+        updateCallout();
+      }
+
+      function initInteractiveSvg() {
+        interactiveEls.forEach((el) => {
+          el.addEventListener("click", () => selectSchematicPart(el.id));
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectSchematicPart(el.id);
+            }
+          });
+        });
+      }
+
+      function initBackButton() {
+        if (!dom.backBtn) return;
+        dom.backBtn.addEventListener("click", (e) => {
+          if (!document.referrer || window.history.length <= 1) return;
+          try {
+            if (new URL(document.referrer).origin === window.location.origin) {
+              e.preventDefault();
+              window.history.back();
+            }
+          } catch (_) {
+            // Fall back to href="../index.html#view-calculators"
+          }
+        });
+      }
+
+      function init() {
+        initBackButton();
+        initInteractiveSvg();
+
+        [dom.inpP, dom.inpA, dom.inpB, dom.inpFv, dom.inpPR3].forEach((el) => {
+          el.addEventListener("input", solve);
+          el.addEventListener("change", solve);
+        });
+
+        presetBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const p = PRESETS[btn.dataset.preset];
+            if (!p) return;
+            dom.inpP.value = p.P;
+            dom.inpA.value = p.a;
+            dom.inpB.value = p.b;
+            dom.inpFv.value = p.Fv;
+            dom.inpPR3.value = p.PR3;
+            solve();
+          });
+        });
+
+        solve();
+        renderMath(document.body);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>
