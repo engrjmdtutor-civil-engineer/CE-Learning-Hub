@@ -1242,7 +1242,7 @@ button,
 /* Calculators & problem solver cards */
 .calc-grid {
   gap: 24px;
-  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
   align-items: stretch;
 }
 
