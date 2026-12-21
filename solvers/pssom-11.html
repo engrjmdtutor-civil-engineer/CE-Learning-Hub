@@ -180,7 +180,7 @@
                     <rect id="tubeRect" x="162" y="100" width="240" height="50" fill="url(#alumGrad)" stroke="#1e3a8a" stroke-width="1.5" />
                     <rect x="162" y="100" width="240" height="50" fill="url(#brushedGrain)" pointer-events="none" />
                     <line x1="163" y1="115.5" x2="401" y2="115.5" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" pointer-events="none" />
-                    <text id="tubeLabel" x="282" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a" class="svg-label-halo">Aluminum Tube <tspan font-style="italic">AB</tspan></text>
+                    <text id="tubeLabel" x="282" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a" class="svg-label-halo">Aluminum Tube <tspan class="svg-math-var">AB</tspan></text>
                   </g>
 
                   <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="rodBC" aria-label="Steel Rod BC">
@@ -193,7 +193,7 @@
                     <rect x="142" y="105" width="10" height="40" fill="url(#threadGrooves)" pointer-events="none" />
                     <text id="labelB" x="157" y="85" text-anchor="middle" font-size="13" font-weight="800" fill="#0a192f" class="svg-label-halo">B</text>
                     <text id="labelC" x="520" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#0a192f" class="svg-label-halo">C</text>
-                    <text id="rodLabel" x="478" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" class="svg-label-halo">Steel Rod <tspan font-style="italic">BC</tspan></text>
+                    <text id="rodLabel" x="478" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" class="svg-label-halo">Steel Rod <tspan class="svg-math-var">BC</tspan></text>
                   </g>
                 </g>
 
@@ -202,7 +202,7 @@
                   <g class="svg-interactive" tabindex="0" role="button" aria-pressed="false" data-part="loadP" aria-label="Applied Axial Load P at End C">
                     <rect id="loadFocusRing" class="focus-ring" x="518" y="103" width="128" height="44" rx="8" fill="none" stroke="#facc15" stroke-width="3.5" opacity="0" />
                     <line id="loadArrow" x1="524" y1="125" x2="604" y2="125" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrowLoad)" />
-                    <text id="loadText" x="572" y="113" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c" class="svg-label-halo"><tspan font-style="italic">P</tspan><tspan id="loadTextVal"> = 80 kN</tspan></text>
+                    <text id="loadText" x="572" y="113" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c" class="svg-label-halo"><tspan class="svg-math-var">P</tspan><tspan id="loadTextVal"> = 80 kN</tspan></text>
                   </g>
                 </g>
 
@@ -211,12 +211,12 @@
                   <line id="dimExtB1" x1="162" y1="93" x2="162" y2="30" stroke="#475569" stroke-width="1.1" />
                   <line x1="402" y1="72" x2="402" y2="30" stroke="#475569" stroke-width="1.1" />
                   <line id="dimLineAB" x1="166" y1="38" x2="398" y2="38" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
-                  <text id="dimTextAB" x="282" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan font-style="italic">L</tspan><tspan dy="3" font-size="9.5" font-style="italic">AB</tspan><tspan id="dimTextABVal" dy="-3"> = 400 mm</tspan></text>
+                  <text id="dimTextAB" x="282" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan class="svg-math-var">L</tspan><tspan class="svg-math-sub" dy="3" font-size="9.5">AB</tspan><tspan id="dimTextABVal" dy="-3"> = 400 mm</tspan></text>
 
                   <line id="dimExtB2" x1="162" y1="157" x2="162" y2="218" stroke="#475569" stroke-width="1.1" />
                   <line id="dimExtC2" x1="520" y1="134" x2="520" y2="218" stroke="#475569" stroke-width="1.1" />
                   <line id="dimLineBC" x1="166" y1="210" x2="516" y2="210" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
-                  <text id="dimTextBC" x="341" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan font-style="italic">L</tspan><tspan dy="3" font-size="9.5" font-style="italic">BC</tspan><tspan id="dimTextBCVal" dy="-3"> = 600 mm</tspan></text>
+                  <text id="dimTextBC" x="341" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="svg-label-halo"><tspan class="svg-math-var">L</tspan><tspan class="svg-math-sub" dy="3" font-size="9.5">BC</tspan><tspan id="dimTextBCVal" dy="-3"> = 600 mm</tspan></text>
                 </g>
 
                 <!-- Free-Body Diagrams Layer -->
@@ -231,7 +231,7 @@
                     <rect x="112" y="280" width="144" height="32" fill="url(#brushedGrain)" pointer-events="none" />
                     <line id="fbdTubeLeftArrow" x1="62" y1="296" x2="106" y2="296" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#arrowComp)" />
                     <line id="fbdTubeRightArrow" x1="306" y1="296" x2="262" y2="296" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#arrowComp)" />
-                    <text id="fbdTubeText" x="184" y="329" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a"><tspan font-style="italic">P</tspan><tspan dy="3" font-size="9" font-style="italic">AB</tspan><tspan id="fbdTubeTextVal" dy="-3"> = &minus;80 kN (Compression)</tspan></text>
+                    <text id="fbdTubeText" x="184" y="329" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a"><tspan class="svg-math-var">P</tspan><tspan class="svg-math-sub" dy="3" font-size="9">AB</tspan><tspan id="fbdTubeTextVal" dy="-3"> = &minus;80 kN (Compression)</tspan></text>
                     <text id="fbdTubeSub" x="184" y="347" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Tube shortens; B moves right</text>
                   </g>
 
@@ -242,7 +242,7 @@
                     <rect x="412" y="288" width="162" height="15" fill="url(#brushedGrain)" pointer-events="none" />
                     <line id="fbdRodLeftArrow" x1="408" y1="295.5" x2="364" y2="295.5" stroke="#b45309" stroke-width="2.6" marker-end="url(#arrowTens)" />
                     <line id="fbdRodRightArrow" x1="578" y1="295.5" x2="622" y2="295.5" stroke="#b45309" stroke-width="2.6" marker-end="url(#arrowTens)" />
-                    <text id="fbdRodText" x="493" y="329" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e"><tspan font-style="italic">P</tspan><tspan dy="3" font-size="9" font-style="italic">BC</tspan><tspan id="fbdRodTextVal" dy="-3"> = +80 kN (Tension)</tspan></text>
+                    <text id="fbdRodText" x="493" y="329" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e"><tspan class="svg-math-var">P</tspan><tspan class="svg-math-sub" dy="3" font-size="9">BC</tspan><tspan id="fbdRodTextVal" dy="-3"> = +80 kN (Tension)</tspan></text>
                     <text id="fbdRodSub" x="493" y="347" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Rod elongates; C moves right rel. to B</text>
                   </g>
                 </g>
@@ -398,6 +398,7 @@
       const presetButtons = Array.from(document.querySelectorAll(".preset-btn[data-preset]"));
       const layerButtons = Array.from(document.querySelectorAll(".preset-btn[data-layer]"));
       const validationBox = document.getElementById("validationBox");
+      const problemStatement = document.getElementById("problemStatement");
       const summaryCallout = document.getElementById("summaryCallout");
       const stepsList = document.getElementById("stepsList");
       const finalGrid = document.getElementById("finalGrid");
@@ -465,6 +466,7 @@
 
       function hydrateAllMath() {
         renderMath(document.body);
+        renderMath(problemStatement);
         renderMath(summaryCallout);
         renderMath(schematicCallout);
         renderMath(stepsList);
