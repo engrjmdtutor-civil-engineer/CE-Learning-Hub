@@ -59,9 +59,9 @@ html[data-solver] {
   --header-pad-x: 1.5rem;
 
   --grad-header:
-    radial-gradient(640px 180px at 88% 20%, rgba(250, 204, 21, 0.08), transparent 68%),
-    linear-gradient(125deg, rgba(7, 21, 38, 0.56) 0%, rgba(10, 25, 47, 0.58) 52%, rgba(15, 41, 66, 0.54) 100%);
-  --grad-badge-gold: linear-gradient(115deg, #eab308 0%, var(--yellow-accent) 42%, var(--yellow-soft) 68%, var(--yellow-warm) 100%);
+    radial-gradient(760px 220px at 84% 28%, rgba(30, 58, 95, 0.42), transparent 72%),
+    linear-gradient(90deg, rgba(6, 15, 28, 0.92) 0%, rgba(10, 22, 39, 0.84) 46%, rgba(13, 27, 46, 0.76) 100%);
+  --grad-badge-gold: linear-gradient(125deg, #d89b06 0%, #f5c211 46%, #ffe066 64%, #e2a80b 100%);
   --grad-metric: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
   --grad-page-bg: radial-gradient(circle at top right, rgba(30, 86, 160, 0.05), transparent 42%), var(--bg-page);
 
@@ -146,20 +146,22 @@ html[data-solver] :is(.site-header, .hub-header) {
   display: flex;
   align-items: center;
   background: var(--grad-header), url("assets/home-bg") center / cover no-repeat;
-  background-blend-mode: multiply, normal;
-  color: #ffffff;
+  background-blend-mode: normal, normal;
+  color: #f3f6fa;
   padding: var(--header-pad-y) var(--header-pad-x);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 4px solid var(--yellow-accent);
-  box-shadow: 0 4px 16px rgba(10, 25, 47, 0.18);
+  border-bottom: 4px solid #eab308;
+  box-shadow: 0 4px 16px rgba(5, 13, 24, 0.34);
 }
 
 html[data-solver] :is(.site-header, .hub-header)::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("assets/home-bg") center / cover no-repeat;
-  opacity: 0.72;
+  background:
+    linear-gradient(90deg, rgba(6, 15, 28, 0.72) 0%, rgba(12, 26, 46, 0.38) 55%, rgba(12, 26, 46, 0.26) 100%),
+    url("assets/home-bg") center / cover no-repeat;
+  opacity: 0.34;
   mix-blend-mode: screen;
   pointer-events: none;
   z-index: 0;
@@ -204,11 +206,11 @@ html[data-solver] :is(.brand-pill, .brand-badge) {
   line-height: 1;
   padding: 0.42rem 0.78rem;
   border-radius: var(--radius-sm);
-  border: none;
-  color: var(--navy-dark);
+  border: 1px solid rgba(255, 232, 133, 0.72);
+  color: #081322;
   background: var(--grad-badge-gold);
   background-size: 220% 100%;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 0 14px rgba(245, 194, 17, 0.24), 0 2px 6px rgba(0, 0, 0, 0.35);
   animation: jmdLightSweep 4.2s ease-in-out infinite;
 }
 
@@ -221,7 +223,7 @@ html[data-solver] :is(.site-header h1, .hub-header h1, .brand-title) {
   font-weight: 700;
   letter-spacing: 0.005em;
   line-height: 1.25;
-  color: #ffffff;
+  color: #cbd5e1;
   border: none;
   text-wrap: balance;
 }
@@ -232,7 +234,7 @@ html[data-solver] :is(.header-meta, .header-subtitle, .brand-subtitle) {
   max-width: 72ch;
   font-family: var(--font-header);
   font-size: 0.88rem;
-  color: #f1f5f9;
+  color: #e2e8f0;
   font-weight: 400;
   font-style: italic;
   line-height: 1.4;
@@ -265,10 +267,10 @@ html[data-solver] .back-btn {
   gap: 0.42rem;
   padding: 0.48rem 1.05rem;
   border-radius: 999px;
-  border: 1.5px solid rgba(250, 204, 21, 0.72);
-  background: rgba(15, 29, 48, 0.92);
+  border: 1.5px solid rgba(250, 204, 21, 0.85);
+  background: linear-gradient(135deg, #ffe066 0%, #f5c211 52%, #e2a80b 100%);
   backdrop-filter: blur(8px);
-  color: #ffffff;
+  color: #081322;
   font-family: var(--font-sans);
   font-size: 0.86rem;
   font-weight: 700;
@@ -277,7 +279,7 @@ html[data-solver] .back-btn {
   cursor: pointer;
   white-space: nowrap;
   overflow-wrap: normal;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 16px rgba(245, 194, 17, 0.24), 0 2px 8px rgba(0, 0, 0, 0.28);
   transition:
     transform 0.22s var(--ease-smooth),
     background 0.28s var(--ease-smooth),
@@ -299,10 +301,10 @@ html[data-solver] .back-btn::before {
 html[data-solver] .back-btn:hover,
 html[data-solver] .back-btn:focus-visible {
   transform: translateY(-1.5px);
-  background: linear-gradient(135deg, var(--yellow-soft) 0%, var(--yellow-accent) 52%, var(--yellow-warm) 100%);
-  color: var(--navy-dark);
-  border-color: var(--yellow-soft);
-  box-shadow: 0 8px 20px rgba(250, 204, 21, 0.28), 0 2px 6px rgba(10, 25, 47, 0.2);
+  background: linear-gradient(135deg, #fff3b0 0%, #ffd43b 52%, #f5c211 100%);
+  color: #060f1c;
+  border-color: #fff3b0;
+  box-shadow: 0 8px 22px rgba(250, 204, 21, 0.34), 0 2px 6px rgba(6, 15, 28, 0.25);
 }
 
 html[data-solver] .back-btn:hover::before,
@@ -325,9 +327,9 @@ html[data-solver] :is(.topic-pill, .course-pill, .subject-pill) {
   max-width: 100%;
   padding: 0.38rem 0.95rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(250, 204, 21, 0.16) 0%, rgba(250, 204, 21, 0.06) 100%);
-  border: none;
-  color: var(--yellow-accent);
+  background: linear-gradient(135deg, rgba(16, 33, 58, 0.9) 0%, rgba(10, 22, 39, 0.72) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #e2e8f0;
   font-family: var(--font-header);
   font-size: 0.85rem;
   font-weight: 700;
