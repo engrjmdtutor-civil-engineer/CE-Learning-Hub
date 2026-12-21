@@ -23,7 +23,7 @@
     crossorigin="anonymous"
   />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="solverstyles.css?v=20261221" />
 </head>
 <body>
   <header class="site-header">
@@ -81,12 +81,10 @@
               </pattern>
             </defs>
 
-            <!-- Subtle Ground Slab & Datum -->
             <rect x="34" y="152" width="352" height="12" rx="2" fill="url(#groundHatchGrad)" />
             <rect x="34" y="152" width="352" height="12" rx="2" fill="url(#hatchPattern)" opacity="0.45" />
             <line x1="34" y1="152" x2="386" y2="152" stroke="#0a192f" stroke-width="1.6" />
 
-            <!-- Coordinate Axes -->
             <g class="svg-hotspot" data-info="axes" tabindex="0" role="button" aria-label="Coordinate sign convention">
               <line x1="20" y1="45" x2="60" y2="45" stroke="#1e56a0" stroke-width="2.2" stroke-linecap="round" />
               <polygon points="62,45 53,40.5 53,49.5" fill="#1e56a0" />
@@ -97,7 +95,6 @@
               <text x="26" y="18" font-size="11" fill="#0f172a" font-weight="bold">+y</text>
             </g>
 
-            <!-- Beam Body with Flange & Bolt Details -->
             <g class="svg-hotspot" data-info="beam" tabindex="0" role="button" aria-label="Simply supported beam span">
               <rect x="65" y="108" width="290" height="16" rx="1.5" fill="url(#steelBeamGrad)" stroke="#0a192f" stroke-width="1.8" />
               <line x1="66" y1="110.5" x2="354" y2="110.5" stroke="#ffffff" stroke-width="1.2" opacity="0.7" />
@@ -106,7 +103,6 @@
               <circle cx="349" cy="116" r="1.6" fill="#0a192f" />
             </g>
 
-            <!-- Pin Support A (Left) -->
             <g class="svg-hotspot" data-info="pinA" tabindex="0" role="button" aria-label="Pin support A reactions Ax and Ay">
               <polygon points="65,124 51,148 79,148" fill="url(#steelDarkGrad)" stroke="#0a192f" stroke-width="1.6" stroke-linejoin="round" />
               <rect x="46" y="148" width="38" height="4" rx="1" fill="#0a192f" />
@@ -115,7 +111,6 @@
               <text x="65" y="175" font-size="11.5" font-weight="bold" fill="#0a192f" text-anchor="middle">Pin A</text>
             </g>
 
-            <!-- Roller Support B (Right) -->
             <g class="svg-hotspot" data-info="rollerB" tabindex="0" role="button" aria-label="Roller support B reaction By">
               <polygon points="355,124 342,140 368,140" fill="url(#steelDarkGrad)" stroke="#0a192f" stroke-width="1.6" stroke-linejoin="round" />
               <circle cx="348.5" cy="146" r="4.5" fill="#e2e8f0" stroke="#0a192f" stroke-width="1.6" />
@@ -124,7 +119,6 @@
               <text x="355" y="175" font-size="11.5" font-weight="bold" fill="#0a192f" text-anchor="middle">Roller B</text>
             </g>
 
-            <!-- Inclined Force P acting down-left at angle theta from horizontal -->
             <g class="svg-hotspot" data-info="loadP" tabindex="0" role="button" aria-label="Concentrated inclined load P">
               <line id="load-line" x1="235" y1="42.7" x2="195" y2="110" stroke="url(#loadRedGrad)" stroke-width="3.6" stroke-linecap="round" />
               <polygon id="load-arrow" points="195,110 205,104 198,98" fill="#991b1b" />
@@ -134,13 +128,11 @@
               <text id="angle-label" x="220" y="98" font-size="12" font-weight="bold" fill="#991b1b">θ°</text>
             </g>
 
-            <!-- Dimension line 'a' -->
             <line id="dim-a-line" x1="65" y1="186" x2="195" y2="186" stroke="#0f172a" stroke-width="1.5" />
             <line x1="65" y1="180" x2="65" y2="192" stroke="#0f172a" stroke-width="1.5" />
             <line id="dim-a-ext" x1="195" y1="180" x2="195" y2="192" stroke="#0f172a" stroke-width="1.5" />
             <text id="dim-a-label" x="122" y="182" font-size="11.5" font-weight="bold" fill="#0f172a">a (m)</text>
 
-            <!-- Dimension line 'L' -->
             <line x1="65" y1="204" x2="355" y2="204" stroke="#0a192f" stroke-width="1.5" />
             <line x1="65" y1="198" x2="65" y2="210" stroke="#0a192f" stroke-width="1.5" />
             <line x1="355" y1="198" x2="355" y2="210" stroke="#0a192f" stroke-width="1.5" />
@@ -232,8 +224,6 @@
       const BEAM_Y = 110;
       const LOAD_LEN = 80;
       const DEG_TO_RAD = Math.PI / 180;
-      const VALIDATION_TEXT =
-        String.raw`$\text{Check inputs: } P \ge 0,\; 0^\circ \le \theta \le 90^\circ,\; L > 0,\; \text{and } 0 \le a \le L.$`;
 
       const KATEX_OPTIONS = {
         delimiters: [
@@ -338,18 +328,6 @@
       }
 
       function updateDiagram(a, L, thetaDeg) {
-        if (
-          !dom["load-line"] ||
-          !dom["load-arrow"] ||
-          !dom["load-label"] ||
-          !dom["angle-label"] ||
-          !dom["dim-a-line"] ||
-          !dom["dim-a-ext"] ||
-          !dom["dim-a-label"]
-        ) {
-          return;
-        }
-
         const Lsafe = Number.isFinite(L) && L > 0 ? L : 1;
         const aSafe = Math.min(Math.max(Number.isFinite(a) ? a : 0, 0), Lsafe);
         const th = Math.min(Math.max(Number.isFinite(thetaDeg) ? thetaDeg : 60, 0), 90);
@@ -362,42 +340,54 @@
         const sx = px + LOAD_LEN * cos;
         const sy = BEAM_Y - LOAD_LEN * sin;
 
-        dom["load-line"].setAttribute("x1", sx.toFixed(1));
-        dom["load-line"].setAttribute("y1", sy.toFixed(1));
-        dom["load-line"].setAttribute("x2", px.toFixed(1));
-        dom["load-line"].setAttribute("y2", BEAM_Y.toFixed(1));
+        if (dom["load-line"]) {
+          dom["load-line"].setAttribute("x1", sx.toFixed(1));
+          dom["load-line"].setAttribute("y1", sy.toFixed(1));
+          dom["load-line"].setAttribute("x2", px.toFixed(1));
+          dom["load-line"].setAttribute("y2", BEAM_Y.toFixed(1));
+        }
 
-        const bcx = px + 12 * cos;
-        const bcy = BEAM_Y - 12 * sin;
-        const c1x = bcx + 4 * sin;
-        const c1y = bcy + 4 * cos;
-        const c2x = bcx - 4 * sin;
-        const c2y = bcy - 4 * cos;
-        dom["load-arrow"].setAttribute(
-          "points",
-          `${px.toFixed(1)},${BEAM_Y.toFixed(1)} ${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)}`
-        );
+        if (dom["load-arrow"]) {
+          const bcx = px + 12 * cos;
+          const bcy = BEAM_Y - 12 * sin;
+          const c1x = bcx + 4 * sin;
+          const c1y = bcy + 4 * cos;
+          const c2x = bcx - 4 * sin;
+          const c2y = bcy - 4 * cos;
+          dom["load-arrow"].setAttribute(
+            "points",
+            `${px.toFixed(1)},${BEAM_Y.toFixed(1)} ${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)}`
+          );
+        }
 
         if (dom["load-anchor"]) {
           dom["load-anchor"].setAttribute("cx", px.toFixed(1));
           dom["load-anchor"].setAttribute("cy", BEAM_Y.toFixed(1));
         }
 
-        dom["load-label"].setAttribute("x", (sx + 5).toFixed(1));
-        dom["load-label"].setAttribute("y", (sy - 3).toFixed(1));
-        dom["angle-label"].textContent = `${th.toFixed(0)}°`;
+        if (dom["load-label"]) {
+          dom["load-label"].setAttribute("x", (sx + 5).toFixed(1));
+          dom["load-label"].setAttribute("y", (sy - 3).toFixed(1));
+        }
+        if (dom["angle-label"]) {
+          dom["angle-label"].textContent = `${th.toFixed(0)}°`;
+        }
 
-        dom["dim-a-line"].setAttribute("x2", px.toFixed(1));
-        dom["dim-a-ext"].setAttribute("x1", px.toFixed(1));
-        dom["dim-a-ext"].setAttribute("x2", px.toFixed(1));
-        dom["dim-a-label"].setAttribute("x", ((BEAM_X0 + px) / 2 - 14).toFixed(1));
+        if (dom["dim-a-line"]) dom["dim-a-line"].setAttribute("x2", px.toFixed(1));
+        if (dom["dim-a-ext"]) {
+          dom["dim-a-ext"].setAttribute("x1", px.toFixed(1));
+          dom["dim-a-ext"].setAttribute("x2", px.toFixed(1));
+        }
+        if (dom["dim-a-label"]) {
+          dom["dim-a-label"].setAttribute("x", ((BEAM_X0 + px) / 2 - 14).toFixed(1));
+        }
       }
 
       function readInputs() {
-        const P = Number.parseFloat(dom["beam-P"]?.value ?? "");
-        const thetaDeg = Number.parseFloat(dom["beam-theta"]?.value ?? "");
-        const a = Number.parseFloat(dom["beam-a"]?.value ?? "");
-        const L = Number.parseFloat(dom["beam-L"]?.value ?? "");
+        const P = Number.parseFloat(dom["beam-P"].value);
+        const thetaDeg = Number.parseFloat(dom["beam-theta"].value);
+        const a = Number.parseFloat(dom["beam-a"].value);
+        const L = Number.parseFloat(dom["beam-L"].value);
 
         const valid =
           Number.isFinite(P) &&
@@ -421,9 +411,8 @@
           ["out-By", By, By !== null && By >= 0 ? "\\uparrow" : "\\downarrow"]
         ];
         entries.forEach(([id, val, arrow]) => {
-          const el = dom[id];
-          if (!el) return;
-          el.textContent =
+          if (!dom[id]) return;
+          dom[id].textContent =
             val === null ? "—" : String.raw`$${Math.abs(val).toFixed(2)}\,\mathrm{kN}\;${arrow}$`;
         });
       }
@@ -437,7 +426,6 @@
           latestState.valid = false;
           updateInspector();
           if (errorBox) {
-            errorBox.textContent = VALIDATION_TEXT;
             errorBox.classList.add("is-visible");
             renderMath(errorBox);
           }
@@ -446,9 +434,7 @@
           return;
         }
 
-        if (errorBox) {
-          errorBox.classList.remove("is-visible");
-        }
+        if (errorBox) errorBox.classList.remove("is-visible");
 
         const thetaRad = thetaDeg * DEG_TO_RAD;
         const Px = P * Math.cos(thetaRad);
@@ -498,8 +484,10 @@
       function getFallbackHomeUrl() {
         const currentUrl = new URL(window.location.href);
         const segments = currentUrl.pathname.split("/").filter(Boolean);
-        const parentSegments = segments.slice(0, Math.max(0, segments.length - 2));
-        currentUrl.pathname = `${parentSegments.join("/")}/index.html`.replace(/^\/?/, "/");
+        const isNested = segments.length >= 2;
+        currentUrl.pathname = isNested
+          ? `${segments.slice(0, -2).join("/")}/index.html`.replace(/^\/?/, "/")
+          : "/index.html";
         return currentUrl.href;
       }
 
@@ -508,14 +496,9 @@
         if (!backBtn) return;
 
         backBtn.addEventListener("click", () => {
-          let sameOriginReferrer = false;
-          if (document.referrer) {
-            try {
-              sameOriginReferrer = new URL(document.referrer).origin === window.location.origin;
-            } catch {
-              sameOriginReferrer = false;
-            }
-          }
+          const sameOriginReferrer =
+            document.referrer &&
+            new URL(document.referrer).origin === window.location.origin;
 
           if (sameOriginReferrer && window.history.length > 1) {
             window.history.back();
@@ -538,7 +521,6 @@
         });
 
         solveBeam();
-        renderMath(document.body);
       }
 
       if (document.readyState === "loading") {
