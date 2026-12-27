@@ -167,7 +167,6 @@
 
                 <!-- Layer 1: Geometry -->
                 <g id="layer-geometry">
-                  <!-- Outer Steel Post Left -->
                   <g
                     id="part-steel-left"
                     class="svg-interactive"
@@ -184,7 +183,6 @@
                     <text x="109" y="376" class="svg-label-halo" font-size="10.5" fill="#0a192f" text-anchor="middle">Steel</text>
                   </g>
 
-                  <!-- Center Aluminum Post -->
                   <g
                     id="part-alum-mid"
                     class="svg-interactive"
@@ -201,7 +199,6 @@
                     <text x="208" y="376" class="svg-label-halo" font-size="10.5" fill="#1e56a0" text-anchor="middle">Aluminum</text>
                   </g>
 
-                  <!-- Outer Steel Post Right -->
                   <g
                     id="part-steel-right"
                     class="svg-interactive"
@@ -218,7 +215,6 @@
                     <text x="307" y="376" class="svg-label-halo" font-size="10.5" fill="#0a192f" text-anchor="middle">Steel</text>
                   </g>
 
-                  <!-- Rigid Beam -->
                   <g
                     id="part-beam"
                     class="svg-interactive"
@@ -240,7 +236,6 @@
                     </text>
                   </g>
 
-                  <!-- Fixed Ground Foundation -->
                   <rect x="74" y="332" width="268" height="18" rx="2" fill="url(#baseGrad)" stroke="#0a192f" stroke-width="1.5" filter="url(#softContact)" />
                   <rect x="74" y="332" width="268" height="18" fill="url(#concreteGrain)" />
                   <rect x="74" y="332" width="268" height="18" fill="url(#baseHatch)" />
@@ -253,7 +248,6 @@
 
                 <!-- Layer 2: Loads & FBD -->
                 <g id="layer-compat">
-                  <!-- Distributed Load Arrows -->
                   <g
                     id="part-load"
                     class="svg-interactive"
@@ -277,7 +271,6 @@
                     </text>
                   </g>
 
-                  <!-- Right Panel: Resultant FBD -->
                   <g
                     id="part-fbd"
                     class="svg-interactive"
@@ -291,7 +284,6 @@
                     <rect x="434" y="182" width="178" height="16" rx="2" fill="url(#rigidBeamGrad)" stroke="#0a192f" stroke-width="1.5" filter="url(#partShadow)" />
                     <line x1="436" y1="183.5" x2="610" y2="183.5" stroke="#94a3b8" stroke-width="0.9" stroke-opacity="0.6" />
 
-                    <!-- Resultant Downward P_tot -->
                     <line id="svg-ptot-arrow" x1="523" y1="90" x2="523" y2="177" stroke="#0a192f" stroke-width="2.6" marker-end="url(#arrowNavy)" filter="url(#softContact)" />
                     <text id="svg-ptot-label" x="523" y="78" class="svg-label-halo" font-size="11.5" fill="#0a192f" text-anchor="middle">
                       <tspan class="svg-var">P</tspan>
@@ -299,7 +291,6 @@
                       <tspan dy="-3"> = 90.0 kN</tspan>
                     </text>
 
-                    <!-- Left F_st Arrow -->
                     <line id="svg-fst-l-arrow" x1="452" y1="286" x2="452" y2="203" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowBlue)" filter="url(#softContact)" />
                     <text id="svg-fst-l-label" x="452" y="314" class="svg-label-halo" font-size="10.5" fill="#1e56a0" text-anchor="middle">
                       <tspan class="svg-var">F</tspan>
@@ -307,7 +298,6 @@
                       <tspan dy="-3"> = -16.4 kN</tspan>
                     </text>
 
-                    <!-- Center F_al Arrow -->
                     <line id="svg-fal-arrow" x1="523" y1="286" x2="523" y2="203" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#arrowRed)" filter="url(#softContact)" />
                     <text id="svg-fal-label" x="523" y="346" class="svg-label-halo" font-size="10.5" fill="#b91c1c" text-anchor="middle">
                       <tspan class="svg-var">F</tspan>
@@ -315,7 +305,6 @@
                       <tspan dy="-3"> = 123.0 kN</tspan>
                     </text>
 
-                    <!-- Right F_st Arrow -->
                     <line id="svg-fst-r-arrow" x1="594" y1="286" x2="594" y2="203" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowBlue)" filter="url(#softContact)" />
                     <text id="svg-fst-r-label" x="594" y="314" class="svg-label-halo" font-size="10.5" fill="#1e56a0" text-anchor="middle">
                       <tspan class="svg-var">F</tspan>
@@ -327,18 +316,15 @@
 
                 <!-- Layer 3: Dimensions -->
                 <g id="layer-dims">
-                  <!-- Span a Left -->
                   <line x1="109" y1="158" x2="109" y2="178" stroke="#0a192f" stroke-width="1" stroke-dasharray="2,2" />
                   <line x1="208" y1="158" x2="208" y2="178" stroke="#0a192f" stroke-width="1" stroke-dasharray="2,2" />
                   <line x1="112" y1="170" x2="205" y2="170" stroke="#0a192f" stroke-width="1.2" marker-start="url(#arrowNavy)" marker-end="url(#arrowNavy)" />
                   <text id="svg-dim-a1" x="158" y="164" class="svg-label-halo" font-size="10.5" fill="#0a192f" text-anchor="middle">300 mm</text>
 
-                  <!-- Span a Right -->
                   <line x1="307" y1="158" x2="307" y2="178" stroke="#0a192f" stroke-width="1" stroke-dasharray="2,2" />
                   <line x1="211" y1="170" x2="304" y2="170" stroke="#0a192f" stroke-width="1.2" marker-start="url(#arrowNavy)" marker-end="url(#arrowNavy)" />
                   <text id="svg-dim-a2" x="258" y="164" class="svg-label-halo" font-size="10.5" fill="#0a192f" text-anchor="middle">300 mm</text>
 
-                  <!-- Post Length L -->
                   <line x1="336" y1="136" x2="366" y2="136" stroke="#0a192f" stroke-width="1.1" />
                   <line x1="336" y1="332" x2="366" y2="332" stroke="#0a192f" stroke-width="1.1" />
                   <line x1="354" y1="139" x2="354" y2="329" stroke="#0a192f" stroke-width="1.3" marker-start="url(#arrowNavy)" marker-end="url(#arrowNavy)" />
@@ -466,6 +452,7 @@
     (() => {
       "use strict";
 
+      const SVG_NS = "http://www.w3.org/2000/svg";
       const EPS = 1e-9;
       const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
       const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
@@ -473,9 +460,9 @@
       // Fixed A992 steel and 2014-T6 aluminum material constants from reference
       const MAT = {
         alphaSt: 12e-6,
-        ESt: 200e9, // Pa (N/m^2)
+        ESt: 200e9,
         alphaAl: 23e-6,
-        EAl: 73.1e9 // Pa (N/m^2)
+        EAl: 73.1e9
       };
 
       const PRESETS = {
@@ -519,6 +506,7 @@
         svgEl: byId("assemblySvg"),
         panZoomGroup: byId("panZoomGroup"),
         zoomResetBtn: byId("zoomResetBtn"),
+        presetButtons: Array.from(document.querySelectorAll(".preset-btn[data-preset]")),
         svg: {
           layerGeometry: byId("layer-geometry"),
           layerCompat: byId("layer-compat"),
@@ -553,13 +541,41 @@
         layers: { geometry: true, compat: true, dims: true }
       };
 
+      let katexRetryTimer = null;
+
       function renderMath(root) {
-        if (!root || typeof window.renderMathInElement !== "function") return;
+        if (!root || typeof window.renderMathInElement !== "function") return false;
         window.renderMathInElement(root, KATEX_OPTS);
+        return true;
+      }
+
+      function setSvgLabel(textEl, symbol, sub, rest) {
+        if (!textEl) return;
+        const tVar = document.createElementNS(SVG_NS, "tspan");
+        tVar.setAttribute("class", "svg-var");
+        tVar.textContent = symbol;
+
+        const nodes = [tVar];
+        if (sub) {
+          const tSub = document.createElementNS(SVG_NS, "tspan");
+          tSub.setAttribute("dy", "3");
+          tSub.setAttribute("font-size", "8.5");
+          tSub.textContent = sub;
+
+          const tReset = document.createElementNS(SVG_NS, "tspan");
+          tReset.setAttribute("dy", "-3");
+          tReset.textContent = rest;
+          nodes.push(tSub, tReset);
+        } else {
+          const tRest = document.createElementNS(SVG_NS, "tspan");
+          tRest.textContent = rest;
+          nodes.push(tRest);
+        }
+        textEl.replaceChildren(...nodes);
       }
 
       function clearPresetSelection() {
-        document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
+        dom.presetButtons.forEach((btn) => {
           btn.classList.remove("is-active");
           btn.setAttribute("aria-pressed", "false");
         });
@@ -571,7 +587,7 @@
         Object.entries(preset).forEach(([k, v]) => {
           if (dom.inputs[k]) dom.inputs[k].value = String(v);
         });
-        document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
+        dom.presetButtons.forEach((btn) => {
           const active = btn.dataset.preset === key;
           btn.classList.toggle("is-active", active);
           btn.setAttribute("aria-pressed", active ? "true" : "false");
@@ -601,12 +617,10 @@
 
       function setZoom(nextZoom) {
         state.zoom = Math.min(2.4, Math.max(0.7, Number(nextZoom.toFixed(2))));
-        if (dom.panZoomGroup) {
-          dom.panZoomGroup.setAttribute(
-            "transform",
-            `translate(${state.panX}, ${state.panY}) scale(${state.zoom})`
-          );
-        }
+        dom.panZoomGroup?.setAttribute(
+          "transform",
+          `translate(${state.panX}, ${state.panY}) scale(${state.zoom})`
+        );
         if (dom.zoomResetBtn) {
           dom.zoomResetBtn.textContent = `${Math.round(state.zoom * 100)}%`;
         }
@@ -625,58 +639,47 @@
           dims: dom.svg.layerDims
         };
         Object.entries(map).forEach(([k, el]) => {
-          if (el) el.classList.toggle("layer-hidden", !state.layers[k]);
+          el?.classList.toggle("layer-hidden", !state.layers[k]);
         });
       }
 
       function setReactionArrow(lineEl, textEl, prefix, sub, forceKN) {
         if (!lineEl || !textEl) return;
         const absF = Math.abs(forceKN);
-        const signStr = absF < EPS ? "0.0" : forceKN < 0 ? `-${fmt(absF, 1)}` : fmt(absF, 1);
+        const isZero = absF < EPS;
+        const signStr = isZero ? "0.0" : forceKN < 0 ? `-${fmt(absF, 1)}` : fmt(absF, 1);
 
-        lineEl.setAttribute("visibility", absF < EPS ? "hidden" : "visible");
+        lineEl.setAttribute("visibility", isZero ? "hidden" : "visible");
         if (forceKN >= 0) {
-          // Upward reaction arrow
           lineEl.setAttribute("y1", "286");
           lineEl.setAttribute("y2", "203");
         } else {
-          // Downward tension arrow (opposite assumed direction)
           lineEl.setAttribute("y1", "200");
           lineEl.setAttribute("y2", "283");
         }
-
-        textEl.replaceChildren();
-        const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-        tVar.setAttribute("class", "svg-var");
-        tVar.textContent = prefix;
-
-        const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-        tSub.setAttribute("dy", "3");
-        tSub.setAttribute("font-size", "8.5");
-        tSub.textContent = sub;
-
-        const tVal = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-        tVal.setAttribute("dy", "-3");
-        tVal.textContent = ` = ${signStr} kN`;
-
-        textEl.append(tVar, tSub, tVal);
+        setSvgLabel(textEl, prefix, sub, ` = ${signStr} kN`);
       }
 
       function updateSchematic(data) {
         const s = dom.svg;
         if (!data.isValid) {
           [s.ptotArrow, s.fstLArrow, s.falArrow, s.fstRArrow].forEach((el) => {
-            if (el) el.setAttribute("visibility", "hidden");
+            el?.setAttribute("visibility", "hidden");
           });
-          s.dimA1.textContent = "a";
-          s.dimA2.textContent = "a";
-          s.dimL.textContent = "L";
-          if (s.tempNote) s.tempNote.textContent = "ΔT";
-          if (s.wLabel) s.wLabel.textContent = "w";
-          if (s.ptotLabel) s.ptotLabel.textContent = "P_tot";
-          if (s.fstLLabel) s.fstLLabel.textContent = "F_st";
-          if (s.falLabel) s.falLabel.textContent = "F_al";
-          if (s.fstRLabel) s.fstRLabel.textContent = "F_st";
+          const fallbacks = [
+            [s.dimA1, "a"],
+            [s.dimA2, "a"],
+            [s.dimL, "L"],
+            [s.tempNote, "ΔT"],
+            [s.wLabel, "w"],
+            [s.ptotLabel, "P_tot"],
+            [s.fstLLabel, "F_st"],
+            [s.falLabel, "F_al"],
+            [s.fstRLabel, "F_st"]
+          ];
+          fallbacks.forEach(([el, label]) => {
+            if (el) el.textContent = label;
+          });
           return;
         }
 
@@ -695,44 +698,12 @@
         s.dimA2.textContent = `${fmt(a, 0)} mm`;
         s.dimL.textContent = `${fmt(L, 0)} mm`;
 
-        if (s.tempNote) {
-          const dTStr = dT > 0 ? `+${fmt(dT, 0)}` : fmt(dT, 0);
-          s.tempNote.replaceChildren();
-          const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tVar.setAttribute("class", "svg-var");
-          tVar.textContent = "ΔT";
-          const tRest = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tRest.textContent = ` = ${dTStr}°C`;
-          s.tempNote.append(tVar, tRest);
-        }
+        const dTStr = dT > 0 ? `+${fmt(dT, 0)}` : fmt(dT, 0);
+        setSvgLabel(s.tempNote, "ΔT", null, ` = ${dTStr}°C`);
+        setSvgLabel(s.wLabel, "w", null, ` = ${fmt(w, 0)} kN/m`);
 
-        if (s.wLabel) {
-          s.wLabel.replaceChildren();
-          const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tVar.setAttribute("class", "svg-var");
-          tVar.textContent = "w";
-          const tRest = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tRest.textContent = ` = ${fmt(w, 0)} kN/m`;
-          s.wLabel.append(tVar, tRest);
-        }
-
-        if (s.ptotArrow) {
-          s.ptotArrow.setAttribute("visibility", PtotKN > EPS ? "visible" : "hidden");
-        }
-        if (s.ptotLabel) {
-          s.ptotLabel.replaceChildren();
-          const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tVar.setAttribute("class", "svg-var");
-          tVar.textContent = "P";
-          const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tSub.setAttribute("dy", "3");
-          tSub.setAttribute("font-size", "8.5");
-          tSub.textContent = "tot";
-          const tRest = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tRest.setAttribute("dy", "-3");
-          tRest.textContent = ` = ${fmt(PtotKN, 1)} kN`;
-          s.ptotLabel.append(tVar, tSub, tRest);
-        }
+        s.ptotArrow?.setAttribute("visibility", PtotKN > EPS ? "visible" : "hidden");
+        setSvgLabel(s.ptotLabel, "P", "tot", ` = ${fmt(PtotKN, 1)} kN`);
 
         setReactionArrow(s.fstLArrow, s.fstLLabel, "F", "st", FstKN);
         setReactionArrow(s.falArrow, s.falLabel, "F", "al", FalKN);
@@ -762,6 +733,15 @@
 
         li.append(head, body);
         return li;
+      }
+
+      function classifyForce(forceKN, negativeNote) {
+        if (Math.abs(forceKN) < EPS) {
+          return { tex: "Zero", note: "Zero force" };
+        }
+        return forceKN < 0
+          ? { tex: "\\text{Tension}", note: negativeNote }
+          : { tex: "\\text{Compression}", note: "Compression" };
       }
 
       function setInvalid(msgLatex) {
@@ -809,26 +789,25 @@
         const rSt = (dStMm / 1000) / 2;
         const rAl = (dAlMm / 1000) / 2;
 
-        const ASt = Math.PI * rSt * rSt; // m^2
-        const AAl = Math.PI * rAl * rAl; // m^2
+        const ASt = Math.PI * rSt * rSt;
+        const AAl = Math.PI * rAl * rAl;
 
-        const kSt = (ASt * MAT.ESt) / Lm; // N/m
-        const kAl = (AAl * MAT.EAl) / Lm; // N/m
+        const kSt = (ASt * MAT.ESt) / Lm;
+        const kAl = (AAl * MAT.EAl) / Lm;
 
-        const PtotN = w * 1000 * spanM; // N
-        const dThSt = MAT.alphaSt * dT * Lm; // m (expansion)
-        const dThAl = MAT.alphaAl * dT * Lm; // m (expansion)
+        const PtotN = w * 1000 * spanM;
+        const dThSt = MAT.alphaSt * dT * Lm;
+        const dThAl = MAT.alphaAl * dT * Lm;
 
         // Equilibrium: 2*F_st + F_al = P_tot
         // Compatibility (+down): -dThSt + F_st/kSt = -dThAl + F_al/kAl
-        // => F_st = (kSt / kAl) * F_al + kSt * (dThSt - dThAl)
         const ratio = kSt / kAl;
         const offset = kSt * (dThSt - dThAl);
 
         const FAlN = (PtotN - 2 * offset) / (1 + 2 * ratio);
         const FStN = PtotN * 0.5 - 0.5 * FAlN;
 
-        const deltaDownM = -dThAl + FAlN / kAl; // +down, -up
+        const deltaDownM = -dThAl + FAlN / kAl;
         const compatDiffMm = ((-dThSt + FStN / kSt) - deltaDownM) * 1000;
 
         const PtotKN = cleanZero(PtotN / 1000);
@@ -836,6 +815,10 @@
         const FAlKN = cleanZero(FAlN / 1000);
         const deltaMm = cleanZero(deltaDownM * 1000);
         const eqCheckKN = cleanZero((2 * FStN + FAlN - PtotN) / 1000);
+
+        const stSense = classifyForce(FStKN, "Tension (opposite arrow)");
+        const alSense = classifyForce(FAlKN, "Tension (opposite arrow)");
+        const deltaZero = Math.abs(deltaMm) < EPS;
 
         const steps = [
           createStepCard(
@@ -855,7 +838,7 @@
           createStepCard(
             "Step 3",
             "Post Force Solution",
-            String.raw`$$F_{\text{st}} = ${fmt(FStKN, 1)}\text{ kN}\;\left(${Math.abs(FStKN) < EPS ? "Zero" : FStKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right), \qquad F_{\text{al}} = ${fmt(FAlKN, 1)}\text{ kN}\;\left(${Math.abs(FAlKN) < EPS ? "Zero" : FAlKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right)$$`,
+            String.raw`$$F_{\text{st}} = ${fmt(FStKN, 1)}\text{ kN}\;\left(${stSense.tex}\right), \qquad F_{\text{al}} = ${fmt(FAlKN, 1)}\text{ kN}\;\left(${alSense.tex}\right)$$`,
             false
           ),
           createStepCard(
@@ -870,16 +853,17 @@
         renderMath(dom.stepsList);
 
         dom.outFst.textContent = String.raw`$${fmt(FStKN, 1)}\,\text{kN}$`;
-        dom.noteFst.textContent =
-          Math.abs(FStKN) < EPS ? "Zero force" : FStKN < 0 ? "Tension (opposite arrow)" : "Compression";
+        dom.noteFst.textContent = stSense.note;
 
         dom.outFal.textContent = String.raw`$${fmt(FAlKN, 1)}\,\text{kN}$`;
-        dom.noteFal.textContent =
-          Math.abs(FAlKN) < EPS ? "Zero force" : FAlKN < 0 ? "Tension (opposite arrow)" : "Compression";
+        dom.noteFal.textContent = alSense.note;
 
         dom.outDelta.textContent = String.raw`$${fmt(deltaMm, 3)}\,\text{mm}$`;
-        dom.noteDelta.textContent =
-          Math.abs(deltaMm) < EPS ? "Zero shift" : deltaMm < 0 ? "Upward net shift (+↓)" : "Downward net shift (+↓)";
+        dom.noteDelta.textContent = deltaZero
+          ? "Zero shift"
+          : deltaMm < 0
+            ? "Upward net shift (+↓)"
+            : "Downward net shift (+↓)";
 
         renderMath(dom.finalGrid);
 
@@ -1048,6 +1032,18 @@
         });
       }
 
+      function scheduleKatexHydration() {
+        if (renderMath(document.body)) return;
+        let attempts = 0;
+        katexRetryTimer = window.setInterval(() => {
+          attempts += 1;
+          if (renderMath(document.body) || attempts >= 20) {
+            window.clearInterval(katexRetryTimer);
+            katexRetryTimer = null;
+          }
+        }, 150);
+      }
+
       function init() {
         initBackNavigation();
         initSchematicControls();
@@ -1062,23 +1058,12 @@
           el.addEventListener("change", onChange);
         });
 
-        document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
+        dom.presetButtons.forEach((btn) => {
           btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
         });
 
         solve();
-        renderMath(document.body);
-
-        let attempts = 0;
-        const timer = window.setInterval(() => {
-          attempts += 1;
-          if (typeof window.renderMathInElement === "function") {
-            renderMath(document.body);
-            window.clearInterval(timer);
-          } else if (attempts >= 20) {
-            window.clearInterval(timer);
-          }
-        }, 150);
+        scheduleKatexHydration();
       }
 
       if (document.readyState === "loading") {
@@ -1086,7 +1071,13 @@
       } else {
         init();
       }
-      window.addEventListener("load", () => renderMath(document.body));
+
+      window.addEventListener("load", () => {
+        if (renderMath(document.body) && katexRetryTimer !== null) {
+          window.clearInterval(katexRetryTimer);
+          katexRetryTimer = null;
+        }
+      });
     })();
   </script>
 </body>
