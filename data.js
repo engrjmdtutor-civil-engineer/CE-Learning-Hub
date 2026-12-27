@@ -289,8 +289,8 @@ const SOLVERS_DATA = [
   {
     id: "pssom-16",
     course: "strength",
-    title: "Statically Indeterminate Axial System: Rigid Member & Three Steel Bars",
-    summary: "Interactive solver computing bar forces, elongations, and compatibility for three steel hangers supporting a rigid beam with step-by-step derivations.",
+    title: "Thermal Stress in a Constrained A-36 Steel Bar: Compatibility & Stress Solver",
+    summary: "Interactive solver calculating thermal stress, support reactions, and superposition compatibility for constrained steel bars with step-by-step derivations.",
     url: "solvers/pssom-16.html",
     openInNewTab: false
   }
