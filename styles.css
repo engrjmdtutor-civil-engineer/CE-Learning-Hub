@@ -559,13 +559,8 @@ button,
   margin-bottom: 40px;
 }
 
-.view-section:not(.active) {
-  content-visibility: hidden;
-}
-
 .view-section.active {
   display: block;
-  content-visibility: visible;
 }
 
 .view-section.active.view-enter {
@@ -1333,6 +1328,7 @@ button,
   flex-direction: column;
   height: 100%;
   background: var(--white);
+  color: var(--text-dark);
   border: 1px solid var(--border-color);
   border-top: 4px solid var(--yellow-accent);
   border-radius: var(--radius);
@@ -1353,6 +1349,7 @@ button,
 .calc-card:hover,
 .calc-card:focus-within {
   transform: translate3d(0, -2px, 0);
+  background: var(--white);
   border-color: var(--navy-light);
   border-top-color: var(--yellow-hover);
   box-shadow:
@@ -1369,27 +1366,7 @@ button,
   transition-duration: 0.06s;
 }
 
-/* Uniform card & badge coloring inside the Interactive Problem Solvers tab */
-#view-calculators .calc-card,
-#view-calculators .calc-card[class*="steel"],
-#view-calculators .calc-card[data-course*="steel"],
-#view-calculators .calc-card[data-topic*="steel"] {
-  background: var(--white);
-  color: var(--text-dark);
-  border: 1px solid var(--border-color);
-  border-top: 4px solid var(--yellow-accent);
-}
-
-#view-calculators .calc-card:hover,
-#view-calculators .calc-card:focus-within {
-  background: var(--white);
-  border-color: var(--navy-light);
-  border-top-color: var(--yellow-hover);
-}
-
-#view-calculators .calc-card .badge,
-#view-calculators .calc-card .badge-blue,
-#view-calculators .calc-card .badge-yellow {
+#view-calculators .calc-card .badge {
   background: var(--navy-dark);
   color: var(--white);
 }
@@ -1517,18 +1494,15 @@ button,
     scroll-behavior: auto !important;
   }
 
-  .brand h1,
-  .brand h1::after {
-    animation: none !important;
+  .brand h1 {
     background: none !important;
     -webkit-text-fill-color: currentColor !important;
     filter: none !important;
-    opacity: 0 !important;
     will-change: auto;
   }
 
-  .brand h1 {
-    opacity: 1 !important;
+  .brand h1::after {
+    display: none !important;
   }
 
   .view-section,
@@ -1591,8 +1565,7 @@ button,
     padding: 10px 0;
   }
 
-  .brand h1,
-  .brand h1::after {
+  .brand h1 {
     animation: none !important;
     background: none !important;
     -webkit-text-fill-color: #000000 !important;
@@ -1618,12 +1591,10 @@ button,
 
   .view-section {
     display: none !important;
-    content-visibility: visible !important;
   }
 
   #view-formulas {
     display: block !important;
-    content-visibility: visible !important;
   }
 
   .formula-card {
