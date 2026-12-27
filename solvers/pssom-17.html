@@ -101,31 +101,53 @@
             >
               <defs>
                 <linearGradient id="steelPostGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#475569" />
-                  <stop offset="32%" stop-color="#cbd5e1" />
-                  <stop offset="68%" stop-color="#64748b" />
-                  <stop offset="100%" stop-color="#334155" />
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="14%" stop-color="#64748b" />
+                  <stop offset="34%" stop-color="#e2e8f0" />
+                  <stop offset="52%" stop-color="#94a3b8" />
+                  <stop offset="82%" stop-color="#475569" />
+                  <stop offset="100%" stop-color="#0f172a" />
                 </linearGradient>
                 <linearGradient id="alumPostGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#1e3a8a" />
-                  <stop offset="32%" stop-color="#93c5fd" />
-                  <stop offset="70%" stop-color="#2563eb" />
+                  <stop offset="0%" stop-color="#0f172a" />
+                  <stop offset="14%" stop-color="#1d4ed8" />
+                  <stop offset="34%" stop-color="#bfdbfe" />
+                  <stop offset="54%" stop-color="#3b82f6" />
+                  <stop offset="84%" stop-color="#1e3a8a" />
                   <stop offset="100%" stop-color="#172554" />
                 </linearGradient>
                 <linearGradient id="rigidBeamGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#475569" />
+                  <stop offset="18%" stop-color="#1e293b" />
+                  <stop offset="55%" stop-color="#0f172a" />
+                  <stop offset="88%" stop-color="#061120" />
+                  <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+                <linearGradient id="collarGrad" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stop-color="#334155" />
-                  <stop offset="50%" stop-color="#0f172a" />
+                  <stop offset="35%" stop-color="#cbd5e1" />
+                  <stop offset="75%" stop-color="#475569" />
                   <stop offset="100%" stop-color="#1e293b" />
                 </linearGradient>
                 <linearGradient id="baseGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#cbd5e1" />
-                  <stop offset="100%" stop-color="#64748b" />
+                  <stop offset="0%" stop-color="#e2e8f0" />
+                  <stop offset="22%" stop-color="#cbd5e1" />
+                  <stop offset="75%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#475569" />
                 </linearGradient>
                 <pattern id="baseHatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-                  <line x1="0" y1="0" x2="0" y2="8" stroke="#0f172a" stroke-width="1.2" stroke-opacity="0.45" />
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#0f172a" stroke-width="1.25" stroke-opacity="0.38" />
                 </pattern>
-                <filter id="partShadow" x="-10%" y="-10%" width="120%" height="125%">
-                  <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#0a192f" flood-opacity="0.2" />
+                <pattern id="concreteGrain" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <circle cx="3" cy="5" r="0.7" fill="#334155" fill-opacity="0.22" />
+                  <circle cx="11" cy="12" r="0.6" fill="#0f172a" fill-opacity="0.18" />
+                  <circle cx="14" cy="4" r="0.5" fill="#ffffff" fill-opacity="0.35" />
+                </pattern>
+                <filter id="partShadow" x="-14%" y="-14%" width="132%" height="136%">
+                  <feDropShadow dx="0" dy="3.5" stdDeviation="2.6" flood-color="#061120" flood-opacity="0.28" />
+                </filter>
+                <filter id="softContact" x="-10%" y="-10%" width="120%" height="130%">
+                  <feDropShadow dx="0" dy="1.5" stdDeviation="1.4" flood-color="#061120" flood-opacity="0.32" />
                 </filter>
                 <marker id="arrowNavy" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
                   <polygon points="0,1 8,4 0,7" fill="#0a192f" />
@@ -154,9 +176,11 @@
                     aria-pressed="false"
                     data-key="steelLeft"
                     aria-label="Left A992 steel post"
-                    data-info="Left A992 Steel Post: $d_{\text{st}} = 40\text{ mm}$, $\alpha = 12 \times 10^{-6}/^\circ\text{C}$, $E = 200\text{ GPa}$."
+                    data-info="Left A992 Steel Post: Diameter d_st = 40 mm, alpha = 12e-6 /deg C, E = 200 GPa."
                   >
                     <rect id="svg-post-st-l" x="98" y="136" width="22" height="196" fill="url(#steelPostGrad)" stroke="#0a192f" stroke-width="1.7" filter="url(#partShadow)" />
+                    <rect x="94" y="136" width="30" height="5" rx="1" fill="url(#collarGrad)" stroke="#0a192f" stroke-width="1" />
+                    <rect x="94" y="325" width="30" height="7" rx="1" fill="url(#collarGrad)" stroke="#0a192f" stroke-width="1" filter="url(#softContact)" />
                     <text x="109" y="376" class="svg-label-halo" font-size="10.5" fill="#0a192f" text-anchor="middle">Steel</text>
                   </g>
 
@@ -169,9 +193,11 @@
                     aria-pressed="false"
                     data-key="alumMid"
                     aria-label="Center 2014-T6 aluminum post"
-                    data-info="Center 2014-T6 Aluminum Post: $d_{\text{al}} = 60\text{ mm}$, $\alpha = 23 \times 10^{-6}/^\circ\text{C}$, $E = 73.1\text{ GPa}$."
+                    data-info="Center 2014-T6 Aluminum Post: Diameter d_al = 60 mm, alpha = 23e-6 /deg C, E = 73.1 GPa."
                   >
                     <rect id="svg-post-al" x="193" y="136" width="30" height="196" fill="url(#alumPostGrad)" stroke="#0a192f" stroke-width="1.7" filter="url(#partShadow)" />
+                    <rect x="188" y="136" width="40" height="5" rx="1" fill="url(#collarGrad)" stroke="#0a192f" stroke-width="1" />
+                    <rect x="188" y="325" width="40" height="7" rx="1" fill="url(#collarGrad)" stroke="#0a192f" stroke-width="1" filter="url(#softContact)" />
                     <text x="208" y="376" class="svg-label-halo" font-size="10.5" fill="#1e56a0" text-anchor="middle">Aluminum</text>
                   </g>
 
@@ -184,9 +210,11 @@
                     aria-pressed="false"
                     data-key="steelRight"
                     aria-label="Right A992 steel post"
-                    data-info="Right A992 Steel Post: Symmetric outer support sharing equal axial force $F_{\text{st}}$."
+                    data-info="Right A992 Steel Post: Symmetric outer support sharing equal axial force F_st."
                   >
                     <rect id="svg-post-st-r" x="296" y="136" width="22" height="196" fill="url(#steelPostGrad)" stroke="#0a192f" stroke-width="1.7" filter="url(#partShadow)" />
+                    <rect x="292" y="136" width="30" height="5" rx="1" fill="url(#collarGrad)" stroke="#0a192f" stroke-width="1" />
+                    <rect x="292" y="325" width="30" height="7" rx="1" fill="url(#collarGrad)" stroke="#0a192f" stroke-width="1" filter="url(#softContact)" />
                     <text x="307" y="376" class="svg-label-halo" font-size="10.5" fill="#0a192f" text-anchor="middle">Steel</text>
                   </g>
 
@@ -199,9 +227,13 @@
                     aria-pressed="false"
                     data-key="beam"
                     aria-label="Rigid horizontal beam"
-                    data-info="Rigid Beam: Enforces equal vertical displacement ($\delta_{\text{st}} = \delta_{\text{al}}$) across all three posts."
+                    data-info="Rigid Beam: Enforces equal vertical displacement (delta_st = delta_al) across all three posts."
                   >
                     <rect x="82" y="114" width="252" height="22" rx="3" fill="url(#rigidBeamGrad)" stroke="#0a192f" stroke-width="1.6" filter="url(#partShadow)" />
+                    <line x1="85" y1="116" x2="331" y2="116" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.65" />
+                    <circle cx="109" cy="125" r="2.1" fill="#cbd5e1" fill-opacity="0.65" />
+                    <circle cx="208" cy="125" r="2.1" fill="#cbd5e1" fill-opacity="0.65" />
+                    <circle cx="307" cy="125" r="2.1" fill="#cbd5e1" fill-opacity="0.65" />
                     <text id="svg-temp-note" x="208" y="129" class="svg-label-halo" font-size="10" fill="#facc15" text-anchor="middle">
                       <tspan class="svg-var">&Delta;T</tspan>
                       <tspan> = +60&deg;C</tspan>
@@ -209,9 +241,14 @@
                   </g>
 
                   <!-- Fixed Ground Foundation -->
-                  <rect x="74" y="332" width="268" height="16" rx="2" fill="url(#baseGrad)" stroke="#0a192f" stroke-width="1.5" />
-                  <rect x="74" y="332" width="268" height="16" fill="url(#baseHatch)" />
+                  <rect x="74" y="332" width="268" height="18" rx="2" fill="url(#baseGrad)" stroke="#0a192f" stroke-width="1.5" filter="url(#softContact)" />
+                  <rect x="74" y="332" width="268" height="18" fill="url(#concreteGrain)" />
+                  <rect x="74" y="332" width="268" height="18" fill="url(#baseHatch)" />
+                  <line x1="74" y1="333.5" x2="342" y2="333.5" stroke="#f8fafc" stroke-width="1.2" stroke-opacity="0.8" />
                   <line x1="70" y1="332" x2="346" y2="332" stroke="#0a192f" stroke-width="2.4" />
+                  <rect x="103" y="333" width="12" height="5" fill="#0f172a" fill-opacity="0.35" />
+                  <rect x="202" y="333" width="12" height="5" fill="#0f172a" fill-opacity="0.35" />
+                  <rect x="301" y="333" width="12" height="5" fill="#0f172a" fill-opacity="0.35" />
                 </g>
 
                 <!-- Layer 2: Loads & FBD -->
@@ -225,9 +262,9 @@
                     aria-pressed="false"
                     data-key="load"
                     aria-label="Uniform distributed load w"
-                    data-info="Uniform Distributed Load: Resultant downward load $P_{\text{tot}} = w(2a)$ acts at beam centerline."
+                    data-info="Uniform Distributed Load: Resultant downward load P_tot = w * (2a) acts at beam centerline."
                   >
-                    <line x1="90" y1="86" x2="326" y2="86" stroke="#b91c1c" stroke-width="2" />
+                    <line x1="90" y1="86" x2="326" y2="86" stroke="#b91c1c" stroke-width="2.1" filter="url(#softContact)" />
                     <line x1="90" y1="86" x2="90" y2="110" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrowRed)" />
                     <line x1="137" y1="86" x2="137" y2="110" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrowRed)" />
                     <line x1="184" y1="86" x2="184" y2="110" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrowRed)" />
@@ -249,12 +286,13 @@
                     aria-pressed="false"
                     data-key="fbd"
                     aria-label="Free-body diagram with post forces and resultant load"
-                    data-info="Equilibrium FBD: $\sum F_y = 0$ requires $2F_{\text{st}} + F_{\text{al}} = P_{\text{tot}}$. Negative $F_{\text{st}}$ indicates tension."
+                    data-info="Equilibrium FBD: Sum F_y = 0 requires 2 F_st + F_al = P_tot. Negative F_st indicates tension."
                   >
-                    <rect x="434" y="182" width="178" height="16" rx="2" fill="url(#rigidBeamGrad)" stroke="#0a192f" stroke-width="1.5" />
+                    <rect x="434" y="182" width="178" height="16" rx="2" fill="url(#rigidBeamGrad)" stroke="#0a192f" stroke-width="1.5" filter="url(#partShadow)" />
+                    <line x1="436" y1="183.5" x2="610" y2="183.5" stroke="#94a3b8" stroke-width="0.9" stroke-opacity="0.6" />
 
                     <!-- Resultant Downward P_tot -->
-                    <line id="svg-ptot-arrow" x1="523" y1="90" x2="523" y2="177" stroke="#0a192f" stroke-width="2.6" marker-end="url(#arrowNavy)" />
+                    <line id="svg-ptot-arrow" x1="523" y1="90" x2="523" y2="177" stroke="#0a192f" stroke-width="2.6" marker-end="url(#arrowNavy)" filter="url(#softContact)" />
                     <text id="svg-ptot-label" x="523" y="78" class="svg-label-halo" font-size="11.5" fill="#0a192f" text-anchor="middle">
                       <tspan class="svg-var">P</tspan>
                       <tspan dy="3" font-size="8.5">tot</tspan>
@@ -262,26 +300,26 @@
                     </text>
 
                     <!-- Left F_st Arrow -->
-                    <line id="svg-fst-l-arrow" x1="452" y1="286" x2="452" y2="203" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowBlue)" />
+                    <line id="svg-fst-l-arrow" x1="452" y1="286" x2="452" y2="203" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowBlue)" filter="url(#softContact)" />
                     <text id="svg-fst-l-label" x="452" y="314" class="svg-label-halo" font-size="10.5" fill="#1e56a0" text-anchor="middle">
                       <tspan class="svg-var">F</tspan>
-                      <tspan dy="3" font-size="8.5" font-style="italic">st</tspan>
+                      <tspan dy="3" font-size="8.5">st</tspan>
                       <tspan dy="-3"> = -16.4 kN</tspan>
                     </text>
 
                     <!-- Center F_al Arrow -->
-                    <line id="svg-fal-arrow" x1="523" y1="286" x2="523" y2="203" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#arrowRed)" />
+                    <line id="svg-fal-arrow" x1="523" y1="286" x2="523" y2="203" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#arrowRed)" filter="url(#softContact)" />
                     <text id="svg-fal-label" x="523" y="346" class="svg-label-halo" font-size="10.5" fill="#b91c1c" text-anchor="middle">
                       <tspan class="svg-var">F</tspan>
-                      <tspan dy="3" font-size="8.5" font-style="italic">al</tspan>
+                      <tspan dy="3" font-size="8.5">al</tspan>
                       <tspan dy="-3"> = 123.0 kN</tspan>
                     </text>
 
                     <!-- Right F_st Arrow -->
-                    <line id="svg-fst-r-arrow" x1="594" y1="286" x2="594" y2="203" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowBlue)" />
+                    <line id="svg-fst-r-arrow" x1="594" y1="286" x2="594" y2="203" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowBlue)" filter="url(#softContact)" />
                     <text id="svg-fst-r-label" x="594" y="314" class="svg-label-halo" font-size="10.5" fill="#1e56a0" text-anchor="middle">
                       <tspan class="svg-var">F</tspan>
-                      <tspan dy="3" font-size="8.5" font-style="italic">st</tspan>
+                      <tspan dy="3" font-size="8.5">st</tspan>
                       <tspan dy="-3"> = -16.4 kN</tspan>
                     </text>
                   </g>
@@ -311,7 +349,7 @@
           </div>
 
           <div id="schematicCallout" class="schematic-callout" role="status" aria-live="polite">
-            Click or hover any post, beam, or load group to inspect its equilibrium ($2F_{\text{st}} + F_{\text{al}} = P_{\text{tot}}$) and compatibility ($\delta_{\text{st}} = \delta_{\text{al}}$) role.
+            Click or hover any post, beam, or load group to inspect its equilibrium and compatibility role.
           </div>
 
           <figcaption class="diagram-caption">
@@ -455,8 +493,6 @@
         throwOnError: false
       };
 
-      const DEFAULT_CALLOUT = String.raw`Click or hover any post, beam, or load group to inspect its equilibrium ($2F_{\text{st}} + F_{\text{al}} = P_{\text{tot}}$) and compatibility ($\delta_{\text{st}} = \delta_{\text{al}}$) role.`;
-
       const byId = (id) => document.getElementById(id);
 
       const dom = {
@@ -560,7 +596,7 @@
       function clearSelection() {
         state.selectedKey = null;
         syncHighlights();
-        setCallout(DEFAULT_CALLOUT);
+        setCallout("Click or hover any post, beam, or load group to inspect its equilibrium and compatibility role.");
       }
 
       function setZoom(nextZoom) {
@@ -593,33 +629,6 @@
         });
       }
 
-      function setSvgSymbolLabel(textEl, prefix, sub, valueSuffix, italicSub = true) {
-        if (!textEl) return;
-        textEl.replaceChildren();
-
-        const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-        tVar.setAttribute("class", "svg-var");
-        tVar.setAttribute("font-style", "italic");
-        tVar.textContent = prefix;
-        textEl.append(tVar);
-
-        if (sub) {
-          const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tSub.setAttribute("dy", "3");
-          tSub.setAttribute("font-size", "8.5");
-          if (italicSub) tSub.setAttribute("font-style", "italic");
-          tSub.textContent = sub;
-          textEl.append(tSub);
-        }
-
-        if (valueSuffix) {
-          const tVal = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          if (sub) tVal.setAttribute("dy", "-3");
-          tVal.textContent = valueSuffix;
-          textEl.append(tVal);
-        }
-      }
-
       function setReactionArrow(lineEl, textEl, prefix, sub, forceKN) {
         if (!lineEl || !textEl) return;
         const absF = Math.abs(forceKN);
@@ -636,7 +645,22 @@
           lineEl.setAttribute("y2", "283");
         }
 
-        setSvgSymbolLabel(textEl, prefix, sub, ` = ${signStr} kN`, true);
+        textEl.replaceChildren();
+        const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        tVar.setAttribute("class", "svg-var");
+        tVar.setAttribute("font-style", "italic");
+        tVar.textContent = prefix;
+
+        const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        tSub.setAttribute("dy", "3");
+        tSub.setAttribute("font-size", "8.5");
+        tSub.textContent = sub;
+
+        const tVal = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        tVal.setAttribute("dy", "-3");
+        tVal.textContent = ` = ${signStr} kN`;
+
+        textEl.append(tVar, tSub, tVal);
       }
 
       function updateSchematic(data) {
@@ -645,15 +669,15 @@
           [s.ptotArrow, s.fstLArrow, s.falArrow, s.fstRArrow].forEach((el) => {
             if (el) el.setAttribute("visibility", "hidden");
           });
-          setSvgSymbolLabel(s.dimA1, "a", "", "", true);
-          setSvgSymbolLabel(s.dimA2, "a", "", "", true);
-          setSvgSymbolLabel(s.dimL, "L", "", "", true);
-          setSvgSymbolLabel(s.tempNote, "ΔT", "", "", false);
-          setSvgSymbolLabel(s.wLabel, "w", "", "", true);
-          setSvgSymbolLabel(s.ptotLabel, "P", "tot", "", false);
-          setSvgSymbolLabel(s.fstLLabel, "F", "st", "", true);
-          setSvgSymbolLabel(s.falLabel, "F", "al", "", true);
-          setSvgSymbolLabel(s.fstRLabel, "F", "st", "", true);
+          s.dimA1.textContent = "a";
+          s.dimA2.textContent = "a";
+          s.dimL.textContent = "L";
+          if (s.tempNote) s.tempNote.textContent = "ΔT";
+          if (s.wLabel) s.wLabel.textContent = "w";
+          if (s.ptotLabel) s.ptotLabel.textContent = "P_tot";
+          if (s.fstLLabel) s.fstLLabel.textContent = "F_st";
+          if (s.falLabel) s.falLabel.textContent = "F_al";
+          if (s.fstRLabel) s.fstRLabel.textContent = "F_st";
           return;
         }
 
@@ -672,14 +696,46 @@
         s.dimA2.textContent = `${fmt(a, 0)} mm`;
         s.dimL.textContent = `${fmt(L, 0)} mm`;
 
-        const dTStr = dT > 0 ? `+${fmt(dT, 0)}` : fmt(dT, 0);
-        setSvgSymbolLabel(s.tempNote, "ΔT", "", ` = ${dTStr}°C`, false);
-        setSvgSymbolLabel(s.wLabel, "w", "", ` = ${fmt(w, 0)} kN/m`, true);
+        if (s.tempNote) {
+          const dTStr = dT > 0 ? `+${fmt(dT, 0)}` : fmt(dT, 0);
+          s.tempNote.replaceChildren();
+          const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tVar.setAttribute("class", "svg-var");
+          tVar.textContent = "ΔT";
+          const tRest = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tRest.textContent = ` = ${dTStr}°C`;
+          s.tempNote.append(tVar, tRest);
+        }
+
+        if (s.wLabel) {
+          s.wLabel.replaceChildren();
+          const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tVar.setAttribute("class", "svg-var");
+          tVar.setAttribute("font-style", "italic");
+          tVar.textContent = "w";
+          const tRest = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tRest.textContent = ` = ${fmt(w, 0)} kN/m`;
+          s.wLabel.append(tVar, tRest);
+        }
 
         if (s.ptotArrow) {
           s.ptotArrow.setAttribute("visibility", PtotKN > EPS ? "visible" : "hidden");
         }
-        setSvgSymbolLabel(s.ptotLabel, "P", "tot", ` = ${fmt(PtotKN, 1)} kN`, false);
+        if (s.ptotLabel) {
+          s.ptotLabel.replaceChildren();
+          const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tVar.setAttribute("class", "svg-var");
+          tVar.setAttribute("font-style", "italic");
+          tVar.textContent = "P";
+          const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tSub.setAttribute("dy", "3");
+          tSub.setAttribute("font-size", "8.5");
+          tSub.textContent = "tot";
+          const tRest = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tRest.setAttribute("dy", "-3");
+          tRest.textContent = ` = ${fmt(PtotKN, 1)} kN`;
+          s.ptotLabel.append(tVar, tSub, tRest);
+        }
 
         setReactionArrow(s.fstLArrow, s.fstLLabel, "F", "st", FstKN);
         setReactionArrow(s.falArrow, s.falLabel, "F", "al", FalKN);
@@ -802,7 +858,7 @@
           createStepCard(
             "Step 3",
             "Simultaneous Solution for Post Forces",
-            String.raw`$$F_{\text{st}} = ${fmt(FStKN, 1)}\text{ kN}\;\left(${Math.abs(FStKN) < EPS ? "\\text{Zero}" : FStKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right), \qquad F_{\text{al}} = ${fmt(FAlKN, 1)}\text{ kN}\;\left(${Math.abs(FAlKN) < EPS ? "\\text{Zero}" : FAlKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right)$$`,
+            String.raw`$$F_{\text{st}} = ${fmt(FStKN, 1)}\text{ kN}\;\left(${Math.abs(FStKN) < EPS ? "Zero" : FStKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right), \qquad F_{\text{al}} = ${fmt(FAlKN, 1)}\text{ kN}\;\left(${Math.abs(FAlKN) < EPS ? "Zero" : FAlKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right)$$`,
             false
           ),
           createStepCard(
@@ -826,7 +882,7 @@
 
         dom.outDelta.textContent = String.raw`$${fmt(deltaMm, 3)}\,\text{mm}$`;
         dom.noteDelta.textContent =
-          Math.abs(deltaMm) < EPS ? "Zero vertical shift" : deltaMm < 0 ? String.raw`Upward net shift ($+\downarrow$)` : String.raw`Downward net shift ($+\downarrow$)`;
+          Math.abs(deltaMm) < EPS ? "Zero vertical shift" : deltaMm < 0 ? "Upward net shift (+↓)" : "Downward net shift (+↓)";
 
         renderMath(dom.finalGrid);
 
