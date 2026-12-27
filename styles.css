@@ -19,15 +19,6 @@
   --surface-subtle: #f8fafc;
   --radius: 8px;
   --radius-lg: 12px;
-
-  /* Shared motion curves & durations for fluid, cohesive transitions */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-press: cubic-bezier(0.2, 0, 0, 1);
-  --dur-press: 90ms;
-  --dur-fast: 190ms;
-  --dur-med: 280ms;
-  --dur-slow: 420ms;
 }
 
 *,
@@ -40,7 +31,6 @@
 
 html {
   scrollbar-gutter: stable;
-  scroll-behavior: smooth;
 }
 
 body {
@@ -132,7 +122,6 @@ button,
 :is(button, input, select, textarea, a):focus-visible {
   outline: 3px solid var(--navy-dark);
   outline-offset: 2px;
-  transition: outline-offset var(--dur-fast) var(--ease-out-expo);
 }
 
 .site-header .nav-btn:focus-visible {
@@ -168,16 +157,8 @@ button,
   overflow: hidden;
   background-color: var(--navy-deep);
   background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(148, 163, 184, 0.08) 0 1px,
-      transparent 1px 28px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(148, 163, 184, 0.08) 0 1px,
-      transparent 1px 28px
-    ),
+    repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.08) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.08) 0 1px, transparent 1px 28px),
     linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-dark) 52%, var(--navy-mid) 100%);
   background-size: 28px 28px, 28px 28px, 100% 100%;
   color: var(--white);
@@ -189,7 +170,6 @@ button,
     0 2px 6px rgba(10, 25, 47, 0.16);
 }
 
-/* Layer 1: Architectural photo preserved with edge-fade mask */
 .site-header::before {
   content: "";
   position: absolute;
@@ -204,7 +184,6 @@ button,
   mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.98) 50%, rgba(0, 0, 0, 0.72) 100%);
 }
 
-/* Layer 2: Smooth slate/navy, steel-blue midtone, and faint amber/gold edge glow */
 .site-header::after {
   content: "";
   position: absolute;
@@ -265,7 +244,7 @@ button,
 .brand h1 {
   position: relative;
   display: inline-block;
-  color: var(--white); /* fallback */
+  color: var(--white);
   background: linear-gradient(
     102deg,
     #cbd5e1 0%,
@@ -286,7 +265,7 @@ button,
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.16));
   will-change: background-position, filter;
-  animation: ce-hub-organic-shimmer 9.2s var(--ease-smooth) infinite;
+  animation: ce-hub-organic-shimmer 9.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
   font-size: 1.45rem;
   font-weight: 700;
   line-height: 1.25;
@@ -314,57 +293,23 @@ button,
   transform: skewX(-18deg) translateX(0);
   opacity: 0;
   will-change: transform, opacity;
-  animation: ce-hub-ray-drift 9.2s var(--ease-smooth) infinite;
+  animation: ce-hub-ray-drift 9.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
 }
 
 @keyframes ce-hub-organic-shimmer {
-  0% {
-    background-position: 165% 0;
-    filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.1));
-  }
-  12% {
-    background-position: 92% 0;
-    filter: drop-shadow(0 0 12px rgba(254, 249, 195, 0.28));
-  }
-  23% {
-    background-position: 22% 0;
-    filter: drop-shadow(0 0 17px rgba(255, 251, 235, 0.44));
-  }
-  37% {
-    background-position: -165% 0;
-    filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.12));
-  }
-  100% {
-    background-position: -165% 0;
-    filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.1));
-  }
+  0% { background-position: 165% 0; filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.1)); }
+  12% { background-position: 92% 0; filter: drop-shadow(0 0 12px rgba(254, 249, 195, 0.28)); }
+  23% { background-position: 22% 0; filter: drop-shadow(0 0 17px rgba(255, 251, 235, 0.44)); }
+  37% { background-position: -165% 0; filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.12)); }
+  100% { background-position: -165% 0; filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.1)); }
 }
 
 @keyframes ce-hub-ray-drift {
-  0% {
-    opacity: 0;
-    transform: skewX(-18deg) translateX(0);
-  }
-  7% {
-    opacity: 0.38;
-    transform: skewX(-18deg) translateX(95%);
-  }
-  19% {
-    opacity: 0.92;
-    transform: skewX(-18deg) translateX(265%);
-  }
-  31% {
-    opacity: 0.28;
-    transform: skewX(-18deg) translateX(410%);
-  }
-  37% {
-    opacity: 0;
-    transform: skewX(-18deg) translateX(475%);
-  }
-  100% {
-    opacity: 0;
-    transform: skewX(-18deg) translateX(475%);
-  }
+  0% { opacity: 0; transform: skewX(-18deg) translateX(0); }
+  7% { opacity: 0.38; transform: skewX(-18deg) translateX(95%); }
+  19% { opacity: 0.92; transform: skewX(-18deg) translateX(265%); }
+  31% { opacity: 0.28; transform: skewX(-18deg) translateX(410%); }
+  37%, 100% { opacity: 0; transform: skewX(-18deg) translateX(475%); }
 }
 
 .subtitle {
@@ -396,12 +341,12 @@ button,
   cursor: pointer;
   box-shadow: none;
   transition:
-    transform var(--dur-fast) var(--ease-out-expo),
-    background var(--dur-med) var(--ease-smooth),
-    background-color var(--dur-med) var(--ease-smooth),
-    border-color var(--dur-med) var(--ease-smooth),
-    color var(--dur-fast) var(--ease-smooth),
-    box-shadow var(--dur-med) var(--ease-smooth);
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-btn:hover:not(.active) {
@@ -420,7 +365,7 @@ button,
 .nav-btn:active,
 .nav-btn.active:active {
   transform: translateY(1px) scale(0.975);
-  transition-duration: var(--dur-press);
+  transition-duration: 0.08s;
 }
 
 .nav-btn.active {
@@ -485,23 +430,23 @@ button,
   font-weight: 600;
   cursor: pointer;
   transition:
-    transform var(--dur-fast) var(--ease-out-expo),
-    background-color var(--dur-med) var(--ease-smooth),
-    border-color var(--dur-med) var(--ease-smooth),
-    color var(--dur-fast) var(--ease-smooth),
-    box-shadow var(--dur-med) var(--ease-smooth);
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .course-tab:hover:not(.active) {
   border-color: var(--navy-dark);
   background: var(--hover-tint);
-  box-shadow: 0 2px 6px rgba(10, 25, 47, 0.08);
+  box-shadow: 0 1px 4px rgba(10, 25, 47, 0.08);
 }
 
 .course-tab:active,
 .course-tab.active:active {
   transform: translateY(1px) scale(0.97);
-  transition-duration: var(--dur-press);
+  transition-duration: 0.06s;
 }
 
 .course-tab.active {
@@ -511,9 +456,7 @@ button,
 }
 
 /* ==========================================================================
-   TAP PILL GLIDE EFFECT (TOP NAV & COURSE FILTER TABS)
-   Uses CSS Anchor Positioning when supported so the active pill smoothly
-   glides and resizes between buttons without extra JS or HTML wrappers.
+   TAP PILL GLIDE EFFECT (CSS Anchor Positioning)
    ========================================================================== */
 @supports (anchor-name: --tab-glide) and (top: anchor(top)) {
   .main-nav {
@@ -549,16 +492,15 @@ button,
       inset 0 1px 0 rgba(255, 255, 255, 0.55),
       0 4px 14px rgba(250, 204, 21, 0.28);
     transition:
-      top 0.36s var(--ease-out-expo),
-      left 0.36s var(--ease-out-expo),
-      right 0.36s var(--ease-out-expo),
-      bottom 0.36s var(--ease-out-expo),
-      transform var(--dur-fast) var(--ease-out-expo);
+      top 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      left 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      right 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .main-nav:has(.nav-btn.active:active)::after {
     transform: translateY(1px) scale(0.975);
-    transition-duration: var(--dur-press);
   }
 
   .course-tabs {
@@ -586,16 +528,15 @@ button,
     border: 1px solid var(--navy-dark);
     box-shadow: 0 3px 10px rgba(10, 25, 47, 0.18);
     transition:
-      top 0.34s var(--ease-out-expo),
-      left 0.34s var(--ease-out-expo),
-      right 0.34s var(--ease-out-expo),
-      bottom 0.34s var(--ease-out-expo),
-      transform var(--dur-fast) var(--ease-out-expo);
+      top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      right 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      bottom 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .course-tabs:has(.course-tab.active:active)::after {
     transform: translateY(1px) scale(0.97);
-    transition-duration: var(--dur-press);
   }
 }
 
@@ -611,12 +552,12 @@ button,
   background: var(--bg-light);
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.06);
   transition:
-    flex-basis var(--dur-slow) var(--ease-out-expo),
-    width var(--dur-slow) var(--ease-out-expo),
-    background-color var(--dur-med) var(--ease-smooth),
-    border-color var(--dur-med) var(--ease-smooth),
-    box-shadow var(--dur-med) var(--ease-out-expo),
-    transform var(--dur-fast) var(--ease-press);
+    flex-basis 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.14s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .search-box::before {
@@ -632,7 +573,7 @@ button,
   background-position: center;
   background-size: contain;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a192f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='20' y1='20' x2='16.35' y2='16.35'/%3E%3C/svg%3E");
-  transition: transform var(--dur-med) var(--ease-out-expo);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .search-box:hover {
@@ -643,7 +584,6 @@ button,
 
 .search-box:active {
   transform: scale(0.985);
-  transition-duration: var(--dur-press);
 }
 
 .search-box:focus-within,
@@ -678,8 +618,8 @@ button,
   background: transparent;
   cursor: pointer;
   transition:
-    padding var(--dur-slow) var(--ease-out-expo),
-    color var(--dur-fast) var(--ease-smooth);
+    padding 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.2s ease;
 }
 
 .search-box input:focus,
@@ -701,7 +641,7 @@ button,
   color: var(--navy-dark);
   font-weight: 600;
   opacity: 1;
-  transition: opacity var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth);
+  transition: opacity 0.18s ease, color 0.18s ease;
 }
 
 .search-box input:focus::placeholder,
@@ -717,7 +657,7 @@ button,
 @keyframes viewEnter {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
@@ -735,7 +675,7 @@ button,
 }
 
 .view-section.active.view-enter {
-  animation: viewEnter var(--dur-med) var(--ease-out-expo) both;
+  animation: viewEnter 0.16s cubic-bezier(0.2, 0, 0, 1) both;
 }
 
 /* ==========================================================================
@@ -759,7 +699,6 @@ button,
     0 14px 32px rgba(10, 25, 47, 0.08);
 }
 
-/* Soft high-rise silhouette depth layer for Home view */
 #view-home.active::before {
   content: "";
   position: absolute;
@@ -847,18 +786,14 @@ button,
     inset 0 1px 0 var(--white),
     0 8px 22px rgba(10, 25, 47, 0.08),
     0 1px 3px rgba(10, 25, 47, 0.05);
-  transition:
-    transform var(--dur-med) var(--ease-out-expo),
-    border-color var(--dur-med) var(--ease-smooth),
-    box-shadow var(--dur-med) var(--ease-smooth);
+  transition: border-color 0.16s ease-out, box-shadow 0.16s ease-out;
 }
 
 .profile-card:hover {
-  transform: translate3d(0, -2px, 0);
   border-color: var(--navy-light);
   box-shadow:
     inset 0 1px 0 var(--white),
-    0 14px 28px rgba(10, 25, 47, 0.11),
+    0 12px 24px rgba(10, 25, 47, 0.1),
     0 3px 8px rgba(10, 25, 47, 0.05);
 }
 
@@ -946,20 +881,19 @@ button,
   border: 2px solid transparent;
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.12);
   transition:
-    transform var(--dur-fast) var(--ease-out-expo),
-    background-color var(--dur-med) var(--ease-smooth),
-    border-color var(--dur-med) var(--ease-smooth),
-    box-shadow var(--dur-med) var(--ease-smooth);
+    transform 0.12s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.16s ease-out,
+    border-color 0.16s ease-out,
+    box-shadow 0.16s ease-out;
 }
 
 .profile-link:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(10, 25, 47, 0.16);
+  box-shadow: 0 3px 8px rgba(10, 25, 47, 0.12);
 }
 
 .profile-link:active {
-  transform: translateY(1px) scale(0.98);
-  transition-duration: var(--dur-press);
+  transform: translateY(1px);
+  transition-duration: 0.04s;
 }
 
 .profile-link:focus-visible {
@@ -1077,7 +1011,7 @@ button,
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: filter var(--dur-med) var(--ease-smooth);
+  transition: filter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .video-poster-btn::before {
@@ -1090,7 +1024,7 @@ button,
     rgba(6, 17, 32, 0.56) 100%
   );
   opacity: 0.72;
-  transition: opacity var(--dur-med) var(--ease-smooth);
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
@@ -1124,9 +1058,9 @@ button,
     0 3px 8px rgba(0, 0, 0, 0.28);
   transform: translate3d(0, 0, 0) scale(1);
   transition:
-    transform var(--dur-med) var(--ease-out-expo),
-    box-shadow var(--dur-med) var(--ease-smooth),
-    filter var(--dur-fast) var(--ease-smooth);
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.2s ease-out;
 }
 
 .video-poster-btn:hover .video-poster-label,
@@ -1146,7 +1080,7 @@ button,
   box-shadow:
     inset 0 2px 5px rgba(10, 25, 47, 0.28),
     0 4px 10px rgba(0, 0, 0, 0.38);
-  transition-duration: var(--dur-press);
+  transition-duration: 0.08s;
 }
 
 .module-empty-state {
@@ -1261,7 +1195,6 @@ button,
 .module-list {
   max-height: 620px;
   overflow-y: auto;
-  scroll-behavior: smooth;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
 }
@@ -1277,25 +1210,23 @@ button,
   cursor: pointer;
   display: block;
   transition:
-    transform var(--dur-fast) var(--ease-out-expo),
-    background-color var(--dur-med) var(--ease-smooth),
-    border-color var(--dur-med) var(--ease-smooth);
+    transform 0.12s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out;
 }
 
 .module-item:hover {
   background: var(--hover-tint);
-  transform: translate3d(2px, 0, 0);
 }
 
 .module-item:active {
-  transform: translate3d(4px, 0, 0);
-  transition-duration: var(--dur-press);
+  transform: translate3d(2px, 0, 0);
+  transition-duration: 0.04s;
 }
 
 .module-item.active {
   background: var(--yellow-soft);
   border-left-color: var(--navy-dark);
-  transform: translate3d(0, 0, 0);
 }
 
 .module-item-top {
@@ -1342,11 +1273,11 @@ button,
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.1);
   transition:
-    transform var(--dur-fast) var(--ease-out-expo),
-    background-color var(--dur-med) var(--ease-smooth),
-    border-color var(--dur-med) var(--ease-smooth),
-    color var(--dur-fast) var(--ease-smooth),
-    box-shadow var(--dur-med) var(--ease-smooth);
+    transform 0.12s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out,
+    color 0.15s ease-out,
+    box-shadow 0.15s ease-out;
 }
 
 .btn-primary {
@@ -1356,17 +1287,16 @@ button,
 }
 
 .btn-primary:hover {
-  transform: translateY(-1px);
   background: var(--yellow-accent);
   border-color: var(--yellow-accent);
   color: var(--navy-dark);
-  box-shadow: 0 5px 14px rgba(10, 25, 47, 0.14);
+  box-shadow: 0 3px 8px rgba(10, 25, 47, 0.12);
 }
 
 .btn-primary:active {
-  transform: translateY(1px) scale(0.985);
+  transform: translateY(1px);
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.14);
-  transition-duration: var(--dur-press);
+  transition-duration: 0.04s;
 }
 
 .btn-secondary {
@@ -1376,15 +1306,14 @@ button,
 }
 
 .btn-secondary:hover {
-  transform: translateY(-1px);
   background: var(--hover-tint);
-  box-shadow: 0 5px 14px rgba(10, 25, 47, 0.1);
+  box-shadow: 0 3px 8px rgba(10, 25, 47, 0.08);
 }
 
 .btn-secondary:active {
-  transform: translateY(1px) scale(0.985);
+  transform: translateY(1px);
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.1);
-  transition-duration: var(--dur-press);
+  transition-duration: 0.04s;
 }
 
 .solver-open-btn {
@@ -1396,21 +1325,19 @@ button,
 }
 
 .solver-open-btn:hover {
-  transform: translateY(-1px);
   background: var(--yellow-accent);
   border-color: var(--yellow-accent);
   color: var(--navy-dark);
-  box-shadow: 0 5px 15px rgba(10, 25, 47, 0.15);
+  box-shadow: 0 3px 9px rgba(10, 25, 47, 0.13);
 }
 
 .solver-open-btn:active {
-  transform: translateY(1px) scale(0.985);
+  transform: translateY(1px);
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.16);
-  transition-duration: var(--dur-press);
+  transition-duration: 0.04s;
 }
 
-.formula-grid,
-.calc-grid {
+.formula-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
   gap: 20px;
@@ -1427,16 +1354,6 @@ button,
   content-visibility: auto;
   contain-intrinsic-size: auto 280px;
   break-inside: avoid;
-  transition:
-    transform var(--dur-med) var(--ease-out-expo),
-    border-color var(--dur-med) var(--ease-smooth),
-    box-shadow var(--dur-med) var(--ease-smooth);
-}
-
-.formula-card:hover {
-  transform: translate3d(0, -2px, 0);
-  border-color: var(--navy-light);
-  box-shadow: 0 10px 22px rgba(10, 25, 47, 0.08);
 }
 
 .formula-card h3 {
@@ -1497,7 +1414,6 @@ button,
   font-variant-numeric: tabular-nums;
 }
 
-/* KaTeX spacing & overflow */
 .katex {
   font-size: 1.06em;
 }
@@ -1510,6 +1426,7 @@ button,
 
 /* Calculators & problem solver cards */
 .calc-grid {
+  display: grid;
   gap: 24px;
   grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
   align-items: stretch;
@@ -1532,30 +1449,30 @@ button,
     inset 0 1px 0 var(--white),
     0 6px 18px rgba(10, 25, 47, 0.06);
   transition:
-    transform var(--dur-med) var(--ease-out-expo),
-    border-color var(--dur-med) var(--ease-smooth),
-    border-top-color var(--dur-med) var(--ease-smooth),
-    box-shadow var(--dur-med) var(--ease-smooth);
+    transform 0.16s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.16s ease-out,
+    border-top-color 0.16s ease-out,
+    box-shadow 0.16s ease-out;
 }
 
 .calc-card:hover,
 .calc-card:focus-within {
-  transform: translate3d(0, -3px, 0);
+  transform: translate3d(0, -2px, 0);
   background: var(--white);
   border-color: var(--navy-light);
   border-top-color: var(--yellow-hover);
   box-shadow:
     inset 0 1px 0 var(--white),
-    0 14px 28px rgba(10, 25, 47, 0.12),
+    0 12px 24px rgba(10, 25, 47, 0.11),
     0 2px 6px rgba(10, 25, 47, 0.06);
 }
 
 .calc-card:active {
-  transform: translate3d(0, 0, 0) scale(0.992);
+  transform: translate3d(0, 0, 0);
   box-shadow:
     inset 0 1px 0 var(--white),
     0 5px 12px rgba(10, 25, 47, 0.08);
-  transition-duration: var(--dur-press);
+  transition-duration: 0.06s;
 }
 
 #view-calculators .calc-card .badge {
@@ -1705,18 +1622,14 @@ button,
   .nav-btn.active:active,
   .course-tab:active,
   .course-tab.active:active,
-  .module-item:hover,
   .module-item:active,
-  .btn-primary:hover,
   .btn-primary:active,
-  .btn-secondary:hover,
   .btn-secondary:active,
   .solver-open-btn:hover,
   .solver-open-btn:active,
   .profile-link:hover,
   .profile-link:active,
   .profile-card:hover,
-  .formula-card:hover,
   .calc-card:hover,
   .calc-card:focus-within,
   .calc-card:active,
