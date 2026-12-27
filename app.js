@@ -192,7 +192,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const promise = Promise.resolve(loadCourseModuleGroup(key))
         .then(() => {
           syncPrecomputedIndexes();
-          return hasCourseGroup(key);
+          const loaded = hasCourseGroup(key);
+          if (!loaded) externalModuleCache.delete(key);
+          return loaded;
         })
         .catch(() => {
           externalModuleCache.delete(key);
@@ -211,21 +213,46 @@ document.addEventListener("DOMContentLoaded", () => {
         resolve(ok);
       };
 
-      if (existingScript) {
+      if (existingScript && existingScript.dataset.moduleStatus !== "error") {
         if (hasCourseGroup(key)) {
           finish(true);
           return;
         }
-        existingScript.addEventListener("load", () => finish(true), { once: true });
-        existingScript.addEventListener("error", () => finish(false), { once: true });
+        existingScript.addEventListener(
+          "load",
+          () => {
+            existingScript.dataset.moduleStatus = "loaded";
+            finish(hasCourseGroup(key));
+          },
+          { once: true }
+        );
+        existingScript.addEventListener(
+          "error",
+          () => {
+            existingScript.dataset.moduleStatus = "error";
+            finish(false);
+          },
+          { once: true }
+        );
         return;
+      }
+
+      if (existingScript) {
+        existingScript.remove();
       }
 
       const script = document.createElement("script");
       script.src = scriptPath;
-      script.defer = true;
-      script.onload = () => finish(true);
-      script.onerror = () => finish(false);
+      script.async = false;
+      script.dataset.moduleStatus = "loading";
+      script.onload = () => {
+        script.dataset.moduleStatus = "loaded";
+        finish(hasCourseGroup(key));
+      };
+      script.onerror = () => {
+        script.dataset.moduleStatus = "error";
+        finish(false);
+      };
       document.head.appendChild(script);
     });
 
@@ -1050,7 +1077,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const item = e.target.closest(".module-item");
         if (!item || !moduleListEl.contains(item)) return;
 
-        const chosen = moduleById.get(String(item.dataset.id));
+        const chosen = moduleById?.get(String(item.dataset.id));
         if (!chosen) return;
 
         setActiveModuleItem(item);
@@ -1116,8 +1143,12 @@ document.addEventListener("DOMContentLoaded", () => {
     formulaTotalCount = filtered.length;
     formulaSheetsContainer.innerHTML = filtered.map(getRenderedModuleCardHtml).join("");
     formulaRenderedCount = filtered.length;
-    if (!formulaSheetsContainer.querySelector("[data-katex-cached='1'] .katex")) {
-      renderMath(formulaSheetsContainer);
+    if (typeof window.renderMathInElement === "function") {
+      formulaSheetsContainer.querySelectorAll(".formula-card").forEach((card) => {
+        if (!card.querySelector("[data-katex-cached='1'] .katex")) {
+          renderMath(card);
+        }
+      });
     }
     updateFormulaBatchBar();
   }
