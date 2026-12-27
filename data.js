@@ -293,6 +293,14 @@ const SOLVERS_DATA = [
     summary: "Interactive solver calculating thermal stress, support reactions, and superposition compatibility for constrained steel bars with step-by-step derivations.",
     url: "solvers/pssom-16.html",
     openInNewTab: false
+  },
+  {
+    id: "pssom-17",
+    course: "strength",
+    title: "Thermal & Axial Forces in Three-Post Rigid Beam Solver",
+    summary: "Interactive solver computing axial forces, deflections, and compatibility for steel and aluminum posts under load and temperature change.",
+    url: "solvers/pssom-17.html",
+    openInNewTab: false
   }
 ];
 
