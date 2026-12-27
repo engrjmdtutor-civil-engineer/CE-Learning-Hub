@@ -19,6 +19,15 @@
   --surface-subtle: #f8fafc;
   --radius: 8px;
   --radius-lg: 12px;
+
+  /* Shared motion curves & durations for fluid, cohesive transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);
+  --dur-press: 90ms;
+  --dur-fast: 190ms;
+  --dur-med: 280ms;
+  --dur-slow: 420ms;
 }
 
 *,
@@ -31,6 +40,7 @@
 
 html {
   scrollbar-gutter: stable;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -122,6 +132,7 @@ button,
 :is(button, input, select, textarea, a):focus-visible {
   outline: 3px solid var(--navy-dark);
   outline-offset: 2px;
+  transition: outline-offset var(--dur-fast) var(--ease-out-expo);
 }
 
 .site-header .nav-btn:focus-visible {
@@ -275,7 +286,7 @@ button,
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.16));
   will-change: background-position, filter;
-  animation: ce-hub-organic-shimmer 9.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation: ce-hub-organic-shimmer 9.2s var(--ease-smooth) infinite;
   font-size: 1.45rem;
   font-weight: 700;
   line-height: 1.25;
@@ -303,7 +314,7 @@ button,
   transform: skewX(-18deg) translateX(0);
   opacity: 0;
   will-change: transform, opacity;
-  animation: ce-hub-ray-drift 9.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation: ce-hub-ray-drift 9.2s var(--ease-smooth) infinite;
 }
 
 @keyframes ce-hub-organic-shimmer {
@@ -385,12 +396,12 @@ button,
   cursor: pointer;
   box-shadow: none;
   transition:
-    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    transform var(--dur-fast) var(--ease-out-expo),
+    background var(--dur-med) var(--ease-smooth),
+    background-color var(--dur-med) var(--ease-smooth),
+    border-color var(--dur-med) var(--ease-smooth),
+    color var(--dur-fast) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth);
 }
 
 .nav-btn:hover:not(.active) {
@@ -409,7 +420,7 @@ button,
 .nav-btn:active,
 .nav-btn.active:active {
   transform: translateY(1px) scale(0.975);
-  transition-duration: 0.08s;
+  transition-duration: var(--dur-press);
 }
 
 .nav-btn.active {
@@ -474,23 +485,23 @@ button,
   font-weight: 600;
   cursor: pointer;
   transition:
-    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    transform var(--dur-fast) var(--ease-out-expo),
+    background-color var(--dur-med) var(--ease-smooth),
+    border-color var(--dur-med) var(--ease-smooth),
+    color var(--dur-fast) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth);
 }
 
 .course-tab:hover:not(.active) {
   border-color: var(--navy-dark);
   background: var(--hover-tint);
-  box-shadow: 0 1px 4px rgba(10, 25, 47, 0.08);
+  box-shadow: 0 2px 6px rgba(10, 25, 47, 0.08);
 }
 
 .course-tab:active,
 .course-tab.active:active {
   transform: translateY(1px) scale(0.97);
-  transition-duration: 0.06s;
+  transition-duration: var(--dur-press);
 }
 
 .course-tab.active {
@@ -538,15 +549,16 @@ button,
       inset 0 1px 0 rgba(255, 255, 255, 0.55),
       0 4px 14px rgba(250, 204, 21, 0.28);
     transition:
-      top 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-      left 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-      right 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-      bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      top 0.36s var(--ease-out-expo),
+      left 0.36s var(--ease-out-expo),
+      right 0.36s var(--ease-out-expo),
+      bottom 0.36s var(--ease-out-expo),
+      transform var(--dur-fast) var(--ease-out-expo);
   }
 
   .main-nav:has(.nav-btn.active:active)::after {
     transform: translateY(1px) scale(0.975);
+    transition-duration: var(--dur-press);
   }
 
   .course-tabs {
@@ -574,15 +586,16 @@ button,
     border: 1px solid var(--navy-dark);
     box-shadow: 0 3px 10px rgba(10, 25, 47, 0.18);
     transition:
-      top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      right 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      bottom 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      top 0.34s var(--ease-out-expo),
+      left 0.34s var(--ease-out-expo),
+      right 0.34s var(--ease-out-expo),
+      bottom 0.34s var(--ease-out-expo),
+      transform var(--dur-fast) var(--ease-out-expo);
   }
 
   .course-tabs:has(.course-tab.active:active)::after {
     transform: translateY(1px) scale(0.97);
+    transition-duration: var(--dur-press);
   }
 }
 
@@ -598,12 +611,12 @@ button,
   background: var(--bg-light);
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.06);
   transition:
-    flex-basis 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-    width 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.24s ease,
-    border-color 0.24s ease,
-    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.14s cubic-bezier(0.2, 0, 0, 1);
+    flex-basis var(--dur-slow) var(--ease-out-expo),
+    width var(--dur-slow) var(--ease-out-expo),
+    background-color var(--dur-med) var(--ease-smooth),
+    border-color var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-out-expo),
+    transform var(--dur-fast) var(--ease-press);
 }
 
 .search-box::before {
@@ -619,7 +632,7 @@ button,
   background-position: center;
   background-size: contain;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a192f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='20' y1='20' x2='16.35' y2='16.35'/%3E%3C/svg%3E");
-  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--dur-med) var(--ease-out-expo);
 }
 
 .search-box:hover {
@@ -630,6 +643,7 @@ button,
 
 .search-box:active {
   transform: scale(0.985);
+  transition-duration: var(--dur-press);
 }
 
 .search-box:focus-within,
@@ -664,8 +678,8 @@ button,
   background: transparent;
   cursor: pointer;
   transition:
-    padding 0.36s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.2s ease;
+    padding var(--dur-slow) var(--ease-out-expo),
+    color var(--dur-fast) var(--ease-smooth);
 }
 
 .search-box input:focus,
@@ -687,7 +701,7 @@ button,
   color: var(--navy-dark);
   font-weight: 600;
   opacity: 1;
-  transition: opacity 0.18s ease, color 0.18s ease;
+  transition: opacity var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth);
 }
 
 .search-box input:focus::placeholder,
@@ -703,7 +717,7 @@ button,
 @keyframes viewEnter {
   from {
     opacity: 0;
-    transform: translate3d(0, 6px, 0);
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
@@ -721,7 +735,7 @@ button,
 }
 
 .view-section.active.view-enter {
-  animation: viewEnter 0.16s cubic-bezier(0.2, 0, 0, 1) both;
+  animation: viewEnter var(--dur-med) var(--ease-out-expo) both;
 }
 
 /* ==========================================================================
@@ -833,14 +847,18 @@ button,
     inset 0 1px 0 var(--white),
     0 8px 22px rgba(10, 25, 47, 0.08),
     0 1px 3px rgba(10, 25, 47, 0.05);
-  transition: border-color 0.16s ease-out, box-shadow 0.16s ease-out;
+  transition:
+    transform var(--dur-med) var(--ease-out-expo),
+    border-color var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth);
 }
 
 .profile-card:hover {
+  transform: translate3d(0, -2px, 0);
   border-color: var(--navy-light);
   box-shadow:
     inset 0 1px 0 var(--white),
-    0 12px 24px rgba(10, 25, 47, 0.1),
+    0 14px 28px rgba(10, 25, 47, 0.11),
     0 3px 8px rgba(10, 25, 47, 0.05);
 }
 
@@ -928,19 +946,20 @@ button,
   border: 2px solid transparent;
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.12);
   transition:
-    transform 0.12s cubic-bezier(0.2, 0, 0, 1),
-    background-color 0.16s ease-out,
-    border-color 0.16s ease-out,
-    box-shadow 0.16s ease-out;
+    transform var(--dur-fast) var(--ease-out-expo),
+    background-color var(--dur-med) var(--ease-smooth),
+    border-color var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth);
 }
 
 .profile-link:hover {
-  box-shadow: 0 3px 8px rgba(10, 25, 47, 0.12);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(10, 25, 47, 0.16);
 }
 
 .profile-link:active {
-  transform: translateY(1px);
-  transition-duration: 0.04s;
+  transform: translateY(1px) scale(0.98);
+  transition-duration: var(--dur-press);
 }
 
 .profile-link:focus-visible {
@@ -1058,7 +1077,7 @@ button,
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: filter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: filter var(--dur-med) var(--ease-smooth);
 }
 
 .video-poster-btn::before {
@@ -1071,7 +1090,7 @@ button,
     rgba(6, 17, 32, 0.56) 100%
   );
   opacity: 0.72;
-  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity var(--dur-med) var(--ease-smooth);
   pointer-events: none;
 }
 
@@ -1105,9 +1124,9 @@ button,
     0 3px 8px rgba(0, 0, 0, 0.28);
   transform: translate3d(0, 0, 0) scale(1);
   transition:
-    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.2s ease-out;
+    transform var(--dur-med) var(--ease-out-expo),
+    box-shadow var(--dur-med) var(--ease-smooth),
+    filter var(--dur-fast) var(--ease-smooth);
 }
 
 .video-poster-btn:hover .video-poster-label,
@@ -1127,7 +1146,7 @@ button,
   box-shadow:
     inset 0 2px 5px rgba(10, 25, 47, 0.28),
     0 4px 10px rgba(0, 0, 0, 0.38);
-  transition-duration: 0.08s;
+  transition-duration: var(--dur-press);
 }
 
 .module-empty-state {
@@ -1242,6 +1261,7 @@ button,
 .module-list {
   max-height: 620px;
   overflow-y: auto;
+  scroll-behavior: smooth;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
 }
@@ -1257,23 +1277,25 @@ button,
   cursor: pointer;
   display: block;
   transition:
-    transform 0.12s cubic-bezier(0.2, 0, 0, 1),
-    background-color 0.15s ease-out,
-    border-color 0.15s ease-out;
+    transform var(--dur-fast) var(--ease-out-expo),
+    background-color var(--dur-med) var(--ease-smooth),
+    border-color var(--dur-med) var(--ease-smooth);
 }
 
 .module-item:hover {
   background: var(--hover-tint);
+  transform: translate3d(2px, 0, 0);
 }
 
 .module-item:active {
-  transform: translate3d(2px, 0, 0);
-  transition-duration: 0.04s;
+  transform: translate3d(4px, 0, 0);
+  transition-duration: var(--dur-press);
 }
 
 .module-item.active {
   background: var(--yellow-soft);
   border-left-color: var(--navy-dark);
+  transform: translate3d(0, 0, 0);
 }
 
 .module-item-top {
@@ -1320,11 +1342,11 @@ button,
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.1);
   transition:
-    transform 0.12s cubic-bezier(0.2, 0, 0, 1),
-    background-color 0.15s ease-out,
-    border-color 0.15s ease-out,
-    color 0.15s ease-out,
-    box-shadow 0.15s ease-out;
+    transform var(--dur-fast) var(--ease-out-expo),
+    background-color var(--dur-med) var(--ease-smooth),
+    border-color var(--dur-med) var(--ease-smooth),
+    color var(--dur-fast) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth);
 }
 
 .btn-primary {
@@ -1334,16 +1356,17 @@ button,
 }
 
 .btn-primary:hover {
+  transform: translateY(-1px);
   background: var(--yellow-accent);
   border-color: var(--yellow-accent);
   color: var(--navy-dark);
-  box-shadow: 0 3px 8px rgba(10, 25, 47, 0.12);
+  box-shadow: 0 5px 14px rgba(10, 25, 47, 0.14);
 }
 
 .btn-primary:active {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.985);
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.14);
-  transition-duration: 0.04s;
+  transition-duration: var(--dur-press);
 }
 
 .btn-secondary {
@@ -1353,14 +1376,15 @@ button,
 }
 
 .btn-secondary:hover {
+  transform: translateY(-1px);
   background: var(--hover-tint);
-  box-shadow: 0 3px 8px rgba(10, 25, 47, 0.08);
+  box-shadow: 0 5px 14px rgba(10, 25, 47, 0.1);
 }
 
 .btn-secondary:active {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.985);
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.1);
-  transition-duration: 0.04s;
+  transition-duration: var(--dur-press);
 }
 
 .solver-open-btn {
@@ -1372,16 +1396,17 @@ button,
 }
 
 .solver-open-btn:hover {
+  transform: translateY(-1px);
   background: var(--yellow-accent);
   border-color: var(--yellow-accent);
   color: var(--navy-dark);
-  box-shadow: 0 3px 9px rgba(10, 25, 47, 0.13);
+  box-shadow: 0 5px 15px rgba(10, 25, 47, 0.15);
 }
 
 .solver-open-btn:active {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.985);
   box-shadow: 0 1px 2px rgba(10, 25, 47, 0.16);
-  transition-duration: 0.04s;
+  transition-duration: var(--dur-press);
 }
 
 .formula-grid,
@@ -1402,6 +1427,16 @@ button,
   content-visibility: auto;
   contain-intrinsic-size: auto 280px;
   break-inside: avoid;
+  transition:
+    transform var(--dur-med) var(--ease-out-expo),
+    border-color var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth);
+}
+
+.formula-card:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: var(--navy-light);
+  box-shadow: 0 10px 22px rgba(10, 25, 47, 0.08);
 }
 
 .formula-card h3 {
@@ -1497,30 +1532,30 @@ button,
     inset 0 1px 0 var(--white),
     0 6px 18px rgba(10, 25, 47, 0.06);
   transition:
-    transform 0.16s cubic-bezier(0.2, 0, 0, 1),
-    border-color 0.16s ease-out,
-    border-top-color 0.16s ease-out,
-    box-shadow 0.16s ease-out;
+    transform var(--dur-med) var(--ease-out-expo),
+    border-color var(--dur-med) var(--ease-smooth),
+    border-top-color var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth);
 }
 
 .calc-card:hover,
 .calc-card:focus-within {
-  transform: translate3d(0, -2px, 0);
+  transform: translate3d(0, -3px, 0);
   background: var(--white);
   border-color: var(--navy-light);
   border-top-color: var(--yellow-hover);
   box-shadow:
     inset 0 1px 0 var(--white),
-    0 12px 24px rgba(10, 25, 47, 0.11),
+    0 14px 28px rgba(10, 25, 47, 0.12),
     0 2px 6px rgba(10, 25, 47, 0.06);
 }
 
 .calc-card:active {
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(0.992);
   box-shadow:
     inset 0 1px 0 var(--white),
     0 5px 12px rgba(10, 25, 47, 0.08);
-  transition-duration: 0.06s;
+  transition-duration: var(--dur-press);
 }
 
 #view-calculators .calc-card .badge {
@@ -1670,14 +1705,18 @@ button,
   .nav-btn.active:active,
   .course-tab:active,
   .course-tab.active:active,
+  .module-item:hover,
   .module-item:active,
+  .btn-primary:hover,
   .btn-primary:active,
+  .btn-secondary:hover,
   .btn-secondary:active,
   .solver-open-btn:hover,
   .solver-open-btn:active,
   .profile-link:hover,
   .profile-link:active,
   .profile-card:hover,
+  .formula-card:hover,
   .calc-card:hover,
   .calc-card:focus-within,
   .calc-card:active,
