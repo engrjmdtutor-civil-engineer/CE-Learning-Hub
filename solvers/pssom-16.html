@@ -608,6 +608,10 @@
         }
       }
 
+      function setVisibility(el, visible) {
+        if (el) el.setAttribute("visibility", visible ? "visible" : "hidden");
+      }
+
       function updateSchematic(data) {
         const { isValid, b, L, deltaT, F, sigma, deltaThermal } = data;
         const s = dom.svg;
@@ -619,6 +623,17 @@
           setTspanPair(s.tempBadge, "ΔT", "", " = —");
           setTspanPair(s.fTopLabel, "F", "", " = —");
           setTspanPair(s.fBotLabel, "F", "", " = —");
+
+          setVisibility(s.fTopLine, false);
+          setVisibility(s.fBotLine, false);
+          setVisibility(s.fTopLabel, false);
+          setVisibility(s.fBotLabel, false);
+          setVisibility(s.thermalGhost, false);
+          setVisibility(s.thermalDatum, false);
+          setVisibility(s.dtArrow, false);
+          setVisibility(s.dfArrow, false);
+          setVisibility(s.dtLabel, false);
+          setVisibility(s.dfLabel, false);
           return;
         }
 
@@ -651,27 +666,29 @@
         const fText = ` = ${fmt(fAbs, 3)} kip`;
         setTspanPair(s.fTopLabel, "F", "", fText);
         setTspanPair(s.fBotLabel, "F", "", fText);
+        setVisibility(s.fTopLabel, true);
+        setVisibility(s.fBotLabel, true);
 
         // Flip FBD arrows for compression (deltaT > 0), tension (deltaT < 0), or zero load
         if (Math.abs(deltaT) < EPS) {
-          s.fTopLine.setAttribute("visibility", "hidden");
-          s.fBotLine.setAttribute("visibility", "hidden");
+          setVisibility(s.fTopLine, false);
+          setVisibility(s.fBotLine, false);
           setTspanPair(s.fTopLabel, "F", "", " = 0.000 kip");
           setTspanPair(s.fBotLabel, "F", "", " = 0.000 kip");
         } else if (deltaT > 0) {
           // Compression: forces push inward onto bar
-          s.fTopLine.setAttribute("visibility", "visible");
+          setVisibility(s.fTopLine, true);
           s.fTopLine.setAttribute("y1", "86");
           s.fTopLine.setAttribute("y2", "138");
-          s.fBotLine.setAttribute("visibility", "visible");
+          setVisibility(s.fBotLine, true);
           s.fBotLine.setAttribute("y1", "406");
           s.fBotLine.setAttribute("y2", "360");
         } else {
           // Tension: forces pull outward from bar
-          s.fTopLine.setAttribute("visibility", "visible");
+          setVisibility(s.fTopLine, true);
           s.fTopLine.setAttribute("y1", "140");
           s.fTopLine.setAttribute("y2", "88");
-          s.fBotLine.setAttribute("visibility", "visible");
+          setVisibility(s.fBotLine, true);
           s.fBotLine.setAttribute("y1", "358");
           s.fBotLine.setAttribute("y2", "408");
         }
@@ -682,51 +699,57 @@
         s.thermalGhost.setAttribute("width", String(barW));
 
         if (Math.abs(deltaT) < EPS) {
-          s.thermalGhost.setAttribute("visibility", "hidden");
-          s.thermalDatum.setAttribute("visibility", "hidden");
-          s.dtArrow.setAttribute("visibility", "hidden");
-          s.dfArrow.setAttribute("visibility", "hidden");
+          setVisibility(s.thermalGhost, false);
+          setVisibility(s.thermalDatum, false);
+          setVisibility(s.dtArrow, false);
+          setVisibility(s.dfArrow, false);
+          setVisibility(s.dtLabel, false);
+          setVisibility(s.dfLabel, false);
           s.dtLabel.setAttribute("y", "128");
           s.dfLabel.setAttribute("y", "158");
         } else if (deltaT > 0) {
           // Expansion upward above y = 142, then compressed downward back to y = 142
           const yGhost = 142 - shiftPx;
-          s.thermalGhost.setAttribute("visibility", "visible");
+          setVisibility(s.thermalGhost, true);
           s.thermalGhost.setAttribute("y", String(yGhost));
           s.thermalGhost.setAttribute("height", String(shiftPx));
 
-          s.thermalDatum.setAttribute("visibility", "visible");
+          setVisibility(s.thermalDatum, true);
           s.thermalDatum.setAttribute("y1", String(yGhost));
           s.thermalDatum.setAttribute("y2", String(yGhost));
 
-          s.dtArrow.setAttribute("visibility", "visible");
+          setVisibility(s.dtArrow, true);
           s.dtArrow.setAttribute("y1", "142");
           s.dtArrow.setAttribute("y2", String(yGhost + 3));
+          setVisibility(s.dtLabel, true);
           s.dtLabel.setAttribute("y", String(yGhost - 8));
 
-          s.dfArrow.setAttribute("visibility", "visible");
+          setVisibility(s.dfArrow, true);
           s.dfArrow.setAttribute("y1", String(yGhost));
           s.dfArrow.setAttribute("y2", "139");
+          setVisibility(s.dfLabel, true);
           s.dfLabel.setAttribute("y", "157");
         } else {
           // Contraction downward below y = 142, then pulled upward back to y = 142
           const yGhost = 142 + shiftPx;
-          s.thermalGhost.setAttribute("visibility", "visible");
+          setVisibility(s.thermalGhost, true);
           s.thermalGhost.setAttribute("y", "142");
           s.thermalGhost.setAttribute("height", String(shiftPx));
 
-          s.thermalDatum.setAttribute("visibility", "visible");
+          setVisibility(s.thermalDatum, true);
           s.thermalDatum.setAttribute("y1", String(yGhost));
           s.thermalDatum.setAttribute("y2", String(yGhost));
 
-          s.dtArrow.setAttribute("visibility", "visible");
+          setVisibility(s.dtArrow, true);
           s.dtArrow.setAttribute("y1", "142");
           s.dtArrow.setAttribute("y2", String(yGhost - 3));
+          setVisibility(s.dtLabel, true);
           s.dtLabel.setAttribute("y", String(yGhost + 14));
 
-          s.dfArrow.setAttribute("visibility", "visible");
+          setVisibility(s.dfArrow, true);
           s.dfArrow.setAttribute("y1", String(yGhost));
           s.dfArrow.setAttribute("y2", "145");
+          setVisibility(s.dfLabel, true);
           s.dfLabel.setAttribute("y", "131");
         }
 
@@ -886,13 +909,13 @@
           createStepCard(
             "Step 3",
             "Internal Axial Restraining Force (F)",
-            String.raw`$$F = \alpha\,\Delta T\,A\,E = \left[${fmt(alpha_e6, 2)}(10^{-6})/\!^\circ\text{F}\right](${fmt(deltaT, 1)}^\circ\text{F})(${fmt(A, 4)}\,\text{in.}^2)\left[${fmt(E_e3, 1)}(10^3)\,\text{kip/in.}^2\right] = ${fmt(Math.abs(F), 3)}\,\text{kip}\;${Math.abs(F) < EPS ? "" : F > 0 ? "(\\text{C})" : "(\\text{T})"}$$`,
+            String.raw`$$F = \alpha\,\Delta T\,A\,E = \left[${fmt(alpha_e6, 2)}(10^{-6})/\!^\circ\text{F}\right](${fmt(deltaT, 1)}^\circ\text{F})(${fmt(A, 4)}\,\text{in.}^2)\left[${fmt(E_e3, 1)}(10^3)\,\text{kip/in.}^2\right] = ${fmt(F, 3)}\,\text{kip}\;${Math.abs(F) < EPS ? "" : F > 0 ? "(\\text{C})" : "(\\text{T})"}$$`,
             false
           ),
           createStepCard(
             "Step 4",
             "Average Normal Thermal Stress & Compatibility Check",
-            String.raw`$$\sigma = \frac{F}{A} = \frac{${fmt(Math.abs(F), 3)}\,\text{kip}}{${fmt(A, 4)}\,\text{in.}^2} = ${fmt(Math.abs(sigma), 1)}\,\text{ksi}\;${Math.abs(sigma) < EPS ? "" : sigma > 0 ? "(\\text{Compression})" : "(\\text{Tension})"}$$
+            String.raw`$$\sigma = \frac{F}{A} = \frac{${fmt(F, 3)}\,\text{kip}}{${fmt(A, 4)}\,\text{in.}^2} = ${fmt(sigma, 1)}\,\text{ksi}\;${Math.abs(sigma) < EPS ? "" : sigma > 0 ? "(\\text{Compression})" : "(\\text{Tension})"}$$
             $$\text{Check: }\delta_T = ${fmt(deltaThermal, 5)}\,\text{in.}, \quad \delta_F = \frac{FL}{AE} = ${fmt(deltaMech, 5)}\,\text{in.} \implies \delta_T - \delta_F = ${fmt(compatResid, 6)}\,\text{in.} \approx 0\;\checkmark$$`,
             true
           )
