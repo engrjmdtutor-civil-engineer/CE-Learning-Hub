@@ -407,12 +407,12 @@
           </div>
           <div class="result-box">
             <span class="result-label">Aluminum Post Force ($F_{\text{al}}$)</span>
-            <strong class="result-value" id="out-fal">$123.0\,\text{kN}$</strong>
+            <strong class="result-value" id="out-fal">$122.9\,\text{kN}$</strong>
             <span class="result-note" id="note-fal">Compression</span>
           </div>
           <div class="result-box">
             <span class="result-label">Net Post Deflection ($\delta$)</span>
-            <strong class="result-value" id="out-delta">$-0.395\,\text{mm}$</strong>
+            <strong class="result-value" id="out-delta">$-0.196\,\text{mm}$</strong>
             <span class="result-note" id="note-delta">Upward net shift ($+\downarrow$)</span>
           </div>
         </div>
@@ -814,7 +814,7 @@
           createStepCard(
             "Step 3",
             "Simultaneous Solution for Post Forces",
-            String.raw`$$F_{\text{st}} = ${fmt(FStKN, 1)}\text{ kN}\;\left(${Math.abs(FStKN) < EPS ? "Zero" : FStKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right), \qquad F_{\text{al}} = ${fmt(FAlKN, 1)}\text{ kN}\;\left(${Math.abs(FAlKN) < EPS ? "Zero" : FAlKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right)$$`,
+            String.raw`$$F_{\text{st}} = ${fmt(FStKN, 1)}\text{ kN}\;\left(${Math.abs(FStKN) < EPS ? "\\text{Zero}" : FStKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right), \qquad F_{\text{al}} = ${fmt(FAlKN, 1)}\text{ kN}\;\left(${Math.abs(FAlKN) < EPS ? "\\text{Zero}" : FAlKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right)$$`,
             false
           ),
           createStepCard(
