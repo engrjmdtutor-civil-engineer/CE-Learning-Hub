@@ -626,8 +626,6 @@
 
           setVisibility(s.fTopLine, false);
           setVisibility(s.fBotLine, false);
-          setVisibility(s.fTopLabel, false);
-          setVisibility(s.fBotLabel, false);
           setVisibility(s.thermalGhost, false);
           setVisibility(s.thermalDatum, false);
           setVisibility(s.dtArrow, false);
@@ -666,8 +664,6 @@
         const fText = ` = ${fmt(fAbs, 3)} kip`;
         setTspanPair(s.fTopLabel, "F", "", fText);
         setTspanPair(s.fBotLabel, "F", "", fText);
-        setVisibility(s.fTopLabel, true);
-        setVisibility(s.fBotLabel, true);
 
         // Flip FBD arrows for compression (deltaT > 0), tension (deltaT < 0), or zero load
         if (Math.abs(deltaT) < EPS) {
@@ -909,13 +905,13 @@
           createStepCard(
             "Step 3",
             "Internal Axial Restraining Force (F)",
-            String.raw`$$F = \alpha\,\Delta T\,A\,E = \left[${fmt(alpha_e6, 2)}(10^{-6})/\!^\circ\text{F}\right](${fmt(deltaT, 1)}^\circ\text{F})(${fmt(A, 4)}\,\text{in.}^2)\left[${fmt(E_e3, 1)}(10^3)\,\text{kip/in.}^2\right] = ${fmt(F, 3)}\,\text{kip}\;${Math.abs(F) < EPS ? "" : F > 0 ? "(\\text{C})" : "(\\text{T})"}$$`,
+            String.raw`$$F = \alpha\,\Delta T\,A\,E = \left[${fmt(alpha_e6, 2)}(10^{-6})/\!^\circ\text{F}\right](${fmt(deltaT, 1)}^\circ\text{F})(${fmt(A, 4)}\,\text{in.}^2)\left[${fmt(E_e3, 1)}(10^3)\,\text{kip/in.}^2\right] = ${fmt(Math.abs(F), 3)}\,\text{kip}\;${Math.abs(F) < EPS ? "" : F > 0 ? "(\\text{C})" : "(\\text{T})"}$$`,
             false
           ),
           createStepCard(
             "Step 4",
             "Average Normal Thermal Stress & Compatibility Check",
-            String.raw`$$\sigma = \frac{F}{A} = \frac{${fmt(F, 3)}\,\text{kip}}{${fmt(A, 4)}\,\text{in.}^2} = ${fmt(sigma, 1)}\,\text{ksi}\;${Math.abs(sigma) < EPS ? "" : sigma > 0 ? "(\\text{Compression})" : "(\\text{Tension})"}$$
+            String.raw`$$\sigma = \frac{F}{A} = \frac{${fmt(Math.abs(F), 3)}\,\text{kip}}{${fmt(A, 4)}\,\text{in.}^2} = ${fmt(Math.abs(sigma), 1)}\,\text{ksi}\;${Math.abs(sigma) < EPS ? "" : sigma > 0 ? "(\\text{Compression})" : "(\\text{Tension})"}$$
             $$\text{Check: }\delta_T = ${fmt(deltaThermal, 5)}\,\text{in.}, \quad \delta_F = \frac{FL}{AE} = ${fmt(deltaMech, 5)}\,\text{in.} \implies \delta_T - \delta_F = ${fmt(compatResid, 6)}\,\text{in.} \approx 0\;\checkmark$$`,
             true
           )
@@ -999,8 +995,11 @@
           renderMath(tooltip);
           tooltip.classList.add("is-visible");
           tooltip.setAttribute("aria-hidden", "false");
-          tooltip.style.left = `${Math.min(rect.width - 240, Math.max(8, clientX - rect.left + 12))}px`;
-          tooltip.style.top = `${Math.max(8, clientY - rect.top - 34)}px`;
+          const tipWidth = Math.min(240, rect.width - 16);
+          const left = Math.min(Math.max(8, rect.width - tipWidth - 8), Math.max(8, clientX - rect.left + 12));
+          const top = Math.min(Math.max(8, rect.height - 56), Math.max(8, clientY - rect.top - 34));
+          tooltip.style.left = `${left}px`;
+          tooltip.style.top = `${top}px`;
         };
 
         const hideTooltip = () => {
@@ -1079,6 +1078,7 @@
 
         viewport.addEventListener("pointerdown", (e) => {
           if (e.button !== 0 || e.target.closest(".svg-interactive")) return;
+          hideTooltip();
           state.isPanning = true;
           state.panStartX = e.clientX - state.panX;
           state.panStartY = e.clientY - state.panY;
