@@ -58,15 +58,15 @@
       </div>
 
       <p class="problem-statement" id="problemStatementText">
-        An A-36 steel bar with square cross section $b \times b$ ($b = 0.5\text{ in.}$) and length $L = 2\text{ ft}$ is constrained to just fit between two fixed supports at $A$ and $B$ when $T_1 = 60^\circ\text{F}$. If the temperature changes to $T_2 = 120^\circ\text{F}$ (with $\alpha = 6.60 \times 10^{-6}/^\circ\text{F}$ and $E = 29 \times 10^3\text{ ksi}$), determine the average normal thermal stress $\sigma$ developed in the bar.
+        An A-36 steel bar with a square cross section ($b = 0.5\text{ in.}$) and length $L = 2\text{ ft}$ fits snugly between fixed supports at $A$ and $B$ at $T_1 = 60^\circ\text{F}$. After warming to $T_2 = 120^\circ\text{F}$ ($\alpha = 6.60 \times 10^{-6}/^\circ\text{F}$, $E = 29 \times 10^3\text{ ksi}$), find the average normal thermal stress $\sigma$ in the bar.
       </p>
 
       <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
         <figure class="schematic-card">
           <div class="schematic-header">
             <div class="schematic-title-group">
-              <h3>Constrained Bar, Cross Section &amp; Superposition Compatibility</h3>
-              <p class="schematic-hint">Hover or click any component to inspect; drag to pan and scroll to zoom.</p>
+              <h3>Constrained Bar, Cross Section &amp; Compatibility</h3>
+              <p class="schematic-hint">Click or hover a part to inspect; drag to pan, scroll to zoom.</p>
             </div>
             <button type="button" class="preset-btn" id="resetSelectionBtn" aria-label="Clear selected highlight">Clear Highlight</button>
           </div>
@@ -139,9 +139,9 @@
                 <line x1="230" y1="18" x2="230" y2="398" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4" />
                 <line x1="425" y1="18" x2="425" y2="398" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4" />
 
-                <text x="115" y="26" class="svg-label-halo" font-size="11.5" fill="#0a192f" text-anchor="middle">Constrained Bar &amp; Section</text>
+                <text x="115" y="26" class="svg-label-halo" font-size="11.5" fill="#0a192f" text-anchor="middle">Bar &amp; Cross Section</text>
                 <text x="327" y="26" class="svg-label-halo" font-size="11.5" fill="#0a192f" text-anchor="middle">Free-Body Diagram</text>
-                <text x="532" y="26" class="svg-label-halo" font-size="11.5" fill="#0a192f" text-anchor="middle">Superposition Compatibility</text>
+                <text x="532" y="26" class="svg-label-halo" font-size="11.5" fill="#0a192f" text-anchor="middle">Compatibility</text>
 
                 <!-- Layer 1: Geometry & Fixed Supports -->
                 <g id="layer-geometry">
@@ -154,7 +154,7 @@
                     aria-pressed="false"
                     data-key="section"
                     aria-label="Square cross section b by b"
-                    data-info="Square Cross Section: Area $A = b^2 = 0.250\,\text{in.}^2$ resisting uniform axial normal stress."
+                    data-info="Square Section: Area $A = b^2 = 0.250\,\text{in.}^2$ carries uniform axial stress."
                   >
                     <rect id="svg-sec-rect" x="97" y="58" width="32" height="32" fill="url(#steelSectionGrad)" stroke="#0a192f" stroke-width="1.8" filter="url(#partShadow)" />
                     <line x1="97" y1="58" x2="129" y2="90" stroke="#7c2d12" stroke-width="0.75" stroke-opacity="0.45" />
@@ -170,13 +170,13 @@
                     aria-pressed="false"
                     data-key="supportA"
                     aria-label="Fixed support A"
-                    data-info="Fixed Support $A$: Rigid upper boundary preventing upward thermal elongation ($\delta_{A/B} = 0$)."
+                    data-info="Support $A$: Fixed boundary enforcing $\delta_{A/B} = 0$."
                   >
                     <rect x="68" y="128" width="90" height="14" rx="2" fill="url(#fixedSupportGrad)" stroke="#0a192f" stroke-width="1.5" />
                     <rect x="68" y="128" width="90" height="14" fill="url(#wallHatch)" />
                     <line x1="64" y1="142" x2="162" y2="142" stroke="#0a192f" stroke-width="2.4" stroke-linecap="round" />
                     <text x="86" y="158" class="svg-label-halo" font-size="13" fill="#0a192f" text-anchor="middle">
-                      <tspan class="svg-var" font-style="italic">A</tspan>
+                      <tspan class="svg-var">A</tspan>
                     </text>
                   </g>
 
@@ -189,12 +189,12 @@
                     aria-pressed="false"
                     data-key="bar"
                     aria-label="A-36 steel bar"
-                    data-info="A-36 Steel Bar: Thermal expansion coefficient $\alpha = 6.60 \times 10^{-6}/^\circ\text{F}$, modulus $E = 29 \times 10^3\,\text{ksi}$."
+                    data-info="A-36 Steel: $\alpha = 6.60 \times 10^{-6}/^\circ\text{F}$, $E = 29 \times 10^3\,\text{ksi}$."
                   >
                     <rect id="svg-main-bar" x="101" y="142" width="24" height="214" fill="url(#steelBarGrad)" stroke="#0a192f" stroke-width="1.8" filter="url(#partShadow)" />
                     <line x1="105" y1="144" x2="105" y2="354" stroke="#ffedd5" stroke-width="1.1" stroke-opacity="0.65" />
                     <text id="svg-temp-badge" x="113" y="252" class="svg-label-halo" font-size="10.5" fill="#0a192f" text-anchor="middle">
-                      <tspan class="svg-var" font-style="italic">&Delta;T</tspan>
+                      <tspan class="svg-var">&Delta;T</tspan>
                       <tspan> = +60&deg;F</tspan>
                     </text>
                   </g>
@@ -208,13 +208,13 @@
                     aria-pressed="false"
                     data-key="supportB"
                     aria-label="Fixed support B"
-                    data-info="Fixed Support $B$: Rigid lower boundary developing equal and opposite axial reaction $F_B = F_A = F$."
+                    data-info="Support $B$: Fixed boundary developing equal reaction $F_B = F_A = F$."
                   >
                     <line x1="64" y1="356" x2="162" y2="356" stroke="#0a192f" stroke-width="2.4" stroke-linecap="round" />
                     <rect x="68" y="356" width="90" height="14" rx="2" fill="url(#fixedSupportGrad)" stroke="#0a192f" stroke-width="1.5" />
                     <rect x="68" y="356" width="90" height="14" fill="url(#wallHatch)" />
                     <text x="86" y="349" class="svg-label-halo" font-size="13" fill="#0a192f" text-anchor="middle">
-                      <tspan class="svg-var" font-style="italic">B</tspan>
+                      <tspan class="svg-var">B</tspan>
                     </text>
                   </g>
                 </g>
@@ -230,20 +230,20 @@
                     aria-pressed="false"
                     data-key="fbd"
                     aria-label="Free-body diagram with axial reaction forces F"
-                    data-info="Equilibrium FBD: $\sum F_y = 0$ requires $F_A = F_B = F$ (statically indeterminate)."
+                    data-info="Equilibrium FBD: $\sum F_y = 0 \implies F_A = F_B = F$."
                   >
                     <rect id="svg-fbd-bar" x="315" y="142" width="24" height="214" fill="url(#steelBarGrad)" stroke="#0a192f" stroke-width="1.8" filter="url(#partShadow)" />
                     <!-- Top Force Arrow (Default Compressive: Downward at A) -->
                     <line id="svg-f-top-line" x1="327" y1="86" x2="327" y2="138" stroke="#b91c1c" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrowRed)" />
                     <text id="svg-f-top-label" x="327" y="76" class="svg-label-halo" font-size="12" fill="#b91c1c" text-anchor="middle">
-                      <tspan class="svg-var" font-style="italic">F</tspan>
+                      <tspan class="svg-var">F</tspan>
                       <tspan> = 2.871 kip</tspan>
                     </text>
 
                     <!-- Bottom Force Arrow (Default Compressive: Upward at B) -->
                     <line id="svg-f-bot-line" x1="327" y1="406" x2="327" y2="360" stroke="#b91c1c" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrowRed)" />
                     <text id="svg-f-bot-label" x="327" y="416" class="svg-label-halo" font-size="12" fill="#b91c1c" text-anchor="middle">
-                      <tspan class="svg-var" font-style="italic">F</tspan>
+                      <tspan class="svg-var">F</tspan>
                       <tspan> = 2.871 kip</tspan>
                     </text>
                   </g>
@@ -257,7 +257,7 @@
                     aria-pressed="false"
                     data-key="compat"
                     aria-label="Compatibility displacement diagram showing delta_T and delta_F"
-                    data-info="Compatibility Condition: Free thermal displacement $\delta_T$ is counteracted by mechanical displacement $\delta_F$ so net displacement is zero."
+                    data-info="Compatibility: Free shift $\delta_T$ is offset by mechanical shift $\delta_F$ ($\delta_T - \delta_F = 0$)."
                   >
                     <!-- Rigid Base at B -->
                     <line x1="478" y1="356" x2="574" y2="356" stroke="#0a192f" stroke-width="2.4" stroke-linecap="round" />
@@ -276,15 +276,15 @@
                     <!-- delta_T Displacement Arrow -->
                     <line id="svg-dt-arrow" x1="560" y1="142" x2="560" y2="117" stroke="#1e56a0" stroke-width="2" marker-end="url(#arrowBlue)" />
                     <text id="svg-dt-label" x="560" y="106" class="svg-label-halo" font-size="11.5" fill="#1e56a0" text-anchor="middle">
-                      <tspan class="svg-var" font-style="italic">&delta;</tspan>
-                      <tspan class="svg-var" font-style="italic" dy="3" font-size="8.5">T</tspan>
+                      <tspan class="svg-var">&delta;</tspan>
+                      <tspan class="svg-var" dy="3" font-size="8.5">T</tspan>
                     </text>
 
                     <!-- delta_F Displacement Arrow -->
                     <line id="svg-df-arrow" x1="590" y1="114" x2="590" y2="139" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrowRed)" />
                     <text id="svg-df-label" x="590" y="156" class="svg-label-halo" font-size="11.5" fill="#b91c1c" text-anchor="middle">
-                      <tspan class="svg-var" font-style="italic">&delta;</tspan>
-                      <tspan class="svg-var" font-style="italic" dy="3" font-size="8.5">F</tspan>
+                      <tspan class="svg-var">&delta;</tspan>
+                      <tspan class="svg-var" dy="3" font-size="8.5">F</tspan>
                     </text>
                   </g>
                 </g>
@@ -314,7 +314,7 @@
           </div>
 
           <div id="schematicCallout" class="schematic-callout" role="status" aria-live="polite">
-            Click or hover any part of the constrained bar, FBD, or compatibility diagram ($\delta_T - \delta_F = 0$) to inspect its role.
+            Inspect any region of the bar, FBD, or compatibility plot ($\delta_T - \delta_F = 0$) to view its role.
           </div>
 
           <figcaption class="diagram-caption">
@@ -333,10 +333,10 @@
           </div>
 
           <div>
-            <div class="section-kicker">Editable Parameters</div>
+            <div class="section-kicker">Parameters</div>
             <div class="inputs-grid">
               <div class="field">
-                <label for="input-T1">Initial Temperature ($T_1$)</label>
+                <label for="input-T1">Initial Temp. ($T_1$)</label>
                 <div class="input-box">
                   <input type="number" id="input-T1" inputmode="decimal" value="60" step="1" />
                   <span class="unit-tag">$^\circ\text{F}$</span>
@@ -344,7 +344,7 @@
               </div>
 
               <div class="field">
-                <label for="input-T2">Final Temperature ($T_2$)</label>
+                <label for="input-T2">Final Temp. ($T_2$)</label>
                 <div class="input-box">
                   <input type="number" id="input-T2" inputmode="decimal" value="120" step="1" />
                   <span class="unit-tag">$^\circ\text{F}$</span>
@@ -352,7 +352,7 @@
               </div>
 
               <div class="field">
-                <label for="input-b">Square Side Width ($b$)</label>
+                <label for="input-b">Section Width ($b$)</label>
                 <div class="input-box">
                   <input type="number" id="input-b" inputmode="decimal" value="0.5" step="0.05" min="0.05" />
                   <span class="unit-tag">$\text{in.}$</span>
@@ -368,7 +368,7 @@
               </div>
 
               <div class="field">
-                <label for="input-alpha">Thermal Coefficient ($\alpha \times 10^{-6}$)</label>
+                <label for="input-alpha">Thermal Coeff. ($\alpha \times 10^{-6}$)</label>
                 <div class="input-box">
                   <input type="number" id="input-alpha" inputmode="decimal" value="6.60" step="0.1" min="0.1" />
                   <span class="unit-tag">$10^{-6}/^\circ\text{F}$</span>
@@ -376,7 +376,7 @@
               </div>
 
               <div class="field">
-                <label for="input-E">Modulus of Elasticity ($E \times 10^3$)</label>
+                <label for="input-E">Elastic Modulus ($E \times 10^3$)</label>
                 <div class="input-box">
                   <input type="number" id="input-E" inputmode="decimal" value="29" step="0.5" min="1" />
                   <span class="unit-tag">$10^3\,\text{ksi}$</span>
@@ -388,8 +388,8 @@
           <div class="validation-box" id="validationBox" role="alert"></div>
 
           <div class="summary-callout" id="summaryCallout">
-            <strong>Governing Relations &amp; A-36 Material Properties:</strong>
-            Using standard A-36 steel properties ($\alpha = 6.60 \times 10^{-6}/^\circ\text{F}$ and $E = 29 \times 10^3\,\text{ksi}$), compatibility $\delta_T - \delta_F = 0$ yields $F = \alpha\,\Delta T\,A\,E$ and uniform normal stress $\sigma = \dfrac{F}{A} = E\,\alpha\,\Delta T$ (independent of bar length $L$).
+            <strong>Governing Relations (A-36 Steel):</strong>
+            Compatibility ($\delta_T - \delta_F = 0$) gives $F = \alpha\,\Delta T\,A\,E$ and length-independent normal stress $\sigma = \dfrac{F}{A} = E\,\alpha\,\Delta T$.
           </div>
         </div>
       </section>
@@ -397,24 +397,24 @@
       <section class="results-panel" aria-labelledby="resultsHeading" aria-live="polite">
         <div class="results-header">
           <h3 id="resultsHeading">Step-by-Step Compatibility &amp; Stress Solution</h3>
-          <span class="results-sub convention-tag">US Customary Units &bull; Compression for $\Delta T &gt; 0$</span>
+          <span class="results-sub convention-tag">US Customary &bull; Compression for $\Delta T &gt; 0$</span>
         </div>
 
         <ul class="steps-list" id="stepsList"></ul>
 
         <div class="final-grid" id="finalGrid" aria-label="Calculated thermal stress outputs">
           <div class="result-box">
-            <span class="result-label">Average Normal Thermal Stress ($\sigma$)</span>
+            <span class="result-label">Average Normal Stress ($\sigma$)</span>
             <strong class="result-value" id="out-stress">$11.5\,\text{ksi}$</strong>
             <span class="result-note" id="note-stress">Compressive normal stress</span>
           </div>
           <div class="result-box">
-            <span class="result-label">Support Reaction Force ($F$)</span>
+            <span class="result-label">Support Reaction ($F$)</span>
             <strong class="result-value" id="out-force">$2.871\,\text{kip}$</strong>
             <span class="result-note" id="note-force">Equal at supports $A$ and $B$</span>
           </div>
           <div class="result-box">
-            <span class="result-label">Unrestrained Thermal Shift ($\delta_T$)</span>
+            <span class="result-label">Free Thermal Shift ($\delta_T$)</span>
             <strong class="result-value" id="out-delta">$0.00950\,\text{in.}$</strong>
             <span class="result-note" id="note-delta">Counteracted by $\delta_F$</span>
           </div>
@@ -558,7 +558,7 @@
       function clearSelection() {
         state.selectedKey = null;
         syncInteractiveHighlights();
-        setCallout(String.raw`Click or hover any part of the constrained bar, FBD, or compatibility diagram ($\delta_T - \delta_F = 0$) to inspect its role.`);
+        setCallout(String.raw`Inspect any region of the bar, FBD, or compatibility plot ($\delta_T - \delta_F = 0$) to view its role.`);
       }
 
       function applyTransform() {
@@ -589,14 +589,12 @@
         textEl.replaceChildren();
         const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
         tVar.setAttribute("class", "svg-var");
-        tVar.setAttribute("font-style", "italic");
         tVar.textContent = varStr;
         textEl.appendChild(tVar);
 
         if (subStr) {
           const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
           tSub.setAttribute("class", "svg-var");
-          tSub.setAttribute("font-style", "italic");
           tSub.setAttribute("dy", "3");
           tSub.setAttribute("font-size", "8.5");
           tSub.textContent = subStr;
@@ -639,7 +637,6 @@
           return;
         }
 
-        // Visual width scaling bounded cleanly within layout
         const barW = Math.min(38, Math.max(16, 24 * (b / 0.5)));
         const secSize = Math.min(44, Math.max(22, 32 * (b / 0.5)));
 
@@ -671,14 +668,12 @@
         setVisibility(s.fTopLabel, true);
         setVisibility(s.fBotLabel, true);
 
-        // Flip FBD arrows for compression (deltaT > 0), tension (deltaT < 0), or zero load
         if (Math.abs(deltaT) < EPS) {
           setVisibility(s.fTopLine, false);
           setVisibility(s.fBotLine, false);
           setTspanPair(s.fTopLabel, "F", "", " = 0.000 kip");
           setTspanPair(s.fBotLabel, "F", "", " = 0.000 kip");
         } else if (deltaT > 0) {
-          // Compression: forces push inward onto bar
           setVisibility(s.fTopLine, true);
           s.fTopLine.setAttribute("y1", "86");
           s.fTopLine.setAttribute("y2", "138");
@@ -686,7 +681,6 @@
           s.fBotLine.setAttribute("y1", "406");
           s.fBotLine.setAttribute("y2", "360");
         } else {
-          // Tension: forces pull outward from bar
           setVisibility(s.fTopLine, true);
           s.fTopLine.setAttribute("y1", "140");
           s.fTopLine.setAttribute("y2", "88");
@@ -695,7 +689,6 @@
           s.fBotLine.setAttribute("y2", "408");
         }
 
-        // Update Compatibility Ghost Shift
         const shiftPx = Math.min(34, Math.max(10, Math.abs(deltaThermal) * 2800));
         s.thermalGhost.setAttribute("x", String(526 - barW / 2));
         s.thermalGhost.setAttribute("width", String(barW));
@@ -710,7 +703,6 @@
           s.dtLabel.setAttribute("y", "128");
           s.dfLabel.setAttribute("y", "158");
         } else if (deltaT > 0) {
-          // Expansion upward above y = 142, then compressed downward back to y = 142
           const yGhost = 142 - shiftPx;
           setVisibility(s.thermalGhost, true);
           s.thermalGhost.setAttribute("y", String(yGhost));
@@ -730,9 +722,8 @@
           s.dfArrow.setAttribute("y1", String(yGhost));
           s.dfArrow.setAttribute("y2", "139");
           setVisibility(s.dfLabel, true);
-          s.dfLabel.setAttribute("y", "157");
+          s.dfLabel.setAttribute("y", String(yGhost + 15));
         } else {
-          // Contraction downward below y = 142, then pulled upward back to y = 142
           const yGhost = 142 + shiftPx;
           setVisibility(s.thermalGhost, true);
           s.thermalGhost.setAttribute("y", "142");
@@ -752,10 +743,9 @@
           s.dfArrow.setAttribute("y1", String(yGhost));
           s.dfArrow.setAttribute("y2", "145");
           setVisibility(s.dfLabel, true);
-          s.dfLabel.setAttribute("y", "131");
+          s.dfLabel.setAttribute("y", String(yGhost - 11));
         }
 
-        // Update interactive part tooltips dynamically
         const partBar = byId("part-bar");
         const partSec = byId("part-section");
         const partFbd = byId("part-fbd");
@@ -763,10 +753,10 @@
         const senseWord = Math.abs(sigma) < EPS ? "zero" : sigma > 0 ? "compressive" : "tensile";
 
         if (partSec) {
-          partSec.dataset.info = String.raw`Square Cross Section: $A = b^2 = (${fmt(b, 2)}\,\text{in.})^2 = ${fmt(A, 4)}\,\text{in.}^2$.`;
+          partSec.dataset.info = String.raw`Square Section: $A = b^2 = (${fmt(b, 2)}\,\text{in.})^2 = ${fmt(A, 4)}\,\text{in.}^2$.`;
         }
         if (partBar) {
-          partBar.dataset.info = String.raw`A-36 Steel Bar ($L = ${fmt(L, 2)}\,\text{ft}$): $\Delta T = ${signDT}^\circ\text{F}$ induces ${senseWord} normal stress.`;
+          partBar.dataset.info = String.raw`A-36 Steel ($L = ${fmt(L, 2)}\,\text{ft}$): $\Delta T = ${signDT}^\circ\text{F}$ produces ${senseWord} stress.`;
         }
         if (partFbd) {
           partFbd.dataset.info = String.raw`Equilibrium FBD: $F_A = F_B = F = ${fmt(fAbs, 3)}\,\text{kip}$ (${senseWord}).`;
@@ -813,7 +803,7 @@
         dom.noteDelta.textContent = "Invalid input";
 
         updateSchematic({ isValid: false });
-        setCallout("Correct the highlighted parameter bounds to update the diagram and solution.");
+        setCallout("Fix the highlighted input bounds to update the diagram and solution.");
       }
 
       function solve() {
@@ -832,7 +822,7 @@
           !Number.isFinite(alpha_e6) ||
           !Number.isFinite(E_e3)
         ) {
-          setInvalidState(String.raw`$\text{All input fields must contain valid finite numbers.}$`);
+          setInvalidState(String.raw`$\text{Enter valid finite numbers in all input fields.}$`);
           return;
         }
 
@@ -842,42 +832,40 @@
         }
 
         if (b <= 0) {
-          setInvalidState(String.raw`$\text{Cross-section width } b \text{ must be strictly positive } (b > 0\,\text{in.}).$`);
+          setInvalidState(String.raw`$\text{Width } b \text{ must be greater than zero } (b > 0\,\text{in.}).$`);
           return;
         }
 
         if (L_ft <= 0) {
-          setInvalidState(String.raw`$\text{Bar length } L \text{ must be strictly positive } (L > 0\,\text{ft}).$`);
+          setInvalidState(String.raw`$\text{Length } L \text{ must be greater than zero } (L > 0\,\text{ft}).$`);
           return;
         }
 
         if (alpha_e6 <= 0 || E_e3 <= 0) {
-          setInvalidState(String.raw`$\text{Material properties } \alpha \text{ and } E \text{ must be strictly positive.}$`);
+          setInvalidState(String.raw`$\text{Material properties } \alpha \text{ and } E \text{ must be greater than zero.}$`);
           return;
         }
 
         dom.validation.classList.remove("is-visible");
 
-        // Unit Conversions & Material Parameters
         const L_in = cleanZero(L_ft * 12);
         const A = cleanZero(b * b);
-        const alpha = alpha_e6 * 1e-6; // 1/degF
-        const E = E_e3 * 1e3; // ksi
-        const deltaT = cleanZero(T2 - T1); // degF
+        const alpha = alpha_e6 * 1e-6;
+        const E = E_e3 * 1e3;
+        const deltaT = cleanZero(T2 - T1);
 
-        // Compatibility: delta_A/B = 0 = delta_T - delta_F
-        const deltaThermal = cleanZero(alpha * deltaT * L_in); // in.
-        const F = cleanZero(alpha * deltaT * A * E); // kip (+ compression, - tension)
-        const sigma = cleanZero(F / A); // ksi (+ compression, - tension)
-        const deltaMech = cleanZero((F * L_in) / (A * E)); // in.
+        const deltaThermal = cleanZero(alpha * deltaT * L_in);
+        const F = cleanZero(alpha * deltaT * A * E);
+        const sigma = cleanZero(F / A);
+        const deltaMech = cleanZero((F * L_in) / (A * E));
         const compatResid = cleanZero(deltaThermal - deltaMech);
 
         const senseLabel =
           Math.abs(sigma) < EPS
             ? "Zero stress (no temperature change)"
             : sigma > 0
-              ? "Compressive stress (restrained expansion)"
-              : "Tensile stress (restrained contraction)";
+              ? "Compression (restrained expansion)"
+              : "Tension (restrained contraction)";
 
         const forceNote =
           Math.abs(F) < EPS
@@ -888,35 +876,35 @@
 
         const deltaNote =
           Math.abs(deltaThermal) < EPS
-            ? "No thermal movement"
+            ? "No thermal shift"
             : deltaThermal > 0
-              ? "Upward free expansion prevented"
-              : "Downward free contraction prevented";
+              ? "Upward expansion restrained"
+              : "Downward contraction restrained";
 
         const steps = [
           createStepCard(
             "Step 1",
-            "Given Geometry, Material Properties & Unit Conversions",
+            "Geometry, Material Inputs & Unit Conversions",
             String.raw`$$A = b^2 = (${fmt(b, 2)}\,\text{in.})^2 = ${fmt(A, 4)}\,\text{in.}^2, \qquad L = ${fmt(L_ft, 2)}\,\text{ft} \times \frac{12\,\text{in.}}{1\,\text{ft}} = ${fmt(L_in, 2)}\,\text{in.}$$
             $$\Delta T = T_2 - T_1 = ${fmt(T2, 1)}^\circ\text{F} - ${fmt(T1, 1)}^\circ\text{F} = ${fmt(deltaT, 1)}^\circ\text{F}, \qquad \alpha = ${fmt(alpha_e6, 2)} \times 10^{-6}/^\circ\text{F}, \qquad E = ${fmt(E_e3, 1)} \times 10^3\,\text{ksi}$$`,
             false
           ),
           createStepCard(
             "Step 2",
-            "Equilibrium & Compatibility Condition at Support A",
+            "Equilibrium & Compatibility at Support A",
             String.raw`$$\uparrow +\sum F_y = 0 \implies F_A = F_B = F \quad (\text{statically indeterminate})$$
             $$\uparrow +\;\delta_{A/B} = 0 = \delta_T - \delta_F \implies \alpha\,\Delta T\,L - \frac{FL}{AE} = 0$$`,
             true
           ),
           createStepCard(
             "Step 3",
-            "Internal Axial Restraining Force (F)",
+            "Restraining Axial Force (F)",
             String.raw`$$F = \alpha\,\Delta T\,A\,E = \left[${fmt(alpha_e6, 2)}(10^{-6})/\!^\circ\text{F}\right](${fmt(deltaT, 1)}^\circ\text{F})(${fmt(A, 4)}\,\text{in.}^2)\left[${fmt(E_e3, 1)}(10^3)\,\text{kip/in.}^2\right] = ${fmt(F, 3)}\,\text{kip}\;${Math.abs(F) < EPS ? "" : F > 0 ? "(\\text{C})" : "(\\text{T})"}$$`,
             false
           ),
           createStepCard(
             "Step 4",
-            "Average Normal Thermal Stress & Compatibility Check",
+            "Average Normal Stress & Compatibility Check",
             String.raw`$$\sigma = \frac{F}{A} = \frac{${fmt(F, 3)}\,\text{kip}}{${fmt(A, 4)}\,\text{in.}^2} = ${fmt(sigma, 1)}\,\text{ksi}\;${Math.abs(sigma) < EPS ? "" : sigma > 0 ? "(\\text{Compression})" : "(\\text{Tension})"}$$
             $$\text{Check: }\delta_T = ${fmt(deltaThermal, 5)}\,\text{in.}, \quad \delta_F = \frac{FL}{AE} = ${fmt(deltaMech, 5)}\,\text{in.} \implies \delta_T - \delta_F = ${fmt(compatResid, 6)}\,\text{in.} \approx 0\;\checkmark$$`,
             true
@@ -1035,7 +1023,6 @@
 
         svg.addEventListener("focusout", hideTooltip);
 
-        // Layer toggles
         document.querySelectorAll(".preset-btn[data-layer]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const key = btn.dataset.layer;
@@ -1047,7 +1034,6 @@
           });
         });
 
-        // Zoom controls
         byId("zoomInBtn")?.addEventListener("click", () => {
           state.zoom = Math.min(2.4, Number((state.zoom + 0.2).toFixed(2)));
           applyTransform();
@@ -1134,7 +1120,6 @@
         solve();
         renderMath(document.body);
 
-        // Retry hydration if deferred KaTeX scripts load slightly after init
         let attempts = 0;
         const retryTimer = window.setInterval(() => {
           attempts += 1;
