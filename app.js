@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Ensure MODULE_GROUPS populated by deferred course scripts are indexed before reading
   if (typeof refreshHubDataIndexes === "function") {
     refreshHubDataIndexes();
   }
@@ -13,19 +12,17 @@ document.addEventListener("DOMContentLoaded", () => {
   let selectedCourse = "all";
   let searchQuery = "";
 
-  // Derive the initial active view from the DOM, falling back to "home".
   let activeView = (() => {
     const activeNav = document.querySelector(".nav-btn.active");
-    if (activeNav && activeNav.dataset.view) return activeNav.dataset.view;
+    if (activeNav?.dataset.view) return activeNav.dataset.view;
     const activeSection = document.querySelector(".view-section.active");
-    if (activeSection && activeSection.id.startsWith("view-")) {
-      return activeSection.id.slice(5);
-    }
+    if (activeSection?.id.startsWith("view-")) return activeSection.id.slice(5);
     return "home";
   })();
 
   const asMap = (ref) => (ref instanceof Map ? ref : null);
-  const readArrayGlobal = (ref) => (typeof ref !== "undefined" && Array.isArray(ref) ? ref : []);
+  const readArrayGlobal = (ref) => (Array.isArray(ref) ? ref : []);
+  const hasRenderMath = () => typeof window.renderMathInElement === "function";
 
   const readModuleGlobals = () => {
     const list = readArrayGlobal(typeof MODULES_DATA !== "undefined" ? MODULES_DATA : undefined);
@@ -43,7 +40,6 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   };
 
-  // Safe references & precomputed data.js maps/caches
   const courseLabels =
     typeof COURSES === "object" && COURSES !== null && !Array.isArray(COURSES) ? COURSES : {};
   let { modules, moduleById, modulesByCourse, moduleSearchIndex } = readModuleGlobals();
@@ -55,7 +51,6 @@ document.addEventListener("DOMContentLoaded", () => {
     typeof SOLVER_SEARCH_INDEX !== "undefined" ? SOLVER_SEARCH_INDEX : null
   );
 
-  // Deduplicated in-memory & promise caches for course modules/<course>/ scripts and nested solvers
   const externalModuleCache =
     typeof COURSE_MODULE_PROMISES !== "undefined" && COURSE_MODULE_PROMISES instanceof Map
       ? COURSE_MODULE_PROMISES
@@ -73,7 +68,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let lastModuleListSignature = null;
   let lastSolverListSignature = null;
 
-  // Cache & chunked-render state for Formula Sheets
   let formulaCacheKey = null;
   let formulaRenderedCount = 0;
   let formulaTotalCount = 0;
@@ -81,7 +75,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let formulaBatchToken = 0;
   let formulaAutoContinue = true;
 
-  // Per-formula / per-module KaTeX HTML cache
   const katexHtmlCache = new Map();
   const normalizedFallbackCache = new WeakMap();
 
@@ -108,7 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const formulaEmptyEl = document.getElementById("formulaEmpty");
   const printFormulasBtn = document.getElementById("printFormulasBtn");
 
-  // Batching bar created inside #view-formulas
   const formulasSectionEl = document.getElementById("view-formulas");
   let formulaBatchBarEl = null;
   let formulaStatusEl = null;
@@ -174,7 +166,6 @@ document.addEventListener("DOMContentLoaded", () => {
     MODULE_GROUPS !== null &&
     Array.isArray(MODULE_GROUPS[courseKey]);
 
-  // Deduplicated promise-cached loader/prefetcher for modules/<course>/ scripts
   function ensureCourseModuleLoaded(courseKey) {
     const key = String(courseKey || "").trim();
     if (!key || key === "all") return Promise.resolve(true);
@@ -237,9 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      if (existingScript) {
-        existingScript.remove();
-      }
+      if (existingScript) existingScript.remove();
 
       const script = document.createElement("script");
       script.src = scriptPath;
@@ -285,7 +274,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Deduplicated same-origin solver route prefetching with promise cache
   function prefetchSolverUrl(rawHref) {
     if (!rawHref || rawHref === "#") return Promise.resolve(false);
     try {
@@ -294,9 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!/\.html?$/i.test(targetUrl.pathname)) return Promise.resolve(false);
 
       const key = targetUrl.href;
-      if (externalSolverCache.has(key)) {
-        return externalSolverCache.get(key);
-      }
+      if (externalSolverCache.has(key)) return externalSolverCache.get(key);
 
       if (!prefetchedUrls.has(key)) {
         prefetchedUrls.add(key);
@@ -317,8 +303,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function prefetchCourseSolvers(courseKey) {
     const list = filterByCourse(solvers, courseKey, solversByCourse).slice(0, 6);
-    for (let i = 0; i < list.length; i += 1) {
-      const url = getSafeSolverUrl(list[i]?.url);
+    for (const solver of list) {
+      const url = getSafeSolverUrl(solver?.url);
       if (url !== "#") prefetchSolverUrl(url);
     }
   }
@@ -355,7 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let katexAssetsPromise = null;
 
   function renderMath(targetEl) {
-    if (typeof window.renderMathInElement === "function" && targetEl) {
+    if (hasRenderMath() && targetEl) {
       window.renderMathInElement(targetEl, {
         delimiters: KATEX_DELIMITERS,
         throwOnError: false
@@ -378,9 +364,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function ensureMathAssetsLoaded() {
-    if (typeof window.renderMathInElement === "function") {
-      return Promise.resolve(true);
-    }
+    if (hasRenderMath()) return Promise.resolve(true);
     if (katexAssetsPromise) return katexAssetsPromise;
 
     const stylesheet = document.createElement("link");
@@ -405,26 +389,21 @@ document.addEventListener("DOMContentLoaded", () => {
           "https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
         )
       )
-      .then(() => typeof window.renderMathInElement === "function");
+      .then(() => hasRenderMath());
 
     return katexAssetsPromise;
   }
 
   function compileMathHtml(rawHtml, wrapperTag = "div", cacheKey = null) {
-    if (typeof window.renderMathInElement !== "function") {
-      return rawHtml;
-    }
+    if (!hasRenderMath()) return rawHtml;
     const scratch = document.createElement(wrapperTag);
     scratch.innerHTML = rawHtml;
     renderMath(scratch);
     const compiled = scratch.innerHTML;
-    if (cacheKey) {
-      katexHtmlCache.set(cacheKey, compiled);
-    }
+    if (cacheKey) katexHtmlCache.set(cacheKey, compiled);
     return compiled;
   }
 
-  // Render & cache KaTeX HTML per formula/module key so repeat switches avoid re-typesetting
   function getRenderedFormulaBlockHtml(moduleId, formulaIdx, formulaObj) {
     const modKey = String(moduleId ?? "mod");
     const name = String(formulaObj?.name ?? "");
@@ -432,9 +411,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const note = String(formulaObj?.note ?? "");
     const cacheKey = `${modKey}::${formulaIdx}::${name}::${equation}::${note}`;
 
-    if (katexHtmlCache.has(cacheKey)) {
-      return katexHtmlCache.get(cacheKey);
-    }
+    if (katexHtmlCache.has(cacheKey)) return katexHtmlCache.get(cacheKey);
 
     const rawHtml = `
       <div class="equation-block" data-katex-cached="1">
@@ -450,9 +427,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const formulas = getModuleFormulas(moduleObj);
     const cacheKey = `lesson-list::${modKey}::${formulaSignature(formulas)}`;
 
-    if (katexHtmlCache.has(cacheKey)) {
-      return katexHtmlCache.get(cacheKey);
-    }
+    if (katexHtmlCache.has(cacheKey)) return katexHtmlCache.get(cacheKey);
 
     const rawHtml = formulas
       .map(
@@ -470,9 +445,7 @@ document.addEventListener("DOMContentLoaded", () => {
       mod?.moduleNumber ?? ""
     }::${mod?.title ?? ""}::${formulaSignature(formulas)}`;
 
-    if (katexHtmlCache.has(cardCacheKey)) {
-      return katexHtmlCache.get(cardCacheKey);
-    }
+    if (katexHtmlCache.has(cardCacheKey)) return katexHtmlCache.get(cardCacheKey);
 
     const equationsHtml = formulas
       .map((f, idx) => getRenderedFormulaBlockHtml(modKey, idx, f))
@@ -489,32 +462,23 @@ document.addEventListener("DOMContentLoaded", () => {
       </article>
     `;
 
-    if (typeof window.renderMathInElement === "function") {
-      katexHtmlCache.set(cardCacheKey, html);
-    }
+    if (hasRenderMath()) katexHtmlCache.set(cardCacheKey, html);
     return html;
   }
 
-  // Match against pre-normalized lowercase strings (from data.js index or cached fallback)
   function getFallbackNormalizedStrings(item, fallbackParts) {
     if (item && typeof item === "object" && normalizedFallbackCache.has(item)) {
       return normalizedFallbackCache.get(item);
     }
     const normalized = fallbackParts.filter(Boolean).map((part) => String(part).toLowerCase());
-    if (item && typeof item === "object") {
-      normalizedFallbackCache.set(item, normalized);
-    }
+    if (item && typeof item === "object") normalizedFallbackCache.set(item, normalized);
     return normalized;
   }
 
   function matchesSearch(query, indexedFields, fallbackParts, itemRef = null) {
     if (indexedFields) {
-      if (Array.isArray(indexedFields)) {
-        return indexedFields.some((field) => field.includes(query));
-      }
-      if (typeof indexedFields === "string") {
-        return indexedFields.includes(query);
-      }
+      if (Array.isArray(indexedFields)) return indexedFields.some((field) => field.includes(query));
+      if (typeof indexedFields === "string") return indexedFields.includes(query);
     }
     return getFallbackNormalizedStrings(itemRef, fallbackParts).some((field) =>
       field.includes(query)
@@ -573,6 +537,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  function hydrateFormulaCards(startIdx = 0, endIdx = Infinity) {
+    if (!formulaSheetsContainer || !hasRenderMath()) return;
+    const cards = formulaSheetsContainer.querySelectorAll(".formula-card");
+    const limit = Math.min(cards.length, endIdx);
+    for (let i = startIdx; i < limit; i += 1) {
+      if (cards[i] && !cards[i].querySelector("[data-katex-cached='1'] .katex")) {
+        renderMath(cards[i]);
+      }
+    }
+  }
+
   function appendFormulaBatch(filtered, startIdx, count, token) {
     if (token !== formulaBatchToken || !formulaSheetsContainer) return;
 
@@ -585,27 +560,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const fragment = document.createDocumentFragment();
     const wrapper = document.createElement("div");
-    wrapper.innerHTML = filtered
-      .slice(startIdx, endIdx)
-      .map(getRenderedModuleCardHtml)
-      .join("");
-
-    while (wrapper.firstElementChild) {
-      fragment.appendChild(wrapper.firstElementChild);
-    }
+    wrapper.innerHTML = filtered.slice(startIdx, endIdx).map(getRenderedModuleCardHtml).join("");
+    while (wrapper.firstElementChild) fragment.appendChild(wrapper.firstElementChild);
 
     formulaSheetsContainer.appendChild(fragment);
     formulaRenderedCount = endIdx;
 
-    if (activeView === "formulas" && typeof window.renderMathInElement === "function") {
-      const cards = formulaSheetsContainer.querySelectorAll(".formula-card");
-      for (let i = startIdx; i < endIdx; i += 1) {
-        if (cards[i] && !cards[i].querySelector("[data-katex-cached='1'] .katex")) {
-          renderMath(cards[i]);
-        }
-      }
-    }
-
+    if (activeView === "formulas") hydrateFormulaCards(startIdx, endIdx);
     updateFormulaBatchBar();
 
     if (
@@ -673,9 +634,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!lecturesInitialized) {
       lecturesInitialized = true;
       lastModuleListSignature = sig;
-      if (filtered.length > 0 && !activeModuleId) {
-        loadLesson(filtered[0]);
-      }
+      if (filtered.length > 0 && !activeModuleId) loadLesson(filtered[0]);
       renderModuleList(filtered);
       return;
     }
@@ -730,7 +689,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 1. Top View Switcher
   function activateViewByName(targetView, { scrollToTop = false, animate = false } = {}) {
     const targetSection = document.getElementById(`view-${targetView}`);
     if (!targetSection) return false;
@@ -750,13 +708,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    if (animate || viewChanged) {
-      triggerViewEntrance(targetSection);
-    }
-
-    if (scrollToTop) {
-      scrollToViewAnchor(targetSection);
-    }
+    if (animate || viewChanged) triggerViewEntrance(targetSection);
+    if (scrollToTop) scrollToViewAnchor(targetSection);
 
     activateViewContent(targetView);
     return true;
@@ -772,9 +725,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .map((s) => s.trim())
         .filter(Boolean);
       const targets = groups.length > 0 ? groups : Object.keys(courseLabels);
-      targets.slice(0, 3).forEach((courseKey) => {
-        ensureCourseModuleLoaded(courseKey);
-      });
+      targets.slice(0, 3).forEach((courseKey) => ensureCourseModuleLoaded(courseKey));
     } else if (viewName === "calculators") {
       prefetchCourseSolvers("all");
     }
@@ -869,7 +820,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Course Filter Tabs
   function renderCourseTabs() {
     selectedCourse = renderTabButtons(
       courseTabsContainer,
@@ -885,9 +835,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const idx = tabs.indexOf(activeTab);
     [activeTab, tabs[idx - 1], tabs[idx + 1]].filter(Boolean).forEach((tab) => {
       const courseKey = tab.dataset.course;
-      if (courseKey && courseKey !== "all") {
-        ensureCourseModuleLoaded(courseKey);
-      }
+      if (courseKey && courseKey !== "all") ensureCourseModuleLoaded(courseKey);
     });
   }
 
@@ -896,14 +844,11 @@ document.addEventListener("DOMContentLoaded", () => {
     onIntent: prefetchNeighborCourseTabs,
     onSelect: (nextCourse) => {
       selectedCourse = nextCourse;
-      if (nextCourse && nextCourse !== "all") {
-        ensureCourseModuleLoaded(nextCourse);
-      }
+      if (nextCourse && nextCourse !== "all") ensureCourseModuleLoaded(nextCourse);
       renderForFilterChange();
     }
   });
 
-  // 3. Keyword Search (debounced 100ms against pre-normalized strings)
   let searchTimer = null;
   let solverSearchTimer = null;
 
@@ -919,7 +864,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 4. Click-to-Load Video Poster & Active Lesson Details
   let activePosterVideoId = null;
 
   function clearVideoPoster() {
@@ -934,9 +878,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!videoId) {
       clearVideoPoster();
-      if (youtubePlayer.getAttribute("src") !== "about:blank") {
-        youtubePlayer.src = "about:blank";
-      }
+      if (youtubePlayer.getAttribute("src") !== "about:blank") youtubePlayer.src = "about:blank";
       return;
     }
 
@@ -950,9 +892,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (youtubePlayer.getAttribute("src") !== "about:blank") {
-      youtubePlayer.src = "about:blank";
-    }
+    if (youtubePlayer.getAttribute("src") !== "about:blank") youtubePlayer.src = "about:blank";
     delete youtubePlayer.dataset.loadedVideoId;
     activePosterVideoId = videoId;
 
@@ -1001,9 +941,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const sameModule = activeModuleId === nextId;
     activeModuleId = nextId;
 
-    if (youtubePlayer && !sameModule) {
-      showVideoPoster(moduleObj);
-    }
+    if (youtubePlayer && !sameModule) showVideoPoster(moduleObj);
 
     if (activeCourseBadge) activeCourseBadge.textContent = getCourseLabel(moduleObj.course);
     if (activeModuleNum) activeModuleNum.textContent = moduleObj.moduleNumber || "";
@@ -1015,9 +953,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (activeLessonFormulas) {
       activeLessonFormulas.innerHTML = getRenderedLessonFormulasHtml(moduleObj);
-      if (!activeLessonFormulas.querySelector(".katex")) {
-        renderMath(activeLessonFormulas);
-      }
+      if (!activeLessonFormulas.querySelector(".katex")) renderMath(activeLessonFormulas);
     }
   }
 
@@ -1028,7 +964,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 5. Render Sequential Syllabus List
   function renderModuleList(filtered) {
     lastModuleListSignature = getFilterSignature();
 
@@ -1044,9 +979,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (!filtered.some((m) => String(m.id) === activeModuleId)) {
-      loadLesson(filtered[0]);
-    }
+    if (!filtered.some((m) => String(m.id) === activeModuleId)) loadLesson(filtered[0]);
 
     moduleListEl.innerHTML = filtered
       .map(
@@ -1086,7 +1019,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 6. Render Companion Formula Sheets (Chunked + KaTeX-Cached)
   function ensureFormulaSheets(filtered, { renderAllNow = false } = {}) {
     if (!formulaSheetsContainer) return;
 
@@ -1111,9 +1043,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (formulaCacheKey === currentKey && formulaRenderedCount > 0) {
-      formulaSheetsContainer.querySelectorAll(".formula-card").forEach((card) => {
-        if (!card.querySelector(".katex")) renderMath(card);
-      });
+      hydrateFormulaCards(0, formulaRenderedCount);
       updateFormulaBatchBar();
       if (
         formulaRenderedCount < filtered.length &&
@@ -1143,13 +1073,7 @@ document.addEventListener("DOMContentLoaded", () => {
     formulaTotalCount = filtered.length;
     formulaSheetsContainer.innerHTML = filtered.map(getRenderedModuleCardHtml).join("");
     formulaRenderedCount = filtered.length;
-    if (typeof window.renderMathInElement === "function") {
-      formulaSheetsContainer.querySelectorAll(".formula-card").forEach((card) => {
-        if (!card.querySelector("[data-katex-cached='1'] .katex")) {
-          renderMath(card);
-        }
-      });
-    }
+    hydrateFormulaCards(0, filtered.length);
     updateFormulaBatchBar();
   }
 
@@ -1170,9 +1094,7 @@ document.addEventListener("DOMContentLoaded", () => {
     cancelFormulaBatch();
     formulaCacheKey = null;
     formulaRenderedCount = 0;
-    if (activeView === "formulas") {
-      ensureFormulaSheets(filtered);
-    }
+    if (activeView === "formulas") ensureFormulaSheets(filtered);
   }
 
   if (printFormulasBtn) {
@@ -1186,7 +1108,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 7. Problem Solvers: Subject Picker -> Open Solver HTML
+  // 7. Problem Solvers
   const solverSubjectTabsEl = document.getElementById("solverSubjectTabs");
   const solverCardsContainerEl = document.getElementById("solverCardsContainer");
   const calculatorEmptyEl = document.getElementById("calculatorEmpty");
@@ -1247,9 +1169,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!solverCardsContainerEl) return;
 
     const sig = `${selectedSolverCourse}::${solverSearchQuery}`;
-    if (lastSolverListSignature === sig && solverCardsContainerEl.childElementCount > 0) {
-      return;
-    }
+    if (lastSolverListSignature === sig && solverCardsContainerEl.childElementCount > 0) return;
     lastSolverListSignature = sig;
 
     const candidates = filterByCourse(solvers, selectedSolverCourse, solversByCourse);
@@ -1279,9 +1199,7 @@ document.addEventListener("DOMContentLoaded", () => {
           solver.title ?? ""
         }::${solver.summary ?? ""}`;
 
-        if (katexHtmlCache.has(cardCacheKey)) {
-          return katexHtmlCache.get(cardCacheKey);
-        }
+        if (katexHtmlCache.has(cardCacheKey)) return katexHtmlCache.get(cardCacheKey);
 
         const targetAttr = solver.openInNewTab
           ? ` target="_blank" rel="noopener noreferrer"`
@@ -1308,14 +1226,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const fragment = document.createDocumentFragment();
     const wrapper = document.createElement("div");
     wrapper.innerHTML = cardsHtml;
-    while (wrapper.firstElementChild) {
-      fragment.appendChild(wrapper.firstElementChild);
-    }
+    while (wrapper.firstElementChild) fragment.appendChild(wrapper.firstElementChild);
 
     solverCardsContainerEl.replaceChildren(fragment);
   }
 
-  // Initial Load: build course tabs once and only initialize the active view
   renderCourseTabs();
   syncControlsBarVisibility(activeView);
 
