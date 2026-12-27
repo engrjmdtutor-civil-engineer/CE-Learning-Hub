@@ -135,7 +135,6 @@
               </defs>
 
               <g id="panZoomGroup">
-                <!-- Panel Dividers & Headers -->
                 <line x1="230" y1="18" x2="230" y2="398" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4" />
                 <line x1="425" y1="18" x2="425" y2="398" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4" />
 
@@ -143,9 +142,7 @@
                 <text x="327" y="26" class="svg-label-halo" font-size="11.5" fill="#0a192f" text-anchor="middle">Free-Body Diagram</text>
                 <text x="532" y="26" class="svg-label-halo" font-size="11.5" fill="#0a192f" text-anchor="middle">Compatibility</text>
 
-                <!-- Layer 1: Geometry & Fixed Supports -->
                 <g id="layer-geometry">
-                  <!-- Cross Section Detail -->
                   <g
                     id="part-section"
                     class="svg-interactive"
@@ -161,7 +158,6 @@
                     <line x1="129" y1="58" x2="97" y2="90" stroke="#7c2d12" stroke-width="0.75" stroke-opacity="0.45" />
                   </g>
 
-                  <!-- Top Fixed Support A -->
                   <g
                     id="part-support-a"
                     class="svg-interactive"
@@ -180,7 +176,6 @@
                     </text>
                   </g>
 
-                  <!-- Constrained A-36 Steel Bar -->
                   <g
                     id="part-bar"
                     class="svg-interactive"
@@ -199,7 +194,6 @@
                     </text>
                   </g>
 
-                  <!-- Bottom Fixed Support B -->
                   <g
                     id="part-support-b"
                     class="svg-interactive"
@@ -219,9 +213,7 @@
                   </g>
                 </g>
 
-                <!-- Layer 2: FBD & Compatibility Superposition -->
                 <g id="layer-compat">
-                  <!-- Center Panel: Free-Body Diagram -->
                   <g
                     id="part-fbd"
                     class="svg-interactive"
@@ -233,14 +225,12 @@
                     data-info="Equilibrium FBD: $\sum F_y = 0 \implies F_A = F_B = F$."
                   >
                     <rect id="svg-fbd-bar" x="315" y="142" width="24" height="214" fill="url(#steelBarGrad)" stroke="#0a192f" stroke-width="1.8" filter="url(#partShadow)" />
-                    <!-- Top Force Arrow (Default Compressive: Downward at A) -->
                     <line id="svg-f-top-line" x1="327" y1="86" x2="327" y2="138" stroke="#b91c1c" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrowRed)" />
                     <text id="svg-f-top-label" x="327" y="76" class="svg-label-halo" font-size="12" fill="#b91c1c" text-anchor="middle">
                       <tspan class="svg-var">F</tspan>
                       <tspan> = 2.871 kip</tspan>
                     </text>
 
-                    <!-- Bottom Force Arrow (Default Compressive: Upward at B) -->
                     <line id="svg-f-bot-line" x1="327" y1="406" x2="327" y2="360" stroke="#b91c1c" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrowRed)" />
                     <text id="svg-f-bot-label" x="327" y="416" class="svg-label-halo" font-size="12" fill="#b91c1c" text-anchor="middle">
                       <tspan class="svg-var">F</tspan>
@@ -248,7 +238,6 @@
                     </text>
                   </g>
 
-                  <!-- Right Panel: Compatibility Superposition -->
                   <g
                     id="part-compat"
                     class="svg-interactive"
@@ -259,28 +248,22 @@
                     aria-label="Compatibility displacement diagram showing delta_T and delta_F"
                     data-info="Compatibility: Free shift $\delta_T$ is offset by mechanical shift $\delta_F$ ($\delta_T - \delta_F = 0$)."
                   >
-                    <!-- Rigid Base at B -->
                     <line x1="478" y1="356" x2="574" y2="356" stroke="#0a192f" stroke-width="2.4" stroke-linecap="round" />
                     <rect x="482" y="356" width="88" height="12" fill="url(#wallHatch)" stroke="#0a192f" stroke-width="1.2" />
 
-                    <!-- Restored Bar Body -->
                     <rect id="svg-comp-bar" x="514" y="142" width="24" height="214" fill="url(#steelBarGrad)" stroke="#0a192f" stroke-width="1.8" filter="url(#partShadow)" />
 
-                    <!-- Original Datum Reference Line at A -->
                     <line x1="484" y1="142" x2="604" y2="142" stroke="#0a192f" stroke-width="1.1" stroke-dasharray="4,3" />
 
-                    <!-- Unconstrained Thermal Ghost Outline -->
                     <rect id="svg-thermal-ghost" x="514" y="114" width="24" height="28" fill="#fef9c3" fill-opacity="0.55" stroke="#1e56a0" stroke-width="1.6" stroke-dasharray="4,3" />
                     <line id="svg-thermal-datum" x1="538" y1="114" x2="604" y2="114" stroke="#1e56a0" stroke-width="1.1" stroke-dasharray="3,2" />
 
-                    <!-- delta_T Displacement Arrow -->
                     <line id="svg-dt-arrow" x1="560" y1="142" x2="560" y2="117" stroke="#1e56a0" stroke-width="2" marker-end="url(#arrowBlue)" />
                     <text id="svg-dt-label" x="560" y="106" class="svg-label-halo" font-size="11.5" fill="#1e56a0" text-anchor="middle">
                       <tspan class="svg-var">&delta;</tspan>
                       <tspan class="svg-var" dy="3" font-size="8.5">T</tspan>
                     </text>
 
-                    <!-- delta_F Displacement Arrow -->
                     <line id="svg-df-arrow" x1="590" y1="114" x2="590" y2="139" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrowRed)" />
                     <text id="svg-df-label" x="590" y="156" class="svg-label-halo" font-size="11.5" fill="#b91c1c" text-anchor="middle">
                       <tspan class="svg-var">&delta;</tspan>
@@ -289,21 +272,17 @@
                   </g>
                 </g>
 
-                <!-- Layer 3: Engineering Dimensions -->
                 <g id="layer-dims">
-                  <!-- Horizontal Section Width b -->
                   <line x1="97" y1="43" x2="97" y2="54" stroke="#0a192f" stroke-width="1.2" />
                   <line x1="129" y1="43" x2="129" y2="54" stroke="#0a192f" stroke-width="1.2" />
                   <line x1="99" y1="48" x2="127" y2="48" stroke="#0a192f" stroke-width="1.3" marker-start="url(#arrowNavy)" marker-end="url(#arrowNavy)" />
                   <text id="svg-dim-b-top" x="113" y="42" class="svg-label-halo" font-size="11" fill="#0a192f" text-anchor="middle">0.50 in.</text>
 
-                  <!-- Vertical Section Depth b -->
                   <line x1="133" y1="58" x2="146" y2="58" stroke="#0a192f" stroke-width="1.2" />
                   <line x1="133" y1="90" x2="146" y2="90" stroke="#0a192f" stroke-width="1.2" />
                   <line x1="140" y1="60" x2="140" y2="88" stroke="#0a192f" stroke-width="1.3" marker-start="url(#arrowNavy)" marker-end="url(#arrowNavy)" />
                   <text id="svg-dim-b-side" x="150" y="78" class="svg-label-halo" font-size="11" fill="#0a192f" text-anchor="start">0.50 in.</text>
 
-                  <!-- Bar Length L Dimension -->
                   <line x1="168" y1="142" x2="188" y2="142" stroke="#0a192f" stroke-width="1.2" />
                   <line x1="168" y1="356" x2="188" y2="356" stroke="#0a192f" stroke-width="1.2" />
                   <line x1="179" y1="145" x2="179" y2="353" stroke="#0a192f" stroke-width="1.4" marker-start="url(#arrowNavy)" marker-end="url(#arrowNavy)" />
@@ -432,6 +411,10 @@
       "use strict";
 
       const EPS = 1e-9;
+      const ZOOM_MIN = 0.7;
+      const ZOOM_MAX = 2.4;
+      const DEFAULT_CALLOUT = String.raw`Inspect any region of the bar, FBD, or compatibility plot ($\delta_T - \delta_F = 0$) to view its role.`;
+
       const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
       const fmt = (v, d = 3) => cleanZero(v).toFixed(d);
 
@@ -463,6 +446,7 @@
         },
         validation: byId("validationBox"),
         stepsList: byId("stepsList"),
+        finalGrid: byId("finalGrid"),
         outStress: byId("out-stress"),
         noteStress: byId("note-stress"),
         outForce: byId("out-force"),
@@ -479,6 +463,9 @@
           layerGeometry: byId("layer-geometry"),
           layerCompat: byId("layer-compat"),
           layerDims: byId("layer-dims"),
+          partSection: byId("part-section"),
+          partBar: byId("part-bar"),
+          partFbd: byId("part-fbd"),
           secRect: byId("svg-sec-rect"),
           mainBar: byId("svg-main-bar"),
           fbdBar: byId("svg-fbd-bar"),
@@ -520,11 +507,16 @@
         window.renderMathInElement(root, KATEX_OPTS);
       }
 
-      function clearPresetSelection() {
-        document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
-          btn.classList.remove("is-active");
-          btn.setAttribute("aria-pressed", "false");
+      function setPressedState(selector, predicate) {
+        document.querySelectorAll(selector).forEach((btn) => {
+          const active = predicate(btn);
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
         });
+      }
+
+      function clearPresetSelection() {
+        setPressedState(".preset-btn[data-preset]", () => false);
       }
 
       function applyPreset(key) {
@@ -533,11 +525,7 @@
         Object.entries(preset).forEach(([field, val]) => {
           if (dom.inputs[field]) dom.inputs[field].value = String(val);
         });
-        document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
-          const active = btn.dataset.preset === key;
-          btn.classList.toggle("is-active", active);
-          btn.setAttribute("aria-pressed", active ? "true" : "false");
-        });
+        setPressedState(".preset-btn[data-preset]", (btn) => btn.dataset.preset === key);
         solve();
       }
 
@@ -558,7 +546,7 @@
       function clearSelection() {
         state.selectedKey = null;
         syncInteractiveHighlights();
-        setCallout(String.raw`Inspect any region of the bar, FBD, or compatibility plot ($\delta_T - \delta_F = 0$) to view its role.`);
+        setCallout(DEFAULT_CALLOUT);
       }
 
       function applyTransform() {
@@ -571,6 +559,18 @@
         if (dom.zoomResetBtn) {
           dom.zoomResetBtn.textContent = `${Math.round(state.zoom * 100)}%`;
         }
+      }
+
+      function setZoom(nextZoom) {
+        state.zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Number(nextZoom.toFixed(2))));
+        applyTransform();
+      }
+
+      function resetView() {
+        state.zoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+        applyTransform();
       }
 
       function applyLayerVisibility() {
@@ -612,6 +612,10 @@
         if (el) el.setAttribute("visibility", visible ? "visible" : "hidden");
       }
 
+      function setManyVisibility(elements, visible) {
+        elements.forEach((el) => setVisibility(el, visible));
+      }
+
       function updateSchematic(data) {
         const { isValid, b, L, deltaT, F, sigma, deltaThermal } = data;
         const s = dom.svg;
@@ -624,16 +628,13 @@
           setTspanPair(s.fTopLabel, "F", "", " = —");
           setTspanPair(s.fBotLabel, "F", "", " = —");
 
-          setVisibility(s.fTopLine, false);
-          setVisibility(s.fBotLine, false);
-          setVisibility(s.fTopLabel, false);
-          setVisibility(s.fBotLabel, false);
-          setVisibility(s.thermalGhost, false);
-          setVisibility(s.thermalDatum, false);
-          setVisibility(s.dtArrow, false);
-          setVisibility(s.dfArrow, false);
-          setVisibility(s.dtLabel, false);
-          setVisibility(s.dfLabel, false);
+          setManyVisibility(
+            [
+              s.fTopLine, s.fBotLine, s.fTopLabel, s.fBotLabel,
+              s.thermalGhost, s.thermalDatum, s.dtArrow, s.dfArrow, s.dtLabel, s.dfLabel
+            ],
+            false
+          );
           return;
         }
 
@@ -665,26 +666,22 @@
         const fText = ` = ${fmt(fAbs, 3)} kip`;
         setTspanPair(s.fTopLabel, "F", "", fText);
         setTspanPair(s.fBotLabel, "F", "", fText);
-        setVisibility(s.fTopLabel, true);
-        setVisibility(s.fBotLabel, true);
+        setManyVisibility([s.fTopLabel, s.fBotLabel], true);
 
         if (Math.abs(deltaT) < EPS) {
-          setVisibility(s.fTopLine, false);
-          setVisibility(s.fBotLine, false);
+          setManyVisibility([s.fTopLine, s.fBotLine], false);
           setTspanPair(s.fTopLabel, "F", "", " = 0.000 kip");
           setTspanPair(s.fBotLabel, "F", "", " = 0.000 kip");
         } else if (deltaT > 0) {
-          setVisibility(s.fTopLine, true);
+          setManyVisibility([s.fTopLine, s.fBotLine], true);
           s.fTopLine.setAttribute("y1", "86");
           s.fTopLine.setAttribute("y2", "138");
-          setVisibility(s.fBotLine, true);
           s.fBotLine.setAttribute("y1", "406");
           s.fBotLine.setAttribute("y2", "360");
         } else {
-          setVisibility(s.fTopLine, true);
+          setManyVisibility([s.fTopLine, s.fBotLine], true);
           s.fTopLine.setAttribute("y1", "140");
           s.fTopLine.setAttribute("y2", "88");
-          setVisibility(s.fBotLine, true);
           s.fBotLine.setAttribute("y1", "358");
           s.fBotLine.setAttribute("y2", "408");
         }
@@ -694,72 +691,63 @@
         s.thermalGhost.setAttribute("width", String(barW));
 
         if (Math.abs(deltaT) < EPS) {
-          setVisibility(s.thermalGhost, false);
-          setVisibility(s.thermalDatum, false);
-          setVisibility(s.dtArrow, false);
-          setVisibility(s.dfArrow, false);
-          setVisibility(s.dtLabel, false);
-          setVisibility(s.dfLabel, false);
+          setManyVisibility(
+            [s.thermalGhost, s.thermalDatum, s.dtArrow, s.dfArrow, s.dtLabel, s.dfLabel],
+            false
+          );
           s.dtLabel.setAttribute("y", "128");
           s.dfLabel.setAttribute("y", "158");
         } else if (deltaT > 0) {
           const yGhost = 142 - shiftPx;
-          setVisibility(s.thermalGhost, true);
+          setManyVisibility(
+            [s.thermalGhost, s.thermalDatum, s.dtArrow, s.dfArrow, s.dtLabel, s.dfLabel],
+            true
+          );
           s.thermalGhost.setAttribute("y", String(yGhost));
           s.thermalGhost.setAttribute("height", String(shiftPx));
 
-          setVisibility(s.thermalDatum, true);
           s.thermalDatum.setAttribute("y1", String(yGhost));
           s.thermalDatum.setAttribute("y2", String(yGhost));
 
-          setVisibility(s.dtArrow, true);
           s.dtArrow.setAttribute("y1", "142");
           s.dtArrow.setAttribute("y2", String(yGhost + 3));
-          setVisibility(s.dtLabel, true);
           s.dtLabel.setAttribute("y", String(yGhost - 8));
 
-          setVisibility(s.dfArrow, true);
           s.dfArrow.setAttribute("y1", String(yGhost));
           s.dfArrow.setAttribute("y2", "139");
-          setVisibility(s.dfLabel, true);
           s.dfLabel.setAttribute("y", String(yGhost + 15));
         } else {
           const yGhost = 142 + shiftPx;
-          setVisibility(s.thermalGhost, true);
+          setManyVisibility(
+            [s.thermalGhost, s.thermalDatum, s.dtArrow, s.dfArrow, s.dtLabel, s.dfLabel],
+            true
+          );
           s.thermalGhost.setAttribute("y", "142");
           s.thermalGhost.setAttribute("height", String(shiftPx));
 
-          setVisibility(s.thermalDatum, true);
           s.thermalDatum.setAttribute("y1", String(yGhost));
           s.thermalDatum.setAttribute("y2", String(yGhost));
 
-          setVisibility(s.dtArrow, true);
           s.dtArrow.setAttribute("y1", "142");
           s.dtArrow.setAttribute("y2", String(yGhost - 3));
-          setVisibility(s.dtLabel, true);
           s.dtLabel.setAttribute("y", String(yGhost + 14));
 
-          setVisibility(s.dfArrow, true);
           s.dfArrow.setAttribute("y1", String(yGhost));
           s.dfArrow.setAttribute("y2", "145");
-          setVisibility(s.dfLabel, true);
           s.dfLabel.setAttribute("y", String(yGhost - 11));
         }
 
-        const partBar = byId("part-bar");
-        const partSec = byId("part-section");
-        const partFbd = byId("part-fbd");
         const A = b * b;
         const senseWord = Math.abs(sigma) < EPS ? "zero" : sigma > 0 ? "compressive" : "tensile";
 
-        if (partSec) {
-          partSec.dataset.info = String.raw`Square Section: $A = b^2 = (${fmt(b, 2)}\,\text{in.})^2 = ${fmt(A, 4)}\,\text{in.}^2$.`;
+        if (s.partSection) {
+          s.partSection.dataset.info = String.raw`Square Section: $A = b^2 = (${fmt(b, 2)}\,\text{in.})^2 = ${fmt(A, 4)}\,\text{in.}^2$.`;
         }
-        if (partBar) {
-          partBar.dataset.info = String.raw`A-36 Steel ($L = ${fmt(L, 2)}\,\text{ft}$): $\Delta T = ${signDT}^\circ\text{F}$ produces ${senseWord} stress.`;
+        if (s.partBar) {
+          s.partBar.dataset.info = String.raw`A-36 Steel ($L = ${fmt(L, 2)}\,\text{ft}$): $\Delta T = ${signDT}^\circ\text{F}$ produces ${senseWord} stress.`;
         }
-        if (partFbd) {
-          partFbd.dataset.info = String.raw`Equilibrium FBD: $F_A = F_B = F = ${fmt(fAbs, 3)}\,\text{kip}$ (${senseWord}).`;
+        if (s.partFbd) {
+          s.partFbd.dataset.info = String.raw`Equilibrium FBD: $F_A = F_B = F = ${fmt(fAbs, 3)}\,\text{kip}$ (${senseWord}).`;
         }
       }
 
@@ -881,6 +869,9 @@
               ? "Upward expansion restrained"
               : "Downward contraction restrained";
 
+        const forceSenseTag = Math.abs(F) < EPS ? "" : F > 0 ? "(\\text{C})" : "(\\text{T})";
+        const stressSenseTag = Math.abs(sigma) < EPS ? "" : sigma > 0 ? "(\\text{Compression})" : "(\\text{Tension})";
+
         const steps = [
           createStepCard(
             "Step 1",
@@ -899,13 +890,13 @@
           createStepCard(
             "Step 3",
             "Restraining Axial Force (F)",
-            String.raw`$$F = \alpha\,\Delta T\,A\,E = \left[${fmt(alpha_e6, 2)}(10^{-6})/\!^\circ\text{F}\right](${fmt(deltaT, 1)}^\circ\text{F})(${fmt(A, 4)}\,\text{in.}^2)\left[${fmt(E_e3, 1)}(10^3)\,\text{kip/in.}^2\right] = ${fmt(F, 3)}\,\text{kip}\;${Math.abs(F) < EPS ? "" : F > 0 ? "(\\text{C})" : "(\\text{T})"}$$`,
+            String.raw`$$F = \alpha\,\Delta T\,A\,E = \left[${fmt(alpha_e6, 2)}(10^{-6})/\!^\circ\text{F}\right](${fmt(deltaT, 1)}^\circ\text{F})(${fmt(A, 4)}\,\text{in.}^2)\left[${fmt(E_e3, 1)}(10^3)\,\text{kip/in.}^2\right] = ${fmt(F, 3)}\,\text{kip}\;${forceSenseTag}$$`,
             false
           ),
           createStepCard(
             "Step 4",
             "Average Normal Stress & Compatibility Check",
-            String.raw`$$\sigma = \frac{F}{A} = \frac{${fmt(F, 3)}\,\text{kip}}{${fmt(A, 4)}\,\text{in.}^2} = ${fmt(sigma, 1)}\,\text{ksi}\;${Math.abs(sigma) < EPS ? "" : sigma > 0 ? "(\\text{Compression})" : "(\\text{Tension})"}$$
+            String.raw`$$\sigma = \frac{F}{A} = \frac{${fmt(F, 3)}\,\text{kip}}{${fmt(A, 4)}\,\text{in.}^2} = ${fmt(sigma, 1)}\,\text{ksi}\;${stressSenseTag}$$
             $$\text{Check: }\delta_T = ${fmt(deltaThermal, 5)}\,\text{in.}, \quad \delta_F = \frac{FL}{AE} = ${fmt(deltaMech, 5)}\,\text{in.} \implies \delta_T - \delta_F = ${fmt(compatResid, 6)}\,\text{in.} \approx 0\;\checkmark$$`,
             true
           )
@@ -916,15 +907,14 @@
 
         dom.outStress.textContent = String.raw`$${fmt(Math.abs(sigma), 1)}\,\text{ksi}$`;
         dom.noteStress.textContent = senseLabel;
-        renderMath(dom.outStress.parentElement);
 
         dom.outForce.textContent = String.raw`$${fmt(Math.abs(F), 3)}\,\text{kip}$`;
         dom.noteForce.textContent = forceNote;
-        renderMath(dom.outForce.parentElement);
 
         dom.outDelta.textContent = String.raw`$${fmt(Math.abs(deltaThermal), 5)}\,\text{in.}$`;
         dom.noteDelta.textContent = deltaNote;
-        renderMath(dom.outDelta.parentElement);
+
+        renderMath(dom.finalGrid);
 
         updateSchematic({
           isValid: true,
@@ -1034,23 +1024,9 @@
           });
         });
 
-        byId("zoomInBtn")?.addEventListener("click", () => {
-          state.zoom = Math.min(2.4, Number((state.zoom + 0.2).toFixed(2)));
-          applyTransform();
-        });
-
-        byId("zoomOutBtn")?.addEventListener("click", () => {
-          state.zoom = Math.max(0.7, Number((state.zoom - 0.2).toFixed(2)));
-          applyTransform();
-        });
-
-        byId("zoomResetBtn")?.addEventListener("click", () => {
-          state.zoom = 1;
-          state.panX = 0;
-          state.panY = 0;
-          applyTransform();
-        });
-
+        byId("zoomInBtn")?.addEventListener("click", () => setZoom(state.zoom + 0.2));
+        byId("zoomOutBtn")?.addEventListener("click", () => setZoom(state.zoom - 0.2));
+        byId("zoomResetBtn")?.addEventListener("click", resetView);
         byId("resetSelectionBtn")?.addEventListener("click", clearSelection);
 
         viewport.addEventListener(
@@ -1058,9 +1034,7 @@
           (e) => {
             e.preventDefault();
             hideTooltip();
-            const delta = e.deltaY < 0 ? 0.15 : -0.15;
-            state.zoom = Math.min(2.4, Math.max(0.7, Number((state.zoom + delta).toFixed(2))));
-            applyTransform();
+            setZoom(state.zoom + (e.deltaY < 0 ? 0.15 : -0.15));
           },
           { passive: false }
         );
