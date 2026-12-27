@@ -254,7 +254,6 @@ button,
 .brand h1 {
   position: relative;
   display: inline-block;
-  font-family: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
   color: var(--white); /* fallback */
   background: linear-gradient(
     102deg,
@@ -277,10 +276,10 @@ button,
   filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.16));
   will-change: background-position, filter;
   animation: ce-hub-organic-shimmer 9.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-  font-size: 1.62rem;
-  font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: 0.015em;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
   text-shadow: 0 1px 3px rgba(6, 17, 32, 0.6);
 }
 
@@ -458,18 +457,6 @@ button,
   min-width: 0;
 }
 
-@keyframes filter-text-shimmer {
-  0% {
-    background-position: 180% 0;
-  }
-  42% {
-    background-position: -180% 0;
-  }
-  100% {
-    background-position: -180% 0;
-  }
-}
-
 .course-tab {
   flex: 0 0 auto;
   white-space: nowrap;
@@ -481,22 +468,6 @@ button,
   font-size: 0.94rem;
   font-weight: 600;
   cursor: pointer;
-  background-image: linear-gradient(
-    110deg,
-    var(--navy-dark) 0%,
-    var(--navy-dark) 38%,
-    var(--yellow-hover) 48%,
-    var(--yellow-soft) 50%,
-    var(--navy-light) 53%,
-    var(--navy-dark) 64%,
-    var(--navy-dark) 100%
-  );
-  background-size: 280% 100%;
-  background-position: 180% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: filter-text-shimmer 6.8s ease-in-out infinite;
   transition:
     transform 0.12s cubic-bezier(0.2, 0, 0, 1),
     background-color 0.15s ease-out,
@@ -507,7 +478,7 @@ button,
 
 .course-tab:hover {
   border-color: var(--navy-dark);
-  background-color: var(--hover-tint);
+  background: var(--hover-tint);
   box-shadow: 0 1px 4px rgba(10, 25, 47, 0.08);
 }
 
@@ -519,21 +490,8 @@ button,
 
 .course-tab.active {
   background-color: var(--navy-dark);
+  color: var(--white);
   border-color: var(--navy-dark);
-  background-image: linear-gradient(
-    110deg,
-    var(--white) 0%,
-    var(--white) 38%,
-    var(--yellow-soft) 49%,
-    var(--yellow-accent) 51%,
-    var(--white) 62%,
-    var(--white) 100%
-  );
-  background-size: 280% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: filter-text-shimmer 6.8s ease-in-out infinite;
 }
 
 .search-box {
@@ -555,20 +513,6 @@ button,
 .search-box input::placeholder {
   color: var(--text-muted);
   opacity: 1;
-  background: linear-gradient(
-    110deg,
-    var(--text-muted) 0%,
-    var(--text-muted) 38%,
-    var(--navy-light) 49%,
-    var(--yellow-hover) 51%,
-    var(--text-muted) 62%,
-    var(--text-muted) 100%
-  );
-  background-size: 280% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: filter-text-shimmer 6.8s ease-in-out infinite;
 }
 
 /* ==========================================================================
@@ -1263,96 +1207,6 @@ button,
   transition-duration: 0.04s;
 }
 
-/* Percent bar loader animation when opening interactive problem solvers */
-.solver-percent-loader {
-  --solver-progress: 0%;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: rgba(6, 17, 32, 0.72);
-  backdrop-filter: blur(4px);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.18s ease-out, visibility 0.18s ease-out;
-}
-
-.solver-percent-loader.is-active,
-.solver-percent-loader[data-loading="true"],
-body.is-opening-solver .solver-percent-loader {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.solver-percent-loader__panel {
-  width: min(440px, 100%);
-  background: var(--white);
-  border: 1px solid var(--border-color);
-  border-top: 4px solid var(--yellow-accent);
-  border-radius: var(--radius-lg);
-  padding: 20px 22px;
-  box-shadow: 0 18px 42px rgba(6, 17, 32, 0.34);
-}
-
-.solver-percent-loader__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.solver-percent-loader__label {
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--navy-dark);
-}
-
-.solver-percent-loader__value {
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--navy-mid);
-  font-variant-numeric: tabular-nums;
-}
-
-.solver-percent-loader__track {
-  position: relative;
-  width: 100%;
-  height: 12px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--bg-light);
-  border: 1px solid var(--border-color);
-}
-
-.solver-percent-loader__bar {
-  width: var(--solver-progress);
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-light) 65%, var(--yellow-accent) 100%);
-  transition: width 0.16s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: solver-percent-bar-fill 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes solver-percent-bar-fill {
-  0% {
-    width: 0%;
-  }
-  35% {
-    width: 42%;
-  }
-  72% {
-    width: 78%;
-  }
-  100% {
-    width: var(--solver-progress, 100%);
-  }
-}
-
 .formula-grid,
 .calc-grid {
   display: grid;
@@ -1639,10 +1493,7 @@ body.is-opening-solver .solver-percent-loader {
   }
 
   .brand h1,
-  .brand h1::after,
-  .course-tab,
-  .course-tab.active,
-  .search-box input::placeholder {
+  .brand h1::after {
     animation: none !important;
     background: none !important;
     -webkit-text-fill-color: currentColor !important;
@@ -1651,15 +1502,8 @@ body.is-opening-solver .solver-percent-loader {
     will-change: auto;
   }
 
-  .brand h1,
-  .course-tab,
-  .course-tab.active,
-  .search-box input::placeholder {
+  .brand h1 {
     opacity: 1 !important;
-  }
-
-  .solver-percent-loader__bar {
-    width: var(--solver-progress, 100%);
   }
 
   .view-section,
@@ -1707,7 +1551,6 @@ body.is-opening-solver .solver-percent-loader {
   .btn-secondary,
   .formula-batch-bar,
   .profile-link,
-  .solver-percent-loader,
   button,
   body::before,
   .site-header::before,
@@ -1724,10 +1567,7 @@ body.is-opening-solver .solver-percent-loader {
   }
 
   .brand h1,
-  .brand h1::after,
-  .course-tab,
-  .course-tab.active,
-  .search-box input::placeholder {
+  .brand h1::after {
     animation: none !important;
     background: none !important;
     -webkit-text-fill-color: #000000 !important;
