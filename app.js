@@ -140,6 +140,11 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
 
+  const formulaSignature = (formulas) =>
+    formulas
+      .map((f) => `${f?.name ?? ""}|${f?.equation ?? ""}|${f?.note ?? ""}`)
+      .join("||");
+
   const reducedMotionQuery =
     typeof window.matchMedia === "function"
       ? window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -187,9 +192,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const promise = Promise.resolve(loadCourseModuleGroup(key))
         .then(() => {
           syncPrecomputedIndexes();
-          return true;
+          return hasCourseGroup(key);
         })
-        .catch(() => false);
+        .catch(() => {
+          externalModuleCache.delete(key);
+          return false;
+        });
       externalModuleCache.set(key, promise);
       return promise;
     }
@@ -198,6 +206,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const existingScript = document.querySelector(`script[src$="${scriptPath}"]`);
     const promise = new Promise((resolve) => {
       const finish = (ok) => {
+        if (!ok) externalModuleCache.delete(key);
         if (ok) syncPrecomputedIndexes();
         resolve(ok);
       };
@@ -412,7 +421,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function getRenderedLessonFormulasHtml(moduleObj) {
     const modKey = String(moduleObj?.id ?? "mod");
     const formulas = getModuleFormulas(moduleObj);
-    const cacheKey = `lesson-list::${modKey}::${formulas.length}`;
+    const cacheKey = `lesson-list::${modKey}::${formulaSignature(formulas)}`;
 
     if (katexHtmlCache.has(cacheKey)) {
       return katexHtmlCache.get(cacheKey);
@@ -432,7 +441,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const formulas = getModuleFormulas(mod);
     const cardCacheKey = `formula-card::${modKey}::${mod?.course ?? ""}::${
       mod?.moduleNumber ?? ""
-    }::${mod?.title ?? ""}::${formulas.length}`;
+    }::${mod?.title ?? ""}::${formulaSignature(formulas)}`;
 
     if (katexHtmlCache.has(cardCacheKey)) {
       return katexHtmlCache.get(cardCacheKey);
@@ -564,7 +573,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (activeView === "formulas" && typeof window.renderMathInElement === "function") {
       const cards = formulaSheetsContainer.querySelectorAll(".formula-card");
       for (let i = startIdx; i < endIdx; i += 1) {
-        if (!cards[i].querySelector("[data-katex-cached='1'] .katex")) {
+        if (cards[i] && !cards[i].querySelector("[data-katex-cached='1'] .katex")) {
           renderMath(cards[i]);
         }
       }
