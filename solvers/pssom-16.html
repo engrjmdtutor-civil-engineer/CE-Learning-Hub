@@ -54,7 +54,7 @@
           <h2 id="problemHeading">Statically Indeterminate Thermal Stress ($\delta_{A/B} = \delta_T - \delta_F = 0$)</h2>
           <span class="source-tag">Reference Example &bull; Thermal Expansion &amp; Compatibility</span>
         </div>
-        <span class="convention-tag">US Customary (in., ft, kip, ksi, &deg;F) &bull; $+\uparrow\text{ displacement},\; \Delta T &gt; 0 \implies \text{Compression}$</span>
+        <span class="convention-tag">US Customary ($\text{in.}, \text{ft}, \text{kip}, \text{ksi}, ^\circ\text{F}$) &bull; $+\uparrow\text{ displacement},\; \Delta T &gt; 0 \implies \text{Compression}$</span>
       </div>
 
       <p class="problem-statement" id="problemStatementText">
@@ -154,7 +154,7 @@
                     aria-pressed="false"
                     data-key="section"
                     aria-label="Square cross section b by b"
-                    data-info="Square Cross Section: Area A = b^2 = 0.250 in.^2 resisting uniform axial normal stress."
+                    data-info="Square Cross Section: Area $A = b^2 = 0.250\,\text{in.}^2$ resisting uniform axial normal stress."
                   >
                     <rect id="svg-sec-rect" x="97" y="58" width="32" height="32" fill="url(#steelSectionGrad)" stroke="#0a192f" stroke-width="1.8" filter="url(#partShadow)" />
                     <line x1="97" y1="58" x2="129" y2="90" stroke="#7c2d12" stroke-width="0.75" stroke-opacity="0.45" />
@@ -170,7 +170,7 @@
                     aria-pressed="false"
                     data-key="supportA"
                     aria-label="Fixed support A"
-                    data-info="Fixed Support A: Rigid upper boundary preventing upward thermal elongation (delta_A/B = 0)."
+                    data-info="Fixed Support $A$: Rigid upper boundary preventing upward thermal elongation ($\delta_{A/B} = 0$)."
                   >
                     <rect x="68" y="128" width="90" height="14" rx="2" fill="url(#fixedSupportGrad)" stroke="#0a192f" stroke-width="1.5" />
                     <rect x="68" y="128" width="90" height="14" fill="url(#wallHatch)" />
@@ -189,12 +189,12 @@
                     aria-pressed="false"
                     data-key="bar"
                     aria-label="A-36 steel bar"
-                    data-info="A-36 Steel Bar: Thermal expansion coefficient alpha = 6.60e-6 /deg F, modulus E = 29e3 ksi."
+                    data-info="A-36 Steel Bar: Thermal expansion coefficient $\alpha = 6.60 \times 10^{-6}/^\circ\text{F}$, modulus $E = 29 \times 10^3\,\text{ksi}$."
                   >
                     <rect id="svg-main-bar" x="101" y="142" width="24" height="214" fill="url(#steelBarGrad)" stroke="#0a192f" stroke-width="1.8" filter="url(#partShadow)" />
                     <line x1="105" y1="144" x2="105" y2="354" stroke="#ffedd5" stroke-width="1.1" stroke-opacity="0.65" />
                     <text id="svg-temp-badge" x="113" y="252" class="svg-label-halo" font-size="10.5" fill="#0a192f" text-anchor="middle">
-                      <tspan class="svg-var">&Delta;T</tspan>
+                      <tspan class="svg-var" font-style="italic">&Delta;T</tspan>
                       <tspan> = +60&deg;F</tspan>
                     </text>
                   </g>
@@ -208,7 +208,7 @@
                     aria-pressed="false"
                     data-key="supportB"
                     aria-label="Fixed support B"
-                    data-info="Fixed Support B: Rigid lower boundary developing equal and opposite axial reaction F_B = F_A = F."
+                    data-info="Fixed Support $B$: Rigid lower boundary developing equal and opposite axial reaction $F_B = F_A = F$."
                   >
                     <line x1="64" y1="356" x2="162" y2="356" stroke="#0a192f" stroke-width="2.4" stroke-linecap="round" />
                     <rect x="68" y="356" width="90" height="14" rx="2" fill="url(#fixedSupportGrad)" stroke="#0a192f" stroke-width="1.5" />
@@ -230,7 +230,7 @@
                     aria-pressed="false"
                     data-key="fbd"
                     aria-label="Free-body diagram with axial reaction forces F"
-                    data-info="Equilibrium FBD: Sum F_y = 0 requires F_A = F_B = F (statically indeterminate)."
+                    data-info="Equilibrium FBD: $\sum F_y = 0$ requires $F_A = F_B = F$ (statically indeterminate)."
                   >
                     <rect id="svg-fbd-bar" x="315" y="142" width="24" height="214" fill="url(#steelBarGrad)" stroke="#0a192f" stroke-width="1.8" filter="url(#partShadow)" />
                     <!-- Top Force Arrow (Default Compressive: Downward at A) -->
@@ -257,7 +257,7 @@
                     aria-pressed="false"
                     data-key="compat"
                     aria-label="Compatibility displacement diagram showing delta_T and delta_F"
-                    data-info="Compatibility Condition: Free thermal displacement delta_T is counteracted by mechanical displacement delta_F so net displacement is zero."
+                    data-info="Compatibility Condition: Free thermal displacement $\delta_T$ is counteracted by mechanical displacement $\delta_F$ so net displacement is zero."
                   >
                     <!-- Rigid Base at B -->
                     <line x1="478" y1="356" x2="574" y2="356" stroke="#0a192f" stroke-width="2.4" stroke-linecap="round" />
@@ -276,15 +276,15 @@
                     <!-- delta_T Displacement Arrow -->
                     <line id="svg-dt-arrow" x1="560" y1="142" x2="560" y2="117" stroke="#1e56a0" stroke-width="2" marker-end="url(#arrowBlue)" />
                     <text id="svg-dt-label" x="560" y="106" class="svg-label-halo" font-size="11.5" fill="#1e56a0" text-anchor="middle">
-                      <tspan class="svg-var">&delta;</tspan>
-                      <tspan dy="3" font-size="8.5">T</tspan>
+                      <tspan class="svg-var" font-style="italic">&delta;</tspan>
+                      <tspan class="svg-var" font-style="italic" dy="3" font-size="8.5">T</tspan>
                     </text>
 
                     <!-- delta_F Displacement Arrow -->
                     <line id="svg-df-arrow" x1="590" y1="114" x2="590" y2="139" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrowRed)" />
                     <text id="svg-df-label" x="590" y="156" class="svg-label-halo" font-size="11.5" fill="#b91c1c" text-anchor="middle">
-                      <tspan class="svg-var">&delta;</tspan>
-                      <tspan dy="3" font-size="8.5">F</tspan>
+                      <tspan class="svg-var" font-style="italic">&delta;</tspan>
+                      <tspan class="svg-var" font-style="italic" dy="3" font-size="8.5">F</tspan>
                     </text>
                   </g>
                 </g>
@@ -314,7 +314,7 @@
           </div>
 
           <div id="schematicCallout" class="schematic-callout" role="status" aria-live="polite">
-            Click or hover any part of the constrained bar, FBD, or compatibility diagram to inspect its role.
+            Click or hover any part of the constrained bar, FBD, or compatibility diagram ($\delta_T - \delta_F = 0$) to inspect its role.
           </div>
 
           <figcaption class="diagram-caption">
@@ -411,12 +411,12 @@
           <div class="result-box">
             <span class="result-label">Support Reaction Force ($F$)</span>
             <strong class="result-value" id="out-force">$2.871\,\text{kip}$</strong>
-            <span class="result-note" id="note-force">Equal at supports A and B</span>
+            <span class="result-note" id="note-force">Equal at supports $A$ and $B$</span>
           </div>
           <div class="result-box">
             <span class="result-label">Unrestrained Thermal Shift ($\delta_T$)</span>
             <strong class="result-value" id="out-delta">$0.00950\,\text{in.}$</strong>
-            <span class="result-note" id="note-delta">Counteracted by delta_F</span>
+            <span class="result-note" id="note-delta">Counteracted by $\delta_F$</span>
           </div>
         </div>
       </section>
@@ -558,7 +558,7 @@
       function clearSelection() {
         state.selectedKey = null;
         syncInteractiveHighlights();
-        setCallout("Click or hover any part of the constrained bar, FBD, or compatibility diagram to inspect its role.");
+        setCallout(String.raw`Click or hover any part of the constrained bar, FBD, or compatibility diagram ($\delta_T - \delta_F = 0$) to inspect its role.`);
       }
 
       function applyTransform() {
@@ -595,6 +595,8 @@
 
         if (subStr) {
           const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tSub.setAttribute("class", "svg-var");
+          tSub.setAttribute("font-style", "italic");
           tSub.setAttribute("dy", "3");
           tSub.setAttribute("font-size", "8.5");
           tSub.textContent = subStr;
@@ -626,6 +628,8 @@
 
           setVisibility(s.fTopLine, false);
           setVisibility(s.fBotLine, false);
+          setVisibility(s.fTopLabel, false);
+          setVisibility(s.fBotLabel, false);
           setVisibility(s.thermalGhost, false);
           setVisibility(s.thermalDatum, false);
           setVisibility(s.dtArrow, false);
@@ -664,6 +668,8 @@
         const fText = ` = ${fmt(fAbs, 3)} kip`;
         setTspanPair(s.fTopLabel, "F", "", fText);
         setTspanPair(s.fBotLabel, "F", "", fText);
+        setVisibility(s.fTopLabel, true);
+        setVisibility(s.fBotLabel, true);
 
         // Flip FBD arrows for compression (deltaT > 0), tension (deltaT < 0), or zero load
         if (Math.abs(deltaT) < EPS) {
@@ -875,10 +881,10 @@
 
         const forceNote =
           Math.abs(F) < EPS
-            ? "Zero reaction at A and B"
+            ? String.raw`Zero reaction at $A$ and $B$`
             : F > 0
-              ? "Compressive reaction at A and B"
-              : "Tensile reaction at A and B";
+              ? String.raw`Compressive reaction at $A$ and $B$`
+              : String.raw`Tensile reaction at $A$ and $B$`;
 
         const deltaNote =
           Math.abs(deltaThermal) < EPS
@@ -905,13 +911,13 @@
           createStepCard(
             "Step 3",
             "Internal Axial Restraining Force (F)",
-            String.raw`$$F = \alpha\,\Delta T\,A\,E = \left[${fmt(alpha_e6, 2)}(10^{-6})/\!^\circ\text{F}\right](${fmt(deltaT, 1)}^\circ\text{F})(${fmt(A, 4)}\,\text{in.}^2)\left[${fmt(E_e3, 1)}(10^3)\,\text{kip/in.}^2\right] = ${fmt(Math.abs(F), 3)}\,\text{kip}\;${Math.abs(F) < EPS ? "" : F > 0 ? "(\\text{C})" : "(\\text{T})"}$$`,
+            String.raw`$$F = \alpha\,\Delta T\,A\,E = \left[${fmt(alpha_e6, 2)}(10^{-6})/\!^\circ\text{F}\right](${fmt(deltaT, 1)}^\circ\text{F})(${fmt(A, 4)}\,\text{in.}^2)\left[${fmt(E_e3, 1)}(10^3)\,\text{kip/in.}^2\right] = ${fmt(F, 3)}\,\text{kip}\;${Math.abs(F) < EPS ? "" : F > 0 ? "(\\text{C})" : "(\\text{T})"}$$`,
             false
           ),
           createStepCard(
             "Step 4",
             "Average Normal Thermal Stress & Compatibility Check",
-            String.raw`$$\sigma = \frac{F}{A} = \frac{${fmt(Math.abs(F), 3)}\,\text{kip}}{${fmt(A, 4)}\,\text{in.}^2} = ${fmt(Math.abs(sigma), 1)}\,\text{ksi}\;${Math.abs(sigma) < EPS ? "" : sigma > 0 ? "(\\text{Compression})" : "(\\text{Tension})"}$$
+            String.raw`$$\sigma = \frac{F}{A} = \frac{${fmt(F, 3)}\,\text{kip}}{${fmt(A, 4)}\,\text{in.}^2} = ${fmt(sigma, 1)}\,\text{ksi}\;${Math.abs(sigma) < EPS ? "" : sigma > 0 ? "(\\text{Compression})" : "(\\text{Tension})"}$$
             $$\text{Check: }\delta_T = ${fmt(deltaThermal, 5)}\,\text{in.}, \quad \delta_F = \frac{FL}{AE} = ${fmt(deltaMech, 5)}\,\text{in.} \implies \delta_T - \delta_F = ${fmt(compatResid, 6)}\,\text{in.} \approx 0\;\checkmark$$`,
             true
           )
@@ -995,11 +1001,8 @@
           renderMath(tooltip);
           tooltip.classList.add("is-visible");
           tooltip.setAttribute("aria-hidden", "false");
-          const tipWidth = Math.min(240, rect.width - 16);
-          const left = Math.min(Math.max(8, rect.width - tipWidth - 8), Math.max(8, clientX - rect.left + 12));
-          const top = Math.min(Math.max(8, rect.height - 56), Math.max(8, clientY - rect.top - 34));
-          tooltip.style.left = `${left}px`;
-          tooltip.style.top = `${top}px`;
+          tooltip.style.left = `${Math.min(rect.width - 240, Math.max(8, clientX - rect.left + 12))}px`;
+          tooltip.style.top = `${Math.max(8, clientY - rect.top - 34)}px`;
         };
 
         const hideTooltip = () => {
@@ -1078,7 +1081,6 @@
 
         viewport.addEventListener("pointerdown", (e) => {
           if (e.button !== 0 || e.target.closest(".svg-interactive")) return;
-          hideTooltip();
           state.isPanning = true;
           state.panStartX = e.clientX - state.panX;
           state.panStartY = e.clientY - state.panY;
