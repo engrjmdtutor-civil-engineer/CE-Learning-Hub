@@ -288,8 +288,10 @@ const SOLVERS_DATA = [
   }
 ];
 
+const hasOwnCourse = (key) => Object.prototype.hasOwnProperty.call(COURSES, key);
+
 function buildDataIndexes(modules, solvers) {
-  if (Object.prototype.hasOwnProperty.call(COURSES, "all")) {
+  if (hasOwnCourse("all")) {
     throw new Error('"all" is reserved for the all-courses filter.');
   }
 
@@ -319,11 +321,7 @@ function buildDataIndexes(modules, solvers) {
       if (allById.has(normalizedId)) {
         throw new Error(`Duplicate data id "${normalizedId}" across modules and solvers.`);
       }
-      if (
-        typeof item.course !== "string" ||
-        item.course === "all" ||
-        !Object.prototype.hasOwnProperty.call(COURSES, item.course)
-      ) {
+      if (typeof item.course !== "string" || item.course === "all" || !hasOwnCourse(item.course)) {
         throw new Error(`${kind} "${normalizedId}" has an invalid course key.`);
       }
 
@@ -385,8 +383,8 @@ let _indexedModuleGroupSignature = "";
 
 function getModuleGroupsSignature(groupsObj) {
   if (typeof groupsObj !== "object" || groupsObj === null) return "";
-  const keys = Object.keys(groupsObj).sort();
-  return keys
+  return Object.keys(groupsObj)
+    .sort()
     .map((key) => {
       const arr = groupsObj[key];
       const len = Array.isArray(arr) ? arr.length : 0;
@@ -401,8 +399,7 @@ function getCourseCacheKey(courseKey) {
   const key = String(courseKey || "all").trim() || "all";
   const dir = COURSE_MODULE_PATHS[key] || `modules/${key}/`;
   const list = Array.isArray(MODULE_GROUPS?.[key]) ? MODULE_GROUPS[key] : null;
-  const count = list ? list.length : 0;
-  return `${key}::${dir}::${count}`;
+  return `${key}::${dir}::${list ? list.length : 0}`;
 }
 
 function getModuleCacheKey(moduleObjOrId) {
@@ -425,13 +422,11 @@ function getSolverCacheKey(solverOrId) {
 }
 
 function getCourseById(courseId) {
-  const key = String(courseId ?? "").trim();
-  return COURSES_BY_ID.get(key) || null;
+  return COURSES_BY_ID.get(String(courseId ?? "").trim()) || null;
 }
 
 function getModuleById(moduleId) {
-  const key = String(moduleId ?? "").trim();
-  return MODULES_BY_ID?.get(key) || null;
+  return MODULES_BY_ID?.get(String(moduleId ?? "").trim()) || null;
 }
 
 function getModulesByCourse(courseKey) {
@@ -467,11 +462,11 @@ function refreshHubDataIndexes(force = false) {
   DATA_INDEXES = buildDataIndexes(MODULES_DATA, SOLVERS_DATA);
 
   COURSE_PAYLOAD_CACHE.clear();
-  Object.keys(groupsObj).forEach((courseKey) => {
+  for (const courseKey of Object.keys(groupsObj)) {
     if (Array.isArray(groupsObj[courseKey])) {
       COURSE_PAYLOAD_CACHE.set(getCourseCacheKey(courseKey), groupsObj[courseKey]);
     }
-  });
+  }
 
   const exported = {
     MODULES_DATA,
@@ -501,13 +496,15 @@ function refreshHubDataIndexes(force = false) {
     prefetchSolverEntry
   };
 
-  DATA_BY_ID = exported.DATA_BY_ID;
-  MODULES_BY_ID = exported.MODULES_BY_ID;
-  SOLVERS_BY_ID = exported.SOLVERS_BY_ID;
-  MODULES_BY_COURSE = exported.MODULES_BY_COURSE;
-  SOLVERS_BY_COURSE = exported.SOLVERS_BY_COURSE;
-  MODULE_SEARCH_INDEX = exported.MODULE_SEARCH_INDEX;
-  SOLVER_SEARCH_INDEX = exported.SOLVER_SEARCH_INDEX;
+  ({
+    DATA_BY_ID,
+    MODULES_BY_ID,
+    SOLVERS_BY_ID,
+    MODULES_BY_COURSE,
+    SOLVERS_BY_COURSE,
+    MODULE_SEARCH_INDEX,
+    SOLVER_SEARCH_INDEX
+  } = exported);
 
   if (typeof window !== "undefined") {
     Object.assign(window, exported);
@@ -517,7 +514,7 @@ function refreshHubDataIndexes(force = false) {
 
 function loadCourseModuleGroup(courseKey) {
   const key = String(courseKey ?? "").trim();
-  if (!key || key === "all" || !Object.prototype.hasOwnProperty.call(COURSES, key)) {
+  if (!key || key === "all" || !hasOwnCourse(key)) {
     return Promise.resolve([]);
   }
 
