@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light" />
   <meta
     name="description"
-    content="Interactive Strength of Materials solver for forces in three axially constrained steel and aluminum posts supporting a rigid beam under thermal expansion."
+    content="Interactive Strength of Materials solver for axial forces in three thermally and mechanically constrained steel and aluminum posts supporting a rigid beam."
   />
   <title>Thermal &amp; Axial Forces in Three-Post Rigid Beam — Interactive Solver</title>
 
@@ -51,22 +51,22 @@
     <section class="solver-card" aria-labelledby="problemHeading">
       <div class="solver-header">
         <div>
-          <h2 id="problemHeading">Statically Indeterminate Steel &amp; Aluminum Posts ($2F_{\text{st}} + F_{\text{al}} = P_{\text{tot}},\; \delta_{\text{st}} = \delta_{\text{al}}$)</h2>
-          <span class="source-tag">Reference Example &bull; Combined Thermal &amp; Mechanical Compatibility</span>
+          <h2 id="problemHeading">Indeterminate Steel &amp; Aluminum Posts ($2F_{\text{st}} + F_{\text{al}} = P_{\text{tot}},\; \delta_{\text{st}} = \delta_{\text{al}}$)</h2>
+          <span class="source-tag">Reference Example &bull; Thermal &amp; Mechanical Compatibility</span>
         </div>
-        <span class="convention-tag">SI Units (mm, m, kN, GPa, &deg;C) &bull; $+\uparrow\text{ reactions},\; +\downarrow\text{ displacements}$</span>
+        <span class="convention-tag">SI Units (mm, m, kN, GPa, &deg;C) &bull; $+\uparrow\text{ reactions},\; +\downarrow\text{ deflection}$</span>
       </div>
 
       <p class="problem-statement" id="problemStatementText">
-        A rigid beam is fixed to the top of three cylindrical posts: two outer A992 steel posts ($d_{\text{st}} = 40\text{ mm}$, $\alpha_{\text{st}} = 12 \times 10^{-6}/^\circ\text{C}$, $E_{\text{st}} = 200\text{ GPa}$) and one central 2014-T6 aluminum post ($d_{\text{al}} = 60\text{ mm}$, $\alpha_{\text{al}} = 23 \times 10^{-6}/^\circ\text{C}$, $E_{\text{al}} = 73.1\text{ GPa}$). Each post has length $L = 250\text{ mm}$ at $T_1 = 20^\circ\text{C}$. Determine the axial force in each post when the beam carries a uniform distributed load $w = 150\text{ kN/m}$ over span $2a = 600\text{ mm}$ and the temperature rises to $T_2 = 80^\circ\text{C}$.
+        A rigid beam rests on three posts: two outer A992 steel posts ($d_{\text{st}} = 40\text{ mm}$, $\alpha_{\text{st}} = 12 \times 10^{-6}/^\circ\text{C}$, $E_{\text{st}} = 200\text{ GPa}$) and one central 2014-T6 aluminum post ($d_{\text{al}} = 60\text{ mm}$, $\alpha_{\text{al}} = 23 \times 10^{-6}/^\circ\text{C}$, $E_{\text{al}} = 73.1\text{ GPa}$). Each post is $L = 250\text{ mm}$ long at $T_1 = 20^\circ\text{C}$. Find the axial force in each post under a uniform load $w = 150\text{ kN/m}$ over span $2a = 600\text{ mm}$ and a temperature rise to $T_2 = 80^\circ\text{C}$.
       </p>
 
       <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
         <figure class="schematic-card">
           <div class="schematic-header">
             <div class="schematic-title-group">
-              <h3>Three-Post Assembly, Equilibrium FBD &amp; Compatibility</h3>
-              <p class="schematic-hint">Hover or click any post, beam, or load group to inspect; drag to pan and scroll to zoom.</p>
+              <h3>Assembly, Equilibrium FBD &amp; Compatibility</h3>
+              <p class="schematic-hint">Hover or click any group to inspect; drag to pan, scroll to zoom.</p>
             </div>
             <button type="button" class="preset-btn" id="resetSelectionBtn" aria-label="Clear selected highlight">Clear Highlight</button>
           </div>
@@ -176,7 +176,7 @@
                     aria-pressed="false"
                     data-key="steelLeft"
                     aria-label="Left A992 steel post"
-                    data-info="Left A992 Steel Post: Diameter d_st = 40 mm, alpha = 12e-6 /deg C, E = 200 GPa."
+                    data-info="Left A992 Steel Post: d_st = 40 mm, alpha = 12e-6 /deg C, E = 200 GPa."
                   >
                     <rect id="svg-post-st-l" x="98" y="136" width="22" height="196" fill="url(#steelPostGrad)" stroke="#0a192f" stroke-width="1.7" filter="url(#partShadow)" />
                     <rect x="94" y="136" width="30" height="5" rx="1" fill="url(#collarGrad)" stroke="#0a192f" stroke-width="1" />
@@ -193,7 +193,7 @@
                     aria-pressed="false"
                     data-key="alumMid"
                     aria-label="Center 2014-T6 aluminum post"
-                    data-info="Center 2014-T6 Aluminum Post: Diameter d_al = 60 mm, alpha = 23e-6 /deg C, E = 73.1 GPa."
+                    data-info="Center 2014-T6 Aluminum Post: d_al = 60 mm, alpha = 23e-6 /deg C, E = 73.1 GPa."
                   >
                     <rect id="svg-post-al" x="193" y="136" width="30" height="196" fill="url(#alumPostGrad)" stroke="#0a192f" stroke-width="1.7" filter="url(#partShadow)" />
                     <rect x="188" y="136" width="40" height="5" rx="1" fill="url(#collarGrad)" stroke="#0a192f" stroke-width="1" />
@@ -210,7 +210,7 @@
                     aria-pressed="false"
                     data-key="steelRight"
                     aria-label="Right A992 steel post"
-                    data-info="Right A992 Steel Post: Symmetric outer support sharing equal axial force F_st."
+                    data-info="Right A992 Steel Post: Symmetric outer support carrying equal force F_st."
                   >
                     <rect id="svg-post-st-r" x="296" y="136" width="22" height="196" fill="url(#steelPostGrad)" stroke="#0a192f" stroke-width="1.7" filter="url(#partShadow)" />
                     <rect x="292" y="136" width="30" height="5" rx="1" fill="url(#collarGrad)" stroke="#0a192f" stroke-width="1" />
@@ -227,7 +227,7 @@
                     aria-pressed="false"
                     data-key="beam"
                     aria-label="Rigid horizontal beam"
-                    data-info="Rigid Beam: Enforces equal vertical displacement (delta_st = delta_al) across all three posts."
+                    data-info="Rigid Beam: Enforces equal vertical deflection (delta_st = delta_al) across all three posts."
                   >
                     <rect x="82" y="114" width="252" height="22" rx="3" fill="url(#rigidBeamGrad)" stroke="#0a192f" stroke-width="1.6" filter="url(#partShadow)" />
                     <line x1="85" y1="116" x2="331" y2="116" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.65" />
@@ -262,7 +262,7 @@
                     aria-pressed="false"
                     data-key="load"
                     aria-label="Uniform distributed load w"
-                    data-info="Uniform Distributed Load: Resultant downward load P_tot = w * (2a) acts at beam centerline."
+                    data-info="Uniform Load: Resultant P_tot = w(2a) acts downward at the beam centerline."
                   >
                     <line x1="90" y1="86" x2="326" y2="86" stroke="#b91c1c" stroke-width="2.1" filter="url(#softContact)" />
                     <line x1="90" y1="86" x2="90" y2="110" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrowRed)" />
@@ -286,7 +286,7 @@
                     aria-pressed="false"
                     data-key="fbd"
                     aria-label="Free-body diagram with post forces and resultant load"
-                    data-info="Equilibrium FBD: Sum F_y = 0 requires 2 F_st + F_al = P_tot. Negative F_st indicates tension."
+                    data-info="Equilibrium FBD: Sum F_y = 0 gives 2F_st + F_al = P_tot. Negative F_st means tension."
                   >
                     <rect x="434" y="182" width="178" height="16" rx="2" fill="url(#rigidBeamGrad)" stroke="#0a192f" stroke-width="1.5" filter="url(#partShadow)" />
                     <line x1="436" y1="183.5" x2="610" y2="183.5" stroke="#94a3b8" stroke-width="0.9" stroke-opacity="0.6" />
@@ -349,7 +349,7 @@
           </div>
 
           <div id="schematicCallout" class="schematic-callout" role="status" aria-live="polite">
-            Click or hover any post, beam, or load group to inspect its equilibrium and compatibility role.
+            Hover or click any group to inspect its equilibrium and compatibility role.
           </div>
 
           <figcaption class="diagram-caption">
@@ -359,7 +359,7 @@
 
         <div class="controls-panel" id="controlsPanel">
           <div>
-            <div class="section-kicker">Problem Presets</div>
+            <div class="section-kicker">Presets</div>
             <div class="preset-row" role="group" aria-label="Problem parameter presets">
               <button type="button" class="preset-btn is-active" data-preset="default" aria-pressed="true">Default ($150\text{ kN/m},\; 80^\circ\text{C}$)</button>
               <button type="button" class="preset-btn" data-preset="heavyLoad" aria-pressed="false">Heavy Load ($260\text{ kN/m},\; 50^\circ\text{C}$)</button>
@@ -368,10 +368,10 @@
           </div>
 
           <div>
-            <div class="section-kicker">Editable Parameters</div>
+            <div class="section-kicker">Parameters</div>
             <div class="inputs-grid">
               <div class="field">
-                <label for="input-w">Distributed Load ($w$)</label>
+                <label for="input-w">Load ($w$)</label>
                 <div class="input-box">
                   <input type="number" id="input-w" inputmode="decimal" value="150" step="5" min="0" />
                   <span class="unit-tag">$\text{kN/m}$</span>
@@ -395,7 +395,7 @@
               </div>
 
               <div class="field">
-                <label for="input-dT">Temperature Change ($\Delta T = T_2 - T_1$)</label>
+                <label for="input-dT">Temp Change ($\Delta T = T_2 - T_1$)</label>
                 <div class="input-box">
                   <input type="number" id="input-dT" inputmode="decimal" value="60" step="5" />
                   <span class="unit-tag">$^\circ\text{C}$</span>
@@ -424,14 +424,14 @@
 
           <div class="summary-callout" id="summaryCallout">
             <strong>Governing System:</strong>
-            Equilibrium gives $2F_{\text{st}} + F_{\text{al}} = w(2a)$. Compatibility gives $F_{\text{st}} = k_{\text{st}}\!\left(\dfrac{F_{\text{al}}}{k_{\text{al}}} + (\alpha_{\text{st}} - \alpha_{\text{al}})\,\Delta T\,L\right)$ where $k = AE/L$, using A992 steel ($\alpha = 12 \times 10^{-6}/^\circ\text{C}$, $E = 200\text{ GPa}$) and 2014-T6 aluminum ($\alpha = 23 \times 10^{-6}/^\circ\text{C}$, $E = 73.1\text{ GPa}$).
+            Equilibrium: $2F_{\text{st}} + F_{\text{al}} = w(2a)$. Compatibility: $F_{\text{st}} = k_{\text{st}}\!\left(\dfrac{F_{\text{al}}}{k_{\text{al}}} + (\alpha_{\text{st}} - \alpha_{\text{al}})\,\Delta T\,L\right)$ with $k = AE/L$, A992 steel ($\alpha = 12 \times 10^{-6}/^\circ\text{C}$, $E = 200\text{ GPa}$), and 2014-T6 aluminum ($\alpha = 23 \times 10^{-6}/^\circ\text{C}$, $E = 73.1\text{ GPa}$).
           </div>
         </div>
       </section>
 
       <section class="results-panel" aria-labelledby="resultsHeading" aria-live="polite">
         <div class="results-header">
-          <h3 id="resultsHeading">Step-by-Step Equilibrium &amp; Compatibility Solution</h3>
+          <h3 id="resultsHeading">Step-by-Step Solution</h3>
           <span class="results-sub convention-tag">Positive $F$ = Compression &bull; Negative $F$ = Tension</span>
         </div>
 
@@ -439,7 +439,7 @@
 
         <div class="final-grid" id="finalGrid" aria-label="Calculated axial post forces">
           <div class="result-box">
-            <span class="result-label">Each Steel Post Force ($F_{\text{st}}$)</span>
+            <span class="result-label">Steel Post Force ($F_{\text{st}}$)</span>
             <strong class="result-value" id="out-fst">$-16.4\,\text{kN}$</strong>
             <span class="result-note" id="note-fst">Tension (opposite assumed arrow)</span>
           </div>
@@ -449,7 +449,7 @@
             <span class="result-note" id="note-fal">Compression</span>
           </div>
           <div class="result-box">
-            <span class="result-label">Net Post Deflection ($\delta$)</span>
+            <span class="result-label">Net Deflection ($\delta$)</span>
             <strong class="result-value" id="out-delta">$-0.395\,\text{mm}$</strong>
             <span class="result-note" id="note-delta">Upward net shift ($+\downarrow$)</span>
           </div>
@@ -596,7 +596,7 @@
       function clearSelection() {
         state.selectedKey = null;
         syncHighlights();
-        setCallout("Click or hover any post, beam, or load group to inspect its equilibrium and compatibility role.");
+        setCallout("Hover or click any group to inspect its equilibrium and compatibility role.");
       }
 
       function setZoom(nextZoom) {
@@ -648,7 +648,6 @@
         textEl.replaceChildren();
         const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
         tVar.setAttribute("class", "svg-var");
-        tVar.setAttribute("font-style", "italic");
         tVar.textContent = prefix;
 
         const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
@@ -711,7 +710,6 @@
           s.wLabel.replaceChildren();
           const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
           tVar.setAttribute("class", "svg-var");
-          tVar.setAttribute("font-style", "italic");
           tVar.textContent = "w";
           const tRest = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
           tRest.textContent = ` = ${fmt(w, 0)} kN/m`;
@@ -725,7 +723,6 @@
           s.ptotLabel.replaceChildren();
           const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
           tVar.setAttribute("class", "svg-var");
-          tVar.setAttribute("font-style", "italic");
           tVar.textContent = "P";
           const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
           tSub.setAttribute("dy", "3");
@@ -781,7 +778,7 @@
         dom.noteDelta.textContent = "Invalid input";
 
         updateSchematic({ isValid: false });
-        setCallout("Fix the parameter errors above to recalculate post forces and refresh the schematic.");
+        setCallout("Fix the parameter errors above to recalculate forces and update the schematic.");
       }
 
       function solve() {
@@ -793,15 +790,15 @@
         const dAlMm = Number.parseFloat(dom.inputs.dAl.value);
 
         if (![w, aMm, LMm, dT, dStMm, dAlMm].every(Number.isFinite)) {
-          setInvalid(String.raw`$\text{All input fields must contain valid finite numbers.}$`);
+          setInvalid(String.raw`$\text{All inputs must be finite numbers.}$`);
           return;
         }
         if (w < 0 || aMm <= 0 || LMm <= 0 || dStMm <= 0 || dAlMm <= 0) {
-          setInvalid(String.raw`$\text{Span } a\text{, length } L\text{, and post diameters must be positive; load } w \ge 0.$`);
+          setInvalid(String.raw`$\text{Half span } a\text{, length } L\text{, and diameters must be positive; } w \ge 0.$`);
           return;
         }
         if (dT < -250) {
-          setInvalid(String.raw`$\text{Temperature change } \Delta T \text{ is below physical operating bounds.}$`);
+          setInvalid(String.raw`$\text{Temperature change } \Delta T \text{ is below physical bounds.}$`);
           return;
         }
 
@@ -843,27 +840,27 @@
         const steps = [
           createStepCard(
             "Step 1",
-            "Areas, Axial Stiffnesses & Resultant Load",
+            "Areas, Stiffnesses & Resultant Load",
             String.raw`$$A_{\text{st}} = \pi(${fmt(rSt * 1000, 1)}\text{ mm})^2 = ${(ASt * 1e6).toFixed(1)}\text{ mm}^2, \quad A_{\text{al}} = \pi(${fmt(rAl * 1000, 1)}\text{ mm})^2 = ${(AAl * 1e6).toFixed(1)}\text{ mm}^2$$
             $$k_{\text{st}} = \frac{A_{\text{st}}E_{\text{st}}}{L} = ${(kSt / 1e6).toFixed(2)}\text{ MN/m}, \quad k_{\text{al}} = \frac{A_{\text{al}}E_{\text{al}}}{L} = ${(kAl / 1e6).toFixed(2)}\text{ MN/m}, \quad P_{\text{tot}} = w(2a) = ${fmt(PtotKN, 1)}\text{ kN}$$`,
             false
           ),
           createStepCard(
             "Step 2",
-            "Equilibrium & Compatibility Relations",
+            "Equilibrium & Compatibility",
             String.raw`$$+\uparrow \sum F_y = 0: \quad 2F_{\text{st}} + F_{\text{al}} = ${fmt(PtotKN, 1)}\text{ kN}$$
             $$+\downarrow \;\delta_{\text{st}} = \delta_{\text{al}}: \quad -\alpha_{\text{st}}\,\Delta T\,L + \frac{F_{\text{st}}}{k_{\text{st}}} = -\alpha_{\text{al}}\,\Delta T\,L + \frac{F_{\text{al}}}{k_{\text{al}}}$$`,
             true
           ),
           createStepCard(
             "Step 3",
-            "Simultaneous Solution for Post Forces",
+            "Post Force Solution",
             String.raw`$$F_{\text{st}} = ${fmt(FStKN, 1)}\text{ kN}\;\left(${Math.abs(FStKN) < EPS ? "Zero" : FStKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right), \qquad F_{\text{al}} = ${fmt(FAlKN, 1)}\text{ kN}\;\left(${Math.abs(FAlKN) < EPS ? "Zero" : FAlKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right)$$`,
             false
           ),
           createStepCard(
             "Step 4",
-            "Equilibrium & Compatibility Verification",
+            "Verification",
             String.raw`$$2F_{\text{st}} + F_{\text{al}} - P_{\text{tot}} = ${fmt(eqCheckKN, 4)}\text{ kN}, \qquad \delta_{\text{st}} - \delta_{\text{al}} = ${cleanZero(compatDiffMm).toFixed(5)}\text{ mm}, \qquad \delta = ${fmt(deltaMm, 3)}\text{ mm}\;(${deltaMm <= 0 ? "\\text{upward}" : "\\text{downward}"})\;\checkmark$$`,
             true
           )
@@ -874,15 +871,15 @@
 
         dom.outFst.textContent = String.raw`$${fmt(FStKN, 1)}\,\text{kN}$`;
         dom.noteFst.textContent =
-          Math.abs(FStKN) < EPS ? "Zero axial force" : FStKN < 0 ? "Tension (opposite arrow)" : "Compression";
+          Math.abs(FStKN) < EPS ? "Zero force" : FStKN < 0 ? "Tension (opposite arrow)" : "Compression";
 
         dom.outFal.textContent = String.raw`$${fmt(FAlKN, 1)}\,\text{kN}$`;
         dom.noteFal.textContent =
-          Math.abs(FAlKN) < EPS ? "Zero axial force" : FAlKN < 0 ? "Tension (opposite arrow)" : "Compression";
+          Math.abs(FAlKN) < EPS ? "Zero force" : FAlKN < 0 ? "Tension (opposite arrow)" : "Compression";
 
         dom.outDelta.textContent = String.raw`$${fmt(deltaMm, 3)}\,\text{mm}$`;
         dom.noteDelta.textContent =
-          Math.abs(deltaMm) < EPS ? "Zero vertical shift" : deltaMm < 0 ? "Upward net shift (+↓)" : "Downward net shift (+↓)";
+          Math.abs(deltaMm) < EPS ? "Zero shift" : deltaMm < 0 ? "Upward net shift (+↓)" : "Downward net shift (+↓)";
 
         renderMath(dom.finalGrid);
 
