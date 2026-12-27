@@ -47,10 +47,10 @@
         </div>
       </div>
       <nav class="main-nav" aria-label="Primary views">
-        <button type="button" class="nav-btn active" data-view="home" data-prefetch-target="#view-home" aria-controls="view-home" aria-pressed="true">Home</button>
-        <button type="button" class="nav-btn" data-view="lectures" data-prefetch-target="#view-lectures" data-module-groups="strength,steel,hydraulics,statics,theory,concrete,mstc" aria-controls="view-lectures" aria-pressed="false">Lectures &amp; Modules</button>
+        <button type="button" class="nav-btn active" data-view="lectures" data-prefetch-target="#view-lectures" data-module-groups="strength,steel,hydraulics,statics,theory,concrete,mstc" aria-controls="view-lectures" aria-pressed="true">Lectures &amp; Modules</button>
         <button type="button" class="nav-btn" data-view="formulas" data-prefetch-target="#view-formulas" data-print-hook="printFormulasBtn" aria-controls="view-formulas" aria-pressed="false">Formula Sheets</button>
         <button type="button" class="nav-btn" data-view="calculators" data-prefetch-target="#view-calculators" data-solver-hub="true" aria-controls="view-calculators" aria-pressed="false">Interactive Problem Solvers</button>
+        <button type="button" class="nav-btn" data-view="home" data-prefetch-target="#view-home" aria-controls="view-home" aria-pressed="false">About</button>
       </nav>
     </div>
   </header>
@@ -81,7 +81,7 @@
     </noscript>
 
     <!-- VIEW 0: HOME -->
-    <section id="view-home" class="view-section active" aria-labelledby="homeHeading" data-view-state="ready">
+    <section id="view-home" class="view-section" aria-labelledby="homeHeading" data-view-state="ready">
       <div class="home-hero">
         <span class="home-eyebrow">About the Creator</span>
         <h2 id="homeHeading">Welcome to the Civil Engineering Learning Hub</h2>
@@ -138,7 +138,7 @@
     </section>
 
     <!-- VIEW 1: LECTURES & SEQUENTIAL MODULES -->
-    <section id="view-lectures" class="view-section" aria-label="Lectures and Modules" data-course-modules="strength,steel,hydraulics,statics,theory,concrete,mstc">
+    <section id="view-lectures" class="view-section active" aria-label="Lectures and Modules" data-course-modules="strength,steel,hydraulics,statics,theory,concrete,mstc">
       <div class="lecture-layout">
         <div class="video-stage">
           <div class="video-wrapper">
