@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en" data-solver="thermal-posts-beam">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta
+    name="description"
+    content="Interactive Strength of Materials solver for forces in three axially constrained steel and aluminum posts supporting a rigid beam under thermal expansion."
+  />
+  <title>Thermal &amp; Axial Forces in Three-Post Rigid Beam — Interactive Solver</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-weight='800' font-size='26' fill='%23facc15'%3ECE%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="solverstyles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-badge">CE Hub</span>
+        <span class="topic-pill">Strength of Materials</span>
+        <div class="header-titles">
+          <h1>Thermal &amp; Axial Forces in Three-Post Rigid Beam</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="back-btn" id="backButton" aria-label="Return to calculators list">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Calculators</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="solver-card" aria-labelledby="problemHeading">
+      <div class="solver-header">
+        <div>
+          <h2 id="problemHeading">Statically Indeterminate Steel &amp; Aluminum Posts ($2F_{\text{st}} + F_{\text{al}} = P_{\text{tot}},\; \delta_{\text{st}} = \delta_{\text{al}}$)</h2>
+          <span class="source-tag">Reference Example &bull; Combined Thermal &amp; Mechanical Compatibility</span>
+        </div>
+        <span class="convention-tag">SI Units (mm, m, kN, GPa, &deg;C) &bull; $+\uparrow\text{ reactions},\; +\downarrow\text{ displacements}$</span>
+      </div>
+
+      <p class="problem-statement" id="problemStatementText">
+        A rigid beam is fixed to the top of three cylindrical posts: two outer A992 steel posts ($d_{\text{st}} = 40\text{ mm}$, $\alpha_{\text{st}} = 12 \times 10^{-6}/^\circ\text{C}$, $E_{\text{st}} = 200\text{ GPa}$) and one central 2014-T6 aluminum post ($d_{\text{al}} = 60\text{ mm}$, $\alpha_{\text{al}} = 23 \times 10^{-6}/^\circ\text{C}$, $E_{\text{al}} = 73.1\text{ GPa}$). Each post has length $L = 250\text{ mm}$ at $T_1 = 20^\circ\text{C}$. Determine the axial force in each post when the beam carries a uniform distributed load $w = 150\text{ kN/m}$ over span $2a = 600\text{ mm}$ and the temperature rises to $T_2 = 80^\circ\text{C}$.
+      </p>
+
+      <section class="upper-grid" aria-label="Interactive Schematic and Parameter Controls">
+        <figure class="schematic-card">
+          <div class="schematic-header">
+            <div class="schematic-title-group">
+              <h3>Three-Post Assembly, Equilibrium FBD &amp; Compatibility</h3>
+              <p class="schematic-hint">Hover or click any post, beam, or load group to inspect; drag to pan and scroll to zoom.</p>
+            </div>
+            <button type="button" class="preset-btn" id="resetSelectionBtn" aria-label="Clear selected highlight">Clear Highlight</button>
+          </div>
+
+          <div class="legend-toolbar" role="toolbar" aria-label="Diagram layers and zoom controls">
+            <div class="preset-row" role="group" aria-label="Diagram layers">
+              <button type="button" class="preset-btn is-active" data-layer="geometry" aria-controls="layer-geometry" aria-pressed="true">
+                <span class="swatch swatch-blue"></span>Posts &amp; Beam
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="compat" aria-controls="layer-compat" aria-pressed="true">
+                <span class="swatch swatch-red"></span>Loads &amp; FBD
+              </button>
+              <button type="button" class="preset-btn is-active" data-layer="dims" aria-controls="layer-dims" aria-pressed="true">
+                <span class="swatch swatch-amber"></span>Dimensions
+              </button>
+            </div>
+            <div class="zoom-controls" role="group" aria-label="Zoom and pan controls">
+              <button type="button" id="zoomOutBtn" class="preset-btn" aria-label="Zoom out diagram">&minus;</button>
+              <button type="button" id="zoomResetBtn" class="preset-btn" aria-label="Reset diagram zoom">100%</button>
+              <button type="button" id="zoomInBtn" class="preset-btn" aria-label="Zoom in diagram">+</button>
+            </div>
+          </div>
+
+          <div class="svg-viewport" id="svgViewport">
+            <div id="schematicTooltip" class="schematic-tooltip" role="tooltip" aria-hidden="true"></div>
+            <svg
+              id="assemblySvg"
+              viewBox="0 0 640 420"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Engineering schematic of a rigid beam supported by two outer steel posts and a central aluminum post under uniform distributed load and temperature rise, paired with a reaction free-body diagram."
+            >
+              <defs>
+                <linearGradient id="steelPostGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#475569" />
+                  <stop offset="32%" stop-color="#cbd5e1" />
+                  <stop offset="68%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+                <linearGradient id="alumPostGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#1e3a8a" />
+                  <stop offset="32%" stop-color="#93c5fd" />
+                  <stop offset="70%" stop-color="#2563eb" />
+                  <stop offset="100%" stop-color="#172554" />
+                </linearGradient>
+                <linearGradient id="rigidBeamGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#334155" />
+                  <stop offset="50%" stop-color="#0f172a" />
+                  <stop offset="100%" stop-color="#1e293b" />
+                </linearGradient>
+                <linearGradient id="baseGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+                <pattern id="baseHatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#0f172a" stroke-width="1.2" stroke-opacity="0.45" />
+                </pattern>
+                <filter id="partShadow" x="-10%" y="-10%" width="120%" height="125%">
+                  <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#0a192f" flood-opacity="0.2" />
+                </filter>
+                <marker id="arrowNavy" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <polygon points="0,1 8,4 0,7" fill="#0a192f" />
+                </marker>
+                <marker id="arrowRed" markerWidth="8.5" markerHeight="8.5" refX="7.5" refY="4.25" orient="auto">
+                  <polygon points="0,1 8.5,4.25 0,7.5" fill="#b91c1c" />
+                </marker>
+                <marker id="arrowBlue" markerWidth="8.5" markerHeight="8.5" refX="7.5" refY="4.25" orient="auto">
+                  <polygon points="0,1 8.5,4.25 0,7.5" fill="#1e56a0" />
+                </marker>
+              </defs>
+
+              <g id="panZoomGroup">
+                <line x1="406" y1="18" x2="406" y2="398" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4" />
+                <text x="208" y="26" class="svg-label-halo" font-size="11.5" fill="#0a192f" text-anchor="middle">Assembly &amp; Distributed Load</text>
+                <text x="523" y="26" class="svg-label-halo" font-size="11.5" fill="#0a192f" text-anchor="middle">Resultant FBD</text>
+
+                <!-- Layer 1: Geometry -->
+                <g id="layer-geometry">
+                  <!-- Outer Steel Post Left -->
+                  <g
+                    id="part-steel-left"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-key="steelLeft"
+                    aria-label="Left A992 steel post"
+                    data-info="Left A992 Steel Post: Diameter d_st = 40 mm, alpha = 12e-6 /deg C, E = 200 GPa."
+                  >
+                    <rect id="svg-post-st-l" x="98" y="136" width="22" height="196" fill="url(#steelPostGrad)" stroke="#0a192f" stroke-width="1.7" filter="url(#partShadow)" />
+                    <text x="109" y="376" class="svg-label-halo" font-size="10.5" fill="#0a192f" text-anchor="middle">Steel</text>
+                  </g>
+
+                  <!-- Center Aluminum Post -->
+                  <g
+                    id="part-alum-mid"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-key="alumMid"
+                    aria-label="Center 2014-T6 aluminum post"
+                    data-info="Center 2014-T6 Aluminum Post: Diameter d_al = 60 mm, alpha = 23e-6 /deg C, E = 73.1 GPa."
+                  >
+                    <rect id="svg-post-al" x="193" y="136" width="30" height="196" fill="url(#alumPostGrad)" stroke="#0a192f" stroke-width="1.7" filter="url(#partShadow)" />
+                    <text x="208" y="376" class="svg-label-halo" font-size="10.5" fill="#1e56a0" text-anchor="middle">Aluminum</text>
+                  </g>
+
+                  <!-- Outer Steel Post Right -->
+                  <g
+                    id="part-steel-right"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-key="steelRight"
+                    aria-label="Right A992 steel post"
+                    data-info="Right A992 Steel Post: Symmetric outer support sharing equal axial force F_st."
+                  >
+                    <rect id="svg-post-st-r" x="296" y="136" width="22" height="196" fill="url(#steelPostGrad)" stroke="#0a192f" stroke-width="1.7" filter="url(#partShadow)" />
+                    <text x="307" y="376" class="svg-label-halo" font-size="10.5" fill="#0a192f" text-anchor="middle">Steel</text>
+                  </g>
+
+                  <!-- Rigid Beam -->
+                  <g
+                    id="part-beam"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-key="beam"
+                    aria-label="Rigid horizontal beam"
+                    data-info="Rigid Beam: Enforces equal vertical displacement (delta_st = delta_al) across all three posts."
+                  >
+                    <rect x="82" y="114" width="252" height="22" rx="3" fill="url(#rigidBeamGrad)" stroke="#0a192f" stroke-width="1.6" filter="url(#partShadow)" />
+                    <text id="svg-temp-note" x="208" y="129" class="svg-label-halo" font-size="10" fill="#facc15" text-anchor="middle">
+                      <tspan class="svg-var">&Delta;T</tspan>
+                      <tspan> = +60&deg;C</tspan>
+                    </text>
+                  </g>
+
+                  <!-- Fixed Ground Foundation -->
+                  <rect x="74" y="332" width="268" height="16" rx="2" fill="url(#baseGrad)" stroke="#0a192f" stroke-width="1.5" />
+                  <rect x="74" y="332" width="268" height="16" fill="url(#baseHatch)" />
+                  <line x1="70" y1="332" x2="346" y2="332" stroke="#0a192f" stroke-width="2.4" />
+                </g>
+
+                <!-- Layer 2: Loads & FBD -->
+                <g id="layer-compat">
+                  <!-- Distributed Load Arrows -->
+                  <g
+                    id="part-load"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-key="load"
+                    aria-label="Uniform distributed load w"
+                    data-info="Uniform Distributed Load: Resultant downward load P_tot = w * (2a) acts at beam centerline."
+                  >
+                    <line x1="90" y1="86" x2="326" y2="86" stroke="#b91c1c" stroke-width="2" />
+                    <line x1="90" y1="86" x2="90" y2="110" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrowRed)" />
+                    <line x1="137" y1="86" x2="137" y2="110" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrowRed)" />
+                    <line x1="184" y1="86" x2="184" y2="110" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrowRed)" />
+                    <line x1="231" y1="86" x2="231" y2="110" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrowRed)" />
+                    <line x1="278" y1="86" x2="278" y2="110" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrowRed)" />
+                    <line x1="326" y1="86" x2="326" y2="110" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrowRed)" />
+                    <text id="svg-w-label" x="208" y="74" class="svg-label-halo" font-size="11.5" fill="#b91c1c" text-anchor="middle">
+                      <tspan class="svg-var">w</tspan>
+                      <tspan> = 150 kN/m</tspan>
+                    </text>
+                  </g>
+
+                  <!-- Right Panel: Resultant FBD -->
+                  <g
+                    id="part-fbd"
+                    class="svg-interactive"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-key="fbd"
+                    aria-label="Free-body diagram with post forces and resultant load"
+                    data-info="Equilibrium FBD: Sum F_y = 0 requires 2 F_st + F_al = P_tot. Negative F_st indicates tension."
+                  >
+                    <rect x="434" y="182" width="178" height="16" rx="2" fill="url(#rigidBeamGrad)" stroke="#0a192f" stroke-width="1.5" />
+
+                    <!-- Resultant Downward P_tot -->
+                    <line id="svg-ptot-arrow" x1="523" y1="90" x2="523" y2="177" stroke="#0a192f" stroke-width="2.6" marker-end="url(#arrowNavy)" />
+                    <text id="svg-ptot-label" x="523" y="78" class="svg-label-halo" font-size="11.5" fill="#0a192f" text-anchor="middle">
+                      <tspan class="svg-var">P</tspan>
+                      <tspan dy="3" font-size="8.5">tot</tspan>
+                      <tspan dy="-3"> = 90.0 kN</tspan>
+                    </text>
+
+                    <!-- Left F_st Arrow -->
+                    <line id="svg-fst-l-arrow" x1="452" y1="286" x2="452" y2="203" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowBlue)" />
+                    <text id="svg-fst-l-label" x="452" y="314" class="svg-label-halo" font-size="10.5" fill="#1e56a0" text-anchor="middle">
+                      <tspan class="svg-var">F</tspan>
+                      <tspan dy="3" font-size="8.5">st</tspan>
+                      <tspan dy="-3"> = -16.4 kN</tspan>
+                    </text>
+
+                    <!-- Center F_al Arrow -->
+                    <line id="svg-fal-arrow" x1="523" y1="286" x2="523" y2="203" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#arrowRed)" />
+                    <text id="svg-fal-label" x="523" y="346" class="svg-label-halo" font-size="10.5" fill="#b91c1c" text-anchor="middle">
+                      <tspan class="svg-var">F</tspan>
+                      <tspan dy="3" font-size="8.5">al</tspan>
+                      <tspan dy="-3"> = 123.0 kN</tspan>
+                    </text>
+
+                    <!-- Right F_st Arrow -->
+                    <line id="svg-fst-r-arrow" x1="594" y1="286" x2="594" y2="203" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowBlue)" />
+                    <text id="svg-fst-r-label" x="594" y="314" class="svg-label-halo" font-size="10.5" fill="#1e56a0" text-anchor="middle">
+                      <tspan class="svg-var">F</tspan>
+                      <tspan dy="3" font-size="8.5">st</tspan>
+                      <tspan dy="-3"> = -16.4 kN</tspan>
+                    </text>
+                  </g>
+                </g>
+
+                <!-- Layer 3: Dimensions -->
+                <g id="layer-dims">
+                  <!-- Span a Left -->
+                  <line x1="109" y1="158" x2="109" y2="178" stroke="#0a192f" stroke-width="1" stroke-dasharray="2,2" />
+                  <line x1="208" y1="158" x2="208" y2="178" stroke="#0a192f" stroke-width="1" stroke-dasharray="2,2" />
+                  <line x1="112" y1="170" x2="205" y2="170" stroke="#0a192f" stroke-width="1.2" marker-start="url(#arrowNavy)" marker-end="url(#arrowNavy)" />
+                  <text id="svg-dim-a1" x="158" y="164" class="svg-label-halo" font-size="10.5" fill="#0a192f" text-anchor="middle">300 mm</text>
+
+                  <!-- Span a Right -->
+                  <line x1="307" y1="158" x2="307" y2="178" stroke="#0a192f" stroke-width="1" stroke-dasharray="2,2" />
+                  <line x1="211" y1="170" x2="304" y2="170" stroke="#0a192f" stroke-width="1.2" marker-start="url(#arrowNavy)" marker-end="url(#arrowNavy)" />
+                  <text id="svg-dim-a2" x="258" y="164" class="svg-label-halo" font-size="10.5" fill="#0a192f" text-anchor="middle">300 mm</text>
+
+                  <!-- Post Length L -->
+                  <line x1="336" y1="136" x2="366" y2="136" stroke="#0a192f" stroke-width="1.1" />
+                  <line x1="336" y1="332" x2="366" y2="332" stroke="#0a192f" stroke-width="1.1" />
+                  <line x1="354" y1="139" x2="354" y2="329" stroke="#0a192f" stroke-width="1.3" marker-start="url(#arrowNavy)" marker-end="url(#arrowNavy)" />
+                  <text id="svg-dim-L" x="362" y="238" class="svg-label-halo" font-size="10.5" fill="#0a192f" text-anchor="start">250 mm</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div id="schematicCallout" class="schematic-callout" role="status" aria-live="polite">
+            Click or hover any post, beam, or load group to inspect its equilibrium and compatibility role.
+          </div>
+
+          <figcaption class="diagram-caption">
+            Compatibility ($+\downarrow$): $-\alpha_{\text{st}}\,\Delta T\,L + \dfrac{F_{\text{st}}L}{A_{\text{st}}E_{\text{st}}} = -\alpha_{\text{al}}\,\Delta T\,L + \dfrac{F_{\text{al}}L}{A_{\text{al}}E_{\text{al}}}$.
+          </figcaption>
+        </figure>
+
+        <div class="controls-panel" id="controlsPanel">
+          <div>
+            <div class="section-kicker">Problem Presets</div>
+            <div class="preset-row" role="group" aria-label="Problem parameter presets">
+              <button type="button" class="preset-btn is-active" data-preset="default" aria-pressed="true">Default ($150\text{ kN/m},\; 80^\circ\text{C}$)</button>
+              <button type="button" class="preset-btn" data-preset="heavyLoad" aria-pressed="false">Heavy Load ($260\text{ kN/m},\; 50^\circ\text{C}$)</button>
+              <button type="button" class="preset-btn" data-preset="noThermal" aria-pressed="false">No Temp Rise ($150\text{ kN/m},\; 20^\circ\text{C}$)</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-kicker">Editable Parameters</div>
+            <div class="inputs-grid">
+              <div class="field">
+                <label for="input-w">Distributed Load ($w$)</label>
+                <div class="input-box">
+                  <input type="number" id="input-w" inputmode="decimal" value="150" step="5" min="0" />
+                  <span class="unit-tag">$\text{kN/m}$</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="input-a">Half Span ($a$)</label>
+                <div class="input-box">
+                  <input type="number" id="input-a" inputmode="decimal" value="300" step="25" min="50" />
+                  <span class="unit-tag">$\text{mm}$</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="input-L">Post Length ($L$)</label>
+                <div class="input-box">
+                  <input type="number" id="input-L" inputmode="decimal" value="250" step="10" min="10" />
+                  <span class="unit-tag">$\text{mm}$</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="input-dT">Temperature Change ($\Delta T = T_2 - T_1$)</label>
+                <div class="input-box">
+                  <input type="number" id="input-dT" inputmode="decimal" value="60" step="5" />
+                  <span class="unit-tag">$^\circ\text{C}$</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="input-dSt">Steel Diameter ($d_{\text{st}}$)</label>
+                <div class="input-box">
+                  <input type="number" id="input-dSt" inputmode="decimal" value="40" step="2" min="2" />
+                  <span class="unit-tag">$\text{mm}$</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="input-dAl">Aluminum Diameter ($d_{\text{al}}$)</label>
+                <div class="input-box">
+                  <input type="number" id="input-dAl" inputmode="decimal" value="60" step="2" min="2" />
+                  <span class="unit-tag">$\text{mm}$</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="validation-box" id="validationBox" role="alert"></div>
+
+          <div class="summary-callout" id="summaryCallout">
+            <strong>Governing System:</strong>
+            Equilibrium gives $2F_{\text{st}} + F_{\text{al}} = w(2a)$. Compatibility gives $F_{\text{st}} = k_{\text{st}}\!\left(\dfrac{F_{\text{al}}}{k_{\text{al}}} + (\alpha_{\text{st}} - \alpha_{\text{al}})\,\Delta T\,L\right)$ where $k = AE/L$, using A992 steel ($\alpha = 12 \times 10^{-6}/^\circ\text{C}$, $E = 200\text{ GPa}$) and 2014-T6 aluminum ($\alpha = 23 \times 10^{-6}/^\circ\text{C}$, $E = 73.1\text{ GPa}$).
+          </div>
+        </div>
+      </section>
+
+      <section class="results-panel" aria-labelledby="resultsHeading" aria-live="polite">
+        <div class="results-header">
+          <h3 id="resultsHeading">Step-by-Step Equilibrium &amp; Compatibility Solution</h3>
+          <span class="results-sub convention-tag">Positive $F$ = Compression &bull; Negative $F$ = Tension</span>
+        </div>
+
+        <ul class="steps-list" id="stepsList"></ul>
+
+        <div class="final-grid" id="finalGrid" aria-label="Calculated axial post forces">
+          <div class="result-box">
+            <span class="result-label">Each Steel Post Force ($F_{\text{st}}$)</span>
+            <strong class="result-value" id="out-fst">$-16.4\,\text{kN}$</strong>
+            <span class="result-note" id="note-fst">Tension (opposite assumed arrow)</span>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Aluminum Post Force ($F_{\text{al}}$)</span>
+            <strong class="result-value" id="out-fal">$123.0\,\text{kN}$</strong>
+            <span class="result-note" id="note-fal">Compression</span>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Net Post Deflection ($\delta$)</span>
+            <strong class="result-value" id="out-delta">$-0.395\,\text{mm}$</strong>
+            <span class="result-note" id="note-delta">Upward net shift ($+\downarrow$)</span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">CE Hub &mdash; Civil Engineering Learning Hub &bull; Mechanics of Materials Interactive Solver</div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const EPS = 1e-9;
+      const cleanZero = (v) => (Math.abs(v) < EPS ? 0 : v);
+      const fmt = (v, d = 2) => cleanZero(v).toFixed(d);
+
+      // Fixed A992 steel and 2014-T6 aluminum material constants from reference
+      const MAT = {
+        alphaSt: 12e-6,
+        ESt: 200e9, // Pa (N/m^2)
+        alphaAl: 23e-6,
+        EAl: 73.1e9 // Pa (N/m^2)
+      };
+
+      const PRESETS = {
+        default: { w: 150, a: 300, L: 250, dT: 60, dSt: 40, dAl: 60 },
+        heavyLoad: { w: 260, a: 300, L: 250, dT: 30, dSt: 40, dAl: 60 },
+        noThermal: { w: 150, a: 300, L: 250, dT: 0, dSt: 40, dAl: 60 }
+      };
+
+      const KATEX_OPTS = {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+        throwOnError: false
+      };
+
+      const byId = (id) => document.getElementById(id);
+
+      const dom = {
+        inputs: {
+          w: byId("input-w"),
+          a: byId("input-a"),
+          L: byId("input-L"),
+          dT: byId("input-dT"),
+          dSt: byId("input-dSt"),
+          dAl: byId("input-dAl")
+        },
+        validation: byId("validationBox"),
+        stepsList: byId("stepsList"),
+        finalGrid: byId("finalGrid"),
+        outFst: byId("out-fst"),
+        noteFst: byId("note-fst"),
+        outFal: byId("out-fal"),
+        noteFal: byId("note-fal"),
+        outDelta: byId("out-delta"),
+        noteDelta: byId("note-delta"),
+        callout: byId("schematicCallout"),
+        tooltip: byId("schematicTooltip"),
+        viewport: byId("svgViewport"),
+        svgEl: byId("assemblySvg"),
+        panZoomGroup: byId("panZoomGroup"),
+        zoomResetBtn: byId("zoomResetBtn"),
+        svg: {
+          layerGeometry: byId("layer-geometry"),
+          layerCompat: byId("layer-compat"),
+          layerDims: byId("layer-dims"),
+          postStL: byId("svg-post-st-l"),
+          postStR: byId("svg-post-st-r"),
+          postAl: byId("svg-post-al"),
+          tempNote: byId("svg-temp-note"),
+          wLabel: byId("svg-w-label"),
+          ptotArrow: byId("svg-ptot-arrow"),
+          ptotLabel: byId("svg-ptot-label"),
+          fstLArrow: byId("svg-fst-l-arrow"),
+          fstLLabel: byId("svg-fst-l-label"),
+          falArrow: byId("svg-fal-arrow"),
+          falLabel: byId("svg-fal-label"),
+          fstRArrow: byId("svg-fst-r-arrow"),
+          fstRLabel: byId("svg-fst-r-label"),
+          dimA1: byId("svg-dim-a1"),
+          dimA2: byId("svg-dim-a2"),
+          dimL: byId("svg-dim-L")
+        }
+      };
+
+      const state = {
+        selectedKey: null,
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        isPanning: false,
+        panStartX: 0,
+        panStartY: 0,
+        layers: { geometry: true, compat: true, dims: true }
+      };
+
+      function renderMath(root) {
+        if (!root || typeof window.renderMathInElement !== "function") return;
+        window.renderMathInElement(root, KATEX_OPTS);
+      }
+
+      function clearPresetSelection() {
+        document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
+          btn.classList.remove("is-active");
+          btn.setAttribute("aria-pressed", "false");
+        });
+      }
+
+      function applyPreset(key) {
+        const preset = PRESETS[key];
+        if (!preset) return;
+        Object.entries(preset).forEach(([k, v]) => {
+          if (dom.inputs[k]) dom.inputs[k].value = String(v);
+        });
+        document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
+          const active = btn.dataset.preset === key;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        solve();
+      }
+
+      function setCallout(msg) {
+        if (!dom.callout) return;
+        dom.callout.textContent = msg;
+        renderMath(dom.callout);
+      }
+
+      function syncHighlights() {
+        document.querySelectorAll(".svg-interactive").forEach((el) => {
+          const active = el.dataset.key === state.selectedKey;
+          el.classList.toggle("is-active", active);
+          el.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      function clearSelection() {
+        state.selectedKey = null;
+        syncHighlights();
+        setCallout("Click or hover any post, beam, or load group to inspect its equilibrium and compatibility role.");
+      }
+
+      function setZoom(nextZoom) {
+        state.zoom = Math.min(2.4, Math.max(0.7, Number(nextZoom.toFixed(2))));
+        if (dom.panZoomGroup) {
+          dom.panZoomGroup.setAttribute(
+            "transform",
+            `translate(${state.panX}, ${state.panY}) scale(${state.zoom})`
+          );
+        }
+        if (dom.zoomResetBtn) {
+          dom.zoomResetBtn.textContent = `${Math.round(state.zoom * 100)}%`;
+        }
+      }
+
+      function resetView() {
+        state.panX = 0;
+        state.panY = 0;
+        setZoom(1);
+      }
+
+      function applyLayerVisibility() {
+        const map = {
+          geometry: dom.svg.layerGeometry,
+          compat: dom.svg.layerCompat,
+          dims: dom.svg.layerDims
+        };
+        Object.entries(map).forEach(([k, el]) => {
+          if (el) el.classList.toggle("layer-hidden", !state.layers[k]);
+        });
+      }
+
+      function setReactionArrow(lineEl, textEl, prefix, sub, forceKN) {
+        if (!lineEl || !textEl) return;
+        const absF = Math.abs(forceKN);
+        const signStr = absF < EPS ? "0.0" : forceKN < 0 ? `-${fmt(absF, 1)}` : fmt(absF, 1);
+
+        lineEl.setAttribute("visibility", absF < EPS ? "hidden" : "visible");
+        if (forceKN >= 0) {
+          // Upward reaction arrow
+          lineEl.setAttribute("y1", "286");
+          lineEl.setAttribute("y2", "203");
+        } else {
+          // Downward tension arrow (opposite assumed direction)
+          lineEl.setAttribute("y1", "200");
+          lineEl.setAttribute("y2", "283");
+        }
+
+        textEl.replaceChildren();
+        const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        tVar.setAttribute("class", "svg-var");
+        tVar.setAttribute("font-style", "italic");
+        tVar.textContent = prefix;
+
+        const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        tSub.setAttribute("dy", "3");
+        tSub.setAttribute("font-size", "8.5");
+        tSub.textContent = sub;
+
+        const tVal = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        tVal.setAttribute("dy", "-3");
+        tVal.textContent = ` = ${signStr} kN`;
+
+        textEl.append(tVar, tSub, tVal);
+      }
+
+      function updateSchematic(data) {
+        const s = dom.svg;
+        if (!data.isValid) {
+          [s.ptotArrow, s.fstLArrow, s.falArrow, s.fstRArrow].forEach((el) => {
+            if (el) el.setAttribute("visibility", "hidden");
+          });
+          s.dimA1.textContent = "a";
+          s.dimA2.textContent = "a";
+          s.dimL.textContent = "L";
+          return;
+        }
+
+        const { w, a, L, dT, dSt, dAl, PtotKN, FstKN, FalKN } = data;
+        const stW = Math.min(34, Math.max(12, 22 * (dSt / 40)));
+        const alW = Math.min(44, Math.max(16, 30 * (dAl / 60)));
+
+        s.postStL.setAttribute("x", String(109 - stW / 2));
+        s.postStL.setAttribute("width", String(stW));
+        s.postAl.setAttribute("x", String(208 - alW / 2));
+        s.postAl.setAttribute("width", String(alW));
+        s.postStR.setAttribute("x", String(307 - stW / 2));
+        s.postStR.setAttribute("width", String(stW));
+
+        s.dimA1.textContent = `${fmt(a, 0)} mm`;
+        s.dimA2.textContent = `${fmt(a, 0)} mm`;
+        s.dimL.textContent = `${fmt(L, 0)} mm`;
+
+        if (s.tempNote) {
+          const dTStr = dT > 0 ? `+${fmt(dT, 0)}` : fmt(dT, 0);
+          s.tempNote.replaceChildren();
+          const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tVar.setAttribute("class", "svg-var");
+          tVar.textContent = "ΔT";
+          const tRest = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tRest.textContent = ` = ${dTStr}°C`;
+          s.tempNote.append(tVar, tRest);
+        }
+
+        if (s.wLabel) {
+          s.wLabel.replaceChildren();
+          const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tVar.setAttribute("class", "svg-var");
+          tVar.setAttribute("font-style", "italic");
+          tVar.textContent = "w";
+          const tRest = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tRest.textContent = ` = ${fmt(w, 0)} kN/m`;
+          s.wLabel.append(tVar, tRest);
+        }
+
+        if (s.ptotArrow) {
+          s.ptotArrow.setAttribute("visibility", PtotKN > EPS ? "visible" : "hidden");
+        }
+        if (s.ptotLabel) {
+          s.ptotLabel.replaceChildren();
+          const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tVar.setAttribute("class", "svg-var");
+          tVar.setAttribute("font-style", "italic");
+          tVar.textContent = "P";
+          const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tSub.setAttribute("dy", "3");
+          tSub.setAttribute("font-size", "8.5");
+          tSub.textContent = "tot";
+          const tRest = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tRest.setAttribute("dy", "-3");
+          tRest.textContent = ` = ${fmt(PtotKN, 1)} kN`;
+          s.ptotLabel.append(tVar, tSub, tRest);
+        }
+
+        setReactionArrow(s.fstLArrow, s.fstLLabel, "F", "st", FstKN);
+        setReactionArrow(s.falArrow, s.falLabel, "F", "al", FalKN);
+        setReactionArrow(s.fstRArrow, s.fstRLabel, "F", "st", FstKN);
+      }
+
+      function createStepCard(badgeText, title, bodyLatex, isYellow) {
+        const li = document.createElement("li");
+        li.className = "step-card";
+
+        const head = document.createElement("div");
+        head.className = "step-head";
+
+        const badge = document.createElement("span");
+        badge.className = isYellow ? "step-badge step-badge--yellow" : "step-badge";
+        badge.textContent = badgeText;
+
+        const h4 = document.createElement("h4");
+        h4.className = "step-title";
+        h4.textContent = title;
+
+        head.append(badge, h4);
+
+        const body = document.createElement("div");
+        body.className = "step-body";
+        body.textContent = bodyLatex;
+
+        li.append(head, body);
+        return li;
+      }
+
+      function setInvalid(msgLatex) {
+        dom.validation.textContent = msgLatex;
+        dom.validation.classList.add("is-visible");
+        renderMath(dom.validation);
+
+        dom.stepsList.replaceChildren();
+        dom.outFst.textContent = "—";
+        dom.noteFst.textContent = "Invalid input";
+        dom.outFal.textContent = "—";
+        dom.noteFal.textContent = "Invalid input";
+        dom.outDelta.textContent = "—";
+        dom.noteDelta.textContent = "Invalid input";
+
+        updateSchematic({ isValid: false });
+        setCallout("Fix the parameter errors above to recalculate post forces and refresh the schematic.");
+      }
+
+      function solve() {
+        const w = Number.parseFloat(dom.inputs.w.value);
+        const aMm = Number.parseFloat(dom.inputs.a.value);
+        const LMm = Number.parseFloat(dom.inputs.L.value);
+        const dT = Number.parseFloat(dom.inputs.dT.value);
+        const dStMm = Number.parseFloat(dom.inputs.dSt.value);
+        const dAlMm = Number.parseFloat(dom.inputs.dAl.value);
+
+        if (![w, aMm, LMm, dT, dStMm, dAlMm].every(Number.isFinite)) {
+          setInvalid(String.raw`$\text{All input fields must contain valid finite numbers.}$`);
+          return;
+        }
+        if (w < 0 || aMm <= 0 || LMm <= 0 || dStMm <= 0 || dAlMm <= 0) {
+          setInvalid(String.raw`$\text{Span } a\text{, length } L\text{, and post diameters must be positive; load } w \ge 0.$`);
+          return;
+        }
+        if (dT < -250) {
+          setInvalid(String.raw`$\text{Temperature change } \Delta T \text{ is below physical operating bounds.}$`);
+          return;
+        }
+
+        dom.validation.classList.remove("is-visible");
+
+        const spanM = (2 * aMm) / 1000;
+        const Lm = LMm / 1000;
+        const rSt = (dStMm / 1000) / 2;
+        const rAl = (dAlMm / 1000) / 2;
+
+        const ASt = Math.PI * rSt * rSt; // m^2
+        const AAl = Math.PI * rAl * rAl; // m^2
+
+        const kSt = (ASt * MAT.ESt) / Lm; // N/m
+        const kAl = (AAl * MAT.EAl) / Lm; // N/m
+
+        const PtotN = w * 1000 * spanM; // N
+        const dThSt = MAT.alphaSt * dT * Lm; // m (expansion)
+        const dThAl = MAT.alphaAl * dT * Lm; // m (expansion)
+
+        // Equilibrium: 2*F_st + F_al = P_tot
+        // Compatibility (+down): -dThSt + F_st/kSt = -dThAl + F_al/kAl
+        // => F_st = (kSt / kAl) * F_al + kSt * (dThSt - dThAl)
+        const ratio = kSt / kAl;
+        const offset = kSt * (dThSt - dThAl);
+
+        const FAlN = (PtotN - 2 * offset) / (1 + 2 * ratio);
+        const FStN = PtotN * 0.5 - 0.5 * FAlN;
+
+        const deltaDownM = -dThAl + FAlN / kAl; // +down, -up
+        const compatDiffMm = ((-dThSt + FStN / kSt) - deltaDownM) * 1000;
+
+        const PtotKN = cleanZero(PtotN / 1000);
+        const FStKN = cleanZero(FStN / 1000);
+        const FAlKN = cleanZero(FAlN / 1000);
+        const deltaMm = cleanZero(deltaDownM * 1000);
+        const eqCheckKN = cleanZero((2 * FStN + FAlN - PtotN) / 1000);
+
+        const steps = [
+          createStepCard(
+            "Step 1",
+            "Areas, Axial Stiffnesses & Resultant Load",
+            String.raw`$$A_{\text{st}} = \pi(${fmt(rSt * 1000, 1)}\text{ mm})^2 = ${(ASt * 1e6).toFixed(1)}\text{ mm}^2, \quad A_{\text{al}} = \pi(${fmt(rAl * 1000, 1)}\text{ mm})^2 = ${(AAl * 1e6).toFixed(1)}\text{ mm}^2$$
+            $$k_{\text{st}} = \frac{A_{\text{st}}E_{\text{st}}}{L} = ${(kSt / 1e6).toFixed(2)}\text{ MN/m}, \quad k_{\text{al}} = \frac{A_{\text{al}}E_{\text{al}}}{L} = ${(kAl / 1e6).toFixed(2)}\text{ MN/m}, \quad P_{\text{tot}} = w(2a) = ${fmt(PtotKN, 1)}\text{ kN}$$`,
+            false
+          ),
+          createStepCard(
+            "Step 2",
+            "Equilibrium & Compatibility Relations",
+            String.raw`$$+\uparrow \sum F_y = 0: \quad 2F_{\text{st}} + F_{\text{al}} = ${fmt(PtotKN, 1)}\text{ kN}$$
+            $$+\downarrow \;\delta_{\text{st}} = \delta_{\text{al}}: \quad -\alpha_{\text{st}}\,\Delta T\,L + \frac{F_{\text{st}}}{k_{\text{st}}} = -\alpha_{\text{al}}\,\Delta T\,L + \frac{F_{\text{al}}}{k_{\text{al}}}$$`,
+            true
+          ),
+          createStepCard(
+            "Step 3",
+            "Simultaneous Solution for Post Forces",
+            String.raw`$$F_{\text{st}} = ${fmt(FStKN, 1)}\text{ kN}\;\left(${Math.abs(FStKN) < EPS ? "Zero" : FStKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right), \qquad F_{\text{al}} = ${fmt(FAlKN, 1)}\text{ kN}\;\left(${Math.abs(FAlKN) < EPS ? "Zero" : FAlKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right)$$`,
+            false
+          ),
+          createStepCard(
+            "Step 4",
+            "Equilibrium & Compatibility Verification",
+            String.raw`$$2F_{\text{st}} + F_{\text{al}} - P_{\text{tot}} = ${fmt(eqCheckKN, 4)}\text{ kN}, \qquad \delta_{\text{st}} - \delta_{\text{al}} = ${cleanZero(compatDiffMm).toFixed(5)}\text{ mm}, \qquad \delta = ${fmt(deltaMm, 3)}\text{ mm}\;(${deltaMm <= 0 ? "\\text{upward}" : "\\text{downward}"})\;\checkmark$$`,
+            true
+          )
+        ];
+
+        dom.stepsList.replaceChildren(...steps);
+        renderMath(dom.stepsList);
+
+        dom.outFst.textContent = String.raw`$${fmt(FStKN, 1)}\,\text{kN}$`;
+        dom.noteFst.textContent =
+          Math.abs(FStKN) < EPS ? "Zero axial force" : FStKN < 0 ? "Tension (opposite arrow)" : "Compression";
+
+        dom.outFal.textContent = String.raw`$${fmt(FAlKN, 1)}\,\text{kN}$`;
+        dom.noteFal.textContent =
+          Math.abs(FAlKN) < EPS ? "Zero axial force" : FAlKN < 0 ? "Tension (opposite arrow)" : "Compression";
+
+        dom.outDelta.textContent = String.raw`$${fmt(deltaMm, 3)}\,\text{mm}$`;
+        dom.noteDelta.textContent =
+          Math.abs(deltaMm) < EPS ? "Zero vertical shift" : deltaMm < 0 ? "Upward net shift (+↓)" : "Downward net shift (+↓)";
+
+        renderMath(dom.finalGrid);
+
+        updateSchematic({
+          isValid: true,
+          w,
+          a: aMm,
+          L: LMm,
+          dT,
+          dSt: dStMm,
+          dAl: dAlMm,
+          PtotKN,
+          FstKN: FStKN,
+          FalKN: FAlKN
+        });
+      }
+
+      function initBackNavigation() {
+        const btn = byId("backButton");
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          if (document.referrer && document.referrer.startsWith(window.location.origin)) {
+            window.history.back();
+          } else if (window.location.pathname.includes("/solvers/")) {
+            window.location.href = "../index.html#view-calculators";
+          } else {
+            window.location.href = "index.html#view-calculators";
+          }
+        });
+      }
+
+      function initSchematicControls() {
+        const svg = dom.svgEl;
+        const viewport = dom.viewport;
+        const tooltip = dom.tooltip;
+        if (!svg || !viewport) return;
+
+        const togglePart = (part) => {
+          if (!part) return;
+          if (state.selectedKey === part.dataset.key) {
+            clearSelection();
+            return;
+          }
+          state.selectedKey = part.dataset.key || null;
+          syncHighlights();
+          if (part.dataset.info) setCallout(part.dataset.info);
+        };
+
+        svg.addEventListener("click", (e) => {
+          if (state.isPanning) return;
+          const part = e.target.closest(".svg-interactive");
+          if (part) togglePart(part);
+        });
+
+        svg.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          const part = e.target.closest(".svg-interactive");
+          if (!part) return;
+          e.preventDefault();
+          togglePart(part);
+        });
+
+        const showTooltip = (part, clientX, clientY) => {
+          if (!tooltip || !part || !part.dataset.info) return;
+          const rect = viewport.getBoundingClientRect();
+          tooltip.textContent = part.dataset.info;
+          renderMath(tooltip);
+          tooltip.classList.add("is-visible");
+          tooltip.setAttribute("aria-hidden", "false");
+          tooltip.style.left = `${Math.min(rect.width - 250, Math.max(8, clientX - rect.left + 12))}px`;
+          tooltip.style.top = `${Math.max(8, clientY - rect.top - 34)}px`;
+        };
+
+        const hideTooltip = () => {
+          if (!tooltip) return;
+          tooltip.classList.remove("is-visible");
+          tooltip.setAttribute("aria-hidden", "true");
+        };
+
+        svg.addEventListener("pointermove", (e) => {
+          if (state.isPanning) {
+            hideTooltip();
+            return;
+          }
+          const part = e.target.closest(".svg-interactive");
+          if (part) showTooltip(part, e.clientX, e.clientY);
+          else hideTooltip();
+        });
+
+        svg.addEventListener("pointerleave", hideTooltip);
+
+        svg.addEventListener("focusin", (e) => {
+          const part = e.target.closest(".svg-interactive");
+          if (!part) return;
+          const b = part.getBoundingClientRect();
+          showTooltip(part, b.left + b.width / 2, b.top);
+        });
+
+        svg.addEventListener("focusout", hideTooltip);
+
+        document.querySelectorAll(".preset-btn[data-layer]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.layer;
+            if (!key || !(key in state.layers)) return;
+            state.layers[key] = !state.layers[key];
+            btn.classList.toggle("is-active", state.layers[key]);
+            btn.setAttribute("aria-pressed", state.layers[key] ? "true" : "false");
+            applyLayerVisibility();
+          });
+        });
+
+        byId("zoomInBtn")?.addEventListener("click", () => setZoom(state.zoom + 0.2));
+        byId("zoomOutBtn")?.addEventListener("click", () => setZoom(state.zoom - 0.2));
+        byId("zoomResetBtn")?.addEventListener("click", resetView);
+        byId("resetSelectionBtn")?.addEventListener("click", clearSelection);
+
+        viewport.addEventListener(
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            hideTooltip();
+            setZoom(state.zoom + (e.deltaY < 0 ? 0.15 : -0.15));
+          },
+          { passive: false }
+        );
+
+        viewport.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0 || e.target.closest(".svg-interactive")) return;
+          hideTooltip();
+          state.isPanning = true;
+          state.panStartX = e.clientX - state.panX;
+          state.panStartY = e.clientY - state.panY;
+          viewport.setPointerCapture(e.pointerId);
+        });
+
+        viewport.addEventListener("pointermove", (e) => {
+          if (!state.isPanning) return;
+          state.panX = e.clientX - state.panStartX;
+          state.panY = e.clientY - state.panStartY;
+          setZoom(state.zoom);
+        });
+
+        const endPan = (e) => {
+          if (!state.isPanning) return;
+          state.isPanning = false;
+          if (viewport.hasPointerCapture(e.pointerId)) {
+            viewport.releasePointerCapture(e.pointerId);
+          }
+        };
+
+        viewport.addEventListener("pointerup", endPan);
+        viewport.addEventListener("pointercancel", endPan);
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            clearSelection();
+            hideTooltip();
+          }
+        });
+      }
+
+      function init() {
+        initBackNavigation();
+        initSchematicControls();
+
+        Object.values(dom.inputs).forEach((el) => {
+          if (!el) return;
+          const onChange = () => {
+            clearPresetSelection();
+            solve();
+          };
+          el.addEventListener("input", onChange);
+          el.addEventListener("change", onChange);
+        });
+
+        document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+        });
+
+        solve();
+        renderMath(document.body);
+
+        let attempts = 0;
+        const timer = window.setInterval(() => {
+          attempts += 1;
+          if (typeof window.renderMathInElement === "function") {
+            renderMath(document.body);
+            window.clearInterval(timer);
+          } else if (attempts >= 20) {
+            window.clearInterval(timer);
+          }
+        }, 150);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>
