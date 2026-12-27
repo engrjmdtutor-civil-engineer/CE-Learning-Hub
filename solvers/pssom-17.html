@@ -265,7 +265,7 @@
                     <line id="svg-fst-l-arrow" x1="452" y1="286" x2="452" y2="203" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowBlue)" />
                     <text id="svg-fst-l-label" x="452" y="314" class="svg-label-halo" font-size="10.5" fill="#1e56a0" text-anchor="middle">
                       <tspan class="svg-var">F</tspan>
-                      <tspan dy="3" font-size="8.5">st</tspan>
+                      <tspan dy="3" font-size="8.5" font-style="italic">st</tspan>
                       <tspan dy="-3"> = -16.4 kN</tspan>
                     </text>
 
@@ -273,7 +273,7 @@
                     <line id="svg-fal-arrow" x1="523" y1="286" x2="523" y2="203" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#arrowRed)" />
                     <text id="svg-fal-label" x="523" y="346" class="svg-label-halo" font-size="10.5" fill="#b91c1c" text-anchor="middle">
                       <tspan class="svg-var">F</tspan>
-                      <tspan dy="3" font-size="8.5">al</tspan>
+                      <tspan dy="3" font-size="8.5" font-style="italic">al</tspan>
                       <tspan dy="-3"> = 123.0 kN</tspan>
                     </text>
 
@@ -281,7 +281,7 @@
                     <line id="svg-fst-r-arrow" x1="594" y1="286" x2="594" y2="203" stroke="#1e56a0" stroke-width="2.4" marker-end="url(#arrowBlue)" />
                     <text id="svg-fst-r-label" x="594" y="314" class="svg-label-halo" font-size="10.5" fill="#1e56a0" text-anchor="middle">
                       <tspan class="svg-var">F</tspan>
-                      <tspan dy="3" font-size="8.5">st</tspan>
+                      <tspan dy="3" font-size="8.5" font-style="italic">st</tspan>
                       <tspan dy="-3"> = -16.4 kN</tspan>
                     </text>
                   </g>
@@ -311,7 +311,7 @@
           </div>
 
           <div id="schematicCallout" class="schematic-callout" role="status" aria-live="polite">
-            Click or hover any post, beam, or load group to inspect its equilibrium and compatibility role.
+            Click or hover any post, beam, or load group to inspect its equilibrium ($2F_{\text{st}} + F_{\text{al}} = P_{\text{tot}}$) and compatibility ($\delta_{\text{st}} = \delta_{\text{al}}$) role.
           </div>
 
           <figcaption class="diagram-caption">
@@ -455,6 +455,8 @@
         throwOnError: false
       };
 
+      const DEFAULT_CALLOUT = String.raw`Click or hover any post, beam, or load group to inspect its equilibrium ($2F_{\text{st}} + F_{\text{al}} = P_{\text{tot}}$) and compatibility ($\delta_{\text{st}} = \delta_{\text{al}}$) role.`;
+
       const byId = (id) => document.getElementById(id);
 
       const dom = {
@@ -558,7 +560,7 @@
       function clearSelection() {
         state.selectedKey = null;
         syncHighlights();
-        setCallout("Click or hover any post, beam, or load group to inspect its equilibrium and compatibility role.");
+        setCallout(DEFAULT_CALLOUT);
       }
 
       function setZoom(nextZoom) {
@@ -591,6 +593,33 @@
         });
       }
 
+      function setSvgSymbolLabel(textEl, prefix, sub, valueSuffix, italicSub = true) {
+        if (!textEl) return;
+        textEl.replaceChildren();
+
+        const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        tVar.setAttribute("class", "svg-var");
+        tVar.setAttribute("font-style", "italic");
+        tVar.textContent = prefix;
+        textEl.append(tVar);
+
+        if (sub) {
+          const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tSub.setAttribute("dy", "3");
+          tSub.setAttribute("font-size", "8.5");
+          if (italicSub) tSub.setAttribute("font-style", "italic");
+          tSub.textContent = sub;
+          textEl.append(tSub);
+        }
+
+        if (valueSuffix) {
+          const tVal = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          if (sub) tVal.setAttribute("dy", "-3");
+          tVal.textContent = valueSuffix;
+          textEl.append(tVal);
+        }
+      }
+
       function setReactionArrow(lineEl, textEl, prefix, sub, forceKN) {
         if (!lineEl || !textEl) return;
         const absF = Math.abs(forceKN);
@@ -607,22 +636,7 @@
           lineEl.setAttribute("y2", "283");
         }
 
-        textEl.replaceChildren();
-        const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-        tVar.setAttribute("class", "svg-var");
-        tVar.setAttribute("font-style", "italic");
-        tVar.textContent = prefix;
-
-        const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-        tSub.setAttribute("dy", "3");
-        tSub.setAttribute("font-size", "8.5");
-        tSub.textContent = sub;
-
-        const tVal = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-        tVal.setAttribute("dy", "-3");
-        tVal.textContent = ` = ${signStr} kN`;
-
-        textEl.append(tVar, tSub, tVal);
+        setSvgSymbolLabel(textEl, prefix, sub, ` = ${signStr} kN`, true);
       }
 
       function updateSchematic(data) {
@@ -631,15 +645,15 @@
           [s.ptotArrow, s.fstLArrow, s.falArrow, s.fstRArrow].forEach((el) => {
             if (el) el.setAttribute("visibility", "hidden");
           });
-          s.dimA1.textContent = "a";
-          s.dimA2.textContent = "a";
-          s.dimL.textContent = "L";
-          if (s.tempNote) s.tempNote.textContent = "ΔT";
-          if (s.wLabel) s.wLabel.textContent = "w";
-          if (s.ptotLabel) s.ptotLabel.textContent = "P_tot";
-          if (s.fstLLabel) s.fstLLabel.textContent = "F_st";
-          if (s.falLabel) s.falLabel.textContent = "F_al";
-          if (s.fstRLabel) s.fstRLabel.textContent = "F_st";
+          setSvgSymbolLabel(s.dimA1, "a", "", "", true);
+          setSvgSymbolLabel(s.dimA2, "a", "", "", true);
+          setSvgSymbolLabel(s.dimL, "L", "", "", true);
+          setSvgSymbolLabel(s.tempNote, "ΔT", "", "", false);
+          setSvgSymbolLabel(s.wLabel, "w", "", "", true);
+          setSvgSymbolLabel(s.ptotLabel, "P", "tot", "", false);
+          setSvgSymbolLabel(s.fstLLabel, "F", "st", "", true);
+          setSvgSymbolLabel(s.falLabel, "F", "al", "", true);
+          setSvgSymbolLabel(s.fstRLabel, "F", "st", "", true);
           return;
         }
 
@@ -658,46 +672,14 @@
         s.dimA2.textContent = `${fmt(a, 0)} mm`;
         s.dimL.textContent = `${fmt(L, 0)} mm`;
 
-        if (s.tempNote) {
-          const dTStr = dT > 0 ? `+${fmt(dT, 0)}` : fmt(dT, 0);
-          s.tempNote.replaceChildren();
-          const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tVar.setAttribute("class", "svg-var");
-          tVar.textContent = "ΔT";
-          const tRest = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tRest.textContent = ` = ${dTStr}°C`;
-          s.tempNote.append(tVar, tRest);
-        }
-
-        if (s.wLabel) {
-          s.wLabel.replaceChildren();
-          const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tVar.setAttribute("class", "svg-var");
-          tVar.setAttribute("font-style", "italic");
-          tVar.textContent = "w";
-          const tRest = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tRest.textContent = ` = ${fmt(w, 0)} kN/m`;
-          s.wLabel.append(tVar, tRest);
-        }
+        const dTStr = dT > 0 ? `+${fmt(dT, 0)}` : fmt(dT, 0);
+        setSvgSymbolLabel(s.tempNote, "ΔT", "", ` = ${dTStr}°C`, false);
+        setSvgSymbolLabel(s.wLabel, "w", "", ` = ${fmt(w, 0)} kN/m`, true);
 
         if (s.ptotArrow) {
           s.ptotArrow.setAttribute("visibility", PtotKN > EPS ? "visible" : "hidden");
         }
-        if (s.ptotLabel) {
-          s.ptotLabel.replaceChildren();
-          const tVar = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tVar.setAttribute("class", "svg-var");
-          tVar.setAttribute("font-style", "italic");
-          tVar.textContent = "P";
-          const tSub = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tSub.setAttribute("dy", "3");
-          tSub.setAttribute("font-size", "8.5");
-          tSub.textContent = "tot";
-          const tRest = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          tRest.setAttribute("dy", "-3");
-          tRest.textContent = ` = ${fmt(PtotKN, 1)} kN`;
-          s.ptotLabel.append(tVar, tSub, tRest);
-        }
+        setSvgSymbolLabel(s.ptotLabel, "P", "tot", ` = ${fmt(PtotKN, 1)} kN`, false);
 
         setReactionArrow(s.fstLArrow, s.fstLLabel, "F", "st", FstKN);
         setReactionArrow(s.falArrow, s.falLabel, "F", "al", FalKN);
@@ -820,7 +802,7 @@
           createStepCard(
             "Step 3",
             "Simultaneous Solution for Post Forces",
-            String.raw`$$F_{\text{st}} = ${fmt(FStKN, 1)}\text{ kN}\;\left(${Math.abs(FStKN) < EPS ? "Zero" : FStKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right), \qquad F_{\text{al}} = ${fmt(FAlKN, 1)}\text{ kN}\;\left(${Math.abs(FAlKN) < EPS ? "Zero" : FAlKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right)$$`,
+            String.raw`$$F_{\text{st}} = ${fmt(FStKN, 1)}\text{ kN}\;\left(${Math.abs(FStKN) < EPS ? "\\text{Zero}" : FStKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right), \qquad F_{\text{al}} = ${fmt(FAlKN, 1)}\text{ kN}\;\left(${Math.abs(FAlKN) < EPS ? "\\text{Zero}" : FAlKN < 0 ? "\\text{Tension}" : "\\text{Compression}"}\right)$$`,
             false
           ),
           createStepCard(
@@ -844,7 +826,7 @@
 
         dom.outDelta.textContent = String.raw`$${fmt(deltaMm, 3)}\,\text{mm}$`;
         dom.noteDelta.textContent =
-          Math.abs(deltaMm) < EPS ? "Zero vertical shift" : deltaMm < 0 ? "Upward net shift (+↓)" : "Downward net shift (+↓)";
+          Math.abs(deltaMm) < EPS ? "Zero vertical shift" : deltaMm < 0 ? String.raw`Upward net shift ($+\downarrow$)` : String.raw`Downward net shift ($+\downarrow$)`;
 
         renderMath(dom.finalGrid);
 
